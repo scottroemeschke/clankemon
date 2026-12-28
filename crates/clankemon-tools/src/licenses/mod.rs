@@ -1,4 +1,4 @@
-//! Writes down who else's work is in the program for Windows, and under which license. The licenses ask for that.
+//! Writes down who else's work is in the program for one system, and under which license. The licenses ask for that.
 //!
 //! It reads the sources that cargo has downloaded, and finds everything new by itself. It stops when a license isn't in
 //! `FINE`, or when a text is missing.
@@ -9,7 +9,7 @@ mod text;
 
 use std::{collections::HashMap, fs, path::Path};
 
-use anyhow::{Result, bail};
+use anyhow::{Context as _, Result, bail};
 
 use crate::project;
 use choices::choices;
@@ -34,6 +34,11 @@ const FINE: [(&str, &str); 15] = [
     ("CDLA-Permissive-2.0", "community data license agreement"),
     ("MPL-2.0", "mozilla public license version 2.0"),
 ];
+
+/// The only crate with something under the LGPL, and why it's fine: KDE's descriptions of what its desktop can do on
+/// Wayland, which GPUI needs on Linux. The LGPL asks that people can build the program again with another version of
+/// it, and everybody has our whole source for that. Its text comes along like all others.
+const LGPL_IS_FINE: [&str; 1] = ["wayland-protocols-plasma"];
 
 fn sign_of(license: &str) -> Option<&'static str> {
     FINE.iter().find(|(name, _)| *name == license).map(|(_, sign)| *sign)
@@ -64,12 +69,19 @@ struct Shared {
 }
 
 pub fn run(args: &[&str]) -> Result<()> {
-    let out = match args {
-        ["--check"] => None,
-        [out] if !out.starts_with('-') => Some(Path::new(out)),
-        _ => bail!("either a file, or --check"),
-    };
-    let (mut ours, mut rusts) = (found::crates_here()?, found::crates_of_rust()?);
+    match args {
+        ["--check"] => found::SYSTEMS.iter().try_for_each(|(name, system)| write(name, system, None)),
+        [name, out] => {
+            let it = found::SYSTEMS.iter().find(|it| it.0 == *name);
+            let (name, system) = it.context("windows, linux or mac, and then a file")?;
+            write(name, system, Some(Path::new(out)))
+        }
+        _ => bail!("either --check, or windows, linux or mac, and then a file"),
+    }
+}
+
+fn write(name: &str, system: &str, out: Option<&Path>) -> Result<()> {
+    let (mut ours, mut rusts) = (found::crates_here(system)?, found::crates_of_rust()?);
     let mut wrong = String::new();
     for it in ours.iter_mut().chain(&mut rusts) {
         if let Some(why) = whats_wrong(it) {
@@ -77,11 +89,11 @@ pub fn run(args: &[&str]) -> Result<()> {
         }
     }
     if !wrong.is_empty() {
-        bail!("these can't be in the program:{wrong}");
+        bail!("these can't be in the program for {name}:{wrong}");
     }
     let texts = number(ours.iter_mut().chain(&mut rusts));
     println!(
-        "{} crates, {} parts of Rust, and {} different texts. All licenses are fine",
+        "{name}: {} crates, {} parts of Rust, and {} different texts. All licenses are fine",
         ours.len(),
         rusts.len(),
         texts.len()
@@ -108,7 +120,7 @@ fn whats_wrong(it: &mut Crate) -> Option<String> {
     }
     let has = plain(&it.texts[..it.files].join("\n"));
     // A choice with GPL is fine, because we take the other one. But its text would say something wrong.
-    if it.texts[..it.files].iter().any(|text| is_gpl(text)) {
+    if !LGPL_IS_FINE.contains(&it.name.as_str()) && it.texts[..it.files].iter().any(|text| is_gpl(text)) {
         if fine.len() == every.len() {
             return Some(format!("it says {}, but it has a file with the GPL", it.license));
         }
@@ -197,6 +209,14 @@ fn listed(it: &Crate) -> String {
         all +=
             &format!("\n  Its source code, unchanged: https://crates.io/crates/{}/{}", it.name, it.version);
     }
+    if LGPL_IS_FINE.contains(&it.name.as_str()) {
+        all += &format!(
+            "\n  Parts of it are KDE's, under the LGPL 2.1 or later. Its source code, unchanged: \
+             https://crates.io/crates/{}/{}\n  Ours, for building the program with another version of it: \
+             https://github.com/scottroemeschke/clankemon",
+            it.name, it.version
+        );
+    }
     match (it.copyrights.as_slice(), it.authors.as_str()) {
         ([], "") => all += &format!("\n  By the authors of {}", it.name),
         ([], authors) => all += &format!("\n  By {authors}"),
@@ -233,6 +253,10 @@ mod tests {
         }
         assert!(whats_wrong(&mut with("MIT", &[MIT, GPL])).unwrap().contains("a file with the GPL"));
         assert!(whats_wrong(&mut with("Zlib", &[])).unwrap().contains("without the text"));
+        let mut kde = Crate { name: LGPL_IS_FINE[0].into(), ..with("MIT", &[MIT, GPL]) };
+        assert_eq!(whats_wrong(&mut kde), None);
+        assert_eq!(kde.texts.len(), 2, "its text comes along");
+        assert!(listed(&kde).contains("LGPL"));
     }
 
     #[test]

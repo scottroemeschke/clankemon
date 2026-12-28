@@ -3,6 +3,7 @@
 #   scripts/mac-app.sh             build it, install it, and open it
 #   scripts/mac-app.sh --no-open   the same, but don't open it
 #   scripts/mac-app.sh --remove    disconnect your agents, and take it away. Your clankemon stay
+#   scripts/mac-app.sh --pack DIR  only build it, and make the file for downloading in DIR
 #
 # With a certificate of your own, such as the free one from Xcode, macOS doesn't ask for your password after an update:
 #   SIGN_WITH="Apple Development: you@example.com" scripts/mac-app.sh
@@ -108,6 +109,7 @@ make_app() {
   mkdir -p "$new/Contents/MacOS" "$new/Contents/Resources"
   cp target/release/clankemon target/release/clankemon-hook "$new/Contents/MacOS/"
   cp crates/clankemon/icon/icon.icns "$new/Contents/Resources/"
+  [ -z "${2:-}" ] || cp "$2" "$new/Contents/Resources/"
   sed "s/VERSION/$version/" installer/Info.plist > "$new/Contents/Info.plist"
   # `-` is no certificate. A Mac with Apple's chip starts nothing without at least that.
   codesign --force --sign "${SIGN_WITH:--}" --identifier "$id.hook" "$new/Contents/MacOS/clankemon-hook"
@@ -115,7 +117,7 @@ make_app() {
   codesign --verify --strict "$new"
 }
 
-install() {
+build() {
   check_mac
   check_tools
   check_rust
@@ -124,6 +126,25 @@ install() {
   # You may have another folder in your own settings, and then this wouldn't find the programs.
   MACOSX_DEPLOYMENT_TARGET=$oldest_mac.0 \
     cargo build --locked --release --target-dir target -p clankemon -p clankemon-hook
+}
+
+# The whole program as a .zip. Its name says the version and the processor.
+pack() {
+  local out="$1" version file licenses=target/THIRD-PARTY-LICENSES.txt
+  build
+  cargo run --quiet --locked --target-dir target -p clankemon-tools -- licenses mac "$licenses"
+  make_app "target/$name.app" "$licenses"
+  version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+  file="$out/$name-$version-mac-$(uname -m).zip"
+  mkdir -p "$out"
+  # Only this one keeps what a program on a Mac needs.
+  ditto -c -k --keepParent "target/$name.app" "$file"
+  rm -rf "target/$name.app"
+  say "It's in $file"
+}
+
+install() {
+  build
   make_app "target/$name.app"
   local was_there=
   [ ! -d "$app" ] || was_there=1
@@ -140,5 +161,6 @@ case "${1:-}" in
   "") install ;;
   --no-open) opens= && install ;;
   --remove) check_mac && remove ;;
-  *) stop "I only know --no-open and --remove." ;;
+  --pack) pack "${2:?a folder for the file}" ;;
+  *) stop "I only know --no-open, --remove and --pack." ;;
 esac

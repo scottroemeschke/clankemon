@@ -1,0 +1,49 @@
+# Publishes the website, clankemon.dev: by hand from main, and with each finished version. It's the only workflow with a
+# key for Cloudflare, and it waits until the maintainer says yes. That key can only update this one Worker.
+# How it's set up is in docs/program/releasing.md.
+name: Website
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# It keeps nothing for later, and reads nothing from before.
+cache-mode: none
+
+concurrency:
+  group: website
+
+jobs:
+  website:
+    # Without the number of the account, there's no key either.
+    if: vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Only main and the tags of versions get in, and only after a yes.
+    environment:
+      name: production
+      url: https://clankemon.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # What runs here by others is in the lock file, with its checksum. None of these steps has the key.
+      - name: Install
+        working-directory: server
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      - name: Publish the website
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: server/publish.sh --website

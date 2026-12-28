@@ -1,0 +1,217 @@
+# Releases a version, with a file for each system. It starts when the maintainer pushes a tag, which `just release` makes:
+#   v1.2.0-prealpha.1, -alpha.1, -beta.1, -rc.1   to try it early. GitHub calls it a prerelease, and the website stays
+#   v1.2.0                                        for everybody, together with the website
+# Without a tag, it only builds the files, for trying them. Then it releases nothing.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+  # After a change to what makes the files.
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - installer/**
+      - scripts/linux-install.sh
+      - scripts/mac-app.sh
+
+# Only the last job may do more.
+permissions:
+  contents: read
+
+# What people download is built from nothing but the code.
+cache-mode: none
+
+# One after the other, and never stopped in the middle.
+concurrency:
+  group: release-${{ github.ref }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  version:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # To see if the tag is on main.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: It's a version, it's on main, and it's the one in Cargo.toml
+        run: cargo run --quiet --locked -p clankemon-tools -- release --check "$GITHUB_REF_NAME"
+      # Here, because this job can't publish anything. The one that can doesn't build code by others.
+      - name: What's on its page
+        run: cargo run --quiet --locked -p clankemon-tools -- release --notes "$GITHUB_REF_NAME" | tee notes.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notes
+          path: notes.md
+          if-no-files-found: error
+
+  checks:
+    needs: version
+    uses: ./.github/workflows/checks.yml
+
+  windows:
+    needs: checks
+    # Without a tag, there are no checks to wait for.
+    if: ${{ !cancelled() && (needs.checks.result == 'success' || github.ref_type != 'tag') }}
+    # The 2025 one doesn't have NSIS, which makes the installer.
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # rust-toolchain.toml says which Rust, and rustup gets it.
+      - name: Test
+        run: |
+          cargo test --locked -p clankemon-core -p clankemon-art -p clankemon-mind -p clankemon-sound \
+            -p clankemon-counts -p clankemon-hook
+
+      - name: Build
+        run: cargo build --locked --release -p clankemon -p clankemon-hook
+        env:
+          # What it sends, if somebody says yes to that, says that it was a download.
+          CLANKEMON_DOWNLOAD: 1
+
+      # Made here each time, so it fits what was just built. It stops the release if a license isn't fine.
+      - name: Write down whose work is in it
+        run: cargo run --quiet --locked -p clankemon-tools -- licenses windows target/release/THIRD-PARTY-LICENSES.txt
+
+      - name: Make the installer
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          mkdir -p dist
+          here=$(cygpath -w "$PWD")
+          MSYS2_ARG_CONV_EXCL='*' "/c/Program Files (x86)/NSIS/makensis.exe" -V2 "-DVERSION=$version" \
+            "-DFROM=$here\\target\\release" "-DICON=$here\\crates\\clankemon\\icon\\icon.ico" \
+            "-DOUT=$here\\dist\\Clankemon-Setup-$version.exe" 'installer\clankemon.nsi'
+
+      - name: Install it from there
+        run: |
+          MSYS2_ARG_CONV_EXCL='*' dist/Clankemon-Setup-*.exe /S
+          folder="$(cygpath "$LOCALAPPDATA")/Programs/Clankemon"
+          test -f "$folder/clankemon.exe" -a -f "$folder/clankemon-hook.exe" -a -f "$folder/THIRD-PARTY-LICENSES.txt"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: dist/*
+          if-no-files-found: error
+
+  linux:
+    needs: checks
+    if: ${{ !cancelled() && (needs.checks.result == 'success' || github.ref_type != 'tag') }}
+    # The oldest one that GitHub has. What's built here also starts on newer ones, and not the other way around.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install what it needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libfontconfig-dev \
+            libfreetype-dev desktop-file-utils
+
+      - name: Build and pack it
+        run: scripts/linux-install.sh --pack dist
+        env:
+          CLANKEMON_DOWNLOAD: 1
+
+      - name: Install it from there, and remove it
+        run: |
+          mkdir "$RUNNER_TEMP/new" && tar -C "$RUNNER_TEMP/new" -xzf dist/*.tar.gz
+          "$RUNNER_TEMP"/new/*/install.sh --no-open
+          test -x ~/.local/bin/clankemon -a -x ~/.local/bin/clankemon-hook -a -f ~/.local/share/clankemon/THIRD-PARTY-LICENSES.txt
+          desktop-file-validate ~/.local/share/applications/clankemon.desktop
+          "$RUNNER_TEMP"/new/*/install.sh --remove
+          test ! -e ~/.local/bin/clankemon
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux
+          path: dist/*
+          if-no-files-found: error
+
+  mac:
+    needs: checks
+    if: ${{ !cancelled() && (needs.checks.result == 'success' || github.ref_type != 'tag') }}
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and pack it
+        run: scripts/mac-app.sh --pack dist
+        env:
+          CLANKEMON_DOWNLOAD: 1
+
+      - name: Look at what's in it
+        run: |
+          mkdir "$RUNNER_TEMP/new" && ditto -x -k dist/*.zip "$RUNNER_TEMP/new"
+          app="$RUNNER_TEMP/new/Clankemon.app"
+          codesign --verify --strict --verbose=2 "$app"
+          plutil -lint "$app/Contents/Info.plist"
+          test -f "$app/Contents/Resources/THIRD-PARTY-LICENSES.txt"
+          otool -l "$app/Contents/MacOS/clankemon" | grep -A 3 LC_BUILD_VERSION
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mac
+          path: dist/*
+          if-no-files-found: error
+
+  # Before the release, so that nobody has a program that does something else than the website says.
+  website:
+    needs: [windows, linux, mac]
+    if: ${{ github.ref_type == 'tag' && !contains(github.ref_name, '-') && vars.CLOUDFLARE_ACCOUNT_ID != '' && !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.mac.result == 'success' }}
+    uses: ./.github/workflows/website.yml
+
+  # Not a draft: the tag is the decision already.
+  release:
+    needs: [windows, linux, mac, website]
+    if: ${{ github.ref_type == 'tag' && !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.mac.result == 'success' && (needs.website.result == 'success' || needs.website.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      # Both are for the proof that the files were made here, from this code.
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: made
+
+      - name: Put the files into one folder
+        run: |
+          mkdir dist && mv made/windows/* made/linux/* made/mac/* dist/
+          (cd dist && sha256sum *) | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+
+      # GitHub adds the source code by itself.
+      - name: Release it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          case $GITHUB_REF_NAME in *-*) kind=--prerelease ;; *) kind=--latest ;; esac
+          gh release create "$GITHUB_REF_NAME" "$kind" --verify-tag --title "Clankemon ${GITHUB_REF_NAME#v}" \
+            --notes-file made/notes/notes.md dist/*

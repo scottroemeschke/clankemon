@@ -31,6 +31,10 @@ check-server: _server
 publish: _server
     server/publish.sh
 
+# publish only the website by hand, as it is in this folder
+publish-website: _server
+    server/publish.sh --website
+
 # Cloudflare's own command, in the version that we use: `just cf auth login`
 cf *arguments: _server
     cd server && pnpm --silent cf {{arguments}}

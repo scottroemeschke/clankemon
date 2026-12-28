@@ -1,6 +1,6 @@
 # The installer
 
-NSIS makes `Clankemon-Setup-<version>.exe` from `clankemon.nsi`. [Nobody can download one yet](../docs/program/releasing.md).
+NSIS makes `Clankemon-Setup-<version>.exe` from `clankemon.nsi`. [A release](../docs/program/releasing.md) has it.
 
 - **It installs only for you,** into `%LOCALAPPDATA%\Programs\Clankemon`, so nobody has to be an administrator.
 - **Before uninstalling, it runs `clankemon.exe --leave`.** That disconnects all agents, also those in WSL.

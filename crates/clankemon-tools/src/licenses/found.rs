@@ -17,7 +17,12 @@ use super::{
 use crate::{everyone, project, text::pattern};
 
 const PROGRAMS: [&str; 2] = ["clankemon", "clankemon-hook"];
-const SYSTEM: &str = "x86_64-pc-windows-msvc";
+/// Those that we have a download for.
+pub const SYSTEMS: [(&str, &str); 3] = [
+    ("windows", "x86_64-pc-windows-msvc"),
+    ("linux", "x86_64-unknown-linux-gnu"),
+    ("mac", "aarch64-apple-darwin"),
+];
 /// Neither code nor pictures, such as `license.rs` and `copyright.svg`.
 const NOT_A_TEXT: [&str; 10] = ["rs", "svg", "py", "html", "json", "toml", "c", "h", "sh", "yml"];
 /// These aren't in the program.
@@ -92,14 +97,14 @@ fn said(program: &str, args: &[&str]) -> Result<String> {
 }
 
 /// The crates of both programs. Of a macro, only itself: what it needs runs while building, and never in the program.
-fn in_the_program() -> Result<Vec<Package>> {
+fn in_the_program(system: &str) -> Result<Vec<Package>> {
     // `cargo run` says which cargo it was.
     let cargo = env::var("CARGO").unwrap_or_else(|_| "cargo".into());
-    let told = ["metadata", "--locked", "--format-version", "1", "--filter-platform", SYSTEM];
+    let told = ["metadata", "--locked", "--format-version", "1", "--filter-platform", system];
     let told: Told = serde_json::from_str(&said(&cargo, &told)?)?;
     // `metadata` mixes in what other crates of ours turn on. `tree` doesn't, but it only has names.
     let mut tree = vec![
-        "tree", "--locked", "--edges", "normal", "--target", SYSTEM, "--prefix", "none", "--format", "{p}",
+        "tree", "--locked", "--edges", "normal", "--target", system, "--prefix", "none", "--format", "{p}",
     ];
     tree.extend(PROGRAMS.iter().flat_map(|name| ["--package", *name]));
     let tree = said(&cargo, &tree)?;
@@ -132,7 +137,7 @@ fn in_the_program() -> Result<Vec<Package>> {
     Ok(others)
 }
 
-pub fn crates_here() -> Result<Vec<Crate>> {
+pub fn crates_here(system: &str) -> Result<Vec<Crate>> {
     let read = |it: &Package| {
         let folder = it.manifest_path.parent().context("it has no folder")?;
         let (mut files, mut comments) = (Vec::new(), Vec::new());
@@ -161,7 +166,7 @@ pub fn crates_here() -> Result<Vec<Crate>> {
             numbers: vec![],
         })
     };
-    everyone::each(&in_the_program()?, read).into_iter().collect()
+    everyone::each(&in_the_program(system)?, read).into_iter().collect()
 }
 
 fn is_license(path: &Path) -> bool {

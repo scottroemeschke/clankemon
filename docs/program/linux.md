@@ -111,7 +111,7 @@
 
 ## Getting it
 
-**You build it, as on a Mac. One script does everything, and says in plain words what's missing.**
+**You [download it](#downloading-it), or you build it. One script does everything, and says in plain words what's missing.**
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -128,6 +128,18 @@ scripts/linux-install.sh
 | The entry in the menu of programs | `~/.local/share/applications/clankemon.desktop` |
 
 - **To remove it,** run `scripts/linux-install.sh --remove`. It disconnects your agents first, so that they don't call a program that's gone. Your clankemon stay in `~/.clankemon`.
+
+### Downloading it
+
+**[Each version at GitHub](https://github.com/scottroemeschke/clankemon/releases) has a `.tar.gz` for x86-64.** It needs a Linux that's about as new as Ubuntu 22.04 or Debian 12. Nobody has tried it on a real desktop yet.
+
+```bash
+tar -xzf Clankemon-*-linux-x86_64.tar.gz
+cd Clankemon-*-linux-x86_64
+./install.sh
+```
+
+It puts everything into the same places, and says which library is missing, if one is. **To update it,** do the same with the new file. **To remove it,** run `./install.sh --remove`.
 
 ### Updating it
 
