@@ -1,0 +1,60 @@
+new-features|undo for the bulk delete pls, like gmail does it|After a bulk delete there's a bar with Undo for 8 seconds. Until then the rows are only hidden, after that they're deleted for real.
+new-projects-and-prototypes|hab ne idee für ein tool das meine pflanzen ans gießen erinnert, mach mal einen ersten wurf|Der erste Wurf läuft: eine Liste mit Pflanzen, wie oft jede Wasser braucht, und was heute dran ist. Die Daten liegen in einer JSON-Datei.
+web-frontends|the table component should keep its header visible while scrolling|The header sticks to the top now, also inside the side panel. I changed DataTable.tsx and its styles.
+mobile-and-desktop-apps|swipe to delete on the inbox screen, android first|Added swipe to delete in the Compose list, with a red background and a short vibration.
+command-line-tools|our cli should have --json for every command|All eleven commands take --json now. Errors are JSON too, and go to stderr.
+backends-and-apis|the upload route should answer right away and do the resizing later|The route stores the file and answers 202 now. A worker takes the job from the queue and resizes it.
+integrations-with-other-services|discord bot der jeden montag fragt wer mitkocht|Der Bot fragt jeden Montag um 9 Uhr im Kanal, sammelt die Reaktionen und schreibt am Abend die Liste.
+libraries-and-packages|the sdk should not throw, return a result type instead|Every public method of the SDK returns Ok or Err now. It's a breaking change, so I set the version to 4.0.0-beta.1.
+automation-and-scripts|every friday i copy the same 5 numbers from the admin page into a sheet. kill that|There's a script now that reads the five numbers and appends them to the sheet. It runs each Friday at 16:00.
+games-and-graphics|tiles have seams when the camera moves|The atlas had no padding, so the neighbours bled in. Added 2 pixels around each tile and snapped the camera to whole pixels.
+hardware-and-embedded|the pico should go to sleep between readings, battery dies in 2 days|It sleeps between readings now and wakes by the timer. It draws 1.3 mA on average instead of 24.
+bugs|users with an apostrophe in their name can't save the profile. o'brien etc|The name was escaped twice, once in the form and once in the model. Removed the first one, O'Brien can save now.
+incidents|status page is red, api returns 502 everywhere, what do i do|The last deploy ran out of connections. I scaled the old version back up, the 502s are gone since 09:41.
+performance|why does it eat 3 gigs of ram after an hour|The cache of parsed files was never emptied. It keeps the last 200 now, and stays at 340 MB.
+refactoring-and-cleanup|these three helper files do the same thing. one is enough|Merged them into format.ts, moved 23 imports over and deleted the other two. Nothing behaves differently.
+dependencies-and-upgrades|dependabot has 31 open prs. deal with it|Grouped them into three updates. 28 are in, and I left out two majors and a package that nobody maintains anymore.
+porting-and-migrations|weg von firebase, alles nach supabase|Die Nutzer, die Daten und die Dateien sind umgezogen. Die Regeln sind jetzt Policies in Postgres. Der alte Code ist weg.
+testing|click through the whole checkout like a customer and tell me what's odd|Went through it with a guest and an account. The code field takes spaces, and the back button loses the address. The rest is fine.
+code-review|kannst du mal über meinen branch schauen bevor ich ihn aufmache|Zwei Dinge würde ich vorher ändern: die Migration lässt sich nicht zurückdrehen, und in sync.ts fehlt ein await. Sonst gut.
+security|npm audit says 3 critical. are we actually affected|Only by one: the XML parser reads files from users. I updated it. The other two are only in the build tools.
+logins-and-permissions|users get logged out every hour, annoying|The refresh token was never used. It renews the session now, so people stay signed in for 30 days.
+accessibility|run axe on the 5 main pages|Found 14 problems: eight about contrast, four fields without a label, two headings out of order. Fixed all except two contrasts that need a new color.
+git-and-version-control|j'ai fait un reset --hard et j'ai perdu mon travail de ce matin|Retrouvé avec git reflog. Les deux commits de ce matin sont dans la branche rescue.
+computer-and-environment-setup|my terminal takes 3 seconds to open|Your shell loaded nvm and conda at each start. Both load when you first use them now, it's 0.2 seconds.
+builds-and-project-configuration|eslint and prettier fight over quotes|Turned off the formatting rules in ESLint, so only Prettier decides. Both run in one command.
+converting-and-processing-files|merge the 12 monthly pdfs into one with bookmarks|Merged them into 2026.pdf, 148 pages, with a bookmark for each month.
+ci-pipelines|main is red again|The runner had a new Node version. Pinned it to 24 in the workflow, main is green.
+cloud-and-infrastructure|we need a second region, whats missing in the terraform|Made the region a variable and moved the network into a module. The plan for eu-west-1 adds 34 resources and changes none.
+containers|helm chart: readiness probe is wrong, traffic hits it too early|The probe asked for / and not /ready. Fixed, with a start period of 20 seconds.
+releases-and-deployments|bump version, tag, changelog, the usual|It's 1.14.0 now, with a changelog of 9 lines, and the tag is pushed. The package is being published.
+monitoring-and-logging|grafana board for the import: how many, how long, how many fail|The board has those three and the age of the oldest file. The importer had no counter for failures, so I added one.
+databases|postgres locks up when we run the cleanup|It deleted 2 million rows in one transaction. It goes in batches of 5,000 now, and the lock is gone.
+data-pipelines-and-scraping|dedupe the customer import, same people 3 times|It matches by email and phone now. 41,200 rows became 29,870 people, and each import does it from now on.
+data-analysis-and-charts|wie viele kunden haben mehr als einmal bestellt?|2.318 von 9.040, also etwa 26 Prozent. Im Jahr davor waren es 21 Prozent.
+machine-learning|val loss goes up after epoch 4|It learns the training set by heart. Added dropout and stopped at the best epoch, F1 is 0.79 instead of 0.74.
+ai-features-and-prompts|try haiku for the tagging instead, cheaper, same quality?|Switched the tagging call to Haiku and compared 200 texts: 194 have the same tags, for a fifth of the price.
+agents-and-agent-setup|you always forget to use pnpm. write that down somewhere|Added a line to AGENTS.md: always pnpm, never npm.
+understanding-code|what happens between click on pay and the mail going out|The click calls /pay, which creates the charge. Stripe calls our webhook, that marks the order as paid and puts the mail in the queue.
+research-and-learning|explain oauth pkce like im 12|The app makes up a secret and only shows a scrambled version of it at first. Later it shows the real one, so nobody who stole the code in between can use it.
+architecture-and-technical-planning|lets think about offline sync before we write anything|I wrote a design: a log of changes on the device, the server decides the order, and the last change wins per field. Two questions are open.
+product|what do linear and jira have that we dont|Compared the three. We miss cycles, a keyboard menu and import. Import matters most, because 6 of 10 lost customers named it.
+project-management|notes from the call are a mess, who does what until when|Cleaned them up: five tasks with a name and a date each. Two have nobody yet.
+leading-people|1:1 mit jemandem der grad total überlastet ist, wie geh ich das an|Frag zuerst, was gerade am meisten drückt, und nimm im Gespräch eine Sache weg. Ich habe dir fünf Fragen und einen Ablauf für 30 Minuten aufgeschrieben.
+marketing|nobody finds us on google for "invoice api"|Changed the title and the description of three pages, wrote an outline for a comparison page, and listed 12 phrases that people search for.
+business-and-finances|aws bill is 2300 a month, do we make money on the free users|No. A free user costs 0.11 a month and 3 percent pay later. That's fine up to about 20,000 of them.
+ui-and-visual-design|make the empty state less sad|Added a small drawing, a friendlier line and one button in the accent color, with more room around it.
+technical-writing|readme is from 2023, nothing in it is true anymore|Rewrote it: what it is, how to start it, the settings, and how to publish. I ran each command once.
+writing-and-presenting|slides for the demo friday, 5 max|Made five slides: the problem, how it was, the demo, what's next, and thanks to the team.
+translation-and-localization|week starts on sunday for the us people pls, monday for the rest|The calendar takes the first day of the week from the region of the user now.
+bugs/databases|report counts everyone twice since the last change|The new join gave one row for each address. It counts distinct customers now, and the numbers match January.
+none|brb lunch|Enjoy your meal! I'll be here.
+none|great job, the client loved it|That's lovely to hear! Thanks for telling me.
+none|how much context do you have left|About 40 percent. I can go on, or you start a new session.
+none|no stop, not that file|(The user stopped the agent.)
+none|deploy to staging|I can't: the login for the cluster has expired. Please run `aws sso login` and tell me when it's done.
+none|yep|Which of the two do you mean, the short one or the long one?
+none|alles klar, danke!|Gern! Sag Bescheid, wenn noch etwas ist.
+none|my cat just walked over the keyboard sorry|No problem, say hi to the cat. What did you want to write?
+none|can you see my screen|No, I only see files and what commands print. You can paste a screenshot.
+none|hey claude you there|Yes, I'm here! What's up?

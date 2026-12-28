@@ -1,0 +1,951 @@
+{
+ "about": "A bear made of potter's clay. It's soft, squat and very heavy, about 45 cm tall. It moves slowly, and everything about it squashes a bit and springs back, like clay.",
+ "forms": {
+  "baby": {
+   "about": "A wet lump of clay that lies on its belly, with its head up. It has one proper paw, at the left. It looks at the viewer, a bit to the left.",
+   "box": [
+    -60,
+    90,
+    430,
+    390
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches it, like soft clay.",
+     "at": [
+      190,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.86,
+       1.08
+      ]
+     }
+    },
+    "baby-body-hold": {
+     "what": "The lump of a body. It breathes with sx and sy, and wobbles.",
+     "at": [
+      210,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.04
+     }
+    },
+    "baby-head-hold": {
+     "what": "The head sinks into the body with dy>0, soft like clay, and rises with dy<0.",
+     "at": [
+      150,
+      410
+     ],
+     "range": {
+      "dy": [
+       -8,
+       12
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 32,
+      "sy": 0.92
+     }
+    },
+    "baby-head": {
+     "what": "Tilts the head. deg>0 to the right, deg<0 to the left.",
+     "at": [
+      150,
+      400
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-ear-far": {
+     "what": "The finished round ear, at the left. deg turns it.",
+     "at": [
+      84,
+      306
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-ear-near": {
+     "what": "The ear that's only a pinch, at the right. deg turns it, sy>1 pulls it up as if it wanted to become an ear.",
+     "at": [
+      216,
+      302
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sy": [
+       0.85,
+       1.25
+      ]
+     },
+     "sleep": {
+      "sy": 0.85
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      126,
+      322
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-arm": {
+     "what": "The only proper arm, turns at the shoulder. deg>0 lifts the paw to the left.",
+     "at": [
+      112,
+      384
+     ],
+     "range": {
+      "deg": [
+       -4,
+       24
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-paw": {
+     "what": "The paw, turns at the wrist. deg>0 lifts the toes: it pats the floor.",
+     "at": [
+      108,
+      412
+     ],
+     "range": {
+      "deg": [
+       -6,
+       22
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-look",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": 150,
+     "dx": -46,
+     "dy": -70,
+     "sy": 1.3
+    },
+    "baby-paw": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "body-hold breathes, the head slowly sinks into the body and springs back like clay. Now and then the pinched ear stretches a little.",
+    "needs-you": "It holds its one paw high next to its head and waves a little, with a calm face, and the pupils look up.",
+    "celebrating": "all squashes flat, then hops and stretches, with eyes-glad and mouth-open.",
+    "sleeping": "The head has sunk into the lump, and everything breathes very slowly.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there like a dropped lump."
+   },
+   "fallen": {
+    "turn": -187,
+    "pose": {
+     "baby-all": {
+      "sy": 0.74,
+      "sx": 1.06
+     },
+     "baby-arm": {
+      "deg": 40,
+      "dx": -14
+     },
+     "baby-paw": {
+      "deg": 20
+     },
+     "baby-ear-far": {
+      "deg": -35
+     },
+     "baby-head": {
+      "deg": 8
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A squat, heavy bear that sits on its bottom, toward the viewer, with its legs spread. It holds its own feet with its hands. Its hands and feet are still wet clay.",
+   "box": [
+    285,
+    0,
+    490,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches it, like soft clay.",
+     "at": [
+      535,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, head and arms rock on the bottom. deg<0 to the left, deg>0 to the right.",
+     "at": [
+      535,
+      440
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-arms-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "The body breathes with sx and sy.",
+     "at": [
+      535,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.96
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg tilts it, dy>0 sinks it between the shoulders.",
+     "at": [
+      524,
+      262
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 20,
+      "deg": -9
+     }
+    },
+    "grown-ear-far": {
+     "what": "The round ear at the left. deg turns it.",
+     "at": [
+      442,
+      166
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-ear-near": {
+     "what": "The pinched ear at the right. deg turns it.",
+     "at": [
+      612,
+      174
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      521,
+      185
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-arm-far": {
+     "what": "The left arm in the picture, turns at the shoulder. deg>0 lifts it away from the foot, to the left. Small values pat the foot.",
+     "at": [
+      466,
+      284
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "grown-paw-far": {
+     "what": "The left hand, turns at the wrist. deg pats.",
+     "at": [
+      416,
+      344
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm in the picture, turns at the shoulder. deg<0 lifts it away from the foot, to the right.",
+     "at": [
+      596,
+      284
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ]
+     }
+    },
+    "grown-paw-near": {
+     "what": "The right hand, turns at the wrist. deg pats.",
+     "at": [
+      650,
+      344
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg in the picture, with its foot. deg turns it a little.",
+     "at": [
+      450,
+      425
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left foot. deg wiggles it.",
+     "at": [
+      396,
+      440
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg in the picture, with its foot. deg turns it a little.",
+     "at": [
+      610,
+      425
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot. deg wiggles it.",
+     "at": [
+      664,
+      442
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-look",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 112,
+     "dx": -26,
+     "dy": -6,
+     "sy": 1.35,
+     "sx": 0.95
+    },
+    "grown-paw-far": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, rocks a little on its bottom while it holds its feet, and wiggles one foot.",
+    "working": "It pats itself into place: one hand pats its foot, then the other hand, while the head follows and the pupils look down at it.",
+    "needs-you": "It holds one hand high next to its head, with a calm face, and the pupils look at the viewer.",
+    "celebrating": "all squashes, hops and lands soft like clay, with both feet wiggling, eyes-glad and mouth-open.",
+    "sleeping": "The head has sunk onto the chest, it still holds its feet, and it breathes slowly.",
+    "stuck": "Its eyes stay OPEN and dazed. It has tipped over and lies there, still in its sitting shape."
+   },
+   "fallen": {
+    "turn": -86,
+    "pose": {
+     "grown-all": {
+      "sx": 0.78,
+      "sy": 1.04
+     },
+     "grown-head": {
+      "deg": -14
+     },
+     "grown-arm-far": {
+      "deg": 40
+     },
+     "grown-arm-near": {
+      "deg": -75
+     },
+     "grown-leg-near": {
+      "deg": -12
+     },
+     "grown-ear-far": {
+      "deg": 14
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy cave bear of fired clay that stands on all fours, facing left, its head low and turned to the viewer. A thick glaze covers its hump and back. It moves slowly, with all its weight.",
+   "box": [
+    570,
+    -70,
+    680,
+    550
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches it, like soft clay. It's fired now, so only a little.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, glaze and head above the legs. dy>0 sinks, and the legs get shorter with it. dy<0 rises a bit.",
+     "at": [
+      980,
+      390
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 62
+     },
+     "ids": [
+      "last-body-hold",
+      "last-glaze-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The body breathes, always together with the glaze: same sx and sy.",
+     "at": [
+      980,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.99,
+       1.025
+      ]
+     }
+    },
+    "last-glaze": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      980,
+      390
+     ]
+    },
+    "last-head": {
+     "what": "The heavy head. deg>0 lifts the nose, deg<0 lowers it, dy>0 lets it hang lower.",
+     "at": [
+      870,
+      270
+     ],
+     "range": {
+      "deg": [
+       -6,
+       9
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 3
+     }
+    },
+    "last-ear-far": {
+     "what": "The round ear at the left. deg turns it.",
+     "at": [
+      738,
+      212
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-ear-near": {
+     "what": "The pinched ear at the right. deg turns it.",
+     "at": [
+      882,
+      218
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      768,
+      232
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-leg-far": {
+     "what": "The far front leg, turns at the shoulder. deg>0 swings it forward (left).",
+     "at": [
+      822,
+      250
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ]
+     }
+    },
+    "last-paw-far": {
+     "what": "The far front paw, turns at the wrist. deg>0 lifts the toes.",
+     "at": [
+      815,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near front leg, turns at the shoulder.",
+     "at": [
+      945,
+      220
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-paw-near": {
+     "what": "The near front paw, turns at the wrist. deg>0 lifts the toes: it pats the floor.",
+     "at": [
+      950,
+      412
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "last-leg-hindnear": {
+     "what": "The near hind leg.",
+     "at": [
+      1130,
+      280
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-paw-hindnear": {
+     "what": "The near hind paw. deg>0 lifts the toes.",
+     "at": [
+      1140,
+      412
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ]
+     }
+    },
+    "last-leg-hindfar": {
+     "what": "The far hind leg.",
+     "at": [
+      1080,
+      310
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-column-far": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.005263157894736842
+      }
+     },
+     "at": [
+      815,
+      412
+     ]
+    },
+    "last-column-near": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00423728813559322
+      }
+     },
+     "at": [
+      940,
+      412
+     ]
+    },
+    "last-column-hindnear": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.005813953488372093
+      }
+     },
+     "at": [
+      1130,
+      412
+     ]
+    },
+    "last-column-hindfar": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00819672131147541
+      }
+     },
+     "at": [
+      1080,
+      412
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-look",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-far": {
+     "deg": 148,
+     "dx": -72,
+     "dy": -10,
+     "sy": 1.05
+    },
+    "last-paw-far": {
+     "deg": -14,
+     "sx": 0.8,
+     "sy": 1.2
+    }
+   },
+   "ideas": {
+    "idle": "It stands, breathes slowly with body, and shifts its weight. The head swings slowly to one side.",
+    "working": "The near front paw pats the floor, slow and heavy, as if it pressed clay, and the head follows. The hip sinks a bit each time.",
+    "needs-you": "It holds its far front paw high next to its head, with a calm face, and waits.",
+    "celebrating": "A small, heavy jump. Everything lands with a squash, with eyes-glad and mouth-open.",
+    "sleeping": "It has sunk to the floor on its belly, the head rests on the paws, and it breathes very slowly.",
+    "stuck": "Its eyes stay OPEN and dazed. It has fallen over and lies there like a dropped pot, all legs stiff."
+   },
+   "fallen": {
+    "turn": -198,
+    "pose": {
+     "last-all": {
+      "sy": 0.8
+     },
+     "last-head": {
+      "deg": -26,
+      "dy": 6
+     },
+     "last-leg-far": {
+      "deg": 24
+     },
+     "last-paw-far": {
+      "deg": 12
+     },
+     "last-leg-near": {
+      "deg": 8
+     },
+     "last-leg-hindnear": {
+      "deg": -14
+     },
+     "last-leg-hindfar": {
+      "deg": 6
+     }
+    }
+   }
+  }
+ }
+}

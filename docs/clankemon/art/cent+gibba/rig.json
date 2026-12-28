@@ -1,0 +1,1219 @@
+{
+ "about": "A white peacock whose long tail, its train, is a red carpet with gold hems. It has a violet face, golden eyes, a small gold beak, and a crown of thin stalks with golden fans at the end. It's a diva that is always about to make its entrance: it moves slowly and grandly, with the nose up, and then gives a quick, vain look to see who's watching. The crown opens and shuts like a fan and shows its mood.",
+ "forms": {
+  "baby": {
+   "about": "A fluffy chick, mostly head, on two short feet. Behind it, on its rump, is a small carpet, rolled up like a snail shell. It looks left. One stalk with a small fan stands on its head.",
+   "box": [
+    -20,
+    100,
+    370,
+    380
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-main": {
+     "what": "Everything above the feet. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back, chest out. dx sways.",
+     "at": [
+      150,
+      440
+     ],
+     "range": {
+      "dy": [
+       -5,
+       5
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-body": {
+     "what": "Breathing. Everything moves along.",
+     "at": [
+      150,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-roll-tail": {
+     "what": "The rolled carpet on its rump. deg<0 lifts it like a proud little tail, deg>0 lets it hang. It wags.",
+     "at": [
+      190,
+      360
+     ],
+     "range": {
+      "deg": [
+       -12,
+       7
+      ],
+      "dx": [
+       -2,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "baby-roll-in": {
+     "what": "The spiral at the end of the roll. deg rocks it, as if it wanted to roll out already.",
+     "at": [
+      221,
+      372
+     ],
+     "range": {
+      "deg": [
+       -35,
+       35
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with the crest, looks left. deg>0 lifts the beak: nose up. deg<0 lowers it. dx<0 pushes it forward.",
+     "at": [
+      140,
+      385
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 21,
+      "dx": -3
+     }
+    },
+    "baby-crest": {
+     "what": "The one stalk with the fan. It bobs a little later than the head.",
+     "at": [
+      120,
+      258
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ],
+      "sy": [
+       0.85,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -52
+     }
+    },
+    "baby-brows": {
+     "what": "Both white brows. dy<0 surprised, dy>0 cross.",
+     "at": [
+      115,
+      308
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      110,
+      343
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The stubby wing, points right. deg<0 lifts it. It flaps with it.",
+     "at": [
+      160,
+      392
+     ],
+     "range": {
+      "deg": [
+       -45,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-wing-tip": {
+     "what": "The two small feathers of the wing. deg waves.",
+     "at": [
+      166,
+      392
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The front (left) foot. dy<0 lifts it.",
+     "at": [
+      112,
+      444
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The back (right) foot. dy<0 lifts it.",
+     "at": [
+      170,
+      444
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the beak wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -112,
+     "dx": 47,
+     "dy": -14,
+     "sx": 2,
+     "sy": 1.75
+    },
+    "baby-head": {
+     "deg": 4,
+     "dx": -6
+    }
+   },
+   "ideas": {
+    "idle": "It looks around with big eyes, wags its roll, looks back at it, and lifts its nose like a big star.",
+    "needs-you": "It holds its little wing straight up and hops from foot to foot, looking at you. Its face is calm and hopeful.",
+    "celebrating": "It crouches, jumps, the wing flaps, the roll rocks wildly, the stalk swings. eyes-glad and mouth-open are on during the jump.",
+    "sleeping": "It has sat down on its feet, the head lies low on its body, the stalk hangs over. Slow breath.",
+    "stuck": "It has fallen over and lies flat. Its eyes stay OPEN and dazed: the lids go up, the pupils drift slowly and not together with the head. The crest hangs, one wing twitches weakly. It's a diva, so it lies there like after a stage death. Never eyes-closed: no blink at all, the lids stay up all the time.",
+    "talking": "It peeps, with quick nods, and the stalk bobs."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "baby-main": {
+      "deg": -6
+     },
+     "baby-head": {
+      "deg": -36
+     },
+     "baby-crest": {
+      "deg": -45
+     },
+     "baby-foot-far": {
+      "deg": -4
+     },
+     "baby-roll-tail": {
+      "deg": -12
+     },
+     "baby-brows": {
+      "dy": -3
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands with its body turned to the right and looks back over its shoulder, to the left, like a star in front of cameras. Its train falls from its back to the ground on the left, where the rest of the carpet is still rolled up. It has a long neck and thin gold legs.",
+   "box": [
+    270,
+    -125,
+    510,
+    605
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches: the train folds along by itself. dx sways. deg only a little.",
+     "ids": [
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-wing-hold"
+     ],
+     "at": [
+      600,
+      370
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 71
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      600,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.02
+      ]
+     }
+    },
+    "grown-train-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.005128205128205128
+      },
+      "dx": 0.5
+     },
+     "at": [
+      440,
+      440
+     ]
+    },
+    "grown-train": {
+     "what": "The carpet between its back and the ground. sx and sy ripple a little, like cloth when it's shaken out.",
+     "at": [
+      500,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "grown-roll-hold": {
+     "what": "The rolled up rest of the carpet on the ground. dx<0 shoves it a bit to the left, dy<0 a small hop when it jumps.",
+     "at": [
+      404,
+      440
+     ],
+     "range": {
+      "dx": [
+       -4,
+       2
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-roll": {
+     "what": "The spiral at the end of the roll. deg<0 rolls it out a bit, deg>0 rolls it in. It rocks.",
+     "at": [
+      404,
+      393
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ]
+     }
+    },
+    "grown-neck-bend": {
+     "what": "The long neck with the head. deg<0 leans to the left over its back, deg>0 to the right.",
+     "at": [
+      662,
+      280
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-neck": {
+     "what": "The length of the neck. sy above 1 stretches it: very haughty. Below 1 pulls the head in.",
+     "at": [
+      640,
+      290
+     ],
+     "range": {
+      "sy": [
+       0.92,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.6
+     }
+    },
+    "grown-head-hold": {
+     "follows": {
+      "joint": "grown-neck",
+      "dy": {
+       "sy": -165
+      }
+     },
+     "at": [
+      618,
+      150
+     ]
+    },
+    "grown-head": {
+     "what": "The head with the crown, looks left. deg>0 lifts the beak: nose up. deg<0 lowers it.",
+     "at": [
+      614,
+      150
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 12,
+      "dx": -8
+     }
+    },
+    "grown-crest": {
+     "what": "The crown of three stalks. deg swings after the head, sy stretches it.",
+     "at": [
+      608,
+      68
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.8,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sy": 0.8
+     }
+    },
+    "grown-crest-left": {
+     "what": "The left stalk. deg<0 opens the crown, deg>0 shuts it.",
+     "at": [
+      596,
+      70
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -45
+     }
+    },
+    "grown-crest-right": {
+     "what": "The right stalk. deg>0 opens the crown, deg<0 shuts it.",
+     "at": [
+      621,
+      71
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 35
+     }
+    },
+    "grown-brows": {
+     "what": "Both white brows. dy<0 surprised, dy>0 cross.",
+     "at": [
+      600,
+      95
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The upper lids. dy<0 opens the eyes wide, dy>0 is even more bored.",
+     "at": [
+      595,
+      108
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      590,
+      115
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       3
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The wing on the side toward you, points left and down. deg<0 spreads it down, deg>0 lifts it to the left. It strokes the feathers smooth.",
+     "at": [
+      654,
+      268
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-wing-tip": {
+     "what": "The long feathers of the wing. deg opens them.",
+     "at": [
+      640,
+      280
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The right leg. dy<0 lifts it.",
+     "at": [
+      642,
+      350
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The right foot. deg<0 lifts the toes, it taps impatiently.",
+     "at": [
+      640,
+      440
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The left leg. dy<0 lifts it.",
+     "at": [
+      572,
+      358
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The left foot. deg<0 lifts the toes, it taps impatiently.",
+     "at": [
+      570,
+      440
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the beak wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": 137,
+     "dx": 10,
+     "dy": -18,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "grown-wing-tip": {
+     "deg": 0
+    },
+    "grown-head": {
+     "dx": -4
+    }
+   },
+   "ideas": {
+    "idle": "It holds its pose, breathes, looks slowly from one side to the other to see who's watching, opens its crown, and rocks its roll.",
+    "working": "It preens: the head goes down to its back and up again, the wing strokes, the spiral of the roll rocks steadily, a bit in, a bit out.",
+    "needs-you": "It holds its wing high, like a star that greets its crowd, and waits with a calm face. The toes tap.",
+    "celebrating": "It crouches, jumps, the wing goes up, the crown opens wide, the roll hops. eyes-glad and mouth-open are on during the jump.",
+    "sleeping": "It has sat down on its legs, the head lies on its back, on the carpet, the crown hangs. Slow, deep breath.",
+    "stuck": "It has fallen over and lies flat. Its eyes stay OPEN and dazed: the lids go up, the pupils drift slowly and not together with the head. The crest hangs, one wing twitches weakly. It's a diva, so it lies there like after a stage death. Never eyes-closed: no blink at all, the lids stay up all the time.",
+    "talking": "It speaks grandly: the beak opens a few times, the head moves in slow curves, the crown opens at the important word."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "grown-neck-bend": {
+      "deg": -20
+     },
+     "grown-head": {
+      "deg": -30
+     },
+     "grown-crest": {
+      "deg": -25
+     },
+     "grown-wing": {
+      "deg": -45
+     },
+     "grown-wing-tip": {
+      "deg": -10
+     },
+     "grown-train": {
+      "sx": 0.5,
+      "dx": 75
+     },
+     "grown-roll-hold": {
+      "dx": 105
+     },
+     "grown-lids": {
+      "dy": -9
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy one that stands low on two broad gold feet, looks left and down at you. Its breast hangs in three tiers with gold hems, like a gown. Its back is a wide staircase of white plumage that goes down to the right, with the red carpet rolled out over it. The big folded wing lies on its side.",
+   "box": [
+    640,
+    -70,
+    590,
+    545
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-main": {
+     "what": "Breathing and settling, for everything above the feet. sy below 1 sinks down.",
+     "ids": [
+      "last-body-hold",
+      "last-chest-hold",
+      "last-neck-hold",
+      "last-wing-hold"
+     ],
+     "at": [
+      930,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.975,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.94,
+      "sx": 1.015
+     }
+    },
+    "last-body": {
+     "what": "The staircase with the carpet. sx above 1 stretches it out, sy below 1 sags. A slow ripple.",
+     "at": [
+      850,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.01
+      ],
+      "sy": [
+       0.98,
+       1.02
+      ]
+     }
+    },
+    "last-chest": {
+     "what": "The heavy breast in its gown. sx, sy: a deep, proud breath.",
+     "at": [
+      830,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sx": 1.02
+     }
+    },
+    "last-neck-bend": {
+     "what": "Neck, collar and head. deg<0 bows to the left, deg>0 leans back proudly. dx sways.",
+     "at": [
+      830,
+      262
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 10
+     }
+    },
+    "last-neck": {
+     "what": "The length of the neck. sy above 1 stretches it: very haughty. Below 1 pulls the head in.",
+     "at": [
+      830,
+      290
+     ],
+     "range": {
+      "sy": [
+       0.93,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.66
+     }
+    },
+    "last-head-hold": {
+     "follows": {
+      "joint": "last-neck",
+      "dy": {
+       "sy": -120
+      }
+     },
+     "at": [
+      806,
+      168
+     ]
+    },
+    "last-head": {
+     "what": "The head with the crown, looks left. deg>0 lifts the beak: nose up. deg<0 lowers it.",
+     "at": [
+      806,
+      164
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -4,
+       8
+      ],
+      "dx": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 26,
+      "dx": -8
+     }
+    },
+    "last-crest": {
+     "what": "The crown of five stalks. deg swings after the head, sy stretches it.",
+     "at": [
+      802,
+      84
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sy": [
+       0.85,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "sy": 0.82
+     }
+    },
+    "last-crest-left": {
+     "what": "The two left stalks. deg<0 opens the crown, deg>0 shuts it.",
+     "at": [
+      786,
+      86
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-crest-right": {
+     "what": "The two right stalks. deg>0 opens the crown, deg<0 shuts it.",
+     "at": [
+      822,
+      86
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-brows": {
+     "what": "Both white brows. dy<0 surprised, dy>0 cross.",
+     "at": [
+      795,
+      110
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The upper lids. dy<0 opens the eyes wide, dy>0 is even more bored.",
+     "at": [
+      785,
+      122
+     ],
+     "range": {
+      "dy": [
+       -8,
+       2
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      780,
+      128
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       3
+      ],
+      "dy": [
+       -2.5,
+       2
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The big wing on its side, points right and down. deg<0 lifts it.",
+     "at": [
+      908,
+      268
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-wing-tip": {
+     "what": "The long feathers of the wing. deg<0 opens them.",
+     "at": [
+      915,
+      285
+     ],
+     "range": {
+      "deg": [
+       -10,
+       7
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The left foot. deg>0 lifts the toes, dy<0 lifts it a bit.",
+     "at": [
+      790,
+      444
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       0,
+       6
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The right foot. deg>0 lifts the toes, dy<0 lifts it a bit.",
+     "at": [
+      896,
+      444
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       0,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the beak wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -112,
+     "dx": 8,
+     "dy": -26,
+     "sx": 1.12,
+     "sy": 1.12
+    },
+    "last-neck-bend": {
+     "deg": -2,
+     "dx": -4
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a monument, breathes deeply, looks down at you, shuts and opens its crown, and settles its gown.",
+    "working": "It conducts: the wing moves up and down in slow beats, the head nods along, the crown opens and shuts.",
+    "needs-you": "It holds its huge wing up high, like a queen that greets her people, and waits with a calm face.",
+    "celebrating": "It sinks, heaves itself up in a heavy jump, the wing goes up, the crown opens wide, the gown swings after it. eyes-glad and mouth-open are on during the jump.",
+    "sleeping": "It has sunk down over its feet, the head rests on its breast, the crown hangs open to the sides. Very slow, deep breath.",
+    "stuck": "It has fallen over and lies flat. Its eyes stay OPEN and dazed: the lids go up, the pupils drift slowly and not together with the head. The crest hangs, one wing twitches weakly. It's a diva, so it lies there like after a stage death. Never eyes-closed: no blink at all, the lids stay up all the time.",
+    "talking": "It speaks like on a stage: the beak opens a few times, the head sweeps, the wing underlines a word."
+   },
+   "fallen": {
+    "turn": -186,
+    "pose": {
+     "last-main": {
+      "sy": 0.94
+     },
+     "last-neck-bend": {
+      "deg": -42
+     },
+     "last-head": {
+      "deg": -44
+     },
+     "last-crest": {
+      "deg": -50
+     },
+     "last-crest-left": {
+      "deg": -30
+     },
+     "last-crest-right": {
+      "deg": 16
+     },
+     "last-wing": {
+      "deg": -12
+     },
+     "last-wing-tip": {
+      "deg": -14
+     },
+     "last-lids": {
+      "dy": -9
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,52 @@
+none|hi|Hi! What would you like to work on?
+none|ok|Great. Let me know if you need anything else.
+none|thanks!! you're the best|Happy to help!
+none|thx|You're welcome. The export works now, so you can go on with the next page whenever you like.
+none|continue|I'm not sure what to continue with. What should I work on next?
+none|how are you today|I'm doing well, thank you! What are we building?
+none|why is the build so slow|I'd need to see your configuration first. Which build tool do you use, and how long does it take?
+none|can you fix the thing from yesterday|I don't have yesterday's conversation. Which file or which error do you mean?
+none|wait stop|(The user stopped the agent.)
+none|good night, see you tomorrow|Good night! Everything is saved, and all tests passed.
+none|hmm|Is something unclear? I can explain it in another way.
+none|sounds good, but not today. i need to go|Sure, we can pick it up whenever you're back.
+none|test|I'm here. What can I do for you?
+none|lol that error message is hilarious|Ha, it really is. "Something went wrong, probably." At least it's honest.
+none|fix the login tests|(It stopped with an error.)
+none|can you look into the memory leak in the worker|I'll start with the heap snapshots. Should I run it here or in staging?
+none|perfect, that's exactly what i wanted|Glad it works for you! The menu now closes with Escape, as you asked.
+none|merry christmas btw|Merry Christmas! I hope you get some time away from the screen.
+none|ugh what a day. standup took 50 minutes, then the coffee machine broke, then sales wanted another demo and i had to pretend i know what the thing does. anyway where were we|That sounds exhausting. We were about to start with the export. Shall I go ahead?
+none|which model are you|I'm Claude, made by Anthropic. I run in your terminal.
+none|find out why the nightly job fails|I couldn't reach the server, so I have no logs yet. Can you give me access, or paste the last 50 lines?
+none|yes|Good. Before I start: should old orders keep their number, or get a new one?
+git-and-version-control|ok|Merged the branch into main, and deleted it here and on origin.
+porting-and-migrations|continue|The other eleven endpoints are ported from Express to Go too. They give the same answers as the old ones.
+releases-and-deployments|yes|Version 2.8 is live in both regions. Health checks are green.
+testing|go on|Done.|Read: src/cart.ts => worked ;; Write: test/cart.test.ts => worked ;; Bash: npm test -- cart => worked: 11 passed
+architecture-and-technical-planning|ok lets do option 2|Then it's Postgres with one queue, and no second service. I wrote the decision and the reasons down in docs/decisions/004.md.
+bugs|ok so this is weird. it worked on friday, i swear. TypeError: Cannot read properties of undefined (reading 'id') at renderRow (table.tsx:88) at Array.map at Table (table.tsx:41) at renderWithHooks at mountIndeterminateComponent. and only when i switch the tab fast?? i already cleared the cache, restarted, reinstalled everything, my colleague doesn't have it, idk|A row was rendered before its data had arrived, because switching the tab cancels the request. The table now waits for the data. I switched 200 times in a test, without an error.
+web-frontends/ui-and-visual-design/bugs|ok a few things. header is cut off on small phones, also the footer year is wrong, oh and the cards should be two next to each other on tablets. and can the button be a bit bigger. sorry for the mess|All four are done: the header wraps, the footer takes the current year, the cards are in two columns from 700 pixels, and the button is 44 pixels high.
+databases|no thats wrong, i said the OTHER table|Sorry. I took the index off orders and added it to invoices. The query takes 6 ms now.
+code-review|does this look right to you?|Mostly. But the lock in line 40 isn't released when the upload fails, and I'd rename the second parameter.
+understanding-code/bugs|hm why|Because getUser() in cache.ts keeps the old object for five minutes. The page reads from there, and not from the database.
+product/project-management|let's not do the redesign, we keep the old one|Understood. I moved it off the roadmap, and noted that search and speed matter more to customers this quarter.
+bugs/web-frontends|thanks! one more thing, the total is still in dollars in the email|Fixed. The email used its own format function. It takes the currency of the order now.
+none|okay|Okay! The three open points from before are still the tests, the readme and the release.
+none|nice work today, seriously|Thank you! We got a lot done: the import works, and the tests are green.
+none|can you deploy this|I don't have permission to deploy. You can run the release job yourself, or give me access.
+none|what can you do|I can read and change code, run commands, look things up and write texts. What do you need?
+none|no|Alright, I'll leave it as it is.
+none|make the thing better|Which thing do you mean? The page, the import, or the texts?
+none|sorry i was in a meeting. where did we stop|We had finished the filter. Next would be the export. Shall I start?
+none|run the tests|I can't run them: the test database isn't reachable from here.
+none|danke dir, bis morgen!|Gerne! Bis morgen.
+none|asdfgh|That looks like a typo. What would you like to do?
+none|actually forget it|No problem, I haven't changed anything.
+bugs/web-frontends|mach den fehler im kalender weg, der zeigt sonntag als ersten tag|Behoben. Die Woche beginnt jetzt am Montag, auch in der Monatsansicht.
+understanding-code|is this file even used|Yes, by the nightly export. It's imported in jobs/export.ts, and nowhere else.
+data-analysis-and-charts|how many people came back last week|412 of 1,630, so about 25 percent. The week before, it was 22 percent.
+git-and-version-control|commit|Committed as "Add currency to invoices".
+testing|run the tests|All 212 tests pass.
+research-and-learning|quick q, is uuid v7 sortable|Yes. It starts with a timestamp, so newer ones come later. v4 is random.
+architecture-and-technical-planning|yes, that plan is fine. write it down but don't build it yet|I wrote the plan down in docs/plan.md: first the queue, then the worker, then the old code goes away.

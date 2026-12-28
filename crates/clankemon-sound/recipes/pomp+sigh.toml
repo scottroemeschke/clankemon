@@ -1,0 +1,44 @@
+# An echidna holds its breath with three small sniffs, lets it all out in one huge airy sigh, and its basalt ticks as it cools
+length = 0.85
+
+[[voice]]
+wave = "pulse"
+duty = 0.5
+at = [0.33, 0.82]
+pitch = [[0, 233], [0.12, 294], [1, 98]]
+vol = [[0, 0], [0.12, 1], [0.6, 0.5], [1, 0]]
+
+[[voice]]
+wave = "noise"
+at = [0.33, 0.85]
+pitch = 11000
+filter = "band"
+cut = [[0, 1700], [1, 420]]
+q = 1
+vol = [[0, 0], [0.1, 1], [0.5, 0.7], [1, 0]]
+gain = 0.9
+
+[[voice]]
+wave = "noise"
+line = "9000 - 10000 - 11000 -*11"
+filter = "band"
+cut = [[0, 1100], [0.3, 1900]]
+q = 3
+vol = [[0, 0.2], [0.6, 1], [1, 0]]
+gain = 0.7
+
+[[voice]]
+wave = "noise"
+notes = [[0, 0], [0.8, 9000], [0.86, 0], [0.88, 9000], [0.94, 0], [0.97, 9000]]
+filter = "band"
+cut = 2400
+q = 7
+vol = [[0, 1], [0.35, 0]]
+gain = 0.7
+
+[[voice]]
+wave = "tri"
+at = [0.06, 0.32]
+pitch = [[0, 494], [1, 587]]
+vol = [[0, 0], [0.9, 1], [1, 0]]
+gain = 0.3

@@ -1,0 +1,1526 @@
+{
+ "about": "A coyote of gray smoke, with an outlaw's bandana of white silk with violet lining, which is also a magician's hanky. Yellow eyes and claws. Completely deadpan: it moves little and late, then very quickly, and pretends that nothing happened.",
+ "forms": {
+  "baby": {
+   "about": "A pup that is mostly head and ears. It sits under a silk hanky that is far too big, with only the tips of its feet out. It looks at you with wide eyes and means it.",
+   "box": [
+    -20,
+    150,
+    370,
+    325
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole pup, fixed at the ground. dy<0 hops.",
+     "at": [
+      155,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The small body under the hanky, for breathing.",
+     "at": [
+      155,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "baby-robe": {
+     "what": "The hanky that hangs to the floor. It swishes: sx>1 spreads the hem.",
+     "at": [
+      155,
+      378
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.06
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sx": 1.08,
+      "sy": 0.98
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the hanky over its mouth. deg tilts it, dy>0 sinks into the silk.",
+     "at": [
+      155,
+      395
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -7,
+       9
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": -5
+     }
+    },
+    "baby-tail": {
+     "what": "The curl of smoke behind it. It wags.",
+     "at": [
+      212,
+      412
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-arm": {
+     "what": "The left front paw, hidden behind the hanky. It only comes out when it needs you.",
+     "at": [
+      100,
+      396
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-paw": {
+     "what": "The paw itself. It waves when it is up.",
+     "at": [
+      98,
+      412
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-foot-l": {
+     "what": "The left foot. It taps.",
+     "at": [
+      120,
+      444
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "baby-foot-r": {
+     "what": "The right foot. It taps.",
+     "at": [
+      182,
+      444
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "baby-nose": {
+     "what": "The nose. It twitches.",
+     "at": [
+      122,
+      360
+     ],
+     "range": {
+      "dy": [
+       -3,
+       2
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ],
+     "at": [
+      142,
+      328
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-brow": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      145,
+      292
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-ear-l": {
+     "what": "The left ear. deg<0 lets it sink outward.",
+     "at": [
+      112,
+      304
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -32
+     }
+    },
+    "baby-ear-r": {
+     "what": "The right ear. deg>0 lets it sink outward.",
+     "at": [
+      206,
+      306
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "baby-knot": {
+     "what": "The knot of the hanky with its two silk corners. It flaps after each movement.",
+     "at": [
+      234,
+      352
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-look",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh: the hanky slips down and you see the mouth. For celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": 140,
+     "dx": -24,
+     "dy": -12,
+     "sy": 1.9
+    },
+    "baby-paw": {
+     "sy": 0.8
+    },
+    "baby-head": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "celebrating": "It crouches, then jumps high with everything, ears up, the corners of the knot fly. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s. After it, at once completely deadpan again.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there like a dropped puppet, the pupils drift, now and then a paw kicks and an ear drops. At most one very short blink.",
+    "talking": "The head nods a little, mouth-open goes on and off a few times.",
+    "idle": "It squints at something, gives up, wags its curl of smoke. The hanky swishes.",
+    "needs-you": "One small paw is up next to its ear and waves, eyes wide, mouth shut.",
+    "sleeping": "The head has sunk into the silk, the ears hang to both sides. Slow breath."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "baby-all": {
+      "sx": 0.94
+     },
+     "baby-head": {
+      "deg": 10
+     },
+     "baby-tail": {
+      "deg": -75
+     },
+     "baby-arm": {
+      "deg": 140
+     },
+     "baby-paw": {
+      "deg": -45
+     },
+     "baby-ear-r": {
+      "deg": 20
+     },
+     "baby-ear-l": {
+      "deg": -10
+     },
+     "baby-foot-l": {
+      "deg": -25
+     },
+     "baby-foot-r": {
+      "deg": 18
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on its hind legs, bow-legged, facing left, with both hands hovering at its hips like somebody at high noon. A silk hanky sits over its mouth, under its nose. Behind it a tail of smoke.",
+   "box": [
+    285,
+    -110,
+    455,
+    590
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps.",
+     "at": [
+      476,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 bends the knees, deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      476,
+      370
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "grown-body": {
+     "what": "The torso, for breathing.",
+     "at": [
+      476,
+      366
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-bib": {
+     "what": "The corner of the hanky that hangs on its chest. It flaps.",
+     "at": [
+      470,
+      240
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and hanky. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      490,
+      240
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -17,
+      "dy": 30
+     }
+    },
+    "grown-nose": {
+     "what": "The nose. It twitches.",
+     "at": [
+      352,
+      190
+     ],
+     "range": {
+      "dy": [
+       -3,
+       2
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail of smoke, fixed at the rump. It sways.",
+     "at": [
+      520,
+      370
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.78
+     }
+    },
+    "grown-arm-l": {
+     "what": "The left arm from the shoulder. deg>0 swings it outward and up.",
+     "at": [
+      430,
+      250
+     ],
+     "range": {
+      "deg": [
+       -8,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-forearm-l": {
+     "what": "The left forearm with the hand.",
+     "at": [
+      370,
+      290
+     ],
+     "range": {
+      "deg": [
+       -22,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-hand-l": {
+     "what": "The left hand with its three bright claws. It trembles, ready to draw.",
+     "at": [
+      374,
+      318
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "grown-arm-r": {
+     "what": "The right arm from the shoulder. deg<0 swings it outward and up.",
+     "at": [
+      540,
+      250
+     ],
+     "range": {
+      "deg": [
+       -26,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-forearm-r": {
+     "what": "The right forearm with the hand.",
+     "at": [
+      596,
+      290
+     ],
+     "range": {
+      "deg": [
+       -30,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-hand-r": {
+     "what": "The right hand with its three bright claws. It waves when it is up.",
+     "at": [
+      591,
+      318
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "grown-hold-l": {
+     "at": [
+      402,
+      445
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0095
+      }
+     }
+    },
+    "grown-keep-l": {
+     "at": [
+      402,
+      445
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.019
+      }
+     }
+    },
+    "grown-leg-l": {
+     "what": "The left leg.",
+     "at": [
+      402,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot-l": {
+     "what": "Its foot. It taps.",
+     "at": [
+      402,
+      424
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-hold-r": {
+     "at": [
+      550,
+      445
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0095
+      }
+     }
+    },
+    "grown-keep-r": {
+     "at": [
+      550,
+      445
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.019
+      }
+     }
+    },
+    "grown-leg-r": {
+     "what": "The right leg.",
+     "at": [
+      550,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot-r": {
+     "what": "Its foot. It taps.",
+     "at": [
+      550,
+      424
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ],
+     "at": [
+      455,
+      164
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-brow": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      455,
+      130
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-ear-l": {
+     "what": "The left ear. deg<0 lets it sink outward.",
+     "at": [
+      446,
+      132
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -32
+     }
+    },
+    "grown-ear-r": {
+     "what": "The right ear. deg>0 lets it sink outward.",
+     "at": [
+      514,
+      132
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-knot": {
+     "what": "The knot of the hanky with its two silk corners. It flaps after each movement.",
+     "at": [
+      556,
+      190
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-lids": {
+     "what": "Both upper lids, always a bit down: its squint. dy<0 opens the eyes wide, dy>0 squints more.",
+     "ids": [
+      "grown-lid-a",
+      "grown-lid-b"
+     ],
+     "at": [
+      455,
+      164
+     ],
+     "range": {
+      "dy": [
+       -14,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-look",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh: the hanky slips down and you see the mouth. For celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-r": {
+     "deg": -70,
+     "dx": 26,
+     "dy": -4
+    },
+    "grown-forearm-r": {
+     "deg": -100
+    },
+    "grown-hand-r": {
+     "deg": -4,
+     "sy": 1.1
+    },
+    "grown-head": {
+     "deg": -3,
+     "dx": -8
+    },
+    "grown-brow": {
+     "dy": -5
+    },
+    "grown-lids": {
+     "dy": -7
+    }
+   },
+   "ideas": {
+    "celebrating": "It crouches, then jumps high with everything, ears up, the corners of the knot fly. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s. After it, at once completely deadpan again.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there like a dropped puppet, the pupils drift, now and then a paw kicks and an ear drops. At most one very short blink.",
+    "talking": "The head nods a little, mouth-open goes on and off a few times.",
+    "idle": "It stands perfectly still like at high noon, only the eyes move, and the claws twitch. The smoke behind it drifts.",
+    "working": "It leans forward, the hands work quickly one after the other at its hips, the eyes follow. Now and then the nose twitches.",
+    "needs-you": "One hand is up high next to its head and waves slowly, calm eyes, mouth shut.",
+    "sleeping": "It has sunk down into its knees, chin on its chest, arms hanging, ears hanging. The hanky moves with its breath."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "grown-hip": {
+      "deg": 6
+     },
+     "grown-tail": {
+      "deg": -75
+     },
+     "grown-arm-l": {
+      "deg": -8
+     },
+     "grown-foot-l": {
+      "deg": -45
+     },
+     "grown-ear-l": {
+      "deg": -75
+     },
+     "grown-head": {
+      "deg": 12
+     },
+     "grown-ear-r": {
+      "deg": 75
+     },
+     "grown-lids": {
+      "dy": -16
+     },
+     "grown-brow": {
+      "dy": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge coyote on four thick legs, seen from the front, turned a bit to the left. A silk poncho hangs from its face down over its chest. A mountain of smoke lies on its shoulders and streams up to the back. White bushy brows. Very heavy, very calm.",
+   "box": [
+    610,
+    -110,
+    610,
+    590
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, the legs get shorter.",
+     "ids": [
+      "last-tail-hold",
+      "last-hold-a",
+      "last-hold-b",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      380
+     ],
+     "range": {
+      "dy": [
+       -3,
+       26
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 50
+     }
+    },
+    "last-body": {
+     "what": "The body behind the poncho, for breathing.",
+     "at": [
+      940,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.75
+     }
+    },
+    "last-mane": {
+     "what": "The mountain of smoke on its shoulders. It breathes and leans.",
+     "at": [
+      930,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "last-poncho": {
+     "what": "The silk poncho. It swishes.",
+     "at": [
+      900,
+      230
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.82,
+      "sx": 1.03
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and hanky. dy>0 lowers it. deg tilts it.",
+     "at": [
+      880,
+      260
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -7,
+       14
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 52,
+      "deg": -5
+     }
+    },
+    "last-nose": {
+     "what": "The nose. It twitches.",
+     "at": [
+      848,
+      216
+     ],
+     "range": {
+      "dy": [
+       -3,
+       2
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail of smoke at the back. It sways.",
+     "at": [
+      1075,
+      350
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": 6,
+      "sy": 0.8
+     }
+    },
+    "last-hold-fl": {
+     "at": [
+      788,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     }
+    },
+    "last-keep-fl": {
+     "at": [
+      788,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0155
+      }
+     }
+    },
+    "last-leg-fl": {
+     "what": "The left front leg.",
+     "at": [
+      788,
+      300
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-fl": {
+     "what": "Its foot. It taps.",
+     "at": [
+      788,
+      404
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-hold-fr": {
+     "at": [
+      1022,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     }
+    },
+    "last-keep-fr": {
+     "at": [
+      1022,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0155
+      }
+     }
+    },
+    "last-leg-fr": {
+     "what": "The right front leg.",
+     "at": [
+      1022,
+      300
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-fr": {
+     "what": "Its foot. It taps.",
+     "at": [
+      1022,
+      404
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-hold-bl": {
+     "at": [
+      950,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     }
+    },
+    "last-keep-bl": {
+     "at": [
+      950,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0155
+      }
+     }
+    },
+    "last-leg-bl": {
+     "what": "The far hind leg.",
+     "at": [
+      950,
+      320
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-bl": {
+     "what": "Its foot. It taps.",
+     "at": [
+      950,
+      410
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-hold-br": {
+     "at": [
+      1100,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     }
+    },
+    "last-keep-br": {
+     "at": [
+      1100,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0155
+      }
+     }
+    },
+    "last-leg-br": {
+     "what": "The near hind leg.",
+     "at": [
+      1100,
+      310
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-br": {
+     "what": "Its foot. It taps.",
+     "at": [
+      1100,
+      410
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ],
+     "at": [
+      864,
+      176
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-brow": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      866,
+      146
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-ear-l": {
+     "what": "The left ear. deg<0 lets it sink outward.",
+     "at": [
+      822,
+      146
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -32
+     }
+    },
+    "last-ear-r": {
+     "what": "The right ear. deg>0 lets it sink outward.",
+     "at": [
+      938,
+      146
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "last-knot": {
+     "what": "The knot of the hanky with its two silk corners. It flaps after each movement.",
+     "at": [
+      996,
+      218
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-lids": {
+     "what": "Both upper lids, always a bit down: its squint. dy<0 opens the eyes wide, dy>0 squints more.",
+     "ids": [
+      "last-lid-a",
+      "last-lid-b"
+     ],
+     "at": [
+      864,
+      176
+     ],
+     "range": {
+      "dy": [
+       -14,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-look",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh: the hanky slips down and you see the mouth. For celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-fl": {
+     "deg": 146,
+     "dx": -36,
+     "dy": -6
+    },
+    "last-foot-fl": {
+     "deg": 20,
+     "sx": 0.85,
+     "sy": 1.35
+    },
+    "last-head": {
+     "deg": 4,
+     "dx": 8
+    },
+    "last-brow": {
+     "dy": -5
+    },
+    "last-lids": {
+     "dy": -7
+    }
+   },
+   "ideas": {
+    "celebrating": "It crouches, then jumps high with everything, ears up, the corners of the knot fly. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s. After it, at once completely deadpan again.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there like a dropped puppet, the pupils drift, now and then a paw kicks and an ear drops. At most one very short blink.",
+    "talking": "The head nods a little, mouth-open goes on and off a few times.",
+    "idle": "It hardly moves. The smoke breathes, one brow goes up, the poncho swishes, the claws tap once.",
+    "working": "It leans to the left and right, the eyes read along, the front feet tap one after the other, the smoke puffs.",
+    "needs-you": "One heavy front paw is up next to its head and waves slowly, calm eyes, mouth shut.",
+    "sleeping": "It has sunk down onto its belly, the head deep in the silk, ears to both sides. The smoke lifts and sinks with its breath."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "last-all": {
+      "sx": 0.88
+     },
+     "last-hip": {
+      "deg": -3
+     },
+     "last-mane": {
+      "deg": 3,
+      "sx": 0.94
+     },
+     "last-tail": {
+      "deg": -75
+     },
+     "last-foot-fl": {
+      "deg": 30
+     },
+     "last-leg-fl": {
+      "deg": 14
+     },
+     "last-foot-fr": {
+      "deg": -14
+     },
+     "last-head": {
+      "deg": 10
+     },
+     "last-ear-l": {
+      "deg": -30
+     },
+     "last-lids": {
+      "dy": -16
+     },
+     "last-brow": {
+      "dy": -6
+     }
+    }
+   }
+  }
+ }
+}

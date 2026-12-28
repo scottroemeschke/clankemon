@@ -1,0 +1,1203 @@
+{
+ "about": "A Cryolophosaurus: a glossy chili red dinosaur on two legs, hot under its skin, with a quiff of solid ice on its head that keeps it cool. It tries hard to look cool, like a rock and roll singer, but its wavy mouth gives it away. The skin is soft and warm, the ice is stiff and heavy.",
+ "forms": {
+  "baby": {
+   "about": "Lies flat on its belly to cool down, chin on the floor, front paws left and right of the chin, a hind leg stretched out. One wet curl of ice rolls forward over its forehead and drips. It looks to the left at the viewer.",
+   "box": [
+    -60,
+    120,
+    430,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, flat on its belly. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      154,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body behind the head, for breathing.",
+     "at": [
+      189,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head, with its chin on the floor. dy<0 lifts it. deg>0 lifts the nose.",
+     "at": [
+      180,
+      441
+     ],
+     "range": {
+      "deg": [
+       -2,
+       9
+      ],
+      "dy": [
+       -16,
+       2
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 2,
+      "sy": 0.95
+     }
+    },
+    "baby-quiff": {
+     "what": "The one soft, wet curl of ice and three small icicles at its root. deg<0 slides forward to the left, deg>0 flips back. sy<1 melts.",
+     "at": [
+      139,
+      329
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.84,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "sy": 0.88
+     }
+    },
+    "baby-lock": {
+     "what": "The one wet curl of ice that rolls forward over its forehead, inside the quiff, rooted at its right end. deg<0 dips it down toward the eyes, deg>0 lifts it.",
+     "at": [
+      168,
+      336
+     ],
+     "range": {
+      "deg": [
+       -5,
+       9
+      ]
+     }
+    },
+    "baby-drop": {
+     "what": "The drop at the lowest point of the curl. sy>1 grows, dy>0 slides down a little.",
+     "at": [
+      71,
+      325
+     ],
+     "range": {
+      "dy": [
+       -1,
+       5
+      ],
+      "sx": [
+       0.8,
+       1.15
+      ],
+      "sy": [
+       0.7,
+       1.5
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide, dy>0 makes them sleepy and cool.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      120,
+      355
+     ],
+     "range": {
+      "dy": [
+       -6,
+       14
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up at its own quiff.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      120,
+      355
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The near front paw. dy<0 lifts it, deg taps.",
+     "at": [
+      213,
+      441
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far front paw, left of the chin. deg>0 lifts the paw.",
+     "at": [
+      156,
+      427
+     ],
+     "range": {
+      "deg": [
+       -1,
+       9
+      ]
+     }
+    },
+    "baby-leg": {
+     "what": "The near hind leg, stretched out to the side.",
+     "at": [
+      249,
+      432
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-foot": {
+     "what": "The hind foot. dx<0 pushes.",
+     "at": [
+      266,
+      441
+     ],
+     "range": {
+      "dx": [
+       -5,
+       4
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail that stands up at the right. deg>0 lowers it to the right.",
+     "at": [
+      240,
+      389
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 58,
+     "dx": -52,
+     "dy": 10
+    },
+    "baby-head": {
+     "dy": -6,
+     "deg": 2
+    },
+    "baby-lids": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It looks up at its own lock of ice (pupils up). The drop grows and wobbles, the lock slides forward, and with a quick flick of the head it throws the lock back in place and looks cool again.",
+    "working": "Taps with the near paw in a fast rhythm, the tail wags, the lock bobs, the drop trembles.",
+    "needs-you": "One paw stays high up next to its head, the eyes wide open.",
+    "celebrating": "It hops flat like a pancake that's tossed, tail and lock fly up. eyes-glad and mouth-open are on from 0.1 s to 1.4 s, during the whole jump.",
+    "sleeping": "Flat on its belly, eyes closed, tail down, slow breath. The lock melts a little lower with each breath.",
+    "stuck": "It has rolled on its back. Its eyes stay OPEN and dazed."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "baby-head": {
+      "deg": -4
+     },
+     "baby-quiff": {
+      "sy": 0.62,
+      "deg": -6
+     },
+     "baby-tail": {
+      "deg": 40
+     },
+     "baby-lids": {
+      "dy": -5
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on two legs like on a stage: the near leg straight, the far knee turned in. Small arms with two claws each. A tall, tidy quiff of clear ice on its head: one big wave that rolls forward and sweeps back, with a curl at the front. Icicles for a sideburn on its cheek. It looks to the left with lids that try to be cool. The tail bends up at the right.",
+   "box": [
+    270,
+    -110,
+    540,
+    580
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      552,
+      449
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), dx swings the hips.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-arm-hold",
+      "grown-arm-far-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      568,
+      374
+     ],
+     "range": {
+      "dy": [
+       -2,
+       10
+      ],
+      "deg": [
+       -7,
+       6
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "dx": 16,
+      "deg": -50
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      544,
+      382
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the quiff. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      521,
+      263
+     ],
+     "range": {
+      "deg": [
+       -10,
+       11
+      ],
+      "dx": [
+       -6,
+       5
+      ],
+      "dy": [
+       -6,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 48,
+      "dx": -52,
+      "dy": 46
+     }
+    },
+    "grown-quiff": {
+     "what": "The quiff of ice. deg<0 tips it forward, deg>0 throws it back. It's stiff and heavy, so it follows the head a bit later.",
+     "at": [
+      513,
+      184
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "grown-lock": {
+     "what": "The curl over its forehead, inside the quiff. deg swings it.",
+     "at": [
+      462,
+      177
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide, dy>0 makes them sleepy and cool.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      477,
+      208
+     ],
+     "range": {
+      "dy": [
+       -9,
+       9
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up at its own quiff.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      477,
+      208
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The thick tail that bends up at the right. deg>0 lowers it to the right.",
+     "at": [
+      576,
+      350
+     ],
+     "range": {
+      "deg": [
+       -10,
+       13
+      ]
+     },
+     "sleep": {
+      "deg": 96
+     }
+    },
+    "grown-arm": {
+     "what": "The near upper arm. deg>0 swings the elbow forward (left).",
+     "at": [
+      568,
+      296
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 75,
+      "dx": -10,
+      "dy": -14
+     }
+    },
+    "grown-hand": {
+     "what": "The near forearm with two claws. deg>0 lifts the hand. Snaps its claws to the beat.",
+     "at": [
+      562,
+      326
+     ],
+     "range": {
+      "deg": [
+       -16,
+       32
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far upper arm, left of the belly. deg>0 lifts it to the left.",
+     "at": [
+      505,
+      300
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "grown-hand-far": {
+     "what": "The far forearm. deg>0 lifts the hand.",
+     "at": [
+      466,
+      319
+     ],
+     "range": {
+      "deg": [
+       -15,
+       40
+      ]
+     }
+    },
+    "grown-thigh": {
+     "what": "The near thigh.",
+     "at": [
+      587,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot": {
+     "what": "The near foot. deg>0 taps with the toes to the beat.",
+     "at": [
+      601,
+      445
+     ],
+     "range": {
+      "deg": [
+       0,
+       11
+      ]
+     }
+    },
+    "grown-thigh-far": {
+     "what": "The far thigh, with the knee turned in. dx>0 turns the knee in more.",
+     "at": [
+      505,
+      353
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-shin-far": {
+     "what": "The far shin, goes with the thigh.",
+     "at": [
+      505,
+      432
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The far foot. deg>0 taps with the toes.",
+     "at": [
+      500,
+      442
+     ],
+     "range": {
+      "deg": [
+       -1,
+       12
+      ]
+     }
+    },
+    "grown-thigh-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "dx": 0.6
+     },
+     "at": [
+      587,
+      350
+     ]
+    },
+    "grown-thigh-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "dx": 0.6
+     },
+     "at": [
+      505,
+      353
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-shut-hold"
+     ]
+    },
+    "legs-in": {
+     "what": "folded legs, only while it sleeps",
+     "show": [
+      "grown-rest"
+     ],
+     "hide": [
+      "grown-stand-1",
+      "grown-stand-2"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-in"
+   ],
+   "raise": {
+    "grown-arm-far": {
+     "deg": 24,
+     "dx": -44,
+     "dy": -6,
+     "sx": 1.25
+    },
+    "grown-hand-far": {
+     "deg": 124,
+     "dx": -6,
+     "sy": 2.1,
+     "sx": 1.1
+    },
+    "grown-head": {
+     "dx": 10,
+     "deg": 3
+    },
+    "grown-lids": {
+     "dy": -8
+    }
+   },
+   "ideas": {
+    "idle": "It taps the beat with a foot and swings its hips (dx), as cool as it can. Then it gets hot: the mouth trembles, the body puffs up. It throws the quiff back once, the lids go down, and it's cool again.",
+    "working": "Both small hands move fast in front of the belly like on a guitar, the near foot taps, the head nods, the knee turns in and out.",
+    "needs-you": "One arm stays high up next to its head, the lids go up, it looks at the viewer.",
+    "celebrating": "It jumps, swings the hips and throws the quiff back. eyes-glad and mouth-open are on from 0.1 s to 1.4 s, during the whole jump.",
+    "sleeping": "Lies on its folded legs, chin on the floor, tail flat behind it. Slow breath.",
+    "stuck": "It has fallen over, legs in the air. Its eyes stay OPEN and dazed."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "grown-hip": {
+      "deg": -4
+     },
+     "grown-head": {
+      "deg": -8
+     },
+     "grown-quiff": {
+      "deg": -6,
+      "sy": 0.8,
+      "sx": 0.8
+     },
+     "grown-tail": {
+      "deg": 112
+     },
+     "grown-arm-far": {
+      "deg": 25
+     },
+     "grown-hand-far": {
+      "deg": 70
+     },
+     "grown-arm": {
+      "deg": 30
+     },
+     "grown-hand": {
+      "deg": 40
+     },
+     "grown-lids": {
+      "dy": -8
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "The King of cool, huge and very heavy, stands on two legs that are wide apart, with a big belly. Small arms. A giant quiff of ice runs over its neck and down its back, and mutton chops of ice grow on its cheek. It looks to the left with cool lids.",
+   "box": [
+    535,
+    -190,
+    790,
+    665
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      920,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg<0 leans forward (left), dx shifts its weight.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-mane-hold",
+      "last-arm-hold",
+      "last-arm-far-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      400
+     ],
+     "range": {
+      "dy": [
+       -2,
+       10
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "last-body": {
+     "what": "The huge belly, for breathing.",
+     "at": [
+      930,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-mane": {
+     "what": "The lower half of the hair of ice, over its back. The quiff flows into it. deg>0 lifts it a little. Heavy and slow.",
+     "at": [
+      960,
+      190
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 40,
+      "dx": -8,
+      "sy": 0.84
+     }
+    },
+    "last-head": {
+     "what": "The head with the quiff. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      890,
+      260
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -5,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 78,
+      "dx": -14,
+      "deg": -3
+     }
+    },
+    "last-quiff": {
+     "what": "The giant quiff. deg<0 tips it forward, deg>0 throws it back. Heavy, follows the head a bit later.",
+     "at": [
+      880,
+      170
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-lock": {
+     "what": "The curl over its forehead, inside the quiff. deg swings it.",
+     "at": [
+      806,
+      164
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide, dy>0 makes them sleepy and cool.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      818,
+      200
+     ],
+     "range": {
+      "dy": [
+       -10,
+       8
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up at its own quiff.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      818,
+      200
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail that bends up at the right. deg>0 lowers it to the right.",
+     "at": [
+      1050,
+      340
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dy": 8
+     }
+    },
+    "last-arm": {
+     "what": "The near upper arm. deg>0 swings the elbow forward (left).",
+     "at": [
+      964,
+      262
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-hand": {
+     "what": "The near forearm with three claws, on its belly. deg>0 lifts the hand.",
+     "at": [
+      944,
+      330
+     ],
+     "range": {
+      "deg": [
+       -12,
+       26
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far upper arm. deg>0 lifts it to the left.",
+     "at": [
+      816,
+      288
+     ],
+     "range": {
+      "deg": [
+       -8,
+       18
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The far forearm. deg>0 lifts the hand.",
+     "at": [
+      752,
+      312
+     ],
+     "range": {
+      "deg": [
+       -14,
+       36
+      ]
+     }
+    },
+    "last-thigh": {
+     "what": "The near thigh.",
+     "at": [
+      1040,
+      320
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot": {
+     "what": "The near foot. deg>0 taps with the toes to the beat.",
+     "at": [
+      1110,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       6
+      ]
+     }
+    },
+    "last-thigh-far": {
+     "what": "The far thigh.",
+     "at": [
+      800,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The far foot. deg>0 taps with the toes.",
+     "at": [
+      820,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       7
+      ]
+     }
+    },
+    "last-thigh-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "dx": 0.6
+     },
+     "at": [
+      1040,
+      320
+     ]
+    },
+    "last-thigh-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "dx": 0.6
+     },
+     "at": [
+      800,
+      340
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 20,
+     "dx": -46,
+     "dy": -4,
+     "sx": 1.2
+    },
+    "last-hand-far": {
+     "deg": 116,
+     "dx": -6,
+     "sy": 2,
+     "sx": 1.1
+    },
+    "last-head": {
+     "dx": 10,
+     "deg": 2
+    },
+    "last-lids": {
+     "dy": -9
+    }
+   },
+   "ideas": {
+    "idle": "It shifts its weight very slowly from one leg to the other, breathes deeply, and looks up at its quiff. One slow toss of the head, and the quiff follows late.",
+    "working": "One foot taps a slow, heavy beat, the near hand strums on its belly, the head nods.",
+    "needs-you": "One arm stays high up next to its head, the lids go up.",
+    "celebrating": "A heavy hop with a swing of the hips. eyes-glad and mouth-open are on from 0.1 s to 1.5 s, during the whole jump.",
+    "sleeping": "It sinks onto its belly, the chin on the floor between the feet, the tail down. Slow, deep breath.",
+    "stuck": "It has fallen on its back. Its eyes stay OPEN and dazed."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "last-hip": {
+      "deg": -4
+     },
+     "last-quiff": {
+      "sy": 0.68,
+      "deg": -4
+     },
+     "last-mane": {
+      "deg": -4,
+      "sy": 0.62
+     },
+     "last-tail": {
+      "deg": 35,
+      "sy": 0.8
+     },
+     "last-lids": {
+      "dy": -9
+     },
+     "last-hand": {
+      "deg": 30
+     },
+     "last-hand-far": {
+      "deg": 30
+     }
+    }
+   }
+  }
+ }
+}

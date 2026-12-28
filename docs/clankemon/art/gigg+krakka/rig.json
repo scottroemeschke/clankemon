@@ -1,0 +1,1100 @@
+{
+ "about": "A sea hare made of sandstone: a big soft slug with a hare's head and ears, that leans on two hands made of volcano glass. It has no legs. Its back is a volcano full of pink laughing gas. It's ticklish and always about to laugh: it trembles with giggles that it holds in, and the gas puffs out in small bursts.",
+ "forms": {
+  "baby": {
+   "about": "It lies on its belly with full cheeks, its big head on two tiny paws, and looks at us. One ear stands up on the left, the other one sticks out to the right.",
+   "box": [
+    -10,
+    140,
+    375,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body and head together, over the paws. dx shifts the weight, deg rocks a little.",
+     "at": [
+      190,
+      440
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "The soft hump of its back, for breathing. It swells before a giggle.",
+     "at": [
+      210,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears. deg<0 tips to the left, dy<0 lifts it. Trembles a little when it holds back a laugh.",
+     "at": [
+      150,
+      404
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -14,
+       4
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 12
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lowers it to the left.",
+     "at": [
+      110,
+      300
+     ],
+     "range": {
+      "deg": [
+       -28,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -52
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear, sticks out to the right. deg<0 lifts it up, deg>0 lowers it.",
+     "at": [
+      178,
+      302
+     ],
+     "range": {
+      "deg": [
+       -42,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left.",
+     "at": [
+      131,
+      342
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      131,
+      304
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left paw. deg>0 swings it out to the left.",
+     "at": [
+      98,
+      420
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right paw. Pats the ground.",
+     "at": [
+      178,
+      420
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-gas": {
+     "what": "A little wisp of pink gas out of the crack in its back. sy grows and shrinks it. Puffs with each giggle.",
+     "at": [
+      250,
+      338
+     ],
+     "range": {
+      "sx": [
+       0.7,
+       1.2
+      ],
+      "sy": [
+       0.4,
+       1.3
+      ],
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "sy": 0.55,
+      "sx": 0.8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the celebration",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "breathes with full cheeks, an ear twitches, the pupils wander, and once the head trembles for a moment and a wisp of gas puffs out.",
+    "needs-you": "the left paw goes up high next to its head and waves a little, the right ear stands up, mouth closed.",
+    "celebrating": "the back swells, then it hops, with eyes-glad and mouth-open from the jump until it has landed, both ears fly up, the gas shoots up.",
+    "sleeping": "head on its paws, both ears hang to the sides, the back rises and sinks, a small wisp comes and goes with the breath.",
+    "talking": "the head nods, the right ear goes up at the important words."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 142,
+     "dx": -46,
+     "dy": -62,
+     "sx": 1.45,
+     "sy": 1.9
+    },
+    "baby-ear-near": {
+     "deg": -46
+    },
+    "baby-head": {
+     "deg": 3
+    }
+   },
+   "fallen": {
+    "turn": 126,
+    "pose": {
+     "baby-head": {
+      "deg": 2,
+      "dx": -4
+     },
+     "baby-ear-far": {
+      "deg": 14
+     },
+     "baby-ear-near": {
+      "deg": -74
+     },
+     "baby-arm-far": {
+      "deg": 62,
+      "dx": -8
+     },
+     "baby-arm-near": {
+      "deg": 20,
+      "dy": -4
+     },
+     "baby-brows": {
+      "dy": -5
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It sits up like a seal, leaning on two straight arms with big glass hands. Behind its head, its back rises to a steep volcano with a small crater. It tries hard to stay serious.",
+   "box": [
+    265,
+    -20,
+    520,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body and head together, over the hands. dx shifts the weight, deg leans a little.",
+     "at": [
+      570,
+      442
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "Chest and volcano together, for breathing. It swells before a giggle.",
+     "at": [
+      570,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.88,
+      "sx": 1.03
+     }
+    },
+    "grown-chest": {
+     "what": "The front of the body under the head. It breathes along.",
+     "at": [
+      480,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.68,
+      "sx": 1.04
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears. deg>0 lifts the chin, deg<0 lowers it. dy>0 ducks. Trembles when it holds back a laugh.",
+     "at": [
+      456,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": 98,
+      "dx": -4
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 lowers it to the left, deg>0 brings it in.",
+     "at": [
+      430,
+      200
+     ],
+     "range": {
+      "deg": [
+       -26,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -38
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 lowers it to the right, deg<0 brings it in.",
+     "at": [
+      486,
+      208
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right.",
+     "at": [
+      446,
+      234
+     ],
+     "range": {
+      "dx": [
+       -3,
+       7
+      ],
+      "dy": [
+       -2,
+       5
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      446,
+      202
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm with its glass hand, from the shoulder. deg>0 swings it out to the left. dy<0 lifts it and drums.",
+     "at": [
+      416,
+      338
+     ],
+     "range": {
+      "deg": [
+       -4,
+       26
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "sy": 0.72,
+      "dy": 30
+     }
+    },
+    "grown-hand-far": {
+     "what": "The left hand at the wrist. deg>0 bends it up. Taps.",
+     "at": [
+      400,
+      396
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm with its glass hand, from the shoulder. deg<0 swings it to the right. dy<0 lifts it and drums.",
+     "at": [
+      508,
+      346
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "sy": 0.72,
+      "dy": 28
+     }
+    },
+    "grown-hand-near": {
+     "what": "The right hand at the wrist. Taps.",
+     "at": [
+      492,
+      396
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-gas-a": {
+     "what": "The big wisp of pink gas out of the crater. sy grows and shrinks it, deg sways. Puffs with each giggle.",
+     "at": [
+      604,
+      224
+     ],
+     "range": {
+      "sx": [
+       0.7,
+       1.25
+      ],
+      "sy": [
+       0.45,
+       1.3
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "sy": 0.55,
+      "sx": 0.85
+     }
+    },
+    "grown-gas-b": {
+     "what": "The small wisp next to it.",
+     "at": [
+      576,
+      224
+     ],
+     "range": {
+      "sx": [
+       0.7,
+       1.25
+      ],
+      "sy": [
+       0.4,
+       1.4
+      ],
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "sy": 0.6
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the celebration",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "breathes, the pupils glance to the side, an ear flicks, and once it trembles for a moment because it nearly laughs: the body swells and both wisps puff.",
+    "working": "drums on the ground with both glass hands in turn, quick and in time, the head nods along, the volcano puffs a wisp with every second beat, the ears bounce.",
+    "needs-you": "the left arm goes up high next to its head and stays there, the hand waves a little, mouth closed.",
+    "celebrating": "it holds back, swells up, then jumps with eyes-glad and mouth-open, ears fly up, both wisps shoot out of the crater, then it lands with its weight.",
+    "sleeping": "head down between its hands, ears hang to the sides, the volcano rises and sinks, a small wisp comes with every breath.",
+    "talking": "the head nods and tilts, the left hand taps, the gas puffs at the important words."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 132,
+     "dx": -26,
+     "dy": -34,
+     "sy": 1.2
+    },
+    "grown-hand-far": {
+     "deg": 14
+    },
+    "grown-head": {
+     "deg": 3
+    },
+    "grown-ear-near": {
+     "deg": -6
+    }
+   },
+   "fallen": {
+    "turn": 114,
+    "pose": {
+     "grown-head": {
+      "deg": 14,
+      "dx": 4
+     },
+     "grown-ear-far": {
+      "deg": 34
+     },
+     "grown-ear-near": {
+      "deg": -6
+     },
+     "grown-arm-far": {
+      "deg": 74
+     },
+     "grown-hand-far": {
+      "deg": 18
+     },
+     "grown-arm-near": {
+      "deg": 34
+     },
+     "grown-hand-near": {
+      "deg": -14
+     },
+     "grown-brows": {
+      "dy": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A mountain. It leans on two boulders of glass hands with its head low in front and laughs. The crater on its back has burst wide open.",
+   "box": [
+    570,
+    -45,
+    660,
+    525
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole mountain, fixed at the ground. dy<0 jumps heavily. sy squashes.",
+     "at": [
+      950,
+      446
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body and head together, over the hands. dx shifts the weight, deg leans very little.",
+     "at": [
+      980,
+      442
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "Chest and volcano together, for breathing. It shakes when it laughs.",
+     "at": [
+      1000,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.025
+      ],
+      "sy": [
+       0.96,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.02
+     }
+    },
+    "last-chest": {
+     "what": "The front of the body under the head. It breathes along.",
+     "at": [
+      850,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-head": {
+     "what": "The head with ears. deg>0 throws it back, deg<0 lowers it. dy>0 ducks.",
+     "at": [
+      830,
+      340
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dy": [
+       -10,
+       12
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 66,
+      "dx": -6
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lowers it to the left, deg>0 brings it in.",
+     "at": [
+      776,
+      244
+     ],
+     "range": {
+      "deg": [
+       -24,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 lowers it to the right, deg<0 brings it in.",
+     "at": [
+      844,
+      246
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right.",
+     "at": [
+      798,
+      282
+     ],
+     "range": {
+      "dx": [
+       -4,
+       7
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      800,
+      248
+     ],
+     "range": {
+      "dy": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm with its huge glass hand, from the shoulder. deg>0 swings it out to the left. dy<0 lifts it. Slaps the ground.",
+     "at": [
+      776,
+      348
+     ],
+     "range": {
+      "deg": [
+       -3,
+       22
+      ],
+      "dy": [
+       -16,
+       0
+      ]
+     },
+     "sleep": {
+      "sy": 0.84,
+      "dy": 16
+     }
+    },
+    "last-hand-far": {
+     "what": "The left hand at the wrist. deg>0 bends it up.",
+     "at": [
+      750,
+      392
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm, a pillar with a huge glass hand, from the shoulder. dy<0 lifts it. Slaps the ground when it laughs.",
+     "at": [
+      928,
+      328
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -16,
+       0
+      ]
+     },
+     "sleep": {
+      "sy": 0.84,
+      "dy": 19
+     }
+    },
+    "last-hand-near": {
+     "what": "The right hand at the wrist.",
+     "at": [
+      904,
+      380
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     }
+    },
+    "last-gas-a": {
+     "what": "The big wisp of pink gas in the crater. sy grows and shrinks it, deg sways.",
+     "at": [
+      1034,
+      240
+     ],
+     "range": {
+      "sx": [
+       0.75,
+       1.2
+      ],
+      "sy": [
+       0.5,
+       1.2
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "sy": 0.55
+     }
+    },
+    "last-gas-b": {
+     "what": "The smaller wisp next to it.",
+     "at": [
+      972,
+      234
+     ],
+     "range": {
+      "sx": [
+       0.7,
+       1.25
+      ],
+      "sy": [
+       0.5,
+       1.4
+      ],
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "sy": 0.6
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the celebration",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile",
+      "last-mouth-shut-hold"
+     ]
+    },
+    "mouth-shut": {
+     "what": "a closed, content mouth. Normally it laughs a bit all the time. On while it needs you and while it sleeps",
+     "show": [
+      "last-mouth-shut"
+     ],
+     "hide": [
+      "last-mouth-smile-in"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "breathes heavily with a small laugh in between that shakes the body, an ear flicks, the pupils look at the human, the gas sways.",
+    "working": "slaps the ground with one hand, then the other, slow and heavy, and with each slap the body shakes and a wisp shoots up. The head nods along.",
+    "needs-you": "mouth-shut is on the whole time. The left arm goes up high next to its head and stays there, the hand waves a little.",
+    "celebrating": "it swells up, then a heavy jump with eyes-glad and mouth-open, head thrown back, both wisps shoot up, it lands and shakes.",
+    "sleeping": "chin on its hands, ears hang to the sides, the mountain rises and sinks, a small wisp comes with every breath.",
+    "talking": "the head nods, one hand slaps the ground at an important word, the gas puffs. mouth-shut stays off."
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 124,
+     "dx": -34,
+     "dy": -14,
+     "sy": 1.35
+    },
+    "last-hand-far": {
+     "deg": 12
+    },
+    "last-head": {
+     "deg": 4,
+     "dx": 4
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "last-head": {
+      "deg": 12,
+      "dx": 4
+     },
+     "last-ear-far": {
+      "deg": 30
+     },
+     "last-ear-near": {
+      "deg": 14
+     },
+     "last-arm-far": {
+      "deg": 66
+     },
+     "last-hand-far": {
+      "deg": 16
+     },
+     "last-arm-near": {
+      "deg": 10
+     },
+     "last-brows": {
+      "dy": -6
+     }
+    }
+   }
+  }
+ }
+}

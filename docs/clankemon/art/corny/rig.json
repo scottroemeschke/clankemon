@@ -1,0 +1,1038 @@
+{
+ "about": "A sturdy young unicorn, about as heavy as a big dog, with a red beetle-like shell on its back. The shell is covered with round glass bubbles, and in some of them shines a star. It moves with proud, springy steps, and its mane and tail swing like heavy cloth. With its horn it draws constellations in the air.",
+ "forms": {
+  "baby": {
+   "about": "It sits on its bottom with both hind hooves stretched out to the front, and looks left, a bit toward the viewer. The small front legs hang between them. On its back is a small red bubble shell, and one star floats over its horn. The hind hooves never move.",
+   "box": [
+    10,
+    125,
+    290,
+    335
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the bottom. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      160,
+      448
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body with shell and front legs, and the head. dy>0 sinks down, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "baby-body-hold",
+      "baby-arm-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      165,
+      440
+     ],
+     "range": {
+      "dy": [
+       -2,
+       8
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 1
+     }
+    },
+    "baby-body": {
+     "what": "The round body, for breathing.",
+     "at": [
+      158,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-shell": {
+     "what": "The bubble shell on its back. deg<0 lifts it a little, deg>0 presses it down.",
+     "at": [
+      178,
+      380
+     ],
+     "range": {
+      "deg": [
+       -7,
+       5
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears, mane, horn and star. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks onto the front legs.",
+     "at": [
+      160,
+      378
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 36
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear in the picture. deg>0 turns it outward and down (right).",
+     "at": [
+      196,
+      284
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear in the picture. deg<0 turns it outward (left), deg>0 to the back.",
+     "at": [
+      153,
+      278
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front leg in the picture, between the hind hooves. It only moves a little: deg>0 to the left, deg<0 to the right.",
+     "at": [
+      172,
+      386
+     ],
+     "range": {
+      "deg": [
+       -8,
+       24
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front leg in the picture, the one that can wave. deg>0 lifts the hoof forward and up (left), next to the chin.",
+     "at": [
+      122,
+      384
+     ],
+     "range": {
+      "deg": [
+       -8,
+       45
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short cloth tail behind the shell. deg<0 lifts it.",
+     "at": [
+      212,
+      430
+     ],
+     "range": {
+      "deg": [
+       -22,
+       6
+      ]
+     }
+    },
+    "baby-spark": {
+     "what": "The star over the tip of the horn. It turns, and gets bigger and smaller.",
+     "at": [
+      88,
+      216
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "sx": [
+       0.5,
+       1.35
+      ],
+      "sy": [
+       0.5,
+       1.35
+      ],
+      "dy": [
+       -8,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 toward the viewer.",
+     "at": [
+      130,
+      330
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "spark-off": {
+     "what": "the star over the horn is gone",
+     "show": [],
+     "hide": [
+      "baby-spark-in"
+     ]
+    }
+   },
+   "asleep": [
+    "spark-off"
+   ],
+   "ideas": {
+    "idle": "head tilts a little to look up at spark, which slowly pulses; one ear-near flick.",
+    "needs-you": "pupils look at the viewer, arm-far lifts and waves, head tilts, spark gets big.",
+    "celebrating": "all hops twice, arm-far goes up, spark spins once and shines, mouth-open.",
+    "sleeping": "The head lies on the front hooves, ears hang; body and shell rise and sink slowly."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 122,
+     "dx": -42,
+     "sy": 1.6
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on three legs, facing left with a raised neck, and its far front leg is lifted and bent like on parade. The eyes look left, a bit toward the viewer. Its horn has just drawn a constellation, which hovers over its back. The shell with the glass bubbles covers its back like a beetle's.",
+   "box": [
+    205,
+    -65,
+    605,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, shell, neck, head, tail and the raised leg. dy>0 crouches (the standing legs get shorter), deg<0 leans forward (left), deg>0 rears up a little.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-fore-far-hold",
+      "grown-body-hold",
+      "grown-neck-hold"
+     ],
+     "at": [
+      545,
+      370
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 63
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      530,
+      372
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-shell": {
+     "what": "Both halves of the shell. deg<0 lifts them at the back like a beetle about to open them, deg>0 closes them tightly.",
+     "at": [
+      486,
+      268
+     ],
+     "range": {
+      "deg": [
+       -9,
+       1
+      ]
+     }
+    },
+    "grown-shell-far": {
+     "what": "The far half of the shell, behind the near one. deg<0 opens it further.",
+     "at": [
+      500,
+      230
+     ],
+     "range": {
+      "deg": [
+       -9,
+       2
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "Neck, mane and head together. deg<0 stretches forward and down (left), deg>0 lifts proudly backward.",
+     "at": [
+      445,
+      280
+     ],
+     "range": {
+      "deg": [
+       -12,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -40,
+      "dy": 28
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, forelock and horn. deg>0 lifts the nose and swings the horn back, deg<0 lowers the nose and points the horn forward.",
+     "at": [
+      440,
+      235
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear in the picture. deg>0 turns it back.",
+     "at": [
+      446,
+      146
+     ],
+     "range": {
+      "deg": [
+       -12,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear in the picture. deg<0 turns it forward.",
+     "at": [
+      411,
+      138
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-mane-back": {
+     "what": "The long cloth mane that falls over the shoulder. deg<0 swings it back (right), deg>0 swings it forward.",
+     "at": [
+      462,
+      150
+     ],
+     "range": {
+      "deg": [
+       -9,
+       4
+      ]
+     }
+    },
+    "grown-fore-far": {
+     "what": "The raised far front leg, from the shoulder. deg>0 lifts it higher, deg<0 lowers it.",
+     "at": [
+      425,
+      325
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     }
+    },
+    "grown-fore-far-shin": {
+     "what": "Its lower leg with the hoof, hanging down from the knee. deg>0 stretches it forward (left), deg<0 folds it back.",
+     "at": [
+      356,
+      322
+     ],
+     "range": {
+      "deg": [
+       -30,
+       45
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The long cloth tail. deg<0 swings it out and up (right), deg>0 toward the legs.",
+     "at": [
+      640,
+      296
+     ],
+     "range": {
+      "deg": [
+       -24,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The lower half of the tail. deg<0 swings it out (right), deg>0 inward.",
+     "at": [
+      700,
+      338
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-drawing": {
+     "what": "The constellation of starlight in the air. It hovers, and grows out of the tip of the horn at its left end.",
+     "at": [
+      324,
+      50
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ],
+      "dx": [
+       -6,
+       10
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.15,
+       1.06
+      ],
+      "sy": [
+       0.15,
+       1.06
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 toward the viewer.",
+     "at": [
+      385,
+      195
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      395,
+      160
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-hind-near-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      610,
+      360
+     ]
+    },
+    "grown-hind-far-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      550,
+      360
+     ]
+    },
+    "grown-fore-near-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      456,
+      350
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a proud, happy neigh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "legs folded under the body, only for lying down",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-fore-far-in",
+      "grown-fore-near-in",
+      "grown-fore-near-thigh-in",
+      "grown-hind-near-in",
+      "grown-hind-near-thigh-in",
+      "grown-hind-far-in",
+      "grown-hind-far-thigh-in"
+     ]
+    },
+    "drawing-off": {
+     "what": "the constellation is gone",
+     "show": [],
+     "hide": [
+      "grown-drawing-in"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded",
+    "drawing-off"
+   ],
+   "ideas": {
+    "idle": "body breathes, tail and tail-tip sway, mane-back follows, drawing hovers; now and then ear-near flicks.",
+    "working": "It draws: head and neck swing the horn in quick strokes, drawing grows from small to full size and starts over, fore-far keeps the beat.",
+    "needs-you": "pupils look at the viewer, brows go up, fore-far lifts and fore-far-shin beckons, then head tilts and waits.",
+    "startled": "all jerks up, neck goes back, shell and shell-far pop open, mane-back flies, then everything settles.",
+    "celebrating": "hip crouches, all jumps, neck throws the head up with mouth-open, shell opens, drawing grows and swings.",
+    "sleeping": "It lies on its folded legs with its head on the ground, and the shell rises and sinks with the body."
+   },
+   "raise": {
+    "grown-fore-far": {
+     "deg": 25,
+     "dx": -15
+    },
+    "grown-fore-far-shin": {
+     "deg": 100
+    }
+   }
+  },
+  "last": {
+   "about": "It rears up on its two hind legs, facing left, with both front legs pawing the air and the long horn pointing up to the left. The two halves of its shell are wide open like the wing cases of a beetle: the far one shows its inside, a night sky with a constellation. The near one shows its glass bubbles.",
+   "box": [
+    570,
+    -70,
+    690,
+    535
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the hind hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      970,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the hind legs. dy>0 crouches: the hind legs get shorter.",
+     "at": [
+      1005,
+      340
+     ],
+     "range": {
+      "dy": [
+       -3,
+       11
+      ]
+     },
+     "sleep": {
+      "dy": 47
+     }
+    },
+    "last-torso": {
+     "what": "Upper body with shell, front legs, neck and head. deg<0 comes down to the front (left), deg>0 rears up higher.",
+     "at": [
+      1005,
+      335
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -46
+     }
+    },
+    "last-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      1000,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-shell-far": {
+     "what": "The far half of the shell with the night sky inside. deg<0 opens it further to the left, deg>0 closes it down onto the near one.",
+     "at": [
+      978,
+      206
+     ],
+     "range": {
+      "deg": [
+       -5,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 88
+     }
+    },
+    "last-shell-near": {
+     "what": "The near half of the shell with the glass bubbles. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      978,
+      212
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "last-neck": {
+     "what": "Head and mane together. deg<0 lowers the head and aims the horn, deg>0 throws it back.",
+     "at": [
+      895,
+      160
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-head": {
+     "what": "The head with ear, forelock, horn and star. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      885,
+      140
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ]
+     }
+    },
+    "last-ear": {
+     "what": "The ear. deg>0 lays it back.",
+     "at": [
+      899,
+      82
+     ],
+     "range": {
+      "deg": [
+       -12,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-mane": {
+     "what": "The mane of dark cloth on the neck. deg<0 swings it back (right), deg>0 forward.",
+     "at": [
+      905,
+      80
+     ],
+     "range": {
+      "deg": [
+       -9,
+       4
+      ]
+     }
+    },
+    "last-fore-near": {
+     "what": "The near front leg, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      890,
+      262
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 55
+     }
+    },
+    "last-fore-near-shin": {
+     "what": "Its lower leg with the hoof, hanging from the knee. deg>0 kicks it forward (left), deg<0 folds it back.",
+     "at": [
+      822,
+      290
+     ],
+     "range": {
+      "deg": [
+       -35,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": 54
+     }
+    },
+    "last-fore-far": {
+     "what": "The far front leg, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      870,
+      230
+     ],
+     "range": {
+      "deg": [
+       -20,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 41
+     }
+    },
+    "last-fore-far-shin": {
+     "what": "Its lower leg with the hoof, hanging from the knee. deg>0 kicks it forward (left), deg<0 folds it back.",
+     "at": [
+      780,
+      232
+     ],
+     "range": {
+      "deg": [
+       -35,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": 61
+     }
+    },
+    "last-tail": {
+     "what": "The long cloth tail. deg<0 lifts it (right), deg>0 lowers it toward the legs.",
+     "at": [
+      1045,
+      335
+     ],
+     "range": {
+      "deg": [
+       -20,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-tail-tip": {
+     "what": "The end of the tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1108,
+      366
+     ],
+     "range": {
+      "deg": [
+       -22,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-spark": {
+     "what": "The big star at the tip of the horn. It turns and pulses.",
+     "at": [
+      738,
+      18
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "sx": [
+       0.4,
+       1.6
+      ],
+      "sy": [
+       0.4,
+       1.6
+      ]
+     }
+    },
+    "last-hind-near-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      1015,
+      340
+     ]
+    },
+    "last-hind-far-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      960,
+      345
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a mighty neigh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "brows-calm": {
+     "what": "no angry brow, for sleeping",
+     "show": [],
+     "hide": [
+      "last-brows"
+     ]
+    },
+    "legs-folded": {
+     "what": "hind legs folded under the body, only for lying down",
+     "show": [
+      "last-legs-folded"
+     ],
+     "hide": [
+      "last-hind-near-in",
+      "last-hind-near-thigh-in",
+      "last-hind-far-in",
+      "last-hind-far-thigh-in"
+     ]
+    },
+    "spark-off": {
+     "what": "the star at the horn is gone",
+     "show": [],
+     "hide": [
+      "last-spark-in"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded",
+    "brows-calm",
+    "spark-off"
+   ],
+   "ideas": {
+    "idle": "body breathes, fore-near-shin and fore-far-shin paw slowly by turns, shell-far and shell-near sway, spark pulses.",
+    "working": "head and neck draw wide strokes with the horn while spark flares, and both front legs paw in a fast beat.",
+    "needs-you": "torso leans forward, head turns the glowing eye down, fore-near lifts and fore-near-shin beckons, spark flashes twice.",
+    "startled": "torso rears higher, neck jerks back, shell-near and shell-far snap toward each other and open again.",
+    "celebrating": "hip crouches, all leaps, torso rears, mouth-open, both shells spread as far as they go, spark spins and gets huge.",
+    "sleeping": "It lies flat with its front legs stretched out and its shell closed over its back, and breathes slowly."
+   },
+   "raise": {
+    "last-fore-far": {
+     "deg": 30,
+     "dx": -25
+    },
+    "last-fore-far-shin": {
+     "deg": 90
+    }
+   }
+  }
+ }
+}

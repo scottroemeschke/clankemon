@@ -1,0 +1,1258 @@
+{
+ "about": "A nervous pangolin that is a domino run. Night blue, with scales that are ivory dominoes with an edge of green to pink light. The baby has its first three, the grown-up a standing row, and in the last form they have all toppled and are its armor. It moves in small, careful, jittery ways: it freezes, holds its breath, then dares to go on. The last form is calm and heavy.",
+ "forms": {
+  "baby": {
+   "about": "Lies flat on its belly, front paws spread wide, looks to the left. Its first three scales, soft little dominoes, stand up on its head like a tuft, and the middle one wobbles. It looks up at it and dares not move.",
+   "box": [
+    -10,
+    90,
+    360,
+    390
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears and scales. deg>0 lifts the snout, deg<0 lowers it, dy>0 sinks to the floor, dx shifts.",
+     "at": [
+      142,
+      415
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -7,
+       6
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "deg": -6
+     }
+    },
+    "baby-tile-one": {
+     "what": "The big middle scale on its head. deg wobbles it: deg>0 backwards to the right. It nearly falls, and rights itself.",
+     "at": [
+      150,
+      314
+     ],
+     "range": {
+      "deg": [
+       -15,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "baby-tile-two": {
+     "what": "The small scale in front. deg>0 leans it back.",
+     "at": [
+      122,
+      310
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "baby-tile-three": {
+     "what": "The small scale behind. deg>0 leans it back.",
+     "at": [
+      174,
+      328
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      160,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "baby-ear-near": {
+     "what": "The ear on the right, that stands up. deg>0 lets it sink.",
+     "at": [
+      178,
+      364
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-ear-far": {
+     "what": "The folded ear on the left. deg<0 lets it sink.",
+     "at": [
+      88,
+      324
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "baby-arm-far": {
+     "what": "The paw on the left. deg>0 lifts it off the floor.",
+     "at": [
+      122,
+      418
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The paw on the right. deg<0 lifts it off the floor.",
+     "at": [
+      164,
+      418
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ],
+      "dx": [
+       -4,
+       6
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The curled tail on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      196,
+      412
+     ],
+     "range": {
+      "deg": [
+       -12,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them, worried.",
+     "at": [
+      140,
+      315
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dy<0 looks up at the scale, dy>0 at the human.",
+     "at": [
+      140,
+      350
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       7
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 74,
+     "dx": -48,
+     "dy": -42,
+     "sx": 1.35,
+     "sy": 1.1
+    },
+    "baby-pupils": {
+     "dy": 6
+    },
+    "baby-head": {
+     "dx": 5,
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "Holds perfectly still and breathes flat. The middle scale wobbles to one side, the pupils follow it, the head balances against it, and it stands again. A blink.",
+    "needs-you": "arm-far stays up high next to the head the whole time and waves a little, pupils at the human (dy 6), mouth calm. The middle scale wobbles.",
+    "celebrating": "eyes-glad and mouth-open are BOTH on from 0.1 s to 1.4 s, without a break: it laughs out loud during every jump. It hops up from its belly twice, the scales dance on its head.",
+    "sleeping": "The head lies on the paws, the scales have tipped over backwards, the tail breathes along.",
+    "stuck": "It has rolled over. Its eyes stay OPEN and dazed, the pupils drift, one paw twitches."
+   }
+  },
+  "grown": {
+   "about": "Stands upright on its hind legs like a real pangolin, looks to the left, and wrings its claws in front of its chest. Its scales are dominoes, and they stand up in one row from its forehead down its back to the rolled up tail on the floor at the right. It holds its breath, because one wrong move and they all fall.",
+   "box": [
+    250,
+    -60,
+    520,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      500,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, scales, arms, head. deg<0 leans left, deg>0 right, dx shifts the weight.",
+     "at": [
+      490,
+      436
+     ],
+     "range": {
+      "deg": [
+       -4,
+       3
+      ],
+      "dx": [
+       -5,
+       4
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-arm-near-hold",
+      "grown-arm-far-hold"
+     ],
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-body": {
+     "what": "The body. sy>1 breathes in and gets tall, sy<1 cowers. Head, arms and scales ride on it.",
+     "at": [
+      480,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "sx": 1.05
+     }
+    },
+    "grown-tiles": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -165
+      }
+     },
+     "at": [
+      520,
+      260
+     ]
+    },
+    "grown-head-ride": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -225
+      }
+     },
+     "at": [
+      420,
+      220
+     ]
+    },
+    "grown-arm-near-ride": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -178
+      }
+     },
+     "at": [
+      458,
+      262
+     ]
+    },
+    "grown-arm-far-ride": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -178
+      }
+     },
+     "at": [
+      400,
+      265
+     ]
+    },
+    "grown-head": {
+     "what": "The head with ears and the first three scales. deg>0 lifts the nose, deg<0 lowers it to the left.",
+     "at": [
+      432,
+      205
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -17,
+      "dy": 10
+     }
+    },
+    "grown-tile-one": {
+     "what": "Scale 1, on the forehead, of the standing row. deg>0 tips it toward the tail, as if it would fall onto the next one; deg<0 back toward the head. One after the other, they make a wave.",
+     "at": [
+      400,
+      128
+     ],
+     "range": {
+      "deg": [
+       -9,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-tile-two": {
+     "what": "Scale 2, on the head, of the standing row. deg>0 tips it toward the tail, as if it would fall onto the next one; deg<0 back toward the head. One after the other, they make a wave.",
+     "at": [
+      426,
+      130
+     ],
+     "range": {
+      "deg": [
+       -9,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-tile-three": {
+     "what": "Scale 3, on the back of the head, of the standing row. deg>0 tips it toward the tail, as if it would fall onto the next one; deg<0 back toward the head. One after the other, they make a wave.",
+     "at": [
+      448,
+      142
+     ],
+     "range": {
+      "deg": [
+       -9,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-tile-b1": {
+     "what": "Scale 4 of the standing row. deg>0 tips it toward the tail, as if it would fall onto the next one; deg<0 back toward the head. One after the other, they make a wave.",
+     "at": [
+      448,
+      194
+     ],
+     "range": {
+      "deg": [
+       -9,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-tile-b2": {
+     "what": "Scale 5 of the standing row. deg>0 tips it toward the tail, as if it would fall onto the next one; deg<0 back toward the head. One after the other, they make a wave.",
+     "at": [
+      480,
+      221
+     ],
+     "range": {
+      "deg": [
+       -9,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-tile-b3": {
+     "what": "Scale 6 of the standing row. deg>0 tips it toward the tail, as if it would fall onto the next one; deg<0 back toward the head. One after the other, they make a wave.",
+     "at": [
+      506,
+      256
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-tile-b4": {
+     "what": "Scale 7 of the standing row. deg>0 tips it toward the tail, as if it would fall onto the next one; deg<0 back toward the head. One after the other, they make a wave.",
+     "at": [
+      525,
+      293
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-tile-t1": {
+     "what": "Scale 8 of the standing row. deg>0 tips it toward the tail, as if it would fall onto the next one; deg<0 back toward the head. One after the other, they make a wave.",
+     "at": [
+      555,
+      304
+     ],
+     "range": {
+      "deg": [
+       -9,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-tile-t2": {
+     "what": "Scale 9 of the standing row. deg>0 tips it toward the tail, as if it would fall onto the next one; deg<0 back toward the head. One after the other, they make a wave.",
+     "at": [
+      594,
+      310
+     ],
+     "range": {
+      "deg": [
+       -9,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-tail": {
+     "what": "The whole thick tail, its roll lies on the floor. deg<0 lifts it.",
+     "at": [
+      505,
+      372
+     ],
+     "range": {
+      "deg": [
+       -7,
+       1
+      ]
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The roll at the end of the tail. deg<0 lifts it a bit, deg>0 rolls it in.",
+     "at": [
+      600,
+      348
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ]
+     }
+    },
+    "grown-ear-near": {
+     "what": "The ear on the right. deg>0 lets it sink.",
+     "at": [
+      452,
+      167
+     ],
+     "range": {
+      "deg": [
+       -10,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-ear-far": {
+     "what": "The folded ear on the left. deg<0 lets it sink.",
+     "at": [
+      378,
+      132
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them, even more worried.",
+     "at": [
+      415,
+      135
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx>0 looks back at the scales, dx<0 forward to the left.",
+     "at": [
+      410,
+      166
+     ],
+     "range": {
+      "dx": [
+       -11,
+       2
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-arm-near": {
+     "what": "The near arm at the shoulder. deg<0 swings the elbow back.",
+     "at": [
+      458,
+      266
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The near forearm with its claws. deg>0 lifts the claws, deg<0 lowers them: it wrings its hands.",
+     "at": [
+      450,
+      318
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm, mostly hidden. deg moves its claws against the others.",
+     "at": [
+      402,
+      266
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile",
+      "grown-cheek"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -158,
+     "dx": 16,
+     "dy": -26
+    },
+    "grown-forearm-near": {
+     "deg": -92
+    },
+    "grown-pupils": {
+     "dx": -4
+    },
+    "grown-head": {
+     "deg": 3,
+     "dx": -6
+    }
+   },
+   "ideas": {
+    "idle": "Holds its breath and wrings its claws. A scale wobbles, the pupils jump back to it, everything freezes. Then a careful breath.",
+    "working": "Taps its claws together quickly, nods along, looks at its scales again and again. A small wave runs down the scales, each one tips a bit and rights itself.",
+    "needs-you": "arm-near stays up high next to the head the whole time and waves a little with the forearm, pupils at the human, brows up, mouth calm.",
+    "celebrating": "eyes-glad and mouth-open are BOTH on from 0.1 s to 1.4 s, without a break: it laughs out loud during every jump. It jumps twice, and the scales tip one after the other in a wave from the head to the tail, and stand up again.",
+    "sleeping": "Sunk down, head on its chest, the scales lean on each other. Slow breath.",
+    "stuck": "They fell, and it fell too. Its eyes stay OPEN and dazed, the pupils drift, the tail twitches."
+   },
+   "fallen": {
+    "turn": 102,
+    "pose": {
+     "grown-hip": {
+      "deg": 3
+     },
+     "grown-head": {
+      "deg": 40
+     },
+     "grown-tail": {
+      "deg": 58
+     },
+     "grown-tile-t1": {
+      "deg": -4
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy pangolin that sits wide and calm on the floor and looks to the left. Its whole back is armor: rows of big domino scales that have all toppled toward the tail, with light at their edges. Thick front legs, a rolled up tail at the right. It breathes out at last: nothing can knock it over.",
+   "box": [
+    580,
+    -60,
+    680,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, armor and head together. deg leans it a tiny bit, dx shifts the weight.",
+     "at": [
+      930,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The body. sy>1 breathes in. Armor, head and front legs ride on it.",
+     "at": [
+      930,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.95,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "sx": 1.02
+     }
+    },
+    "last-tiles": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -190
+      }
+     },
+     "at": [
+      934,
+      250
+     ]
+    },
+    "last-head-ride": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -160
+      }
+     },
+     "at": [
+      850,
+      290
+     ]
+    },
+    "last-arm-near-hold": {
+     "follows": {
+      "joint": "last-body",
+      "sy": {
+       "sy": 1
+      }
+     },
+     "at": [
+      880,
+      446
+     ]
+    },
+    "last-arm-far-hold": {
+     "follows": {
+      "joint": "last-body",
+      "sy": {
+       "sy": 1
+      }
+     },
+     "at": [
+      780,
+      446
+     ]
+    },
+    "last-head": {
+     "what": "The head. deg>0 lifts the nose, deg<0 lowers it to the left.",
+     "at": [
+      860,
+      290
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 34
+     }
+    },
+    "last-tile-three": {
+     "what": "The largest scale on its head. deg<0 lifts its rear edge.",
+     "at": [
+      842,
+      234
+     ],
+     "range": {
+      "deg": [
+       -8,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The rolled up tail on the floor at the right. deg<0 lifts it.",
+     "at": [
+      1050,
+      385
+     ],
+     "range": {
+      "deg": [
+       -6,
+       1
+      ]
+     }
+    },
+    "last-ear-near": {
+     "what": "The ear on the right. deg>0 lets it sink.",
+     "at": [
+      860,
+      278
+     ],
+     "range": {
+      "deg": [
+       -10,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-ear-far": {
+     "what": "The folded ear on the left. deg<0 lets it sink.",
+     "at": [
+      770,
+      234
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      812,
+      232
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 back at its armor.",
+     "at": [
+      800,
+      262
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-arm-near": {
+     "what": "The near front leg, planted on the floor. It only shifts a bit.",
+     "at": [
+      884,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg. deg>0 lifts it forward to the left.",
+     "at": [
+      785,
+      320
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     }
+    },
+    "last-hand-far": {
+     "follows": {
+      "joint": "last-arm-far",
+      "sx": {
+       "deg": -0.0068
+      },
+      "sy": {
+       "deg": -0.0068
+      }
+     },
+     "at": [
+      779,
+      432
+     ]
+    },
+    "last-palm-far": {
+     "follows": {
+      "joint": "last-arm-far",
+      "dy": {
+       "deg": 0.56
+      },
+      "sx": {
+       "deg": 0.0028
+      }
+     },
+     "at": [
+      779,
+      360
+     ]
+    },
+    "last-tile-b1": {
+     "what": "Fallen scale 1 on its back, rooted at its front end. deg<0 lifts its rear edge. One after the other, from the head to the tail, they make a wave.",
+     "at": [
+      851,
+      202
+     ],
+     "range": {
+      "deg": [
+       -8,
+       1.5
+      ]
+     }
+    },
+    "last-tile-b2": {
+     "what": "Fallen scale 2 on its back, rooted at its front end. deg<0 lifts its rear edge. One after the other, from the head to the tail, they make a wave.",
+     "at": [
+      883,
+      168
+     ],
+     "range": {
+      "deg": [
+       -8,
+       1.5
+      ]
+     }
+    },
+    "last-tile-b3": {
+     "what": "Fallen scale 3 on its back, rooted at its front end. deg<0 lifts its rear edge. One after the other, from the head to the tail, they make a wave.",
+     "at": [
+      920,
+      135
+     ],
+     "range": {
+      "deg": [
+       -8,
+       1.5
+      ]
+     }
+    },
+    "last-tile-b4": {
+     "what": "Fallen scale 4 on its back, rooted at its front end. deg<0 lifts its rear edge. One after the other, from the head to the tail, they make a wave.",
+     "at": [
+      973,
+      123
+     ],
+     "range": {
+      "deg": [
+       -8,
+       1.5
+      ]
+     }
+    },
+    "last-tile-b5": {
+     "what": "Fallen scale 5 on its back, rooted at its front end. deg<0 lifts its rear edge. One after the other, from the head to the tail, they make a wave.",
+     "at": [
+      1027,
+      160
+     ],
+     "range": {
+      "deg": [
+       -8,
+       1.5
+      ]
+     }
+    },
+    "last-tile-b6": {
+     "what": "Fallen scale 6 on its back, rooted at its front end. deg<0 lifts its rear edge. One after the other, from the head to the tail, they make a wave.",
+     "at": [
+      1062,
+      218
+     ],
+     "range": {
+      "deg": [
+       -8,
+       1.5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 146,
+     "dx": -30,
+     "dy": -34
+    },
+    "last-head": {
+     "deg": -3,
+     "dx": 14
+    }
+   },
+   "ideas": {
+    "idle": "Breathes slowly and deeply. With each breath out, a small wave runs through the scales of its back from front to rear. A slow blink.",
+    "working": "Nods along calmly, taps its far front leg, and the scales clack in a wave, one after the other, in the rhythm.",
+    "needs-you": "arm-far stays up high next to the head the whole time and waves a little, pupils at the human, mouth calm.",
+    "celebrating": "eyes-glad and mouth-open are BOTH on from 0.1 s to 1.4 s, without a break: it laughs out loud during every jump. Two short heavy hops, and after each landing a big wave runs through its scales.",
+    "sleeping": "Lies flat, head on its front paws, eyes shut. The armor rises and sinks with a slow breath.",
+    "stuck": "Of all things, it has fallen over. Its eyes stay OPEN and dazed, the pupils drift, one paw twitches."
+   },
+   "fallen": {
+    "turn": -176,
+    "pose": {
+     "last-body": {
+      "sy": 0.86
+     },
+     "last-head": {
+      "deg": 10,
+      "dy": -26
+     },
+     "last-arm-near": {
+      "deg": 14
+     },
+     "last-arm-far": {
+      "deg": 16
+     },
+     "last-ear-near": {
+      "deg": 20
+     },
+     "last-tail": {
+      "deg": -8,
+      "dy": 16
+     }
+    }
+   }
+  }
+ }
+}

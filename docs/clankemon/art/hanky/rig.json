@@ -1,0 +1,1180 @@
+{
+ "about": "A dove whose feathers are silk scarves. The oldest trick there is: the scarf turns into a dove. Its whole nature is \"Ta-da!\", and it's as surprised as you are that it worked. It moves like cloth: quick flourishes, then the silk floats down and settles a moment later.",
+ "forms": {
+  "baby": {
+   "about": "A white silk hanky with a knot on its head that has just come alive. The knotted head is a ball, almost as big as the rest, with two corners of cloth on top like ears: one up, one flopped over. The rest of the cloth is a small tent on the floor, with a corner at each side like a stub of a wing, and two gold toes under the hem.",
+   "box": [
+    20,
+    170,
+    310,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed on the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.08
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: cloth, wings and head. deg tips it left and right.",
+     "ids": [
+      "baby-body-hold",
+      "baby-wing-left-hold",
+      "baby-wing-right-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      170,
+      438
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the little tent of cloth. sy>1 billows.",
+     "at": [
+      170,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.92
+     }
+    },
+    "baby-head": {
+     "what": "The big knotted head. deg<0 tips it to the left, deg>0 to the right. dy>0 sinks into the cloth, dy<0 pops up.",
+     "at": [
+      170,
+      398
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 22
+     }
+    },
+    "baby-ear-far": {
+     "what": "The corner of cloth that stands up, at the left of the knot. deg<0 folds it down to the left, deg>0 to the right. It perks up when something surprises it.",
+     "at": [
+      165,
+      308
+     ],
+     "range": {
+      "deg": [
+       -26,
+       16
+      ],
+      "sy": [
+       0.85,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -58
+     }
+    },
+    "baby-ear-near": {
+     "what": "The flopped corner at the right of the knot. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      178,
+      308
+     ],
+     "range": {
+      "deg": [
+       -34,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-wing-left": {
+     "what": "The corner of cloth at the left side, a stub of a wing. deg>0 lifts it, deg<0 lets it hang. It flaps quickly.",
+     "at": [
+      112,
+      384
+     ],
+     "range": {
+      "deg": [
+       -10,
+       46
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-wing-right": {
+     "what": "The corner of cloth at the right side, a stub of a wing. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      230,
+      384
+     ],
+     "range": {
+      "deg": [
+       -46,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-foot-left": {
+     "what": "The toes under the hem, at the left. dy<0 lifts them.",
+     "at": [
+      142,
+      430
+     ],
+     "range": {
+      "dy": [
+       -5,
+       0
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The toes under the hem, at the right.",
+     "at": [
+      196,
+      430
+     ],
+     "range": {
+      "dy": [
+       -5,
+       0
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down, a little.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      158,
+      352
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them: it can't believe that it worked.",
+     "at": [
+      158,
+      328
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-right": {
+     "deg": -68,
+     "dx": 14,
+     "dy": -14,
+     "sx": 1.9,
+     "sy": 1.7
+    },
+    "baby-hip": {
+     "deg": -3
+    },
+    "baby-head": {
+     "deg": -4
+    },
+    "baby-ear-far": {
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "It sits there and blinks. It looks at its own corners, one ear twitches, and the hem billows with each breath.",
+    "needs-you": "One corner of cloth goes straight up beside its head and waves a little. The eyes are wide.",
+    "celebrating": "Ta-da! It ducks, pops up in one hop with both side corners out and the ears flying, and lands wobbling. Big laugh with mouth-open and eyes-glad during the hop.",
+    "sleeping": "The head has sunk into the cloth, both ears hang down, and it's nearly a dropped hanky again. It breathes slowly."
+   },
+   "fallen": {
+    "turn": 102,
+    "pose": {
+     "baby-wing-right": {
+      "deg": 34
+     },
+     "baby-wing-left": {
+      "deg": -6
+     },
+     "baby-ear-near": {
+      "deg": -46
+     },
+     "baby-ear-far": {
+      "deg": 14
+     },
+     "baby-head": {
+      "deg": 6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A plump white dove made of silk, standing wide on two short gold legs. It has just appeared, so it holds both wings out like a magician: ta-da. The wings are scarves that hang in folds, violet inside. A knot with two corners of cloth sits at the back of its head, and its tail is three violet scarf corners. Light, bouncy, surprised that it worked.",
+   "box": [
+    290,
+    20,
+    500,
+    450
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches. deg<0 bows to the left, deg>0 leans back with the chest out.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-left-hold",
+      "grown-wing-right-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-cowl-hold"
+     ],
+     "at": [
+      540,
+      385
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the round body, with the collar of silk.",
+     "ids": [
+      "grown-body",
+      "grown-cowl"
+     ],
+     "at": [
+      540,
+      385
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with beak and crest. deg>0 throws it back: ta-da. deg<0 lowers the beak. dx pecks forward and back, dy>0 sinks into the collar.",
+     "at": [
+      520,
+      212
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ],
+      "dx": [
+       -7,
+       6
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 24
+     }
+    },
+    "grown-crest-high": {
+     "what": "The white corner of the knot at the back of its head. deg<0 stands up, deg>0 lies back.",
+     "at": [
+      546,
+      112
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-crest-low": {
+     "what": "The violet corner of the knot. deg<0 up, deg>0 down.",
+     "at": [
+      548,
+      128
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-wing-left": {
+     "what": "The wing at the left, a scarf held out. deg>0 throws it up, deg<0 lets it hang down at its side.",
+     "at": [
+      474,
+      268
+     ],
+     "range": {
+      "deg": [
+       -62,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -80,
+      "sx": 0.72,
+      "sy": 0.8
+     }
+    },
+    "grown-wing-left-tip": {
+     "what": "The outer half of the left wing. deg>0 flicks it up, deg<0 down.",
+     "at": [
+      420,
+      206
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ]
+     }
+    },
+    "grown-wing-right": {
+     "what": "The wing at the right, a scarf held out. deg<0 throws it up, deg>0 lets it hang down at its side.",
+     "at": [
+      588,
+      264
+     ],
+     "range": {
+      "deg": [
+       -20,
+       62
+      ]
+     },
+     "sleep": {
+      "deg": 66,
+      "sx": 0.74,
+      "sy": 0.8
+     }
+    },
+    "grown-wing-right-tip": {
+     "what": "The outer half of the right wing. deg<0 flicks it up, deg>0 down.",
+     "at": [
+      650,
+      200
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The three violet scarf corners of the tail, at the right. deg<0 lifts them, deg>0 lowers them. It wags.",
+     "at": [
+      585,
+      350
+     ],
+     "range": {
+      "deg": [
+       -18,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-tail-high": {
+     "what": "The upper corner of the tail. deg<0 fans it up.",
+     "at": [
+      590,
+      345
+     ],
+     "range": {
+      "deg": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-tail-low": {
+     "what": "The lowest corner of the tail. deg<0 folds it up under the others.",
+     "at": [
+      580,
+      362
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-leg-left": {
+     "what": "The left leg. dy<0 lifts it to step, deg swings it a little.",
+     "at": [
+      506,
+      365
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-foot-left": {
+     "what": "The left foot. deg>0 lifts the toes.",
+     "at": [
+      506,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       12
+      ]
+     }
+    },
+    "grown-leg-right": {
+     "what": "The right leg. dy<0 lifts it to step, deg swings it a little.",
+     "at": [
+      576,
+      365
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-foot-right": {
+     "what": "The right foot. deg>0 lifts the toes.",
+     "at": [
+      576,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       12
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down, a little.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      505,
+      142
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them: it can't believe that it worked.",
+     "at": [
+      505,
+      118
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-right": {
+     "deg": -14,
+     "dx": 26,
+     "dy": -16,
+     "sx": 1.2,
+     "sy": 1.35
+    },
+    "grown-wing-left": {
+     "deg": -62
+    },
+    "grown-hip": {
+     "deg": -2
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It holds the pose, proud. The silk of the wings sways, the crest flicks once, and it glances to the side to see if somebody noticed.",
+    "working": "It practices the trick: one wing swings down across its side, then up with a flick, then the other, and the head pecks forward and back with each one, as a dove does when it walks. The hips and tail swing along. It never stops.",
+    "needs-you": "One wing is straight up, higher than its head, the other hangs down. It looks at you with raised brows.",
+    "startled": "It didn't expect that. The wings snap up, the crest stands, the head goes back.",
+    "celebrating": "Ta-da! It bows and crouches with the wings low until 0.35 seconds, then jumps with both wings thrown up, head back, big laugh with mouth-open and eyes-glad. It lands softly, and the silk settles after it.",
+    "sleeping": "It sits over its feet like a ball of silk, the wings hang at its sides, the head has sunk into the collar and the crest lies back."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "grown-wing-right": {
+      "deg": -34
+     },
+     "grown-wing-left": {
+      "deg": -50
+     },
+     "grown-tail": {
+      "deg": 48
+     },
+     "grown-tail-high": {
+      "deg": 14
+     },
+     "grown-head": {
+      "deg": 6
+     },
+     "grown-leg-left": {
+      "deg": 14
+     },
+     "grown-leg-right": {
+      "deg": -6
+     },
+     "grown-crest-low": {
+      "deg": -30
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, broad white dove in layers of silk, as heavy as a wardrobe and very pleased with itself. Swags of silk fall down its chest. Its right wing is a cloak that hangs to the floor, its left wing holds the other half of the cloak open and shows the violet lining. A hood of silk around the neck, a knot with two corners at the back of its head, thick gold feet, and two violet scarf corners of the tail on the floor at the right.",
+   "box": [
+    585,
+    -40,
+    665,
+    515
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches. deg<0 bows to the left, deg>0 leans back.",
+     "ids": [
+      "last-wing-left-hold",
+      "last-hood-back-hold",
+      "last-body-hold",
+      "last-head-hold",
+      "last-hood-hold"
+     ],
+     "at": [
+      950,
+      390
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ],
+      "deg": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the big chest, with the hood.",
+     "ids": [
+      "last-body",
+      "last-hood",
+      "last-hood-back"
+     ],
+     "at": [
+      930,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-swag-low": {
+     "what": "The lowest swag of silk on the chest. dy sways it, a bit later than the body.",
+     "at": [
+      900,
+      320
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-swag-mid": {
+     "what": "The middle swag of silk on the chest.",
+     "at": [
+      900,
+      270
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-swag-high": {
+     "what": "The upper swag of silk on the chest.",
+     "at": [
+      900,
+      215
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with beak and crest. deg>0 lifts the beak, deg<0 lowers it. dy>0 sinks into the hood.",
+     "at": [
+      915,
+      195
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dx": [
+       -6,
+       5
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 4
+     }
+    },
+    "last-crest-high": {
+     "what": "The white corner of the knot. deg<0 stands up, deg>0 lies back.",
+     "at": [
+      950,
+      76
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-crest-low": {
+     "what": "The violet corner of the knot. deg<0 up, deg>0 down.",
+     "at": [
+      952,
+      98
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-wing-left": {
+     "what": "The left wing, holding the cloak open. deg>0 lifts it high and shows all the lining, deg<0 closes the cloak.",
+     "at": [
+      862,
+      200
+     ],
+     "range": {
+      "deg": [
+       -20,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -36,
+      "sx": 0.72,
+      "sy": 0.9
+     }
+    },
+    "last-wing-right-hold": {
+     "at": [
+      1080,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0042
+      }
+     }
+    },
+    "last-wing-right": {
+     "what": "The right wing: the cloak that hangs to the floor. deg sways it, sx>1 billows.",
+     "at": [
+      1050,
+      190
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ],
+      "sx": [
+       0.98,
+       1.05
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The violet scarf corners on the floor at the right. deg<0 lifts them.",
+     "at": [
+      1090,
+      410
+     ],
+     "range": {
+      "deg": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-tail-high": {
+     "what": "The upper corner of the tail. deg<0 up.",
+     "at": [
+      1090,
+      385
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-leg-left": {
+     "what": "The left leg, thick and short. dy<0 lifts it for a heavy step.",
+     "at": [
+      868,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-foot-left": {
+     "what": "The left foot. deg>0 lifts the toes.",
+     "at": [
+      868,
+      428
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     }
+    },
+    "last-leg-right": {
+     "what": "The right leg, half behind the cloak.",
+     "at": [
+      962,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-foot-right": {
+     "what": "The right foot. deg>0 lifts the toes.",
+     "at": [
+      962,
+      428
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down, a little.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      892,
+      114
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them: it can't believe that it worked.",
+     "at": [
+      892,
+      88
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-left": {
+     "deg": 42,
+     "dx": -36,
+     "dy": -14,
+     "sx": 1.05,
+     "sy": 1.05
+    },
+    "last-head": {
+     "deg": 3
+    },
+    "last-hip": {
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "It stands there like the star of the evening. The chest rises, the swags follow a moment later, the cloak sways.",
+    "working": "It performs, without a pause: the open wing closes over its chest and sweeps open again, the weight goes from foot to foot, and the swags and the cloak follow a moment later.",
+    "needs-you": "It lifts its open wing high beside its head, with all the violet lining showing, and waits for you.",
+    "startled": "For a moment it's as surprised as when it was a hanky: the wing snaps up, the brows shoot up, the crest stands.",
+    "celebrating": "The grand finale: it crouches and closes the cloak until 0.4 seconds, then a heavy hop with the wing thrown open and up and the head back. Big laugh with mouth-open and eyes-glad. It lands with weight, and the silk settles.",
+    "sleeping": "It has sat down over its feet, the cloak is closed around it, and the head has sunk into the hood. A mountain of silk that breathes."
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "last-wing-left": {
+      "deg": -30
+     },
+     "last-tail": {
+      "deg": 20
+     },
+     "last-head": {
+      "deg": 4
+     },
+     "last-crest-low": {
+      "deg": -20
+     },
+     "last-leg-left": {
+      "deg": 10
+     }
+    }
+   }
+  }
+ }
+}

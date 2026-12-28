@@ -1,0 +1,984 @@
+{
+ "about": "A goose that is a flat iron, the heavy iron one that tailors call a goose. Its body is the iron, with a flat, hot sole at the bottom, and an iron antler over its back is the handle. Around the root of its neck sits a flower of iron petals that opens when it's hot. It's strict, proud and easily offended: everything has to be smooth. It presses, it glides, it looks down its bill. When something goes really well, it forgets that and laughs.",
+ "forms": {
+  "baby": {
+   "about": "A gosling that is mostly head, with a little cold flat iron for a body. A closed bud of gray iron petals sits under its chin like a collar that is too big. The handle on its back is a bent nail. It stands on two big feet, holds its head low, looks left, and is offended already.",
+   "box": [
+    14,
+    146,
+    346,
+    320
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      200,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: iron, bud, wing and head. dy>0 crouches. deg<0 leans forward (left), deg>0 rocks back. dx pushes the iron forward and back.",
+     "at": [
+      220,
+      426
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -6,
+       8
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the little iron, with the handle.",
+     "at": [
+      220,
+      426
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ]
+     }
+    },
+    "baby-bud": {
+     "what": "The closed bud of petals under the chin. sy above 1 opens it a bit. deg and dy rattle, small and quick.",
+     "at": [
+      160,
+      424
+     ],
+     "range": {
+      "dy": [
+       -5,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.92,
+       1.12
+      ],
+      "sx": [
+       0.97,
+       1.06
+      ]
+     },
+     "sleep": {}
+    },
+    "baby-head": {
+     "what": "The big head with the bill, looks left. deg>0 lifts the bill, deg<0 lowers it. dy<0 stretches up, dx<0 pushes the head forward (left): it hisses.",
+     "at": [
+      172,
+      372
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -10,
+       6
+      ],
+      "dx": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 10,
+      "dx": -4
+     }
+    },
+    "baby-quiff": {
+     "what": "The orange tuft of hair on the head. It wobbles after every movement.",
+     "at": [
+      150,
+      284
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "at": [
+      112,
+      340
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -1,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "The flat, heavy lids over both eyes. dy<0 raises them: surprised. dy>0 lowers them: more annoyed.",
+     "at": [
+      112,
+      326
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The small brown wing on its side, points right. deg<0 lifts it, deg>0 lets it hang. It flaps with it.",
+     "at": [
+      218,
+      376
+     ],
+     "range": {
+      "deg": [
+       -38,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-foot-far": {
+     "what": "The front foot (left). dy<0 lifts it, deg>0 lifts the toes. It stomps.",
+     "at": [
+      172,
+      420
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -4,
+       16
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The back foot (right). dy<0 lifts it, deg>0 lifts the toes. It stomps.",
+     "at": [
+      246,
+      420
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -4,
+       16
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -82,
+     "dx": 14,
+     "dy": -30,
+     "sx": 1.6,
+     "sy": 1.6
+    },
+    "baby-hip": {
+     "deg": 2
+    },
+    "baby-head": {
+     "deg": 6,
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It stands there and pouts. It breathes, the tuft wobbles, once it stretches its head forward and hisses without opening its bill, and the bud rattles.",
+    "needs-you": "It holds its little wing straight up and looks at you, the head lifted, because you keep it waiting.",
+    "celebrating": "It crouches, jumps, the head goes up, the bud opens a bit, the wing flaps, both feet dangle. Big laugh with mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands with a squash, and everything rattles.",
+    "sleeping": "It has sat down on its feet, and its heavy head lies on the bud like on a pillow. The head and the iron rise and sink with its breath.",
+    "talking": "It complains: the head pecks forward with every word, the wing flaps a little."
+   }
+  },
+  "grown": {
+   "about": "A proud goose that stands on two orange feet and looks left. Its body is a flat iron with a pointed toe at the left and a glowing sole right above the feet. The neck stands up at the front out of an open flower of golden petals. An iron antler over the back is the handle. One brown wing at its side points right.",
+   "box": [
+    276,
+    -30,
+    528,
+    496
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -44,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: the iron, flower, wing, neck and head. dx pushes the iron forward (left, dx<0) and back, like ironing. dy>0 crouches. deg<0 leans forward (left), deg>0 rears back and lifts the toe.",
+     "at": [
+      570,
+      410
+     ],
+     "range": {
+      "dx": [
+       -13,
+       13
+      ],
+      "dy": [
+       -6,
+       14
+      ],
+      "deg": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 28
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the whole iron. Everything on it moves along.",
+     "at": [
+      565,
+      415
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-antler": {
+     "what": "The handle over its back. It only trembles a little.",
+     "at": [
+      620,
+      290
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-flower": {
+     "what": "The golden flower around the root of its neck. The hotter or the more offended it is, the wider it opens: sx and sy above 1, quickly, and it closes slowly. deg rattles.",
+     "ids": [
+      "grown-flower-back",
+      "grown-flower-front"
+     ],
+     "at": [
+      476,
+      272
+     ],
+     "range": {
+      "sx": [
+       0.9,
+       1.14
+      ],
+      "sy": [
+       0.86,
+       1.16
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sx": 0.97,
+      "sy": 0.9
+     }
+    },
+    "grown-neck-bend": {
+     "what": "The whole neck with the head, from the middle of the flower. deg<0 leans it forward (left), deg>0 draws it back, ready to strike.",
+     "at": [
+      480,
+      284
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-neck": {
+     "what": "The length of the neck. sy above 1 stretches it up, below 1 pulls the head in. The head moves along.",
+     "at": [
+      480,
+      300
+     ],
+     "range": {
+      "sy": [
+       0.82,
+       1.14
+      ]
+     },
+     "sleep": {
+      "sy": 0.52
+     }
+    },
+    "grown-head-hold": {
+     "at": [
+      466,
+      180
+     ],
+     "follows": {
+      "joint": "grown-neck",
+      "dy": {
+       "sy": -120
+      }
+     }
+    },
+    "grown-head": {
+     "what": "The head with the bill, looks left. deg>0 lifts the bill, deg<0 lowers it. dx<0 pushes it forward.",
+     "at": [
+      472,
+      172
+     ],
+     "range": {
+      "deg": [
+       -11,
+       14
+      ],
+      "dx": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dx": -4
+     }
+    },
+    "grown-quiff": {
+     "what": "The orange hair on the head. It wobbles after every movement.",
+     "at": [
+      478,
+      112
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "at": [
+      445,
+      140
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -1,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The flat, heavy lids over both eyes. dy<0 raises them: surprised. dy>0 lowers them: more annoyed.",
+     "at": [
+      445,
+      131
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The brown wing at its side, points right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      590,
+      312
+     ],
+     "range": {
+      "deg": [
+       -34,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-leg-far": {
+     "what": "The front leg (left). dy<0 lifts it: it stomps. deg>0 swings the foot forward (left).",
+     "at": [
+      516,
+      370
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The front foot. deg>0 lifts the toes, deg<0 puts them down.",
+     "at": [
+      512,
+      424
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The back leg (right). dy<0 lifts it: it stomps. deg>0 swings the foot forward (left).",
+     "at": [
+      626,
+      370
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The back foot. deg>0 lifts the toes, deg<0 puts them down.",
+     "at": [
+      622,
+      424
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -94,
+     "dx": 2,
+     "dy": -26,
+     "sx": 1.45,
+     "sy": 1.2
+    },
+    "grown-neck": {
+     "sy": 1.05
+    },
+    "grown-neck-bend": {
+     "deg": -6
+    },
+    "grown-hip": {
+     "deg": 2
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It stands there with its neck straight and holds itself back. It breathes, the flower slowly opens a bit, then it rattles and closes again. Once it draws its neck back and looks down its bill at a wrinkle.",
+    "working": "It irons, without a pause: the whole iron pushes forward and back with long, firm strokes, it leans into every stroke, the neck pumps along, and at the end of each stroke the flower rattles open.",
+    "needs-you": "It holds one wing straight up, higher than its head, the neck long, and looks at you.",
+    "startled": "The neck shoots up, the flower snaps wide open, the lids go up, the wing lifts. Then it settles with a rattle. The bill stays shut.",
+    "celebrating": "It crouches with its neck pulled in, jumps, the neck shoots up, the flower bursts wide open, the wing is thrown up, both feet dangle. Big laugh with mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands with a hard, heavy squash and rattles.",
+    "sleeping": "It has sat down flat on its sole. The neck is pulled in, and the bill rests on the flower like on a pillow. The flower and the head rise and fall with its breath.",
+    "talking": "It scolds: the neck pecks forward with every word, and the flower rattles."
+   },
+   "fallen": {
+    "turn": 184,
+    "pose": {
+     "grown-neck-bend": {
+      "deg": -50
+     },
+     "grown-head": {
+      "deg": -14
+     },
+     "grown-wing": {
+      "deg": -30
+     },
+     "grown-leg-far": {
+      "deg": 14
+     },
+     "grown-leg-near": {
+      "deg": -14
+     },
+     "grown-foot-far": {
+      "deg": 22
+     },
+     "grown-foot-near": {
+      "deg": -16
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy goose that is one massive flat iron, wide as a stove. It has no feet any more: it lies on its white-hot sole and glides. The pointed toe is at the left, the high heel at the right. The thick neck stands in a big ruff of long, soft white down with golden roots. The head looks left and a bit down, calm and strict. A thick iron antler with red-hot tips is the handle. One big brown wing at its side points right.",
+   "box": [
+    626,
+    -66,
+    618,
+    532
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature on the ground. dx glides forward (left, dx<0) and back, like ironing. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dx": [
+       -16,
+       16
+      ],
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The whole iron with everything on it. deg>0 lifts the toe at the left, as if it tips back on its heel. dy<0 lifts it a little.",
+     "at": [
+      1150,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {}
+    },
+    "last-body": {
+     "what": "Breathing of the whole iron. Everything on it moves along.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.988,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-antler": {
+     "what": "The thick handle over its back. It only trembles a little.",
+     "at": [
+      1036,
+      250
+     ],
+     "range": {
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "last-fluff": {
+     "what": "The big ruff of white down around its neck. sx and sy above 1: it fluffs up, because it's offended or proud. deg sways softly. It's light and trembles after every movement.",
+     "ids": [
+      "last-fluff-back",
+      "last-fluff-front"
+     ],
+     "at": [
+      850,
+      280
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.92
+     }
+    },
+    "last-neck-bend": {
+     "what": "The whole thick neck with the head, from the middle of the ruff. deg<0 leans it forward (left), deg>0 draws it back.",
+     "at": [
+      852,
+      292
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-neck": {
+     "what": "The length of the neck. sy above 1 stretches it up, below 1 pulls the head in. The head moves along.",
+     "at": [
+      852,
+      316
+     ],
+     "range": {
+      "sy": [
+       0.86,
+       1.16
+      ]
+     },
+     "sleep": {
+      "sy": 0.56
+     }
+    },
+    "last-head-hold": {
+     "at": [
+      812,
+      200
+     ],
+     "follows": {
+      "joint": "last-neck",
+      "dy": {
+       "sy": -118
+      }
+     }
+    },
+    "last-head": {
+     "what": "The head with the bill, looks left and a bit down. deg>0 lifts the bill, deg<0 lowers it. dx<0 pushes it forward.",
+     "at": [
+      814,
+      184
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ],
+      "dx": [
+       -10,
+       4
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dx": -4,
+      "dy": 6
+     }
+    },
+    "last-quiff": {
+     "what": "The orange hair on the head. It wobbles after every movement.",
+     "at": [
+      812,
+      114
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "at": [
+      788,
+      160
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -1,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The flat, heavy lids over both eyes. dy<0 raises them: surprised. dy>0 lowers them: more annoyed.",
+     "at": [
+      788,
+      152
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The big brown wing at its side, points right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      984,
+      308
+     ],
+     "range": {
+      "deg": [
+       -32,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -94,
+     "dx": -2,
+     "dy": -30,
+     "sx": 1.35,
+     "sy": 1.1
+    },
+    "last-neck": {
+     "sy": 1.1
+    },
+    "last-head": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It lies there, heavy and calm. It breathes, the down sways and trembles. Once it lifts its bill slowly, looks at a wrinkle, and glides a bit forward over it and back.",
+    "working": "It irons with its whole weight: long, slow, mighty strokes forward and back that never stop. The neck pumps along, the ruff swings behind, and at the end of each stroke the toe lifts a little.",
+    "needs-you": "It holds one huge wing straight up, higher than its head, the bill lifted, and looks at you.",
+    "startled": "The head jerks up, the ruff fluffs up, the toe lifts, the lids go up. Then all of it comes back down, heavily. The bill stays shut.",
+    "celebrating": "It presses itself down, then the whole iron jumps, the head goes up, the ruff bursts open, the wing is thrown up. Big laugh with mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands with a heavy squash, and the down trembles.",
+    "sleeping": "The neck is pulled in, and the head lies deep in its own white down. The down and the head rise and fall with its deep breath.",
+    "talking": "It speaks slowly and heavily, the head goes down with every word, and the down trembles."
+   },
+   "fallen": {
+    "turn": 191,
+    "pose": {
+     "last-neck-bend": {
+      "deg": -30
+     },
+     "last-head": {
+      "deg": -12
+     },
+     "last-wing": {
+      "deg": -30
+     },
+     "last-fluff": {
+      "sx": 1.05,
+      "sy": 0.9
+     }
+    }
+   }
+  }
+ }
+}

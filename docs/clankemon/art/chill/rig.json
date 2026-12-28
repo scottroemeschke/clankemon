@@ -1,0 +1,914 @@
+{
+ "about": "A deep-sea gecko whose own body turns into dry ice. Its paws are clear ice, a low row of ice plates runs down its back, and cold vapor flows off it in thin sheets. Small and light at first, then slender and proud. In the end, it is a hulking giant whose huge arms, shoulders and back are ice. It moves slowly and calmly, and sometimes suddenly very fast, like a gecko.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground, a bit to the left. One front paw is already ice. It holds it up on the left, next to its face, and looks at it, amazed. Its hands are empty. The other front paw and the hind paw are still skin.",
+   "box": [
+    -20,
+    170,
+    360,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed on the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-lean": {
+     "what": "Body, head, tail and the ice paw together. dy>0 crouches a tiny bit, dy<0 stretches up, deg turns it to the side.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-tail-hold",
+      "baby-paw-hold"
+     ],
+     "at": [
+      175,
+      440
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-body": {
+     "what": "Only the body, for breathing.",
+     "at": [
+      180,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The very big head. deg<0 tilts it to the left, toward the ice paw, deg>0 to the right, dy>0 lowers it.",
+     "at": [
+      172,
+      372
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 54,
+      "deg": -4
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. At 0 they look at the ice paw, down on the left. dx 8 with dy -7 looks at the human.",
+     "at": [
+      150,
+      305
+     ],
+     "range": {
+      "dx": [
+       -1,
+       12
+      ],
+      "dy": [
+       -10,
+       2
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short, pointed tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      236,
+      422
+     ],
+     "range": {
+      "deg": [
+       -24,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "baby-paw-far": {
+     "what": "The arm with the ice paw, from the shoulder. deg>0 lifts the paw up beside the face, deg<0 lowers it. Quick changes between -2 and 16 are a wave.",
+     "at": [
+      126,
+      390
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "baby-breath": {
+     "at": [
+      48,
+      447
+     ],
+     "follows": {
+      "joint": "baby-paw-far",
+      "sy": {
+       "deg": 0.008
+      }
+     }
+    },
+    "baby-paw-near": {
+     "what": "The other front paw. dy<0 lifts it a tiny bit, to pat the ground.",
+     "at": [
+      190,
+      430
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-fog": {
+     "what": "Cold vapor on the ground under the ice paw. It drifts to the side.",
+     "at": [
+      60,
+      447
+     ],
+     "range": {
+      "dx": [
+       -10,
+       14
+      ],
+      "sy": [
+       0.7,
+       1.5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open, happy or calling",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It looks at its ice paw (pupils at 0), turns the paw a little (paw-far), then looks at the human for a moment (pupils), and back at the paw. It breathes (body), and the vapor drifts (fog).",
+    "needs-you": "It looks at you (pupils dx 8, dy -7), waves with its ice paw (paw-far up and down between -2 and 16), tilts its head, and its tail goes up (tail).",
+    "celebrating": "It crouches (lean, all sy), then hops (all dy) with its ice paw high up (paw-far 16), mouth-open, tail up, and looks at you.",
+    "sleeping": "Its chin lies on the ground (head), the ice paw lies next to it (paw-far), and only the body breathes."
+   },
+   "raise": {
+    "baby-paw-far": {
+     "deg": 40,
+     "dx": -25,
+     "dy": -20
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on three legs with a long, proud neck and looks to the left. The front paw on the left is lifted, as if it takes a step. Its lower legs and paws are clear ice, low ice plates stand along its neck, back and tail, and vapor flows down from its shoulders and from the lifted paw. It holds nothing.",
+   "box": [
+    225,
+    50,
+    640,
+    420
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      500,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "grown-frost": {
+     "at": [
+      500,
+      445
+     ],
+     "follows": {
+      "joint": "grown-all",
+      "dy": -1
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the ice legs. dy>0 crouches, dy<0 stands taller, deg<0 leans forward (left).",
+     "ids": [
+      "grown-body-hold",
+      "grown-hind-up",
+      "grown-fore-up",
+      "grown-neck-hold"
+     ],
+     "at": [
+      540,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       26
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 35
+     }
+    },
+    "grown-tail-hold": {
+     "at": [
+      540,
+      400
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.5,
+      "deg": 0.6
+     }
+    },
+    "grown-hindfar-up": {
+     "at": [
+      515,
+      380
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     }
+    },
+    "grown-arm-hold": {
+     "at": [
+      430,
+      350
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.6
+     }
+    },
+    "grown-body": {
+     "what": "Only the body with the plates on its back, for breathing.",
+     "at": [
+      520,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The long neck with the head on it, from the chest. deg<0 lowers it forward (left and down), deg>0 pulls it back and up, very proud.",
+     "at": [
+      447,
+      318
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -78
+     }
+    },
+    "grown-head": {
+     "what": "The head on the neck. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      410,
+      222
+     ],
+     "range": {
+      "deg": [
+       -15,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 74,
+      "dy": 0
+     }
+    },
+    "grown-crest": {
+     "what": "Two small ice plates at the back of the head. They swing a little behind every movement of the head.",
+     "at": [
+      446,
+      180
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      387,
+      176
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-paw": {
+     "what": "The lifted front leg with its ice paw, from the shoulder. deg>0 lifts the paw up to the left, to wave. deg<0 puts it down toward the ground, to stamp frost onto it.",
+     "at": [
+      428,
+      346
+     ],
+     "range": {
+      "deg": [
+       -7,
+       56
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-pour": {
+     "at": [
+      350,
+      447
+     ],
+     "follows": {
+      "joint": "grown-paw",
+      "sy": {
+       "deg": -0.016
+      },
+      "sx": {
+       "deg": -0.014
+      }
+     }
+    },
+    "grown-fore-low": {
+     "what": "The near front ice paw. dy<0 lifts it a little, to tap on the ground.",
+     "at": [
+      455,
+      440
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The pointed tail with its plates, low behind it. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      606,
+      345
+     ],
+     "range": {
+      "deg": [
+       -22,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "grown-veil-hold": {
+     "at": [
+      512,
+      447
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0068
+      }
+     }
+    },
+    "grown-veil": {
+     "what": "The sheet of vapor that flows from its back to the ground behind it, between its legs and behind its tail. sx makes it wider, dx drifts.",
+     "at": [
+      512,
+      447
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.8,
+       1.25
+      ]
+     }
+    },
+    "grown-fog": {
+     "what": "Vapor on the ground. It drifts to the side.",
+     "at": [
+      500,
+      447
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.7,
+       1.6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open, happy or calling",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It stands there proudly: breathes (body), the neck sways slowly, the pupils look around, the tail swings a little, and the vapor flows (veil, fog).",
+    "working": "It freezes the ground: again and again, it stamps its paw down (paw to -7, then up to 25), with the other paw in between (fore-low). The head looks down at it and nods along (neck, head), and with every stamp the vapor gets wider (fog, veil).",
+    "needs-you": "It stretches its neck, lifts its ice paw high and waves (paw between 26 and 56), tilts its head and looks at you, and its tail goes up (tail).",
+    "startled": "The neck jerks back, the paw jerks up (paw), it crouches (hip), and its tail shoots up. Then it settles.",
+    "celebrating": "It crouches (hip), jumps (all) with its nose up (neck, head), mouth-open, the paw high up (paw), the tail up, and it lands in a wide cloud of vapor (fog).",
+    "sleeping": "It lies flat on the ground (hip), its neck stretched out and its chin on the ground (neck, head). Only the body breathes, and the vapor lies still."
+   },
+   "raise": {
+    "grown-paw": {
+     "deg": 80,
+     "dx": -50,
+     "dy": -50,
+     "sx": 1.2,
+     "sy": 1.2
+    }
+   }
+  },
+  "last": {
+   "about": "A hulking giant that leans on two huge arms of clear ice, like a gorilla. Inside of the ice you see its old, dark arms. Its big gecko head hangs low between its shoulders and looks to the left. A mountain of ice is its back. It stands wide, on short legs, and vapor pours down from its back on both sides. Its hands are empty. Very heavy.",
+   "box": [
+    525,
+    0,
+    785,
+    480
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the hands and feet. dy<0 jumps, but it is very heavy. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.03
+      ]
+     }
+    },
+    "last-frost": {
+     "at": [
+      940,
+      445
+     ],
+     "follows": {
+      "joint": "last-all",
+      "dy": -1
+     }
+    },
+    "last-hip": {
+     "what": "Body, back, shoulders and head. dy>0 crouches between the arms, dy<0 stands taller.",
+     "ids": [
+      "last-back-hold",
+      "last-torso-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      400
+     ],
+     "range": {
+      "dy": [
+       -5,
+       22
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "last-up-l": {
+     "at": [
+      800,
+      200
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     }
+    },
+    "last-up-r": {
+     "at": [
+      1080,
+      210
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     }
+    },
+    "last-thigh-l": {
+     "at": [
+      900,
+      400
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.4
+     }
+    },
+    "last-thigh-r": {
+     "at": [
+      985,
+      400
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.4
+     }
+    },
+    "last-torso": {
+     "what": "Only the chest, for breathing.",
+     "at": [
+      942,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-back": {
+     "what": "The mountain of ice behind the head. It rises and sinks slowly with each breath.",
+     "at": [
+      942,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big, low head. deg>0 lifts the nose, deg<0 lowers it, dx<0 pushes it forward, dy>0 lowers it.",
+     "at": [
+      950,
+      270
+     ],
+     "range": {
+      "deg": [
+       -10,
+       11
+      ],
+      "dx": [
+       -12,
+       8
+      ],
+      "dy": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 62,
+      "deg": -2
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      915,
+      250
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The brows of ice. dy<0 lifts them, surprised. dy>0 lowers them, concentrated.",
+     "at": [
+      915,
+      230
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 7
+     }
+    },
+    "last-arm-l": {
+     "what": "The whole left arm, from the shoulder. deg>0 lifts the giant hand off the ground, out to the left. 0 is on the ground. Up and quickly back to 0 is a slam.",
+     "at": [
+      826,
+      190
+     ],
+     "range": {
+      "deg": [
+       0,
+       38
+      ]
+     }
+    },
+    "last-fore-l": {
+     "what": "The left forearm with the hand, from the elbow. deg>0 swings it further out and up, to show the open hand. Only while the arm is lifted.",
+     "at": [
+      738,
+      300
+     ],
+     "range": {
+      "deg": [
+       0,
+       45
+      ]
+     }
+    },
+    "last-arm-r": {
+     "what": "The whole right arm, from the shoulder. deg<0 lifts the giant hand off the ground, out to the right. 0 is on the ground.",
+     "at": [
+      1046,
+      200
+     ],
+     "range": {
+      "deg": [
+       -34,
+       0
+      ]
+     }
+    },
+    "last-fore-r": {
+     "what": "The right forearm with the hand, from the elbow. deg<0 swings it further out and up. Only while the arm is lifted.",
+     "at": [
+      1108,
+      310
+     ],
+     "range": {
+      "deg": [
+       -38,
+       0
+      ]
+     }
+    },
+    "last-veil": {
+     "what": "Vapor that pours down between the body and the right arm. It drifts.",
+     "at": [
+      1036,
+      447
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.8,
+       1.3
+      ]
+     }
+    },
+    "last-veil-2": {
+     "what": "Vapor that pours down between the body and the left arm. It drifts.",
+     "at": [
+      850,
+      447
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.8,
+       1.3
+      ]
+     }
+    },
+    "last-fog-back": {
+     "what": "The sheets of vapor that pour down from its back on both sides. dx drifts, sx makes them wider.",
+     "at": [
+      940,
+      447
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "last-fog": {
+     "what": "Vapor on the ground. It drifts to the side.",
+     "at": [
+      940,
+      447
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.7,
+       1.8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open, happy or calling",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It leans on its arms: breathes slowly and deeply (torso, back, hip), the head sways a little, the pupils look around, and the vapor pours (veil, veil-2, fog-back, fog).",
+    "working": "It hammers the ground with its giant hands, one after the other: arm-l lifts and slams down, then arm-r. With each slam the body sinks (hip), the head nods, and the vapor on the ground jumps up (fog). The brows are lowered.",
+    "needs-you": "It lifts its giant left arm (arm-l, fore-l), holds the open hand there and waves it slowly, lifts its head and brows and looks at you. Then it sets the hand down heavily.",
+    "startled": "The head jerks back (head), the brows shoot up, both arms jerk off the ground a little (arm-l, arm-r), it sinks (hip), and settles.",
+    "celebrating": "It crouches (hip), then rises (all) and throws both giant arms up (arm-l, fore-l, arm-r, fore-r), mouth-open, head up, and slams them down in a big cloud of vapor (fog).",
+    "sleeping": "It has sunk down between its arms (hip), its chin lies on the ground (head), and the mountain on its back rises and sinks slowly (back, torso)."
+   },
+   "raise": {
+    "last-arm-l": {
+     "deg": 132
+    }
+   }
+  }
+ }
+}

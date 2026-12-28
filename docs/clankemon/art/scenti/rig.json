@@ -1,0 +1,901 @@
+{
+ "about": "A vain, charming blue gecko. Its belly and its leaf tail are see-through and hold rose perfume. Smooth, slow, elegant movements, always a bit posed. The perfume sloshes after each movement.",
+ "forms": {
+  "baby": {
+   "about": "A hatchling on four stiff legs, seen from the front left. Huge head on the left, small glass belly, leaf tail up on the right.",
+   "box": [
+    -5,
+    170,
+    390,
+    290
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 jumps.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The belly, for breathing.",
+     "at": [
+      185,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "sx": 1.04
+     }
+    },
+    "baby-liquid": {
+     "what": "The perfume in the belly. Turn it a little against the body's movement, a bit later: then it sloshes and stays level.",
+     "at": [
+      185,
+      391
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head. deg>0 lifts the nose, deg<0 lowers it. dy>0 ducks.",
+     "at": [
+      165,
+      330
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 80,
+      "deg": -3
+     },
+     "ids": [
+      "baby-head-hold"
+     ]
+    },
+    "baby-tail": {
+     "what": "The leaf tail. deg>0 lets it sink to the right, deg<0 lifts it.",
+     "at": [
+      228,
+      378
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 52,
+      "dy": 22
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      124,
+      290
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-front": {
+     "what": "The front leg on the left. dy<0 lifts it, deg turns it at the shoulder.",
+     "at": [
+      136,
+      372
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": 38
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The hind leg on the right. dy<0 lifts it.",
+     "at": [
+      216,
+      384
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": -32
+     }
+    },
+    "baby-lids": {
+     "what": "Both rose eyelids. dy<0 opens the eyes wide, dy>0 is a slow, charming, half-closed look.",
+     "at": [
+      124,
+      290
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     },
+     "ids": [
+      "baby-lid-l",
+      "baby-lid-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, rose lids",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-front": {
+     "deg": 192,
+     "dx": 60,
+     "dy": -44,
+     "sy": 1.25
+    },
+    "baby-tail": {
+     "deg": 16
+    },
+    "baby-lids": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the drops slosh, and it lifts its chin to show its better side. The leaf tail sways.",
+    "needs-you": "It holds one front foot up high behind its head and keeps it there, the lids are up, and it looks at you with a small, calm smile.",
+    "celebrating": "A stiff-legged hop: all goes to dy -40 while it laughs with mouth-open and eyes-glad both on together, then right back down. The legs keep their pose. The liquid sloshes after it.",
+    "sleeping": "It lies flat, chin on the ground, the tail has sunk. Slow breathing."
+   }
+  },
+  "grown": {
+   "about": "Stands low on all fours, seen from the side, facing left, chest up and hips down. The whole trunk is a glass bottle with a golden neck behind the head, half full of rose perfume. The leaf tail lies behind it on the right. It leans on its straight front legs.",
+   "box": [
+    270,
+    20,
+    520,
+    450
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole gecko, fixed at the feet. dy<0 jumps.",
+     "at": [
+      520,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Glass trunk, neck and head together, the feet stay. dy>0 crouches, deg<0 leans forward (left).",
+     "at": [
+      620,
+      390
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -22,
+      "dy": 8
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "The glass trunk, for breathing.",
+     "at": [
+      590,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-liquid": {
+     "what": "The perfume in the belly. Turn it a little against the body's movement, a bit later: then it sloshes and stays level.",
+     "at": [
+      540,
+      300
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      460,
+      190
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 19,
+      "dy": 150,
+      "dx": -14
+     }
+    },
+    "grown-neck": {
+     "what": "The neck under the head. It follows the head a little.",
+     "at": [
+      466,
+      220
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -50,
+      "dy": 36
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      406,
+      130
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The leaf tail. deg<0 lifts it, deg>0 lets it sink to the right.",
+     "at": [
+      636,
+      372
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-leg-front": {
+     "what": "The front leg near you. deg>0 swings it forward (left).",
+     "at": [
+      486,
+      320
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 36,
+      "dy": 34
+     }
+    },
+    "grown-leg-front-low": {
+     "what": "Its lower part with the hand. deg>0 lifts the hand forward.",
+     "at": [
+      460,
+      380
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "grown-leg-front-hand": {
+     "what": "The hand. deg>0 lifts the fingers, deg<0 presses them down.",
+     "at": [
+      448,
+      416
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-leg-front-far": {
+     "what": "The other front leg. deg>0 swings it forward (left).",
+     "at": [
+      452,
+      300
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 62,
+      "dy": 96,
+      "dx": 52
+     }
+    },
+    "grown-leg-front-far-low": {
+     "what": "Its lower part with the hand.",
+     "at": [
+      412,
+      368
+     ],
+     "range": {
+      "deg": [
+       -8,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-leg-hind": {
+     "what": "The thick hind leg. dy<0 lifts it.",
+     "at": [
+      620,
+      420
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-hind-low": {
+     "what": "Its foot. deg>0 lifts the toes and taps.",
+     "at": [
+      584,
+      430
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both rose eyelids. dy<0 opens the eyes wide, dy>0 is a slow, charming, half-closed look.",
+     "at": [
+      406,
+      130
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     },
+     "ids": [
+      "grown-lid-l",
+      "grown-lid-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, rose lids",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-front": {
+     "deg": 200,
+     "dx": 54,
+     "dy": -98
+    },
+    "grown-leg-front-low": {
+     "deg": -44
+    },
+    "grown-leg-front-hand": {
+     "deg": -58,
+     "sy": 1.5
+    },
+    "grown-lids": {
+     "dy": -7
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, chest up. The perfume sloshes and comes to rest, the tail sways, and once it turns its head to its better side with slow lids.",
+    "working": "It steps on the spot with both front hands in turn, quick and small, looks down at them, and the perfume sloshes from side to side.",
+    "needs-you": "It holds one front hand up high behind its head and keeps it there, lids up, with a calm smile.",
+    "startled": "It jerks up, lids wide open, all legs stiff, the perfume jumps. Then it sinks down again and acts as if nothing happened.",
+    "celebrating": "One big hop: all goes to dy -40 while it laughs with mouth-open and eyes-glad, head thrown back, and lands right back down. The legs keep their pose, no arm is raised. The perfume splashes, then a second, smaller hop.",
+    "sleeping": "The chest has sunk to the ground, the head lies on the front hands, the tail lies flat. Slow breathing."
+   }
+  },
+  "last": {
+   "about": "A huge gecko that lies on its side like a diva on a sofa, seen from the front. The head is on the left, with the chin on its left hand. The other arm lies along its side. The belly is a heavy bottle of cut glass, full of rose and violet perfume, with a golden neck. It never stands up.",
+   "box": [
+    630,
+    -50,
+    586,
+    515
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole heavy gecko, fixed at the ground. dy<0 bounces.",
+     "at": [
+      970,
+      441
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The big belly, for breathing. sy>1 is a deep breath.",
+     "at": [
+      980,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.03
+     }
+    },
+    "last-head": {
+     "what": "The head on its hand. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      790,
+      285
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -10,
+       5
+      ],
+      "dx": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 120,
+      "deg": -15,
+      "dx": 12
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      790,
+      190
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -2,
+       5
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The neck under the head. It only follows a little.",
+     "at": [
+      890,
+      290
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -50,
+      "dy": 20
+     }
+    },
+    "last-prop-low": {
+     "what": "The forearm that holds the head. deg>0 leans to the right.",
+     "at": [
+      780,
+      412
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -76,
+      "dy": 4,
+      "dx": 34
+     }
+    },
+    "last-arm": {
+     "what": "The long arm that lies along its side. deg<0 lifts it.",
+     "at": [
+      946,
+      214
+     ],
+     "range": {
+      "deg": [
+       -22,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "dy": 34,
+      "dx": -6
+     }
+    },
+    "last-arm-low": {
+     "what": "Its forearm and hand. deg<0 lifts the hand off the thigh, deg>0 pats it.",
+     "at": [
+      1034,
+      176
+     ],
+     "range": {
+      "deg": [
+       -50,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-leg": {
+     "what": "The hind leg.",
+     "at": [
+      1120,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-leg-low": {
+     "what": "The foot. deg>0 lifts the toes and taps.",
+     "at": [
+      1060,
+      430
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "last-liquid": {
+     "what": "The surface of the perfume near the top of the belly. A little deg after a movement: it sloshes and stays level.",
+     "at": [
+      980,
+      226
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The leaf tail on the ground. deg<0 lifts the tip to the left, deg>0 lets it sink.",
+     "at": [
+      1110,
+      430
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-lids": {
+     "what": "Both rose eyelids. dy<0 opens the eyes wide, dy>0 is a slow, charming, half-closed look.",
+     "at": [
+      790,
+      190
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     },
+     "ids": [
+      "last-lid-l",
+      "last-lid-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, rose lids",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm": {
+     "deg": -34
+    },
+    "last-arm-low": {
+     "deg": -108
+    },
+    "last-lids": {
+     "dy": -7
+    }
+   },
+   "ideas": {
+    "idle": "It lies there and breathes deeply. The fingers pat its thigh, one foot taps, the tail tip sways, and it looks over to you with slow lids.",
+    "working": "It works without getting up: the hand taps on the thigh in a quick rhythm, the foot taps along, the head nods on its hand, eyes down.",
+    "needs-you": "It lifts the long arm straight up, high over its head, and holds it there like a guest who calls the waiter. Lids up, calm smile.",
+    "startled": "The head jerks up from the hand, lids wide open, the arm flies up a bit, and the whole belly wobbles. Then it lies down again, as if it was on purpose.",
+    "celebrating": "It throws the long arm up with a big laugh and eyes-glad, the whole body bounces once, heavy, and the arm drops right back down.",
+    "sleeping": "The head has slid from the hand onto the forearm on the ground. The big belly rises and sinks slowly."
+   }
+  }
+ }
+}

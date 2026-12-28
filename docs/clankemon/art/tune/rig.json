@@ -1,0 +1,1106 @@
+{
+ "about": "A moose that stands upright and has the wide wings, the thin tail and the bright belly of a manta ray. Glowing strings hang between its brass antlers, and it plays them. It moves softly, in time, as if to slow music, and its wings follow a little late.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground with both hooves toward us, and looks left. Short wings, antler stubs with a single string.",
+   "box": [
+    5,
+    180,
+    280,
+    280
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, sitting. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, wings and head, but not the legs. dy>0 sinks down, deg rocks it from side to side.",
+     "ids": [
+      "baby-wings-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      150,
+      436
+     ],
+     "range": {
+      "dy": [
+       0,
+       6
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the tummy grows and shrinks.",
+     "at": [
+      150,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and antler stubs. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      150,
+      368
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 31,
+      "dx": -3
+     }
+    },
+    "baby-string": {
+     "what": "The one short string of light between the antler stubs. sy plucks it. Its ends stay in place.",
+     "at": [
+      147,
+      254
+     ],
+     "range": {
+      "sy": [
+       0.1,
+       1.9
+      ]
+     }
+    },
+    "baby-ear-left": {
+     "what": "The far ear, on the left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      94,
+      312
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-ear-right": {
+     "what": "The near ear, on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      194,
+      312
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-wing-left": {
+     "what": "The short left wing. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      124,
+      394
+     ],
+     "range": {
+      "deg": [
+       -10,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-wing-right": {
+     "what": "The short right wing. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      172,
+      392
+     ],
+     "range": {
+      "deg": [
+       -30,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-tail": {
+     "what": "The thin tail with a small star at its end. deg<0 lifts it.",
+     "at": [
+      176,
+      424
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx>0 looks toward the human.",
+     "ids": [
+      "baby-pupil-left",
+      "baby-pupil-right"
+     ],
+     "at": [
+      135,
+      318
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       2.5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth is open, singing or calling",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile",
+      "baby-smile-line"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, tail swings, now and then an ear twitches and string hums.",
+    "needs-you": "pupils look at the human, head tilts up, both wings lift and beg, mouth-open for a short call.",
+    "celebrating": "all hops, both wings flap, string swings hard, mouth-open.",
+    "sleeping": "head lies on its hooves, eyes-closed, body breathes slowly, string trembles very softly."
+   },
+   "raise": {
+    "baby-wing-left": {
+     "deg": 75,
+     "dx": -50,
+     "dy": -25,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two short legs, looks left, its far wing raised like a singer who starts a story, its near wing spread like a cape. A little comet hovers over the raised wing tip.",
+   "box": [
+    240,
+    8,
+    525,
+    462
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      518,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, both wings and head above the legs. dy>0 crouches down over the legs, deg<0 leans forward (left).",
+     "ids": [
+      "grown-wings-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      518,
+      386
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 51
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the round body grows and shrinks.",
+     "at": [
+      518,
+      386
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "Head with ears, antlers and strings. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      510,
+      275
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 60,
+      "dx": -4
+     }
+    },
+    "grown-antlers": {
+     "what": "Both antlers with the strings between them sway on the head.",
+     "at": [
+      501,
+      190
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-string-1": {
+     "what": "The top string of light between the antlers, the longest and lowest note. sy plucks it: it swings between flat (0.1) and deep (1.9). Its ends stay on the antlers.",
+     "at": [
+      503,
+      96
+     ],
+     "range": {
+      "sy": [
+       0.1,
+       1.9
+      ]
+     }
+    },
+    "grown-string-2": {
+     "what": "The second string. sy plucks it: it swings between flat (0.1) and deep (1.9). Its ends stay on the antlers.",
+     "at": [
+      503,
+      116
+     ],
+     "range": {
+      "sy": [
+       0.1,
+       1.9
+      ]
+     }
+    },
+    "grown-string-3": {
+     "what": "The third string. sy plucks it: it swings between flat (0.1) and deep (1.9). Its ends stay on the antlers.",
+     "at": [
+      503,
+      137
+     ],
+     "range": {
+      "sy": [
+       0.1,
+       1.9
+      ]
+     }
+    },
+    "grown-string-4": {
+     "what": "The lowest string, the shortest and highest note. sy plucks it: it swings between flat (0.1) and deep (1.9). Its ends stay on the antlers.",
+     "at": [
+      503,
+      156
+     ],
+     "range": {
+      "sy": [
+       0.1,
+       1.9
+      ]
+     }
+    },
+    "grown-ear-left": {
+     "what": "The far ear, on the left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      462,
+      218
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-ear-right": {
+     "what": "The near ear, on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      548,
+      220
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-wing-left": {
+     "what": "The raised far wing, an arm. deg>0 lifts it higher, deg<0 lowers it. The little comet over its tip moves along.",
+     "at": [
+      500,
+      300
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-wing-left-tip": {
+     "what": "The tip of the raised wing, its hand. deg>0 bends it up and in, deg<0 down. It waves.",
+     "at": [
+      382,
+      280
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-wing-right": {
+     "what": "The near wing, spread to the right like a cape. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      540,
+      290
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 19
+     }
+    },
+    "grown-wing-right-tip": {
+     "what": "The tip of the right wing. deg<0 bends it up, deg>0 down.",
+     "at": [
+      646,
+      275
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-dust": {
+     "what": "A little comet with three specks of dust that hovers over the raised wing tip.",
+     "at": [
+      320,
+      155
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -14,
+       8
+      ],
+      "deg": [
+       -30,
+       30
+      ]
+     },
+     "sleep": {
+      "dx": 48,
+      "dy": 11
+     }
+    },
+    "grown-tail": {
+     "what": "The whole thin tail, which lies on the ground behind it. deg<0 lifts it.",
+     "at": [
+      545,
+      398
+     ],
+     "range": {
+      "deg": [
+       -9,
+       1
+      ]
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The end of the tail with a burning star of dust. deg<0 curls it in, deg>0 stretches it out.",
+     "at": [
+      643,
+      431
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-tail-star": {
+     "what": "The star of dust at the tail tip glows bigger and smaller.",
+     "at": [
+      705,
+      391
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.25
+      ],
+      "sy": [
+       0.8,
+       1.3
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.75
+     }
+    },
+    "grown-hoof-left": {
+     "what": "The left hoof taps the beat. deg>0 lifts its toe, the heel stays on the ground.",
+     "at": [
+      503,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 toward the human and right.",
+     "ids": [
+      "grown-pupil-left",
+      "grown-pupil-right"
+     ],
+     "at": [
+      480,
+      222
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       2.5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "ids": [
+      "grown-brow-left",
+      "grown-brow-right"
+     ],
+     "at": [
+      485,
+      190
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth is open, singing or calling",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile",
+      "grown-smile-line"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, both wings rise and sink slowly like under water, string-1 to string-4 hum one after the other, tail-tip sways.",
+    "working": "It composes: hoof-left taps the beat, wing-left and its tip conduct, dust dances along, and string-1 to string-4 are plucked in a pattern while head nods.",
+    "needs-you": "pupils and head turn to the human, brows go up, wing-left-tip waves, and string-4 rings twice.",
+    "startled": "all jumps, both wings and both ears shoot up, all strings swing at once, brows go up.",
+    "celebrating": "all jumps, mouth-open, wings flap wide, strings play a run from string-1 to string-4, tail-star flares.",
+    "sleeping": "hip is down on the ground, the wings lie spread out like a ray on the sand, head hangs low, eyes-closed, body breathes slowly, and string-3 hums softly."
+   },
+   "raise": {
+    "grown-wing-right": {
+     "deg": -60,
+     "dx": 25,
+     "dy": -10
+    },
+    "grown-wing-right-tip": {
+     "deg": -10
+    }
+   }
+  },
+  "last": {
+   "about": "Flies flat and fast to the left, long and thin, legs stretched out behind. The near antler is a harp with five strings. Nothing touches the ground.",
+   "box": [
+    650,
+    -45,
+    590,
+    525
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, which flies and never stands. dx<0 shoots forward, dy moves it up and down, deg<0 dives, deg>0 climbs.",
+     "at": [
+      950,
+      300
+     ],
+     "range": {
+      "dx": [
+       -22,
+       22
+      ],
+      "dy": [
+       -24,
+       16
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 105,
+      "deg": -19
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the long body gets a little thicker and thinner.",
+     "at": [
+      930,
+      265
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.01
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with antlers. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      832,
+      222
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dy": 2
+     }
+    },
+    "last-antlers": {
+     "what": "Both long antlers, swept back, sway on the head. deg>0 presses them back.",
+     "at": [
+      822,
+      196
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-string-1": {
+     "what": "A string of light in the harp that the near antler makes, the longest, nearest to the head. sx plucks it, from straight (0.1) to bent (2). Its ends stay.",
+     "at": [
+      938,
+      113
+     ],
+     "range": {
+      "sx": [
+       0.1,
+       2
+      ]
+     }
+    },
+    "last-string-2": {
+     "what": "A string of light in the harp that the near antler makes, the second. sx plucks it, from straight (0.1) to bent (2). Its ends stay.",
+     "at": [
+      968,
+      105
+     ],
+     "range": {
+      "sx": [
+       0.1,
+       2
+      ]
+     }
+    },
+    "last-string-3": {
+     "what": "A string of light in the harp that the near antler makes, the third. sx plucks it, from straight (0.1) to bent (2). Its ends stay.",
+     "at": [
+      998,
+      98
+     ],
+     "range": {
+      "sx": [
+       0.1,
+       2
+      ]
+     }
+    },
+    "last-string-4": {
+     "what": "A string of light in the harp that the near antler makes, the fourth. sx plucks it, from straight (0.1) to bent (2). Its ends stay.",
+     "at": [
+      1026,
+      92
+     ],
+     "range": {
+      "sx": [
+       0.1,
+       2
+      ]
+     }
+    },
+    "last-string-5": {
+     "what": "A string of light in the harp that the near antler makes, the shortest, at the back. sx plucks it, from straight (0.1) to bent (2). Its ends stay.",
+     "at": [
+      1052,
+      87
+     ],
+     "range": {
+      "sx": [
+       0.1,
+       2
+      ]
+     }
+    },
+    "last-ear": {
+     "what": "The ear, laid back by the wind. deg<0 lifts it.",
+     "at": [
+      846,
+      212
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-wing-near": {
+     "what": "The big bright wing in front, pointing down and back. deg<0 sweeps it back and up, deg>0 forward.",
+     "at": [
+      925,
+      275
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -60,
+      "sx": 0.82
+     }
+    },
+    "last-wing-far": {
+     "what": "The dark wing behind, pointing down and forward (left). deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      885,
+      255
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 47
+     }
+    },
+    "last-leg-near": {
+     "what": "The near back leg, stretched out behind. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      1016,
+      308
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-shin-near": {
+     "what": "Its lower half with the hoof. deg>0 bends the knee downward.",
+     "at": [
+      1068,
+      340
+     ],
+     "range": {
+      "deg": [
+       -6,
+       18
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far back leg. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      1022,
+      286
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-shin-far": {
+     "what": "Its lower half with the hoof. deg>0 bends the knee downward.",
+     "at": [
+      1074,
+      318
+     ],
+     "range": {
+      "deg": [
+       -6,
+       18
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The long thin tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1030,
+      298
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-tail-tip": {
+     "what": "Its end, which curls up to a burning star. deg<0 curls it more, deg>0 stretches it.",
+     "at": [
+      1116,
+      307
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-tail-star": {
+     "what": "The star of dust on the tail tip glows bigger and smaller.",
+     "at": [
+      1180,
+      236
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.25
+      ],
+      "sy": [
+       0.8,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.75
+     }
+    },
+    "last-dust": {
+     "what": "Small comets and streaks that fly along behind it. dx>0 falls back, dx<0 catches up.",
+     "at": [
+      1090,
+      250
+     ],
+     "range": {
+      "dx": [
+       -14,
+       16
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The angry brows. dy<0 raises them.",
+     "at": [
+      790,
+      205
+     ],
+     "range": {
+      "dy": [
+       -4,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": -1
+     }
+    },
+    "last-gaze": {
+     "what": "The glow in both narrow eyes. dx>0 looks back toward the human.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      790,
+      215
+     ],
+     "range": {
+      "dx": [
+       -1.5,
+       2
+      ],
+      "dy": [
+       -1.5,
+       1.5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth is open, singing or calling",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile",
+      "last-smile-line"
+     ]
+    },
+    "rest": {
+     "what": "the comets and streaks behind it are gone, because it rests, and the brows are calm",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-trail-hold",
+      "last-brows-angry"
+     ]
+    }
+   },
+   "asleep": [
+    "rest"
+   ],
+   "ideas": {
+    "idle": "all rises and sinks, wing-near and wing-far beat slowly, tail waves, dust streams, one string after the other swings.",
+    "working": "all leans into a dive with small dx, the wings sweep back, string-1 to string-5 play fast runs, dust streams quickly.",
+    "needs-you": "all slows down (dx>0) and climbs, head lifts, gaze goes to the human, wing-near sweeps forward, string-1 rings twice.",
+    "startled": "all jerks back and up, both wings spread, brows go up, all strings swing.",
+    "celebrating": "all shoots forward and climbs, mouth-open, wings beat hard, all strings play, tail-star flares.",
+    "sleeping": "It has landed: all lies flat, wing-near is folded over its back, chin on the ground, eyes-closed, body breathes slowly, string-3 hums."
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": 175,
+     "dx": 30,
+     "dy": -20,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   }
+  }
+ }
+}

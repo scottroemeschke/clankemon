@@ -1,0 +1,20 @@
+# What's new
+
+For everybody who uses Clankemon. Each version has its own part, and `just release` makes it from *Unreleased*.
+
+## Unreleased
+
+**The first version.** Your coding agent's work hatches creatures on your desktop.
+
+- **More than 1,100 creatures** to find, with everything they grow into and their children. Each kind has its own work, egg, movements, chirp and dream.
+- **A website, clankemon.dev,** where you see them hatch, evolve and breed before you download anything, and watch the anime episode on an old television.
+- **Every form gets a name of its own,** such as Lugg, Lugger and Luggernaut, and the search finds all three.
+- **Every form has a number,** from 0001 on, so you see what's missing in your collection.
+- **A new level is a small moment:** a happy hop and "Level 7!", on your desktop and in your terminal. It makes no sound.
+- **They grow up** with what gets done, have rare colors and traits, and two of them can have an egg. Everybody has at least one other to have a child with.
+- **In your terminal too:** a small one typed with symbols, in a pane beside your agent. *Copy* in the settings gives you the command. It works in tmux, and should in Windows Terminal, WezTerm, Zellij and kitty.
+- **For Claude Code, Codex, OpenCode, GitHub Copilot CLI, Antigravity, pi and Qwen Code,** also in WSL. The last four are new. The desktop apps of Claude, ChatGPT (for Codex), OpenCode, Antigravity and Qwen Code should work too, but hardly anybody has tried them yet.
+- **Beside your prompt in Claude Code too,** typed with symbols, if you turn it on in the settings. It costs no tokens, and `/clankemon` hides it.
+- **A download for Windows.** On a Mac and on Linux, one script builds it.
+- **It tells you about a newer version,** with one quiet line in the window. For that, it asks GitHub once a day, and you can turn it off.
+- **Free and open source,** under the MIT license.

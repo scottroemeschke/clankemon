@@ -1,0 +1,777 @@
+{
+ "about": "A cobra that is knitted from thick ash gray wool, with a dark, finely knitted face. Its hood is the hood of a sweater. Soft, heavy and very calm: nothing upsets it. It moves slowly and without a jerk, like something warm under a blanket. It has no arms or legs, and its tail is its hand.",
+ "forms": {
+  "baby": {
+   "about": "A ball of yarn with a head in it. A coral thread lies around the face like the edge of a hood, and the loose end of the yarn is its tail, on the right. It lies on the ground and looks at you.",
+   "box": [
+    40,
+    165,
+    340,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole ball, fixed at the ground. dy<0 hops. sx and sy squash and stretch. deg rolls it a bit to the side.",
+     "at": [
+      172,
+      446
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-ball": {
+     "what": "Breathing of the ball of yarn.",
+     "at": [
+      177,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "baby-head": {
+     "what": "The head in the ball. dy>0 sinks in, dy<0 peeks out. deg tilts it.",
+     "at": [
+      156,
+      400
+     ],
+     "range": {
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 9,
+      "deg": -4
+     }
+    },
+    "baby-hood": {
+     "what": "The two threads over the forehead. dy>0 pulls them down like a hood, dy<0 lifts them.",
+     "at": [
+      158,
+      410
+     ],
+     "range": {
+      "dy": [
+       -5,
+       8
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 15
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ],
+     "at": [
+      156,
+      360
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-tongue": {
+     "what": "The small forked tongue. sy grows: it flicks out for a moment and comes back. Seldom, and quick.",
+     "at": [
+      158,
+      398
+     ],
+     "range": {
+      "sy": [
+       0.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sy": 0.02
+     }
+    },
+    "baby-tail": {
+     "what": "The loose end of the yarn, the tail. It lies on the ground to the right. deg<0 lifts it.",
+     "at": [
+      230,
+      430
+     ],
+     "range": {
+      "deg": [
+       -26,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The outer half of the tail with the tassel. deg<0 bends it in, deg>0 lays it down.",
+     "at": [
+      284,
+      434
+     ],
+     "range": {
+      "deg": [
+       -24,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, during the jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-look",
+      "baby-eyes-closed-in"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-tail": {
+     "deg": -30,
+     "sx": 1.6,
+     "sy": 1.6,
+     "dx": 6
+    },
+    "baby-tail-tip": {
+     "deg": -4
+    },
+    "baby-head": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "Slow, warm breaths. It pulls the threads a bit lower over its forehead, looks around, and the tongue flicks once.",
+    "needs-you": "It holds the loose end of its yarn up high next to its head and looks at you calmly.",
+    "celebrating": "A round little hop with a big laugh and glad eyes, and the tail flies up.",
+    "sleeping": "The hood has slid down over its closed eyes, the tail lies flat, and the ball breathes very slowly."
+   }
+  },
+  "grown": {
+   "about": "A cobra from the front that sits on two thick knitted coils like on a cushion. It wears its wide, flat hood up. The tail lies around it in front, its coral end on the left.",
+   "box": [
+    320,
+    20,
+    495,
+    445
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sx and sy squash and stretch.",
+     "at": [
+      530,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Hood and head together. dy>0 sinks into the coils, dy<0 rises out of them, deg sways to the side.",
+     "ids": [
+      "grown-hood-hold",
+      "grown-head-hold",
+      "grown-trim-hold"
+     ],
+     "at": [
+      530,
+      385
+     ],
+     "range": {
+      "dy": [
+       -8,
+       18
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the coils.",
+     "ids": [
+      "grown-body"
+     ],
+     "at": [
+      530,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.97
+     }
+    },
+    "grown-hood": {
+     "what": "The knitted hood with its coral edge. sx>1 flares it wide, sx<1 pulls it close. dy>0 pulls it down over the forehead.",
+     "ids": [
+      "grown-hood",
+      "grown-trim"
+     ],
+     "at": [
+      530,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "sx": 1.03
+     }
+    },
+    "grown-head": {
+     "what": "The head in the hood. deg tilts it, dy>0 nestles down, dx turns to the side.",
+     "ids": [
+      "grown-head"
+     ],
+     "at": [
+      530,
+      285
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       6
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "deg": -4
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ],
+     "at": [
+      530,
+      220
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-tongue": {
+     "what": "The small forked tongue. sy grows: it flicks out for a moment and comes back. Seldom, and quick.",
+     "at": [
+      530,
+      268
+     ],
+     "range": {
+      "sy": [
+       0.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sy": 0.02
+     }
+    },
+    "grown-tail": {
+     "what": "The tail. It starts at the right and lies along the ground in front of the coils. deg>0 lifts it off the ground. More than its range, and it covers the face.",
+     "at": [
+      660,
+      412
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "grown-tail-mid": {
+     "what": "The middle of the tail. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      550,
+      429
+     ],
+     "range": {
+      "deg": [
+       -5,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The coral end of the tail with its tassel. deg>0 curls it up, deg<0 lays it down.",
+     "at": [
+      421,
+      426
+     ],
+     "range": {
+      "deg": [
+       -22,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, during the jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-look",
+      "grown-eyes-closed-in"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-tail": {
+     "deg": 97,
+     "dx": 14
+    },
+    "grown-tail-mid": {
+     "deg": -3
+    },
+    "grown-tail-tip": {
+     "deg": -20
+    },
+    "grown-hip": {
+     "dy": -5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and deep, sways a little, and now and then pulls the hood closer around itself. The tip of the tail taps once, the tongue flicks once.",
+    "working": "It rocks from side to side in a calm, even beat, like somebody who knits. The tail tip taps along, and the eyes follow the rows.",
+    "needs-you": "It holds its coral tail tip up high next to its hood and looks at you, calm and patient.",
+    "startled": "It pulls its head deep into the hood, the hood flares wide, then it peeks out and settles down again.",
+    "celebrating": "It bounces once with all of its coils, the hood flares, and it laughs. mouth-open and eyes-glad are both on from 0.3 to 1.6 seconds, and eyes-closed stays off. The tail goes up fast, and is down again at 1.0 seconds, so that it covers the face only for a moment.",
+    "sleeping": "It has sunk into its own coils, the hood lies over its closed eyes, and everything rises and falls very slowly."
+   }
+  },
+  "last": {
+   "about": "A huge, heavy cobra from the front, lying in a heap of thick cable-knit coils under a hood like a tent. The chin rests on the upper coil. The tail starts at the left and lies in front, its coral end on the right.",
+   "box": [
+    645,
+    2,
+    553,
+    468
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sx and sy squash and stretch.",
+     "at": [
+      890,
+      446
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Hood and head together. dy>0 sinks into the coils, dy<0 rises out of them, deg sways to the side.",
+     "ids": [
+      "last-hood-hold",
+      "last-head-hold",
+      "last-trim-hold",
+      "last-jaw-hold"
+     ],
+     "at": [
+      890,
+      370
+     ],
+     "range": {
+      "dy": [
+       -8,
+       18
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the coils.",
+     "ids": [
+      "last-back",
+      "last-coil-low",
+      "last-coil-top"
+     ],
+     "at": [
+      930,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.97
+     }
+    },
+    "last-hood": {
+     "what": "The knitted hood with its coral edge. sx>1 flares it wide, sx<1 pulls it close. dy>0 pulls it down over the forehead.",
+     "ids": [
+      "last-hood",
+      "last-trim"
+     ],
+     "at": [
+      890,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "sx": 1.03
+     }
+    },
+    "last-head": {
+     "what": "The head in the hood. deg tilts it, dy>0 nestles down, dx turns to the side.",
+     "ids": [
+      "last-head",
+      "last-jaw"
+     ],
+     "at": [
+      890,
+      335
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       6
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5,
+      "deg": -4
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ],
+     "at": [
+      890,
+      220
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-tongue": {
+     "what": "The small forked tongue. sy grows: it flicks out for a moment and comes back. Seldom, and quick.",
+     "at": [
+      890,
+      320
+     ],
+     "range": {
+      "sy": [
+       0.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sy": 0.02
+     }
+    },
+    "last-tail": {
+     "what": "The tail. It starts at the left and lies along the ground in front of the coils. deg<0 lifts it off the ground. More than its range, and it covers the face.",
+     "at": [
+      738,
+      404
+     ],
+     "range": {
+      "deg": [
+       -16,
+       0
+      ]
+     }
+    },
+    "last-tail-mid": {
+     "what": "The middle of the tail. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      907,
+      428
+     ],
+     "range": {
+      "deg": [
+       -18,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-tail-tip": {
+     "what": "The coral end of the tail with its tassel. deg<0 curls it up, deg>0 lays it down.",
+     "at": [
+      1063,
+      429
+     ],
+     "range": {
+      "deg": [
+       -28,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, during the jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-look",
+      "last-eyes-closed-in"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-tail": {
+     "deg": -103,
+     "sx": 0.82
+    },
+    "last-tail-mid": {
+     "deg": 4
+    },
+    "last-tail-tip": {
+     "deg": 32
+    },
+    "last-hip": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and deep, sways a little, and now and then pulls the hood closer around itself. The tip of the tail taps once, the tongue flicks once.",
+    "working": "It rocks from side to side in a calm, even beat, like somebody who knits. The tail tip taps along, and the eyes follow the rows.",
+    "needs-you": "It holds its coral tail tip up high next to its hood and looks at you, calm and patient.",
+    "startled": "It pulls its head deep into the hood, the hood flares wide, then it peeks out and settles down again.",
+    "celebrating": "It bounces once with all of its coils, the hood flares, and it laughs. mouth-open and eyes-glad are both on from 0.3 to 1.6 seconds, and eyes-closed stays off. The tail goes up fast, and is down again at 1.0 seconds, so that it covers the face only for a moment.",
+    "sleeping": "It has sunk into its own coils, the hood lies over its closed eyes, and everything rises and falls very slowly."
+   }
+  }
+ }
+}

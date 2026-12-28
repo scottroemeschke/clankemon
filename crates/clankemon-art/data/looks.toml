@@ -1,0 +1,211 @@
+# What you see of each rare trait. The ids are the ones in clankemon-core/data/traits.toml.
+# colors: see looks/colors.rs. shape: wide and high are factors, leans is in degrees.
+# head, face, neck, hand, beside, above, ground, below, behind: the name of a drawing in data/props.
+# surface: a rule that paints all of it, in looks/skin. big_head: how much bigger. tail, cape, on-body: also names of drawings.
+
+# Size and shape
+giant = { shape = { wide = 1.15, high = 1.15 } }
+tiny = { shape = { wide = 0.75, high = 0.75 } }
+long = { shape = { wide = 0.86, high = 1.22 } }
+wide = { shape = { wide = 1.3, high = 0.94 } }
+leaning = { shape = { leans = 9.0 } }
+floating = { shape = { floats = 0.14 } }
+backwards = { shape = { looks_away = true } }
+upside-down = { shape = { upside_down = true } }
+heavy = { ground = "cracks", shape = { wide = 1.06 } }
+light = { beside = "pebble-rope", shape = { floats = 0.05 } }
+
+folded = { surface = "folded" }
+big-headed = { big_head = 1.38 }
+
+# Color and surface
+sickly = { face = "thermometer", colors = { hue = 128.0, strong = 0.45, light = 0.07 } }
+colorless = { colors = { strong = 0.12, light = 0.05 } }
+see-through = { solid = 0.5 }
+golden = { surface = "golden", behind = "glitter" }
+glowing = { behind = "glow", colors = { light = 0.05 } }
+negative = { colors = { reversed = true } }
+sparkly = { behind = "glitter" }
+frosty = { colors = { hue = 225.0, strong = 0.5, least = 0.04, light = 0.14 }, above = "steam" }
+rusty = { colors = { hue = 48.0, strong = 0.55, least = 0.06, light = -0.05 } }
+blushing = { face = "blush" }
+dusty = { ground = "dust", colors = { strong = 0.6 } }
+moonlit = { colors = { hue = 270.0, strong = 0.2, least = 0.025, light = 0.12 } }
+dripping = { ground = "puddle" }
+leafy = { head = "leaf-hat", ground = "ground-flowers" }
+warm = { behind = "warm-air" }
+
+rainbow = { surface = "rainbow" }
+starry = { surface = "starry" }
+striped = { surface = "striped" }
+dotted = { surface = "dotted" }
+pixelated = { surface = "pixelated" }
+painted = { surface = "painted", ground = "paint-puddle" }
+half-and-half = { surface = "half-and-half" }
+outlined = { surface = "outlined" }
+muddy = { surface = "muddy" }
+patched = { on-body = ["patch"] }
+stamped = { on-body = ["sticker-palm", "sticker-stamp", "sticker-glass"] }
+
+# What it wears
+roller = { surface = "boots", skates = true, shape = { floats = 0.062 } }
+socks = { surface = "socks" }
+ghost-costume = { surface = "ghost-costume" }
+armored = { head = "saucepan", on-body = ["pot-lid", "cake-tin"] }
+crafty = { head = "cardboard-helmet", on-body = ["cardboard-plate"], hand = "cardboard-sword" }
+royal = { head = "crown" }
+fancy = { neck = "bow-tie" }
+undercover = { face = "mustache" }
+knighted = { head = "bucket" }
+caped = { cape = "cape", neck = "cape-tie" }
+cool = { face = "sunglasses" }
+bandaged = { face = "plaster" }
+wizard = { head = "wizard" }
+detective = { head = "deerstalker", hand = "magnifier" }
+pirate = { head = "pirate", face = "eyepatch" }
+cook = { head = "cook" }
+astronaut = { face = "astronaut" }
+diver = { face = "diver" }
+birthday = { head = "party-hat" }
+overdressed = { neck = "scarves" }
+barefoot = { beside = "shoes" }
+flowery = { head = "flower" }
+antlered = { head = "antlers" }
+winged = { behind = "paper-wings" }
+masked = { face = "carnival-mask" }
+umbrella = { hand = "open-umbrella" }
+medical = { neck = "stethoscope" }
+judge = { head = "wig", hand = "gavel" }
+referee = { neck = "whistle" }
+coach = { head = "headband", neck = "whistle" }
+conductor = { hand = "baton", neck = "bow-tie" }
+bells = { neck = "bells" }
+tagged = { neck = "price-tag" }
+backpacked = { behind = "backpack" }
+gloved = { hand = "glove" }
+curlers = { head = "curlers" }
+
+# What it carries, or keeps next to it
+balloon = { hand = "balloon" }
+pet = { beside = "snail" }
+gardener = { beside = "flower-pot" }
+fisher = { hand = "fishing-rod" }
+reader = { hand = "open-book" }
+rock-friend = { beside = "rock-friend" }
+snacker = { hand = "snack-bag" }
+lantern = { hand = "lantern" }
+collector = { beside = "spoons" }
+musician = { hand = "violin" }
+drummer = { hand = "drumsticks" }
+painter = { beside = "easel" }
+photographer = { hand = "camera" }
+mapmaker = { hand = "old-map" }
+letter-writer = { hand = "letter" }
+beekeeper = { above = "bee" }
+baker = { beside = "cake" }
+broom = { hand = "broom" }
+ladder = { beside = "ladder" }
+alarm-clock = { beside = "alarm-clock" }
+trophy = { beside = "trophy" }
+suspicious-box = { beside = "box-with-holes" }
+anvil = { beside = "anvil" }
+key = { hand = "old-key" }
+pillow = { hand = "pillow" }
+kite-flyer = { hand = "kite" }
+snowball = { hand = "snowball" }
+ice-cream = { hand = "ice-cream" }
+mirror = { hand = "hand-mirror" }
+shopkeeper = { beside = "shop-stand" }
+judgmental-frog = { beside = "frog" }
+treasure-map = { hand = "half-map" }
+broken-tv = { beside = "old-tv" }
+lucky = { hand = "clover" }
+telescope = { hand = "telescope" }
+telephone = { hand = "can-phone" }
+wheelbarrow = { beside = "wheelbarrow" }
+
+# What happens around it
+haunted = { haunted = true }
+doomed = { above = "rain-cloud" }
+stormy = { above = "storm-cloud" }
+sunny = { above = "little-sun" }
+snowy = { above = "snow-cloud" }
+windy = { behind = "wind" }
+foggy = { ground = "fog" }
+electric = { behind = "sparks" }
+musical = { above = "notes" }
+bubbly = { above = "bubbles" }
+butterflied = { above = "butterflies" }
+followed-by-a-duck = { beside = "duck" }
+smelly = { above = "smelly" }
+perfumed = { above = "perfumed" }
+smoking = { above = "smoke-ears" }
+spotlit = { behind = "spotlight" }
+orbited = { behind = "planet" }
+gravity = { ground = "small-things" }
+portal = { beside = "portal" }
+footprints = { ground = "foot-lights" }
+flowers-grow = { ground = "ground-flowers" }
+lucky-star = { above = "shooting-star" }
+cobwebs = { head = "cobweb" }
+leaves-fall = { above = "falling-leaf" }
+dreams-out-loud = { above = "thought-cloud" }
+confetti = { above = "confetti" }
+
+fiery = { tail = "candle-flame" }
+shadowless = { below = "no-shadow" }
+
+# How it talks
+loud = { hand = "megaphone" }
+silent = { face = "tape" }
+liar = { neck = "medal" }
+counting = { hand = "tally" }
+dramatic = { behind = "curtain" }
+reporter = { hand = "microphone" }
+bargaining = { hand = "scales" }
+romantic = { above = "hearts" }
+correcting = { hand = "red-pen" }
+agreeing = { hand = "thumb-up" }
+contrary = { hand = "thumb-down" }
+
+# What it's like
+old = { face = "reading-glasses", colors = { strong = 0.3, light = 0.05 } }
+mad = { behind = "angry-glow", above = "steam" }
+shy = { face = "paper-bag" }
+sleepless = { face = "dark-rings", hand = "scythe-cup" }
+drowsy = { head = "nightcap" }
+homesick = { hand = "suitcase" }
+obsessed = { hand = "button" }
+thief = { hand = "semicolon" }
+lazy = { ground = "blanket" }
+brave = { hand = "wooden-sword" }
+jealous = { colors = { hue = 145.0, strong = 0.9, least = 0.05 } }
+generous = { hand = "gift" }
+greedy = { beside = "safe" }
+vain = { hand = "comb" }
+clumsy = { beside = "broken-vase" }
+tidy = { beside = "tidy-stack" }
+chaotic = { beside = "heap" }
+superstitious = { neck = "charms" }
+homemade-inventor = { beside = "machine" }
+matchmaker = { hand = "bow-and-arrow" }
+landlord = { beside = "private-sign" }
+tourist = { head = "sun-hat", hand = "camera" }
+retired = { beside = "deck-chair" }
+on-strike = { hand = "strike-sign" }
+waiting = { beside = "ticket-and-case" }
+overprotective = { hand = "shield" }
+conspiracy = { beside = "string-board" }
+unimpressed = { face = "monocle-brow" }
+chosen-one = { beside = "sword-in-stone" }
+haggling-with-fate = { hand = "dice" }
+sentimental = { hand = "handkerchief" }
+night-owl = { beside = "moon-lamp" }
+
+# Words that get replaced
+cat-talk = { head = "cat-ears" }
+sheep-talk = { head = "wool" }
+cow-talk = { neck = "bell" }
+owl-talk = { face = "round-glasses" }
+robot-talk = { head = "antenna" }
+one-vowel = { neck = "big-o" }

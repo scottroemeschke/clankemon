@@ -1,0 +1,1324 @@
+{
+ "about": "A young shovel-tusker, an ancient elephant with a shovel of liquid silver for a lower jaw. Heavy, but as eager as a puppy: it wants to dig right now. It has a trunk that it uses like a hand, large ears like sheets of paper, and four thick pillar legs.",
+ "forms": {
+  "grown": {
+   "about": "It stands on four thick legs in three-quarter view to the left, its spade just over the ground, its trunk up, and looks at you: here? can I? now?",
+   "box": [
+    180,
+    -60,
+    670,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      600,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head, tail. dy>0 crouches, deg<0 leans forward (left). The legs follow.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      600,
+      360
+     ],
+     "range": {
+      "dy": [
+       -3,
+       20
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 70
+     }
+    },
+    "grown-body": {
+     "what": "The body. It breathes with sx and sy.",
+     "at": [
+      600,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, trunk and shovel. deg<0 pushes the shovel down to the ground, deg>0 lifts the face and the shovel.",
+     "at": [
+      510,
+      230
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ],
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": 0
+     }
+    },
+    "grown-jaw": {
+     "what": "The lower jaw with the big silver shovel. deg>0 swings the shovel up and forward, deg<0 pulls it in. This is how it digs: up, and down again.",
+     "at": [
+      452,
+      284
+     ],
+     "range": {
+      "deg": [
+       -4,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": 54
+     }
+    },
+    "grown-jaw-keep": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 1.1
+      }
+     },
+     "at": [
+      452,
+      284
+     ],
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-trunk": {
+     "what": "The root of the trunk. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      428,
+      240
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-trunk-mid": {
+     "what": "The middle of the trunk. deg>0 curls it in, deg<0 stretches it out.",
+     "at": [
+      364,
+      250
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-trunk-tip": {
+     "what": "The tip of the trunk, like a finger. It wiggles.",
+     "at": [
+      337,
+      233
+     ],
+     "range": {
+      "deg": [
+       -30,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear, like a big sheet. It flaps: sx<1 turns it away, deg swings it.",
+     "at": [
+      528,
+      180
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "sx": [
+       0.78,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. It flaps like the near one.",
+     "at": [
+      402,
+      176
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "sx": [
+       0.78,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-tail": {
+     "what": "The tail. It wags.",
+     "at": [
+      708,
+      244
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 92
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      448,
+      194
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The two white brow patches. dy<0 raises them, eager and full of hope.",
+     "at": [
+      460,
+      150
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-leg-hind-far": {
+     "what": "The hind far leg. It stands on the ground: turn it only a little.",
+     "at": [
+      621,
+      324
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-leg-hind-far-shaft": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00741
+      }
+     },
+     "at": [
+      621,
+      445
+     ]
+    },
+    "grown-leg-front-far": {
+     "what": "The front far leg. It stands on the ground: turn it only a little.",
+     "at": [
+      507,
+      314
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-leg-front-far-shaft": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0069
+      }
+     },
+     "at": [
+      507,
+      445
+     ]
+    },
+    "grown-leg-hind": {
+     "what": "The hind leg. It stands on the ground: turn it only a little.",
+     "at": [
+      676,
+      302
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-leg-hind-shaft": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00637
+      }
+     },
+     "at": [
+      676,
+      445
+     ]
+    },
+    "grown-leg-front": {
+     "what": "The front leg. It stands on the ground: turn it only a little.",
+     "at": [
+      570,
+      306
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-leg-front-shaft": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00654
+      }
+     },
+     "at": [
+      570,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-trunk": {
+     "deg": -2
+    },
+    "grown-trunk-mid": {
+     "deg": -16,
+     "sy": 2.1,
+     "sx": 1.2
+    },
+    "grown-trunk-tip": {
+     "deg": 22,
+     "sy": 0.8
+    },
+    "grown-head": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It can't stand still: it shifts its weight, the ears flap once, the tail wags, the trunk tip wiggles, and it looks at the ground and then up at you, brows up.",
+    "working": "It digs: the jaw swings the shovel up and forward and comes down again in an even rhythm, the head goes along, the ears bounce after it, the eyes follow the shovel.",
+    "needs-you": "It holds its trunk straight up next to its head like an arm at school, and waits with a calm face.",
+    "celebrating": "It crouches, and jumps with mouth-open and eyes-glad on during the whole jump (0.1 s to 1.3 s). The shovel flies up, the ears fly out. It lands heavily and squashes.",
+    "sleeping": "It lies on its belly, chin and shovel flat on the floor, the ears hang. Slow, deep breaths.",
+    "stuck": "Flat on its back or side, legs and shovel flung out. Its eyes stay OPEN and dazed, never closed, never glad."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-leg-hind-far": {
+      "deg": 14
+     },
+     "grown-leg-hind": {
+      "deg": 9
+     },
+     "grown-leg-front-far": {
+      "deg": -13
+     },
+     "grown-leg-front": {
+      "deg": -9
+     },
+     "grown-tail": {
+      "deg": 30
+     },
+     "grown-jaw": {
+      "deg": 34
+     },
+     "grown-trunk-mid": {
+      "deg": -20
+     },
+     "grown-trunk-tip": {
+      "deg": -40
+     },
+     "grown-ear-far": {
+      "deg": -30
+     },
+     "grown-ear-near": {
+      "deg": 16,
+      "sy": 0.9
+     },
+     "grown-head": {
+      "deg": 6,
+      "dy": 8
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant like a house, seen from the front. The bucket in front of it stands on its five teeth, the trunk lies relaxed over the rim. It's calm and content: it could dig out the whole cellar.",
+   "box": [
+    640,
+    -110,
+    600,
+    590
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, only a little, it's very heavy. sy squashes and stretches.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 sinks a little.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      945,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ],
+      "deg": [
+       -1,
+       1
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "last-body": {
+     "what": "The huge body with the back like a roof. It breathes with sx and sy.",
+     "at": [
+      945,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.015
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and trunk. deg tilts it, dy>0 lowers it over the bucket.",
+     "at": [
+      940,
+      250
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "last-jaw": {
+     "what": "The lower jaw with the giant silver bucket and its five teeth, on the ground. dy<0 lifts it off the ground, deg tilts it, dx pushes it. It digs with it.",
+     "at": [
+      940,
+      290
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": -48
+     }
+    },
+    "last-trunk": {
+     "what": "The root of the trunk, which lies over the rim of the bucket. deg<0 lifts it to the right, deg>0 lets it hang.",
+     "at": [
+      937,
+      252
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-trunk-mid": {
+     "what": "The middle of the trunk.",
+     "at": [
+      978,
+      304
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-trunk-tip": {
+     "what": "The tip of the trunk, like a finger. It taps on the bucket.",
+     "at": [
+      1020,
+      312
+     ],
+     "range": {
+      "deg": [
+       -24,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-ear-left": {
+     "what": "The left ear, like a big sheet. It flaps slowly: sx<1 turns it away.",
+     "at": [
+      858,
+      212
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "sx": [
+       0.8,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "last-ear-right": {
+     "what": "The right ear. It flaps like the left one.",
+     "at": [
+      1022,
+      212
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ],
+      "sx": [
+       0.8,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      936,
+      204
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The two white brow patches. dy<0 raises them.",
+     "at": [
+      936,
+      160
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-leg-left": {
+     "what": "The left leg. It stands on the ground: turn it only a little.",
+     "at": [
+      771,
+      250
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-leg-left-shaft": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00478
+      }
+     },
+     "at": [
+      771,
+      445
+     ]
+    },
+    "last-leg-right": {
+     "what": "The right leg. It stands on the ground: turn it only a little.",
+     "at": [
+      1119,
+      250
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-leg-right-shaft": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00478
+      }
+     },
+     "at": [
+      1119,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-trunk": {
+     "deg": -44,
+     "dx": 20,
+     "dy": 8
+    },
+    "last-trunk-mid": {
+     "deg": -6,
+     "sx": 1.12,
+     "sy": 1.05
+    },
+    "last-trunk-tip": {
+     "deg": -46,
+     "sx": 1.45,
+     "sy": 1.2
+    },
+    "last-head": {
+     "deg": -2
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the ears fan slowly, the tip of its trunk taps twice on the rim of the bucket, and it looks around for a place to dig.",
+    "working": "It digs: the bucket lifts off, tilts, and comes down again, heavy and even. The head goes along, the eyes follow the bucket.",
+    "needs-you": "It holds its trunk high up next to its head and looks at you with a calm face.",
+    "celebrating": "It sinks down and gives a heavy little hop with mouth-open and eyes-glad on during the whole jump (0.1 s to 1.3 s). The ears fly up, the bucket lifts. It lands and squashes, and the ears bounce.",
+    "sleeping": "It has sunk down behind its bucket, chin on the rim, the ears hang. Slow, deep breaths.",
+    "stuck": "Flat on its back or side, legs and shovel flung out. Its eyes stay OPEN and dazed, never closed, never glad."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-body": {
+      "sy": 0.72
+     },
+     "last-head": {
+      "deg": -5
+     },
+     "last-leg-left": {
+      "deg": 9
+     },
+     "last-leg-right": {
+      "deg": -9
+     },
+     "last-jaw": {
+      "deg": 4
+     },
+     "last-trunk": {
+      "deg": -30
+     },
+     "last-trunk-mid": {
+      "deg": -20
+     },
+     "last-trunk-tip": {
+      "deg": 20
+     }
+    }
+   }
+  },
+  "baby": {
+   "about": "Chin and toy shovel on the floor, rump up in the air like a puppy that wants to play. The shovel is too heavy for its head.",
+   "box": [
+    -60,
+    100,
+    460,
+    380
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      200,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The body with the rump up in the air, and the tail. dy>0 sinks, deg wiggles the rump. The head stays on the floor.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold"
+     ],
+     "at": [
+      200,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "baby-body": {
+     "what": "The body. It breathes with sx and sy.",
+     "at": [
+      230,
+      408
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with trunk and toy shovel. Its chin is on the floor, because the shovel is too heavy. dy<0 or deg>0 lifts it a bit, and it falls down again.",
+     "at": [
+      208,
+      410
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ],
+      "dy": [
+       -14,
+       0
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 0,
+      "dy": 0
+     }
+    },
+    "baby-shovel": {
+     "what": "The toy shovel of soft silver. deg>0 lifts its tip off the floor, deg<0 doesn't work.",
+     "at": [
+      118,
+      392
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "baby-trunk": {
+     "what": "The root of the little trunk. deg>0 lifts it.",
+     "at": [
+      138,
+      374
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-trunk-mid": {
+     "what": "The middle of the trunk.",
+     "at": [
+      117,
+      383
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-trunk-tip": {
+     "what": "The tip of the trunk. It wiggles.",
+     "at": [
+      83,
+      363
+     ],
+     "range": {
+      "deg": [
+       -30,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near ear. It flaps.",
+     "at": [
+      212,
+      336
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.8,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear. It flaps.",
+     "at": [
+      108,
+      322
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.8,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-tail": {
+     "what": "The tail. It wags fast like a puppy's.",
+     "at": [
+      280,
+      278
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 70
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      148,
+      346
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "The two white brow patches. dy<0 raises them.",
+     "at": [
+      150,
+      316
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-leg-hind-far": {
+     "what": "The hind far leg. It stands on the ground: turn it only a little.",
+     "at": [
+      243,
+      374
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-leg-hind-far-shaft": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.01176
+      }
+     },
+     "at": [
+      243,
+      445
+     ]
+    },
+    "baby-leg-hind": {
+     "what": "The hind leg. It stands on the ground: turn it only a little.",
+     "at": [
+      270,
+      359
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-leg-hind-shaft": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.01
+      }
+     },
+     "at": [
+      270,
+      445
+     ]
+    },
+    "baby-leg-front-far": {
+     "what": "The front far leg. It stands on the ground: turn it only a little.",
+     "at": [
+      162,
+      406
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-leg-front-far-shaft": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.003
+      }
+     },
+     "at": [
+      162,
+      445
+     ]
+    },
+    "baby-leg-front": {
+     "what": "The front leg. It stands on the ground: turn it only a little.",
+     "at": [
+      201,
+      398
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-leg-front-shaft": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.003
+      }
+     },
+     "at": [
+      201,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-trunk": {
+     "deg": 0
+    },
+    "baby-trunk-mid": {
+     "deg": -16,
+     "sx": 1.2,
+     "sy": 2.4,
+     "dx": -3
+    },
+    "baby-trunk-tip": {
+     "deg": 20,
+     "sy": 1.1
+    }
+   },
+   "ideas": {
+    "idle": "The rump wiggles, the tail wags, and it tries to lift its heavy shovel: the head comes up a bit, trembles, and plops down again.",
+    "needs-you": "It holds its little trunk high up next to its head and looks up at you with a calm face.",
+    "celebrating": "It hops with mouth-open and eyes-glad on during the whole jump (0.1 s to 1.3 s), ears flying, and plops back on its chin.",
+    "sleeping": "It lies flat, the rump has sunk down, the shovel is its pillow. Slow, deep breaths.",
+    "stuck": "Flat on its back or side, legs and shovel flung out. Its eyes stay OPEN and dazed, never closed, never glad."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "baby-hip": {
+      "dy": 38
+     },
+     "baby-body": {
+      "sy": 0.95
+     },
+     "baby-head": {
+      "deg": 8,
+      "dy": -8
+     },
+     "baby-shovel": {
+      "deg": 14
+     },
+     "baby-tail": {
+      "deg": 40
+     },
+     "baby-leg-hind": {
+      "deg": -12
+     },
+     "baby-leg-hind-far": {
+      "deg": -20
+     },
+     "baby-leg-front": {
+      "deg": 8
+     },
+     "baby-trunk-mid": {
+      "deg": -20
+     },
+     "baby-trunk-tip": {
+      "deg": -30
+     }
+    }
+   }
+  }
+ }
+}

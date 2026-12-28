@@ -1,0 +1,25 @@
+[package]
+name = "clankemon-hook"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+clankemon-events.workspace = true
+serde_json.workspace = true
+
+# Only for `show`. clankemon-events has both anyway.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_System_Threading",
+] }
+
+[lints]
+workspace = true

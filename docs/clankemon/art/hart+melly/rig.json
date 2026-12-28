@@ -1,0 +1,757 @@
+{
+ "about": "A beluga whose forehead bump (its melon) is striped like a watermelon. A low, wide, soft whale that always lies on its belly and never sits or stands up. Flippers and flukes are sea water with foam. It keeps smiling and says that all is fine, and the melon on its forehead tells the truth: it swells, throbs and wobbles.",
+ "forms": {
+  "baby": {
+   "about": "A gray calf that lies on its belly with its chin on the ground, and looks at you. Mostly head, with a small pale green melon, one flipper that you can see, and small flukes that stand up behind it. No hands.",
+   "box": [
+    10,
+    160,
+    380,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole whale, lying on its belly. dy<0 jumps. sy squashes and stretches it like soft blubber.",
+     "at": [
+      160,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The long, soft body, which lies on the ground. It breathes with sx and sy. sy<1 together with sx>1 sinks flat.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The head with the face and the melon. deg>0 lifts the beak, deg<0 lowers it. dy>0 sinks to the ground.",
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 2
+     }
+    },
+    "baby-melon": {
+     "what": "The melon: the striped bump on its forehead that shows what it really feels. sx and sy >1 swell it, sx<1 lets it shrink. It throbs, wobbles like jelly a little after every movement, and swells when it's worried.",
+     "at": [
+      140,
+      325
+     ],
+     "range": {
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.14
+      ]
+     },
+     "sleep": {
+      "sy": 0.92
+     }
+    },
+    "baby-tail": {
+     "what": "The back of the body with the tail. It sways slowly.",
+     "at": [
+      225,
+      425
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "baby-fluke": {
+     "what": "The two flukes of sea water. They wag up and down and flop a little after the tail.",
+     "at": [
+      276,
+      344
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ],
+      "sy": [
+       0.8,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 2,
+      "sy": 0.8
+     }
+    },
+    "baby-fin-near": {
+     "what": "The near flipper, made of sea water. deg>0 lifts it forward and up, sx stretches it. It pats the ground.",
+     "at": [
+      208,
+      418
+     ],
+     "range": {
+      "deg": [
+       -4,
+       26
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      125,
+      357
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. A blink is short",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open. Always 0 when stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-fin-near": {
+     "deg": 124,
+     "dx": 4,
+     "dy": -62,
+     "sx": 1.2
+    },
+    "baby-tail": {
+     "deg": 13
+    },
+    "baby-melon": {
+     "sx": 1.05,
+     "sy": 1.08
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the melon wobbles softly, the flukes wag once and the flipper pats the ground.",
+    "needs-you": "It holds its flipper up high next to its head and wiggles it. The melon is swollen. The mouth is closed in a smile.",
+    "celebrating": "It squashes flat, then hops up with mouth-open and eyes-glad on during the whole jump (0.35 s to 1.6 s). The flipper and the flukes fly up, the melon wobbles after the landing.",
+    "sleeping": "Chin on the ground, everything slack. The melon goes up and down softly with each breath, the flukes twitch.",
+    "stuck": "It has rolled over and lies flat. Its eyes stay OPEN and dazed, the mouth keeps its small smile, eyes-glad and mouth-open are always 0. The melon throbs slowly and a flipper flops now and then."
+   }
+  },
+  "grown": {
+   "about": "A white beluga on its belly with its head held up. A striped green melon bulges over the beak, with one crease of worry in it. The flukes stand up at the right. No hands.",
+   "box": [
+    270,
+    -40,
+    620,
+    520
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole whale, lying on its belly. dy<0 jumps. sy squashes and stretches it like soft blubber.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The long, soft body, which lies on the ground. It breathes with sx and sy. sy<1 together with sx>1 sinks flat.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.74,
+      "sx": 1.04
+     }
+    },
+    "grown-head": {
+     "what": "The head with the face and the melon. deg>0 lifts the beak, deg<0 lowers it. dy>0 sinks to the ground.",
+     "at": [
+      520,
+      320
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -5,
+       14
+      ],
+      "dx": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 74,
+      "deg": -3
+     }
+    },
+    "grown-melon": {
+     "what": "The melon: the striped bump on its forehead that shows what it really feels. sx and sy >1 swell it, sx<1 lets it shrink. It throbs, wobbles like jelly a little after every movement, and swells when it's worried.",
+     "at": [
+      460,
+      262
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.09
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.02
+     }
+    },
+    "grown-tail": {
+     "what": "The back of the body with the tail. It sways slowly.",
+     "at": [
+      650,
+      445
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "sy": 0.8
+     }
+    },
+    "grown-fluke": {
+     "what": "The two flukes of sea water. They wag up and down and flop a little after the tail.",
+     "at": [
+      732,
+      306
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.8,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 6,
+      "sy": 0.8
+     }
+    },
+    "grown-fin-near": {
+     "what": "The near flipper, made of sea water. deg>0 lifts it forward and up, sx stretches it. It pats the ground.",
+     "at": [
+      568,
+      366
+     ],
+     "range": {
+      "deg": [
+       -3,
+       30
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "grown-fin-far": {
+     "what": "The far flipper on the left. deg>0 lifts it outward to the left. It pats the ground.",
+     "at": [
+      432,
+      392
+     ],
+     "range": {
+      "deg": [
+       -3,
+       28
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      404,
+      280
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-shade": {
+     "follows": {
+      "joint": "grown-head",
+      "dy": 1
+     },
+     "at": [
+      480,
+      340
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. A blink is short",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open. Always 0 when stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-fin-near": {
+     "deg": 126,
+     "dx": 16,
+     "dy": -82,
+     "sx": 1.25
+    },
+    "grown-melon": {
+     "sx": 1.07,
+     "sy": 1.08
+    },
+    "grown-tail": {
+     "deg": 11
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, the melon swells a little and goes back, the flukes sway and one flipper pats the ground.",
+    "working": "Busy: both flippers paddle in turns on the ground, the head nods along, the eyes go left and right, and the melon throbs fast.",
+    "needs-you": "It holds its near flipper of water up high behind its head and wiggles it. The melon bulges forward, swollen. The mouth is closed in the same small smile.",
+    "celebrating": "It squashes flat, then the whole whale flops up with mouth-open and eyes-glad on during the whole jump (0.35 s to 1.6 s), flippers and flukes thrown up. It lands with a wobble, and the melon wobbles last.",
+    "sleeping": "The head lies on the ground, the flukes hang. The melon goes slowly up and down with each breath.",
+    "stuck": "It has rolled over and lies flat. Its eyes stay OPEN and dazed, the mouth keeps its small smile, eyes-glad and mouth-open are always 0. The melon throbs slowly and a flipper flops now and then."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "grown-head": {
+      "deg": -20
+     },
+     "grown-fin-near": {
+      "deg": 6
+     },
+     "grown-tail": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, fat bull on its belly, propped on its two big flippers. Its melon is swollen and blushes red between the stripes, and hangs over its tiny smile: seconds from bursting. Behind it, the tail rises as a breaking wave of sea water with foam. No hands.",
+   "box": [
+    640,
+    -140,
+    665,
+    610
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole whale, lying on its belly. dy<0 jumps. sy squashes and stretches it like soft blubber.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The long, soft body, which lies on the ground. It breathes with sx and sy. sy<1 together with sx>1 sinks flat.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "sx": 1.04
+     }
+    },
+    "last-head": {
+     "what": "The head with the face and the melon. deg>0 lifts the beak, deg<0 lowers it. dy>0 sinks to the ground.",
+     "at": [
+      930,
+      345
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       12
+      ],
+      "dx": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 38,
+      "deg": -2
+     }
+    },
+    "last-melon": {
+     "what": "The melon: the striped bump on its forehead that shows what it really feels. sx and sy >1 swell it, sx<1 lets it shrink. It throbs, wobbles like jelly a little after every movement, and swells when it's worried.",
+     "at": [
+      880,
+      318
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.07
+      ],
+      "sy": [
+       0.94,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.02
+     }
+    },
+    "last-tail": {
+     "what": "The back of the body with the tail. It sways slowly.",
+     "at": [
+      1080,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-wave": {
+     "what": "The breaking wave of sea water at the end of its tail. It swells and sinks like water, a little after the tail.",
+     "at": [
+      1152,
+      336
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "sx": [
+       0.92,
+       1.06
+      ],
+      "sy": [
+       0.84,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.6,
+      "deg": 4
+     }
+    },
+    "last-fin-near": {
+     "what": "The near flipper, made of sea water. deg>0 lifts it forward and up, sx stretches it. It pats the ground.",
+     "at": [
+      1040,
+      332
+     ],
+     "range": {
+      "deg": [
+       -3,
+       24
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "last-fin-far": {
+     "what": "The far flipper on the left. deg>0 lifts it outward to the left. It pats the ground.",
+     "at": [
+      828,
+      380
+     ],
+     "range": {
+      "deg": [
+       -3,
+       24
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      829,
+      332
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-shade": {
+     "follows": {
+      "joint": "last-head",
+      "dy": 1
+     },
+     "at": [
+      880,
+      380
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. A blink is short",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open. Always 0 when stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-fin-near": {
+     "deg": 124,
+     "dx": -10,
+     "dy": -78,
+     "sx": 1.15
+    },
+    "last-melon": {
+     "sx": 1.06,
+     "sy": 1.06
+    },
+    "last-tail": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and heavily, the melon swells as if it would burst, stops, and goes back. The wave behind it swells and sinks.",
+    "working": "Busy: the flippers paddle in turns, the head pushes forward and back, the eyes go left and right, the melon throbs like a boiling pot, and the wave rolls.",
+    "needs-you": "It holds its near flipper of water up high behind its head and wiggles it. The melon is swollen to the limit and trembles. The mouth is closed in the same tiny smile.",
+    "celebrating": "It squashes flat, then heaves itself up with mouth-open and eyes-glad on during the whole jump (0.35 s to 1.6 s), flippers out, the wave shoots up. It lands with its whole weight, and melon and wave wobble last.",
+    "sleeping": "The head has sunk to the ground and the wave is low and calm. The melon goes slowly up and down with each breath.",
+    "stuck": "It has rolled over and lies flat. Its eyes stay OPEN and dazed, the mouth keeps its small smile, eyes-glad and mouth-open are always 0. The melon throbs slowly and a flipper flops now and then."
+   }
+  }
+ }
+}

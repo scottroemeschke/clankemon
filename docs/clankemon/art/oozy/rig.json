@@ -1,0 +1,975 @@
+{
+ "about": "A gentle, heavy horse with patches of wet paint, a mane like one thick brush stroke, and hooves dipped in paint. It moves slowly and softly, and the heavy paint of mane and tail swings a moment later.",
+ "forms": {
+  "baby": {
+   "about": "A foal that lies on its folded legs, seen from the left side. The big head is up and looks at you. One front leg lies stretched out in front of it, on the left.",
+   "box": [
+    -36,
+    120,
+    346,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole foal, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      158,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The little white tail on the right. deg<0 lifts it, deg>0 lowers it. It wags.",
+     "at": [
+      236,
+      390
+     ],
+     "range": {
+      "deg": [
+       -28,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and mane. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks.",
+     "at": [
+      156,
+      372
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dx": [
+       -4,
+       8
+      ],
+      "dy": [
+       -8,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 36,
+      "dx": -4
+     }
+    },
+    "baby-ear-near": {
+     "what": "The ear on the right. deg>0 lets it hang to the back, deg<0 turns it forward.",
+     "at": [
+      156,
+      264
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-ear-far": {
+     "what": "The ear on the left. deg<0 lets it hang to the side, deg>0 turns it in.",
+     "at": [
+      100,
+      262
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-mane": {
+     "what": "The tuft of paint on the forehead. It swings a little after the head.",
+     "at": [
+      160,
+      258
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "baby-leg": {
+     "what": "The front leg that lies on the ground, stretched out to the left. deg>0 lifts the hoof.",
+     "at": [
+      150,
+      428
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      108,
+      310
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "baby-pupil-r",
+      "baby-pupil-l"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg": {
+     "deg": 45,
+     "dx": -56,
+     "dy": -75,
+     "sx": 1.1
+    },
+    "baby-head": {
+     "deg": 6,
+     "dx": 10,
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It lies there and breathes. An ear flicks, the tail wags twice, and it looks around with big eyes.",
+    "needs-you": "It holds its front leg up next to its face, with a calm face and a closed mouth, and looks at you.",
+    "celebrating": "It hops up from the ground, throws the front leg up, ears and tail fly, eyes-glad and mouth-open are on during the hop.",
+    "sleeping": "The head has sunk down onto the front leg, the ears hang. Only the body and the head rise and sink slowly."
+   }
+  },
+  "grown": {
+   "about": "A stocky horse. Its rump and tail are on the LEFT, its chest is on the right, and it has turned its head back over its shoulder, so that the face looks left, toward its own rump and toward you. The mane hangs down on the right side of the neck.",
+   "box": [
+    256,
+    -10,
+    560,
+    486
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole horse, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      516,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, neck, head and tail. dy>0 crouches, deg>0 puts the weight forward (right).",
+     "at": [
+      516,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       13
+      ],
+      "deg": [
+       -1.2,
+       1.2
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-neck-hold"
+     ],
+     "sleep": {
+      "dy": 64
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      420,
+      345
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, one thick brush stroke. It starts at the rump on the left and hangs down. deg>0 swings it out to the left, deg<0 in.",
+     "at": [
+      384,
+      262
+     ],
+     "range": {
+      "deg": [
+       -5,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": 6,
+      "sy": 0.72
+     }
+    },
+    "grown-neck": {
+     "what": "Neck, mane and head together. deg<0 leans back over the rump (left), deg>0 straightens up to the right.",
+     "at": [
+      610,
+      310
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 6
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and forelock. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      568,
+      196
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dx": [
+       -5,
+       4
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 14
+     }
+    },
+    "grown-mane": {
+     "what": "The mane, one heavy brush stroke that hangs down on the right. deg<0 swings it out to the right. It swings after the head.",
+     "at": [
+      590,
+      130
+     ],
+     "range": {
+      "deg": [
+       -9,
+       4
+      ]
+     }
+    },
+    "grown-ear-near": {
+     "what": "The ear on the right of the head. deg>0 lets it hang back, deg<0 turns it forward.",
+     "at": [
+      569,
+      132
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-ear-far": {
+     "what": "The ear on the left of the head. deg<0 lets it hang, deg>0 turns it in.",
+     "at": [
+      528,
+      128
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-forelock": {
+     "what": "The forelock. It swings a little after the head.",
+     "at": [
+      570,
+      122
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      528,
+      175
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "grown-pupil-r",
+      "grown-pupil-l"
+     ]
+    },
+    "grown-leg-fn": {
+     "what": "The right front leg from the shoulder. deg<0 swings it forward (right), dy<0 lifts it to paw or stamp.",
+     "at": [
+      636,
+      320
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-shin-fn": {
+     "what": "Lower part of that leg with the painted hoof. deg>0 bends the hoof back (left).",
+     "at": [
+      636,
+      388
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     }
+    },
+    "grown-leg-ff": {
+     "what": "The far front leg. deg<0 swings it forward (right), dy<0 lifts it.",
+     "at": [
+      582,
+      330
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-leg-hn": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": 1
+     },
+     "at": [
+      516,
+      400
+     ]
+    },
+    "grown-shin-hn": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -1,
+      "deg": -1
+     },
+     "at": [
+      516,
+      400
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs tucked under the body. Only while it sleeps, never when awake",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-stand-hf",
+      "grown-stand-ff",
+      "grown-stand-hn",
+      "grown-stand-fn"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "grown-leg-fn": {
+     "deg": -131,
+     "dx": 14,
+     "dy": -34,
+     "sy": 1.38,
+     "sx": 0.86
+    },
+    "grown-shin-fn": {
+     "deg": -22,
+     "sy": 0.95
+    },
+    "grown-neck": {
+     "deg": -3
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It stands calmly and looks at the fresh paint on its rump. The mane sways, the tail swings once, an ear flicks, it blinks slowly.",
+    "working": "It paints with its tail: the tail swings far out to deg 30 and back to -4, in big steady brush strokes, two per loop, and the head follows each stroke and checks it. The front leg paws twice, with the shin bent.",
+    "needs-you": "It holds the right front leg up high next to its mane and keeps it there, with a calm face, mouth shut, and looks at you.",
+    "startled": "The head jerks up, the ears turn, the mane swings out, all legs stiff. Then it settles.",
+    "celebrating": "It crouches, jumps with the right front leg up, mane and tail fly out, eyes-glad and mouth-open are on during the jump. It lands with its weight.",
+    "sleeping": "It has lain down on its folded legs, with the head turned back and resting on its own flank. Slow, deep breaths."
+   }
+  },
+  "last": {
+   "about": "A gigantic draft horse with a huge arched neck. The small head hangs down on the left and looks at you, kind and tired. The rump and the tail are on the right. Enormously heavy: slow, small movements.",
+   "box": [
+    606,
+    -50,
+    630,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole horse, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, chest, neck, head and tail. dy>0 crouches, deg<0 puts the weight forward (left).",
+     "at": [
+      950,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -1,
+       1
+      ]
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-chest-hold",
+      "last-neck-hold"
+     ],
+     "sleep": {
+      "dy": 52
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the rump.",
+     "at": [
+      1090,
+      345
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "last-chest": {
+     "what": "Breathing of the huge chest.",
+     "at": [
+      884,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail on the right. deg<0 swings it out to the right, deg>0 in.",
+     "at": [
+      1130,
+      224
+     ],
+     "range": {
+      "deg": [
+       -20,
+       5
+      ]
+     },
+     "sleep": {
+      "sy": 0.86
+     }
+    },
+    "last-neck": {
+     "what": "The huge arched neck with mane and head. deg<0 bows deeper (left and down), deg>0 rises.",
+     "at": [
+      900,
+      320
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "sy": 0.84
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and forelock. It hangs from the neck. deg>0 swings the nose to the left, deg<0 tucks it to the chest. dy>0 sinks.",
+     "at": [
+      790,
+      130
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -7,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 15,
+      "dy": 72,
+      "sy": 1.16
+     }
+    },
+    "last-mane": {
+     "what": "The front one of two heavy brush strokes of a mane. deg<0 swings it out to the right.",
+     "at": [
+      850,
+      80
+     ],
+     "range": {
+      "deg": [
+       -5,
+       2
+      ]
+     }
+    },
+    "last-mane-b": {
+     "what": "The second stroke of the mane, behind the first. It swings a moment later.",
+     "at": [
+      920,
+      70
+     ],
+     "range": {
+      "deg": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-ear-near": {
+     "what": "The ear on the right of the head. deg>0 lets it hang, deg<0 turns it in.",
+     "at": [
+      790,
+      136
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-ear-far": {
+     "what": "The ear on the left of the head. deg<0 lets it hang, deg>0 turns it in.",
+     "at": [
+      742,
+      138
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-forelock": {
+     "what": "The forelock. It swings a little after the head.",
+     "at": [
+      796,
+      130
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      762,
+      182
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-pupil-r",
+      "last-pupil-l"
+     ]
+    },
+    "last-leg-ff": {
+     "what": "The left front leg from the shoulder. deg>0 swings it forward (left), dy<0 lifts it to stamp.",
+     "at": [
+      812,
+      315
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-shin-ff": {
+     "what": "Lower part of the left front leg, with the wide painted bell. deg<0 bends the hoof back (right).",
+     "at": [
+      806,
+      374
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     }
+    },
+    "last-leg-fn": {
+     "what": "The right front leg. dy<0 lifts it to stamp.",
+     "at": [
+      940,
+      310
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-leg-hn": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": 1
+     },
+     "at": [
+      950,
+      400
+     ]
+    },
+    "last-shin-hn": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -1,
+      "deg": -1
+     },
+     "at": [
+      950,
+      400
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs tucked under the body. Only while it sleeps, never when awake",
+     "show": [
+      "last-legs-folded"
+     ],
+     "hide": [
+      "last-shade",
+      "last-stand-hf",
+      "last-stand-ff",
+      "last-stand-hn",
+      "last-stand-fn"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "last-leg-ff": {
+     "deg": 126,
+     "dx": -32,
+     "dy": -26,
+     "sy": 1.34,
+     "sx": 0.86
+    },
+    "last-shin-ff": {
+     "deg": 20,
+     "sy": 0.95
+    },
+    "last-head": {
+     "deg": -5,
+     "dx": 6
+    },
+    "last-neck": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a mountain and breathes slowly. The mane sways a little, an ear flicks, the tail swings once, it blinks slowly.",
+    "working": "It pulls a heavy load that you don't see: it leans forward and back with its whole weight in a slow rhythm, the neck bows and rises, the left front hoof steps in place, the mane follows late.",
+    "needs-you": "It holds the huge left front leg up next to its head and keeps it there, with a calm face, mouth shut, and looks at you.",
+    "startled": "The neck and the head come up, ears turn, the mane swings out, then it sinks back and settles.",
+    "celebrating": "It crouches, a heavy jump with the left front leg up, the mane flies, eyes-glad and mouth-open are on during the jump. It lands with all its weight.",
+    "sleeping": "It has lain down like a hill, with its chin on the ground and hanging ears. Very slow, deep breaths."
+   }
+  }
+ }
+}

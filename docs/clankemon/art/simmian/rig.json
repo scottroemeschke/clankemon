@@ -1,0 +1,1196 @@
+{
+ "about": "A snow monkey whose fur turns into the thick white steam of a hot spring. Gray, dense fur below, solid puffs of steam above, and a bare red face with nearly shut eyes. It's completely at ease: slow, heavy, loose hands and feet. Nothing is urgent. The steam swells and sinks with each breath.",
+ "forms": {
+  "baby": {
+   "about": "A round baby monkey that sits on the floor and holds its own feet, seen from the front. Its head is half of it. One curl of steam stands on its head.",
+   "box": [
+    10,
+    120,
+    320,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, arms and head above the feet. dy>0 sinks down, deg rocks to the left or right.",
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-arm-far-hold",
+      "baby-arm-near-hold",
+      "baby-head-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "The little belly. It breathes with sx and sy.",
+     "at": [
+      170,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and the curl. deg>0 tilts to the right, deg<0 to the left. dy>0 lowers it.",
+     "at": [
+      170,
+      385
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 20,
+      "deg": -13
+     }
+    },
+    "baby-wisp": {
+     "what": "The curl of steam on its head. It sways, and stretches with sy when it gets warmer.",
+     "at": [
+      172,
+      280
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.88,
+       1.1
+      ],
+      "sy": [
+       0.75,
+       1.22
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "deg": 8
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg wiggles it.",
+     "at": [
+      104,
+      328
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg wiggles it.",
+     "at": [
+      236,
+      328
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot, heel on the floor. deg wiggles it.",
+     "at": [
+      132,
+      444
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot, heel on the floor. deg wiggles it.",
+     "at": [
+      208,
+      444
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      168,
+      337
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-lids": {
+     "what": "Both upper eyelids. dy>0 makes it sleepy, dy<0 opens the eyes wide.",
+     "at": [
+      168,
+      320
+     ],
+     "range": {
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ]
+    },
+    "baby-arm-far": {
+     "what": "The left arm, from the shoulder. deg>0 lifts it outward to the left, deg<0 pulls it in.",
+     "at": [
+      131,
+      382
+     ],
+     "range": {
+      "deg": [
+       -6,
+       45
+      ],
+      "dx": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm, from the shoulder. deg<0 lifts it outward to the right, deg>0 pulls it in.",
+     "at": [
+      209,
+      382
+     ],
+     "range": {
+      "deg": [
+       -45,
+       6
+      ],
+      "dx": [
+       -3,
+       6
+      ]
+     }
+    },
+    "baby-hand-far": {
+     "what": "The left hand. deg turns it, dy<0 pulls it in.",
+     "at": [
+      116,
+      404
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, from the jump until it has landed",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 136,
+     "dx": -32,
+     "dy": -16,
+     "sy": 1.5,
+     "sx": 1.05
+    },
+    "baby-hand-far": {
+     "dy": 9
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, blinks slowly, the curl of steam sways, and one foot wiggles in its hand.",
+    "needs-you": "The left arm is straight up beside its head and waves a little. It looks at you with open eyes.",
+    "celebrating": "It sinks down, hops up with both arms out, glad eyes and mouth-open on during the whole jump, and the curl shoots up long and falls back.",
+    "sleeping": "The head has sunk down to one side, the curl is small and sways slowly, the belly breathes.",
+    "stuck": "It lies on its back. Its eyes stay OPEN and dazed. The curl is limp, one foot twitches."
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "baby-head": {
+      "deg": -16,
+      "dx": 4
+     },
+     "baby-arm-far": {
+      "deg": 80,
+      "dx": -14,
+      "sy": 1.4
+     },
+     "baby-arm-near": {
+      "deg": -20
+     },
+     "baby-foot-far": {
+      "deg": 18
+     },
+     "baby-foot-near": {
+      "deg": -14
+     },
+     "baby-wisp": {
+      "deg": 28
+     },
+     "baby-lids": {
+      "dy": -3
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A snow monkey that leans back on the floor as if in a hot bath, seen in three-quarter view, facing left. The near leg is stretched out to the left with the toes up, the far knee is up. The near arm lies in its lap. From the chin to the lap it's sunk in thick white puffs of steam. Heavy, slow, completely relaxed.",
+   "box": [
+    215,
+    -50,
+    690,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, steam, arm and head. deg<0 leans forward (left), deg>0 leans further back. dy>0 sinks down.",
+     "at": [
+      650,
+      435
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ],
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-front-hold"
+     ],
+     "sleep": {
+      "deg": 4,
+      "dy": 2
+     }
+    },
+    "grown-body": {
+     "what": "The body with its steam. It breathes with sx and sy.",
+     "at": [
+      650,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-back": {
+     "what": "The puffs behind the head and on the back. They swell with sx and sy.",
+     "at": [
+      690,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.07
+      ],
+      "sy": [
+       0.93,
+       1.1
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 leans it back and lifts the chin, deg<0 nods. dy>0 sinks it into the steam.",
+     "at": [
+      575,
+      270
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 13,
+      "dy": 24,
+      "dx": 16
+     }
+    },
+    "grown-tuft": {
+     "what": "The curl of steam on the head. It sways, and stretches with sy.",
+     "at": [
+      592,
+      172
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.9,
+       1.12
+      ],
+      "sy": [
+       0.8,
+       1.25
+      ]
+     }
+    },
+    "grown-ear-near": {
+     "what": "The ear. deg wiggles it.",
+     "at": [
+      612,
+      226
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-chin": {
+     "what": "The row of steam puffs around the chin, in front of the face. dy<0 rises toward the mouth, sx and sy swell.",
+     "at": [
+      550,
+      330
+     ],
+     "range": {
+      "dy": [
+       -9,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.12
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm, from the shoulder. deg>0 swings it forward and up to the left, deg<0 back.",
+     "at": [
+      670,
+      294
+     ],
+     "range": {
+      "deg": [
+       -6,
+       22
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The near forearm, from the elbow, lying in the lap. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      688,
+      376
+     ],
+     "range": {
+      "deg": [
+       -4,
+       38
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The near hand. It pats, drums and hangs loose.",
+     "at": [
+      602,
+      384
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The long near leg on the floor, from the hip. It only moves a tiny bit.",
+     "at": [
+      640,
+      405
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ]
+     }
+    },
+    "grown-shin-near": {
+     "what": "The near shin, from the knee. deg>0 lifts the foot.",
+     "at": [
+      505,
+      404
+     ],
+     "range": {
+      "deg": [
+       -1,
+       12
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The near foot with the toes up. deg<0 stretches it to the left, deg>0 pulls the toes back. It wags to the beat.",
+     "at": [
+      395,
+      430
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg with the knee up. Tiny moves: deg sways the knee.",
+     "at": [
+      590,
+      405
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The far foot, heel on the floor. deg>0 lifts the toes, for tapping.",
+     "at": [
+      428,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      524,
+      210
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-lids": {
+     "what": "Both heavy eyelids. They're nearly shut: dy<0 opens the eyes (-14 is wide awake), dy>0 shuts them.",
+     "at": [
+      524,
+      196
+     ],
+     "range": {
+      "dy": [
+       -15,
+       3
+      ]
+     },
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, from the jump until it has landed",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": 193,
+     "dy": -22,
+     "dx": 8
+    },
+    "grown-forearm-near": {
+     "deg": -100
+    },
+    "grown-hand-near": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It leans back and breathes out deeply: the steam swells and sinks. The near foot wags slowly to a tune, the head tips back a little, it blinks slowly.",
+    "working": "It's busy in its own way: it heats up. The puffs swell and sink one after the other as if they simmer, the near hand pats and kneads the steam in its lap quickly, both feet tap the beat, the head nods along and the eyes open and look around.",
+    "needs-you": "The near arm is straight up beside its head, and the hand waves a little. The lids open halfway and it looks at you, still calm.",
+    "celebrating": "It sinks into its steam, then heaves itself up in one hop with the arm and both feet in the air, eyes-glad and mouth-open on during the whole jump. The steam shoots up, and it falls back into it with a wobble.",
+    "sleeping": "The head has tipped back into the steam pillow and the chin has sunk in. The steam swells and sinks slowly, the foot has fallen over.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed: the lids are up. The curl is limp, one foot twitches."
+   },
+   "fallen": {
+    "turn": 80,
+    "pose": {
+     "grown-leg-near": {
+      "deg": -92
+     },
+     "grown-shin-near": {
+      "deg": 6
+     },
+     "grown-leg-far": {
+      "deg": -66
+     },
+     "grown-head": {
+      "deg": -12,
+      "dy": -6,
+      "dx": -6
+     },
+     "grown-arm-near": {
+      "deg": 165
+     },
+     "grown-forearm-near": {
+      "deg": -70
+     },
+     "grown-foot-near": {
+      "deg": -20
+     },
+     "grown-tuft": {
+      "deg": 20
+     },
+     "grown-body": {
+      "sx": 0.9
+     },
+     "grown-lids": {
+      "dy": -14
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge old male snow monkey who sits on the floor, seen from the front, and leans on his arm on the right. His knee on the left is up, and the other arm hangs loosely over it. The other leg is folded in front of him. Thick white steam rises from his lap around his red face and towers high over his head. Very heavy and slow, nearly asleep.",
+   "box": [
+    580,
+    -120,
+    720,
+    600
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, steam, head and the hanging arm. dy>0 sinks down, deg<0 leans to the left, deg>0 to the right.",
+     "at": [
+      940,
+      440
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "last-plume-hold",
+      "last-body-hold",
+      "last-front-hold",
+      "last-arm-far-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-body": {
+     "what": "The heavy body. It breathes with sx and sy.",
+     "at": [
+      940,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-plume": {
+     "what": "The tower of steam behind the head. It billows: sy<1 sinks, sy>1 rises, deg drifts to the side.",
+     "at": [
+      950,
+      220
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "dy": 24
+     }
+    },
+    "last-front": {
+     "what": "The steam on his chest and lap. It swells with sx and sy, dy<0 rises.",
+     "at": [
+      940,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.07
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the steam around it. deg tilts it, dy>0 lowers the chin into the steam.",
+     "at": [
+      941,
+      290
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -8,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 32,
+      "deg": -9,
+      "dx": -4
+     }
+    },
+    "last-crown": {
+     "what": "The puffs on top of the forehead. They swell with sx and sy.",
+     "at": [
+      945,
+      155
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.12
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg wiggles it.",
+     "at": [
+      876,
+      212
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg wiggles it.",
+     "at": [
+      1008,
+      212
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The arm on the left, from the shoulder. It lies on the knee. deg>0 lifts it to the left.",
+     "at": [
+      862,
+      240
+     ],
+     "range": {
+      "deg": [
+       -2,
+       16
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The left forearm, from the elbow on the knee. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      800,
+      284
+     ],
+     "range": {
+      "deg": [
+       -6,
+       26
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The hand that hangs from the knee. It dangles, waves and scoops.",
+     "at": [
+      722,
+      284
+     ],
+     "range": {
+      "deg": [
+       -22,
+       26
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The arm on the right that he leans on. It carries his weight: tiny turns only.",
+     "at": [
+      1040,
+      240
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The right forearm, from the elbow. Its hand is on the floor: tiny turns only.",
+     "at": [
+      1124,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The leg on the left with the knee up. Tiny moves: deg sways the knee.",
+     "at": [
+      915,
+      400
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The left foot, heel on the floor. deg>0 lifts the toes, for tapping.",
+     "at": [
+      836,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The folded leg. It only moves a tiny bit.",
+     "at": [
+      960,
+      410
+     ],
+     "range": {
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The foot of the folded leg. deg>0 lifts the toes.",
+     "at": [
+      956,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      941,
+      208
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-lids": {
+     "what": "Both heavy eyelids. They're nearly shut: dy<0 opens the eyes (-15 is wide awake), dy>0 shuts them.",
+     "at": [
+      941,
+      196
+     ],
+     "range": {
+      "dy": [
+       -16,
+       3
+      ]
+     },
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, from the jump until it has landed",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 78,
+     "dy": -26,
+     "dx": -14
+    },
+    "last-forearm-far": {
+     "deg": 36
+    },
+    "last-hand-far": {
+     "deg": 66
+    }
+   },
+   "ideas": {
+    "idle": "He nearly dozes off: the chin sinks slowly, comes up again, the tower of steam swells and drifts, the hanging hand dangles, he blinks slowly.",
+    "working": "He makes steam: the chest and then the tower billow up in turn like a boiling kettle, the hanging hand lifts and drops to a quick beat, the foot taps, the head rocks, and the eyes are open and follow.",
+    "needs-you": "The arm from the knee is high up beside the head, and the hand waves a little. The lids are half open and he looks at you kindly.",
+    "celebrating": "He sinks deep, heaves his whole weight up in one hop, the arm flies up, eyes-glad and mouth-open on during the whole jump. The tower shoots up high and wobbles when he lands.",
+    "sleeping": "The chin has sunk into the steam on his chest, the hand hangs. The tower of steam rises and sinks very slowly.",
+    "stuck": "He has toppled over. His eyes stay OPEN and dazed: the lids are up. The hand twitches."
+   },
+   "fallen": {
+    "turn": 87,
+    "pose": {
+     "last-arm-near": {
+      "deg": -150,
+      "dx": -20
+     },
+     "last-body": {
+      "sx": 0.86
+     },
+     "last-front": {
+      "sx": 0.9
+     },
+     "last-arm-far": {
+      "deg": -62
+     },
+     "last-forearm-far": {
+      "deg": -10
+     },
+     "last-leg-far": {
+      "deg": -48
+     },
+     "last-leg-near": {
+      "deg": -14,
+      "dx": -20
+     },
+     "last-head": {
+      "deg": -12
+     },
+     "last-plume": {
+      "deg": -16,
+      "sx": 0.84,
+      "dx": -10
+     },
+     "last-lids": {
+      "dy": -15
+     }
+    }
+   }
+  }
+ }
+}

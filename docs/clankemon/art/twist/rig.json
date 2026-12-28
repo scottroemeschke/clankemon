@@ -1,0 +1,890 @@
+{
+ "about": "A mix of sloth and echidna, about as big as a badger: shaggy blue fur, a pale face with a sloth's dark eye stripes, a long thin nose, and long orange claws for digging. Its mane is twisted into a spiral that opens and closes like a spring, and aurora fire burns on its end. It moves slowly and lazily, but the mane is quick.",
+ "forms": {
+  "baby": {
+   "about": "The baby sits on its bottom, with its feet toward the viewer and its long arms hanging down, claws on the ground. It has a very big head with one curled lock on top, and a tiny flame on the lock. It looks to the left and a bit at the viewer.",
+   "box": [
+    45,
+    125,
+    250,
+    335
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy<1 squashes, sy>1 stretches, deg rocks from side to side on its bottom.",
+     "at": [
+      172,
+      447
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Only the round belly, behind the head and arms. For breathing: sx and sy.",
+     "at": [
+      172,
+      447
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head-all": {
+     "what": "The big head with ear, face and lock. deg<0 tips toward the left and down, deg>0 tips back to the right. dy>0 sinks between the arms.",
+     "at": [
+      170,
+      392
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -5,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 20
+     }
+    },
+    "baby-mane": {
+     "what": "The curled lock on the head, with its fire. deg swings it, sy<1 presses it flat like a spring, sy>1 lets it pop up. It follows the head late and wobbles.",
+     "at": [
+      178,
+      304
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.94,
+       1.1
+      ],
+      "sy": [
+       0.6,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sy": 0.68,
+      "sx": 1.06
+     }
+    },
+    "baby-fire": {
+     "what": "The aurora fire on the lock, tiny. sy>1 flares up high, sy<1 burns low, sx makes it wider, deg lets it lean. Flickers quickly and all the time, except in its sleep.",
+     "at": [
+      180,
+      238
+     ],
+     "range": {
+      "sx": [
+       0.7,
+       1.15
+      ],
+      "sy": [
+       0.35,
+       1.4
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "sy": 0.4,
+      "sx": 0.75
+     }
+    },
+    "baby-arm-left": {
+     "what": "The long arm on the left, with two claws. deg>0 lifts it: at 60 it points out to the left, at 100 the claws are up beside the cheek. The hand is only visible above 50. deg<0 pulls it in toward the belly.",
+     "at": [
+      122,
+      404
+     ],
+     "range": {
+      "deg": [
+       -6,
+       100
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-arm-right": {
+     "what": "The long arm on the right, with two claws. deg<0 lifts it: at -60 it points out to the right, at -100 the claws are up beside the cheek. deg>0 pulls it in.",
+     "at": [
+      214,
+      404
+     ],
+     "range": {
+      "deg": [
+       -100,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-leg-left": {
+     "what": "The left foot, sole toward the viewer. deg wiggles it a little.",
+     "at": [
+      140,
+      446
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     }
+    },
+    "baby-leg-right": {
+     "what": "The right foot, sole toward the viewer. deg wiggles it a little.",
+     "at": [
+      198,
+      446
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The little pointed tail on the right, behind the body. deg wags it.",
+     "at": [
+      210,
+      430
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open mouth: a laugh or a surprised gasp",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It sits and breathes with body and head-all, the lock (mane) wobbles, the fire flickers, and one foot (leg-left) wiggles once.",
+    "needs-you": "It stretches arm-left and then arm-right high up, as if it wants to be carried, with head-all tipped back and the mouth open. The lock pops up on the first reach.",
+    "celebrating": "It squashes down with all, presses its lock flat, then hops with both arms up and the mouth open, the lock springs up long and the fire flares.",
+    "sleeping": "The head has sunk between its arms, the lock is pressed flat and the fire is only a glimmer. Only body and head-all breathe slowly."
+   },
+   "raise": {
+    "baby-arm-left": {
+     "deg": 115,
+     "dx": -20,
+     "dy": -10,
+     "sx": 1.2,
+     "sy": 1.2
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on three legs and faces left, with its far front paw lifted in front of it: three long digging claws point to the left. The mane is a tall twisted tower of three coils and a tip on its head. It works like a spring: it can be pressed flat into the head, and pops up again. Aurora fire burns on the tip. Its eyelids hang low, and it smiles smugly.",
+   "box": [
+    280,
+    -40,
+    480,
+    510
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy<1 squashes, sy>1 stretches.",
+     "at": [
+      560,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the standing legs: body, tail, lifted arm, head and mane. dy>0 crouches. Always together with legs: for dy 46 the legs need sy 0.6, for dy 23 sy 0.8. deg<0 leans forward, deg>0 rears back a bit. IMPORTANT: give hip and legs the same key times, and legs sy = 1 - hip dy / 115. Otherwise the legs come off.",
+     "ids": [
+      "grown-top-a",
+      "grown-top-b"
+     ],
+     "at": [
+      570,
+      390
+     ],
+     "range": {
+      "dy": [
+       -3,
+       46
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "grown-legs": {
+     "what": "The three standing legs. They fold down: sy 0.6 is lying, 0.8 is a crouch. Always together with hip dy. IMPORTANT: use the same key times as hip.",
+     "ids": [
+      "grown-leg-far",
+      "grown-leg-hind",
+      "grown-leg-front"
+     ],
+     "at": [
+      560,
+      446
+     ],
+     "range": {
+      "sy": [
+       0.58,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.6
+     }
+    },
+    "grown-body": {
+     "what": "Only the torso with the quills on its back. For breathing: sx and sy.",
+     "ids": [
+      "grown-body",
+      "grown-quills"
+     ],
+     "at": [
+      570,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head-all": {
+     "what": "The head with the tower of hair. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks down.",
+     "at": [
+      505,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 26
+     }
+    },
+    "grown-mane": {
+     "what": "The whole tower of hair, turned at its base on the head. deg swings it left and right. Follows the head late.",
+     "at": [
+      486,
+      250
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-coil-2": {
+     "what": "The second coil and all above it. Spring: dy>0 with dx<0 sinks into the coil below (fully closed is dy 26, dx -13), dy<0 pops up.",
+     "at": [
+      494,
+      226
+     ],
+     "range": {
+      "dx": [
+       -14,
+       3
+      ],
+      "dy": [
+       -7,
+       26
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dx": -13,
+      "dy": 26
+     }
+    },
+    "grown-coil-3": {
+     "what": "The third coil and the tip. Spring: dy>0 with dx<0 sinks into the coil below (fully closed is dy 26, dx -13), dy<0 pops up. A moment after coil-2.",
+     "at": [
+      510,
+      192
+     ],
+     "range": {
+      "dx": [
+       -14,
+       3
+      ],
+      "dy": [
+       -7,
+       26
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dx": -13,
+      "dy": 26
+     }
+    },
+    "grown-mane-tip": {
+     "what": "The tip of the tower with the fire. Spring: dy>0 with dx<0 sinks in (fully closed is dy 24, dx -11), dy<0 pops up. The last one to move.",
+     "at": [
+      525,
+      170
+     ],
+     "range": {
+      "dx": [
+       -12,
+       3
+      ],
+      "dy": [
+       -6,
+       24
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dx": -11,
+      "dy": 24
+     }
+    },
+    "grown-fire": {
+     "what": "The aurora fire on the tip of the tower. sy>1 flares up high, sy<1 burns low, sx makes it wider, deg lets it lean. Flickers quickly and all the time, except in its sleep.",
+     "at": [
+      552,
+      112
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.15
+      ],
+      "sy": [
+       0.3,
+       1.35
+      ],
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "sx": 0.65,
+      "sy": 0.35
+     }
+    },
+    "grown-arm": {
+     "what": "The lifted front arm, from the shoulder. deg>0 lifts the claws, deg<0 lowers them toward the ground.",
+     "at": [
+      468,
+      362
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 13
+     }
+    },
+    "grown-forearm": {
+     "what": "Paw and three claws of the lifted arm, from the wrist. deg>0 raises the claws: waving. deg<0 lowers them: digging and scraping.",
+     "at": [
+      404,
+      388
+     ],
+     "range": {
+      "deg": [
+       -24,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-tail": {
+     "what": "The short pointed tail on the right. deg wags it.",
+     "at": [
+      672,
+      374
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-ear": {
+     "what": "The round ear on the right side of the head. deg twitches it.",
+     "at": [
+      526,
+      294
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open mouth: a laugh or a surprised gasp",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body and head-all, the fire flickers, and once the tower sinks a bit (coil-2, coil-3, mane-tip) and pops up again.",
+    "working": "It digs: arm and forearm scrape down and flick up again and again, quickly, while the head looks down and the tower bounces with every stroke.",
+    "needs-you": "The tower goes flat (coil-2, coil-3, mane-tip), then springs up to its full height with a flare of fire, as if it lifts its hat to you. Then the forearm waves two or three times.",
+    "startled": "It ducks with hip and legs, and the tower slams flat into its head at once. The fire almost goes out. Then coil after coil comes out again.",
+    "celebrating": "It crouches with hip and legs and presses the tower flat, then jumps with all, the mouth open, while the tower shoots up and the fire flares high. The arm is up.",
+    "sleeping": "It lies on its belly with its head on the ground, the tower is folded flat, and the fire is only a glimmer. Only body and head-all breathe."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 40,
+     "dx": -60,
+     "dy": -10
+    },
+    "grown-forearm": {
+     "deg": 20
+    }
+   }
+  },
+  "last": {
+   "about": "It stands tall and still on the tips of its long claws, and faces left. It is slim, with a pale mask as its face, narrow glowing eyes and a thin glowing smile. The mane is now one huge flat spiral that stands behind its head like a wheel, with quills outside and glowing silk between the turns. The end of the spiral burns, and so does the tip of its tail. All its movements are slow, exact and elegant.",
+   "box": [
+    640,
+    -50,
+    570,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      980,
+      446
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, neck, head, spiral and tail. dy>0 sinks down. Always together with legs: for dy 95 the legs need sy 0.36, for dy 45 sy 0.7. deg<0 bows forward. IMPORTANT: give hip and legs the same key times, and legs sy = 1 - hip dy / 148. Otherwise the legs come off.",
+     "ids": [
+      "last-top-a",
+      "last-top-b",
+      "last-top-c"
+     ],
+     "at": [
+      1000,
+      300
+     ],
+     "range": {
+      "dy": [
+       -3,
+       96
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 95
+     }
+    },
+    "last-legs": {
+     "what": "The four legs. They fold under the body: sy 0.36 is lying, 0.7 is a crouch. Always together with hip dy. IMPORTANT: use the same key times as hip.",
+     "ids": [
+      "last-legs-a",
+      "last-legs-b"
+     ],
+     "at": [
+      980,
+      446
+     ],
+     "range": {
+      "sy": [
+       0.35,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.36
+     }
+    },
+    "last-body": {
+     "what": "Only the torso. For breathing: sx and sy.",
+     "at": [
+      1000,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-neck-joint": {
+     "what": "Neck, head and spiral together, from the shoulders. deg<0 lowers the head to the front, deg>0 raises it proudly.",
+     "ids": [
+      "last-mane-lift",
+      "last-neck",
+      "last-head-lift"
+     ],
+     "at": [
+      940,
+      285
+     ],
+     "range": {
+      "deg": [
+       -26,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-head-all": {
+     "what": "The head alone, in front of the spiral. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      868,
+      214
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ],
+      "dx": [
+       -5,
+       4
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dy": 6
+     }
+    },
+    "last-mane": {
+     "what": "The huge spiral behind the head, turned around its center. deg turns it like a wheel. sx and sy always the same: 0.55 is closed behind the head, 1.05 is wide open. It opens and closes slowly.",
+     "at": [
+      848,
+      198
+     ],
+     "range": {
+      "deg": [
+       -25,
+       25
+      ],
+      "sx": [
+       0.55,
+       1.05
+      ],
+      "sy": [
+       0.55,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 0.58,
+      "sy": 0.58,
+      "deg": -20
+     }
+    },
+    "last-fire": {
+     "what": "The aurora fire on the end of the spiral, the biggest one. sy>1 flares up high, sy<1 burns low, sx makes it wider, deg lets it lean. Flickers quickly and all the time, except in its sleep.",
+     "at": [
+      1034,
+      163
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.15
+      ],
+      "sy": [
+       0.3,
+       1.2
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "sx": 0.65,
+      "sy": 0.35
+     }
+    },
+    "last-fire-ring": {
+     "what": "The small flames around the outside of the spiral. sx and sy always the same: 0.8 goes out, 1.05 flares up.",
+     "at": [
+      848,
+      198
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.05
+      ],
+      "sy": [
+       0.8,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "last-leg-front-far": {
+     "what": "The far front leg, in front on the left, from the shoulder. deg>0 lifts it forward with its long claws, to point at something. 0 stands on the ground.",
+     "at": [
+      925,
+      300
+     ],
+     "range": {
+      "deg": [
+       -2,
+       24
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The long tail on the right with fire on its tip. deg swings it slowly.",
+     "at": [
+      1108,
+      276
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-tail-fire": {
+     "what": "The aurora fire on the tip of the tail. sy>1 flares up high, sy<1 burns low, sx makes it wider, deg lets it lean. Flickers quickly and all the time, except in its sleep.",
+     "at": [
+      1156,
+      188
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.15
+      ],
+      "sy": [
+       0.3,
+       1.3
+      ],
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "sx": 0.65,
+      "sy": 0.35
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open mouth: a laugh or a surprised gasp",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It stands almost still. The spiral (mane) turns slowly a few degrees and back, the tail swings, the fires flicker, and body breathes.",
+    "working": "The spiral turns to and fro like a big wheel, wider each time, with fire-ring and fire flaring, while leg-front-far taps the ground exactly in time.",
+    "needs-you": "The spiral closes behind its head, then opens slowly to its full size with all fires flaring, and leg-front-far points forward. The head tilts and waits.",
+    "startled": "The spiral snaps shut, the head goes back, and all fires go low. Then it opens again, calmly, as if nothing had happened.",
+    "celebrating": "It bows deep with hip, legs and neck-joint while the spiral closes. Then it rises, the spiral opens wide and turns, the mouth opens and every fire flares.",
+    "sleeping": "It lies on its folded legs, with its head low and the spiral closed behind it. The fires only glimmer. Only body and neck-joint breathe."
+   },
+   "raise": {
+    "last-leg-front-far": {
+     "deg": 68,
+     "dx": -88,
+     "dy": -8,
+     "sx": 1.15,
+     "sy": 1.3
+    },
+    "last-neck-joint": {
+     "deg": 10
+    },
+    "last-head-all": {
+     "deg": 6
+    }
+   }
+  }
+ }
+}

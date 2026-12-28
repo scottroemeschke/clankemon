@@ -1,0 +1,1237 @@
+{
+ "about": "A cat in teal and coral patches that is scared of everything. Each fright makes a piece of its coat pop open into big white petals, like popcorn. The petals are light and springy. Stiff, sudden movements, and then it stands quite still and trembles.",
+ "forms": {
+  "baby": {
+   "about": "A tight, smooth, round kitten, about to go off. Only the tip of its tail has popped, and it stares at it, up to the right.",
+   "box": [
+    2,
+    120,
+    392,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole kitten, fixed at the paws. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      195,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.92
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears. deg>0 tilts it to the right, toward the tail. dy>0 ducks. A tiny dx trembles.",
+     "at": [
+      160,
+      398
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": -4
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it go flat to the left, deg>0 lifts it.",
+     "at": [
+      106,
+      300
+     ],
+     "range": {
+      "deg": [
+       -34,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 lets it go flat to the right, deg<0 lifts it.",
+     "at": [
+      190,
+      300
+     ],
+     "range": {
+      "deg": [
+       -8,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-pupils": {
+     "what": "Both eyes' golden part. They look at the tail, up to the right. dx<0 looks left, dy>0 down.",
+     "at": [
+      140,
+      332
+     ],
+     "range": {
+      "dx": [
+       -13,
+       1
+      ],
+      "dy": [
+       -1,
+       11
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "The brows. dy<0 lifts them: a fright.",
+     "at": [
+      140,
+      298
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with the burst at its tip. deg sways it.",
+     "at": [
+      242,
+      406
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 15
+     }
+    },
+    "baby-pop-tail": {
+     "what": "The burst at the tip of the tail: the only piece that has popped. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      261,
+      294
+     ],
+     "range": {
+      "sx": [
+       0.82,
+       1.28
+      ],
+      "sy": [
+       0.82,
+       1.28
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "sx": 0.9,
+      "sy": 0.88
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near front leg. deg>0 lifts the paw to the left.",
+     "at": [
+      166,
+      404
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far front leg, at the left. deg>0 lifts the paw to the left.",
+     "at": [
+      134,
+      402
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The hind leg, sitting. Hardly moves.",
+     "at": [
+      226,
+      430
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open. Always 0 otherwise",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-in"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails or when it's startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-far": {
+     "deg": 138,
+     "dx": -46,
+     "dy": -34,
+     "sy": 1.7,
+     "sx": 1.15
+    },
+    "baby-head": {
+     "deg": 5,
+     "dx": 6
+    },
+    "baby-pupils": {
+     "dx": -6,
+     "dy": 6
+    }
+   },
+   "ideas": {
+    "idle": "It trembles, stares, and blinks rarely. Once it hears something: the ears turn, everything that has popped jumps open one after the other, from the tail to the head, and it takes a while until it believes that it was nothing. The mouth stays shut. The tail twitches, and the kitten's eyes follow it.",
+    "startled": "Everything that has popped jumps open at once to the full end of its range, it hops up and freezes. The mouth stays shut.",
+    "talking": "It mews nervously: the mouth opens and shuts a few times, the ears go down, and it looks around as if somebody could hear it.",
+    "needs-you": "It holds its front paw up high next to its head, ears up, and looks at you. The mouth stays shut.",
+    "celebrating": "It hops for joy. baby-leg-far is at its full raised value from 0.3 s to 1.4 s, so that the paw is high up next to the head. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s. Everything that has popped jumps open at the highest point.",
+    "sleeping": "Its chin is on the floor, the tail hangs to the side. It breathes softly. The mouth is shut.",
+    "stuck": "Its eyes stay OPEN and dazed. It has fallen on its back with stiff legs in the air. It never blinks: eyes-closed is always 0. No keys for the tail. The mouth stays shut."
+   }
+  },
+  "grown": {
+   "about": "A cat in the middle of a jump: back arched, four stiff legs spread, claws out. Bursts run along its tail, rump, back and neck like a chain reaction. It floats, its paws are about 40 above the ground.",
+   "box": [
+    230,
+    -80,
+    650,
+    570
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole cat, frozen in the middle of a jump: it floats above the ground. dy<0 higher, dy>0 lower, almost down to the ground. deg tips it.",
+     "at": [
+      520,
+      400
+     ],
+     "range": {
+      "dy": [
+       -46,
+       30
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Head, back, tail and legs together. dy moves it a little: trembling.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-pops-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      525,
+      230
+     ],
+     "range": {
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 136
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the arched body.",
+     "at": [
+      525,
+      220
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-pop-rump": {
+     "what": "The burst on the rump. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      594,
+      190
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.16
+      ],
+      "sy": [
+       0.88,
+       1.16
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "sx": 0.95,
+      "sy": 0.9
+     }
+    },
+    "grown-pop-back": {
+     "what": "The burst on top of the back. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      520,
+      162
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.2
+      ],
+      "sy": [
+       0.86,
+       1.2
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "sx": 0.95,
+      "sy": 0.9
+     }
+    },
+    "grown-pop-neck": {
+     "what": "The burst on the neck: it's just opening. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      462,
+      176
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.4
+      ],
+      "sy": [
+       0.8,
+       1.4
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sx": 0.95,
+      "sy": 0.9
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears. deg<0 lowers the nose to the left, deg>0 lifts it. dx>0 shrinks back.",
+     "at": [
+      446,
+      232
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -6,
+       8
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -5,
+      "dx": -4
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 lets it go flat to the left.",
+     "at": [
+      374,
+      176
+     ],
+     "range": {
+      "deg": [
+       -34,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 lets it go flat to the right.",
+     "at": [
+      450,
+      174
+     ],
+     "range": {
+      "deg": [
+       -10,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-pupils": {
+     "what": "Both eyes' golden part. They dart. dx<0 looks left, dx>0 right.",
+     "at": [
+      403,
+      202
+     ],
+     "range": {
+      "dx": [
+       -9,
+       4
+      ],
+      "dy": [
+       -7,
+       6
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The brows. dy<0 lifts them: a fright.",
+     "at": [
+      403,
+      168
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail. deg sways it.",
+     "at": [
+      616,
+      226
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 52,
+      "dy": 44,
+      "dx": 4
+     }
+    },
+    "grown-pop-tail": {
+     "what": "The burst at the tip of the tail, the biggest one. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      695,
+      144
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.2
+      ],
+      "sy": [
+       0.86,
+       1.2
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "sx": 0.9,
+      "sy": 0.88
+     }
+    },
+    "grown-leg-ff-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      452,
+      238
+     ]
+    },
+    "grown-leg-ff": {
+     "what": "The far front leg, stiff, points down to the left. deg>0 spreads it to the left.",
+     "at": [
+      452,
+      238
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     }
+    },
+    "grown-leg-hf-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      580,
+      242
+     ]
+    },
+    "grown-leg-hf": {
+     "what": "The far hind leg, stiff, points down to the right. deg<0 spreads it to the right.",
+     "at": [
+      580,
+      242
+     ],
+     "range": {
+      "deg": [
+       -10,
+       18
+      ]
+     }
+    },
+    "grown-leg-hn-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      591,
+      232
+     ]
+    },
+    "grown-leg-hn": {
+     "what": "The near hind leg, stiff. deg<0 spreads it to the right.",
+     "at": [
+      591,
+      232
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "grown-leg-fn-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      468,
+      242
+     ]
+    },
+    "grown-leg-fn": {
+     "what": "The near front leg, stiff. deg>0 spreads it to the left.",
+     "at": [
+      468,
+      242
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open. Always 0 otherwise",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-in"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails or when it's startled",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "loaf": {
+     "what": "only while it sleeps: the legs are folded under it. Always 0 when stuck",
+     "show": [
+      "grown-folded"
+     ],
+     "hide": [
+      "grown-legs-far",
+      "grown-legs-near"
+     ]
+    }
+   },
+   "asleep": [
+    "loaf"
+   ],
+   "fallen": {
+    "turn": -176,
+    "pose": {
+     "grown-tail": {
+      "deg": 14
+     },
+     "grown-pop-tail": {
+      "deg": -45
+     },
+     "grown-head": {
+      "deg": 34
+     },
+     "grown-ear-near": {
+      "deg": 24
+     },
+     "grown-leg-ff": {
+      "deg": -10
+     },
+     "grown-leg-fn": {
+      "deg": 6
+     },
+     "grown-leg-hn": {
+      "deg": -4
+     }
+    }
+   },
+   "raise": {
+    "grown-leg-fn": {
+     "deg": 131,
+     "dx": -50,
+     "dy": 14,
+     "sy": 1.2
+    },
+    "grown-head": {
+     "dx": 8,
+     "deg": 4
+    },
+    "grown-pupils": {
+     "dx": -3,
+     "dy": -1
+    }
+   },
+   "ideas": {
+    "idle": "It trembles, stares, and blinks rarely. Once it hears something: the ears turn, everything that has popped jumps open one after the other, from the tail to the head, and it takes a while until it believes that it was nothing. The mouth stays shut. It hangs in the air as if frozen, legs stiff.",
+    "startled": "Everything that has popped jumps open at once to the full end of its range, it hops up and freezes. The mouth stays shut.",
+    "talking": "It mews nervously: the mouth opens and shuts a few times, the ears go down, and it looks around as if somebody could hear it.",
+    "working": "It hops on the spot with four stiff legs, as if the floor were hot: down to dy 28, up to dy -20, again and again. With each hop one burst jumps open, one after the other: tail, rump, back, neck. The legs spread when it's up. The mouth stays shut.",
+    "needs-you": "It hangs in the air and holds its front paw up high next to its head, ears up, and looks at you. The mouth stays shut.",
+    "celebrating": "A high jump, legs spread wide, a paw up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s. Everything that has popped jumps open at the highest point.",
+    "sleeping": "It has come down and lies there like a loaf, legs folded under it, chin on the floor. It breathes slowly. The mouth is shut.",
+    "stuck": "Its eyes stay OPEN and dazed. It has fallen on its back with stiff legs in the air. It never blinks: eyes-closed is always 0. No keys for the tail. The mouth stays shut."
+   }
+  },
+  "last": {
+   "about": "A giant cat that faces you, on four stiff, thick legs with its claws out. Its coat has burst open everywhere: huge white petals at both shoulders, on the back, the chest and the tail. In the middle of it sits the same small, horrified face.",
+   "box": [
+    610,
+    -120,
+    660,
+    610
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant cat, fixed at the paws. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      943,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, as if it could hide. deg leans.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      943,
+      340
+     ],
+     "range": {
+      "dy": [
+       -5,
+       24
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 64
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body with the bursts at its sides and on top.",
+     "at": [
+      943,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-pop-top": {
+     "what": "The huge burst on the back, above the head. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      939,
+      196
+     ],
+     "range": {
+      "sx": [
+       0.9,
+       1.12
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sx": 0.97,
+      "sy": 0.86
+     }
+    },
+    "last-pop-left": {
+     "what": "The huge burst at the left shoulder. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      852,
+      268
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.13
+      ],
+      "sy": [
+       0.88,
+       1.13
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "sx": 0.96,
+      "sy": 0.92
+     }
+    },
+    "last-pop-right": {
+     "what": "The huge burst at the right shoulder. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      1034,
+      268
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.13
+      ],
+      "sy": [
+       0.88,
+       1.13
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "sx": 0.96,
+      "sy": 0.92
+     }
+    },
+    "last-pop-chest": {
+     "what": "The burst on the chest, under the head. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      942,
+      306
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.14
+      ],
+      "sy": [
+       0.88,
+       1.14
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "sy": 0.62
+     }
+    },
+    "last-head": {
+     "what": "The small head with ears, in the middle of it all. dy>0 ducks into the chest. deg tilts it. A tiny dx trembles.",
+     "at": [
+      942,
+      282
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       18
+      ]
+     },
+     "sleep": {
+      "dy": 6,
+      "deg": -4
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lets it go flat to the left.",
+     "at": [
+      902,
+      200
+     ],
+     "range": {
+      "deg": [
+       -30,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 lets it go flat to the right.",
+     "at": [
+      982,
+      200
+     ],
+     "range": {
+      "deg": [
+       -16,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-pupils": {
+     "what": "Both eyes' golden part. They dart. dx<0 looks left, dx>0 right.",
+     "at": [
+      942,
+      231
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -8,
+       7
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The brows. dy<0 lifts them: a fright.",
+     "at": [
+      942,
+      197
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail behind it, at the right. deg sways it.",
+     "at": [
+      1020,
+      250
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dy": 10
+     }
+    },
+    "last-pop-tail": {
+     "what": "The burst at the tip of the tail. It pops with a fright: sx and sy jump to the end of the range within 0.1 s, then slowly go back. deg makes it tremble.",
+     "at": [
+      1086,
+      146
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.18
+      ],
+      "sy": [
+       0.86,
+       1.18
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sx": 0.92,
+      "sy": 0.9
+     }
+    },
+    "last-leg-ff-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      852,
+      445
+     ]
+    },
+    "last-leg-ff": {
+     "what": "The left outer leg, stiff, points down to the left. deg>0 spreads it.",
+     "at": [
+      852,
+      334
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ]
+     }
+    },
+    "last-leg-hf-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      1030,
+      445
+     ]
+    },
+    "last-leg-hf": {
+     "what": "The right outer leg, stiff, points down to the right. deg<0 spreads it.",
+     "at": [
+      1030,
+      334
+     ],
+     "range": {
+      "deg": [
+       -8,
+       5
+      ]
+     }
+    },
+    "last-leg-hn-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      984,
+      445
+     ]
+    },
+    "last-leg-hn": {
+     "what": "The right front leg, thick. dy<0 lifts the paw.",
+     "at": [
+      984,
+      334
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ],
+      "dy": [
+       -16,
+       0
+      ]
+     }
+    },
+    "last-leg-fn-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      902,
+      445
+     ]
+    },
+    "last-leg-fn": {
+     "what": "The left front leg, thick. dy<0 lifts the paw, deg>0 swings it to the left.",
+     "at": [
+      902,
+      334
+     ],
+     "range": {
+      "deg": [
+       -6,
+       9
+      ],
+      "dy": [
+       -16,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open. Always 0 otherwise",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-in"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails or when it's startled",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "loaf": {
+     "what": "only while it sleeps: the legs are folded under it. Always 0 when stuck",
+     "show": [
+      "last-folded"
+     ],
+     "hide": [
+      "last-legs-in",
+      "last-legs-front"
+     ]
+    }
+   },
+   "asleep": [
+    "loaf"
+   ],
+   "raise": {
+    "last-leg-fn": {
+     "deg": 143,
+     "dx": -44,
+     "dy": -14,
+     "sy": 1.7,
+     "sx": 0.9
+    },
+    "last-head": {
+     "dx": 5,
+     "deg": 3
+    },
+    "last-pupils": {
+     "dy": 0
+    }
+   },
+   "ideas": {
+    "idle": "It trembles, stares, and blinks rarely. Once it hears something: the ears turn, everything that has popped jumps open one after the other, from the tail to the head, and it takes a while until it believes that it was nothing. The mouth stays shut. Then it ducks its head slowly into its chest.",
+    "startled": "Everything that has popped jumps open at once to the full end of its range, it hops up and freezes. The mouth stays shut.",
+    "talking": "It mews nervously: the mouth opens and shuts a few times, the ears go down, and it looks around as if somebody could hear it.",
+    "working": "It steps from one front paw to the other (leg-fn and leg-hn, dy and a bit of deg), as if the floor were hot, and with every step another burst jumps open: left, right, top, tail, chest. The eyes dart. The mouth stays shut.",
+    "needs-you": "It holds its huge front paw up next to its head, ears up, and looks at you. The mouth stays shut.",
+    "celebrating": "A heavy jump, all bursts jump wide open, a paw up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s. Everything that has popped jumps open at the highest point.",
+    "sleeping": "It has sunk down into its own petals like into a pillow, legs folded under it. All of it heaves slowly. The mouth is shut.",
+    "stuck": "Its eyes stay OPEN and dazed. It has fallen on its back with stiff legs in the air. It never blinks: eyes-closed is always 0. No keys for the tail. The mouth stays shut."
+   }
+  }
+ }
+}

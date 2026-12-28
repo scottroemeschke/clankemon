@@ -1,0 +1,1203 @@
+{
+ "about": "A beetle with a church window of stained glass for a shell, silver armour and ultraviolet smoke that puffs out from under the shell. It's huffy: easily offended, and very sure that it's beautiful. The glass is hard and heavy and moves with short clicks, the smoke is slow and soft.",
+ "forms": {
+  "baby": {
+   "about": "It sits on its bottom, a round ball that's mostly head, and holds its breath with full cheeks. Its little front feet are folded over its belly. It looks at the human, a bit to the left. One puff of smoke sits on top of the shell.",
+   "box": [
+    -15,
+    95,
+    370,
+    375
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the small body.",
+     "at": [
+      172,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the horn. deg>0 lifts the nose, deg<0 lowers it. dy>0 lowers it.",
+     "at": [
+      170,
+      395
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -8,
+       5
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 22,
+      "dx": -6
+     }
+    },
+    "baby-horn": {
+     "what": "The tiny horn on its nose. deg>0 turns it up.",
+     "at": [
+      84,
+      364
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-shell": {
+     "what": "The glass shell with the puff. deg>0 tips it back to the right. sx and sy: it swells while it holds its breath.",
+     "at": [
+      215,
+      440
+     ],
+     "range": {
+      "deg": [
+       -2,
+       5
+      ],
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "baby-puff": {
+     "what": "The puff of smoke that got away. sx and sy together: it swells and shrinks. dy<0 rises a little.",
+     "at": [
+      222,
+      238
+     ],
+     "range": {
+      "sx": [
+       0.75,
+       1.3
+      ],
+      "sy": [
+       0.75,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.7
+     }
+    },
+    "baby-pupil": {
+     "what": "Both pupils.",
+     "at": [
+      148,
+      341
+     ],
+     "range": {
+      "dx": [
+       -6,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The right front leg, folded over the belly. It's what it holds up when it needs you.",
+     "at": [
+      200,
+      392
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       2
+      ]
+     }
+    },
+    "baby-paw": {
+     "what": "The right gold foot. It waves when it's up.",
+     "at": [
+      182,
+      420
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front leg, folded over the belly.",
+     "at": [
+      134,
+      392
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       2
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left foot. deg>0 lifts the toe.",
+     "at": [
+      150,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The right foot. deg>0 lifts the toe.",
+     "at": [
+      236,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-look",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": 186,
+     "dx": 62,
+     "dy": -84,
+     "sy": 1.7
+    },
+    "baby-paw": {
+     "deg": -28
+    },
+    "baby-head": {
+     "deg": 3,
+     "dx": -4
+    }
+   },
+   "ideas": {
+    "idle": "It holds its breath: the shell swells slowly, the pupils look away and back, then a little puff gets out and everything sinks again.",
+    "needs-you": "Offended that you let it wait: one gold foot is high up next to its head and waves a little. It looks right at the human, mouth closed, and the smoke swells once in a while.",
+    "celebrating": "It crouches, then jumps with everything: the shell pops open, the smoke swells, the horn swings up, eyes-glad and mouth-open on from the jump until it has landed. The shell shuts after the landing.",
+    "sleeping": "Lies flat on the ground, eyes closed. It breathes slowly, and with every breath out the smoke swells a bit and sinks again."
+   },
+   "fallen": {
+    "turn": 152,
+    "pose": {
+     "baby-leg-far": {
+      "deg": 34
+     },
+     "baby-leg-near": {
+      "deg": -22
+     },
+     "baby-arm": {
+      "deg": -24
+     },
+     "baby-arm-far": {
+      "deg": 30
+     },
+     "baby-head": {
+      "deg": 6,
+      "dy": -6
+     },
+     "baby-horn": {
+      "deg": -14
+     },
+     "baby-puff": {
+      "sx": 0.8,
+      "sy": 0.6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on six short legs, seen from the side, and marches to the left with its chin up. A long banded horn with a gold fork rises from its nose. Behind the silver shield is a collar of smoke and a big glass shell. Its near front leg has a silver shoulder.",
+   "box": [
+    215,
+    25,
+    640,
+    450
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      570,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches. deg>0 lifts the front.",
+     "at": [
+      600,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     },
+     "ids": [
+      "grown-belly-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "Breathing: shell, smoke and shield.",
+     "at": [
+      600,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the horn. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      470,
+      280
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 62,
+      "dx": -6
+     }
+    },
+    "grown-horn": {
+     "what": "The long horn on its nose. deg>0 swings it up and back, deg<0 forward and down.",
+     "at": [
+      362,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-crest": {
+     "what": "The small silver horn on the shield, over the head. deg<0 snaps down.",
+     "at": [
+      486,
+      200
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-shell": {
+     "what": "The two wing cases of glass. deg<0 lifts them at the back, and smoke gets out. They shut with a click.",
+     "at": [
+      520,
+      350
+     ],
+     "range": {
+      "deg": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-back": {
+     "what": "The smoke that gets out at the back, under the shell. sx and sy together.",
+     "at": [
+      735,
+      362
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.35
+      ],
+      "sy": [
+       0.6,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.7
+     }
+    },
+    "grown-mane": {
+     "what": "The collar of smoke between shield and shell. It swells: sx and sy together.",
+     "at": [
+      520,
+      280
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.12
+      ],
+      "sy": [
+       0.96,
+       1.1
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "grown-pupil": {
+     "what": "Both pupils. Normal: at the human. dx -7 looks to the left.",
+     "at": [
+      408,
+      258
+     ],
+     "range": {
+      "dx": [
+       -8,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The near front leg with its silver shoulder. deg>0 swings it forward (left). It's what it holds up when it needs you.",
+     "at": [
+      486,
+      345
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 38
+     }
+    },
+    "grown-forearm": {
+     "what": "The lower part of that leg. deg>0 swings it forward (left).",
+     "at": [
+      486,
+      384
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     }
+    },
+    "grown-paw": {
+     "what": "The gold foot of that leg. It waves when it's up. deg>0 lifts the toe.",
+     "at": [
+      476,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": -38
+     }
+    },
+    "grown-leg-mid": {
+     "what": "The near middle leg. deg>0 steps forward (left).",
+     "at": [
+      604,
+      372
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-hind": {
+     "what": "The near hind leg. deg>0 steps forward (left).",
+     "at": [
+      706,
+      368
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-far-front": {
+     "what": "The far front leg. deg>0 steps forward (left).",
+     "at": [
+      440,
+      345
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-far-mid": {
+     "what": "The far middle leg.",
+     "at": [
+      556,
+      380
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-far-hind": {
+     "what": "The far hind leg.",
+     "at": [
+      664,
+      380
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-look",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "tucked": {
+     "what": "legs folded under the body, only while it sleeps",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-legs-far",
+      "grown-legs-near",
+      "grown-shin"
+     ]
+    }
+   },
+   "asleep": [
+    "tucked"
+   ],
+   "raise": {
+    "grown-arm": {
+     "deg": 170,
+     "dy": -84,
+     "dx": 10
+    },
+    "grown-forearm": {
+     "deg": 6,
+     "sy": 1.5
+    },
+    "grown-paw": {
+     "deg": -34
+    },
+    "grown-head": {
+     "deg": -3,
+     "dx": -8
+    }
+   },
+   "ideas": {
+    "idle": "It holds its chin up and looks at you from the side. Now and then the shell lifts a tiny bit, the smoke swells, and the shell shuts again: a small huff. The horn sways slowly.",
+    "working": "It marches on the spot, huffy but busy: the legs step one after the other, the head nods with every step, the pupils go from side to side as if it were reading. After a few steps the shell lifts and the smoke swells.",
+    "needs-you": "Offended that you let it wait: one gold foot is high up next to its head and waves a little. It looks right at the human, mouth closed, and the smoke swells once in a while.",
+    "celebrating": "It crouches, then jumps with everything: the shell pops open, the smoke swells, the horn swings up, eyes-glad and mouth-open on from the jump until it has landed. The shell shuts after the landing.",
+    "sleeping": "Lies flat on the ground, eyes closed. It breathes slowly, and with every breath out the smoke swells a bit and sinks again."
+   },
+   "fallen": {
+    "turn": 174,
+    "pose": {
+     "grown-leg-mid": {
+      "deg": 20
+     },
+     "grown-leg-hind": {
+      "deg": -22
+     },
+     "grown-leg-far-front": {
+      "deg": 26
+     },
+     "grown-leg-far-mid": {
+      "deg": -14
+     },
+     "grown-leg-far-hind": {
+      "deg": 12
+     },
+     "grown-arm": {
+      "deg": -16
+     },
+     "grown-paw": {
+      "deg": 30
+     },
+     "grown-head": {
+      "deg": 6
+     },
+     "grown-horn": {
+      "deg": -12
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy beetle that has raised its front on two thick legs. A pointed dome of glass rises behind it. Smoke rolls from under its chin down its chest. The banded horn on its nose and the big silver horn on its shield stand against each other like a pincer. It moves slowly.",
+   "box": [
+    600,
+    -70,
+    640,
+    545
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps, only a little, it's heavy. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches.",
+     "at": [
+      1000,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -1,
+       1.5
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "Breathing: shell, shield and the smoke between the wing cases.",
+     "at": [
+      1000,
+      424
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the horn and the ruff of smoke. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      850,
+      290
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 54,
+      "dx": -10
+     }
+    },
+    "last-horn": {
+     "what": "The horn on its nose. deg>0 swings it up and back, deg<0 forward and down.",
+     "at": [
+      722,
+      314
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-crest": {
+     "what": "The big silver horn on the shield. deg<0 snaps down, deg>0 opens the pincer.",
+     "at": [
+      886,
+      176
+     ],
+     "range": {
+      "deg": [
+       -4,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-shell": {
+     "what": "The near wing case of glass. deg>0 opens it to the right, and smoke gets out between the two.",
+     "at": [
+      1060,
+      410
+     ],
+     "range": {
+      "deg": [
+       -0.5,
+       4
+      ]
+     }
+    },
+    "last-gap": {
+     "what": "The smoke between the two wing cases. It swells: sx and sy together. dy<0 rises.",
+     "at": [
+      930,
+      140
+     ],
+     "range": {
+      "sx": [
+       0.9,
+       1.2
+      ],
+      "sy": [
+       0.9,
+       1.2
+      ],
+      "dy": [
+       -14,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-ruff": {
+     "what": "The ruff of smoke behind the head. It swells.",
+     "at": [
+      830,
+      260
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.1
+      ],
+      "sy": [
+       0.95,
+       1.1
+      ]
+     }
+    },
+    "last-mane": {
+     "what": "The smoke that rolls down its chest. It swells with every breath out: sx and sy together.",
+     "at": [
+      840,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.07
+      ],
+      "sy": [
+       0.95,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 0.72
+     }
+    },
+    "last-pupil": {
+     "what": "Both pupils. Normal: at the human. dx -6 looks to the left.",
+     "at": [
+      786,
+      286
+     ],
+     "range": {
+      "dx": [
+       -7,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The near front leg with its silver shoulder. deg>0 swings it forward (left). It's what it holds up when it needs you.",
+     "at": [
+      894,
+      320
+     ],
+     "range": {
+      "deg": [
+       -4,
+       9
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "last-forearm": {
+     "what": "The lower part of that leg. deg>0 swings it forward (left).",
+     "at": [
+      890,
+      366
+     ],
+     "range": {
+      "deg": [
+       -5,
+       10
+      ]
+     }
+    },
+    "last-paw": {
+     "what": "The gold foot of that leg. It waves when it's up. deg>0 lifts the toe.",
+     "at": [
+      880,
+      426
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": -36
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg. deg>0 swings it forward (left).",
+     "at": [
+      774,
+      345
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-paw-far": {
+     "what": "The gold foot of the far front leg. deg>0 lifts the toe.",
+     "at": [
+      754,
+      426
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "last-leg-mid": {
+     "what": "The near middle leg. deg>0 steps forward (left).",
+     "at": [
+      984,
+      404
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "The near hind leg. deg>0 steps forward (left).",
+     "at": [
+      1120,
+      396
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "last-leg-far-hind": {
+     "what": "The far hind leg.",
+     "at": [
+      1040,
+      396
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-look",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "tucked": {
+     "what": "legs folded under the body, only while it sleeps",
+     "show": [
+      "last-legs-folded"
+     ],
+     "hide": [
+      "last-legs-far",
+      "last-legs-near",
+      "last-shin"
+     ]
+    }
+   },
+   "asleep": [
+    "tucked"
+   ],
+   "raise": {
+    "last-arm": {
+     "deg": 172,
+     "dy": -84,
+     "dx": 4
+    },
+    "last-forearm": {
+     "deg": 6,
+     "sy": 1.45
+    },
+    "last-paw": {
+     "deg": -34
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": -6
+    },
+    "last-crest": {
+     "deg": 9
+    }
+   },
+   "ideas": {
+    "idle": "It breathes out slowly: the smoke on its chest swells, the near wing case opens a crack, smoke rises between the two, and it shuts again. Its pincer of two horns closes once, almost bored.",
+    "working": "It works like something very heavy: it leans in, one front foot lifts and comes down, then the other. With each step, the two horns snap together like a pincer, and the pupils follow something from side to side.",
+    "needs-you": "Offended that you let it wait: one gold foot is high up next to its head and waves a little. It looks right at the human, mouth closed, and the smoke swells once in a while.",
+    "celebrating": "It crouches, then jumps with everything: the shell pops open, the smoke swells, the horn swings up, eyes-glad and mouth-open on from the jump until it has landed. The shell shuts after the landing.",
+    "sleeping": "Lies flat on the ground, eyes closed. It breathes slowly, and with every breath out the smoke swells a bit and sinks again."
+   },
+   "fallen": {
+    "turn": 166,
+    "pose": {
+     "last-leg-mid": {
+      "deg": 20
+     },
+     "last-leg-hind": {
+      "deg": -20
+     },
+     "last-leg-far-hind": {
+      "deg": -12
+     },
+     "last-arm": {
+      "deg": -14
+     },
+     "last-paw": {
+      "deg": 34
+     },
+     "last-arm-far": {
+      "deg": 24
+     },
+     "last-paw-far": {
+      "deg": -20
+     },
+     "last-head": {
+      "deg": 5
+     },
+     "last-horn": {
+      "deg": -8
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1075 @@
+{
+ "about": "A stout iguana of knitted yarn with a stepped shell that glows from inside, about 50 cm and 7 kg. It walks slowly and heavily, but its spines, the shell and the pompom on its tail are light and jump at every bit of static.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom with both soles toward the viewer, arms hanging in front of its belly. Looks left, a bit toward the viewer. The small shell sits on its back at the right, the tail with a wool pompom lies on the ground to the right. Hands are empty.",
+   "box": [
+    40,
+    150,
+    310,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at its bottom. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything except feet and tail. deg<0 leans left, deg>0 leans back.",
+     "ids": [
+      "baby-glow-hold",
+      "baby-shell-hold",
+      "baby-body-hold",
+      "baby-arm-far-hold",
+      "baby-arm-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "dy": [
+       -2,
+       4
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-body": {
+     "what": "Belly, for breathing.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with the wool spines. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      170,
+      382
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 33
+     }
+    },
+    "baby-crest": {
+     "what": "The three wool spines on the head. sy>1 stands on end from static, sy<1 goes limp. deg tilts them.",
+     "at": [
+      160,
+      280
+     ],
+     "range": {
+      "sy": [
+       0.75,
+       1.35
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "sy": 0.7
+     }
+    },
+    "baby-shell": {
+     "what": "The whole small shell. deg>0 tips back.",
+     "at": [
+      222,
+      385
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": 4
+     }
+    },
+    "baby-shell-top": {
+     "what": "The lid of the shell. dy<0 with dx>0 opens it, so light comes out.",
+     "at": [
+      225,
+      335
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "dx": [
+       0,
+       5
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with the pompom, on the ground. deg<0 lifts the pompom.",
+     "at": [
+      205,
+      430
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-arm": {
+     "what": "The near (right) arm. deg<0 swings the hand to the right and up.",
+     "at": [
+      190,
+      390
+     ],
+     "range": {
+      "deg": [
+       -60,
+       18
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far (left) arm. deg>0 swings the hand to the left and up.",
+     "at": [
+      138,
+      390
+     ],
+     "range": {
+      "deg": [
+       -18,
+       60
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil"
+     ],
+     "at": [
+      140,
+      322
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 is surprised.",
+     "at": [
+      140,
+      283
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open laugh with one tooth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with body, and now and then the crest stands on end by itself and pupils look up at it.",
+    "needs-you": "head lifts, pupils look at the human, one arm waves, and shell-top opens a little.",
+    "celebrating": "all hops, both arms go up, crest at full height, mouth-open, tail wags.",
+    "sleeping": "head sinks down onto the feet, crest goes limp, only body and shell breathe."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 150,
+     "dx": -40,
+     "dy": -35,
+     "sx": 1.35,
+     "sy": 1.35
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on three legs and looks left, chest and head up. The far front leg is lifted, with an empty hand. Three steps of a closed shell on its back, light in the seams. The tail curls up at the right, with a wool pompom.",
+   "box": [
+    285,
+    20,
+    590,
+    440
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the lower legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "grown-glow-hold",
+      "grown-tail-hold",
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-shell-hold",
+      "grown-thigh-hold",
+      "grown-arm-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      560,
+      390
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "grown-thigh-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.7
+     },
+     "at": [
+      585,
+      345
+     ]
+    },
+    "grown-body": {
+     "what": "The trunk, for breathing.",
+     "at": [
+      555,
+      385
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with spines and dewlap. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      480,
+      255
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dx": [
+       -8,
+       4
+      ],
+      "dy": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 94,
+      "dx": -8
+     }
+    },
+    "grown-crest": {
+     "what": "The wool spines on the head. sy>1 stands on end from static, sy<1 goes limp. deg tilts them.",
+     "at": [
+      446,
+      170
+     ],
+     "range": {
+      "sy": [
+       0.75,
+       1.22
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sy": 0.7
+     }
+    },
+    "grown-dewlap": {
+     "what": "The yellow flap under the chin. deg swings it, sy>1 spreads it.",
+     "at": [
+      430,
+      285
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.75,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.25
+     }
+    },
+    "grown-arm-far": {
+     "what": "The lifted front leg. deg>0 lifts it to the left and up, deg<0 lowers it.",
+     "at": [
+      455,
+      345
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 17
+     }
+    },
+    "grown-paw-far": {
+     "what": "Its lower part with the hand. deg>0 lifts the hand to the left, for waving.",
+     "at": [
+      408,
+      374
+     ],
+     "range": {
+      "deg": [
+       -25,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-shell": {
+     "what": "The whole shell. For breathing, or to rattle.",
+     "at": [
+      586,
+      300
+     ],
+     "range": {
+      "dy": [
+       -4,
+       2
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-shell-lid": {
+     "what": "Middle and top step of the shell. dy<0 lifts them, and light comes out below.",
+     "at": [
+      586,
+      240
+     ],
+     "range": {
+      "dy": [
+       -18,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-shell-top": {
+     "what": "The top step alone. dy<0 lifts it, like a lid.",
+     "at": [
+      586,
+      195
+     ],
+     "range": {
+      "dy": [
+       -18,
+       0
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail. deg>0 swings it out to the right and down.",
+     "at": [
+      648,
+      335
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The upper half of the tail with the pompom. deg<0 curls to the left, deg>0 to the right.",
+     "at": [
+      701,
+      284
+     ],
+     "range": {
+      "deg": [
+       -8,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil"
+     ],
+     "at": [
+      400,
+      216
+     ],
+     "range": {
+      "dx": [
+       -3,
+       7
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both heavy eyelids. dy<0 opens the eyes wide, dy>0 is bored.",
+     "at": [
+      405,
+      200
+     ],
+     "range": {
+      "dy": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "sparks": {
+     "what": "small static sparks around the shell",
+     "show": [
+      "grown-sparks"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with body and shell, bored brows, tail-tip sways, and the dewlap swings after it.",
+    "working": "Rubs paw-far back and forth to charge itself, while shell-lid and shell-top bob with light, crest rises and sparks flicker.",
+    "needs-you": "head lifts, pupils look at the human, paw-far waves, and shell-top pops up once.",
+    "startled": "brows shoot up, crest at full height, shell-lid jumps with sparks, all hops.",
+    "celebrating": "all jumps, shell-lid and shell-top fly up, sparks, mouth-open, tail swings.",
+    "sleeping": "Lies on its belly with the head on the ground, crest and dewlap limp, tail on the ground, shell closed and slowly breathing."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 75,
+     "dx": -70,
+     "dy": -20
+    },
+    "grown-paw-far": {
+     "deg": 20
+    }
+   }
+  },
+  "last": {
+   "about": "Prowls low on four wide legs, head down at the left, with a grin full of teeth. Above its back the steps of the shell hover over each other in a beam of light. The thick tail rises at the right with a huge spiky pompom. Nothing in its hands.",
+   "box": [
+    680,
+    -55,
+    745,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the lower legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "last-glow-hold",
+      "last-tail-hold",
+      "last-body-hold",
+      "last-shell-hold",
+      "last-thigh-hold",
+      "last-arm-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       15
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "last-thigh-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.7
+     },
+     "at": [
+      1010,
+      350
+     ]
+    },
+    "last-arm-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.5
+      }
+     },
+     "at": [
+      880,
+      340
+     ]
+    },
+    "last-body": {
+     "what": "The trunk, for breathing.",
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with bolts and dewlap. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      870,
+      340
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ],
+      "dx": [
+       -10,
+       5
+      ],
+      "dy": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -2,
+      "dy": 2
+     }
+    },
+    "last-crest": {
+     "what": "The lightning-shaped spines on the head. sy>1 stands on end, sy<1 goes limp.",
+     "at": [
+      830,
+      280
+     ],
+     "range": {
+      "sy": [
+       0.75,
+       1.15
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sy": 0.65
+     }
+    },
+    "last-dewlap": {
+     "what": "The jagged yellow flap under the chin. deg swings it.",
+     "at": [
+      838,
+      390
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.7,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.3
+     }
+    },
+    "last-shell": {
+     "what": "The whole shell with everything that hovers.",
+     "at": [
+      974,
+      326
+     ],
+     "range": {
+      "dy": [
+       -4,
+       2
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-beam": {
+     "what": "The beam of light inside. sx makes it wider or thinner.",
+     "at": [
+      974,
+      284
+     ],
+     "range": {
+      "sx": [
+       0.85,
+       1.12
+      ],
+      "sy": [
+       0.96,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.5,
+      "sx": 0.9
+     }
+    },
+    "last-shell-two": {
+     "what": "The lowest hovering step. dy<0 rises, deg tilts it.",
+     "at": [
+      978,
+      200
+     ],
+     "range": {
+      "dy": [
+       -9,
+       14
+      ],
+      "dx": [
+       -6,
+       8
+      ],
+      "deg": [
+       -9,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": -6
+     }
+    },
+    "last-shell-three": {
+     "what": "The middle hovering step.",
+     "at": [
+      970,
+      124
+     ],
+     "range": {
+      "dy": [
+       -9,
+       14
+      ],
+      "dx": [
+       -9,
+       9
+      ],
+      "deg": [
+       -7,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 76,
+      "deg": 8
+     }
+    },
+    "last-shell-top": {
+     "what": "The highest hovering step, with a crown of three small bolts.",
+     "at": [
+      978,
+      58
+     ],
+     "range": {
+      "dy": [
+       -14,
+       14
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 106,
+      "deg": -9
+     }
+    },
+    "last-tail": {
+     "what": "The whole tail. deg>0 swings it out to the right and down.",
+     "at": [
+      1072,
+      352
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 17
+     }
+    },
+    "last-tail-tip": {
+     "what": "The upper half of the tail with the pompom, like a mace. deg<0 curls to the left, deg>0 to the right.",
+     "at": [
+      1160,
+      299
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 91
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil"
+     ],
+     "at": [
+      790,
+      325
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-brow": {
+     "what": "The near brow. deg>0 makes it calm, dy<0 lifts it.",
+     "at": [
+      822,
+      305
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 22,
+      "dy": 2
+     }
+    },
+    "last-brow-far": {
+     "what": "The far brow. deg<0 makes it calm, dy<0 lifts it.",
+     "at": [
+      757,
+      310
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -24,
+      "dy": 1
+     }
+    },
+    "last-limb-far": {
+     "what": "The whole front leg on the far side. deg>0 lifts it forward and up.",
+     "at": [
+      880,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "asleep": [
+    "calm",
+    "sparks-off"
+   ],
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide open mouth full of teeth",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "calm": {
+     "what": "mouth closed, without teeth",
+     "show": [],
+     "hide": [
+      "last-teeth"
+     ]
+    },
+    "sparks-off": {
+     "what": "no static sparks around the steps",
+     "show": [],
+     "hide": [
+      "last-sparks"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "shell-two, shell-three and shell-top hover up and down one after the other, beam pulses, tail-tip sways, body breathes.",
+    "working": "The three steps drift sideways against each other and tilt, as if it sorts them, while pupils follow and sparks-off flickers.",
+    "needs-you": "head lifts, pupils look at the human, brow goes up and all steps drop once and bounce back.",
+    "startled": "All steps jump up at once, crest stands on end, beam gets wide, brows lift.",
+    "celebrating": "all jumps, mouth-open, the steps fly up and swing, tail-tip swings like a mace.",
+    "sleeping": "Lies on its belly. The steps sink and close to one shell, the beam is gone, crest limp, brows calm, tail low."
+   },
+   "raise": {
+    "last-limb-far": {
+     "deg": 90,
+     "dx": -60,
+     "dy": -20
+    }
+   }
+  }
+ }
+}

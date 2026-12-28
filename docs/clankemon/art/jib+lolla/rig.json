@@ -1,0 +1,988 @@
+{
+ "about": "A kea, the stocky green mountain parrot, with a crane hook of steel for a bill, a crane arm of red and white lattice for a wing, and a loose red screw on its head. It is giddy: it can hardly keep from laughing, and its screw wobbles with every giggle. It hops, tilts its head and tinkers with everything.",
+ "forms": {
+  "baby": {
+   "about": "A round chick that sits low on its feet and looks left at you, the head as big as the body, tilted.",
+   "box": [
+    10,
+    120,
+    330,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at its feet. dy<0 jumps. sy squashes and stretches. deg<0 tips forward (left).",
+     "at": [
+      186,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body, tail, wings, head. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back, for laughing.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      186,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "baby-body": {
+     "what": "Breathing and belly laughs of the round body.",
+     "at": [
+      186,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with bill and screw, turns at the neck. It is always tilted. deg>0 leans it back with the bill up, deg<0 lowers the bill to the chest. dx, dy shift it a bit.",
+     "at": [
+      176,
+      372
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 8
+     }
+    },
+    "baby-screw": {
+     "what": "The loose red screw on top of the head. deg wobbles it. dy<0 turns it further out, dy>0 further in. It wobbles later than the head, above all when it laughs.",
+     "at": [
+      180,
+      268
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ],
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      160,
+      315
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 is surprised or curious, dy>0 thinks hard.",
+     "at": [
+      160,
+      315
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short lime fan of a tail at the back (right). deg<0 lifts it, deg>0 lowers it. Sweeps when it giggles.",
+     "at": [
+      228,
+      414
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "baby-wing": {
+     "what": "The near wing: its bone along the front edge is a red and white crane arm, and green feathers grow from under it. It turns at the shoulder and points right. deg<0 swings the arm up like a crane, deg>0 lowers it.",
+     "at": [
+      214,
+      370
+     ],
+     "range": {
+      "deg": [
+       -60,
+       8
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far leg with its foot. Only turns in the air. Otherwise 0.",
+     "at": [
+      160,
+      410
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near leg with its foot. Only turns in the air. Otherwise 0.",
+     "at": [
+      210,
+      410
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The far foot. deg>0 lifts the toes to tap.",
+     "at": [
+      166,
+      436
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The near foot. deg>0 lifts the toes to tap to a beat.",
+     "at": [
+      216,
+      436
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. For celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-open-hold",
+      "baby-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -92,
+     "dy": -34,
+     "dx": 20,
+     "sx": 1.45,
+     "sy": 1.45
+    },
+    "baby-head": {
+     "deg": -4
+    },
+    "baby-brows": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It tries to stand still and be good, but a giggle comes up: the body shakes shortly two or three times, the screw wobbles after it. Then it tilts its head to the other side and looks at something it could take apart. Blinks.",
+    "working": "It pecks at something on the ground: the head goes down with quick little pecks, twists, and comes up to look. The wing stub flaps for balance.",
+    "needs-you": "It holds its crane arm up high next to its head and looks at you with raised brows, eyes open, only one very short blink. Calm face, no laugh. Only the tip of the arm sways a little, and the screw.",
+    "celebrating": "It crouches, then jumps and laughs with its whole body: head thrown back, wing up, tail up, the screw wobbles wildly. mouth-open and eyes-glad are on during the whole jump and the laughing after it, from 0.1 s to 1.5 s.",
+    "sleeping": "It sits down over its feet, the head sinks to the chest, eyes closed. The body rises and sinks slowly, the head follows a little later. Once a giggle in its dream shakes it very slightly.",
+    "stuck": "It laughed until it fell over. It lies on its back, legs up, eyes stay OPEN and dazed. No laugh. The feet twitch, the screw wobbles.",
+    "talking": "It chatters: mouth-open opens and shuts, the head tilts from side to side, the wing helps with small swings."
+   }
+  },
+  "grown": {
+   "about": "It stands upright on two red feet and looks left, the head tilted to its chest, so that it looks up at you slyly. The near wing is folded to the lower right.",
+   "box": [
+    330,
+    -90,
+    480,
+    570
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at its feet. dy<0 jumps. sy squashes and stretches. deg<0 tips forward (left).",
+     "at": [
+      566,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, tail, wings, head. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back, for laughing.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-head-hold",
+      "grown-wing-far-hold"
+     ],
+     "at": [
+      566,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       30
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "grown-body": {
+     "what": "Breathing and belly laughs of the round body.",
+     "at": [
+      566,
+      376
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The big head with bill and screw, turns at the neck. It is always tilted. deg>0 leans it back with the bill up, deg<0 lowers the bill to the chest. dx, dy shift it a bit.",
+     "at": [
+      506,
+      228
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 16
+     }
+    },
+    "grown-screw": {
+     "what": "The loose red screw on top of the head. deg wobbles it. dy<0 turns it further out, dy>0 further in. It wobbles later than the head, above all when it laughs.",
+     "at": [
+      480,
+      108
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ],
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      482,
+      150
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised or curious, dy>0 thinks hard.",
+     "at": [
+      482,
+      150
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short lime fan of a tail at the back (right). deg<0 lifts it, deg>0 lowers it. Sweeps when it giggles.",
+     "at": [
+      634,
+      346
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-wing": {
+     "what": "The near wing: its bone along the front edge is a red and white crane arm, and green feathers grow from under it. It turns at the shoulder and points right. deg<0 swings the arm up like a crane, deg>0 lowers it.",
+     "at": [
+      558,
+      236
+     ],
+     "range": {
+      "deg": [
+       -70,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing with its lattice bone, behind the body. deg<0 swings it up.",
+     "at": [
+      542,
+      202
+     ],
+     "range": {
+      "deg": [
+       -26,
+       6
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg with its foot. Only turns in the air. Otherwise 0.",
+     "at": [
+      530,
+      350
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg with its foot. Only turns in the air. Otherwise 0.",
+     "at": [
+      604,
+      350
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The far foot. deg>0 lifts the toes to tap.",
+     "at": [
+      534,
+      434
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The near foot. deg>0 lifts the toes to tap to a beat.",
+     "at": [
+      608,
+      434
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. For celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-open-hold",
+      "grown-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -92,
+     "dy": -12,
+     "dx": 12
+    },
+    "grown-head": {
+     "deg": 6
+    },
+    "grown-brows": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It tries to stand still and be good, but a giggle comes up: the body shakes shortly two or three times, the screw wobbles after it. Then it tilts its head to the other side and looks at something it could take apart. Blinks.",
+    "working": "It unscrews something: the head goes down to the front, twists the bill left and right in short turns with a stop after each, pulls up with a jerk, and looks at what it has. The crane arm of the wing swings along and lifts things over. The near foot taps.",
+    "needs-you": "It holds its crane arm up high next to its head and looks at you with raised brows, eyes open, only one very short blink. Calm face, no laugh. Only the tip of the arm sways a little, and the screw.",
+    "celebrating": "It crouches, then jumps and laughs with its whole body: head thrown back, wing up, tail up, the screw wobbles wildly. mouth-open and eyes-glad are on during the whole jump and the laughing after it, from 0.1 s to 1.5 s.",
+    "sleeping": "It sits down over its feet, the head sinks to the chest, eyes closed. The body rises and sinks slowly, the head follows a little later. Once a giggle in its dream shakes it very slightly.",
+    "stuck": "It laughed until it fell over. It lies on its back, legs up, eyes stay OPEN and dazed. No laugh. The feet twitch, the screw wobbles.",
+    "talking": "It chatters: mouth-open opens and shuts, the head tilts from side to side, the wing helps with small swings."
+   },
+   "fallen": {
+    "turn": 142,
+    "pose": {
+     "grown-head": {
+      "deg": 14,
+      "dx": 4
+     },
+     "grown-screw": {
+      "deg": -10
+     },
+     "grown-wing": {
+      "deg": 10
+     },
+     "grown-wing-far": {
+      "deg": 6
+     },
+     "grown-foot-far": {
+      "deg": -34
+     },
+     "grown-foot-near": {
+      "deg": -12
+     },
+     "grown-leg-far": {
+      "deg": 16
+     },
+     "grown-leg-near": {
+      "deg": -10
+     },
+     "grown-tail": {
+      "deg": -8
+     },
+     "grown-brows": {
+      "dy": -3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, wide, low kea on two thick legs. It looks left, the crane arm of the near wing rises to the upper right, and big feathers hang from it like a curtain over its side.",
+   "box": [
+    640,
+    -130,
+    660,
+    610
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at its feet. dy<0 jumps. sy squashes and stretches. deg<0 tips forward (left).",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, tail, wings, head. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back, for laughing.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-wing-hold",
+      "last-head-hold",
+      "last-wing-far-hold"
+     ],
+     "at": [
+      930,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       20
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "last-body": {
+     "what": "Breathing and belly laughs of the round body.",
+     "at": [
+      930,
+      415
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big head with bill and screw, turns at the neck. It is always tilted. deg>0 leans it back with the bill up, deg<0 lowers the bill to the chest. dx, dy shift it a bit.",
+     "at": [
+      850,
+      300
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 26
+     }
+    },
+    "last-screw": {
+     "what": "The loose red screw on top of the head. deg wobbles it. dy<0 turns it further out, dy>0 further in. It wobbles later than the head, above all when it laughs.",
+     "at": [
+      815,
+      165
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ],
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      800,
+      205
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 is surprised or curious, dy>0 thinks hard.",
+     "at": [
+      800,
+      205
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The short lime fan of a tail at the back (right). deg<0 lifts it, deg>0 lowers it. Sweeps when it giggles.",
+     "at": [
+      1062,
+      376
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "last-wing": {
+     "what": "The near wing: its bone along the front edge is a red and white crane arm, and green feathers grow from under it. It turns at the shoulder and points right. deg<0 swings the arm up like a crane, deg>0 lowers it.",
+     "at": [
+      904,
+      200
+     ],
+     "range": {
+      "deg": [
+       -42,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing with its lattice bone, behind the body. deg<0 swings it up.",
+     "at": [
+      884,
+      178
+     ],
+     "range": {
+      "deg": [
+       -26,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg with its foot. Only turns in the air. Otherwise 0.",
+     "at": [
+      850,
+      370
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg with its foot. Only turns in the air. Otherwise 0.",
+     "at": [
+      990,
+      370
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The far foot. deg>0 lifts the toes to tap.",
+     "at": [
+      856,
+      430
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The near foot. deg>0 lifts the toes to tap to a beat.",
+     "at": [
+      996,
+      430
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. For celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-open-hold",
+      "last-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -50,
+     "dx": 6
+    },
+    "last-head": {
+     "deg": 4
+    },
+    "last-brows": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It tries to stand still and be good, but a giggle comes up: the body shakes shortly two or three times, the screw wobbles after it. Then it tilts its head to the other side and looks at something it could take apart. Blinks.",
+    "working": "It works like a crane on a building site: the arm of the wing swings down, stops, lifts slowly, swings back and stops, again and again. The head looks after the load, then the bill twists something loose with two short turns.",
+    "needs-you": "It holds its crane arm up high next to its head and looks at you with raised brows, eyes open, only one very short blink. Calm face, no laugh. Only the tip of the arm sways a little, and the screw.",
+    "celebrating": "It crouches, then jumps and laughs with its whole body: head thrown back, wing up, tail up, the screw wobbles wildly. mouth-open and eyes-glad are on during the whole jump and the laughing after it, from 0.1 s to 1.5 s.",
+    "sleeping": "It sits down over its feet, the head sinks to the chest, eyes closed. The body rises and sinks slowly, the head follows a little later. Once a giggle in its dream shakes it very slightly.",
+    "stuck": "It laughed until it fell over. It lies on its back, legs up, eyes stay OPEN and dazed. No laugh. The feet twitch, the screw wobbles.",
+    "talking": "It chatters: mouth-open opens and shuts, the head tilts from side to side, the wing helps with small swings."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-all": {
+      "sy": 0.9
+     },
+     "last-hip": {
+      "deg": -4
+     },
+     "last-head": {
+      "deg": -34,
+      "dy": 34,
+      "dx": -10
+     },
+     "last-screw": {
+      "deg": -22
+     },
+     "last-wing": {
+      "deg": 20,
+      "dy": 26
+     },
+     "last-wing-far": {
+      "deg": 24,
+      "dy": 40
+     },
+     "last-leg-far": {
+      "deg": 8
+     },
+     "last-leg-near": {
+      "deg": -6
+     },
+     "last-foot-far": {
+      "deg": -24
+     },
+     "last-foot-near": {
+      "deg": -14
+     },
+     "last-tail": {
+      "deg": -20
+     },
+     "last-brows": {
+      "dy": -3
+     }
+    }
+   }
+  }
+ }
+}

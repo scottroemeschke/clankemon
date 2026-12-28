@@ -1,0 +1,1016 @@
+{
+ "about": "A round anglerfish whose body is a folding paper lantern, lit from inside. The mouth is the gap between two folds. It's big but light as paper. It leans on two short fin-arms with fan hands, looks to the right, and has a thin rod on its head with a tassel. Slow, soft, dreamy movements, like something that floats.",
+ "forms": {
+  "baby": {
+   "about": "A flat, folded little lantern that lies on its belly, with two flippers on the ground. It looks up to the right, at its tassel.",
+   "box": [
+    -40,
+    80,
+    370,
+    400
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches it like a folding lantern.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.86,
+       1.08
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, head and tail together, above the fins. dy>0 sinks down, dx>0 leans forward (right).",
+     "ids": [
+      "baby-body-hold",
+      "baby-jaw-hold",
+      "baby-head-hold",
+      "baby-tail-hold"
+     ],
+     "at": [
+      150,
+      420
+     ],
+     "range": {
+      "dy": [
+       -5,
+       5
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-body": {
+     "what": "The lower half with the jaw: the folds of the lantern. Breathing: sy and sx.",
+     "ids": [
+      "baby-body",
+      "baby-jaw"
+     ],
+     "at": [
+      150,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.86
+     }
+    },
+    "baby-head": {
+     "what": "The upper half of the lantern with eyes and rod. dy<0 or deg<0 opens the mouth a bit, dy>0 closes it. sy>1 unfolds it taller, sy<1 folds it flat.",
+     "at": [
+      56,
+      376
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ],
+      "dy": [
+       -14,
+       8
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ]
+     },
+     "sleep": {
+      "dy": 17,
+      "sy": 0.72,
+      "sx": 1.04,
+      "deg": 2
+     }
+    },
+    "baby-rod": {
+     "what": "The thin rod on top. deg>0 bends it down in front of the face, deg<0 lifts it.",
+     "at": [
+      130,
+      292
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-tassel": {
+     "what": "The tassel at the end of the rod. It swings after everything else.",
+     "at": [
+      264,
+      223
+     ],
+     "range": {
+      "deg": [
+       -30,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-near-pupil": {
+     "what": "The near pupil. It looks up and right by itself.",
+     "at": [
+      174,
+      319
+     ],
+     "range": {
+      "dx": [
+       -5,
+       3
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     }
+    },
+    "baby-far-pupil": {
+     "what": "The far pupil. It looks up and right by itself.",
+     "at": [
+      227,
+      306
+     ],
+     "range": {
+      "dx": [
+       -5,
+       3
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail fan. deg>0 lifts it, deg<0 lowers it. sy<1 folds it.",
+     "at": [
+      72,
+      392
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "sx": [
+       0.86,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 0,
+      "sx": 0.9
+     }
+    },
+    "baby-arm-near-hold": {
+     "at": [
+      114,
+      440
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near fin-arm it leans on, from the shoulder. deg>0 swings it back and up, on the left side of the head.",
+     "at": [
+      114,
+      404
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     }
+    },
+    "baby-arm-far-hold": {
+     "at": [
+      218,
+      440
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far fin-arm it leans on, from the shoulder. deg<0 swings it forward and up.",
+     "at": [
+      218,
+      398
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the light pouring out, ONLY for celebrating. Never when it is startled, working or asking",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "dim": {
+     "what": "the light inside goes down, as in sleep",
+     "show": [
+      "baby-dim-head",
+      "baby-dim-body",
+      "baby-dim-jaw"
+     ],
+     "hide": []
+    },
+    "bright": {
+     "what": "the light inside flares up. ONLY for celebrating, for a moment at the top of the jump. Never when it is startled",
+     "show": [
+      "baby-bright-head",
+      "baby-bright-body",
+      "baby-bright-jaw"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "dim"
+   ],
+   "raise": {
+    "baby-arm-near": {
+     "deg": 140,
+     "dy": -42,
+     "dx": -26,
+     "sx": 1.25,
+     "sy": 1.7
+    }
+   },
+   "ideas": {
+    "idle": "It daydreams. The lantern slowly unfolds a little and folds again (head sy and dy, body sy), like a deep breath. The eyes look up at the tassel, which sways, and it blinks slowly.",
+    "needs-you": "It holds its near fan hand up high beside its head, stretched tall, calm face, mouth as it is. The hand waves a little.",
+    "celebrating": "It folds itself flat, then shoots up, unfolds as tall as it can, laughs, and the light flares up once. The near fin flies up, the tassel whips. Then it comes right back down and settles.",
+    "sleeping": "It has folded itself flat like a lantern that's put away, and its light is dim. It breathes very slowly."
+   }
+  },
+  "grown": {
+   "about": "A round lantern that leans on its two fins like somebody at a window, chin up. It looks up to the right.",
+   "box": [
+    184,
+    -115,
+    540,
+    595
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches it like a folding lantern.",
+     "at": [
+      504,
+      445
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.86,
+       1.08
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, head and tail together, above the fins. dy>0 sinks down, dx>0 leans forward (right).",
+     "ids": [
+      "grown-body-hold",
+      "grown-jaw-hold",
+      "grown-head-hold",
+      "grown-tail-hold"
+     ],
+     "at": [
+      504,
+      420
+     ],
+     "range": {
+      "dy": [
+       -5,
+       16
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "grown-body": {
+     "what": "The lower half with the jaw: the folds of the lantern. Breathing: sy and sx.",
+     "ids": [
+      "grown-body",
+      "grown-jaw"
+     ],
+     "at": [
+      504,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.8
+     }
+    },
+    "grown-head": {
+     "what": "The upper half of the lantern with eyes and rod. dy<0 or deg<0 opens the mouth a bit, dy>0 closes it. sy>1 unfolds it taller, sy<1 folds it flat.",
+     "at": [
+      366,
+      302
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ],
+      "dy": [
+       -14,
+       8
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ]
+     },
+     "sleep": {
+      "dy": 48,
+      "sy": 0.66,
+      "sx": 1.04,
+      "deg": 2
+     }
+    },
+    "grown-rod": {
+     "what": "The thin rod on top. deg>0 bends it down in front of the face, deg<0 lifts it.",
+     "at": [
+      486,
+      138
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-tassel": {
+     "what": "The tassel at the end of the rod. It swings after everything else.",
+     "at": [
+      626,
+      74
+     ],
+     "range": {
+      "deg": [
+       -30,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-near-pupil": {
+     "what": "The near pupil. It looks up and right by itself.",
+     "at": [
+      546,
+      221
+     ],
+     "range": {
+      "dx": [
+       -5,
+       3
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     }
+    },
+    "grown-far-pupil": {
+     "what": "The far pupil. It looks up and right by itself.",
+     "at": [
+      616,
+      208
+     ],
+     "range": {
+      "dx": [
+       -5,
+       3
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail fan. deg>0 lifts it, deg<0 lowers it. sy<1 folds it.",
+     "at": [
+      378,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "sx": [
+       0.86,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 0,
+      "sx": 0.9
+     }
+    },
+    "grown-arm-near-hold": {
+     "at": [
+      406,
+      440
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.008
+      }
+     },
+     "sleep": {
+      "sy": 0.72
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near fin-arm it leans on, from the shoulder. deg>0 swings it back and up, on the left side of the head.",
+     "at": [
+      406,
+      318
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The lower part of that arm with the fan hand, from the elbow. Only turn it when the arm is up.",
+     "at": [
+      424,
+      376
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ]
+     }
+    },
+    "grown-arm-far-hold": {
+     "at": [
+      592,
+      440
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.008
+      }
+     },
+     "sleep": {
+      "sy": 0.72
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far fin-arm it leans on, from the shoulder. deg<0 swings it forward and up.",
+     "at": [
+      592,
+      350
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The lower part of that arm with the fan hand, from the elbow. Only turn it when the arm is up.",
+     "at": [
+      602,
+      388
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the light pouring out, ONLY for celebrating. Never when it is startled, working or asking",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "dim": {
+     "what": "the light inside goes down, as in sleep",
+     "show": [
+      "grown-dim-head",
+      "grown-dim-body",
+      "grown-dim-jaw"
+     ],
+     "hide": []
+    },
+    "bright": {
+     "what": "the light inside flares up. ONLY for celebrating, for a moment at the top of the jump. Never when it is startled",
+     "show": [
+      "grown-bright-head",
+      "grown-bright-body",
+      "grown-bright-jaw"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "dim"
+   ],
+   "raise": {
+    "grown-arm-near": {
+     "deg": 152,
+     "dy": -34,
+     "sy": 1.35
+    },
+    "grown-forearm-near": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It daydreams. The lantern slowly unfolds a little and folds again (head sy and dy, body sy), like a deep breath. The eyes look up at the tassel, which sways, and it blinks slowly.",
+    "needs-you": "It holds its near fan hand up high beside its head, stretched tall, calm face, mouth as it is. The hand waves a little.",
+    "celebrating": "It folds itself flat, then shoots up, unfolds as tall as it can, laughs, and the light flares up once. The near fin flies up, the tassel whips. Then it comes right back down and settles.",
+    "sleeping": "It has folded itself flat like a lantern that's put away, and its light is dim. It breathes very slowly.",
+    "working": "It works like a pair of bellows: the head folds down and up in a steady rhythm (sy and dy), the body answers, the rod nods with it, the eyes follow the tassel, and the tail beats time.",
+    "startled": "It starts in its normal pose, snaps flat with a jerk (head sy and body sy down, never up), eyes wide, the tassel flies up, it freezes, then slowly unfolds again. The mouth stays as it is, no laugh."
+   }
+  },
+  "last": {
+   "about": "A huge mountain of a lantern with a wide jaw full of light. It rests on its belly and two thick fin-arms and looks into the distance on the right.",
+   "box": [
+    510,
+    -100,
+    730,
+    580
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches it like a folding lantern.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.86,
+       1.08
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, head and tail together, above the fins. dy>0 sinks down, dx>0 leans forward (right).",
+     "ids": [
+      "last-body-hold",
+      "last-jaw-hold",
+      "last-head-hold",
+      "last-tail-hold"
+     ],
+     "at": [
+      950,
+      420
+     ],
+     "range": {
+      "dy": [
+       -5,
+       5
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "last-body": {
+     "what": "The lower half with the jaw: the folds of the lantern. Breathing: sy and sx.",
+     "ids": [
+      "last-body",
+      "last-jaw"
+     ],
+     "at": [
+      950,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.8
+     }
+    },
+    "last-head": {
+     "what": "The upper half of the lantern with eyes and rod. dy<0 or deg<0 opens the mouth a bit, dy>0 closes it. sy>1 unfolds it taller, sy<1 folds it flat.",
+     "at": [
+      736,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ],
+      "dy": [
+       -14,
+       8
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ]
+     },
+     "sleep": {
+      "dy": 66,
+      "sy": 0.66,
+      "sx": 1.04,
+      "deg": 2
+     }
+    },
+    "last-rod": {
+     "what": "The thin rod on top. deg>0 bends it down in front of the face, deg<0 lifts it.",
+     "at": [
+      853,
+      68
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-tassel": {
+     "what": "The tassel at the end of the rod. It swings after everything else.",
+     "at": [
+      1132,
+      69
+     ],
+     "range": {
+      "deg": [
+       -30,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-near-pupil": {
+     "what": "The near pupil. It looks up and right by itself.",
+     "at": [
+      1005,
+      160
+     ],
+     "range": {
+      "dx": [
+       -5,
+       3
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     }
+    },
+    "last-far-pupil": {
+     "what": "The far pupil. It looks up and right by itself.",
+     "at": [
+      1093,
+      142
+     ],
+     "range": {
+      "dx": [
+       -5,
+       3
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail fan. deg>0 lifts it, deg<0 lowers it. sy<1 folds it.",
+     "at": [
+      772,
+      346
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ],
+      "sx": [
+       0.86,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.68,
+      "dy": 22,
+      "sx": 0.95
+     }
+    },
+    "last-arm-near-hold": {
+     "at": [
+      782,
+      440
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.007
+      }
+     },
+     "sleep": {
+      "sy": 0.74
+     }
+    },
+    "last-arm-near": {
+     "what": "The near fin-arm it leans on, from the shoulder. deg>0 swings it back and up, on the left side of the head.",
+     "at": [
+      782,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The lower part of that arm with the fan hand, from the elbow. Only turn it when the arm is up.",
+     "at": [
+      806,
+      368
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ]
+     }
+    },
+    "last-arm-far-hold": {
+     "at": [
+      1102,
+      440
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.007
+      }
+     },
+     "sleep": {
+      "sy": 0.74
+     }
+    },
+    "last-arm-far": {
+     "what": "The far fin-arm it leans on, from the shoulder. deg<0 swings it forward and up.",
+     "at": [
+      1102,
+      340
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The lower part of that arm with the fan hand, from the elbow. Only turn it when the arm is up.",
+     "at": [
+      1112,
+      384
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the light pouring out, ONLY for celebrating. Never when it is startled, working or asking",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "dim": {
+     "what": "the light inside goes down, as in sleep",
+     "show": [
+      "last-dim-head",
+      "last-dim-body",
+      "last-dim-jaw"
+     ],
+     "hide": []
+    },
+    "bright": {
+     "what": "the light inside flares up. ONLY for celebrating, for a moment at the top of the jump. Never when it is startled",
+     "show": [
+      "last-bright-head",
+      "last-bright-body",
+      "last-bright-jaw"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "dim"
+   ],
+   "raise": {
+    "last-arm-near": {
+     "deg": 152,
+     "dy": -56,
+     "dx": -10,
+     "sy": 1.3
+    },
+    "last-forearm-near": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It daydreams. The lantern slowly unfolds a little and folds again (head sy and dy, body sy), like a deep breath. The eyes look up at the tassel, which sways, and it blinks slowly.",
+    "needs-you": "It holds its near fan hand up high beside its head, stretched tall, calm face, mouth as it is. The hand waves a little.",
+    "celebrating": "It folds itself flat, then shoots up, unfolds as tall as it can, laughs, and the light flares up once. The near fin flies up, the tassel whips. Then it comes right back down and settles.",
+    "sleeping": "It has folded itself flat like a lantern that's put away, and its light is dim. It breathes very slowly.",
+    "working": "It works like a pair of bellows: the head folds down and up in a steady rhythm (sy and dy), the body answers, the rod nods with it, the eyes follow the tassel, and the tail beats time.",
+    "startled": "It starts in its normal pose, snaps flat with a jerk (head sy and body sy down, never up), eyes wide, the tassel flies up, it freezes, then slowly unfolds again. The mouth stays as it is, no laugh."
+   }
+  }
+ }
+}

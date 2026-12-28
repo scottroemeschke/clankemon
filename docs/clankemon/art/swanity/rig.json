@@ -1,0 +1,1092 @@
+{
+ "about": "A swan whose feathers are mirror glass. It's vain, but sweetly: nothing is as interesting as its own reflection. It moves elegantly, with slow turns of its long neck.",
+ "forms": {
+  "baby": {
+   "about": "A round gray cygnet that sits on the ground. Its one wing, on the left, holds up a single mirror feather in front of its bill, and it stares into it. Big head, small feet under it. It looks left.",
+   "box": [
+    -12,
+    75,
+    344,
+    392
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      443
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. deg<0 leans left, to the mirror feather. deg>0 leans back. dy>0 slumps.",
+     "at": [
+      190,
+      436
+     ],
+     "range": {
+      "dy": [
+       -4,
+       5
+      ],
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-wing-hold"
+     ],
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the round body.",
+     "at": [
+      190,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. It looks left. deg>0 lifts the bill, deg<0 lowers it. dx<0 moves the face closer to the mirror feather.",
+     "at": [
+      196,
+      362
+     ],
+     "range": {
+      "deg": [
+       -9,
+       11
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 22,
+      "dx": 4
+     }
+    },
+    "baby-wing": {
+     "what": "The wing that holds the mirror feather up on the left. deg>0 lifts it up and toward the head, deg<0 lowers it to the left.",
+     "at": [
+      142,
+      404
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ],
+      "dy": [
+       -10,
+       6
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dx": 22,
+      "dy": 6,
+      "deg": 2
+     }
+    },
+    "baby-feather": {
+     "what": "The mirror feather in the wing. It tilts a little to catch the light: deg.",
+     "at": [
+      94,
+      386
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They nearly always look left at the feather. dx>0 looks to the right, at you.",
+     "at": [
+      175,
+      308
+     ],
+     "range": {
+      "dx": [
+       -2,
+       7
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both small brows. dy<0 raises them: surprised, in love with itself.",
+     "at": [
+      180,
+      276
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot, on the ground. deg taps.",
+     "at": [
+      206,
+      440
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot, on the ground. deg taps.",
+     "at": [
+      150,
+      440
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": 14,
+     "dy": -62,
+     "dx": -22
+    },
+    "baby-feather": {
+     "deg": -6
+    },
+    "baby-head": {
+     "deg": 4,
+     "dx": 8
+    },
+    "baby-hip": {
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "It stares into its one shiny feather. It tilts the feather, tilts its head the same way, raises its brows, and forgets everything else. Once it looks at you quickly, and back again.",
+    "needs-you": "It holds the mirror feather up as high as it goes, and looks at you.",
+    "celebrating": "It ducks, then hops up with the wing high, laughs with mouth-open and eyes-glad during the jump, and plops down.",
+    "sleeping": "The wing with the feather has sunk to the ground, the head has sunk into the fluff. The body breathes.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on the floor, and only the feather trembles a little."
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "baby-hip": {
+      "deg": 6
+     },
+     "baby-head": {
+      "deg": -7
+     },
+     "baby-wing": {
+      "deg": -108,
+      "dx": 10
+     },
+     "baby-feather": {
+      "deg": -56
+     },
+     "baby-foot-near": {
+      "deg": -30
+     },
+     "baby-foot-far": {
+      "deg": 20
+     },
+     "baby-pupils": {
+      "dx": 5,
+      "dy": -2
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A white swan that stands on two short, dark, webbed feet. Its body points to the right, but its long neck is bent back over its body, so its head looks left and down into its own wing. The wing is a bit open, a fan of mirror panes that points to the left, and in the top pane you see its reflection. Elegant, vain and sweet.",
+   "box": [
+    325,
+    -85,
+    425,
+    550
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      555,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches. deg<0 leans left, deg>0 leans right with the chest out.",
+     "at": [
+      570,
+      385
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-wing-hold"
+     ],
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      570,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short white tail at the left. It wags: deg>0 up, deg<0 down.",
+     "at": [
+      455,
+      300
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-neck-bend": {
+     "what": "The whole neck with the head. deg<0 leans it left, over the mirror. deg>0 straightens it to the right, away from the mirror.",
+     "at": [
+      652,
+      325
+     ],
+     "range": {
+      "deg": [
+       -5,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "grown-neck": {
+     "what": "The length of the neck. sy above 1 stretches it up, below 1 pulls the head down. The head moves along.",
+     "at": [
+      652,
+      325
+     ],
+     "range": {
+      "sy": [
+       0.88,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sy": 0.62
+     }
+    },
+    "grown-head-hold": {
+     "at": [
+      590,
+      130
+     ],
+     "follows": {
+      "joint": "grown-neck",
+      "dy": {
+       "sy": -197
+      }
+     }
+    },
+    "grown-head": {
+     "what": "The head with the bill, looks left. deg>0 lifts the bill, deg<0 lowers it. It admires itself with small, slow tilts.",
+     "at": [
+      592,
+      132
+     ],
+     "range": {
+      "deg": [
+       -8,
+       18
+      ],
+      "dx": [
+       -4,
+       8
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 6
+     }
+    },
+    "grown-reflect": {
+     "at": [
+      474,
+      235
+     ],
+     "follows": {
+      "joint": "grown-head",
+      "dx": {
+       "deg": -0.5,
+       "dx": -0.6
+      },
+      "dy": {
+       "dy": -0.5
+      },
+      "deg": {
+       "deg": -0.6
+      }
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They nearly always look down left, into the mirror. dx>0 looks at you.",
+     "at": [
+      560,
+      125
+     ],
+     "range": {
+      "dx": [
+       -2,
+       7
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     },
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ]
+    },
+    "grown-wing": {
+     "what": "The wing of mirror panes. deg>0 lifts it, deg<0 lets it hang. It holds it just so.",
+     "at": [
+      612,
+      318
+     ],
+     "range": {
+      "deg": [
+       -10,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-pane-top": {
+     "what": "The top pane, its mirror. deg>0 lifts it, deg<0 closes it on the others.",
+     "at": [
+      606,
+      304
+     ],
+     "range": {
+      "deg": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-panes-mid": {
+     "what": "The second pane. deg spreads the fan.",
+     "at": [
+      606,
+      320
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-panes-low": {
+     "what": "The two lowest panes. deg<0 spreads the fan down, deg>0 closes it.",
+     "at": [
+      602,
+      340
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 27
+     }
+    },
+    "grown-leg-near": {
+     "what": "The left leg with its foot, from the hip. deg<0 swings it to the right.",
+     "at": [
+      524,
+      366
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The right leg with its foot, from the hip.",
+     "at": [
+      590,
+      362
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": 44,
+     "dx": -84,
+     "dy": -16,
+     "sx": 1.04,
+     "sy": 1.12
+    },
+    "grown-pane-top": {
+     "deg": 3
+    },
+    "grown-panes-mid": {
+     "deg": 6
+    },
+    "grown-panes-low": {
+     "deg": 6
+    },
+    "grown-neck-bend": {
+     "deg": 17
+    },
+    "grown-head": {
+     "deg": 2
+    },
+    "grown-hip": {
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "It looks at itself in its top pane: slow tilts of the head, the pane tips a little to meet it, the neck breathes in an S. Once it glances at you, and goes back to itself.",
+    "working": "It preens: the bill goes down to the wing in quick, small strokes, the panes open and close one after the other, then it lifts its head and checks the result.",
+    "needs-you": "The whole wing stands up high like a hand mirror, and it looks at you.",
+    "celebrating": "It crouches, leaps with the neck stretched and the wing thrown up, laughs with mouth-open and eyes-glad during the jump, lands softly and folds the wing.",
+    "sleeping": "It sits on its feet, the wing is folded, and its head lies on its own back.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on its back or its side, and a pane trembles."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-neck-bend": {
+      "deg": 82
+     },
+     "grown-neck": {
+      "sy": 0.72
+     },
+     "grown-head": {
+      "deg": -74
+     },
+     "grown-wing": {
+      "deg": 6
+     },
+     "grown-pane-top": {
+      "deg": 4
+     },
+     "grown-panes-low": {
+      "deg": -8
+     },
+     "grown-leg-near": {
+      "deg": 26
+     },
+     "grown-leg-far": {
+      "deg": -24
+     },
+     "grown-tail": {
+      "deg": 10
+     },
+     "grown-pupils": {
+      "dx": 4,
+      "dy": -3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy swan that stands wide on two thick dark legs with big webbed feet. A chest like the bow of a ship, a thick neck in an S, a small calm head that looks left. Both wings are arched up over its back like sails: long cut mirrors, full of evening light. It moves slowly and with great calm.",
+   "box": [
+    615,
+    -175,
+    640,
+    645
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 sinks. deg<0 leans forward (left), deg>0 leans back.",
+     "at": [
+      930,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-wing-far-hold",
+      "last-body-hold",
+      "last-neck-hold",
+      "last-wing-hold"
+     ],
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body.",
+     "at": [
+      920,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The short tail at the right. deg<0 up, deg>0 down.",
+     "at": [
+      1080,
+      310
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-neck-bend": {
+     "what": "The whole neck with the head. deg<0 leans it forward (left), deg>0 draws it back to the wings.",
+     "at": [
+      800,
+      310
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "last-neck": {
+     "what": "The length of the neck. sy above 1 stretches it up, below 1 draws the head down. The head moves along.",
+     "at": [
+      800,
+      310
+     ],
+     "range": {
+      "sy": [
+       0.86,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.6
+     }
+    },
+    "last-head-hold": {
+     "at": [
+      800,
+      80
+     ],
+     "follows": {
+      "joint": "last-neck",
+      "dy": {
+       "sy": -228
+      }
+     }
+    },
+    "last-head": {
+     "what": "The head with the bill, looks left. deg>0 lifts the bill, deg<0 lowers it to the chest.",
+     "at": [
+      800,
+      84
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 8
+     }
+    },
+    "last-lids": {
+     "what": "The calm upper lids. sy above 1 lowers them, below 1 opens the eyes wide.",
+     "at": [
+      780,
+      56
+     ],
+     "range": {
+      "sy": [
+       0.35,
+       1.15
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks ahead, dx>0 looks at you or back at the wings.",
+     "at": [
+      770,
+      78
+     ],
+     "range": {
+      "dx": [
+       -2,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ]
+    },
+    "last-wing": {
+     "what": "The near wing, arched up. deg<0 raises it forward, deg>0 lets it sink back. sx and sy open it wider.",
+     "at": [
+      930,
+      335
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.93,
+       1.07
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "sy": 0.8
+     }
+    },
+    "last-panes-high": {
+     "what": "The two foremost long panes. deg spreads the wing: deg<0 forward.",
+     "at": [
+      930,
+      250
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-panes-mid": {
+     "what": "The two long panes in the middle. deg spreads the wing.",
+     "at": [
+      938,
+      270
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-panes-low": {
+     "what": "The two lowest long panes. deg>0 opens the wing down.",
+     "at": [
+      950,
+      308
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, arched up behind the near one. deg<0 raises it forward.",
+     "at": [
+      930,
+      300
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "sy": [
+       0.94,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "sy": 0.78
+     }
+    },
+    "last-leg-near": {
+     "what": "The left leg with its big foot, from the hip.",
+     "at": [
+      872,
+      366
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The right leg with its big foot, from the hip.",
+     "at": [
+      1016,
+      364
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -13,
+     "dy": -46,
+     "sx": 1.1,
+     "sy": 1.14
+    },
+    "last-wing-far": {
+     "deg": -9,
+     "dy": -50,
+     "sx": 1.1,
+     "sy": 1.14
+    },
+    "last-panes-high": {
+     "deg": -5
+    },
+    "last-panes-low": {
+     "deg": 6
+    },
+    "last-neck": {
+     "sy": 1.02
+    },
+    "last-neck-bend": {
+     "deg": -5
+    }
+   },
+   "ideas": {
+    "idle": "It shows itself. It breathes slowly, the panes open a little one after the other so that the light runs through them, the neck draws back in its S, and once it looks back at its own wing.",
+    "working": "It swims on the spot, like a ship: chest forward and back, the neck answers, the wings catch the wind and pump in turn, one pane after the other.",
+    "needs-you": "Both wings stand up as high as they go, twice as proud as before, and it looks at you.",
+    "celebrating": "It sinks, then lifts off the ground with all of its weight, both wings thrown wide, a big laugh with mouth-open and eyes-glad, and lands heavily. The panes shiver after that.",
+    "sleeping": "It has sat down like a boat, the wings have sunk back, the neck is drawn in and the bill rests on the chest.",
+    "stuck": "Its eyes stay OPEN and dazed. It has rolled over, and its panes tremble."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-neck-bend": {
+      "deg": -74
+     },
+     "last-neck": {
+      "sy": 0.72
+     },
+     "last-head": {
+      "deg": 56
+     },
+     "last-lids": {
+      "sy": 0.4
+     },
+     "last-wing": {
+      "deg": 30,
+      "sy": 0.5,
+      "sx": 1.05
+     },
+     "last-wing-far": {
+      "deg": 20,
+      "sy": 0.2
+     },
+     "last-panes-high": {
+      "deg": 10
+     },
+     "last-leg-near": {
+      "deg": 24
+     },
+     "last-leg-far": {
+      "deg": -22
+     },
+     "last-pupils": {
+      "dx": 3
+     }
+    }
+   }
+  }
+ }
+}

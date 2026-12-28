@@ -1,0 +1,1735 @@
+{
+ "about": "An aurochs, painted in ochre with a charcoal line. Big, heavy and quiet: every movement is slow and has weight.",
+ "forms": {
+  "baby": {
+   "about": "A calf that is getting up for the first time: the rump is up on two hind legs, the forelegs still lie on the floor. Big head on the left, close to the ground. It looks at you.",
+   "box": [
+    -50,
+    140,
+    400,
+    336
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole calf, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The body with its rump up in the air. deg>0 lets the rump sink, deg<0 lifts it higher.",
+     "at": [
+      140,
+      412
+     ],
+     "range": {
+      "deg": [
+       -3,
+       7
+      ]
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-tail-hold"
+     ],
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the round body with the thumbprint.",
+     "at": [
+      190,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and horns. deg<0 lowers the muzzle, deg>0 lifts it. dy>0 lets it sink.",
+     "at": [
+      124,
+      384
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dy": [
+       -10,
+       8
+      ],
+      "dx": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "deg": -5
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      62,
+      328
+     ],
+     "range": {
+      "deg": [
+       -24,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      150,
+      326
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-tail": {
+     "what": "The tail, hangs down on the right. deg<0 swings it out to the right.",
+     "at": [
+      264,
+      302
+     ],
+     "range": {
+      "deg": [
+       -40,
+       4
+      ]
+     }
+    },
+    "baby-tuft": {
+     "what": "The dark tuft at the end of the tail. It follows late.",
+     "at": [
+      293,
+      340
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      98,
+      346
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-lids": {
+     "what": "The heavy upper lids. dy>0 lowers them, dy<0 opens the eyes wide.",
+     "at": [
+      98,
+      346
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ]
+    },
+    "baby-leg-hf-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "deg": -0.025
+      },
+      "dx": {
+       "deg": 0.3
+      }
+     },
+     "at": [
+      212,
+      430
+     ],
+     "sleep": {
+      "sy": 0.42,
+      "dx": 8
+     }
+    },
+    "baby-leg-hf": {
+     "what": "Far hind leg. deg>0 swings the hoof to the left.",
+     "at": [
+      222,
+      352
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-leg-hf-shin": {
+     "what": "Its lower leg with the hoof.",
+     "at": [
+      226,
+      392
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "baby-leg-hf-hoof": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "deg": 0.025
+      }
+     },
+     "at": [
+      212,
+      430
+     ],
+     "sleep": {
+      "sy": 2.3
+     }
+    },
+    "baby-leg-hn-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "deg": -0.025
+      },
+      "dx": {
+       "deg": 0.3
+      }
+     },
+     "at": [
+      246,
+      430
+     ],
+     "sleep": {
+      "sy": 0.42,
+      "dx": 8
+     }
+    },
+    "baby-leg-hn": {
+     "what": "Near hind leg. deg>0 swings the hoof to the left.",
+     "at": [
+      248,
+      348
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-leg-hn-shin": {
+     "what": "Its lower leg with the hoof.",
+     "at": [
+      258,
+      392
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "baby-leg-hn-hoof": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "deg": 0.025
+      }
+     },
+     "at": [
+      246,
+      430
+     ],
+     "sleep": {
+      "sy": 2.3
+     }
+    },
+    "baby-leg-ff": {
+     "what": "The far foreleg, lies on the floor. deg>0 lifts the hoof. It's what it holds up when it needs you.",
+     "at": [
+      146,
+      391
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ]
+     }
+    },
+    "baby-leg-ff-hoof": {
+     "what": "Its hoof. deg>0 bends it up. This is the part that waves when the leg is up.",
+     "at": [
+      62,
+      427
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     }
+    },
+    "baby-leg-fn": {
+     "what": "The near foreleg, lies on the floor. deg>0 lifts the hoof a little and drops it.",
+     "at": [
+      174,
+      396
+     ],
+     "range": {
+      "deg": [
+       0,
+       7
+      ]
+     }
+    },
+    "baby-leg-fn-hoof": {
+     "what": "Its hoof. deg>0 bends it up.",
+     "at": [
+      90,
+      432
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-wrap",
+      "baby-eyes-closed-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-ff": {
+     "deg": 66,
+     "dx": -74,
+     "dy": -8,
+     "sx": 1.15,
+     "sy": 1.15
+    },
+    "baby-leg-ff-hoof": {
+     "deg": 10
+    },
+    "baby-head": {
+     "dx": 6,
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with its rump up. The rump sinks a little, as if it gave up, and comes up again. An ear flicks, the tail sways.",
+    "needs-you": "It holds a foreleg up next to its head and keeps it there, quiet, and looks at you. The hoof waves a little.",
+    "celebrating": "It hops with a big laugh and eyes-glad, the rump flies up, ears and tail too.",
+    "sleeping": "The rump has sunk down and it lies there with its chin on its forelegs. The body swells and sinks, an ear twitches, the tail curls.",
+    "stuck": "Its eyes stay OPEN and dazed. A leg kicks, an ear drops."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "baby-head": {
+      "deg": -12,
+      "dx": -6
+     },
+     "baby-ear-far": {
+      "deg": 40
+     },
+     "baby-ear-near": {
+      "deg": -20
+     },
+     "baby-tail": {
+      "deg": -45
+     },
+     "baby-tuft": {
+      "deg": 26
+     },
+     "baby-lids": {
+      "dy": -8
+     },
+     "baby-leg-ff": {
+      "deg": 34
+     },
+     "baby-leg-ff-hoof": {
+      "deg": 20
+     },
+     "baby-leg-fn": {
+      "deg": 14
+     },
+     "baby-leg-hf": {
+      "deg": 12
+     },
+     "baby-leg-hf-shin": {
+      "deg": -46
+     },
+     "baby-leg-hn": {
+      "deg": -22
+     },
+     "baby-leg-hn-shin": {
+      "deg": -30
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands side-on in half a step, on four legs, all its weight straight down. Long head on the left, with two big horns that swing forward. It looks at you, calm.",
+   "box": [
+    195,
+    -10,
+    640,
+    486
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, neck, head and tail. dy>0 crouches, deg<0 puts the weight forward (left).",
+     "at": [
+      560,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-neck-hold"
+     ],
+     "sleep": {
+      "dy": 62,
+      "deg": 7
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the big painted body.",
+     "at": [
+      560,
+      378
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-neck-breathe": {
+     "follows": {
+      "joint": "grown-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      560,
+      378
+     ]
+    },
+    "grown-neck": {
+     "what": "The thick neck, with the head on it. deg<0 lowers the head to the left, deg>0 lifts it.",
+     "at": [
+      506,
+      256
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -32
+     }
+    },
+    "grown-head": {
+     "what": "The head with horns and ears. deg<0 lowers the muzzle, deg>0 lifts it.",
+     "at": [
+      414,
+      220
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 18,
+      "dy": 10
+     }
+    },
+    "grown-leg-ff-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00877
+      }
+     },
+     "at": [
+      424,
+      430
+     ],
+     "sleep": {
+      "sy": 0.55
+     }
+    },
+    "grown-leg-ff": {
+     "what": "The far front leg from the hip or shoulder. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      468,
+      316
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-leg-ff-shin": {
+     "what": "Its lower leg with the hoof, from the knee.",
+     "at": [
+      438,
+      388
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-ff-hoof": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.00877
+      }
+     },
+     "at": [
+      424,
+      430
+     ],
+     "sleep": {
+      "sy": 1.8
+     }
+    },
+    "grown-leg-ff-hoof-in": {
+     "what": "Its hoof, from the ankle. deg>0 bends it up.",
+     "at": [
+      424,
+      428
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "grown-leg-fn-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00769
+      }
+     },
+     "at": [
+      500,
+      430
+     ],
+     "sleep": {
+      "sy": 0.57
+     }
+    },
+    "grown-leg-fn": {
+     "what": "The near front leg from the hip or shoulder. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      512,
+      300
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-leg-fn-shin": {
+     "what": "Its lower leg with the hoof, from the knee.",
+     "at": [
+      506,
+      388
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-fn-hoof": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.00769
+      }
+     },
+     "at": [
+      500,
+      430
+     ],
+     "sleep": {
+      "sy": 1.76
+     }
+    },
+    "grown-leg-fn-hoof-in": {
+     "what": "Its hoof, from the ankle. deg>0 bends it up.",
+     "at": [
+      500,
+      428
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "grown-leg-hf-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00769
+      }
+     },
+     "at": [
+      656,
+      430
+     ],
+     "sleep": {
+      "sy": 0.44
+     }
+    },
+    "grown-leg-hf": {
+     "what": "The far hind leg from the hip or shoulder. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      652,
+      300
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-leg-hf-shin": {
+     "what": "Its lower leg with the hoof, from the knee.",
+     "at": [
+      676,
+      384
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-hf-hoof": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.00769
+      }
+     },
+     "at": [
+      656,
+      430
+     ],
+     "sleep": {
+      "sy": 2.29
+     }
+    },
+    "grown-leg-hf-hoof-in": {
+     "what": "Its hoof, from the ankle. deg>0 bends it up.",
+     "at": [
+      656,
+      428
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "grown-leg-hn-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00617
+      }
+     },
+     "at": [
+      688,
+      430
+     ],
+     "sleep": {
+      "sy": 0.53
+     }
+    },
+    "grown-leg-hn": {
+     "what": "The near hind leg from the hip or shoulder. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      676,
+      268
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-leg-hn-shin": {
+     "what": "Its lower leg with the hoof, from the knee.",
+     "at": [
+      702,
+      380
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-hn-hoof": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.00617
+      }
+     },
+     "at": [
+      688,
+      430
+     ],
+     "sleep": {
+      "sy": 1.89
+     }
+    },
+    "grown-leg-hn-hoof-in": {
+     "what": "Its hoof, from the ankle. deg>0 bends it up.",
+     "at": [
+      688,
+      428
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      346,
+      196
+     ],
+     "range": {
+      "deg": [
+       -24,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      426,
+      196
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, hangs down on the right. deg<0 swings it out to the right.",
+     "at": [
+      696,
+      236
+     ],
+     "range": {
+      "deg": [
+       -40,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-tuft": {
+     "what": "The dark tuft at the end of the tail. It follows late.",
+     "at": [
+      720,
+      332
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -66
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      374,
+      210
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-lids": {
+     "what": "The heavy upper lids. dy>0 lowers them, dy<0 opens the eyes wide.",
+     "at": [
+      374,
+      210
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-wrap",
+      "grown-eyes-closed-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-ff": {
+     "deg": 112,
+     "dx": -98,
+     "dy": -14,
+     "sy": 1.32,
+     "sx": 1.1
+    },
+    "grown-leg-ff-shin": {
+     "deg": 36
+    },
+    "grown-leg-ff-hoof-in": {
+     "deg": 8
+    },
+    "grown-neck": {
+     "deg": 3
+    },
+    "grown-head": {
+     "deg": 2,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "It stands as if it had all the time in the world. The big body breathes slowly, an ear flicks, the tail swings once, the lids sink a little and open again.",
+    "working": "It paws the ground: the near front leg lifts and scrapes, again and again, in a calm rhythm, while the head goes down with it, the neck pushes and the tail swings.",
+    "needs-you": "It holds a front leg up next to its head and keeps it there, with a calm face, and looks at you. The hoof waves a little.",
+    "celebrating": "A heavy jump with a big laugh and eyes-glad, the head thrown up, ears and tail fly.",
+    "sleeping": "It has lain down on its legs, with the neck stretched out and the chin on the floor. The body swells and sinks, an ear twitches, the tuft of the tail curls.",
+    "stuck": "Its eyes stay OPEN and dazed. A leg kicks, the tail flops."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-body": {
+      "sy": 0.9
+     },
+     "grown-neck": {
+      "deg": -22
+     },
+     "grown-head": {
+      "deg": -26
+     },
+     "grown-tail": {
+      "deg": 70
+     },
+     "grown-lids": {
+      "dy": -8
+     },
+     "grown-ear-far": {
+      "deg": 30
+     },
+     "grown-leg-ff": {
+      "deg": 34
+     },
+     "grown-leg-ff-shin": {
+      "deg": 26
+     },
+     "grown-leg-fn": {
+      "deg": 12
+     },
+     "grown-leg-fn-shin": {
+      "deg": -52
+     },
+     "grown-leg-hf": {
+      "deg": 8
+     },
+     "grown-leg-hf-shin": {
+      "deg": 44
+     },
+     "grown-leg-hn": {
+      "deg": -20
+     },
+     "grown-leg-hn-shin": {
+      "deg": -34
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A mountain of a bull. It stands like a rock on four short, heavy legs, with a huge shoulder and a small head low on a mighty neck, on the left. Long horns, very slow, very calm.",
+   "box": [
+    570,
+    -60,
+    730,
+    536
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, neck, head and tail. dy>0 crouches, deg<0 puts the weight forward (left).",
+     "at": [
+      960,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-neck-hold"
+     ],
+     "sleep": {
+      "dy": 46,
+      "deg": 6
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the big painted body.",
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-neck-breathe": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      960,
+      400
+     ]
+    },
+    "last-neck": {
+     "what": "The thick neck, with the head on it. deg<0 lowers the head to the left, deg>0 lifts it.",
+     "at": [
+      890,
+      262
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-head": {
+     "what": "The head with horns and ears. deg<0 lowers the muzzle, deg>0 lifts it.",
+     "at": [
+      808,
+      260
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "dy": 18
+     }
+    },
+    "last-leg-ff-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00909
+      }
+     },
+     "at": [
+      812,
+      430
+     ],
+     "sleep": {
+      "sy": 0.68
+     }
+    },
+    "last-leg-ff": {
+     "what": "The far front leg from the hip or shoulder. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      852,
+      320
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-leg-ff-shin": {
+     "what": "Its lower leg with the hoof, from the knee.",
+     "at": [
+      822,
+      394
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "last-leg-ff-hoof": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.00909
+      }
+     },
+     "at": [
+      812,
+      430
+     ],
+     "sleep": {
+      "sy": 1.46
+     }
+    },
+    "last-leg-ff-hoof-in": {
+     "what": "Its hoof, from the ankle. deg>0 bends it up.",
+     "at": [
+      812,
+      428
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-leg-fn-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00806
+      }
+     },
+     "at": [
+      908,
+      430
+     ],
+     "sleep": {
+      "sy": 0.66
+     }
+    },
+    "last-leg-fn": {
+     "what": "The near front leg from the hip or shoulder. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      918,
+      306
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-leg-fn-shin": {
+     "what": "Its lower leg with the hoof, from the knee.",
+     "at": [
+      914,
+      396
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "last-leg-fn-hoof": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.00806
+      }
+     },
+     "at": [
+      908,
+      430
+     ],
+     "sleep": {
+      "sy": 1.5
+     }
+    },
+    "last-leg-fn-hoof-in": {
+     "what": "Its hoof, from the ankle. deg>0 bends it up.",
+     "at": [
+      908,
+      428
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-leg-hf-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00725
+      }
+     },
+     "at": [
+      1084,
+      430
+     ],
+     "sleep": {
+      "sy": 0.57
+     }
+    },
+    "last-leg-hf": {
+     "what": "The far hind leg from the hip or shoulder. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      1083,
+      292
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-leg-hf-shin": {
+     "what": "Its lower leg with the hoof, from the knee.",
+     "at": [
+      1100,
+      384
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "last-leg-hf-hoof": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.00725
+      }
+     },
+     "at": [
+      1084,
+      430
+     ],
+     "sleep": {
+      "sy": 1.74
+     }
+    },
+    "last-leg-hf-hoof-in": {
+     "what": "Its hoof, from the ankle. deg>0 bends it up.",
+     "at": [
+      1084,
+      428
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-leg-hn-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00595
+      }
+     },
+     "at": [
+      1126,
+      430
+     ],
+     "sleep": {
+      "sy": 0.63
+     }
+    },
+    "last-leg-hn": {
+     "what": "The near hind leg from the hip or shoulder. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      1114,
+      262
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-leg-hn-shin": {
+     "what": "Its lower leg with the hoof, from the knee.",
+     "at": [
+      1138,
+      382
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "last-leg-hn-hoof": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.00595
+      }
+     },
+     "at": [
+      1126,
+      430
+     ],
+     "sleep": {
+      "sy": 1.59
+     }
+    },
+    "last-leg-hn-hoof-in": {
+     "what": "Its hoof, from the ankle. deg>0 bends it up.",
+     "at": [
+      1126,
+      428
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      740,
+      226
+     ],
+     "range": {
+      "deg": [
+       -24,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      818,
+      226
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-tail": {
+     "what": "The tail, hangs down on the right. deg<0 swings it out to the right.",
+     "at": [
+      1136,
+      206
+     ],
+     "range": {
+      "deg": [
+       -40,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-tuft": {
+     "what": "The dark tuft at the end of the tail. It follows late.",
+     "at": [
+      1172,
+      334
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -66
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      770,
+      250
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-lids": {
+     "what": "The heavy upper lids. dy>0 lowers them, dy<0 opens the eyes wide.",
+     "at": [
+      770,
+      250
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-wrap",
+      "last-eyes-closed-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-ff": {
+     "deg": 108,
+     "dx": -104,
+     "dy": -4,
+     "sy": 1.45,
+     "sx": 1.05
+    },
+    "last-leg-ff-shin": {
+     "deg": 40
+    },
+    "last-leg-ff-hoof-in": {
+     "deg": 8
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a rock. The mountain of its shoulder rises and sinks very slowly, an ear flicks, the lids sink and open again.",
+    "working": "It paws the ground with the near front leg, slow and heavy, the head goes down and pushes with every stroke, and the whole mass rocks with it. The tail swings.",
+    "needs-you": "It holds a front leg up next to its head and keeps it there, with a calm face, and looks at you. The hoof waves a little.",
+    "celebrating": "One heavy jump with a big laugh and eyes-glad, and it lands with all its weight. The horns swing after it.",
+    "sleeping": "It has lain down like a hill, with the chin on the floor. The shoulder swells and sinks deeply, an ear twitches, the tuft of the tail curls.",
+    "stuck": "Its eyes stay OPEN and dazed. A leg kicks, the tail flops."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-body": {
+      "sy": 0.72,
+      "sx": 1.04
+     },
+     "last-neck": {
+      "deg": -24
+     },
+     "last-head": {
+      "deg": -48
+     },
+     "last-tail": {
+      "deg": 66
+     },
+     "last-lids": {
+      "dy": -8
+     },
+     "last-ear-far": {
+      "deg": 30
+     },
+     "last-leg-ff": {
+      "deg": 34
+     },
+     "last-leg-ff-shin": {
+      "deg": 26
+     },
+     "last-leg-fn": {
+      "deg": 12
+     },
+     "last-leg-fn-shin": {
+      "deg": -48
+     },
+     "last-leg-hf": {
+      "deg": 8
+     },
+     "last-leg-hf-shin": {
+      "deg": 44
+     },
+     "last-leg-hn": {
+      "deg": -18
+     },
+     "last-leg-hn-shin": {
+      "deg": -34
+     }
+    }
+   }
+  }
+ }
+}

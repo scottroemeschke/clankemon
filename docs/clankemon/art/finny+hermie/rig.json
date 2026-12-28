@@ -1,0 +1,1080 @@
+{
+ "about": "A cuckoo that lives in a sandcastle and is a cuckoo clock all by itself: its folded wings are the roof, its face is a clock dial, and its dark blue moustache is the two clock hands. It stands upright on two short coral red feet. The sand is stiff and heavy, the bird in it is quick and punctual. Everything it does is in small, exact ticks.",
+ "forms": {
+  "baby": {
+   "about": "A round chick in a small nest of sand with a worn battlement for a rim. Its head is bigger than its house. Two tiny wings stick out at the sides, two feet below. Its moustache is only two short stubs.",
+   "box": [
+    10,
+    120,
+    320,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      168,
+      443
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The sand nest with everything in it. dy>0 sits down over the feet, deg<0 tips to the left.",
+     "ids": [
+      "baby-back-hold",
+      "baby-wing-far-hold",
+      "baby-wing-near-hold",
+      "baby-head-hold",
+      "baby-house-hold"
+     ],
+     "at": [
+      168,
+      420
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "baby-house": {
+     "what": "The nest of sand. It breathes with sx and sy, only a little.",
+     "at": [
+      168,
+      418
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head. dy>0 ducks into the nest until only the eyes look out, dy<0 pops up. deg tilts it, like a curious chick.",
+     "at": [
+      166,
+      370
+     ],
+     "range": {
+      "dy": [
+       -14,
+       26
+      ],
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": 6
+     }
+    },
+    "baby-hand-short": {
+     "what": "The left half of the moustache: the hour hand. deg>0 lifts its tip (glad), deg<0 lets it droop (worried). Move it in small ticks, like a clock hand.",
+     "at": [
+      151.2,
+      317.6
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-hand-long": {
+     "what": "The right half of the moustache: the minute hand. deg<0 lifts its tip (glad), deg>0 lets it droop (worried). It ticks: short, sudden steps of 5 to 8 degrees, then it stands still.",
+     "at": [
+      166.6,
+      317.6
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      158.9,
+      286.8
+     ],
+     "range": {
+      "dx": [
+       -3.85,
+       5.390000000000001
+      ],
+      "dy": [
+       -3.85,
+       3.85
+      ]
+     }
+    },
+    "baby-wing-far": {
+     "what": "The tiny wing at the left. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      118,
+      352
+     ],
+     "range": {
+      "deg": [
+       -14,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-wing-near": {
+     "what": "The tiny wing at the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      216,
+      356
+     ],
+     "range": {
+      "deg": [
+       -40,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot. dy<0 lifts it for a small, impatient step.",
+     "at": [
+      134,
+      425
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot. dy<0 lifts it for a small, impatient step.",
+     "at": [
+      202,
+      425
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, relaxed",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-keep",
+      "baby-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open: a big laugh and a loud 'cuckoo', for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -66,
+     "sx": 1.55,
+     "sy": 1.1,
+     "dx": 10,
+     "dy": -22
+    },
+    "baby-head": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It looks around with big eyes, tilts its head, and the two short hands tick now and then in different directions: it has no idea what time it is. Sometimes it tries to pull its head into the nest, and it doesn't fit.",
+    "needs-you": "The right wing is held up high next to its head and waves a little, slowly. Calm face, bill shut, wide eyes on the human.",
+    "celebrating": "A short crouch, then a jump. eyes-glad and mouth-open are on during the whole jump, from 0.15 s to 1.3 s. Both halves of the moustache snap up. The head shoots out of the house twice, like a cuckoo in a clock, and the wings flap. It lands heavily and settles.",
+    "sleeping": "The nest sits on the ground over its feet, the head has sunk into it, the eyes are closed, the moustache hangs down. It breathes slowly and clearly.",
+    "talking": "The bill opens and shuts in pairs, like cuck-oo.",
+    "stuck": "It has toppled over with its nest and lies on its back, feet in the air. Its eyes stay OPEN and dazed, the pupils drift slowly. A foot twitches once."
+   },
+   "fallen": {
+    "turn": 112,
+    "pose": {
+     "baby-hip": {
+      "deg": 0
+     },
+     "baby-head": {
+      "deg": 8,
+      "dy": -4
+     },
+     "baby-wing-far": {
+      "deg": 30
+     },
+     "baby-wing-near": {
+      "deg": 20,
+      "sx": 0.7
+     },
+     "baby-foot-far": {
+      "deg": -14
+     },
+     "baby-foot-near": {
+      "deg": 12
+     },
+     "baby-hand-short": {
+      "deg": -14
+     },
+     "baby-hand-long": {
+      "deg": 10
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A cuckoo clock on two feet. Its round body is blue feathers at the top and turns into sand below, the near wing is a big shingled roof that covers the right half of the picture, the far wing is the narrow roof edge at the left. The head looks out from under the roof. A long tail sticks out at the right.",
+   "box": [
+    270,
+    -230,
+    550,
+    710
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      522,
+      443
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 sits down over the feet, deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-roof-hold",
+      "grown-wing-far-hold",
+      "grown-head-hold",
+      "grown-house-hold",
+      "grown-wing-near-hold"
+     ],
+     "at": [
+      520,
+      392
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "grown-house": {
+     "what": "The body, half feathers and half sand. It breathes with sx and sy, only a little.",
+     "at": [
+      520,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "grown-roof": {
+     "what": "The whole roof: both wings. dy>0 closes it down over the head, dy<0 lifts it like a hat. It rises and falls a little with each breath.",
+     "ids": [
+      "grown-roof-back",
+      "grown-wing-far-lift",
+      "grown-wing-near-lift"
+     ],
+     "at": [
+      560,
+      280
+     ],
+     "range": {
+      "dy": [
+       -12,
+       12
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "grown-head": {
+     "what": "The head. dx<0 with dy<0 shoots out of the house, like a cuckoo in a clock. dy>0 pulls it in, down into the feathers. deg<0 lowers the bill, deg>0 lifts it.",
+     "at": [
+      474,
+      276
+     ],
+     "range": {
+      "dx": [
+       -20,
+       6
+      ],
+      "dy": [
+       -8,
+       34
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 38,
+      "deg": -4,
+      "dx": 6
+     }
+    },
+    "grown-hand-short": {
+     "what": "The left half of the moustache: the hour hand. deg>0 lifts its tip (glad), deg<0 lets it droop (worried). Move it in small ticks, like a clock hand.",
+     "at": [
+      443.9,
+      230.0
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-hand-long": {
+     "what": "The right half of the moustache: the minute hand. deg<0 lifts its tip (glad), deg>0 lets it droop (worried). It ticks: short, sudden steps of 5 to 8 degrees, then it stands still.",
+     "at": [
+      461.5,
+      230.0
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      452.7,
+      194.8
+     ],
+     "range": {
+      "dx": [
+       -4.4,
+       6.16
+      ],
+      "dy": [
+       -4.4,
+       4.4
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The two blue upper lids. dy<0 opens the eyes wide, dy>0 lowers them more.",
+     "ids": [
+      "grown-lid-near",
+      "grown-lid-far"
+     ],
+     "at": [
+      452.7,
+      194.8
+     ],
+     "range": {
+      "dy": [
+       -13,
+       6
+      ]
+     }
+    },
+    "grown-wing-far": {
+     "what": "The narrow wing at the left edge of the roof. deg>0 swings it up and out, deg<0 presses it to the body.",
+     "at": [
+      482,
+      84
+     ],
+     "range": {
+      "deg": [
+       -3,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-wing-near": {
+     "what": "The big shingled wing, the right side of the roof. deg<0 flaps it up and out, sy makes it shorter, as if it lifted toward you.",
+     "at": [
+      590,
+      74
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ],
+      "sy": [
+       0.84,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The long tail. deg<0 lifts it, deg>0 lowers it. It can tick like a pendulum.",
+     "at": [
+      600,
+      366
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left foot. dy<0 lifts it for a small, impatient step.",
+     "at": [
+      478,
+      384
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right foot. dy<0 lifts it for a small, impatient step.",
+     "at": [
+      566,
+      386
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, relaxed",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-keep",
+      "grown-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open: a big laugh and a loud 'cuckoo', for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-far": {
+     "deg": 118,
+     "dx": -22,
+     "dy": 10,
+     "sx": 1.2,
+     "sy": 1.0
+    },
+    "grown-head": {
+     "dx": -16,
+     "dy": 4
+    },
+    "grown-lids": {
+     "dy": -10
+    },
+    "grown-hand-short": {
+     "deg": 12
+    },
+    "grown-hand-long": {
+     "deg": -14
+    }
+   },
+   "ideas": {
+    "idle": "The minute hand of its moustache ticks once, stands still, ticks again. It pulls its head in a little, looks left and right, and comes up again. The roof rises and falls with its breath. The tail ticks slowly.",
+    "working": "It works like a clock: the tail swings left and right as a pendulum, the minute hand ticks with each swing, and the head nods with it. Once, the head pops out to the left, checks, and goes back in.",
+    "needs-you": "It has come out from under its roof, as a cuckoo does on the hour: the head is out at the left, and the left wing is held up high above the roof and waves a little, slowly. Calm, open face, bill shut, eyes on the human.",
+    "celebrating": "A short crouch, then a jump. eyes-glad and mouth-open are on during the whole jump, from 0.15 s to 1.3 s. Both halves of the moustache snap up. The head shoots out of the house twice, like a cuckoo in a clock, and the wings flap. It lands heavily and settles.",
+    "sleeping": "The shop is closed: the body sits on the ground, the head has sunk into its feathers with closed eyes, the roof has come down over it, the moustache hangs down. The roof rises and falls slowly and clearly.",
+    "talking": "The bill opens and shuts in pairs, like cuck-oo, and the head comes out a little each time.",
+    "stuck": "The whole house has toppled over and lies on its back, feet in the air. Its eyes stay OPEN and dazed, the pupils drift slowly, and the minute hand twitches back and forth and gets nowhere."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "grown-head": {
+      "deg": -8,
+      "dy": -6
+     },
+     "grown-lids": {
+      "dy": -13
+     },
+     "grown-wing-near": {
+      "sx": 0.72,
+      "deg": -3
+     },
+     "grown-wing-far": {
+      "deg": 6
+     },
+     "grown-tail": {
+      "deg": 62,
+      "sx": 0.8
+     },
+     "grown-leg-far": {
+      "deg": -12,
+      "dy": 10
+     },
+     "grown-leg-near": {
+      "deg": 10,
+      "dy": 6
+     },
+     "grown-hand-short": {
+      "deg": -16
+     },
+     "grown-hand-long": {
+      "deg": 14
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy bird that is a whole house. Its two wings are one steep roof of feather shingles that meets in a pointed gable above its head and reaches almost to the ground on both sides. The head looks out of the gable. The broad body turns from feathers into sand, with a darker belly like a gate. It hardly moves, but it's always on time.",
+   "box": [
+    470,
+    -210,
+    810,
+    690
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      908,
+      443
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 sits down over the feet, deg<0 leans to the left.",
+     "ids": [
+      "last-roof-hold",
+      "last-body-hold",
+      "last-wing-far-hold",
+      "last-wing-near-hold",
+      "last-ridge-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      908,
+      410
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "last-body": {
+     "what": "The body, half feathers and half sand. It breathes with sx and sy.",
+     "at": [
+      906,
+      418
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "last-roof": {
+     "what": "The whole roof: both wings and the gable. dy>0 lets it down, dy<0 lifts it like a hat. It rises and falls a little with each breath.",
+     "ids": [
+      "last-roof-back",
+      "last-wing-far-lift",
+      "last-wing-near-lift",
+      "last-ridge"
+     ],
+     "at": [
+      900,
+      300
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "last-head": {
+     "what": "The head. dx<0 with dy>0 comes out of the gable to the left, like a cuckoo in a clock. dy>0 alone sinks into the breast. deg tilts it.",
+     "at": [
+      884,
+      280
+     ],
+     "range": {
+      "dy": [
+       -6,
+       26
+      ],
+      "dx": [
+       -22,
+       14
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 38,
+      "deg": -5
+     }
+    },
+    "last-hand-short": {
+     "what": "The left half of the moustache: the hour hand. deg>0 lifts its tip (glad), deg<0 lets it droop (worried). Move it in small ticks, like a clock hand.",
+     "at": [
+      857.6,
+      228.3
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-hand-long": {
+     "what": "The right half of the moustache: the minute hand. deg<0 lifts its tip (glad), deg>0 lets it droop (worried). It ticks: short, sudden steps of 5 to 8 degrees, then it stands still.",
+     "at": [
+      877.4,
+      228.3
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      867.5,
+      188.7
+     ],
+     "range": {
+      "dx": [
+       -4.95,
+       6.930000000000001
+      ],
+      "dy": [
+       -4.95,
+       4.95
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The two blue upper lids. dy<0 opens the eyes wide, dy>0 lowers them more.",
+     "ids": [
+      "last-lid-near",
+      "last-lid-far"
+     ],
+     "at": [
+      867.5,
+      188.7
+     ],
+     "range": {
+      "dy": [
+       -14,
+       6
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The left half of the roof: a long wing down to the ground. deg>0 opens it to the left, deg<0 closes it over the body.",
+     "at": [
+      870,
+      62
+     ],
+     "range": {
+      "deg": [
+       -4,
+       17
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "last-wing-near": {
+     "what": "The right half of the roof: a long wing down to the ground. deg<0 opens it to the right, deg>0 closes it over the body.",
+     "at": [
+      926,
+      62
+     ],
+     "range": {
+      "deg": [
+       -15,
+       4
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "last-leg-far": {
+     "what": "The left foot. dy<0 lifts it for a small, impatient step.",
+     "at": [
+      846,
+      392
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right foot. dy<0 lifts it for a small, impatient step.",
+     "at": [
+      968,
+      392
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, relaxed",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-keep",
+      "last-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open: a big laugh and a loud 'cuckoo', for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-far": {
+     "deg": 104,
+     "dx": -26,
+     "dy": 34,
+     "sx": 1.12,
+     "sy": 0.56
+    },
+    "last-head": {
+     "dx": -12,
+     "dy": 14
+    },
+    "last-lids": {
+     "dy": -12
+    },
+    "last-hand-short": {
+     "deg": 10
+    },
+    "last-hand-long": {
+     "deg": -10
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deeply, and the roof rises and falls with it. The minute hand of its moustache ticks once, stands still, ticks again. It looks left and right with dignity. Slow blinks.",
+    "working": "It works like a tower clock: the head nods with each tick of the minute hand, and one foot taps the beat.",
+    "needs-you": "It has come out from under its roof, as a cuckoo does on the hour: the head is out, and the left wing is held up high next to the gable and waves a little, slowly. Calm, open face, bill shut, eyes on the human.",
+    "celebrating": "A short crouch, then a jump. eyes-glad and mouth-open are on during the whole jump, from 0.15 s to 1.3 s. Both halves of the moustache snap up. The head shoots out of the house twice, like a cuckoo in a clock, and the wings flap. It lands heavily and settles.",
+    "sleeping": "The house is shut: it has sat down over its feet, the two halves of the roof have closed over the body, the head has sunk into the breast with closed eyes, the moustache hangs down. It breathes slowly and clearly.",
+    "talking": "The bill opens and shuts in pairs, like cuck-oo, slow and loud.",
+    "stuck": "The whole house has toppled over and lies on its back, feet in the air. Its eyes stay OPEN and dazed, the pupils drift slowly, and the minute hand twitches back and forth and gets nowhere."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-hip": {
+      "deg": 3
+     },
+     "last-head": {
+      "deg": -10,
+      "dy": 16,
+      "dx": -8
+     },
+     "last-lids": {
+      "dy": -14
+     },
+     "last-wing-far": {
+      "deg": 46
+     },
+     "last-wing-near": {
+      "deg": -44
+     },
+     "last-leg-far": {
+      "deg": -8,
+      "dy": 4
+     },
+     "last-leg-near": {
+      "deg": 8
+     },
+     "last-hand-short": {
+      "deg": -14
+     },
+     "last-hand-long": {
+      "deg": 14
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1395 @@
+{
+ "about": "Glarcial is a manul, a small wild cat with a wide flat head and extremely thick fur that lies in layers like the scales of a pine cone. The ends of its fur are frozen to ice. It sits facing you with both front paws on its own thick tail, because its feet are cold. It glares at everybody like the grumpiest cat in the world, but inside it is shy. It moves very little: it freezes, only its eyes follow you, and now and then it quickly shifts from one cold paw to the other.",
+ "forms": {
+  "baby": {
+   "about": "A kitten that hides behind its own tail with its chin nearly on it, and believes that nobody can see it. The head is most of it.",
+   "box": [
+    10,
+    90,
+    320,
+    390
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches. A very fast, tiny dx is a shiver.",
+     "at": [
+      160,
+      445
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -44,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The head with the chest, over the front paws. dy>0 sinks down into the thick fur, dy<0 stretches up tall. Body and legs follow by themselves.",
+     "at": [
+      160,
+      390
+     ],
+     "range": {
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 18
+     }
+    },
+    "baby-body-hold": {
+     "at": [
+      160,
+      445
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.006896551724137931
+      }
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-rump-hold"
+     ]
+    },
+    "baby-arms-hold": {
+     "at": [
+      160,
+      431
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.015384615384615385
+      }
+     },
+     "ids": [
+      "baby-arm-far-hold",
+      "baby-arm-near-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "The body in its thick layers of fur. It breathes with sx and sy.",
+     "at": [
+      160,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-rump": {
+     "what": "The layers of fur on its near hip. They bristle a bit.",
+     "at": [
+      238,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head. deg>0 lifts the chin and turns it to the right, deg<0 tips it to the left. dy>0 pulls it down into the fur.",
+     "at": [
+      160,
+      396
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": -5
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear, low at the side of the head. deg<0 lays it flat to the side when it is worried.",
+     "at": [
+      95,
+      291
+     ],
+     "range": {
+      "deg": [
+       -26,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear, low at the side of the head. deg>0 lays it flat to the side when it is worried.",
+     "at": [
+      217,
+      291
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right, dy>0 down at its cold paws. Often only the eyes move, and the head stays still.",
+     "at": [
+      156,
+      332
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "ids": [
+      "baby-far-pupil",
+      "baby-near-pupil"
+     ]
+    },
+    "baby-lids": {
+     "what": "Both heavy upper lids. dy<0 opens the eyes wide, dy>0 narrows them to an icy glare.",
+     "at": [
+      156,
+      332
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     },
+     "ids": [
+      "baby-far-lid",
+      "baby-near-lid"
+     ]
+    },
+    "baby-crest": {
+     "what": "The one frozen tuft on its head. It wobbles.",
+     "at": [
+      158,
+      284
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front leg with its dark violet paw, standing on its own tail. dy<0 lifts the paw a little off the tail and puts it back: it does that in turns, because its feet are cold.",
+     "at": [
+      112,
+      366
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-paw-far": {
+     "what": "The paw. It kneads the tail with sy.",
+     "at": [
+      112,
+      431
+     ],
+     "range": {
+      "sy": [
+       0.86,
+       1.08
+      ],
+      "sx": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front leg with its dark violet paw, standing on its own tail. dy<0 lifts the paw a little off the tail and puts it back: it does that in turns, because its feet are cold.",
+     "at": [
+      202,
+      366
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-paw-near": {
+     "what": "The paw. It kneads the tail with sy.",
+     "at": [
+      202,
+      431
+     ],
+     "range": {
+      "sy": [
+       0.86,
+       1.08
+      ],
+      "sx": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The thick tail that lies in front of it like a cushion. It stays on the floor, under the paws.",
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "sy": [
+       0.94,
+       1.04
+      ],
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The frozen tip of the tail. deg>0 lifts it: it taps on the floor when it is annoyed.",
+     "at": [
+      128,
+      423
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "A hind paw. It hardly moves.",
+     "at": [
+      252,
+      446
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -142,
+     "dx": 30,
+     "dy": -14,
+     "sy": 1.6
+    },
+    "baby-paw-near": {
+     "sx": 0.9,
+     "sy": 0.85
+    },
+    "baby-lids": {
+     "dy": -6
+    }
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "baby-lids": {
+      "dy": -6
+     },
+     "baby-arm-near": {
+      "deg": -30
+     },
+     "baby-arm-far": {
+      "deg": 24
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It holds still and hopes that nobody sees it. Only the eyes slide to the left and to the right. Then it ducks a bit deeper behind its tail, and quickly shifts its cold paws, one after the other.",
+    "needs-you": "It holds one violet paw up high next to its ear the whole time and looks at you with wide eyes. The paw trembles a little.",
+    "celebrating": "It forgets to hide and jumps for joy, laughing. eyes-glad and mouth-open are both on during the whole jump, from 0.15 s to 1.7 s.",
+    "sleeping": "It has sunk down behind its tail and sleeps, chin on the tail, ears flat.",
+    "stuck": "It has tipped over onto its side and lies there. Its eyes stay OPEN and dazed, never closed. Only the pupils wander a little and the body breathes.",
+    "talking": "It grumbles in short sentences: the mouth opens and shuts, the lids go down for a glare, the head tips a little."
+   }
+  },
+  "grown": {
+   "about": "It sits upright and shut like a pine cone, both front paws neatly on its tail, and stares at you.",
+   "box": [
+    310,
+    -60,
+    420,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches. A very fast, tiny dx is a shiver.",
+     "at": [
+      528,
+      445
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "The head with the chest, over the front paws. dy>0 sinks down into the thick fur, dy<0 stretches up tall. Body and legs follow by themselves.",
+     "at": [
+      528,
+      276
+     ],
+     "range": {
+      "dy": [
+       -5,
+       14
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-head-hold",
+      "grown-chest-hold"
+     ],
+     "sleep": {
+      "dy": 52
+     }
+    },
+    "grown-body-hold": {
+     "at": [
+      528,
+      445
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.004784688995215311
+      }
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-rump-hold"
+     ]
+    },
+    "grown-arms-hold": {
+     "at": [
+      528,
+      417
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.008264462809917356
+      }
+     },
+     "ids": [
+      "grown-arm-far-hold",
+      "grown-arm-near-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "The body in its thick layers of fur. It breathes with sx and sy.",
+     "at": [
+      528,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-rump": {
+     "what": "The layers of fur on its near hip. They bristle a bit.",
+     "at": [
+      630,
+      320
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-chest": {
+     "what": "Three layers of fur on the chest, like a bib of cone scales. They puff up when it breathes in or gets offended.",
+     "at": [
+      528,
+      276
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "grown-coat": {
+     "what": "The outer fur on both shoulders. sx>1 puffs it up, like a cone that opens.",
+     "at": [
+      528,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.06
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the chin and turns it to the right, deg<0 tips it to the left. dy>0 pulls it down into the fur.",
+     "at": [
+      526,
+      276
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -6
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear, low at the side of the head. deg<0 lays it flat to the side when it is worried.",
+     "at": [
+      445,
+      153
+     ],
+     "range": {
+      "deg": [
+       -26,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear, low at the side of the head. deg>0 lays it flat to the side when it is worried.",
+     "at": [
+      603,
+      153
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right, dy>0 down at its cold paws. Often only the eyes move, and the head stays still.",
+     "at": [
+      518,
+      192
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "ids": [
+      "grown-far-pupil",
+      "grown-near-pupil"
+     ]
+    },
+    "grown-lids": {
+     "what": "Both heavy upper lids. dy<0 opens the eyes wide, dy>0 narrows them to an icy glare.",
+     "at": [
+      518,
+      192
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     },
+     "ids": [
+      "grown-far-lid",
+      "grown-near-lid"
+     ]
+    },
+    "grown-arm-far": {
+     "what": "The left front leg with its dark violet paw, standing on its own tail. dy<0 lifts the paw a little off the tail and puts it back: it does that in turns, because its feet are cold.",
+     "at": [
+      492,
+      296
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-paw-far": {
+     "what": "The paw. It kneads the tail with sy.",
+     "at": [
+      492,
+      417
+     ],
+     "range": {
+      "sy": [
+       0.86,
+       1.08
+      ],
+      "sx": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right front leg with its dark violet paw, standing on its own tail. dy<0 lifts the paw a little off the tail and puts it back: it does that in turns, because its feet are cold.",
+     "at": [
+      558,
+      296
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-paw-near": {
+     "what": "The paw. It kneads the tail with sy.",
+     "at": [
+      558,
+      417
+     ],
+     "range": {
+      "sy": [
+       0.86,
+       1.08
+      ],
+      "sx": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The thick tail that lies in front of it like a cushion. It stays on the floor, under the paws.",
+     "at": [
+      530,
+      430
+     ],
+     "range": {
+      "sy": [
+       0.94,
+       1.04
+      ],
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The frozen tip of the tail. deg>0 lifts it: it taps on the floor when it is annoyed.",
+     "at": [
+      440,
+      418
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "A hind paw. It hardly moves.",
+     "at": [
+      642,
+      446
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "A hind paw. It hardly moves.",
+     "at": [
+      424,
+      446
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -152,
+     "dx": 62,
+     "dy": -22,
+     "sy": 1.5
+    },
+    "grown-paw-near": {
+     "sx": 0.88,
+     "sy": 0.9
+    },
+    "grown-lids": {
+     "dy": -6
+    }
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "grown-lids": {
+      "dy": -6
+     },
+     "grown-body": {
+      "sx": 0.8
+     },
+     "grown-rump": {
+      "sx": 0.8
+     },
+     "grown-head": {
+      "deg": 10,
+      "dy": 8
+     },
+     "grown-arm-near": {
+      "deg": -22
+     },
+     "grown-arm-far": {
+      "deg": 24
+     },
+     "grown-tail-tip": {
+      "deg": -20
+     },
+     "grown-tail": {
+      "sx": 0.85
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It is completely frozen and stares. Only the eyes slowly follow something to the left, then to the right. Then the cold gets to it: it quickly lifts one paw off the tail, puts it back, lifts the other one, and is frozen again as if nothing had happened.",
+    "working": "It kneads its own tail with both paws in turns, in a calm even rhythm, and looks down at it, very serious. Now and then it glares up to check.",
+    "needs-you": "It holds one paw up high next to its ear the whole time, and looks at you calmly with its eyes wide open. It would never say it aloud. The tail tip taps.",
+    "celebrating": "First it only looks surprised. Then the fur puffs up like an open cone, it jumps, and laughs with its whole face. After landing it quickly glares again. eyes-glad and mouth-open are both on during the whole jump, from 0.15 s to 1.7 s.",
+    "sleeping": "It has sunk down into its thick fur like a cushion and sleeps, the chin on its paws. It breathes slowly.",
+    "stuck": "It has tipped over, still frozen in its sitting pose, and lies there on its side. Its eyes stay OPEN and dazed, never closed. Only the pupils wander a little and the body breathes.",
+    "talking": "It grumbles in short sentences: the mouth opens and shuts, the lids go down for a glare, the head tips a little."
+   }
+  },
+  "last": {
+   "about": "A huge old one, broad and heavy like a glacier. The thick fur on its back has frozen together into large calm sheets of ice, long frosted brows hang over its eyes, and it still has cold feet.",
+   "box": [
+    640,
+    -90,
+    580,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches. A very fast, tiny dx is a shiver.",
+     "at": [
+      870,
+      445
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The head with the chest, over the front paws. dy>0 sinks down into the thick fur, dy<0 stretches up tall. Body and legs follow by themselves.",
+     "at": [
+      870,
+      290
+     ],
+     "range": {
+      "dy": [
+       -5,
+       11
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-head-hold",
+      "last-chest-hold"
+     ],
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "last-body-hold": {
+     "at": [
+      870,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0029850746268656717
+      }
+     },
+     "ids": [
+      "last-body-hold",
+      "last-rump-hold"
+     ]
+    },
+    "last-arms-hold": {
+     "at": [
+      870,
+      422
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00641025641025641
+      }
+     },
+     "ids": [
+      "last-arm-far-hold",
+      "last-arm-near-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The body in its thick layers of fur. It breathes with sx and sy.",
+     "at": [
+      870,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-rump": {
+     "what": "The layers of fur on its near hip. They bristle a bit.",
+     "at": [
+      950,
+      300
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-chest": {
+     "what": "Three layers of fur on the chest, like a bib of cone scales. They puff up when it breathes in or gets offended.",
+     "at": [
+      870,
+      290
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "last-back": {
+     "what": "The two big rear sheets of frozen fur on its back. sx and sy >1 opens them a bit like a cone, and they settle again.",
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 0.99,
+      "sy": 0.97
+     }
+    },
+    "last-head": {
+     "what": "The head. deg>0 lifts the chin and turns it to the right, deg<0 tips it to the left. dy>0 pulls it down into the fur.",
+     "at": [
+      834,
+      300
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 28,
+      "deg": -4
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear, low at the side of the head. deg<0 lays it flat to the side when it is worried.",
+     "at": [
+      744,
+      175
+     ],
+     "range": {
+      "deg": [
+       -26,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear, low at the side of the head. deg>0 lays it flat to the side when it is worried.",
+     "at": [
+      924,
+      175
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right, dy>0 down at its cold paws. Often only the eyes move, and the head stays still.",
+     "at": [
+      826,
+      216
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "ids": [
+      "last-far-pupil",
+      "last-near-pupil"
+     ]
+    },
+    "last-lids": {
+     "what": "Both heavy upper lids. dy<0 opens the eyes wide, dy>0 narrows them to an icy glare.",
+     "at": [
+      826,
+      216
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     },
+     "ids": [
+      "last-far-lid",
+      "last-near-lid"
+     ]
+    },
+    "last-brows": {
+     "what": "Both long brows of frosted fur. dy<0 raises them in surprise, dy>0 lowers them.",
+     "at": [
+      828,
+      180
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-mane": {
+     "what": "The thick fur at both sides under the face.",
+     "at": [
+      834,
+      240
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left front leg with its dark violet paw, standing on its own tail. dy<0 lifts the paw a little off the tail and puts it back: it does that in turns, because its feet are cold.",
+     "at": [
+      766,
+      266
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-paw-far": {
+     "what": "The paw. It kneads the tail with sy.",
+     "at": [
+      766,
+      422
+     ],
+     "range": {
+      "sy": [
+       0.86,
+       1.08
+      ],
+      "sx": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right front leg with its dark violet paw, standing on its own tail. dy<0 lifts the paw a little off the tail and puts it back: it does that in turns, because its feet are cold.",
+     "at": [
+      902,
+      266
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-paw-near": {
+     "what": "The paw. It kneads the tail with sy.",
+     "at": [
+      902,
+      422
+     ],
+     "range": {
+      "sy": [
+       0.86,
+       1.08
+      ],
+      "sx": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail that lies in front of it like a cushion. It stays on the floor, under the paws.",
+     "at": [
+      930,
+      430
+     ],
+     "range": {
+      "sy": [
+       0.94,
+       1.04
+      ],
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "last-tail-tip": {
+     "what": "The frozen tip of the tail. deg>0 lifts it: it taps on the floor when it is annoyed.",
+     "at": [
+      774,
+      407
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "A hind paw. It hardly moves.",
+     "at": [
+      1108,
+      446
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": -148,
+     "dx": 36,
+     "dy": -16,
+     "sy": 1.62,
+     "sx": 0.8
+    },
+    "last-paw-near": {
+     "sx": 0.95,
+     "sy": 0.8
+    },
+    "last-lids": {
+     "dy": -6
+    },
+    "last-brows": {
+     "dy": -7
+    }
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "last-lids": {
+      "dy": -6
+     },
+     "last-body": {
+      "sx": 0.54
+     },
+     "last-chest": {
+      "dx": 24,
+      "sx": 0.9
+     },
+     "last-rump": {
+      "sx": 0.52,
+      "dx": -34
+     },
+     "last-head": {
+      "deg": 8,
+      "dx": 26,
+      "dy": 8,
+      "sx": 0.92
+     },
+     "last-arm-near": {
+      "deg": -10,
+      "dx": -24
+     },
+     "last-arm-far": {
+      "deg": 8,
+      "dx": 44
+     },
+     "last-tail": {
+      "sx": 0.6,
+      "dx": -36
+     },
+     "last-foot-near": {
+      "dx": -150
+     },
+     "last-mane": {
+      "sx": 0.88
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It sits there like a mountain and breathes slowly. Once the frozen sheets on its back open a bit and settle again. The eyes wander, the brows go up, and then it shifts from one cold paw to the other, heavily, and pretends that it did not.",
+    "working": "It kneads its own tail with its huge paws, slowly and heavily, one after the other. The sheets on its back rock along a little later.",
+    "needs-you": "It holds one huge paw up high next to its head the whole time, with raised brows and wide eyes, and waits patiently.",
+    "celebrating": "The sheets on its back open, its whole weight goes down, then it really jumps and laughs loudly. It lands heavily and everything shakes. eyes-glad and mouth-open are both on during the whole jump, from 0.15 s to 1.7 s.",
+    "sleeping": "It has sunk down and sleeps like a mountain in winter, the chin on its paws, the brows low, the sheets closed. It breathes very slowly.",
+    "stuck": "It has toppled over like a statue and lies there on its side. Its eyes stay OPEN and dazed, never closed. Only the pupils wander a little and the body breathes.",
+    "talking": "It grumbles in short sentences: the mouth opens and shuts, the lids go down for a glare, the head tips a little."
+   }
+  }
+ }
+}

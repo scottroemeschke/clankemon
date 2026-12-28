@@ -1,0 +1,917 @@
+{
+ "about": "A blue wryneck, a small bird that can turn its neck right round. It has spilled salt, fears a jinx and always has to look back over its shoulder. The more it looks back, the more it turns to white salt. Nervous and quick as a baby and when it's grown up, heavy and perfectly calm in the last form.",
+ "forms": {
+  "baby": {
+   "about": "A round chick, mostly head, facing us. One big grain of salt lies on its shoulder at the right, and its eyes keep going there. Stubby wings hang at both sides, the toes are crossed.",
+   "box": [
+    30,
+    110,
+    290,
+    365
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg leans.",
+     "at": [
+      168,
+      428
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 9
+     }
+    },
+    "baby-body": {
+     "what": "Body, wings and head together, for breathing.",
+     "at": [
+      168,
+      428
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 tips it to the right, towards the salt, deg<0 away from it. dy>0 ducks.",
+     "at": [
+      166,
+      350
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 14
+     }
+    },
+    "baby-wing-left": {
+     "what": "The stubby wing on the left. deg>0 lifts it.",
+     "at": [
+      126,
+      384
+     ],
+     "range": {
+      "deg": [
+       -12,
+       62
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-wing-right": {
+     "what": "The stubby wing on the right, below the salt. deg<0 lifts it.",
+     "at": [
+      212,
+      388
+     ],
+     "range": {
+      "deg": [
+       -30,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 4,
+      "dy": -8
+     }
+    },
+    "baby-grain": {
+     "what": "The grain of salt on its shoulder. dy<0 makes it hop a little, deg makes it wobble.",
+     "at": [
+      232,
+      376
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-foot-left": {
+     "what": "The foot on the left. deg taps.",
+     "at": [
+      141,
+      416
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The foot on the right. deg taps.",
+     "at": [
+      196,
+      416
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-pupil-left": {
+     "what": "Where the left eye looks. dx<0 is left. At 0 it looks at the salt on its shoulder, at dx -9, dy -4 straight at you. Always the same as pupil-right.",
+     "at": [
+      139,
+      304
+     ],
+     "range": {
+      "dx": [
+       -15,
+       1
+      ],
+      "dy": [
+       -9,
+       3
+      ]
+     }
+    },
+    "baby-pupil-right": {
+     "what": "Where the right eye looks. Always the same as pupil-left.",
+     "at": [
+      203,
+      298
+     ],
+     "range": {
+      "dx": [
+       -15,
+       1
+      ],
+      "dy": [
+       -9,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both worried brows. dy<0 lifts them.",
+     "at": [
+      165,
+      250
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when stuck or when it needs you",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-right": {
+     "deg": -132,
+     "dx": 44,
+     "dy": -48,
+     "sx": 1.75,
+     "sy": 1.2
+    },
+    "baby-head": {
+     "deg": -9,
+     "dx": -3
+    },
+    "baby-brows": {
+     "dy": -4
+    },
+    "baby-pupil-left": {
+     "dx": -9,
+     "dy": -5
+    },
+    "baby-pupil-right": {
+     "dx": -9,
+     "dy": -5
+    }
+   },
+   "ideas": {
+    "idle": "It looks at you (pupils dx -9), then the eyes creep back to the salt, once, twice. The salt wobbles a little, the bird freezes. Small, quick, nervous.",
+    "needs-you": "The wing on the right is up high beside its head and trembles a little. Eyes OPEN, looking straight at you, with a quick glance at the salt.",
+    "celebrating": "Nothing bad has happened! It jumps, both wings flap, the grain of salt hops with it. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "It has sat down over its feet, the head has sunk and leans away from the salt. Slow breath.",
+    "stuck": "Its eyes stay OPEN and dazed all the time, it does not blink once (eyes-closed and eyes-glad are always 0), the pupils wander slowly, the feet twitch. mouth-open is always 0.",
+    "talking": "It chirps in quick, short bursts: the beak goes open and shut, and between two bursts it glances at the salt."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "baby-head": {
+      "deg": -4
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands with its breast to the right, and its head is on backwards: it looks to the left, over its own back, at its tail, where the salt has started to grow. The thick neck is twisted like a barber's pole. One wing lies folded on its side, the other one is hidden behind the breast.",
+   "box": [
+    345,
+    -120,
+    430,
+    600
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      570,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left, towards its tail.",
+     "at": [
+      596,
+      392
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "grown-body": {
+     "what": "Body, neck and head together, for breathing.",
+     "at": [
+      596,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head that is on backwards. deg<0 lowers the beak to the left, deg>0 lifts it. dy>0 ducks. dx looks further round.",
+     "at": [
+      575,
+      180
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dx": [
+       -7,
+       6
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "dy": 40,
+      "dx": -4
+     }
+    },
+    "grown-neck": {
+     "follows": {
+      "joint": "grown-head",
+      "sy": {
+       "dy": -0.0085
+      },
+      "dx": {
+       "dx": 0.3
+      }
+     },
+     "at": [
+      604,
+      250
+     ]
+    },
+    "grown-wing-near": {
+     "what": "The folded wing on its side. deg>0 lifts its tip a little, sx shrugs.",
+     "at": [
+      622,
+      308
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     }
+    },
+    "grown-wing-far": {
+     "what": "The other wing, hidden behind the breast. It hangs down at 0. Use it only when it needs you or celebrates.",
+     "at": [
+      600,
+      262
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-tail-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.006
+      },
+      "dx": {
+       "deg": -1.2
+      }
+     },
+     "at": [
+      500,
+      440
+     ]
+    },
+    "grown-tail": {
+     "what": "The long tail with the crust of salt, on the left. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      516,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-leg-near": {
+     "what": "The leg in front, with its foot. deg shifts a little.",
+     "at": [
+      570,
+      380
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The leg behind, with its foot. deg shifts a little.",
+     "at": [
+      624,
+      380
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-pupil-far": {
+     "what": "Where the left eye looks. dx<0 is left. At 0 it looks at its tail, at dx 3, dy -4 at you. Always the same as pupil-near.",
+     "at": [
+      517,
+      133
+     ],
+     "range": {
+      "dx": [
+       -2,
+       5
+      ],
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "grown-pupil-near": {
+     "what": "Where the right eye looks. Always the same as pupil-far, up to twice as far.",
+     "at": [
+      568,
+      134
+     ],
+     "range": {
+      "dx": [
+       -4,
+       9
+      ],
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both worried brows. dy<0 lifts them.",
+     "at": [
+      552,
+      95
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when stuck or when it needs you",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-far": {
+     "deg": -172,
+     "dx": 86,
+     "dy": -38,
+     "sy": 1.1
+    },
+    "grown-head": {
+     "deg": 4,
+     "dx": -4
+    },
+    "grown-brows": {
+     "dy": -5
+    },
+    "grown-pupil-far": {
+     "dx": 3,
+     "dy": -4
+    },
+    "grown-pupil-near": {
+     "dx": 7,
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It checks its tail: beak down a little, eyes on the salt, then a glance at you, then quickly back to the tail. The tail lifts and sinks once. A nervous breath.",
+    "working": "It works while it watches its own back: a quick nod in an even beat, the tail taps along, it steps from one foot to the other, and every few beats it looks at you and back.",
+    "needs-you": "One wing goes up high behind its head and stays there, trembling a little. Eyes OPEN, wide, looking at you.",
+    "celebrating": "It jumps, one wing thrown up as if it tossed salt over its shoulder. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "It has sat down over its feet and laid its head on its own back, as all birds do. Slow, deep breath.",
+    "stuck": "Its eyes stay OPEN and dazed all the time, it does not blink once (eyes-closed and eyes-glad are always 0), the pupils wander slowly, the feet twitch. mouth-open is always 0. No keys for the tail.",
+    "talking": "It whispers a warning: the beak opens and shuts, the head turns a bit further round, a glance at the tail between two bursts."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "grown-tail": {
+      "deg": 0
+     },
+     "grown-head": {
+      "deg": -24
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "It has looked back once too often and is a heavy, upright pillar of white salt, with its wings crossed in front like folded arms. Only its head and neck are still a bird, blue and perfectly calm. The salt is hard and never bends.",
+   "box": [
+    640,
+    -170,
+    570,
+    650
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      935,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The whole pillar with wings and head, above the feet. dy>0 sinks a tiny bit, deg tips it like a statue.",
+     "at": [
+      938,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       4
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-body": {
+     "what": "The pillar with wings and head, for breathing.",
+     "at": [
+      938,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The living head. deg tips it, dx turns it, dy>0 sinks it into the neck.",
+     "at": [
+      940,
+      160
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": 24
+     }
+    },
+    "last-neck": {
+     "follows": {
+      "joint": "last-head",
+      "sy": {
+       "dy": -0.009
+      },
+      "dx": {
+       "dx": 0.3
+      }
+     },
+     "at": [
+      940,
+      212
+     ]
+    },
+    "last-wing-left": {
+     "what": "The crossed wing of salt that lies on top. deg<0 lifts it off the other one. It is heavy.",
+     "at": [
+      838,
+      240
+     ],
+     "range": {
+      "deg": [
+       -7,
+       2
+      ]
+     }
+    },
+    "last-wing-right": {
+     "what": "The crossed wing below, on the right. deg>0 lifts it a little.",
+     "at": [
+      1042,
+      240
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ]
+     }
+    },
+    "last-shade": {
+     "follows": {
+      "joint": "last-wing-left",
+      "sx": {
+       "deg": 0.0066
+      },
+      "sy": {
+       "deg": 0.0066
+      }
+     },
+     "at": [
+      850,
+      270
+     ]
+    },
+    "last-shoulders": {
+     "what": "The big crystals on its shoulders. dy<0 shrugs.",
+     "at": [
+      940,
+      240
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail feathers of salt in front. deg sways a tiny bit.",
+     "at": [
+      940,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The half-closed upper lids of its calm look. dy<0 opens the eyes wide, dy>0 shuts them further.",
+     "at": [
+      940,
+      90
+     ],
+     "range": {
+      "dy": [
+       -24,
+       7
+      ]
+     }
+    },
+    "last-pupil-left": {
+     "what": "Where the left eye looks. dx<0 is left. Always the same as pupil-right.",
+     "at": [
+      911,
+      109
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-pupil-right": {
+     "what": "Where the right eye looks. Always the same as pupil-left.",
+     "at": [
+      969,
+      109
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      940,
+      74
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when stuck or when it needs you",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-left": {
+     "deg": -152,
+     "dx": -18,
+     "dy": 0
+    },
+    "last-lids": {
+     "dy": -20
+    },
+    "last-brows": {
+     "dy": -5
+    },
+    "last-head": {
+     "deg": 5,
+     "dx": 4
+    }
+   },
+   "ideas": {
+    "idle": "As calm as a statue. A slow, deep breath. It looks over its shoulder once, slowly, out of habit, and shrugs: nothing there, nothing to fear.",
+    "working": "It works without moving a feather below the neck: a slow nod in an even beat, the whole pillar rocks a tiny bit from side to side, the shoulders shrug in time.",
+    "needs-you": "It unfolds one heavy wing of salt and holds it high beside its head. Eyes OPEN (lids dy -20), straight at you, calm.",
+    "celebrating": "The whole pillar jumps, heavily, with one wing up, and lands hard. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.5 s.",
+    "sleeping": "Only the head sleeps, sunk into the neck and tipped to one side. Very slow, deep breath.",
+    "stuck": "It lies there like a statue that fell over. Its eyes stay OPEN and dazed all the time, it does not blink once (eyes-closed and eyes-glad are always 0), the pupils wander slowly, the feet twitch. The lids stay at dy -22, mouth-open is always 0.",
+    "talking": "It says very little, slowly: the beak opens and shuts a few times, one brow goes up, a small shrug."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "last-lids": {
+      "dy": -22
+     },
+     "last-head": {
+      "deg": -14
+     }
+    }
+   }
+  }
+ }
+}

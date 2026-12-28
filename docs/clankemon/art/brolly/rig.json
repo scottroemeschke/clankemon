@@ -1,0 +1,841 @@
+{
+ "about": "A furry charcoal bat whose two wings are the two halves of an umbrella: tight cloth over ribs, coral red inside. It's bored and dry: it moves little and slowly, lets itself swing, and then opens or shuts its wings with one quick snap, like an umbrella, with a small shake afterwards.",
+ "forms": {
+  "baby": {
+   "about": "It hangs upside down from its feet, from nothing. The face is upside down too: ears at the bottom, chin at the top. The wings are rolled up tightly around the body and hide its mouth. Only the eyes and the ears look out.",
+   "box": [
+    -20,
+    90,
+    384,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole bat with its feet. dy<0 jumps up. sy stretches and squashes.",
+     "at": [
+      172,
+      176
+     ],
+     "range": {
+      "dy": [
+       -38,
+       4
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "baby-swing": {
+     "what": "The whole bat swings from its feet like a pendulum. deg>0 swings the head to the left, deg<0 to the right. Slow and lazy.",
+     "at": [
+      172,
+      176
+     ],
+     "range": {
+      "deg": [
+       -11,
+       11
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body behind the wings. Only for breathing.",
+     "at": [
+      172,
+      206
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.99,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The whole head with the ears. It hangs at the bottom, upside down. dy<0 pulls it up into the wings, dy>0 stretches the neck out. deg tilts it.",
+     "at": [
+      168,
+      300
+     ],
+     "range": {
+      "dy": [
+       -16,
+       8
+      ],
+      "deg": [
+       -13,
+       13
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": -8
+     }
+    },
+    "baby-ear-left": {
+     "what": "The left ear, which points down. deg>0 swings it out to the left and up, deg<0 lets it hang.",
+     "at": [
+      128,
+      346
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-ear-right": {
+     "what": "The right ear, which points down. deg<0 swings it out to the right and up, deg>0 lets it hang.",
+     "at": [
+      208,
+      346
+     ],
+     "range": {
+      "deg": [
+       -26,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      166,
+      330
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-wing-left": {
+     "what": "The left wing, half of the umbrella, hanging from the feet. deg>0 opens it out to the left and up, deg<0 closes it over the body.",
+     "at": [
+      172,
+      208
+     ],
+     "range": {
+      "deg": [
+       -4,
+       62
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ]
+     }
+    },
+    "baby-wing-right": {
+     "what": "The right wing, half of the umbrella, hanging from the feet. deg<0 opens it out to the right and up, deg>0 closes it over the body.",
+     "at": [
+      172,
+      208
+     ],
+     "range": {
+      "deg": [
+       -62,
+       4
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ]
+     }
+    },
+    "baby-foot-left": {
+     "what": "A foot. It holds on at the top. Leave it alone, only the smallest twitch.",
+     "at": [
+      159,
+      206
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "A foot. It holds on at the top. Leave it alone, only the smallest twitch.",
+     "at": [
+      185,
+      206
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, bent eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-wrap",
+      "baby-eyes-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-right": {
+     "deg": -102
+    },
+    "baby-ear-right": {
+     "deg": -20
+    }
+   },
+   "ideas": {
+    "idle": "It hangs and swings a little. Now and then an ear twitches, it blinks slowly, and it looks to the side.",
+    "needs-you": "Its right wing sticks out to the side, wide open, and wags a little. Its calm eyes look at you.",
+    "celebrating": "Both wings snap wide open, 60 degrees to each side, and stay open the whole time, so that you see its laugh. mouth-open and eyes-glad are on. It bounces up and down on its feet, ears out.",
+    "sleeping": "It hangs still, pulled up into the wings, eyes shut. It breathes and swings very slowly."
+   }
+  },
+  "grown": {
+   "about": "It hangs upside down from its feet, from nothing, under its own half-open wings, like an umbrella with a head for a handle. The face is upside down: ears at the bottom, chin at the top. It looks to the left with level eyelids.",
+   "box": [
+    250,
+    -85,
+    560,
+    550
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bat with its feet. dy<0 jumps up. sy stretches and squashes.",
+     "at": [
+      530,
+      44
+     ],
+     "range": {
+      "dy": [
+       -38,
+       4
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "grown-swing": {
+     "what": "The whole bat swings from its feet like a pendulum. deg>0 swings the head to the left, deg<0 to the right. Slow and lazy.",
+     "at": [
+      530,
+      44
+     ],
+     "range": {
+      "deg": [
+       -11,
+       11
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The body behind the wings. Only for breathing.",
+     "at": [
+      530,
+      74
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.99,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The whole head with the ears. It hangs at the bottom, upside down. dy<0 pulls it up into the wings, dy>0 stretches the neck out. deg tilts it.",
+     "at": [
+      526,
+      268
+     ],
+     "range": {
+      "dy": [
+       -16,
+       8
+      ],
+      "deg": [
+       -13,
+       13
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": -18
+     }
+    },
+    "grown-ear-left": {
+     "what": "The left ear, which points down. deg>0 swings it out to the left and up, deg<0 lets it hang.",
+     "at": [
+      484,
+      336
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-ear-right": {
+     "what": "The right ear, which points down. deg<0 swings it out to the right and up, deg>0 lets it hang.",
+     "at": [
+      566,
+      336
+     ],
+     "range": {
+      "deg": [
+       -26,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      520,
+      310
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-wing-left": {
+     "what": "The left wing, half of the umbrella, hanging from the feet. deg>0 opens it out to the left and up, deg<0 closes it over the body.",
+     "at": [
+      530,
+      82
+     ],
+     "range": {
+      "deg": [
+       -12,
+       70
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sx": 0.8
+     }
+    },
+    "grown-wing-right": {
+     "what": "The right wing, half of the umbrella, hanging from the feet. deg<0 opens it out to the right and up, deg>0 closes it over the body.",
+     "at": [
+      530,
+      82
+     ],
+     "range": {
+      "deg": [
+       -70,
+       12
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sx": 0.8
+     }
+    },
+    "grown-foot-left": {
+     "what": "A foot. It holds on at the top. Leave it alone, only the smallest twitch.",
+     "at": [
+      515,
+      84
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-foot-right": {
+     "what": "A foot. It holds on at the top. Leave it alone, only the smallest twitch.",
+     "at": [
+      546,
+      84
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-lining": {
+     "what": "The coral inside of the umbrella, behind the body. It only gets a bit wider or narrower with the wings.",
+     "at": [
+      530,
+      82
+     ],
+     "range": {
+      "sx": [
+       0.9,
+       1.08
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 0.68,
+      "sy": 0.94
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, bent eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-wrap",
+      "grown-eyes-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-right": {
+     "deg": -84
+    },
+    "grown-ear-right": {
+     "deg": -20
+    }
+   },
+   "ideas": {
+    "idle": "It swings slowly and looks to the side, bored. Once, the wings open a bit and fall shut again.",
+    "working": "It pumps its wings like somebody who opens and shuts an umbrella, again and again, evenly, while the pupils go from left to right as if it reads.",
+    "needs-you": "Its right wing is stretched out to the side and up, and wags a little. The face stays calm.",
+    "celebrating": "Both wings snap wide open to the sides, it bounces up, and shakes them like a wet umbrella. mouth-open and eyes-glad are on during the jump.",
+    "sleeping": "The wings are shut around the body, the head is pulled up into them, eyes shut. It breathes and swings very slowly."
+   }
+  },
+  "last": {
+   "about": "It stands on two short, thick legs and is as heavy as a bear. The wings arch over it as one wide open umbrella, held up by a strong arm. The big head leans out from under the rim on the left, right side up, and looks at the weather, unimpressed.",
+   "box": [
+    630,
+    -95,
+    690,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-canopy": {
+     "what": "The whole umbrella: both wings, the coral inside and the arm. sy and sx open it wider or let it sag. dy<0 lifts it, dy>0 lowers it.",
+     "at": [
+      970,
+      250
+     ],
+     "range": {
+      "dy": [
+       -14,
+       16
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-lining-hold",
+      "last-arm-hold",
+      "last-wings-hold"
+     ],
+     "sleep": {
+      "dy": 102,
+      "sx": 1.03
+     }
+    },
+    "last-hip": {
+     "what": "Body, ruff and head together, on the legs. dy>0 crouches, dx shifts its weight.",
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-ruff-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "last-body": {
+     "what": "The heavy body. Only for breathing.",
+     "at": [
+      960,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-ruff": {
+     "what": "The thick fur on the neck. It follows the head a bit late.",
+     "at": [
+      890,
+      240
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big head, leaning out on the left. deg<0 lowers the nose, deg>0 lifts it. dx<0 leans further out from under the rim. dy>0 sinks.",
+     "at": [
+      880,
+      300
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -10,
+       8
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 44,
+      "deg": -3
+     }
+    },
+    "last-ear-left": {
+     "what": "The left ear. deg<0 lowers it to the left, deg>0 stands it up.",
+     "at": [
+      758,
+      254
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "last-ear-right": {
+     "what": "The right ear. deg>0 lowers it to the right, deg<0 stands it up.",
+     "at": [
+      850,
+      248
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx>0 looks at the human, dy<0 looks up at the rim.",
+     "at": [
+      796,
+      280
+     ],
+     "range": {
+      "dx": [
+       -2,
+       12
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-wing-left": {
+     "what": "The left half of the umbrella. deg>0 lifts it at the left, a bit.",
+     "at": [
+      970,
+      40
+     ],
+     "range": {
+      "deg": [
+       -2,
+       14
+      ]
+     }
+    },
+    "last-wing-right": {
+     "what": "The right half of the umbrella. deg<0 lifts it at the right.",
+     "at": [
+      970,
+      40
+     ],
+     "range": {
+      "deg": [
+       -20,
+       2
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The strong arm on the right that holds up the umbrella from below. Moves only a little.",
+     "at": [
+      1036,
+      246
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-leg-left": {
+     "what": "The left leg. It stays on the ground.",
+     "at": [
+      892,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-right": {
+     "what": "The right leg. It stays on the ground.",
+     "at": [
+      1042,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, bent eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-wrap",
+      "last-eyes-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-right": {
+     "deg": -58
+    },
+    "last-arm": {
+     "deg": -30
+    },
+    "last-ear-right": {
+     "deg": -8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes heavily, looks up at the rim, then at you, and an ear turns. The umbrella rises and falls a little.",
+    "working": "It pumps the umbrella up and down with its arm, evenly, while the pupils go from left to right.",
+    "needs-you": "The right half of the umbrella is flipped up high and wags a little. The face is calm and looks at you.",
+    "celebrating": "It crouches, jumps heavily, and the whole umbrella snaps open wider, both halves up. mouth-open and eyes-glad are on during the jump.",
+    "sleeping": "It has sat down on its feet, and the umbrella has sunk over it like a tent. Only the head looks out on the floor, eyes shut, ears down."
+   }
+  }
+ }
+}

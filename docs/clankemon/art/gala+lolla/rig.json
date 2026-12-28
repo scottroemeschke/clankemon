@@ -1,0 +1,1155 @@
+{
+ "about": "Chortilly, a kookaburra whose feathers are whipped cream, stiffened by its own held-in laughter. A round, soft body, a long wedge of a bill, wings like hands. It always tries not to laugh, so small quick shakes run through it, and the cream wobbles a moment later.",
+ "forms": {
+  "baby": {
+   "about": "A chick, a ball of a head on a small round body, sitting with its feet to the front. Its bill is shut tight, because it's holding a giggle in. Looks left.",
+   "box": [
+    20,
+    120,
+    310,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 sinks down, deg rocks it.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-wing-far-hold",
+      "baby-body-hold",
+      "baby-wing-near-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      172,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body. Quick and small when it holds a giggle in.",
+     "at": [
+      172,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the cream on it. deg<0 lowers the bill, deg>0 lifts it. dy>0 pulls it in.",
+     "at": [
+      176,
+      380
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 18
+     }
+    },
+    "baby-dollop": {
+     "what": "The soft dollop of cream on its head. It wobbles late, after everything else. deg<0 flops to the front, deg>0 back. sy stretches it.",
+     "at": [
+      168,
+      290
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.84,
+       1.14
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sy": 0.8,
+      "sx": 1.06
+     }
+    },
+    "baby-pupils": {
+     "what": "Both eyes look around a little.",
+     "at": [
+      150,
+      322
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "baby-wing-near": {
+     "what": "The stub of a wing at the right. deg<0 lifts it out to the side.",
+     "at": [
+      224,
+      386
+     ],
+     "range": {
+      "deg": [
+       -50,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-wing-far": {
+     "what": "The stub of a wing at the left. deg>0 lifts it out to the side.",
+     "at": [
+      122,
+      386
+     ],
+     "range": {
+      "deg": [
+       -8,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-tail": {
+     "what": "The stub of a tail at the right. deg<0 up.",
+     "at": [
+      222,
+      408
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-foot-l": {
+     "what": "The left foot. deg>0 lifts the toes.",
+     "at": [
+      156,
+      438
+     ],
+     "range": {
+      "deg": [
+       -3,
+       16
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-foot-r": {
+     "what": "The right foot. deg>0 lifts the toes.",
+     "at": [
+      222,
+      438
+     ],
+     "range": {
+      "deg": [
+       -3,
+       16
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -148,
+     "dx": 22,
+     "dy": -26,
+     "sx": 1.5,
+     "sy": 1.9
+    },
+    "baby-head": {
+     "deg": -4,
+     "dx": -6
+    },
+    "baby-tail": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It holds a giggle in: small, quick shakes of the body, the bill shut tight, and the dollop wobbles after it. Then it breathes out and is calm, until the next one.",
+    "needs-you": "It holds one little wing up high next to its head, looks at you, and bounces a bit on its bottom.",
+    "celebrating": "It can't hold it any more: it crouches, jumps with both wings out, and laughs: mouth-open and eyes-glad both stay on from 0.4 to 1.7 seconds. The dollop stretches up and flops back.",
+    "sleeping": "Sunk down over its feet, chin on its body, the dollop slumped. It rises and falls slowly."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "baby-head": {
+      "deg": 8
+     },
+     "baby-dollop": {
+      "deg": 22
+     },
+     "baby-wing-near": {
+      "deg": -70
+     },
+     "baby-wing-far": {
+      "deg": 40
+     },
+     "baby-tail": {
+      "deg": 60
+     },
+     "baby-foot-l": {
+      "deg": 14
+     },
+     "baby-foot-r": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A plump kookaburra, upright on two short feet. It looks left and keeps its long bill shut with the far wing, so that the laugh can't get out. The near wing hangs at its side, the banded tail is cocked up at the right. Soft: the cream wobbles.",
+   "box": [
+    295,
+    -45,
+    490,
+    525
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      545,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-wing-far-hold",
+      "grown-chest-hold",
+      "grown-head-hold",
+      "grown-hand-far-hold",
+      "grown-wing-near-hold"
+     ],
+     "at": [
+      550,
+      415
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -7,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 18
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body, and the shakes when it holds a laugh in.",
+     "ids": [
+      "grown-body",
+      "grown-chest"
+     ],
+     "at": [
+      550,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.94,
+      "sx": 1.03
+     }
+    },
+    "grown-head": {
+     "what": "The head with bill and crest. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      530,
+      250
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 22,
+      "dx": -4
+     }
+    },
+    "grown-crest-a": {
+     "what": "The front peak of cream on its head. Wobbles late.",
+     "at": [
+      474,
+      148
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "sy": 0.85
+     }
+    },
+    "grown-crest-b": {
+     "what": "The big middle peak. Wobbles late.",
+     "at": [
+      520,
+      148
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sy": 0.84
+     }
+    },
+    "grown-crest-c": {
+     "what": "The back peak, leans to the right. Wobbles late.",
+     "at": [
+      558,
+      160
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sy": [
+       0.88,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-pupils": {
+     "what": "Both eyes look around a little.",
+     "at": [
+      490,
+      190
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing at the left. At 0 it holds the bill shut. deg<0 takes it away from the bill and spreads it to the left: needed whenever the bill opens.",
+     "ids": [
+      "grown-wing-far",
+      "grown-hand-far"
+     ],
+     "at": [
+      466,
+      316
+     ],
+     "range": {
+      "deg": [
+       -62,
+       5
+      ],
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -112,
+      "dx": 8,
+      "dy": 4
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near wing, hangs at its side. deg<0 lifts it to the right.",
+     "at": [
+      594,
+      276
+     ],
+     "range": {
+      "deg": [
+       -75,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-tail": {
+     "what": "The banded tail, cocked up at the right. deg<0 up, deg>0 down. It jerks up with each giggle.",
+     "at": [
+      616,
+      366
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-leg-l": {
+     "what": "The left leg with the foot, short, mostly under the body. dy<0 lifts it.",
+     "at": [
+      516,
+      385
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-leg-r": {
+     "what": "The right leg with the foot. dy<0 lifts it.",
+     "at": [
+      590,
+      385
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-foot-l": {
+     "what": "The left foot. deg>0 lifts the toes.",
+     "at": [
+      522,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "grown-foot-r": {
+     "what": "The right foot. deg>0 lifts the toes.",
+     "at": [
+      602,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -116,
+     "dx": 14,
+     "dy": -10,
+     "sx": 1.1,
+     "sy": 1.12
+    },
+    "grown-head": {
+     "deg": 3
+    },
+    "grown-hip": {
+     "deg": -2
+    },
+    "grown-tail": {
+     "deg": 14
+    }
+   },
+   "ideas": {
+    "idle": "It holds a laugh in. It breathes, then two or three quick shakes run through the body, the tail jerks up, the crest wobbles after it. The wing stays at the bill all the time.",
+    "working": "It hums along with a shut bill: the body sways and bobs in a steady beat, the near wing beats time, the tail goes up and down, the crest wobbles late. The wing stays at the bill.",
+    "needs-you": "It holds the near wing straight up next to its crest and waves with the tip, and looks at you with a shut bill.",
+    "startled": "The head jerks back, the crest shoots up, the near wing lifts, and it freezes. The bill stays shut.",
+    "celebrating": "Now it may: it crouches, takes the far wing away from the bill (grown-wing-far at -60 from 0.4 seconds on), jumps, throws the head back with mouth-open and eyes-glad, the near wing out, the tail up. It keeps laughing after it lands, in shakes, and then quickly puts the wing back to its bill.",
+    "talking": "It takes the far wing away from the bill first (grown-wing-far at -45), and puts it back at the end.",
+    "sleeping": "Sunk down over its feet, the far wing has slid down from the bill, the bill rests on the chest, the crest has slumped."
+   },
+   "fallen": {
+    "turn": 93,
+    "pose": {
+     "grown-head": {
+      "deg": 9
+     },
+     "grown-wing-near": {
+      "deg": 12,
+      "dx": -34,
+      "dy": 6
+     },
+     "grown-wing-far": {
+      "deg": -95,
+      "dx": 6
+     },
+     "grown-tail": {
+      "deg": 88,
+      "dx": -34,
+      "dy": -10
+     },
+     "grown-crest-c": {
+      "deg": -22
+     },
+     "grown-crest-b": {
+      "deg": 10
+     },
+     "grown-foot-l": {
+      "deg": 16
+     },
+     "grown-foot-r": {
+      "deg": -8
+     },
+     "grown-leg-l": {
+      "deg": 8
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A mountain of stiff whipped cream with a kookaburra's head on top, as wide as it's high, on two broad feet. Its wings hold its belly, because it has laughed so much. Very heavy, and it shakes all over. Looks left.",
+   "box": [
+    640,
+    -75,
+    690,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.02
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet. dy>0 sinks, deg rocks it slowly to the left (<0) or right.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-wing-near-hold",
+      "last-wing-far-hold",
+      "last-shoulder-near-hold",
+      "last-shoulder-far-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      945,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body, and the shakes of a laugh: sx up while sy goes down.",
+     "at": [
+      945,
+      435
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "last-shoulder-near": {
+     "what": "The peak of cream on the right shoulder. Stiff, it only trembles late. deg>0 leans it out.",
+     "at": [
+      1086,
+      300
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "dy": 10
+     }
+    },
+    "last-shoulder-far": {
+     "what": "The peak of cream on the left shoulder. deg<0 leans it out.",
+     "at": [
+      800,
+      300
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 10
+     }
+    },
+    "last-wing-near": {
+     "what": "The right wing from the shoulder on. It lies on the belly. deg<0 moves the elbow out to the right.",
+     "at": [
+      1092,
+      285
+     ],
+     "range": {
+      "deg": [
+       -22,
+       4
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-forearm-near": {
+     "what": "The lower half of the right wing with the hand, on the belly. deg>0 lifts the hand up, deg<0 lowers it.",
+     "at": [
+      1086,
+      374
+     ],
+     "range": {
+      "deg": [
+       -8,
+       70
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-wing-far": {
+     "what": "The left wing from the shoulder on. It lies on the belly. deg>0 moves the elbow out to the left.",
+     "at": [
+      790,
+      285
+     ],
+     "range": {
+      "deg": [
+       -4,
+       22
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-forearm-far": {
+     "what": "The lower half of the left wing with the hand, on the belly. deg<0 lifts the hand up.",
+     "at": [
+      796,
+      374
+     ],
+     "range": {
+      "deg": [
+       -70,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-head": {
+     "what": "The head with bill and crest. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      930,
+      235
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 24,
+      "dx": -4
+     }
+    },
+    "last-crest-a": {
+     "what": "The left peak on its head. Stiff, trembles late.",
+     "at": [
+      866,
+      150
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "sy": 0.92
+     }
+    },
+    "last-crest-b": {
+     "what": "The tall middle peak on its head. Stiff, trembles late.",
+     "at": [
+      920,
+      146
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.92,
+       1.07
+      ]
+     },
+     "sleep": {
+      "deg": 6,
+      "sy": 0.92
+     }
+    },
+    "last-crest-c": {
+     "what": "The right peak on its head. Stiff, trembles late.",
+     "at": [
+      970,
+      152
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 9,
+      "sy": 0.92
+     }
+    },
+    "last-pupils": {
+     "what": "Both eyes look around a little.",
+     "at": [
+      898,
+      180
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       1
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The banded tail at the right, near the ground. deg<0 lifts it.",
+     "at": [
+      1090,
+      405
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ]
+     }
+    },
+    "last-foot-l": {
+     "what": "The left foot. deg>0 lifts the toes: it taps.",
+     "at": [
+      890,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-foot-r": {
+     "what": "The right foot. deg>0 lifts the toes: it taps.",
+     "at": [
+      1048,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -112,
+     "dx": 30,
+     "dy": -34
+    },
+    "last-forearm-near": {
+     "deg": -158,
+     "sx": 1.12
+    },
+    "last-head": {
+     "deg": 3
+    },
+    "last-shoulder-near": {
+     "deg": -12,
+     "dx": -8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deep, then a silent laugh runs through it: the body shakes in small quick beats, both hands press on the belly, and the peaks tremble after it. Then a long breath out.",
+    "working": "It rocks slowly from foot to foot and drums on its belly with both hands, left, right, in a steady beat. The peaks tremble with each beat.",
+    "needs-you": "It holds one wing straight up, higher than its shoulder, and waves with the hand. The other hand stays on the belly.",
+    "startled": "Head up, both hands off the belly, all peaks stiff, and it freezes. The bill stays shut.",
+    "celebrating": "The biggest laugh: it sinks, jumps a little, throws the head back with mouth-open and eyes-glad, mouth-open and eyes-glad both stay on from 0.4 to 1.8 seconds. The hands stay on the belly the whole time and drum on it (forearms at most 25 degrees). It lands with a heavy squash and goes on laughing in shakes.",
+    "sleeping": "Sunk into itself, the bill on the chest, the peaks lean out, both hands on its belly, which rises and falls slowly."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "last-head": {
+      "deg": 9,
+      "dx": -6
+     },
+     "last-shoulder-near": {
+      "deg": -42,
+      "dx": -24,
+      "dy": 6
+     },
+     "last-shoulder-far": {
+      "deg": -14
+     },
+     "last-wing-near": {
+      "deg": -4,
+      "dx": -14
+     },
+     "last-forearm-near": {
+      "deg": -30
+     },
+     "last-wing-far": {
+      "deg": 10
+     },
+     "last-forearm-far": {
+      "deg": 28
+     },
+     "last-tail": {
+      "deg": 70
+     },
+     "last-foot-l": {
+      "deg": 16
+     },
+     "last-foot-r": {
+      "deg": -10
+     },
+     "last-crest-c": {
+      "deg": -12
+     }
+    }
+   }
+  }
+ }
+}

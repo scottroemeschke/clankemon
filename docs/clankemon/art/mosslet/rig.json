@@ -1,0 +1,1321 @@
+{
+ "about": "A water bear made of springy moss cushions: plump, low and heavy, with eight short legs and a short, blunt snout with a small round mouth at its end. It smiles under the snout. It's easygoing and tough. Its movements are slow and soft, and everything on it springs back when it's pressed.",
+ "forms": {
+  "baby": {
+   "about": "Lies on the ground as a small dry barrel, legs pulled in, only the feet peek out. It faces the viewer, a bit to the left. One eye is shut tight, the other one peeks: it's only just coming back to life.",
+   "box": [
+    -85,
+    150,
+    410,
+    325
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole barrel, fixed at the ground. dy<0 jumps. sy squashes and stretches. deg rocks it like a barrel.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body and head together. deg<0 leans to the left. dy>0 sinks a little.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      190,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.02
+     }
+    },
+    "baby-patch": {
+     "what": "The fresh green patch on its back. sy>1 fluffs it up, as if it had just got a drop of water.",
+     "at": [
+      200,
+      285
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.08
+      ],
+      "sy": [
+       0.9,
+       1.18
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head, half of the body. deg<0 lowers the snout, deg>0 lifts it. dy>0 sinks.",
+     "at": [
+      150,
+      400
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "dy": [
+       -8,
+       5
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 9
+     }
+    },
+    "baby-snout": {
+     "what": "The short, blunt cone of a snout. sx stretches it out to sniff, deg moves it up and down.",
+     "at": [
+      116,
+      372
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "deg": [
+       -7,
+       8
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "The pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      112,
+      330
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-leg-far-1": {
+     "what": "The front leg at the left, pulled in under the head. deg>0 swings it out to the left and up. It's what it holds up when it needs you.",
+     "at": [
+      84,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-leg-far-1-foot": {
+     "what": "Its foot. deg waves it.",
+     "at": [
+      82,
+      418
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     }
+    },
+    "baby-leg-near-1": {
+     "what": "The second front foot under the head. deg taps it.",
+     "at": [
+      158,
+      440
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "baby-leg-near-2": {
+     "what": "A foot under the body. deg taps it.",
+     "at": [
+      222,
+      438
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh under the snout, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "wide-awake": {
+     "what": "the shut eye opens too, so both eyes are open. Normally only one eye peeks",
+     "show": [
+      "baby-eye-far-wide"
+     ],
+     "hide": [
+      "baby-eye-far-tight"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-far-1": {
+     "deg": 128,
+     "dx": -34,
+     "dy": -62,
+     "sx": 1.2,
+     "sy": 1.15
+    },
+    "baby-leg-far-1-foot": {
+     "deg": -40
+    },
+    "baby-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It lies there like a dry barrel and breathes. The one open eye looks around, the snout sniffs, and once the green patch fluffs up.",
+    "needs-you": "wide-awake is on all the time: both eyes are open now and look at the human. The front leg stays up high, the foot waves a little.",
+    "celebrating": "wide-awake is on from the start. During the jump, from 0.5 to 1.3 seconds, eyes-glad and mouth-open are both on: a little hop, the barrel stretches, the patch fluffs up, and it plops down.",
+    "sleeping": "The snout sinks to the ground. It breathes deeply, the patch swells a bit later, a foot twitches.",
+    "stuck": "wide-awake is on all the time: both eyes stay OPEN and dazed. eyes-closed stays 0, except for one short blink of 0.13 seconds. The barrel has tipped over, the little legs stick out, one foot kicks now and then.",
+    "talking": "The snout goes up and down while it talks, the open eye looks at the human."
+   },
+   "fallen": {
+    "turn": -168,
+    "pose": {
+     "baby-hip": {
+      "deg": -2
+     },
+     "baby-head": {
+      "deg": -8
+     },
+     "baby-leg-far-1": {
+      "deg": 38,
+      "dy": 34
+     },
+     "baby-leg-near-1": {
+      "deg": -14,
+      "dy": 8
+     },
+     "baby-leg-near-2": {
+      "deg": 16,
+      "dy": 10
+     },
+     "baby-patch": {
+      "sy": 0.8
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on eight short, thick legs, four on each side, body to the left, the head raised and the snout up. A long back of four round moss cushions, one for each pair of legs.",
+   "box": [
+    190,
+    -20,
+    600,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches over the feet, deg<0 leans forward (left).",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      545,
+      390
+     ],
+     "range": {
+      "dy": [
+       -4,
+       24
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 66
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: all four cushions together.",
+     "at": [
+      545,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-pad-1": {
+     "what": "The first, right behind the head moss cushion. It's springy: sy down to 0.93 presses it in, up to 1.06 it springs back. In a wave from one to the next, it looks like walking.",
+     "at": [
+      415,
+      365
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "grown-pad-2": {
+     "what": "The second moss cushion. It's springy: sy down to 0.93 presses it in, up to 1.06 it springs back. In a wave from one to the next, it looks like walking.",
+     "at": [
+      492,
+      365
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "grown-pad-3": {
+     "what": "The third and biggest moss cushion. It's springy: sy down to 0.93 presses it in, up to 1.06 it springs back. In a wave from one to the next, it looks like walking.",
+     "at": [
+      590,
+      365
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "grown-pad-4": {
+     "what": "The last, at the rear moss cushion. It's springy: sy down to 0.93 presses it in, up to 1.06 it springs back. In a wave from one to the next, it looks like walking.",
+     "at": [
+      682,
+      365
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with its snout. deg>0 lifts the snout, deg<0 lowers it.",
+     "at": [
+      455,
+      215
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -17,
+      "dy": 74,
+      "dx": -8
+     }
+    },
+    "grown-snout": {
+     "what": "The short, blunt cone of a snout. sx stretches it out to sniff, deg moves it.",
+     "at": [
+      395,
+      175
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.14
+      ],
+      "deg": [
+       -7,
+       8
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 back at the viewer, dy<0 up.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      415,
+      125
+     ],
+     "range": {
+      "dx": [
+       -3,
+       6
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The relaxed upper lids. dy<0 opens the eyes wide, dy>0 is drowsy.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      415,
+      125
+     ],
+     "range": {
+      "dy": [
+       -9,
+       8
+      ]
+     }
+    },
+    "grown-spore-1": {
+     "what": "The longer orange spore cap on its back. deg sways it.",
+     "at": [
+      585,
+      165
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-spore-2": {
+     "what": "The shorter spore cap. deg sways it, a bit later.",
+     "at": [
+      606,
+      170
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-leg-near-1": {
+     "what": "Leg 1 from the front, near side: short and thick. deg>0 swings it to the left, deg<0 to the right. dy<0 lifts the foot. It's what it holds up when it needs you.",
+     "at": [
+      398,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-leg-near-2": {
+     "what": "Leg 2 from the front, near side: short and thick. deg>0 swings it to the left, deg<0 to the right. dy<0 lifts the foot.",
+     "at": [
+      488,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-leg-near-3": {
+     "what": "Leg 3 from the front, near side: short and thick. deg>0 swings it to the left, deg<0 to the right. dy<0 lifts the foot.",
+     "at": [
+      588,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-leg-near-4": {
+     "what": "Leg 4 from the front, near side: short and thick. deg>0 swings it to the left, deg<0 to the right. dy<0 lifts the foot.",
+     "at": [
+      690,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-leg-near-1-foot": {
+     "what": "The bare foot of the first near leg. deg waves it.",
+     "at": [
+      376,
+      418
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "grown-leg-far-1": {
+     "what": "Leg 1 from the front, far side: short and thick. deg>0 swings it to the left, deg<0 to the right. dy<0 lifts the foot.",
+     "at": [
+      404,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-leg-far-2": {
+     "what": "Leg 2 from the front, far side: short and thick. deg>0 swings it to the left, deg<0 to the right. dy<0 lifts the foot.",
+     "at": [
+      500,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-leg-far-3": {
+     "what": "Leg 3 from the front, far side: short and thick. deg>0 swings it to the left, deg<0 to the right. dy<0 lifts the foot.",
+     "at": [
+      590,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-leg-far-4": {
+     "what": "Leg 4 from the front, far side: short and thick. deg>0 swings it to the left, deg<0 to the right. dy<0 lifts the foot.",
+     "at": [
+      690,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh under the snout, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-near-1": {
+     "deg": 118,
+     "dx": -60,
+     "dy": -66,
+     "sx": 1.15,
+     "sy": 1.15
+    },
+    "grown-leg-near-1-foot": {
+     "deg": -36
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, looks around with relaxed lids, sniffs once with its snout, and the spore caps sway.",
+    "working": "It pads along on the spot, busily, with big steps: each leg swings from deg 12 to deg -12 and lifts to dy -14, one after another, like a wave from the back to the front, the cushions spring up and down from sy 0.93 to 1.06 in the same wave, and the snout sniffs ahead.",
+    "needs-you": "The front leg stays up high next to its snout, the foot waves a little. It looks at the human, calm, mouth closed.",
+    "celebrating": "It squashes down like a cushion, then hops with all eight feet, eyes-glad and mouth-open. The spore caps swing, it lands soft and wobbles.",
+    "sleeping": "It has sunk down over its feet, the snout lies on the ground. The cushions swell and sink one after another, and the spore caps nod.",
+    "stuck": "Its eyes stay OPEN and dazed, lids up. eyes-closed stays 0, except for one short blink of 0.13 seconds. It lies on its back, and its eight legs stick up. Now and then one or two of them kick, and the snout droops.",
+    "talking": "The head nods, the snout goes up and down, and the front leg makes a small gesture."
+   },
+   "fallen": {
+    "turn": 171,
+    "pose": {
+     "grown-body": {
+      "sy": 0.94,
+      "sx": 1.02
+     },
+     "grown-head": {
+      "deg": -30,
+      "dy": 22
+     },
+     "grown-lids": {
+      "dy": -9
+     },
+     "grown-leg-near-1": {
+      "deg": 34
+     },
+     "grown-leg-near-2": {
+      "deg": -16
+     },
+     "grown-leg-near-3": {
+      "deg": 22
+     },
+     "grown-leg-near-4": {
+      "deg": -52
+     },
+     "grown-leg-far-1": {
+      "deg": 2
+     },
+     "grown-leg-far-2": {
+      "deg": 14
+     },
+     "grown-leg-far-3": {
+      "deg": -22
+     },
+     "grown-leg-far-4": {
+      "deg": -14
+     },
+     "grown-spore-1": {
+      "deg": -95
+     },
+     "grown-spore-2": {
+      "deg": 70
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Sits on the ground like a bear, as big as a mountain, turned to the left. Its hands rest on its bare, round belly, two on the near side and one on the far side. Its feet point at the viewer. Behind the small head, the back rises in deep moss.",
+   "box": [
+    590,
+    -50,
+    630,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole mountain, fixed at the ground. dy<0 jumps, which is hard for it. sy squashes and stretches.",
+     "at": [
+      955,
+      446
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything together. deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      955,
+      446
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the whole body with belly, back and arms, fixed at the ground.",
+     "at": [
+      955,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.965,
+      "sx": 1.015
+     }
+    },
+    "last-pad-1": {
+     "what": "The big top cushion, its shoulders. Springy moss: sy 0.95 presses it in, 1.05 springs back.",
+     "at": [
+      930,
+      250
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "last-pad-2": {
+     "what": "The second cushion of its back. Springy moss: sy 0.95 presses it in, 1.05 springs back.",
+     "at": [
+      1040,
+      290
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "last-pad-3": {
+     "what": "The third cushion of its back. Springy moss: sy 0.95 presses it in, 1.05 springs back.",
+     "at": [
+      1070,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "last-pad-4": {
+     "what": "The lowest cushion, its rump. Springy moss: sy 0.95 presses it in, 1.05 springs back.",
+     "at": [
+      1090,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with its snout. deg>0 lifts the snout, deg<0 lowers it. dy>0 sinks.",
+     "at": [
+      868,
+      196
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 42,
+      "dx": 4
+     }
+    },
+    "last-snout": {
+     "what": "The short, blunt cone of a snout. sx stretches it out to sniff, deg moves it.",
+     "at": [
+      804,
+      165
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "deg": [
+       -6,
+       7
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 at the viewer, dy<0 up.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      806,
+      122
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The relaxed upper lids. dy<0 opens the eyes wide, dy>0 is drowsy.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      806,
+      122
+     ],
+     "range": {
+      "dy": [
+       -9,
+       6
+      ]
+     }
+    },
+    "last-spore-1": {
+     "what": "The biggest orange spore cap on top. deg sways it.",
+     "at": [
+      935,
+      62
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-spore-2": {
+     "what": "The spore cap next to it. deg sways it, a bit later.",
+     "at": [
+      972,
+      68
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-spore-3": {
+     "what": "The spore cap on its back. deg sways it.",
+     "at": [
+      1086,
+      150
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-arm-far-1": {
+     "what": "The far arm, its hand on the belly. deg>0 swings it out to the left and up. It's what it holds up when it needs you.",
+     "at": [
+      806,
+      232
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ]
+     }
+    },
+    "last-arm-far-1-hand": {
+     "what": "Its hand. deg waves it, or pats the belly.",
+     "at": [
+      760,
+      292
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "last-arm-near-1": {
+     "what": "The upper near arm, its hand on the belly. deg>0 lifts it to the left.",
+     "at": [
+      980,
+      195
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ]
+     }
+    },
+    "last-arm-near-1-hand": {
+     "what": "Its hand. deg pats the belly.",
+     "at": [
+      908,
+      290
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-arm-near-2": {
+     "what": "The lower near arm, its hand on the belly. deg>0 lifts it to the left.",
+     "at": [
+      1058,
+      258
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ]
+     }
+    },
+    "last-arm-near-2-hand": {
+     "what": "Its hand. deg pats the belly, or taps on the foot.",
+     "at": [
+      958,
+      350
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg, stretched out on the ground.",
+     "at": [
+      1080,
+      400
+     ],
+     "range": {
+      "deg": [
+       -1,
+       3
+      ]
+     }
+    },
+    "last-leg-near-hand": {
+     "what": "The big near foot with its sole to the viewer. deg wiggles it.",
+     "at": [
+      925,
+      440
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg, stretched out on the ground behind the belly.",
+     "at": [
+      850,
+      420
+     ],
+     "range": {
+      "deg": [
+       -1,
+       2
+      ]
+     }
+    },
+    "last-leg-far-hand": {
+     "what": "The far foot. deg wiggles it.",
+     "at": [
+      770,
+      440
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh under the snout, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far-1": {
+     "deg": 138,
+     "dx": -76,
+     "dy": -52,
+     "sx": 1.05,
+     "sy": 1.4
+    },
+    "last-arm-far-1-hand": {
+     "deg": 22
+    },
+    "last-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly like a mountain, blinks slowly, one hand pats its belly twice, and the spore caps sway.",
+    "working": "It works without getting up: the two near hands drum on its belly in turn, quickly and over their whole range, with their arms, the feet wiggle to the same beat over their whole range, the head nods along, all bounces a little, the snout sniffs, and the pupils follow something from left to right.",
+    "needs-you": "The far arm stays up high next to its head, the hand waves a little. The face stays calm, lids up a little, looks at the human, mouth closed.",
+    "celebrating": "It squashes down, then the whole mountain hops once with eyes-glad and mouth-open, arms up a bit. It lands heavily, and all cushions wobble until they're still.",
+    "sleeping": "It sleeps sitting up, the snout on its chest. The back and the belly swell and sink slowly, the hands go along, a foot twitches.",
+    "stuck": "Its eyes stay OPEN and dazed, lids up. eyes-closed stays 0, except for one short blink of 0.13 seconds. It has toppled over, its arms and legs are flung out, a foot kicks, and the spore caps hang.",
+    "talking": "The head nods calmly, the snout goes up and down, and one hand makes a small gesture on the belly."
+   },
+   "fallen": {
+    "turn": 100,
+    "pose": {
+     "last-body": {
+      "sx": 0.95,
+      "sy": 1.02
+     },
+     "last-hip": {
+      "deg": 1.5
+     },
+     "last-head": {
+      "deg": 34
+     },
+     "last-lids": {
+      "dy": -9
+     },
+     "last-arm-far-1": {
+      "deg": 60,
+      "dx": -10
+     },
+     "last-arm-near-1": {
+      "deg": 30
+     },
+     "last-arm-near-1-hand": {
+      "deg": 20
+     },
+     "last-arm-near-2": {
+      "deg": 14
+     },
+     "last-leg-near": {
+      "deg": 8
+     },
+     "last-leg-near-hand": {
+      "deg": -14
+     },
+     "last-leg-far": {
+      "deg": 14
+     },
+     "last-leg-far-hand": {
+      "deg": 16
+     },
+     "last-spore-1": {
+      "deg": -75
+     },
+     "last-spore-2": {
+      "deg": 60
+     },
+     "last-spore-3": {
+      "deg": -85
+     }
+    }
+   }
+  }
+ }
+}

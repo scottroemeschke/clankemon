@@ -1,0 +1,1276 @@
+{
+ "about": "A sugar glider made like a jelly bean: a glossy, plum-colored body, soft and springy inside. Honey glows in its tail and in the stripe on its forehead. The loose skin between arms and legs is a corduroy sack that it fills with jelly beans. It is full of beans in every sense: quick, excited, always about to jump. The beans rattle a moment after every move.",
+ "forms": {
+  "baby": {
+   "about": "A single glossy jelly bean that stands on two small feet, both arms spread, ready for its very first jump. The loose skin between its arms and feet is still an empty little fold of corduroy. Its tail lies behind it on the right and points up.",
+   "box": [
+    -20,
+    110,
+    400,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches it like a soft sweet.",
+     "at": [
+      165,
+      447
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. deg wobbles it like a bean that stands on its end: deg<0 to the left, deg>0 to the right.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-arms-hold",
+      "baby-flaps-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "The bean with its face and ears, for breathing. sy<1 with sx>1 squashes it.",
+     "at": [
+      165,
+      447
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.08,
+      "sy": 0.84
+     },
+     "ids": [
+      "baby-bean"
+     ]
+    },
+    "baby-arms-sink": {
+     "follows": {
+      "joint": "baby-body",
+      "dy": {
+       "sy": -60
+      }
+     },
+     "at": [
+      165,
+      390
+     ]
+    },
+    "baby-tail-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 1
+     },
+     "at": [
+      212,
+      424
+     ]
+    },
+    "baby-arm-far": {
+     "what": "The left arm, spread out. deg>0 lifts it, deg<0 lowers it. Quick small turns flap.",
+     "at": [
+      122,
+      398
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -40,
+      "dx": 14
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm, spread out. deg<0 lifts it, deg>0 lowers it. Quick small turns flap.",
+     "at": [
+      214,
+      374
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 44,
+      "dx": -14
+     }
+    },
+    "baby-flap-far": {
+     "follows": {
+      "joint": "baby-arm-far",
+      "deg": 0.28
+     },
+     "at": [
+      104,
+      444
+     ],
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-flap-near": {
+     "follows": {
+      "joint": "baby-arm-near",
+      "deg": 0.28
+     },
+     "at": [
+      232,
+      444
+     ],
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-skin-far": {
+     "what": "The empty fold of corduroy at the left. sx>1 billows it a little.",
+     "at": [
+      126,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.45
+     }
+    },
+    "baby-skin-near": {
+     "what": "The empty fold of corduroy at the right. sx>1 billows it a little.",
+     "at": [
+      214,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.45
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it hang out to the side, deg>0 lifts it. It flicks.",
+     "at": [
+      92,
+      274
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 lets it hang out to the side, deg<0 lifts it. It flicks.",
+     "at": [
+      212,
+      276
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with honey glowing inside, at its root. It wags with small quick turns.",
+     "at": [
+      212,
+      424
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-tail-mid": {
+     "what": "The middle of the tail. It follows a moment later.",
+     "at": [
+      300,
+      422
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      112,
+      313
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 is surprised and excited.",
+     "at": [
+      118,
+      276
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upwards. On during the whole jump when it celebrates, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -28,
+     "dx": 20,
+     "dy": -36
+    }
+   },
+   "ideas": {
+    "idle": "It can hardly stand still: it wobbles on its end like a bean, flaps both arms twice as if it would take off, looks down, and stays. One ear flicks. The tip of its tail wags.",
+    "needs-you": "The right arm is up high beside its ear and waves. The other one stays down. It looks at you with big eyes, brows up.",
+    "celebrating": "It squashes down and hops up with both arms up, laughing eyes and a big laugh, then two smaller hops. The tail wags.",
+    "sleeping": "The bean has sunk down, arms hanging, ears hanging out, eyes shut, tail on the floor. It breathes slowly, and once an arm twitches: it flies in its dream.",
+    "stuck": "It has tipped over like a bean. Its eyes stay OPEN and dazed, the arms lie spread out. A foot twitches once.",
+    "talking": "The mouth opens and shuts a few times, the head end bobs, the arms flap a little."
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "baby-arm-near": {
+      "deg": -46,
+      "dx": -24
+     },
+     "baby-skin-near": {
+      "sx": 0.15
+     },
+     "baby-tail": {
+      "deg": -60,
+      "dx": -30
+     },
+     "baby-tail-mid": {
+      "deg": 50
+     },
+     "baby-arm-far": {
+      "deg": -34
+     },
+     "baby-ear-near": {
+      "deg": -50,
+      "dx": -14,
+      "dy": 8
+     },
+     "baby-ear-far": {
+      "deg": -30
+     },
+     "baby-foot-far": {
+      "deg": -14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits upright on its haunches, facing you. Between each wrist and ankle hangs a corduroy sack full of jelly beans, and with spread arms it holds both open. It is bursting with energy. The long tail stands up behind it on the right.",
+   "box": [
+    285,
+    -20,
+    540,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      447
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet. deg<0 leans to the left, deg>0 to the right. Quick small turns are a wiggle.",
+     "at": [
+      530,
+      447
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-arms-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "The body with both sacks, for breathing. sy<1 with sx>1 lets it sink down. Head and arms go with it.",
+     "at": [
+      530,
+      449
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.84
+     }
+    },
+    "grown-head-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -190
+      }
+     },
+     "at": [
+      525,
+      250
+     ]
+    },
+    "grown-arms-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -165
+      }
+     },
+     "at": [
+      525,
+      280
+     ]
+    },
+    "grown-tail-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      610,
+      420
+     ]
+    },
+    "grown-sack-far": {
+     "what": "The left sack, fixed on the floor. It wobbles after every move.",
+     "at": [
+      455,
+      449
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "grown-sack-near": {
+     "what": "The right sack, fuller than the other one. It wobbles after every move.",
+     "at": [
+      588,
+      449
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "grown-beans-far": {
+     "what": "The jelly beans in the left sack. dy<0 makes them hop up. Quick turns rattle them.",
+     "at": [
+      412,
+      330
+     ],
+     "range": {
+      "dy": [
+       -12,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-beans-near": {
+     "what": "The jelly beans in the right sack. dy<0 makes them hop up, a moment after the others.",
+     "at": [
+      650,
+      330
+     ],
+     "range": {
+      "dy": [
+       -12,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears. deg<0 tips it to the left, deg>0 to the right. dy>0 sinks it onto the chest.",
+     "at": [
+      525,
+      252
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": -7
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 lets it hang out to the side, deg>0 lifts it. It flicks.",
+     "at": [
+      428,
+      140
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 lets it hang out to the side, deg<0 lifts it. It flicks.",
+     "at": [
+      578,
+      142
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm, holding its sack open. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      470,
+      280
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 4
+     }
+    },
+    "grown-hand-far": {
+     "what": "The left hand at the wrist. It wiggles its fingers.",
+     "at": [
+      382,
+      250
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm, holding its sack open. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      582,
+      282
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 18,
+      "dy": 4
+     }
+    },
+    "grown-hand-near": {
+     "what": "The right hand at the wrist. It wiggles its fingers.",
+     "at": [
+      692,
+      240
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left foot. deg>0 lifts the toes: it taps, fast.",
+     "at": [
+      498,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot. deg>0 lifts the toes: it taps, fast.",
+     "at": [
+      626,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with honey glowing inside, at its root. It wags with small quick turns.",
+     "at": [
+      610,
+      420
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-tail-mid": {
+     "what": "The middle of the tail. It follows a moment later.",
+     "at": [
+      757,
+      400
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The tip of the tail. It whips a little, last of all.",
+     "at": [
+      755,
+      262
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      479,
+      187
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised and excited.",
+     "at": [
+      484,
+      146
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upwards. On during the whole jump when it celebrates, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -38,
+     "dx": 12,
+     "dy": -16
+    },
+    "grown-hand-near": {
+     "deg": -8
+    },
+    "grown-head": {
+     "deg": -5
+    }
+   },
+   "ideas": {
+    "idle": "It is full of beans: one foot taps fast, then a wiggle goes through its hips, and the beans in both sacks hop and rattle a moment later. The tail wags in short bursts. In between it holds still, wide-eyed, and looks at you.",
+    "working": "It sorts with zeal: it shakes the left sack, then the right one, looks into each, and the beans hop. The feet tap along, the tail beats time.",
+    "needs-you": "The right arm is up high beside its head, the hand waves. The left one stays on its sack. It looks at you, brows up.",
+    "celebrating": "A deep squash, then a big jump with both arms up, laughing eyes and a big laugh. All beans hop out a bit and fall back. Then a second, smaller jump.",
+    "sleeping": "It has sunk down between its two sacks like between two cushions, the head on its chest, ears hanging, arms on the sacks, eyes shut. It breathes slowly. One foot twitches.",
+    "stuck": "It lies there with its arms flung out. Its eyes stay OPEN and dazed. The sacks lie flat. One ear twitches.",
+    "talking": "The mouth opens and shuts a few times, the head bobs, the free hand wiggles."
+   },
+   "fallen": {
+    "turn": 95,
+    "pose": {
+     "grown-all": {
+      "sx": 0.86
+     },
+     "grown-sack-near": {
+      "sx": 0.55
+     },
+     "grown-sack-far": {
+      "sx": 0.7
+     },
+     "grown-arm-near": {
+      "deg": -50,
+      "dx": -30
+     },
+     "grown-arm-far": {
+      "deg": -34
+     },
+     "grown-ear-near": {
+      "deg": -20,
+      "dx": -10
+     },
+     "grown-ear-far": {
+      "deg": -28
+     },
+     "grown-head": {
+      "deg": 6
+     },
+     "grown-tail": {
+      "deg": -72,
+      "dx": -70
+     },
+     "grown-tail-mid": {
+      "deg": 60
+     },
+     "grown-foot-far": {
+      "deg": -16
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant on all fours in a play bow: chest and elbows on the floor at the left, rump high up at the right, tail up. A huge corduroy sack full of jelly beans hangs at its flank and rests on the floor. Very heavy, but it wants to play. The head is low, in front, facing you.",
+   "box": [
+    590,
+    -60,
+    630,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      449
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The body with the rump, around the hind foot. Quick small turns are the wiggle before it pounces: deg<0 pushes forward, deg>0 back.",
+     "at": [
+      1090,
+      447
+     ],
+     "range": {
+      "deg": [
+       -1.6,
+       2
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-tail-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The body with sack and hind leg, for breathing. sy<1 lowers the high rump to the floor.",
+     "at": [
+      980,
+      450
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.68
+     }
+    },
+    "last-tail-sink": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -318
+      }
+     },
+     "at": [
+      1095,
+      130
+     ]
+    },
+    "last-sack": {
+     "what": "The huge sack at its flank, fixed on the floor. It wobbles heavily after every move.",
+     "at": [
+      955,
+      450
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     }
+    },
+    "last-beans": {
+     "what": "The heap of giant jelly beans in the sack. dy<0 makes them hop up. Quick turns rattle them.",
+     "at": [
+      970,
+      290
+     ],
+     "range": {
+      "dy": [
+       -14,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big head with ears and stuffed cheeks. dy>0 lays the chin onto its hands, deg tips it.",
+     "at": [
+      800,
+      350
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 44,
+      "deg": -3
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lets it hang out to the side, deg>0 lifts it. It flicks.",
+     "at": [
+      722,
+      206
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 lets it hang out to the side, deg<0 lifts it. It flicks.",
+     "at": [
+      852,
+      206
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm, stretched out on the floor. deg>0 lifts the hand.",
+     "at": [
+      850,
+      335
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The left hand. It pats the floor.",
+     "at": [
+      718,
+      428
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm, elbow and forearm on the floor. dx<0 slides it forward, deg>0 lifts it.",
+     "at": [
+      866,
+      320
+     ],
+     "range": {
+      "deg": [
+       0,
+       7
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "The right hand. deg>0 lifts it: it pats the floor.",
+     "at": [
+      786,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       18
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The hind foot. deg>0 lifts the toes: it taps.",
+     "at": [
+      1140,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       7
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail with honey glowing inside, at its root. It wags with small quick turns.",
+     "at": [
+      1095,
+      135
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-tail-mid": {
+     "what": "The middle of the tail. It follows a moment later.",
+     "at": [
+      1160,
+      66
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      750,
+      280
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 is surprised and excited.",
+     "at": [
+      754,
+      240
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upwards. On during the whole jump when it celebrates, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 66,
+     "dx": -66,
+     "dy": -62
+    },
+    "last-hand-far": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It holds still and stares, as if at a toy. Then the wiggle before the pounce: the rump sways fast three times, the beans rattle, the tail wags. It does not pounce, it is much too heavy. It breathes out and smiles.",
+    "working": "It pats the floor with one hand, then with the other, like a drum, and the beans hop along. The tail beats time, the eyes follow the hands.",
+    "needs-you": "The left arm is up high beside its head and waves. The rest lies calmly on the floor. It looks at you.",
+    "celebrating": "The rump sinks, then a heavy hop with a big laugh and laughing eyes. The beans fly up a bit and fall back, the sack wobbles for a while, the tail wags wildly.",
+    "sleeping": "The rump has sunk to the floor, the chin lies on its hands, ears and tail hang, eyes shut. The whole mountain breathes slowly.",
+    "stuck": "It has rolled over. Its eyes stay OPEN and dazed. The tail lies on the floor, one hand twitches.",
+    "talking": "The mouth opens and shuts a few times, the head bobs, one hand pats the floor."
+   },
+   "fallen": {
+    "turn": -150,
+    "pose": {
+     "last-head": {
+      "deg": 16,
+      "dy": 92,
+      "dx": 36
+     },
+     "last-tail": {
+      "deg": 40
+     },
+     "last-arm-far": {
+      "deg": -30
+     },
+     "last-arm-near": {
+      "deg": -14
+     },
+     "last-body": {
+      "sy": 0.9
+     },
+     "last-ear-far": {
+      "deg": -64,
+      "dx": 10,
+      "dy": 14
+     },
+     "last-hand-near": {
+      "deg": 20
+     },
+     "last-foot-near": {
+      "deg": 14
+     },
+     "last-ear-near": {
+      "deg": 6
+     }
+    }
+   }
+  }
+ }
+}

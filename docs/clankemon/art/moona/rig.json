@@ -1,0 +1,954 @@
+{
+ "about": "A half-asleep lemur with the wide head of a hammerhead shark, slim and light, in thick orange fur. Its hands, its feet and the end of its tail are soft, see-through sleep mist. It moves slowly and without weight, like in a dream, and the mist always follows a moment later.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground with its feet out. Its left arm is stretched out to the left, and the hand is only mist, which it looks at in surprise with big eyes. The right paw is normal and lies on its belly.",
+   "box": [
+    -50,
+    130,
+    430,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at its bottom. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      165,
+      447
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body. For breathing.",
+     "at": [
+      165,
+      447
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.98
+     }
+    },
+    "baby-head-hold": {
+     "what": "The head with its ears. deg<0 tilts it to the left, to its misty hand. deg>0 to the right. dy>0 sinks onto the chest.",
+     "at": [
+      160,
+      392
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 20
+     }
+    },
+    "baby-ear-left": {
+     "what": "The left ear. deg<0 drops outward (left), deg>0 pricks up.",
+     "at": [
+      115,
+      294
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "baby-ear-right": {
+     "what": "The right ear. deg>0 drops outward (right), deg<0 pricks up.",
+     "at": [
+      195,
+      294
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils. Normally they look at the misty hand (left and down). dx>0 and dy<0 looks at the human.",
+     "at": [
+      158,
+      330
+     ],
+     "range": {
+      "dx": [
+       -2,
+       8
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     },
+     "ids": [
+      "baby-pupil-left",
+      "baby-pupil-right"
+     ]
+    },
+    "baby-arm-left-hold": {
+     "what": "The left arm with the hand of mist. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      134,
+      408
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "baby-mist": {
+     "what": "The outer layer of mist around the hand. It drifts after the hand, soft and slow.",
+     "at": [
+      90,
+      408
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.88,
+       1.18
+      ],
+      "sy": [
+       0.9,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sx": 1.1
+     }
+    },
+    "baby-arm-right-hold": {
+     "what": "The right arm on its belly, with a normal paw. deg>0 lifts the paw to the chin.",
+     "at": [
+      200,
+      402
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "baby-tail-hold": {
+     "what": "The ringed tail that ends in mist. deg>0 swings away to the right, deg<0 to the body.",
+     "at": [
+      212,
+      428
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "baby-tail-mist": {
+     "what": "The outer layer of mist around the end of the tail. It drifts.",
+     "at": [
+      266,
+      398
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.94,
+       1.1
+      ],
+      "sy": [
+       0.92,
+       1.12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "baby-look goes from the hand to the human and back, baby-mist and baby-tail-mist drift slowly.",
+    "needs-you": "baby-arm-left-hold lifts the misty hand to show it, baby-look goes to the human, baby-head-hold tilts, and both ears prick up.",
+    "celebrating": "baby-all hops, baby-arm-left-hold waves, baby-mist billows far behind it, and mouth-open laughs.",
+    "sleeping": "baby-head-hold sinks onto the chest, the ears drop, and baby-mist breathes slowly."
+   },
+   "raise": {
+    "baby-arm-left-hold": {
+     "deg": 50,
+     "dx": -35,
+     "dy": -10,
+     "sx": 1.25,
+     "sy": 1.25
+    }
+   }
+  },
+  "grown": {
+   "about": "Floats in the air without weight, turned to the left, with sleepy, half-closed eyes. The left arm reaches forward to the left, the right arm is raised behind it on the right. The legs hang down, the ringed tail trails to the right. Both hands are empty and end in drifting mist.",
+   "box": [
+    190,
+    -30,
+    660,
+    560
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, floating without weight. dy<0 rises, dy>0 sinks, deg tips it.",
+     "at": [
+      515,
+      280
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -24,
+       10
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "deg": -3
+     }
+    },
+    "grown-body": {
+     "what": "The body. For breathing.",
+     "at": [
+      530,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.02
+     }
+    },
+    "grown-head-hold": {
+     "what": "The head with its ears. deg<0 lowers its left side, deg>0 lifts it. dy>0 nods off.",
+     "at": [
+      472,
+      232
+     ],
+     "range": {
+      "deg": [
+       -11,
+       9
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 17
+     }
+    },
+    "grown-ear-left": {
+     "what": "The left ear. deg<0 drops outward (left), deg>0 pricks up.",
+     "at": [
+      400,
+      148
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-ear-right": {
+     "what": "The right ear. deg>0 drops outward (right), deg<0 pricks up.",
+     "at": [
+      464,
+      142
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils, under heavy lids: dx<0 looks left, dy>0 looks down.",
+     "at": [
+      430,
+      170
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -1,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-left",
+      "grown-pupil-right"
+     ]
+    },
+    "grown-arm-left-hold": {
+     "what": "The long left arm, stretched to the left. deg>0 lifts the misty hand, deg<0 lowers it.",
+     "at": [
+      506,
+      272
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-mist-left": {
+     "what": "The outer mist of the left hand. It drifts after the hand, soft and slow.",
+     "at": [
+      400,
+      298
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.88,
+       1.15
+      ],
+      "sy": [
+       0.9,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sx": 1.08
+     }
+    },
+    "grown-arm-right-hold": {
+     "what": "The long right arm behind the body, raised to the right. deg<0 lifts it higher, deg>0 lowers it.",
+     "at": [
+      550,
+      262
+     ],
+     "range": {
+      "deg": [
+       -14,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 54
+     }
+    },
+    "grown-mist-right": {
+     "what": "The outer mist of the right hand. It drifts after the hand.",
+     "at": [
+      634,
+      232
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.9,
+       1.12
+      ],
+      "sy": [
+       0.88,
+       1.15
+      ]
+     }
+    },
+    "grown-leg-left": {
+     "what": "The left leg, hanging. deg>0 pulls the knee up to the left.",
+     "at": [
+      545,
+      325
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-shin-left": {
+     "what": "The left shin with its misty foot. deg>0 swings it to the left.",
+     "at": [
+      492,
+      366
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-leg-right": {
+     "what": "The right leg behind it. deg<0 swings it to the right and up.",
+     "at": [
+      572,
+      335
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-shin-right": {
+     "what": "The right shin with its misty foot. deg<0 swings it to the right and up.",
+     "at": [
+      616,
+      370
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-tail-hold": {
+     "what": "The ringed tail that ends in mist. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      556,
+      332
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-tail-mist": {
+     "what": "The outer mist at the end of the tail. It drifts.",
+     "at": [
+      690,
+      350
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.94,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.15
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide yawn, or a happy open mouth",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "grown-all floats slowly up and down, grown-head-hold nods off a little and comes up again, and all the mist drifts.",
+    "working": "It sleep-swims: grown-arm-left-hold and grown-arm-right-hold paddle by turns in big, soft strokes, grown-shin-left and grown-shin-right kick, and the mist follows each stroke.",
+    "needs-you": "grown-arm-left-hold reaches out and beckons with big, slow waves, grown-look and grown-head-hold turn to the human, and the ears prick up.",
+    "startled": "It wakes up: grown-all jerks up, both arms fly up, the ears shoot up, and the mist puffs out with sx and sy.",
+    "celebrating": "grown-all sinks first, then rises high and tips, both arms swing up, mouth-open laughs, and all the mist billows.",
+    "sleeping": "The head hangs, both arms hang down, and everything breathes slowly with the mist."
+   },
+   "raise": {
+    "grown-arm-left-hold": {
+     "deg": 76
+    }
+   }
+  },
+  "last": {
+   "about": "Stands tall and calm, seen from the front, with narrow, half-closed eyes. Head, chest and shoulders are solid fur. From the belly down, its body turns into wide veils of see-through mist that lie on the ground. Both arms hang to the sides and end in long mist.",
+   "box": [
+    590,
+    -60,
+    720,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, standing in its mist. dy<0 rises. sy squashes and stretches.",
+     "at": [
+      945,
+      455
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "last-upper": {
+     "what": "Everything solid: chest, head and both arms. dy>0 sinks into the mist, deg<0 leans to the left.",
+     "at": [
+      942,
+      440
+     ],
+     "range": {
+      "dy": [
+       -8,
+       18
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold",
+      "last-arm-left-hold",
+      "last-arm-right-hold"
+     ]
+    },
+    "last-robe-hold": {
+     "follows": {
+      "joint": "last-upper",
+      "deg": 1,
+      "sy": {
+       "dy": -0.0038
+      }
+     },
+     "at": [
+      942,
+      440
+     ]
+    },
+    "last-back-hold": {
+     "follows": {
+      "joint": "last-upper",
+      "deg": 0.6,
+      "sy": {
+       "dy": -0.0038
+      }
+     },
+     "at": [
+      942,
+      452
+     ]
+    },
+    "last-robe": {
+     "what": "The big furry body that turns into mist. For breathing.",
+     "at": [
+      942,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.99,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sx": 1.02
+     }
+    },
+    "last-body": {
+     "what": "The fluffy chest. For breathing.",
+     "at": [
+      942,
+      240
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.02
+     }
+    },
+    "last-back": {
+     "what": "The wide veils of mist behind it. They drift: dx to the side, sx spreads them.",
+     "at": [
+      945,
+      440
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "deg": [
+       -2,
+       2
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.96,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "last-head": {
+     "what": "The head with its ears. deg<0 lowers its left side, deg>0 lifts it. dy>0 lowers it onto the chest.",
+     "at": [
+      940,
+      165
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -7,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 22
+     }
+    },
+    "last-ear-left": {
+     "what": "The left ear. deg<0 drops outward (left), deg>0 pricks up.",
+     "at": [
+      906,
+      94
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-ear-right": {
+     "what": "The right ear. deg>0 drops outward (right), deg<0 pricks up.",
+     "at": [
+      974,
+      94
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-look": {
+     "what": "Both pupils: dx<0 looks left.",
+     "at": [
+      940,
+      118
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -1,
+       2
+      ]
+     },
+     "ids": [
+      "last-pupil-left",
+      "last-pupil-right"
+     ]
+    },
+    "last-arm-left": {
+     "what": "The left arm that ends in mist. deg>0 lifts it to the side, deg<0 lowers it.",
+     "at": [
+      868,
+      208
+     ],
+     "range": {
+      "deg": [
+       -7,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-mist-left": {
+     "what": "The outer mist of the left arm. It drifts after the arm.",
+     "at": [
+      780,
+      275
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.92,
+       1.1
+      ],
+      "sy": [
+       0.92,
+       1.12
+      ]
+     }
+    },
+    "last-arm-right": {
+     "what": "The right arm that ends in mist. deg<0 lifts it to the side, deg>0 lowers it.",
+     "at": [
+      1014,
+      208
+     ],
+     "range": {
+      "deg": [
+       -22,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "last-mist-right": {
+     "what": "The outer mist of the right arm. It drifts after the arm.",
+     "at": [
+      1106,
+      262
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.92,
+       1.1
+      ],
+      "sy": [
+       0.92,
+       1.12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a calm, deep yawn",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "last-back drifts slowly from side to side, last-robe and last-body breathe, and both misty arms sway a little.",
+    "working": "It directs its dream: last-arm-left and last-arm-right lift and sink by turns in big, slow strokes, last-mist-left and last-mist-right follow, and last-back flows along.",
+    "needs-you": "last-upper leans to the human, last-arm-left lifts wide in a slow invitation, and last-head tilts with the ears up.",
+    "startled": "last-upper jerks up, both arms lift, and last-back and the other mist puff out with sx and sy.",
+    "celebrating": "last-upper sinks into the mist, then last-all rises, both arms lift as far as they can, last-back spreads wide, and mouth-open.",
+    "sleeping": "last-upper sinks deep into its own mist, the head rests on the chest, and the veils rise and fall slowly."
+   },
+   "raise": {
+    "last-arm-left": {
+     "deg": 115
+    }
+   }
+  }
+ }
+}

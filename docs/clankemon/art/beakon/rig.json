@@ -1,0 +1,931 @@
+{
+ "about": "A puffin that's a lighthouse: stout, white and red, with a huge bill of ridged amber glass with a light in it. Dutiful and steady: it stands at its post in any weather and likes it there. It moves little, slowly and exactly.",
+ "forms": {
+  "baby": {
+   "about": "A round gray ball of down with a small dull bill, big head, two stubs of wings. It stands at attention, very straight, feet together, and looks a bit to the left.",
+   "box": [
+    10,
+    140,
+    320,
+    335
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. deg<0 leans left into the wind, deg>0 leans back. dy>0 sits down over the feet, dy<0 stands up straighter.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-wing-left-hold",
+      "baby-wing-right-hold"
+     ],
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body. Small.",
+     "ids": [
+      "baby-body"
+     ],
+     "at": [
+      170,
+      428
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with the bill. It looks left. deg>0 lifts the bill, deg<0 lowers it for a nod.",
+     "at": [
+      172,
+      356
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 22
+     }
+    },
+    "baby-pupils": {
+     "what": "The pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-eye-near-pupil",
+      "baby-eye-far-pupil"
+     ],
+     "at": [
+      172,
+      296
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "baby-wing-left": {
+     "what": "The left stub of a wing. deg>0 lifts it outwards.",
+     "at": [
+      128,
+      346
+     ],
+     "range": {
+      "deg": [
+       -6,
+       60
+      ]
+     }
+    },
+    "baby-wing-right": {
+     "what": "The right stub of a wing. deg<0 lifts it outwards.",
+     "at": [
+      212,
+      346
+     ],
+     "range": {
+      "deg": [
+       -60,
+       6
+      ]
+     }
+    },
+    "baby-leg-left": {
+     "what": "The left leg with its foot. It stays on the ground.",
+     "at": [
+      148,
+      426
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-foot-left": {
+     "what": "The left foot, flat on the ground. dy<0 lifts it a little for a tap or a small step.",
+     "at": [
+      146,
+      444
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "baby-leg-right": {
+     "what": "The right leg with its foot. It stays on the ground.",
+     "at": [
+      192,
+      426
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The right foot, flat on the ground. dy<0 lifts it a little for a tap or a small step.",
+     "at": [
+      194,
+      444
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-right": {
+     "deg": -108,
+     "dx": 22,
+     "dy": -22
+    },
+    "baby-head": {
+     "deg": -4
+    }
+   },
+   "ideas": {
+    "idle": "It stands perfectly straight at its post and looks out to sea: the pupils go slowly to the left, wait, and come back. It wobbles a little from standing so straight. Once it breathes in deep and straightens up a little, content. It blinks slowly.",
+    "working": "It practices: small quick steps on the spot, very straight, the stubs of its wings pressed down, the head turns left and back like a light.",
+    "needs-you": "It holds one wing straight up, high next to its head, and stands still with a calm, kind face. Only the wing waves a little. Bill shut.",
+    "celebrating": "It forgets its duty: it crouches, then jumps high with both wings thrown out and the bill up. mouth-open and eyes-glad during the whole jump. It lands, and stands at its post again.",
+    "sleeping": "It has sat down over its feet like a ball, the bill sunk in its down, eyes closed. It breathes slowly.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on its back like a ball that rolled over. One foot twitches."
+   }
+  },
+  "grown": {
+   "about": "Seen from the side, looking left. It stands upright on two flat orange feet, chest out, and holds its big glowing bill up into the wind. The near wing is folded at its side.",
+   "box": [
+    290,
+    0,
+    470,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet. deg<0 leans left into the wind, deg>0 leans back. dy>0 sits down over the feet, dy<0 stands up straighter.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-far-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      535,
+      425
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 19
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body. Small.",
+     "ids": [
+      "grown-body"
+     ],
+     "at": [
+      530,
+      424
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the bill. It looks left. deg>0 lifts the bill, deg<0 lowers it for a nod.",
+     "at": [
+      540,
+      226
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -30,
+      "dy": 22,
+      "dx": 4
+     }
+    },
+    "grown-pupils": {
+     "what": "The pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-eye-pupil"
+     ],
+     "at": [
+      540,
+      166
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The near wing, folded at its side. deg<0 lifts it outwards and up.",
+     "at": [
+      584,
+      264
+     ],
+     "range": {
+      "deg": [
+       -60,
+       4
+      ]
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, hidden behind the body. deg<0 lifts it, so that it comes out behind the back.",
+     "at": [
+      552,
+      270
+     ],
+     "range": {
+      "deg": [
+       -75,
+       0
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail at the right. deg<0 up.",
+     "at": [
+      606,
+      404
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg with its foot. It stays on the ground.",
+     "at": [
+      486,
+      408
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The far foot, flat on the ground. dy<0 lifts it a little for a tap or a small step.",
+     "at": [
+      486,
+      430
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg with its foot. It stays on the ground.",
+     "at": [
+      552,
+      408
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The near foot, flat on the ground. dy<0 lifts it a little for a tap or a small step.",
+     "at": [
+      552,
+      434
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "light-off": {
+     "what": "the light in the bill is out. While it sleeps",
+     "show": [
+      "grown-bill-dim"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -118,
+     "dx": 14,
+     "dy": -16
+    },
+    "grown-head": {
+     "deg": -4
+    }
+   },
+   "ideas": {
+    "idle": "It stands perfectly straight at its post and looks out to sea: the pupils go slowly to the left, wait, and come back. Once it breathes in deep and straightens up a little, content. It blinks slowly.",
+    "working": "It sends its light: the head turns the bill slowly up, stops, slowly down, stops, always in the same steady rhythm, and the body leans a little into the wind. The pupil leads. Between two rounds one foot taps.",
+    "needs-you": "It holds one wing straight up, high next to its head, and stands still with a calm, kind face. Only the wing waves a little. Bill shut.",
+    "celebrating": "It forgets its duty: it crouches, then jumps high with both wings thrown out and the bill up. mouth-open and eyes-glad during the whole jump. It lands, and stands at its post again.",
+    "sleeping": "It has sat down over its feet, the light is out, the bill lies on its chest, eyes closed. It breathes slowly.",
+    "stuck": "Its eye stays OPEN and dazed. It lies on its back, the bill up, and one foot twitches."
+   },
+   "asleep": [
+    "light-off"
+   ],
+   "fallen": {
+    "turn": 97,
+    "pose": {
+     "grown-head": {
+      "deg": 30
+     },
+     "grown-wing": {
+      "deg": 24
+     },
+     "grown-wing-far": {
+      "deg": 20
+     },
+     "grown-tail": {
+      "deg": 34
+     },
+     "grown-leg-near": {
+      "deg": 14
+     },
+     "grown-leg-far": {
+      "deg": -12
+     },
+     "grown-foot-near": {
+      "deg": 14
+     },
+     "grown-foot-far": {
+      "deg": -8
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A tower of a puffin, seen from the front, with its head turned left. Very broad and heavy, on two wide feet, a wing at each side. Two soft beams of light reach out from its bill to the left and right.",
+   "box": [
+    620,
+    -50,
+    640,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet. deg<0 leans left into the wind, deg>0 leans back. dy>0 sits down over the feet, dy<0 stands up straighter.",
+     "ids": [
+      "last-beams-hold",
+      "last-wing-left-hold",
+      "last-wing-right-hold",
+      "last-body-hold",
+      "last-ruff-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      428
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 17
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body. Small.",
+     "ids": [
+      "last-body",
+      "last-ruff"
+     ],
+     "at": [
+      940,
+      426
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the bill. It looks left. deg>0 lifts the bill, deg<0 lowers it for a nod.",
+     "at": [
+      938,
+      196
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 16
+     }
+    },
+    "last-pupils": {
+     "what": "The pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-eye-near-pupil",
+      "last-eye-far-pupil"
+     ],
+     "at": [
+      938,
+      136
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-wing-left": {
+     "what": "The left wing, at its side. deg>0 lifts it outwards and up.",
+     "at": [
+      838,
+      218
+     ],
+     "range": {
+      "deg": [
+       -5,
+       60
+      ]
+     }
+    },
+    "last-wing-right": {
+     "what": "The right wing, at its side. deg<0 lifts it outwards and up.",
+     "at": [
+      1042,
+      218
+     ],
+     "range": {
+      "deg": [
+       -60,
+       5
+      ]
+     }
+    },
+    "last-leg-left": {
+     "what": "The left leg with its foot. It stays on the ground.",
+     "at": [
+      858,
+      404
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot-left": {
+     "what": "The left foot, flat on the ground. dy<0 lifts it a little for a tap or a small step.",
+     "at": [
+      856,
+      440
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "last-leg-right": {
+     "what": "The right leg with its foot. It stays on the ground.",
+     "at": [
+      1020,
+      404
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot-right": {
+     "what": "The right foot, flat on the ground. dy<0 lifts it a little for a tap or a small step.",
+     "at": [
+      1026,
+      440
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "last-beams": {
+     "follows": {
+      "joint": "last-head",
+      "deg": 1,
+      "dy": 1,
+      "dx": 1
+     },
+     "at": [
+      938,
+      196
+     ]
+    },
+    "last-beam-left": {
+     "what": "The soft beam of light to the left. sx makes it long or short: when one gets short while the other gets long, the light seems to turn, as in a lighthouse. deg sweeps it up and down.",
+     "at": [
+      868,
+      140
+     ],
+     "range": {
+      "sx": [
+       0.2,
+       1.05
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-beam-right": {
+     "what": "The soft beam of light to the right. sx makes it long or short: when one gets short while the other gets long, the light seems to turn, as in a lighthouse. deg sweeps it up and down.",
+     "at": [
+      900,
+      140
+     ],
+     "range": {
+      "sx": [
+       0.2,
+       1.05
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "light-off": {
+     "what": "the light in the bill is out. While it sleeps",
+     "show": [
+      "last-bill-dim"
+     ],
+     "hide": [
+      "last-beam-left-in",
+      "last-beam-right-in"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-right": {
+     "deg": -116,
+     "dx": 4,
+     "dy": -10
+    },
+    "last-head": {
+     "deg": -3
+    }
+   },
+   "ideas": {
+    "idle": "It stands perfectly straight at its post and looks out to sea: the pupils go slowly to the left, wait, and come back. Once it breathes in deep and straightens up a little, content. It blinks slowly. The two beams get a little longer and shorter, slowly, against each other.",
+    "working": "The light turns: at any moment one beam is long (sx 1) and the other short (sx 0.3). beam-left goes 1, 0.3, 1, 0.3 while beam-right goes 0.3, 1, 0.3, 1, in a slow, steady rhythm, again and again. The head turns a little with it (dx, deg), the pupils follow. The body stands like a tower and only leans a little.",
+    "needs-you": "It holds one wing straight up, high next to its head, and stands still with a calm, kind face. Only the wing waves a little. Bill shut.",
+    "celebrating": "It forgets its duty: it crouches, then jumps high with both wings thrown out and the bill up. mouth-open and eyes-glad during the whole jump. It lands, and stands at its post again. Both beams at their longest.",
+    "sleeping": "It has sat down over its feet, a big soft hill, the light is out, the bill lies on its ruff, eyes closed. It breathes slowly.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on its back or side like a tower that fell over. One foot twitches."
+   },
+   "asleep": [
+    "light-off"
+   ],
+   "fallen": {
+    "turn": 94,
+    "pose": {
+     "last-hip": {
+      "sx": 0.8
+     },
+     "last-head": {
+      "sx": 1.18,
+      "deg": 24,
+      "dx": 14
+     },
+     "last-wing-left": {
+      "deg": -22,
+      "dx": 10
+     },
+     "last-wing-right": {
+      "deg": 22,
+      "dx": -14
+     },
+     "last-leg-left": {
+      "dx": 18,
+      "deg": 10
+     },
+     "last-leg-right": {
+      "dx": -22,
+      "deg": -8
+     },
+     "last-beam-left": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-beam-right": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,981 @@
+{
+ "about": "A platypus that walks upright, about as big as a goose and quite heavy. It moves slowly, softly and with great calm. Its mane is twisted into a spiral and glows with plasma, and its flat tail is covered with rusty plates.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom with its big webbed soles out in front, hands together on its belly. Looks at us, a bit to the left. A spiral curl of fur stands up on its head and glows.",
+   "box": [
+    50,
+    150,
+    250,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at its bottom. dy<0 hops, deg rocks it to the sides, sy squashes and stretches.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The belly, for breathing.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.95
+     }
+    },
+    "baby-head": {
+     "what": "The big head with curl and tufts. deg<0 tips it to the left, deg>0 to the right, dy>0 sinks it.",
+     "at": [
+      166,
+      378
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 19
+     }
+    },
+    "baby-curl": {
+     "what": "The glowing spiral curl on its head. It swings like a spring. sy<1 presses it down.",
+     "at": [
+      166,
+      272
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ],
+      "sy": [
+       0.75,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -32,
+      "sy": 0.85
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      150,
+      321
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 is surprised.",
+     "at": [
+      150,
+      292
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm in the picture. deg>0 swings the hand out to the left and up.",
+     "at": [
+      137,
+      378
+     ],
+     "range": {
+      "deg": [
+       0,
+       95
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm in the picture. deg<0 swings the hand out to the right and up.",
+     "at": [
+      198,
+      378
+     ],
+     "range": {
+      "deg": [
+       -90,
+       0
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left sole. deg wiggles it.",
+     "at": [
+      132,
+      441
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right sole. deg wiggles it.",
+     "at": [
+      204,
+      441
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-tail": {
+     "what": "The small plated tail. deg<0 lifts it, deg>0 lays it on the ground.",
+     "at": [
+      216,
+      424
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open bill",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body, and curl keeps swinging a little after every small move of head.",
+    "needs-you": "pupils look up at the human, brows rise, and arm-near waves while head tips to the side.",
+    "celebrating": "It hops with all, both arms fly out, mouth-open, and curl bounces.",
+    "sleeping": "head sinks onto its belly, curl droops to the side, and body breathes slowly."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 150,
+     "dx": -50,
+     "dy": -15,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two webbed feet, with its chest out. Looks left, a bit toward us. One hand holds up a small ball of plasma, the other one is held calmly in front of its chest. Its mane is two full rings of curved locks, and both can spin.",
+   "box": [
+    280,
+    -10,
+    500,
+    470
+   ],
+   "asleep": [
+    "orb-away"
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      525,
+      445
+     ],
+     "range": {
+      "dy": [
+       -55,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "at": [
+      525,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       22
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 50
+     }
+    },
+    "grown-body": {
+     "what": "Chest and belly, for breathing.",
+     "at": [
+      525,
+      388
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.96
+     }
+    },
+    "grown-head": {
+     "what": "The head with its mane. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      520,
+      252
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 24
+     }
+    },
+    "grown-mane-fur": {
+     "what": "The inner ring of blue locks. It's a full ring around the head, so it can spin all the way round. A slow turn looks calm, a quick one looks strong.",
+     "at": [
+      523,
+      202
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ]
+     }
+    },
+    "grown-mane-plasma": {
+     "what": "The outer ring of glowing plasma locks. Can spin all the way round too, also against mane-fur. sx and sy together make it flare up.",
+     "at": [
+      523,
+      202
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "sx": [
+       0.9,
+       1.12
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 0.86,
+      "sy": 0.86
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      500,
+      190
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised, dy>0 is focused.",
+     "at": [
+      500,
+      164
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The arm that holds the plasma, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      478,
+      284
+     ],
+     "range": {
+      "deg": [
+       -24,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -32
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The forearm with the open hand. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      428,
+      328
+     ],
+     "range": {
+      "deg": [
+       -30,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-orb": {
+     "what": "The ball of plasma over the open hand. dy<0 floats up, dx<0 to the left, deg spins it, sx and sy make it grow.",
+     "at": [
+      366,
+      272
+     ],
+     "range": {
+      "dy": [
+       -45,
+       8
+      ],
+      "dx": [
+       -25,
+       25
+      ],
+      "deg": [
+       -40,
+       40
+      ],
+      "sx": [
+       0.5,
+       1.5
+      ],
+      "sy": [
+       0.5,
+       1.5
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The arm in front of its chest, from the shoulder. deg<0 swings the elbow out to the right.",
+     "at": [
+      560,
+      288
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The forearm with the rusty plate. deg>0 lifts the hand toward its chin, deg<0 lowers it to its belly.",
+     "at": [
+      582,
+      348
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail from the hip. deg swings it.",
+     "at": [
+      560,
+      384
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "grown-tail-blade": {
+     "what": "The plated blade of the tail. deg<0 swings it to the body, deg>0 lowers it to the right.",
+     "at": [
+      626,
+      378
+     ],
+     "range": {
+      "deg": [
+       -7,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 70
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big open smile",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "orb-away": {
+     "what": "no plasma over its hand",
+     "show": [],
+     "hide": [
+      "grown-orb-hold"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body, orb bobs over its hand, and mane-plasma turns very slowly.",
+    "working": "brows focus, orb grows and spins, mane-fur and mane-plasma turn against each other, and forearm-near moves in small calm signs.",
+    "needs-you": "head lifts, pupils look at the human, and arm-far holds orb out while it bobs.",
+    "startled": "It ducks with hip, brows shoot up, mane-plasma flares, and tail-blade snaps to the side.",
+    "celebrating": "It jumps with all, mouth-open, orb flies up, and the whole mane spins round once.",
+    "sleeping": "It sinks down over its feet, head on its chest, the plasma goes out, and tail-blade lies on the ground."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 60
+    },
+    "grown-forearm-far": {
+     "deg": -20
+    }
+   }
+  },
+  "last": {
+   "about": "The still body sits on the ground with crossed legs and faces left. Its second self, made of plasma, has slipped out of it and floats above, tied to its neck by a twisted trail. The twin has its own head, mane and arms. Eyes, and closed eyes, are for both.",
+   "box": [
+    620,
+    -60,
+    640,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "Both together, fixed at the ground. sy squashes and stretches.",
+     "at": [
+      900,
+      447
+     ],
+     "range": {
+      "dy": [
+       -20,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.03
+      ]
+     }
+    },
+    "last-sit": {
+     "what": "The still body above its crossed legs. deg sways it.",
+     "at": [
+      880,
+      436
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     },
+     "ids": [
+      "last-low",
+      "last-up"
+     ],
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "last-body": {
+     "what": "Belly and chest of the still body, for breathing.",
+     "at": [
+      882,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.97
+     }
+    },
+    "last-head": {
+     "what": "The small head of the still body, with its mane. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      882,
+      376
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 8
+     }
+    },
+    "last-mane": {
+     "what": "The full ring of locks around the small head. Can spin all the way round.",
+     "at": [
+      882,
+      342
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The big plated tail on the ground. deg<0 lifts it.",
+     "at": [
+      944,
+      430
+     ],
+     "range": {
+      "deg": [
+       -20,
+       3
+      ]
+     }
+    },
+    "last-spark": {
+     "what": "The plasma in its lap. sx and sy make it grow, deg spins it.",
+     "at": [
+      875,
+      407
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "sx": [
+       0.6,
+       1.25
+      ],
+      "sy": [
+       0.6,
+       1.25
+      ]
+     },
+     "sleep": {
+      "sx": 0.5,
+      "sy": 0.5
+     }
+    },
+    "last-twin": {
+     "what": "The whole plasma twin, tied to the neck of the still body. deg sways it, sx and sy together let it rise and grow, or slip back in.",
+     "at": [
+      892,
+      344
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.88,
+       1.04
+      ],
+      "sy": [
+       0.88,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 0.6,
+      "sy": 0.53
+     }
+    },
+    "last-twin-body": {
+     "what": "Chest and trail of the twin, for breathing.",
+     "at": [
+      892,
+      344
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.02
+      ]
+     }
+    },
+    "last-twin-head": {
+     "what": "The big head of the twin, with its mane. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      925,
+      205
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 14
+     }
+    },
+    "last-twin-mane-plasma": {
+     "what": "The outer ring of plasma locks. A full ring, so it can spin all the way round. sx and sy together make it flare up.",
+     "at": [
+      925,
+      133
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "sy": [
+       0.92,
+       1.12
+      ]
+     }
+    },
+    "last-twin-mane-fur": {
+     "what": "The inner ring of locks. Can spin all the way round too, also against the outer one.",
+     "at": [
+      925,
+      133
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ]
+     }
+    },
+    "last-twin-brows": {
+     "what": "The glowing brows of the twin. dy<0 is surprised.",
+     "at": [
+      904,
+      105
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -6
+     }
+    },
+    "last-twin-arm-far": {
+     "what": "The twin's left arm in the picture, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      888,
+      206
+     ],
+     "range": {
+      "deg": [
+       -20,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -38
+     }
+    },
+    "last-twin-forearm-far": {
+     "what": "Its forearm with the clawed hand. deg>0 lifts the hand.",
+     "at": [
+      806,
+      268
+     ],
+     "range": {
+      "deg": [
+       -32,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-twin-arm-near": {
+     "what": "The twin's right arm in the picture, from the shoulder. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      985,
+      196
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-twin-forearm-near": {
+     "what": "Its raised forearm with the clawed hand. deg waves it. deg>0 lowers it to the right.",
+     "at": [
+      1090,
+      222
+     ],
+     "range": {
+      "deg": [
+       -24,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": 78
+     }
+    },
+    "last-pupils": {
+     "what": "The pupils of the still body. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      866,
+      333
+     ],
+     "range": {
+      "dx": [
+       -2,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, on both heads",
+     "show": [
+      "last-eyes-closed",
+      "last-twin-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-twin-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the twin opens its bill",
+     "show": [
+      "last-twin-mouth-open"
+     ],
+     "hide": [
+      "last-twin-mouth-smile"
+     ]
+    },
+    "body-mouth-open": {
+     "what": "the still body opens its bill",
+     "show": [
+      "last-body-mouth-open"
+     ],
+     "hide": [
+      "last-body-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "The still body only breathes, while twin sways and twin-mane-plasma turns slowly.",
+    "working": "spark grows and spins, both manes of the twin turn against each other, and twin-forearm-far and twin-forearm-near draw signs in the air.",
+    "needs-you": "twin leans forward, twin-forearm-near waves, and head lifts, so that both heads look up.",
+    "startled": "twin shoots up, twin-mane-plasma flares, twin-brows jump, and the still body only opens its bill a little.",
+    "celebrating": "twin throws up both arms with mouth-open, its mane spins round, and tail slaps the ground.",
+    "sleeping": "twin sinks down and lays its head on the head of the still body, with hanging arms. Both have their eyes closed."
+   },
+   "raise": {
+    "last-twin-arm-far": {
+     "deg": 55,
+     "dx": -20,
+     "dy": -10
+    }
+   }
+  }
+ }
+}

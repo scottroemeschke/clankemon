@@ -1,0 +1,1121 @@
+{
+ "about": "A terribly shy bigfoot that hides behind its own feet, because its footprints are all that anybody ever finds. Shaggy auburn fur, a light face like an ape, and absurdly big, soft feet with pink pads and round toes. It moves carefully and quietly when it's small, and shakes the ground when it's big. Its toes wiggle.",
+ "forms": {
+  "baby": {
+   "about": "A small ball of fur that sits on the ground, seen from the front, and hides behind the soles of its own two enormous feet. Between the big toes, two huge worried eyes look out. Its little hands hold on to its toes. It believes that nobody can see it.",
+   "box": [
+    0,
+    100,
+    340,
+    372
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The ball of fur behind the feet, for breathing.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head. dy>0 ducks behind the feet, dy<0 peeks out over the toes. deg tips it.",
+     "at": [
+      170,
+      380
+     ],
+     "range": {
+      "dy": [
+       -16,
+       16
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 3,
+      "deg": -4
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them, surprised.",
+     "at": [
+      170,
+      272
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      170,
+      304
+     ],
+     "range": {
+      "dx": [
+       -5,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-foot-left": {
+     "what": "The big foot on the left with everything behind it: its leg, its arm and the hand on its toes. Tips around its heel: deg>0 to the middle, which hides the face, deg<0 outwards.",
+     "at": [
+      121,
+      446
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "ids": [
+      "baby-foot-left-hold",
+      "baby-arm-left-hold",
+      "baby-hand-left-hold"
+     ],
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-foot-right": {
+     "what": "The big foot on the right with its arm and hand. deg<0 tips it to the middle, which hides the face, deg>0 outwards.",
+     "at": [
+      222,
+      446
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "ids": [
+      "baby-foot-right-hold",
+      "baby-arm-right-hold",
+      "baby-hand-right-hold"
+     ],
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-bigtoe-left": {
+     "what": "The big toe on the left foot. The other toes of this foot move the opposite way by themselves, so quick changes wiggle all toes.",
+     "at": [
+      134,
+      332
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "ids": [
+      "baby-left-bigtoe"
+     ]
+    },
+    "baby-bigtoe-right": {
+     "what": "The big toe on the right foot, wiggles in the same way.",
+     "at": [
+      208,
+      332
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "ids": [
+      "baby-right-bigtoe"
+     ]
+    },
+    "baby-toes-left": {
+     "ids": [
+      "baby-left-toes"
+     ],
+     "follows": {
+      "joint": "baby-bigtoe-left",
+      "deg": -0.6
+     },
+     "at": [
+      88,
+      348
+     ]
+    },
+    "baby-toes-right": {
+     "ids": [
+      "baby-right-toes"
+     ],
+     "follows": {
+      "joint": "baby-bigtoe-right",
+      "deg": -0.6
+     },
+     "at": [
+      252,
+      346
+     ]
+    },
+    "baby-arm-left": {
+     "follows": {
+      "joint": "baby-hand-left",
+      "dy": 1,
+      "dx": 1,
+      "deg": {
+       "dx": 0.25
+      }
+     },
+     "at": [
+      88,
+      299
+     ]
+    },
+    "baby-arm-right": {
+     "follows": {
+      "joint": "baby-hand-right",
+      "dy": 1,
+      "dx": 1,
+      "deg": {
+       "dx": 0.25
+      }
+     },
+     "at": [
+      253,
+      299
+     ]
+    },
+    "baby-hand-left": {
+     "what": "The hand on the toes of the left foot. dy<0 lifts it a bit off the toes, deg waves it.",
+     "at": [
+      88,
+      299
+     ],
+     "range": {
+      "dy": [
+       -7,
+       1
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "baby-hand-right": {
+     "what": "The hand on the toes of the right foot. dy<0 lifts it a bit, deg waves it.",
+     "at": [
+      253,
+      299
+     ],
+     "range": {
+      "dy": [
+       -7,
+       1
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-hand-left": {
+     "dy": -66,
+     "dx": -22,
+     "deg": 172
+    },
+    "baby-head": {
+     "dy": -8
+    },
+    "baby-brows": {
+     "dy": -3
+    }
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "baby-head": {
+      "dy": -12,
+      "deg": 5
+     },
+     "baby-foot-left": {
+      "deg": -9
+     },
+     "baby-foot-right": {
+      "deg": 11
+     },
+     "baby-bigtoe-left": {
+      "deg": -9
+     },
+     "baby-bigtoe-right": {
+      "deg": 7
+     },
+     "baby-brows": {
+      "dy": -3
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It breathes. The pupils look left, then right. The head slowly ducks behind the feet, waits, and carefully peeks out again. Once, the big toes wiggle.",
+    "needs-you": "One hand stays up high over the toes and waves a little, the head peeks out further and looks at you.",
+    "startled": "The brows jump up, then it ducks behind its feet at once and both feet tip to the middle. After a moment one look over the toes.",
+    "celebrating": "It hops twice, the head comes out high over the toes, and the big toes wiggle quickly left and right. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "The head has sunk behind the feet, which cover it like a blanket. Slow breath. Now and then a big toe twitches.",
+    "stuck": "Its eyes stay OPEN and dazed. It has toppled over, with its feet in the air. The toes twitch."
+   }
+  },
+  "grown": {
+   "about": "A lanky bigfoot that sneaks away on tiptoe to the left, and was just caught: arms bent, hands hanging in front of it like a burglar in a cartoon, one giant foot in the air with its sole toward you. Its head looks at you with wide eyes. The foot on the right carries it and stays on the ground.",
+   "box": [
+    270,
+    -60,
+    500,
+    532
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      590,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything but the standing leg: body, head, arms and the leg in the air. dy>0 crouches, deg<0 leans forward (left).",
+     "at": [
+      600,
+      330
+     ],
+     "range": {
+      "dy": [
+       -6,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "grown-leg-front-hold",
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-arm-near-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 92,
+      "dx": -14
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      560,
+      310
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg<0 tips it to the left, deg>0 to the right. dy>0 ducks between the shoulders.",
+     "at": [
+      510,
+      215
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 6,
+      "dx": 16
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      496,
+      108
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left, where it wants to go.",
+     "at": [
+      496,
+      141
+     ],
+     "range": {
+      "dx": [
+       -9,
+       5
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm on the left, from the shoulder. deg>0 lifts it.",
+     "at": [
+      508,
+      205
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -52,
+      "dx": 10
+     }
+    },
+    "grown-forearm-far": {
+     "what": "Its forearm, from the elbow. deg<0 opens the arm to the left, deg>0 brings the hand to the head.",
+     "at": [
+      426,
+      220
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "grown-hand-far": {
+     "what": "Its hanging hand. deg swings it at the wrist.",
+     "at": [
+      380,
+      140
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm on the right, from the shoulder. deg<0 lifts it.",
+     "at": [
+      596,
+      214
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 46
+     }
+    },
+    "grown-forearm-near": {
+     "what": "Its forearm, from the elbow. deg>0 opens the arm to the right, deg<0 brings the hand to the head.",
+     "at": [
+      658,
+      240
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-hand-near": {
+     "what": "Its hanging hand. deg swings it at the wrist.",
+     "at": [
+      690,
+      152
+     ],
+     "range": {
+      "deg": [
+       -24,
+       20
+      ]
+     }
+    },
+    "grown-leg-front": {
+     "what": "The leg in the air, from the hip. deg>0 lifts the knee, deg<0 lowers it.",
+     "at": [
+      545,
+      290
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ]
+     }
+    },
+    "grown-shin-front": {
+     "what": "Shin and giant foot, from the knee. deg>0 swings the foot forward and up to the left, deg<0 back.",
+     "at": [
+      432,
+      288
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ]
+     }
+    },
+    "grown-foot-front": {
+     "what": "The giant foot in the air, from its heel. deg>0 lifts the toes, deg<0 lowers them.",
+     "at": [
+      462,
+      382
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ]
+     }
+    },
+    "grown-bigtoe-front": {
+     "what": "The big toe of the foot in the air. The other toes move the opposite way by themselves: quick changes wiggle them.",
+     "at": [
+      352,
+      356
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ]
+     },
+     "ids": [
+      "grown-front-bigtoe"
+     ]
+    },
+    "grown-toes-front": {
+     "ids": [
+      "grown-front-toes"
+     ],
+     "follows": {
+      "joint": "grown-bigtoe-front",
+      "deg": -0.6
+     },
+     "at": [
+      362,
+      384
+     ]
+    },
+    "grown-leg-back": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0078
+      }
+     },
+     "at": [
+      640,
+      372
+     ]
+    },
+    "grown-foot-back": {
+     "what": "The foot it stands on, on tiptoe. deg>0 lowers the heel, deg<0 lifts it a bit.",
+     "at": [
+      560,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "folded": {
+     "what": "sits down with both soles in front of it. Only for sleeping",
+     "show": [
+      "grown-folded"
+     ],
+     "hide": [
+      "grown-awake-front",
+      "grown-awake-leg",
+      "grown-awake-foot"
+     ]
+    }
+   },
+   "asleep": [
+    "folded"
+   ],
+   "raise": {
+    "grown-arm-near": {
+     "deg": -48
+    },
+    "grown-forearm-near": {
+     "deg": 30
+    },
+    "grown-hand-near": {
+     "deg": -150
+    },
+    "grown-brows": {
+     "dy": -4
+    }
+   },
+   "fallen": {
+    "turn": 84,
+    "pose": {
+     "grown-arm-near": {
+      "deg": -75
+     },
+     "grown-forearm-near": {
+      "deg": 40
+     },
+     "grown-hand-near": {
+      "deg": -20
+     },
+     "grown-leg-front": {
+      "deg": 20
+     },
+     "grown-arm-far": {
+      "deg": 20
+     },
+     "grown-head": {
+      "deg": 16
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It holds still and hopes that you don't see it. It breathes, the pupils look away to the left and back to you. The hanging hands and the foot in the air sway a little, and once its toes wiggle.",
+    "working": "It sneaks on the spot: hip goes down and up in slow, careful steps, the front leg and shin reach forward, both hands bob in turn, and the pupils look left. After every second step it stops and looks at you.",
+    "needs-you": "The near hand goes up high, as in 'you got me', and stays there with a small wave. The head tips and it looks at you.",
+    "startled": "The brows and the whole body jump, both arms fly up, the hands shake, and then it stands completely still.",
+    "celebrating": "A jump with both arms up, the foot in the air kicks forward and its toes wiggle. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.5 s.",
+    "sleeping": "It sits, and its own two feet are its blanket. The head has sunk down behind the toes. Slow breath.",
+    "stuck": "Its eyes stay OPEN and dazed. It has slipped and lies on its back, with its giant foot in the air. The toes twitch."
+   }
+  },
+  "last": {
+   "about": "A mountain of a bigfoot, broad and heavy, with moss on its shoulders. It sits on the ground, seen from the front, and still tries to hide behind the soles of its colossal feet. It looks out over them with a sheepish, kind smile. One hand waves shyly behind the toes, the other one holds on to them. It's heavy and moves slowly.",
+   "box": [
+    660,
+    -80,
+    560,
+    555
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant, fixed at the ground. dy<0 jumps heavily. sy squashes and stretches.",
+     "at": [
+      940,
+      446
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The huge body with its shoulders and the moss, for breathing.",
+     "at": [
+      940,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head. dy>0 ducks behind the feet, dy<0 looks over them. deg tips it.",
+     "at": [
+      940,
+      240
+     ],
+     "range": {
+      "dy": [
+       -14,
+       26
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 44,
+      "deg": -6
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      940,
+      112
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      938,
+      142
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       2
+      ]
+     }
+    },
+    "last-foot-left": {
+     "what": "The big foot on the left with everything behind it: its leg, its arm and the hand on its toes. Tips around its heel: deg>0 to the middle, which hides the face, deg<0 outwards.",
+     "at": [
+      826,
+      447
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "ids": [
+      "last-foot-left-hold",
+      "last-arm-left-hold",
+      "last-hand-left-hold"
+     ],
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-foot-right": {
+     "what": "The big foot on the right with its arm and hand. deg<0 tips it to the middle, which hides the face, deg>0 outwards.",
+     "at": [
+      1055,
+      447
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "ids": [
+      "last-foot-right-hold",
+      "last-arm-right-hold",
+      "last-hand-right-hold"
+     ],
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-bigtoe-left": {
+     "what": "The big toe on the left foot. The other toes of this foot move the opposite way by themselves, so quick changes wiggle all toes.",
+     "at": [
+      838,
+      274
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "ids": [
+      "last-left-bigtoe"
+     ]
+    },
+    "last-bigtoe-right": {
+     "what": "The big toe on the right foot, wiggles in the same way.",
+     "at": [
+      1034,
+      272
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "ids": [
+      "last-right-bigtoe"
+     ]
+    },
+    "last-toes-left": {
+     "ids": [
+      "last-left-toes"
+     ],
+     "follows": {
+      "joint": "last-bigtoe-left",
+      "deg": -0.6
+     },
+     "at": [
+      770,
+      300
+     ]
+    },
+    "last-toes-right": {
+     "ids": [
+      "last-right-toes"
+     ],
+     "follows": {
+      "joint": "last-bigtoe-right",
+      "deg": -0.6
+     },
+     "at": [
+      1110,
+      298
+     ]
+    },
+    "last-arm-left": {
+     "follows": {
+      "joint": "last-hand-left",
+      "dy": 1,
+      "dx": 1,
+      "deg": {
+       "dx": 0.25
+      }
+     },
+     "at": [
+      752,
+      262
+     ]
+    },
+    "last-arm-right": {
+     "follows": {
+      "joint": "last-hand-right",
+      "dy": 1,
+      "dx": 1,
+      "deg": {
+       "dx": 0.25
+      }
+     },
+     "at": [
+      1136,
+      250
+     ]
+    },
+    "last-hand-left": {
+     "what": "The shy hand behind the toes on the left. dy<0 comes up, dy>0 hides behind the toes, deg waves it.",
+     "at": [
+      752,
+      262
+     ],
+     "range": {
+      "dy": [
+       -26,
+       2
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 2,
+      "deg": -10
+     }
+    },
+    "last-hand-right": {
+     "what": "The hand that holds on to the toes on the right. dy<0 lifts it a bit, deg pats.",
+     "at": [
+      1136,
+      250
+     ],
+     "range": {
+      "dy": [
+       -10,
+       2
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-hand-left": {
+     "dy": -130,
+     "dx": 12
+    },
+    "last-head": {
+     "dy": -4,
+     "deg": 3
+    },
+    "last-brows": {
+     "dy": -4
+    }
+   },
+   "fallen": {
+    "turn": 0,
+    "pose": {
+     "last-hand-left": {
+      "dx": 150,
+      "dy": -84,
+      "deg": 10
+     },
+     "last-hand-right": {
+      "dx": -172,
+      "dy": -100,
+      "deg": -172
+     },
+     "last-head": {
+      "dy": 14
+     },
+     "last-foot-left": {
+      "deg": -3
+     },
+     "last-foot-right": {
+      "deg": 3
+     },
+     "last-brows": {
+      "dy": -3
+     }
+    }
+   },
+   "ideas": {
+    "idle": "Slow, deep breath. The shy hand comes up a bit over the toes, waves, and hides again. The pupils look away, embarrassed, and back to you. Once, the big toes wiggle.",
+    "working": "It taps the ground with its feet, left and right in turn, and each time the whole giant shakes a little: all squashes, the head nods, and it lifts its brows, sorry about the noise.",
+    "needs-you": "The shy hand goes up high beside its head and stays there with a slow wave. It looks at you with raised brows.",
+    "startled": "It ducks behind its feet, which tip to the middle, and the brows jump up. As if anybody could overlook it. Then it slowly looks out again.",
+    "celebrating": "A heavy hop, it lands and everything shakes, and all its toes wiggle. The hand comes up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.6 s.",
+    "sleeping": "The head has sunk down behind its feet, which cover it like a blanket. Very slow, deep breath, a toe twitches.",
+    "stuck": "It covers its eyes with both hands, so that nobody can see it. The hands tremble a little, the toes twitch, the head shakes slowly. Its eyes stay open behind the hands."
+   }
+  }
+ }
+}

@@ -1,0 +1,51 @@
+# A condor wheezes by candlelight and leans in closer with every breath, three times, while a thin voice bows, a drop of wax falls, then one low, hoarse, very polite "hrrm?", and before you can answer something zips off your plate and crunches
+length = 0.85
+
+[[voice]]
+wave = "pulse"
+duty = 0.25
+at = [0.5, 0.76]
+pitch = [[0, 98], [0.5, 104], [1, 147]]
+vol = [[0, 0], [0.15, 1], [0.8, 0.9], [1, 0]]
+trem = [26, 0.6]
+
+[[voice]]
+wave = "noise"
+at = [0, 0.5]
+pitch = 5000
+filter = "band"
+cut = [[0, 450], [0.3, 600], [0.35, 500], [0.6, 850], [0.65, 700], [1, 1400]]
+q = 2
+vol = [[0, 0], [0.18, 0.5], [0.3, 0], [0.36, 0], [0.5, 0.75], [0.62, 0], [0.68, 0], [0.88, 1], [1, 0]]
+gain = 1.2
+
+[[voice]]
+wave = "pulse"
+duty = 0.125
+line = "D5*3 - C#5*3 - B4*3 -*5"
+vol = [[0, 0], [0.2, 0.8], [0.7, 0.5], [1, 0]]
+gain = 0.45
+
+[[voice]]
+wave = "tri"
+at = [0.78, 0.86]
+pitch = [[0, 400], [1, 1500]]
+vol = [[0, 0.6], [0.7, 1], [1, 0]]
+gain = 0.5
+
+[[voice]]
+wave = "noise"
+at = [0.86, 1]
+pitch = 4000
+filter = "band"
+cut = 1500
+grain = [120, 9]
+vol = [[0, 1], [1, 0.3]]
+gain = 1.2
+
+[[voice]]
+wave = "sine"
+at = [0.44, 0.5]
+pitch = [[0, 1100], [0.4, 700], [1, 1000]]
+vol = [[0, 1], [0.5, 0.5], [1, 0]]
+gain = 0.35

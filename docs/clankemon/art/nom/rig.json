@@ -1,0 +1,1303 @@
+{
+ "about": "Nom is a very fluffy poodle with the eight long legs of a spider, about 40 cm long and light, 3 kg. Its cherry red curls turn into cherry blossom petals at the edges, and a few of them come off. Its ears are petals, stretched on thin ribs. It moves quickly and elegantly on the tips of its feet, its fluff wobbles softly a bit later than its body, and it is always hungry.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground facing the viewer, with six little feet around it that never move. Its left paw is raised a bit, open and empty, like a small wave. It is mostly fluff: a big cloud of curls on its head, a fluffy chest and a fluffy tail.",
+   "box": [
+    10,
+    112,
+    335,
+    348
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, head, arms and tail together, above the feet. dy>0 sinks down, deg leans sideways (deg<0 to the left).",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-arm-r-hold",
+      "baby-arm-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      170,
+      435
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-body": {
+     "what": "The body alone, for breathing.",
+     "at": [
+      170,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-chest": {
+     "what": "The fluff on its chest. It puffs up with excitement.",
+     "at": [
+      168,
+      372
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and the red puff of hair. deg tilts it (deg<0 to the left), dy>0 lowers it.",
+     "at": [
+      168,
+      368
+     ],
+     "range": {
+      "deg": [
+       -11,
+       11
+      ],
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "dy": 42,
+      "dx": 6
+     }
+    },
+    "baby-ear-l": {
+     "what": "The left ear, a pink petal. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      118,
+      308
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-ear-r": {
+     "what": "The right ear, a pink petal. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      218,
+      308
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-topknot": {
+     "what": "The big fluffy cloud of curls on its head. It wobbles softly a bit later than the head.",
+     "at": [
+      167,
+      282
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "baby-arm": {
+     "what": "The left arm with its fluffy cuff. deg>0 lifts the empty paw, up toward the viewer.",
+     "at": [
+      140,
+      395
+     ],
+     "range": {
+      "deg": [
+       -4,
+       42
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "baby-arm-r": {
+     "what": "The right arm. deg<0 lifts it to the right.",
+     "at": [
+      204,
+      388
+     ],
+     "range": {
+      "deg": [
+       -40,
+       8
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The fluffy tail, with petals at the tip. It wags.",
+     "at": [
+      212,
+      424
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth with two tiny fangs",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with body, blinks, topknot wobbles softly, and one ear twitches.",
+    "needs-you": "arm waves with the paw high toward the human, head tilts far, both ears go up, and tail wags.",
+    "celebrating": "Crouches with all, then jumps, both arms and both ears up, mouth-open, chest puffed up, and topknot wobbles.",
+    "sleeping": "The head lies low on its paws, and body breathes slowly."
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": 30,
+     "dx": -20,
+     "dy": -20
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on seven thin legs that stay on the ground, and proudly holds the eighth one out to the left like a hand, open and empty. Looks to the left and a bit toward the viewer. A cloud of curls on its head, a full fluffy chest, fluffy hips, and a fluffy plume of a tail that rises behind it.",
+   "box": [
+    270,
+    -30,
+    662,
+    495
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, and the knees bend outward like those of a spider. deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-arm-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      550,
+      330
+     ],
+     "range": {
+      "dy": [
+       -5,
+       24
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 60
+     }
+    },
+    "grown-body": {
+     "what": "The body alone, for breathing.",
+     "at": [
+      550,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-chest": {
+     "what": "The full fluff on its chest. It puffs up when it is excited or proud, and gets flat when it is frightened.",
+     "at": [
+      490,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.94,
+       1.07
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "dy": -4
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and hair. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      485,
+      268
+     ],
+     "range": {
+      "deg": [
+       -13,
+       10
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 84,
+      "dx": -14
+     }
+    },
+    "grown-ear": {
+     "what": "The near ear, a long pink petal of tight silk. deg<0 lifts it back and up, deg>0 lets it hang.",
+     "at": [
+      500,
+      188
+     ],
+     "range": {
+      "deg": [
+       -26,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, behind the face on the left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      408,
+      190
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ]
+     }
+    },
+    "grown-topknot": {
+     "what": "The big fluffy cloud of curls on its head. It wobbles softly a bit later than the head.",
+     "at": [
+      464,
+      170
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "grown-tail": {
+     "what": "The fluffy tail, a plume that ends in petals. deg<0 swings it forward (left), deg>0 back.",
+     "at": [
+      656,
+      316
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-arm": {
+     "what": "The raised front leg, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      472,
+      350
+     ],
+     "range": {
+      "deg": [
+       -8,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 17
+     }
+    },
+    "grown-forearm": {
+     "what": "Its lower half, from the elbow. deg<0 stretches it out to the left, deg>0 bends the hand up. When the arm is lifted, stretch it (deg -15 to -32), or the hand disappears behind the face.",
+     "at": [
+      412,
+      382
+     ],
+     "range": {
+      "deg": [
+       -32,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -42
+     }
+    },
+    "grown-hand": {
+     "what": "The paw with its three claws. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      369,
+      342
+     ],
+     "range": {
+      "deg": [
+       -26,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-far1-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.873
+      }
+     },
+     "at": [
+      492,
+      322
+     ],
+     "sleep": {
+      "dy": 60,
+      "deg": 48.0
+     }
+    },
+    "grown-far1-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -0.78
+      }
+     },
+     "at": [
+      430,
+      323
+     ],
+     "sleep": {
+      "deg": -32.4
+     }
+    },
+    "grown-far2-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.816
+      }
+     },
+     "at": [
+      535,
+      322
+     ],
+     "sleep": {
+      "dy": 60,
+      "deg": 50.5
+     }
+    },
+    "grown-far2-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -1.407
+      }
+     },
+     "at": [
+      479,
+      360
+     ],
+     "sleep": {
+      "deg": -63.1
+     }
+    },
+    "grown-far3-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.634
+      }
+     },
+     "at": [
+      590,
+      322
+     ],
+     "sleep": {
+      "dy": 60,
+      "deg": -42.4
+     }
+    },
+    "grown-far3-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 1.156
+      }
+     },
+     "at": [
+      644,
+      360
+     ],
+     "sleep": {
+      "deg": 61.0
+     }
+    },
+    "grown-far4-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.921
+      }
+     },
+     "at": [
+      628,
+      322
+     ],
+     "sleep": {
+      "dy": 60,
+      "deg": -56.5
+     }
+    },
+    "grown-far4-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.828
+      }
+     },
+     "at": [
+      690,
+      324
+     ],
+     "sleep": {
+      "deg": 36.6
+     }
+    },
+    "grown-near1-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.971
+      }
+     },
+     "at": [
+      590,
+      328
+     ],
+     "sleep": {
+      "dy": 60,
+      "deg": -58.3
+     }
+    },
+    "grown-near1-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.855
+      }
+     },
+     "at": [
+      648,
+      328
+     ],
+     "sleep": {
+      "deg": 37.9
+     }
+    },
+    "grown-near2-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.707
+      }
+     },
+     "at": [
+      552,
+      330
+     ],
+     "sleep": {
+      "dy": 60,
+      "deg": -48.5
+     }
+    },
+    "grown-near2-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 1.233
+      }
+     },
+     "at": [
+      598,
+      366
+     ],
+     "sleep": {
+      "deg": 65.9
+     }
+    },
+    "grown-near3-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 1.053
+      }
+     },
+     "at": [
+      508,
+      335
+     ],
+     "sleep": {
+      "dy": 60,
+      "deg": 64.7
+     }
+    },
+    "grown-near3-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -1.021
+      }
+     },
+     "at": [
+      454,
+      343
+     ],
+     "sleep": {
+      "deg": -43.6
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a huge hungry laugh with fangs",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with body, ear and topknot sway a little, tail moves slowly, and it blinks.",
+    "working": "Kneads the air like dough: hand and forearm pat in a steady quick beat, hip bobs along, head nods on each beat, and topknot and tail wobble after it.",
+    "needs-you": "arm lifts, forearm stretches out, and hand waves at the human, head lifts, ear goes up, and chest puffs up.",
+    "startled": "hip jerks back and down, ear flies up, topknot and chest get small and then puff up, and arm pulls in.",
+    "celebrating": "Crouches with hip, jumps with all, arm high and forearm stretched, mouth-open, chest puffed up, and tail swings.",
+    "sleeping": "It has sunk to the ground between its knees, with its head on its front paw. Only body and head move, slowly."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 20,
+     "dx": -25,
+     "dy": -15
+    },
+    "grown-hand": {
+     "deg": 45
+    }
+   }
+  },
+  "last": {
+   "about": "A long, thin racer on eight long legs that stay on the ground, stretched to the left. Its jaws are wide open. The fur on its head, neck, back, tail and legs streams back to the right as if in strong wind, and breaks up into petals. It has no hands.",
+   "box": [
+    640,
+    -100,
+    690,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches low like a spider before it runs. deg<0 leans forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-chest-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      970,
+      275
+     ],
+     "range": {
+      "dy": [
+       -6,
+       30
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 108
+     }
+    },
+    "last-body": {
+     "what": "The body alone, for breathing.",
+     "at": [
+      970,
+      290
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-chest": {
+     "what": "The mane on its neck and chest, long fur in the wind. deg<0 lifts its tips, deg>0 lowers them. sx stretches it in the wind.",
+     "at": [
+      868,
+      250
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.94,
+       1.07
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The long head with jaws, ears and hair. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      892,
+      178
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dx": [
+       -10,
+       8
+      ],
+      "dy": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 92,
+      "dx": -14
+     }
+    },
+    "last-jaw": {
+     "what": "The lower jaw. deg>0 closes it, deg<0 opens it even wider. Closing and opening quickly is snapping.",
+     "at": [
+      884,
+      186
+     ],
+     "range": {
+      "deg": [
+       -9,
+       11
+      ]
+     },
+     "sleep": {
+      "deg": 29
+     }
+    },
+    "last-ear": {
+     "what": "The near ear, a long pink petal in the wind. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      890,
+      128
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear, behind the hair.",
+     "at": [
+      890,
+      132
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-crest": {
+     "what": "The long red fur on its head that streams back. deg<0 lifts its tips, deg>0 lowers them. sx stretches it.",
+     "at": [
+      856,
+      92
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "sx": [
+       0.93,
+       1.07
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "sx": 0.93
+     }
+    },
+    "last-tail": {
+     "what": "The long furry tail, a plume in the wind. deg>0 swings it down (right), deg<0 lifts it.",
+     "at": [
+      1088,
+      258
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-far1-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.597
+      }
+     },
+     "at": [
+      892,
+      280
+     ],
+     "sleep": {
+      "dy": 108,
+      "deg": 61.1
+     }
+    },
+    "last-far1-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.506
+      }
+     },
+     "at": [
+      800.3,
+      272.4
+     ],
+     "sleep": {
+      "deg": -33.9
+     }
+    },
+    "last-far2-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.537
+      }
+     },
+     "at": [
+      925,
+      280
+     ],
+     "sleep": {
+      "dy": 108,
+      "deg": 75.5
+     }
+    },
+    "last-far2-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.581
+      }
+     },
+     "at": [
+      823,
+      300.1
+     ],
+     "sleep": {
+      "deg": -44.5
+     }
+    },
+    "last-far3-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.48
+      }
+     },
+     "at": [
+      1022,
+      274
+     ],
+     "sleep": {
+      "dy": 108,
+      "deg": -87.2
+     }
+    },
+    "last-far3-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.603
+      }
+     },
+     "at": [
+      1120.4,
+      307.6
+     ],
+     "sleep": {
+      "deg": 54.9
+     }
+    },
+    "last-far4-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.646
+      }
+     },
+     "at": [
+      1066,
+      268
+     ],
+     "sleep": {
+      "dy": 108,
+      "deg": -91.7
+     }
+    },
+    "last-far4-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.514
+      }
+     },
+     "at": [
+      1162.5,
+      250.8
+     ],
+     "sleep": {
+      "deg": 44.9
+     }
+    },
+    "last-near1-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.601
+      }
+     },
+     "at": [
+      1078,
+      276
+     ],
+     "sleep": {
+      "dy": 108,
+      "deg": -74.1
+     }
+    },
+    "last-near1-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.441
+      }
+     },
+     "at": [
+      1177.6,
+      246.1
+     ],
+     "sleep": {
+      "deg": 35.2
+     }
+    },
+    "last-near2-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.541
+      }
+     },
+     "at": [
+      1042,
+      280
+     ],
+     "sleep": {
+      "dy": 108,
+      "deg": -81.2
+     }
+    },
+    "last-near2-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.522
+      }
+     },
+     "at": [
+      1149.7,
+      288.6
+     ],
+     "sleep": {
+      "deg": 43.2
+     }
+    },
+    "last-near3-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.605
+      }
+     },
+     "at": [
+      926,
+      292
+     ],
+     "sleep": {
+      "dy": 108,
+      "deg": 63.4
+     }
+    },
+    "last-near3-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.461
+      }
+     },
+     "at": [
+      836.2,
+      272.1
+     ],
+     "sleep": {
+      "deg": -30.6
+     }
+    },
+    "last-near4-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.513
+      }
+     },
+     "at": [
+      893,
+      296
+     ],
+     "sleep": {
+      "dy": 108,
+      "deg": 47.8
+     }
+    },
+    "last-near4-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.4
+      }
+     },
+     "at": [
+      796.5,
+      279.1
+     ],
+     "sleep": {
+      "deg": -24.2
+     }
+    },
+    "last-reach": {
+     "what": "The front leg on the left, at the shoulder. deg>0 lifts it forward. Only for asking.",
+     "at": [
+      893.0,
+      296.0
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "last-reach-low": {
+     "what": "The same leg from the knee down. deg>0 lifts the paw. Only for asking.",
+     "at": [
+      796.5,
+      279.1
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "its tongue shoots out, very long, and it drools",
+     "show": [
+      "last-tongue-long"
+     ],
+     "hide": [
+      "last-tongue-short"
+     ]
+    },
+    "mouth-shut": {
+     "what": "a calm mouth: no tongue and only small teeth. Only for sleeping, with the jaw closed",
+     "show": [
+      "last-teeth-short"
+     ],
+     "hide": [
+      "last-teeth-long",
+      "last-tongue",
+      "last-throat",
+      "last-jaw-teeth"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "ideas": {
+    "idle": "Breathes with body, crest, chest, tail and ear stream softly in the wind, each a bit later, jaw moves a little, and it blinks.",
+    "working": "Races on the spot: hip pumps down and up quickly, head pushes forward, jaw snaps in a steady beat, and crest, ear, chest and tail whip behind.",
+    "needs-you": "head comes up high, jaw snaps twice, chest puffs up, crest lifts, and tail swings.",
+    "startled": "hip drops down and back, head jerks up, ear and crest fly up, and tail lifts.",
+    "celebrating": "Crouches deep with hip, leaps with all, head thrown up, jaw at its widest, mouth-open, and tail whips.",
+    "sleeping": "Its body lies on the ground between its high knees, with the jaws shut. Only body and head move, slowly."
+   },
+   "raise": {
+    "last-reach": {
+     "deg": 35
+    },
+    "last-reach-low": {
+     "deg": 40
+    }
+   }
+  }
+ }
+}

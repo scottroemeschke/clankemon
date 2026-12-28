@@ -1,0 +1,1054 @@
+{
+ "about": "A stubborn bison whose wool is a thundercloud. It is very heavy, stands square and moves for nobody: small, slow movements with weight. When it rumbles, the cloud swells and lightning flickers inside it.",
+ "forms": {
+  "baby": {
+   "about": "A calf that practises butting: head low on the left, rump up, front legs wide apart. Big head with a cloud puff on it.",
+   "box": [
+    -20,
+    150,
+    350,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps with stiff legs. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body, wool and head. dy>0 crouches on its legs, deg<0 puts the weight forward (left).",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      200,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -3,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      220,
+      396
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail. It starts at the rump on the right and hangs down. deg<0 lifts it, deg>0 lets it hang closer.",
+     "at": [
+      268,
+      296
+     ],
+     "range": {
+      "deg": [
+       -40,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears and puff. deg<0 pushes the forehead forward and down, deg>0 lifts it.",
+     "at": [
+      176,
+      356
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -8,
+       4
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 6,
+      "deg": -4
+     }
+    },
+    "baby-puff": {
+     "what": "The cloud puff on the forehead. It swells and settles like a soft cloud, slowly.",
+     "at": [
+      128,
+      310
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.1
+      ],
+      "sy": [
+       0.92,
+       1.16
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      80,
+      330
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      184,
+      330
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ],
+     "at": [
+      124,
+      346
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-ff": {
+     "what": "The left front leg, a stiff stub. deg>0 swings it forward (left), dy<0 lifts it to stamp.",
+     "at": [
+      116,
+      384
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "baby-leg-fn": {
+     "what": "The right front leg, a stiff stub. dy<0 lifts it a little to stamp.",
+     "at": [
+      186,
+      384
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs tucked under the body. Only while it sleeps, never when awake",
+     "show": [
+      "baby-legs-folded"
+     ],
+     "hide": [
+      "baby-stand-hf",
+      "baby-stand-hn",
+      "baby-stand-ff",
+      "baby-stand-fn"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "baby-leg-ff": {
+     "deg": 122,
+     "dx": -40,
+     "dy": -50,
+     "sy": 1.45,
+     "sx": 1.15
+    },
+    "baby-hip": {
+     "deg": 2
+    },
+    "baby-head": {
+     "deg": 5,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the puff slowly swells, it looks up at it, an ear flicks, the tail swings.",
+    "needs-you": "It holds its little front leg up next to its head, calm, mouth shut, and looks at you.",
+    "celebrating": "A clumsy stiff hop, the puff bounces, eyes-glad and mouth-open are on during the jump.",
+    "sleeping": "It lies on its folded legs, chin on the ground, ears hanging. It breathes slowly, and the puff rises and sinks."
+   }
+  },
+  "grown": {
+   "about": "Stands square on four thick legs and moves for nobody. The head is on the left and looks at you from under its wool. The front half is a tall cloud with a glow inside.",
+   "box": [
+    250,
+    34,
+    480,
+    426
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps with stiff legs. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, wool and head. dy>0 crouches on its legs, deg<0 puts the weight forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-belly-rain-hold",
+      "grown-hump-hold"
+     ],
+     "at": [
+      560,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       22
+      ],
+      "deg": [
+       -3,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 54
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the rump.",
+     "at": [
+      610,
+      384
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-hump": {
+     "what": "The cloud tower: hump and shoulders. It breathes and swells up from its flat base when it rumbles.",
+     "at": [
+      530,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.07
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "grown-belly-rain": {
+     "what": "The strands of rain under the belly. They sway and get longer.",
+     "at": [
+      606,
+      344
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.5
+     }
+    },
+    "grown-tail": {
+     "what": "The tail. It starts at the rump on the right and hangs down. deg<0 swings it out.",
+     "at": [
+      678,
+      296
+     ],
+     "range": {
+      "deg": [
+       -45,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-head": {
+     "what": "The head with horns, ear, wool cap and beard. deg<0 lowers the forehead, deg>0 lifts it. dx<0 pushes forward.",
+     "at": [
+      478,
+      300
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "dx": [
+       -10,
+       4
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 6,
+      "deg": -3
+     }
+    },
+    "grown-cap": {
+     "what": "The cloud wool on the forehead. It swells softly. dy>0 lowers it over the eyes like a frown.",
+     "at": [
+      430,
+      276
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.95,
+       1.1
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-beard": {
+     "what": "The beard of rain under the chin. It sways like rain in the wind, and gets longer and shorter.",
+     "at": [
+      414,
+      358
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.85,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.15
+     }
+    },
+    "grown-ear-near": {
+     "what": "The ear on the right side of the head. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      484,
+      284
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ],
+     "at": [
+      410,
+      298
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-leg-ff": {
+     "what": "The left front leg from the shoulder, with its wool. deg>0 swings it forward (left). dy<0 lifts it to stamp.",
+     "at": [
+      456,
+      326
+     ],
+     "range": {
+      "deg": [
+       -5,
+       12
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-shin-ff": {
+     "what": "The lower part of the left front leg, comes out of the wool. deg>0 bends it forward.",
+     "at": [
+      456,
+      356
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-leg-fn": {
+     "what": "The right front leg. dy<0 lifts it to stamp.",
+     "at": [
+      546,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs tucked under the body. Only while it sleeps, never when awake",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-stand-hf",
+      "grown-stand-hn",
+      "grown-stand-ff",
+      "grown-stand-fn",
+      "grown-chap-ff"
+     ]
+    },
+    "flash": {
+     "what": "lightning inside the cloud: the wool lights up from inside. Short flickers, 0.1 to 0.3 seconds. Off while it sleeps",
+     "show": [
+      "grown-flash"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "grown-leg-ff": {
+     "deg": 142,
+     "dx": -92,
+     "dy": -18
+    },
+    "grown-shin-ff": {
+     "deg": 10,
+     "sy": 1.15
+    },
+    "grown-head": {
+     "deg": 3,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It stands and breathes. The cloud slowly swells and sinks, the rain of its beard sways, an ear flicks, and very rarely it flickers inside.",
+    "working": "It stands like a rock and rumbles: the cloud swells slowly, then flash flickers twice inside. It pushes its head forward a bit, and stamps once with a front leg.",
+    "needs-you": "It holds a front leg up next to its head and keeps it there, with a calm face, mouth shut, and looks at you.",
+    "startled": "The cloud swells up at once, one bright flash, ears up, then it stands still again.",
+    "celebrating": "A heavy jump, the cloud bounces, flash flickers, eyes-glad and mouth-open are on during the jump.",
+    "sleeping": "It lies on its folded legs with the chin on the ground. The cloud rises and sinks slowly."
+   }
+  },
+  "last": {
+   "about": "A wall of a bull, head low and from the front, the small rump behind it on the right. Above it is a thunderhead with a flat top. Enormously heavy: slow, small movements.",
+   "box": [
+    540,
+    -36,
+    660,
+    496
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps with stiff legs. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, wool and head. dy>0 crouches on its legs, deg<0 puts the weight forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-head-hold",
+      "last-belly-rain-hold",
+      "last-wall-hold",
+      "last-anvil-hold"
+     ],
+     "at": [
+      950,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ],
+      "deg": [
+       -3,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 48
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the rump.",
+     "at": [
+      1090,
+      386
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-wall": {
+     "what": "The wall of cloud: chest, shoulders and hump. It breathes and swells up from its base when it rumbles.",
+     "at": [
+      885,
+      356
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-anvil": {
+     "what": "The flat top of the thunderhead. It drifts slowly. sx spreads it wider, dy<0 lifts it.",
+     "at": [
+      890,
+      150
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.02
+      ],
+      "dx": [
+       -8,
+       4
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "last-belly-rain": {
+     "what": "The strands of rain under the belly. They sway and get longer.",
+     "at": [
+      1000,
+      338
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.88,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.5
+     }
+    },
+    "last-tail": {
+     "what": "The tail. It starts at the rump on the right and hangs down. deg>0 swings it in, deg<0 out.",
+     "at": [
+      1164,
+      282
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-head": {
+     "what": "The huge head with horns, ears, wool cap and beard, seen from the front. dy>0 lowers it, deg tilts it to a side.",
+     "at": [
+      856,
+      300
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dx": [
+       -9,
+       9
+      ],
+      "dy": [
+       -9,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": -18,
+      "deg": -2
+     }
+    },
+    "last-cap": {
+     "what": "The cloud wool on the forehead. It swells softly. dy>0 lowers it over the eyes like a frown.",
+     "at": [
+      856,
+      292
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.09
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-beard": {
+     "what": "The beard of rain under the chin. It sways like rain in the wind.",
+     "at": [
+      856,
+      398
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.8,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.1
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      770,
+      308
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      942,
+      308
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ],
+     "at": [
+      856,
+      316
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-leg-ff": {
+     "what": "The left front leg from the shoulder, with its wool. deg>0 swings it out (left). dy<0 lifts it to stamp.",
+     "at": [
+      748,
+      320
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-shin-ff": {
+     "what": "The lower part of the left front leg, comes out of the wool. deg>0 bends it out.",
+     "at": [
+      746,
+      350
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     }
+    },
+    "last-leg-fn": {
+     "what": "The right front leg. dy<0 lifts it to stamp.",
+     "at": [
+      982,
+      320
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs tucked under the body. Only while it sleeps, never when awake",
+     "show": [
+      "last-legs-folded"
+     ],
+     "hide": [
+      "last-stand-hf",
+      "last-stand-hn",
+      "last-stand-ff",
+      "last-stand-fn",
+      "last-chap-ff"
+     ]
+    },
+    "flash": {
+     "what": "lightning inside the cloud: the wool lights up from inside. Short flickers, 0.1 to 0.3 seconds. Off while it sleeps",
+     "show": [
+      "last-flash"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "last-leg-ff": {
+     "deg": 138,
+     "dx": -64,
+     "dy": -6
+    },
+    "last-shin-ff": {
+     "deg": 12,
+     "sy": 1.12
+    },
+    "last-head": {
+     "deg": 4,
+     "dx": 10
+    }
+   },
+   "ideas": {
+    "idle": "It stands and breathes heavily. The anvil drifts, the rain sways, an ear flicks, and now and then it flickers inside.",
+    "working": "It stands like a rock and rumbles: the cloud swells slowly, then flash flickers twice inside. It pushes its head forward a bit, and stamps once with a front leg.",
+    "needs-you": "It holds a huge front leg up next to its head and keeps it there, with a calm face, mouth shut, and looks at you.",
+    "startled": "The whole cloud swells up at once with one bright flash, the head comes up, then it stands still again.",
+    "celebrating": "A short, heavy jump, everything bounces, flash flickers, eyes-glad and mouth-open are on during the jump.",
+    "sleeping": "It has lain down like a hill, with the chin on the ground and the ears hanging. The cloud rises and sinks very slowly."
+   }
+  }
+ }
+}

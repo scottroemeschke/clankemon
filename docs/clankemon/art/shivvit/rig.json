@@ -1,0 +1,1066 @@
+{
+ "about": "A wood frog on which frost grows. Heavy, close to the ground, in no hurry at all: it sits things out. When it moves, it moves once, strongly, and then sits still again. The baby is light and shivers.",
+ "forms": {
+  "baby": {
+   "about": "A froglet that sits on its bottom, seen from the front. It hugs itself with both arms and shivers. Wide eyes, a wobbly mouth. Its knees stick out at both sides.",
+   "box": [
+    -44,
+    120,
+    414,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, arms and head together, above the feet. dy>0 crouches. dx shivers: tiny and very fast, from -2 to 2.",
+     "ids": [
+      "baby-body-hold",
+      "baby-arms-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      172,
+      436
+     ],
+     "range": {
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -3,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body, with the frost on its back.",
+     "at": [
+      172,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg tilts it. dy>0 sinks onto the arms. dx shivers a little against the body.",
+     "at": [
+      170,
+      362
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -9,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 32,
+      "deg": -5
+     }
+    },
+    "baby-pupil-l": {
+     "what": "The left pupil. dx looks to the side, dy<0 up at the frost on its head.",
+     "at": [
+      124,
+      286
+     ],
+     "range": {
+      "dx": [
+       -7,
+       5
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     }
+    },
+    "baby-pupil-r": {
+     "at": [
+      218,
+      286
+     ],
+     "follows": {
+      "joint": "baby-pupil-l",
+      "dx": 1,
+      "dy": 1
+     }
+    },
+    "baby-arm-l": {
+     "what": "The arm in front, from the left shoulder. It lies across the chest. deg rubs up and down, to get warm.",
+     "at": [
+      112,
+      368
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "dx": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-arm-r": {
+     "what": "The arm behind it, from the right shoulder. deg rubs up and down, against the other one.",
+     "at": [
+      222,
+      368
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dx": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-leg-l": {
+     "what": "The left knee. deg wobbles.",
+     "at": [
+      100,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "baby-leg-r": {
+     "what": "The right knee. deg wobbles.",
+     "at": [
+      240,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "baby-foot-l": {
+     "what": "The left foot. deg taps the toes.",
+     "at": [
+      100,
+      440
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ]
+     }
+    },
+    "baby-foot-r": {
+     "what": "The right foot. deg<0 taps the toes.",
+     "at": [
+      240,
+      440
+     ],
+     "range": {
+      "deg": [
+       -9,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": -172,
+    "pose": {
+     "baby-head": {
+      "deg": -14,
+      "dy": 44,
+      "sy": 0.92
+     },
+     "baby-body": {
+      "sy": 0.8,
+      "sx": 1.04
+     },
+     "baby-leg-l": {
+      "deg": -16,
+      "sy": 0.9
+     },
+     "baby-leg-r": {
+      "deg": 14,
+      "sy": 0.9
+     },
+     "baby-foot-l": {
+      "deg": 36
+     },
+     "baby-foot-r": {
+      "deg": -36
+     },
+     "baby-arm-l": {
+      "dy": 22
+     },
+     "baby-arm-r": {
+      "dy": 22
+     }
+    }
+   },
+   "raise": {
+    "baby-arm-l": {
+     "deg": -138,
+     "dx": -32,
+     "dy": -14,
+     "sx": 1.2,
+     "sy": 1.1
+    },
+    "baby-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It shivers in two short bursts, then holds still, surprised, and looks up at the frost on its head. Once it blinks.",
+    "needs-you": "It lets go of itself and holds the left arm up high next to its head, with wide, calm eyes. Only the arm waves a little.",
+    "celebrating": "A little hop, the eyes laugh and the mouth laughs. For once it doesn't shiver.",
+    "sleeping": "The head has sunk onto the crossed arms. It breathes slowly. Once it shivers very briefly.",
+    "stuck": "It lies on its back, frozen stiff. Its eyes stay OPEN and dazed. Only a foot twitches."
+   }
+  },
+  "grown": {
+   "about": "A sturdy frog that sits upright in profile, looks left, and leans on its two straight front legs. Ferns of frost on its back and thigh. It has all the time in the world.",
+   "box": [
+    222,
+    30,
+    540,
+    440
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body and head together. The rear stays on the ground. deg<0 leans forward and down (left), deg>0 sits up.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      676,
+      432
+     ],
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 2
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body, slow and deep, with the frost on it.",
+     "at": [
+      620,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.975,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.64,
+      "sx": 1.03
+     }
+    },
+    "grown-head": {
+     "what": "The heavy head. deg>0 lifts the snout, deg<0 lowers it. dy>0 sinks.",
+     "at": [
+      525,
+      240
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dy": [
+       -7,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4,
+      "dy": 140,
+      "dx": 6
+     }
+    },
+    "grown-lid-near": {
+     "what": "The level upper lid. dy<0 opens the eye wide, dy>0 lowers it: a slow, unbothered look.",
+     "at": [
+      468,
+      170
+     ],
+     "range": {
+      "dy": [
+       -16,
+       12
+      ]
+     }
+    },
+    "grown-lid-far": {
+     "at": [
+      405,
+      175
+     ],
+     "follows": {
+      "joint": "grown-lid-near",
+      "dy": 0.62
+     }
+    },
+    "grown-pupil-near": {
+     "what": "The near pupil. dx<0 looks ahead, dx>0 looks back.",
+     "at": [
+      466,
+      178
+     ],
+     "range": {
+      "dx": [
+       -5,
+       8
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-pupil-far": {
+     "at": [
+      403,
+      182
+     ],
+     "follows": {
+      "joint": "grown-pupil-near",
+      "dx": 0.6,
+      "dy": 0.6
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far front leg (left), from the shoulder. It carries weight. deg>0 swings it forward.",
+     "at": [
+      418,
+      292
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 62,
+      "dy": 104,
+      "dx": 44,
+      "sy": 0.8
+     }
+    },
+    "grown-hand-far": {
+     "what": "Its hand. deg>0 lifts the fingers, to tap them.",
+     "at": [
+      396,
+      428
+     ],
+     "range": {
+      "deg": [
+       -2,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near front leg, from the shoulder. deg>0 swings it forward.",
+     "at": [
+      472,
+      296
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 62,
+      "dy": 104,
+      "dx": 40,
+      "sy": 0.8
+     }
+    },
+    "grown-hand-near": {
+     "what": "Its hand. deg>0 lifts the fingers, to tap them patiently.",
+     "at": [
+      444,
+      428
+     ],
+     "range": {
+      "deg": [
+       -2,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "grown-thigh": {
+     "what": "The huge folded thigh with its fern of frost. Breathes a little.",
+     "at": [
+      690,
+      428
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ],
+      "deg": [
+       -2,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.92
+     }
+    },
+    "grown-foot": {
+     "what": "The long hind foot. deg>0 lifts the toes.",
+     "at": [
+      680,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       5
+      ]
+     }
+    },
+    "grown-shin": {
+     "what": "The shin under the thigh.",
+     "at": [
+      680,
+      428
+     ],
+     "range": {
+      "deg": [
+       -1,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "breath": {
+     "what": "a puff of cold breath in front of the snout. On for about half a second when it breathes out, two or three times in idle and working",
+     "show": [
+      "grown-breath"
+     ],
+     "hide": []
+    }
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "grown-head": {
+      "deg": -14,
+      "dy": 18
+     },
+     "grown-body": {
+      "sy": 0.9
+     },
+     "grown-arm-far": {
+      "deg": -20
+     },
+     "grown-hand-far": {
+      "deg": -40
+     },
+     "grown-arm-near": {
+      "deg": 14
+     },
+     "grown-hand-near": {
+      "deg": -50
+     },
+     "grown-foot": {
+      "deg": 38
+     },
+     "grown-lid-near": {
+      "dy": -16
+     }
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 146,
+     "dx": -42,
+     "dy": -22,
+     "sx": 1.05,
+     "sy": 1.12
+    },
+    "grown-hand-far": {
+     "deg": -60,
+     "dy": 8,
+     "sx": 1.1,
+     "sy": 1.35
+    },
+    "grown-head": {
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "Slow breaths, with the breath switch on for a moment after each. Once a very slow blink with the lids, and a long look back.",
+    "working": "It taps the fingers of its near hand, and nods slowly. Its breath shows now and then.",
+    "needs-you": "It holds its far front leg up high, left of its head, with a calm face. It can wait. Only the hand waves a little.",
+    "celebrating": "One strong, heavy hop, eyes-glad and mouth-open are on during it. It lands with a squash.",
+    "sleeping": "It has sunk down flat over its front legs, the chin on the ground, the eyes closed. Extremely slow breaths, as if it were frozen.",
+    "stuck": "Frozen stiff, it has tipped over. Its eyes stay OPEN and dazed. One foot twitches."
+   }
+  },
+  "last": {
+   "about": "A frog like a boulder, crouched, looking at you a bit to the left. A coat of thick ice crystals with a ridge of spikes, and a beard of icicles. Extremely heavy and calm.",
+   "box": [
+    516,
+    -60,
+    724,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body and head together, above the feet. dy<0 rises a little. deg<0 leans to the left.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      970,
+      441
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body with the whole coat. Very slow and deep.",
+     "at": [
+      980,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.975,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sy": 0.94,
+      "sx": 1.02
+     }
+    },
+    "last-ridge": {
+     "what": "The ridge of ice spikes. It trembles or rises a little: tiny values.",
+     "at": [
+      1030,
+      200
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big, heavy head with its beard. deg tilts it, dy>0 sinks.",
+     "at": [
+      850,
+      320
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -9,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 52,
+      "deg": -2
+     }
+    },
+    "last-beard": {
+     "what": "The beard of icicles. deg sways very little, a bit later than the head.",
+     "at": [
+      838,
+      336
+     ],
+     "range": {
+      "deg": [
+       -2.5,
+       2.5
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.5
+     }
+    },
+    "last-lid-near": {
+     "what": "The level upper lid. dy<0 opens the eye wide, dy>0 lowers it: a slow, unbothered look.",
+     "at": [
+      901,
+      222
+     ],
+     "range": {
+      "dy": [
+       -20,
+       11
+      ]
+     }
+    },
+    "last-lid-far": {
+     "at": [
+      763,
+      224
+     ],
+     "follows": {
+      "joint": "last-lid-near",
+      "dy": 0.92
+     }
+    },
+    "last-pupil-near": {
+     "what": "The near pupil. dx<0 looks left, dx>0 looks right.",
+     "at": [
+      899,
+      232
+     ],
+     "range": {
+      "dx": [
+       -7,
+       9
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-pupil-far": {
+     "at": [
+      761,
+      234
+     ],
+     "follows": {
+      "joint": "last-pupil-near",
+      "dx": 0.9,
+      "dy": 0.9
+     }
+    },
+    "last-arm-far": {
+     "what": "The left front leg, a pillar, from the shoulder. deg>0 swings it out to the left.",
+     "at": [
+      766,
+      312
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "Its hand. deg>0 lifts the fingers.",
+     "at": [
+      758,
+      428
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right front leg, a pillar, from the shoulder.",
+     "at": [
+      980,
+      312
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "Its hand. deg>0 lifts the fingers, to tap them slowly.",
+     "at": [
+      974,
+      428
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     }
+    },
+    "last-leg": {
+     "what": "The folded hind leg with its crystals. Breathes a little.",
+     "at": [
+      1120,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.975,
+       1.03
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot": {
+     "what": "The hind foot. deg>0 lifts the toes.",
+     "at": [
+      1150,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-body": {
+      "sy": 0.8,
+      "sx": 1.04
+     },
+     "last-ridge": {
+      "sy": 0.35,
+      "dy": 10
+     },
+     "last-head": {
+      "deg": -12,
+      "dy": 62
+     },
+     "last-beard": {
+      "sy": 0.5
+     },
+     "last-arm-far": {
+      "deg": 22
+     },
+     "last-hand-far": {
+      "deg": -30
+     },
+     "last-arm-near": {
+      "deg": -10
+     },
+     "last-hand-near": {
+      "deg": 30
+     },
+     "last-foot": {
+      "deg": 50
+     },
+     "last-lid-near": {
+      "dy": -20
+     }
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 142,
+     "dx": -40,
+     "dy": -40,
+     "sx": 0.95,
+     "sy": 1.15
+    },
+    "last-hand-far": {
+     "deg": 6,
+     "dy": 12,
+     "sy": 1.5
+    },
+    "last-head": {
+     "deg": 2,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "Extremely slow, deep breaths. The ridge trembles once. The lids lower and rise again, and it looks to one side and back.",
+    "working": "It taps the fingers of its near hand, very slowly, and the body rocks a little.",
+    "needs-you": "It holds its left front leg up high next to its head and keeps it there, with a calm face. Only the hand waves a little.",
+    "celebrating": "One slow, heavy hop with everything, eyes-glad and mouth-open are on during it. It lands with a squash, and the ridge shakes.",
+    "sleeping": "The head has sunk down between the front legs, the eyes are closed. Extremely slow breaths, like winter sleep.",
+    "stuck": "Frozen stiff, it has tipped over. Its eyes stay OPEN and dazed. One hand twitches."
+   }
+  }
+ }
+}

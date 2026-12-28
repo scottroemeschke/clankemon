@@ -1,0 +1,121 @@
+/// Tape. Plays a finished cut from a VHS tape, on a television with a tube, or both.
+/// The movie is `target/tape.mp4`. Try --params, then --set noise=0.1 or --set crt=0.
+namespace bloodshot.tape
+
+priv const MOVIE: str = "target/tape.mp4"
+/// How long the television takes to switch off: 14 pictures, as long as the fade it replaces.
+priv const OFF_S: f32 = 14.0 / 24.0
+
+priv const NAMES: [str; 28] = [
+    "soft", "bleed", "shift", "noise", "color_noise", "wobble", "bottom", "tracking",
+    "lines", "saturation", "lift", "sharpen", "dropouts",
+    "curve", "scan", "mask", "pitch", "glow", "corners", "bright", "line_count", "flicker", "shine", "apart",
+    "edge", "rim", "round", "full"
+]
+priv const FIRST: [f64; 28] = [
+    3.0, 26.0, 6.0, 0.05, 0.05, 1.2, 0.6, 0.0,
+    0.12, 1.05, 0.03, 0.5, 0.3,
+    0.035, 0.55, 0.45, 4.0, 0.35, 0.6, 1.5, 270.0, 0.02, 0.008, 0.8,
+    45.0, 0.5, 70.0, 0.0
+]
+priv const MOST: [f64; 28] = [
+    20.0, 120.0, 60.0, 1.0, 1.0, 40.0, 1.0, 1.0,
+    1.0, 3.0, 0.5, 4.0, 4.0,
+    0.3, 1.0, 1.0, 24.0, 3.0, 1.0, 6.0, 1080.0, 1.0, 1.0, 20.0,
+    400.0, 3.0, 540.0, 1.0
+]
+
+@derive(Copy)
+priv struct Settings { vhs: f32, crt: f32, off_at: f32, v: [f32; 28] }
+
+priv fn controls(mut p: bloodshot.FilmParams) -> Settings fails { bloodshot.Error } {
+    let vhs = p.float(bloodshot.FloatParam { name: "vhs", domain: .Look, initial: 1.0, min: 0.0, max: 1.0, help: "How much of the tape" })?
+    let crt = p.float(bloodshot.FloatParam { name: "crt", domain: .Look, initial: 1.0, min: 0.0, max: 1.0, help: "How much of the television" })?
+    let off = p.float(bloodshot.FloatParam { name: "off_at", domain: .Look, initial: 0.0, min: 0.0, max: 100000.0, help: "Second at which the television switches off, 0 for never" })?
+    let out = Settings { vhs: vhs.to_f32(), crt: crt.to_f32(), off_at: off.to_f32(), v: [0.0; 28] }
+    for i in 0..28 {
+        let x = p.float(bloodshot.FloatParam { name: NAMES[i], domain: .Look, initial: FIRST[i], min: 0.0, max: MOST[i] })?
+        out.v[i] = x.to_f32()
+    }
+    out
+}
+
+@derive(Copy)
+pub struct Tape { priv s: Settings, priv plate: bloodshot.VideoPlate }
+
+impl bloodshot.Painter for Tape {
+    fn draw(r: Tape, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        let st = v.style(ui.Style { bg: .Some(ui.Color.srgb(0u8, 0u8, 0u8, 1.0)) })
+        v.stack("root", ui.Box { style: st, w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut v =>
+            // The middle of the picture's time, so that rounding never picks its neighbor.
+            let t = (sample.frame * 2 + 1) * 1_000_000_000 / 48
+            stage.video(r.plate, t, ui.Rect.new(0.0, 0.0, sample.vw_pt, sample.vh_pt), 1.0)
+            let f = sample.frame.to_f32()
+            if r.s.vhs > 0.004 {
+                let c = bloodshot.gpu.CustomParams.zero()
+                for i in 0..13 { c = c.set(i, r.s.v[i]) }
+                let rect = ui.Rect.new(0.0, 0.0, sample.vw_pt, sample.vh_pt)
+                stage.shader(rect, bloodshot.gpu.ShaderKind.custom(bloodshot.gpu.CUSTOM_SHADER_VHS, c.set(13, f).raw()), 0.0, r.s.vhs)
+            }
+            // The picture collapses into a line and then a dot, behind the glass of the tube.
+            let off = (f / 24.0 - r.s.off_at) / OFF_S
+            if r.s.off_at > 0.0 && off >= 0.0 && off < 1.0 {
+                let gone = std.num.min<f32>(off + 1.0 / (24.0 * OFF_S), 1.0)
+                let c = bloodshot.gpu.codec_crunch_params(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, gone, 16.0, 7.0)
+                let rect = ui.Rect.new(0.0, 0.0, sample.vw_pt, sample.vh_pt)
+                stage.shader(rect, bloodshot.gpu.ShaderKind.custom(bloodshot.gpu.CUSTOM_SHADER_CODEC_CRUNCH, c.raw()), 0.0, 1.0)
+            }
+            if r.s.crt > 0.004 {
+                let c = bloodshot.gpu.CustomParams.zero()
+                for i in 0..11 { c = c.set(i, r.s.v[13 + i]) }
+                c = c.set(11, r.s.v[24]).set(12, r.s.v[25]).set(14, r.s.v[26]).set(15, r.s.v[27])
+                let rect = ui.Rect.new(0.0, 0.0, sample.vw_pt, sample.vh_pt)
+                stage.shader(rect, bloodshot.gpu.ShaderKind.custom(bloodshot.gpu.CUSTOM_SHADER_CRT, c.set(13, f).raw()), 0.0, r.s.crt)
+            }
+        }
+    }
+}
+
+priv fn film(s: Settings, movie: bloodshot.VideoSource) -> bloodshot.Scene<Tape> fails { bloodshot.Error } {
+    let length = movie.info.frame_count * 1_000_000_000 / 24
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Play")
+    seq.seek(length)
+    bloodshot.Scene<Tape> {
+        title: "Tape", duration_ns: length, rig: Tape { s, plate: movie.plate() }
+        spec: bloodshot.CanvasSpec {
+            width_px: bloodshot.EvenPx(movie.info.width), height_px: bloodshot.EvenPx(movie.info.height), fps: bloodshot.Fps(24u32)
+            scale: bloodshot.BackingScale.OneX, shutter_deg: bloodshot.ShutterDeg(0u16)
+            ..bloodshot.CanvasSpec.hd1080p60()
+        }
+        tl: seq.compile_timeline()?, audio: []
+    }
+}
+
+/// The movie has to stay open for the whole run, so this can't use `run_parametric_cli`.
+pub fn run(args: Vec<str>) -> u8 needs {
+    std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio, std.sys.Clock,
+    ui.WindowHost, bloodshot.Host, bloodshot.TextHost
+} {
+    let params = try { bloodshot.FilmParams.parse(args)? } catch { u => return cli.report(u) }
+    try {
+        params.apply_cli_overrides()?
+        let settings = controls(mut params)?
+        let .Some(opts) = params.finish()? else { return 0u8 }
+        let movie = bloodshot.VideoSource.open(MOVIE)?
+        defer movie.close()
+        let scene = film(settings, movie)?
+        bloodshot.run_scene_cli(scene, move opts)
+    } catch {
+        e => {
+            std.sys.Stdio.eprintln("bloodshot error [${e.kind}]: ${e.detail}")
+            1u8
+        }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        run(std.os.args())
+    }
+}

@@ -1,0 +1,1479 @@
+{
+ "about": "An Afghan hound whose coat is a crocheted wool blanket with silk ends. Very posh: slow, elegant movements, nose high. It's full of static, so the loose ends of its hair twitch by themselves, and it pretends not to notice.",
+ "forms": {
+  "baby": {
+   "about": "A small puppy that sits very straight and looks to the left. Its head is half of it. A small wool blanket is the coat on its back and drags on the floor behind it.",
+   "box": [
+    -30,
+    90,
+    400,
+    400
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole puppy, fixed at the floor. dy<0 jumps.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The head sinks down over the body. dy>0 crouches.",
+     "at": [
+      150,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ]
+     },
+     "sleep": {
+      "dy": 58
+     },
+     "ids": [
+      "baby-head-hold"
+     ]
+    },
+    "baby-body-hold": {
+     "at": [
+      150,
+      436
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     }
+    },
+    "baby-shawl-hold": {
+     "at": [
+      190,
+      442
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0062
+      }
+     }
+    },
+    "baby-body": {
+     "what": "The breast breathes.",
+     "at": [
+      152,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "baby-shawl": {
+     "what": "The blanket on its back. It breathes along, and swings a little.",
+     "at": [
+      190,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.08
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and knot. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      152,
+      344
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": -4
+     }
+    },
+    "baby-topknot": {
+     "what": "The silk knot on top of the head with its loose ends, which are full of static. sy above 1: they stand up straighter. deg sways it.",
+     "at": [
+      140,
+      238
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sy": [
+       0.86,
+       1.18
+      ]
+     },
+     "sleep": {
+      "sy": 0.82,
+      "deg": -8
+     }
+    },
+    "baby-ear": {
+     "what": "The near ear, long silk hair that hangs down. deg<0 swings it back (right) and up, deg>0 forward.",
+     "at": [
+      188,
+      258
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sy": 0.72
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear, also long silk. deg>0 swings it forward (left) and up, deg<0 back.",
+     "at": [
+      102,
+      266
+     ],
+     "range": {
+      "deg": [
+       -8,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.72
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them: how dare you.",
+     "at": [
+      130,
+      274
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "baby-lids": {
+     "what": "The upper lids, low because it's so posh. dy<0 opens the eyes wide, dy>0 lowers them.",
+     "at": [
+      130,
+      300
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ]
+     },
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ]
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      130,
+      300
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-lock1": {
+     "what": "The left loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      140,
+      234
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-lock2": {
+     "what": "The right loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      140,
+      234
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-leg": {
+     "what": "The near front leg. deg>0 swings the paw forward (left), dy<0 lifts it.",
+     "at": [
+      168,
+      384
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far front leg. deg>0 swings the paw forward (left), dy<0 lifts it.",
+     "at": [
+      130,
+      384
+     ],
+     "range": {
+      "deg": [
+       -8,
+       24
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "baby-leg-far-paw": {
+     "what": "Its paw. deg>0 lifts the toes.",
+     "at": [
+      130,
+      428
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "baby-leg-silk": {
+     "at": [
+      168,
+      430
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0088
+      }
+     }
+    },
+    "baby-leg-far-silk": {
+     "at": [
+      130,
+      430
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0088
+      }
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of celebrating, together with mouth-open, and never at the same time as eyes-closed",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-far": {
+     "deg": 142,
+     "dx": -58,
+     "dy": -66,
+     "sy": 1.3
+    },
+    "baby-lids": {
+     "dy": -4
+    },
+    "baby-brows": {
+     "dy": -2
+    }
+   },
+   "ideas": {
+    "idle": "It sits very straight, like the big ones do. An end of its knot twitches from static, and its eyes go up to look.",
+    "needs-you": "It holds one front paw up as high as it can and looks at you.",
+    "celebrating": "It forgets that it's posh: it crouches, jumps, eyes-glad and mouth-open on from 0.4 s to 1.6 s, ears fly, and it lands and sits straight again.",
+    "sleeping": "It has sunk down flat, head on the floor, and the blanket goes up and down.",
+    "talking": "It tells you something important, nose up, and its ears bounce.",
+    "stuck": "It lies on its back, legs up. Its eyes stay OPEN and dazed, lids up. The paws kick and an ear flops."
+   },
+   "fallen": {
+    "turn": 94,
+    "pose": {
+     "baby-lids": {
+      "dy": -16
+     },
+     "baby-shawl": {
+      "sx": 0.5
+     },
+     "baby-head": {
+      "deg": 8
+     },
+     "baby-ear": {
+      "deg": 34,
+      "sy": 0.85
+     },
+     "baby-ear-far": {
+      "deg": 30
+     },
+     "baby-leg": {
+      "deg": -10
+     },
+     "baby-leg-far": {
+      "deg": 36
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands in side view on four legs like at a dog show and looks to the left, nose in the air. A wool blanket with zigzag rows is its coat, and silk hangs from it.",
+   "box": [
+    238,
+    -90,
+    560,
+    570
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, tail, neck and head. dy>0 crouches.",
+     "at": [
+      570,
+      370
+     ],
+     "range": {
+      "dy": [
+       -3,
+       26
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-neck-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "The woolly body breathes.",
+     "at": [
+      575,
+      372
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-fringe": {
+     "what": "The silk ends that hang from the hem. sy above 1 and deg: they swing after every movement.",
+     "at": [
+      575,
+      350
+     ],
+     "range": {
+      "sy": [
+       0.88,
+       1.14
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.92
+     }
+    },
+    "grown-neck": {
+     "what": "The long neck with the silk on its breast and the head. deg<0 leans forward (left), deg>0 back, even prouder.",
+     "at": [
+      500,
+      330
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -40,
+      "dy": 30,
+      "dx": 26
+     }
+    },
+    "grown-bib": {
+     "what": "The long silk on its breast sways.",
+     "at": [
+      470,
+      220
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.62,
+      "deg": 10
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and knot. deg>0 lifts the nose, deg<0 lowers it. It likes it high.",
+     "at": [
+      458,
+      180
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 36,
+      "dy": 57,
+      "dx": -46
+     }
+    },
+    "grown-topknot": {
+     "what": "The silk knot on top of the head with its loose ends, which are full of static. sy above 1: they stand up straighter. deg sways it.",
+     "at": [
+      452,
+      96
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sy": [
+       0.86,
+       1.18
+      ]
+     },
+     "sleep": {
+      "sy": 0.82,
+      "deg": -8
+     }
+    },
+    "grown-ear": {
+     "what": "The near ear, long silk hair that hangs down. deg<0 swings it back (right) and up, deg>0 forward.",
+     "at": [
+      470,
+      118
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sy": 0.72
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, also long silk. deg>0 swings it forward (left) and up, deg<0 back.",
+     "at": [
+      414,
+      114
+     ],
+     "range": {
+      "deg": [
+       -8,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.72
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them: how dare you.",
+     "at": [
+      420,
+      126
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-lids": {
+     "what": "The upper lids, low because it's so posh. dy<0 opens the eyes wide, dy>0 lowers them.",
+     "at": [
+      424,
+      146
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ]
+     },
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ]
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      424,
+      146
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-lock1": {
+     "what": "The left loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      452,
+      92
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-lock2": {
+     "what": "The right loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      452,
+      92
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-lock3": {
+     "what": "The tall loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      452,
+      92
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with a ring at its end and silk hanging from it. deg wags it.",
+     "at": [
+      660,
+      284
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 58,
+      "dy": 4
+     }
+    },
+    "grown-leg-front": {
+     "what": "The near front leg from the shoulder: a silk bell-bottom with a paw. deg>0 swings the paw forward (left), dy<0 lifts it.",
+     "at": [
+      498,
+      330
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-leg-front-far": {
+     "what": "The far front leg from the shoulder. deg>0 swings the paw forward (left), dy<0 lifts it.",
+     "at": [
+      436,
+      330
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ],
+      "dy": [
+       -16,
+       0
+      ]
+     }
+    },
+    "grown-leg-front-far-paw": {
+     "what": "Its paw. deg>0 lifts the toes.",
+     "at": [
+      438,
+      424
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     }
+    },
+    "grown-leg-back": {
+     "what": "The near hind leg from the hip.",
+     "at": [
+      652,
+      330
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-leg-back-far": {
+     "what": "The far hind leg from the hip.",
+     "at": [
+      602,
+      334
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-leg-front-silk": {
+     "at": [
+      498,
+      424
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0105
+      }
+     }
+    },
+    "grown-leg-front-far-silk": {
+     "at": [
+      436,
+      424
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0105
+      }
+     }
+    },
+    "grown-leg-back-silk": {
+     "at": [
+      656,
+      424
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0105
+      }
+     }
+    },
+    "grown-leg-back-far-silk": {
+     "at": [
+      602,
+      424
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0105
+      }
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of celebrating, together with mouth-open, and never at the same time as eyes-closed",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-front-far": {
+     "deg": 130,
+     "dx": -18,
+     "dy": -60,
+     "sy": 1.3
+    },
+    "grown-leg-front-far-paw": {
+     "deg": 20
+    },
+    "grown-lids": {
+     "dy": -4
+    },
+    "grown-brows": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a statue at a dog show and breathes. One loose end of the knot twitches from static, and only its pupils move: did anybody see that? It hasn't noticed a thing.",
+    "working": "It struts on the spot like in a show ring: near front with far hind leg, then the other two, in a steady beat. The silk swings after every step, the nose stays high.",
+    "needs-you": "It holds one front paw up high next to its head, very elegantly, and looks at you with raised brows.",
+    "celebrating": "It crouches, jumps, eyes-glad and mouth-open on from 0.5 s to 1.7 s, both ears and all the silk fly up, the knot stands on end, and it lands, settles, and is posh again.",
+    "sleeping": "It lies on its belly in its own blanket, head stretched out on the floor. The wool rises and sinks clearly, the fringe goes along, an ear and the tail twitch.",
+    "talking": "It explains something from high above: the nose goes up at the end of every sentence, the brows rise, an ear swings.",
+    "stuck": "It lies on its back with its legs in the air. Its eyes stay OPEN and dazed, lids up. The legs kick a little, and an end of the knot twitches."
+   },
+   "fallen": {
+    "turn": 178,
+    "pose": {
+     "grown-lids": {
+      "dy": -14
+     },
+     "grown-neck": {
+      "deg": -82,
+      "dy": -26,
+      "dx": 36
+     },
+     "grown-head": {
+      "deg": 6
+     },
+     "grown-bib": {
+      "sy": 0.8
+     },
+     "grown-tail": {
+      "deg": 72
+     },
+     "grown-ear": {
+      "deg": -10,
+      "sy": 0.8
+     },
+     "grown-ear-far": {
+      "deg": 20
+     },
+     "grown-leg-front": {
+      "deg": -20
+     },
+     "grown-leg-front-far": {
+      "deg": 24
+     },
+     "grown-leg-back": {
+      "deg": -22
+     },
+     "grown-leg-back-far": {
+      "deg": 18
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge. It sits upright in front on two big paws, and its back is a wide wool blanket with zigzag rows down to the floor, like a king-size bed. It looks a bit to the left, down its long nose.",
+   "box": [
+    580,
+    -130,
+    710,
+    620
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The big woolly body with the tail, over the floor. sy<1 crouches.",
+     "at": [
+      1020,
+      445
+     ],
+     "range": {
+      "sy": [
+       0.88,
+       1.03
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.84,
+      "sx": 1.02
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The woolly body breathes, slowly and deeply.",
+     "at": [
+      1020,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.025
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-fringe": {
+     "what": "The silk ends that lie on the floor under the hem. deg and sx: they shift a little.",
+     "at": [
+      1020,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The breast with its long silk, and the head. deg<0 leans forward (left), dy>0 sinks.",
+     "at": [
+      880,
+      380
+     ],
+     "range": {
+      "deg": [
+       -7,
+       5
+      ],
+      "dy": [
+       -3,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 28,
+      "deg": -6
+     }
+    },
+    "last-bib": {
+     "what": "The long silk from the neck to the paws. It sways, and it gets shorter when the head sinks.",
+     "at": [
+      856,
+      404
+     ],
+     "range": {
+      "sy": [
+       0.96,
+       1.03
+      ],
+      "sx": [
+       0.98,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.42,
+      "sx": 1.04
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and knot. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      850,
+      190
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 148,
+      "deg": 4,
+      "dx": -8
+     }
+    },
+    "last-topknot": {
+     "what": "The silk knot on top of the head with its loose ends, which are full of static. sy above 1: they stand up straighter. deg sways it.",
+     "at": [
+      842,
+      80
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sy": [
+       0.86,
+       1.18
+      ]
+     },
+     "sleep": {
+      "sy": 0.82,
+      "deg": -8
+     }
+    },
+    "last-ear": {
+     "what": "The near ear, long silk hair that hangs down. deg<0 swings it back (right) and up, deg>0 forward.",
+     "at": [
+      888,
+      94
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sy": 0.72
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear, also long silk. deg>0 swings it forward (left) and up, deg<0 back.",
+     "at": [
+      798,
+      102
+     ],
+     "range": {
+      "deg": [
+       -8,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.72
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them: how dare you.",
+     "at": [
+      826,
+      120
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-lids": {
+     "what": "The upper lids, low because it's so posh. dy<0 opens the eyes wide, dy>0 lowers them.",
+     "at": [
+      826,
+      146
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ]
+     },
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ]
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      826,
+      146
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-lock1": {
+     "what": "The low left loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      842,
+      78
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-lock2": {
+     "what": "The low right loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      842,
+      78
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-lock3": {
+     "what": "The left loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      842,
+      78
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-lock4": {
+     "what": "The right loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      842,
+      78
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-lock5": {
+     "what": "The middle loose end of the knot. It twitches by itself from static: tiny quick steps.",
+     "at": [
+      842,
+      78
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail with a ring at its end and silk hanging from it. deg wags it.",
+     "at": [
+      1112,
+      214
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 46,
+      "dy": 10
+     }
+    },
+    "last-leg": {
+     "what": "The near front leg: silk and a big paw. deg>0 swings the paw forward (left), dy<0 lifts it.",
+     "at": [
+      892,
+      340
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-leg-paw": {
+     "what": "Its paw. deg>0 lifts the toes.",
+     "at": [
+      900,
+      416
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far front leg. deg>0 swings the paw forward (left), dy<0 lifts it.",
+     "at": [
+      786,
+      340
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ],
+      "dy": [
+       -16,
+       0
+      ]
+     }
+    },
+    "last-leg-far-paw": {
+     "what": "Its paw. deg>0 lifts the toes.",
+     "at": [
+      792,
+      416
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of celebrating, together with mouth-open, and never at the same time as eyes-closed",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-far": {
+     "deg": 146,
+     "dx": -54,
+     "dy": -140,
+     "sy": 1.35,
+     "sx": 0.9
+    },
+    "last-leg-far-paw": {
+     "deg": 12
+    },
+    "last-lids": {
+     "dy": -4
+    },
+    "last-brows": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It sits like a king and breathes slowly. The crown of hair twitches at one end, the pupils go there and come back. Beneath its dignity.",
+    "working": "It works like a king: it taps one big paw, then the other, and nods gravely at each result. The whole blanket sways along.",
+    "needs-you": "It holds one big paw up high next to its head and looks at you, brows raised.",
+    "celebrating": "It crouches, heaves itself up, eyes-glad and mouth-open on from 0.5 s to 1.7 s, ears fly out like curtains, the crown stands on end, and it lands with all its weight and the wool bounces.",
+    "sleeping": "Its head lies on its paws, and the wool rises and sinks like a bed with somebody in it. An ear flicks, the tail curls.",
+    "talking": "It gives a royal speech: slow nods, the nose goes up, one paw underlines the important word.",
+    "stuck": "It lies there like a bed that fell over. Its eyes stay OPEN and dazed, lids up. A paw kicks, the tail flops, an end of the crown twitches."
+   },
+   "fallen": {
+    "turn": 178,
+    "pose": {
+     "last-lids": {
+      "dy": -14
+     },
+     "last-hip": {
+      "sy": 0.74
+     },
+     "last-neck": {
+      "deg": -80,
+      "dy": -64,
+      "dx": 84
+     },
+     "last-bib": {
+      "sy": 0.8
+     },
+     "last-head": {
+      "deg": 4
+     },
+     "last-tail": {
+      "deg": 66
+     },
+     "last-ear": {
+      "deg": -6,
+      "sy": 0.8
+     },
+     "last-ear-far": {
+      "deg": 20
+     },
+     "last-leg": {
+      "deg": -14
+     },
+     "last-leg-far": {
+      "deg": 20
+     }
+    }
+   }
+  }
+ }
+}

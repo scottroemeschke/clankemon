@@ -1,0 +1,1112 @@
+{
+ "about": "A chameleon whose skin is the peel of a lemon. It is slow, takes long pauses, and always has a twist at the end: its tail is a corkscrew of its own peel, which winds up tightly and springs open. Its two turret eyes look in different directions, each on its own.",
+ "forms": {
+  "baby": {
+   "about": "A round yellow baby chameleon, mostly head, low on the ground, with blue mittens for feet and two big round eyes in blue turrets. It looks left. Its tail has only just curled up.",
+   "box": [
+    -10,
+    120,
+    340,
+    355
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, head and tail above the feet. dy>0 sinks to the ground, deg rocks it back and forth like a chameleon that pretends to be a leaf.",
+     "at": [
+      180,
+      436
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-body": {
+     "what": "The round body, breathing.",
+     "at": [
+      190,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big round head with both eyes. deg>0 lifts the snout, deg<0 lowers it.",
+     "at": [
+      190,
+      380
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": -4
+     }
+    },
+    "baby-tail": {
+     "what": "The tail: a corkscrew of its own peel, light and springy. sx and sy stretch it like a spring (both around 1.15 when it springs open, 0.85 when it is pressed together), deg sways it.",
+     "at": [
+      226,
+      378
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "sx": [
+       0.85,
+       1.2
+      ],
+      "sy": [
+       0.8,
+       1.25
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "deg": 6
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The last turns of the corkscrew. They bounce later than the rest. deg curls and uncurls them.",
+     "at": [
+      280,
+      330
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far front leg, at the left. deg>0 lifts it forward and up. That is the one it raises when it needs you.",
+     "at": [
+      110,
+      372
+     ],
+     "range": {
+      "deg": [
+       -6,
+       30
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-paw-far": {
+     "what": "Its blue mitten. deg waves it.",
+     "at": [
+      96,
+      424
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "baby-paw-near": {
+     "what": "The near front mitten on the ground. It may tap.",
+     "at": [
+      190,
+      444
+     ],
+     "range": {
+      "deg": [
+       -2,
+       16
+      ]
+     }
+    },
+    "baby-paw-hind": {
+     "what": "The hind mitten.",
+     "at": [
+      228,
+      440
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ]
+     }
+    },
+    "baby-pupil-near": {
+     "what": "The pupil of the near eye. It looks around on its own, and is often not where the other one looks.",
+     "at": [
+      158,
+      320
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -4.8,
+       4.8
+      ]
+     }
+    },
+    "baby-pupil-far": {
+     "what": "The pupil of the far eye. It looks around on its own.",
+     "at": [
+      90,
+      300
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3.0,
+       3.0
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "Both heavy upper lids. dy>0 lowers them (telling a story, enjoying a pause), dy<0 opens the eyes wide (surprised).",
+     "at": [
+      158,
+      320
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4.800000000000001
+      ]
+     },
+     "ids": [
+      "baby-lid-near",
+      "baby-lid-far"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "both eyes shut",
+     "show": [
+      "baby-shut-near",
+      "baby-shut-far"
+     ],
+     "hide": [
+      "baby-eyes-near",
+      "baby-eyes-far"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating. On during the whole jump, together with mouth-open",
+     "show": [
+      "baby-glad-near",
+      "baby-glad-far"
+     ],
+     "hide": [
+      "baby-eyes-near-hold",
+      "baby-eyes-far-hold",
+      "baby-shut-near-hold",
+      "baby-shut-far-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-far": {
+     "deg": 128,
+     "dx": -30,
+     "dy": -12,
+     "sy": 1.35
+    },
+    "baby-paw-far": {
+     "deg": -30
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, and its two eyes look around on their own, one after the other. Its tail springs a little.",
+    "needs-you": "The far mitten is high up at the left, next to its head, and waves two or three times. Both eyes look at the human. The mouth is shut.",
+    "celebrating": "It crouches, the tail pressed together, then jumps, and the tail springs open. eyes-glad and mouth-open are on from 0.35 s to 1.6 s.",
+    "sleeping": "eyes-closed the whole time. Head flat on the ground, the body swells and sinks, the tail opens and closes with each breath like a spring, a mitten twitches.",
+    "talking": "It tells its first story, with wide eyes: head up at the good part, the tail springs open at the end.",
+    "stuck": "Its eyes stay OPEN and dazed, the lids wide open, and the two pupils drift in different directions. The corkscrew tail slowly pulls together and then springs out again, and one foot twitches. Never eyes-closed."
+   },
+   "fallen": {
+    "turn": -172,
+    "pose": {
+     "baby-head": {
+      "deg": 6
+     },
+     "baby-body": {
+      "dy": -34,
+      "sy": 0.85
+     },
+     "baby-tail": {
+      "deg": -70,
+      "sy": 0.7
+     },
+     "baby-tail-tip": {
+      "deg": 40
+     },
+     "baby-leg-far": {
+      "deg": -40,
+      "dy": -20
+     },
+     "baby-paw-far": {
+      "deg": 30
+     },
+     "baby-paw-near": {
+      "deg": 14,
+      "dy": -34
+     },
+     "baby-paw-hind": {
+      "deg": -16,
+      "dy": -30
+     },
+     "baby-lids": {
+      "dy": -12
+     },
+     "baby-pupil-near": {
+      "dx": -7,
+      "dy": 5
+     },
+     "baby-pupil-far": {
+      "dx": 5,
+      "dy": -3
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A plump lemon yellow chameleon on four short blue legs, in side view to the left. It does everything in slow motion. Its peel has come off from the hip on, and springs up behind it as a long corkscrew. Two turret eyes that move on their own.",
+   "box": [
+    230,
+    -60,
+    650,
+    535
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      520,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, head and tail above the legs. dy>0 sinks down over the feet, deg rocks it slowly back and forth, like a leaf in the wind: that is how chameleons walk.",
+     "at": [
+      540,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "dx": [
+       -10,
+       10
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 50
+     }
+    },
+    "grown-body": {
+     "what": "The body with the blue hip, breathing.",
+     "at": [
+      540,
+      388
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with its tall helmet. deg>0 lifts the snout, deg<0 lowers it.",
+     "at": [
+      486,
+      250
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -6,
+       14
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 82,
+      "deg": -4,
+      "dx": -10
+     }
+    },
+    "grown-tail": {
+     "what": "The tail: a corkscrew of its own peel, light and springy. sx and sy stretch it like a spring (both around 1.15 when it springs open, 0.85 when it is pressed together), deg sways it.",
+     "at": [
+      652,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.8,
+       1.2
+      ],
+      "sy": [
+       0.7,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.75,
+      "deg": 10
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The last turns of the corkscrew. They bounce later than the rest. deg curls and uncurls them.",
+     "at": [
+      742,
+      190
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "grown-leg-fore": {
+     "what": "The near front leg. deg>0 lifts it forward. That is the one it raises when it needs you.",
+     "at": [
+      456,
+      326
+     ],
+     "range": {
+      "deg": [
+       -8,
+       22
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-paw-fore": {
+     "what": "Its mitten. deg waves or taps it.",
+     "at": [
+      438,
+      424
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-leg-fore-far": {
+     "what": "The far front leg.",
+     "at": [
+      492,
+      320
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ]
+     }
+    },
+    "grown-leg-hind": {
+     "what": "The near hind leg.",
+     "at": [
+      618,
+      330
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-leg-hind-far": {
+     "what": "The far hind leg.",
+     "at": [
+      618,
+      330
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-pupil-near": {
+     "what": "The pupil of the near eye. It looks around on its own, and is often not where the other one looks.",
+     "at": [
+      431,
+      211
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -4.2,
+       4.2
+      ]
+     }
+    },
+    "grown-pupil-far": {
+     "what": "The pupil of the far eye. It looks around on its own.",
+     "at": [
+      368,
+      189
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2.4,
+       2.4
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both heavy upper lids. dy>0 lowers them (telling a story, enjoying a pause), dy<0 opens the eyes wide (surprised).",
+     "at": [
+      431,
+      211
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4.0
+      ]
+     },
+     "ids": [
+      "grown-lid-near",
+      "grown-lid-far"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "both eyes shut",
+     "show": [
+      "grown-shut-near",
+      "grown-shut-far"
+     ],
+     "hide": [
+      "grown-eyes-near",
+      "grown-eyes-far"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating. On during the whole jump, together with mouth-open",
+     "show": [
+      "grown-glad-near",
+      "grown-glad-far"
+     ],
+     "hide": [
+      "grown-eyes-near-hold",
+      "grown-eyes-far-hold",
+      "grown-shut-near-hold",
+      "grown-shut-far-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-fore": {
+     "deg": 128,
+     "dx": -84,
+     "dy": -30,
+     "sy": 1.12
+    },
+    "grown-paw-fore": {
+     "deg": -30
+    }
+   },
+   "ideas": {
+    "idle": "It rocks very slowly, and its two eyes look around on their own. Now and then the tail springs.",
+    "working": "It works on its story: it rocks forward and back, one mitten taps, the head nods, the tail winds itself up tightly and springs open, once per loop.",
+    "needs-you": "The near front mitten is high up at the left, in front of its snout, and waves two or three times. Both eyes look at the human, calm. The mouth is shut.",
+    "celebrating": "It crouches, the tail pressed together, then jumps, and the tail springs open: what a twist. eyes-glad and mouth-open are on from 0.35 s to 1.6 s.",
+    "sleeping": "eyes-closed the whole time. It lies on its belly with its chin on the ground, the body swells and sinks deeply, and the tail opens and closes with each breath like a spring.",
+    "talking": "It tells a story: slowly, the head goes up, a pause with lowered lids, then the twist, and the tail springs open.",
+    "stuck": "Its eyes stay OPEN and dazed, the lids wide open, and the two pupils drift in different directions. The corkscrew tail slowly pulls together and then springs out again, and one foot twitches. Never eyes-closed."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "grown-hip": {
+      "deg": -4
+     },
+     "grown-tail": {
+      "deg": -45
+     },
+     "grown-head": {
+      "deg": 38
+     },
+     "grown-leg-fore": {
+      "deg": 16
+     },
+     "grown-leg-fore-far": {
+      "deg": -12
+     },
+     "grown-leg-hind": {
+      "deg": 12
+     },
+     "grown-leg-hind-far": {
+      "deg": -14
+     },
+     "grown-paw-fore": {
+      "deg": -14
+     },
+     "grown-lids": {
+      "dy": -14
+     },
+     "grown-pupil-near": {
+      "dx": -7,
+      "dy": 3
+     },
+     "grown-pupil-far": {
+      "dx": 4,
+      "dy": -3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy chameleon that sits upright like an old storyteller. Under its loosened yellow peel it is blue all over. It presses its fingertips together in front of its chest. The head with the tall helmet looks left. The corkscrew tail lies on the ground at the right.",
+   "box": [
+    600,
+    -120,
+    640,
+    595
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      912,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The whole upper body with the arms and the head, on its seat. deg leans it: deg<0 to the left, toward the listener.",
+     "at": [
+      912,
+      438
+     ],
+     "range": {
+      "deg": [
+       -4,
+       3
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "deg": -1
+     }
+    },
+    "last-body": {
+     "what": "The heavy body with the loose peel and both arms, breathing.",
+     "at": [
+      912,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "last-head": {
+     "what": "The big head with its tall helmet. deg>0 lifts the snout, deg<0 lowers it.",
+     "at": [
+      930,
+      220
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 40,
+      "deg": -9
+     }
+    },
+    "last-tail": {
+     "what": "The tail: a corkscrew of its own peel, light and springy. sx and sy stretch it like a spring (both around 1.15 when it springs open, 0.85 when it is pressed together), deg sways it.",
+     "at": [
+      1040,
+      430
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "sx": [
+       0.85,
+       1.08
+      ],
+      "sy": [
+       0.75,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-tail-tip": {
+     "what": "The last turns of the corkscrew. They bounce later than the rest. deg curls and uncurls them.",
+     "at": [
+      1150,
+      300
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "Its arm at the left, with the hand at the chest. That is the one it raises when it needs you.",
+     "at": [
+      806,
+      244
+     ],
+     "range": {
+      "deg": [
+       -5,
+       9
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The forearm at the left. deg<0 moves the hand up, deg>0 down. A bit of up and down on both taps the fingertips together.",
+     "at": [
+      766,
+      330
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-hand-far": {
+     "what": "The left hand with two claws. deg taps it against the other one.",
+     "at": [
+      824,
+      356
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "Its arm at the right.",
+     "at": [
+      1002,
+      244
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The forearm at the right. deg>0 moves the hand up, deg<0 down.",
+     "at": [
+      1042,
+      330
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-hand-near": {
+     "what": "The right hand with two claws. deg taps it against the other one.",
+     "at": [
+      962,
+      356
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ]
+     }
+    },
+    "last-paw-far": {
+     "what": "The foot at the left.",
+     "at": [
+      850,
+      444
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ]
+     }
+    },
+    "last-paw-near": {
+     "what": "The foot at the right.",
+     "at": [
+      960,
+      444
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    },
+    "last-pupil-near": {
+     "what": "The pupil of the near eye. It looks around on its own, and is often not where the other one looks.",
+     "at": [
+      893,
+      152
+     ],
+     "range": {
+      "dx": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5.3999999999999995,
+       5.3999999999999995
+      ]
+     }
+    },
+    "last-pupil-far": {
+     "what": "The pupil of the far eye. It looks around on its own.",
+     "at": [
+      803,
+      123
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3.0,
+       3.0
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both heavy upper lids. dy>0 lowers them (telling a story, enjoying a pause), dy<0 opens the eyes wide (surprised).",
+     "at": [
+      893,
+      152
+     ],
+     "range": {
+      "dy": [
+       -8,
+       6.4
+      ]
+     },
+     "ids": [
+      "last-lid-near",
+      "last-lid-far"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "both eyes shut",
+     "show": [
+      "last-shut-near",
+      "last-shut-far"
+     ],
+     "hide": [
+      "last-eyes-near",
+      "last-eyes-far"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating. On during the whole jump, together with mouth-open",
+     "show": [
+      "last-glad-near",
+      "last-glad-far"
+     ],
+     "hide": [
+      "last-eyes-near-hold",
+      "last-eyes-far-hold",
+      "last-shut-near-hold",
+      "last-shut-far-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 88,
+     "dx": -34,
+     "dy": -6
+    },
+    "last-forearm-far": {
+     "deg": -168
+    },
+    "last-hand-far": {
+     "deg": 34
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, its two eyes look around on their own, and it taps its fingertips together.",
+    "working": "It thinks up a twist: the fingertips tap together again and again, quickly, one after the other, the eyes wander, it leans forward, and at the best idea the tail springs open.",
+    "needs-you": "One arm is high up at the left, next to its head, with the claws at the top, and waves two or three times. Both eyes look at the human, calm. The mouth is shut.",
+    "celebrating": "It presses itself down, the tail squeezed together, then the heavy body hops, and the tail springs open. eyes-glad and mouth-open are on from 0.35 s to 1.6 s.",
+    "sleeping": "eyes-closed the whole time. The head has sunk onto its chest, the big body swells and sinks deeply, the head follows a little later, the tail opens and closes like a spring, a claw twitches.",
+    "talking": "It tells the end of the story: leans toward you, a pause with lowered lids and fingertips together, then the twist: the head goes up, the hands open, and the tail springs.",
+    "stuck": "Its eyes stay OPEN and dazed, the lids wide open, and the two pupils drift in different directions. The corkscrew tail slowly pulls together and then springs out again, and one foot twitches. Never eyes-closed."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "last-head": {
+      "deg": -14
+     },
+     "last-tail": {
+      "deg": 10,
+      "sx": 0.3,
+      "sy": 0.45
+     },
+     "last-body": {
+      "sx": 0.84
+     },
+     "last-arm-far": {
+      "deg": 48,
+      "dx": -6
+     },
+     "last-forearm-far": {
+      "deg": 128
+     },
+     "last-hand-far": {
+      "deg": 30
+     },
+     "last-arm-near": {
+      "deg": -32
+     },
+     "last-forearm-near": {
+      "deg": -50
+     },
+     "last-paw-far": {
+      "deg": -14,
+      "dy": 4
+     },
+     "last-paw-near": {
+      "deg": 16,
+      "dy": 4
+     },
+     "last-lids": {
+      "dy": -22
+     },
+     "last-pupil-near": {
+      "dx": -9,
+      "dy": 4
+     },
+     "last-pupil-far": {
+      "dx": 4,
+      "dy": -4
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1211 @@
+{
+ "about": "A small ghostly fox king that floats. It has no hind legs: the body runs into one big fox tail with the bands of a coral snake. On its back is a black mantle with hedgehog quills that are neon tubes full of bubbles, and three to five more are its crown. It weighs almost nothing, glides without a sound, and moves smoothly and proudly. Only the neon flickers.",
+ "forms": {
+  "baby": {
+   "about": "Floats a little above the ground with its short tail behind it on the right. Big head, looks at us and a bit to the left. Three small quills are its crown, and three grow from its back.",
+   "box": [
+    30,
+    130,
+    280,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature. It floats: dy<0 rises, dy>0 sinks. dx glides. sy squashes and stretches.",
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "dx": [
+       -12,
+       12
+      ],
+      "dy": [
+       -45,
+       5
+      ],
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ]
+     },
+     "sleep": {
+      "dy": 7
+     }
+    },
+    "baby-body": {
+     "what": "The body, without head and arms. For breathing.",
+     "at": [
+      168,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and crown. deg<0 tilts it to the left, deg>0 to the right. dy>0 sinks it onto the body.",
+     "at": [
+      164,
+      362
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 40,
+      "deg": -8,
+      "dx": -4
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it fall outward, deg>0 brings it to the crown.",
+     "at": [
+      116,
+      268
+     ],
+     "range": {
+      "deg": [
+       -18,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 lets it fall outward.",
+     "at": [
+      206,
+      266
+     ],
+     "range": {
+      "deg": [
+       -8,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-crown": {
+     "what": "The three small quills on the head. sy stretches them when it's excited.",
+     "at": [
+      163,
+      258
+     ],
+     "range": {
+      "sy": [
+       0.85,
+       1.2
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sy": 0.85
+     }
+    },
+    "baby-quills": {
+     "what": "The three quills on its back. deg<0 raises them, deg>0 lays them down.",
+     "at": [
+      186,
+      366
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dy": 6
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm. deg>0 lifts the paw, deg<0 lowers it.",
+     "at": [
+      142,
+      377
+     ],
+     "range": {
+      "deg": [
+       -20,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 32,
+      "dx": 4
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm. deg>0 lifts the paw to the left and up, deg<0 lowers it.",
+     "at": [
+      182,
+      372
+     ],
+     "range": {
+      "deg": [
+       -20,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "dy": 14
+     }
+    },
+    "baby-tail": {
+     "what": "The tail. deg<0 lifts its tip, deg>0 lowers it.",
+     "at": [
+      174,
+      396
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "baby-far-pupil",
+      "baby-near-pupil"
+     ],
+     "at": [
+      150,
+      312
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 is surprise.",
+     "at": [
+      150,
+      278
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "neon-off": {
+     "what": "All its neon goes out: the quills are only dark glass. It does this to sneak, and while it sleeps. Fast off-on-off is a flicker, like an old neon sign.",
+     "show": [],
+     "hide": [
+      "baby-lit1",
+      "baby-lit1h",
+      "baby-lit3",
+      "baby-lit3h",
+      "baby-lit5",
+      "baby-lit5h",
+      "baby-lit7",
+      "baby-lit7h",
+      "baby-lit9",
+      "baby-lit9h",
+      "baby-lit11",
+      "baby-lit11h"
+     ]
+    }
+   },
+   "asleep": [
+    "neon-off"
+   ],
+   "ideas": {
+    "idle": "baby-all bobs slowly up and down in the air, the baby-tail sways a moment later, and once the neon flickers off and on.",
+    "needs-you": "It rises with baby-all, looks at us with baby-pupils, lifts baby-arm-far and waves with it, baby-head tilts and the crown stretches.",
+    "celebrating": "It sinks, shoots up with baby-all, both arms up, mouth-open, baby-quills raised, neon flickers, and it floats down.",
+    "sleeping": "It lies on the ground with its head on its paws and its neon off, and only baby-body and baby-head rise and sink a little."
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -170,
+     "dx": 60,
+     "dy": -40,
+     "sx": 1.5,
+     "sy": 1.5
+    }
+   }
+  },
+  "grown": {
+   "about": "Floats upright above its big tail, which sweeps forward to the left under it. Looks to the left and a bit toward us. Over its raised left paw hovers a small flame of neon tube. Eleven neon quills open like a fan behind its back, on the right.",
+   "box": [
+    260,
+    -55,
+    500,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature. It floats: dy<0 rises, dy>0 sinks. dx glides. sy squashes and stretches.",
+     "at": [
+      500,
+      440
+     ],
+     "range": {
+      "dx": [
+       -20,
+       20
+      ],
+      "dy": [
+       -40,
+       3
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-upper": {
+     "what": "Everything above the tail: body, arms, head, quills. deg<0 leans forward (left), deg>0 leans back proudly. dy>0 crouches.",
+     "at": [
+      552,
+      350
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -24,
+      "dy": 34
+     }
+    },
+    "grown-body": {
+     "what": "The body alone, for breathing.",
+     "at": [
+      552,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and crown. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      520,
+      222
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -4,
+       8
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 40,
+      "dx": -12
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 turns it forward and down, deg>0 back.",
+     "at": [
+      449,
+      123
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 lays it back.",
+     "at": [
+      517,
+      121
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-crown": {
+     "what": "The three neon quills on its head. sy stretches them.",
+     "at": [
+      479,
+      116
+     ],
+     "range": {
+      "sy": [
+       0.85,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.85
+     }
+    },
+    "grown-quills-top": {
+     "what": "The upper quills of the fan. deg<0 spreads the fan open, deg>0 folds it down to the others.",
+     "at": [
+      552,
+      262
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 64
+     }
+    },
+    "grown-quills-mid": {
+     "what": "The middle quills. deg<0 raises them, deg>0 lowers them.",
+     "at": [
+      562,
+      270
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "grown-quills-low": {
+     "what": "The lower quills. deg>0 spreads the fan open, deg<0 folds it up.",
+     "at": [
+      568,
+      296
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-arm-far": {
+     "what": "The raised left arm, with the hand and the flame. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      478,
+      278
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-hand-far": {
+     "what": "The left forearm and paw, with the flame over it. deg>0 lifts the paw, deg<0 lowers it.",
+     "at": [
+      440,
+      328
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-flame": {
+     "what": "The small neon flame that hovers over the left paw. It can rise, circle and grow.",
+     "at": [
+      367,
+      270
+     ],
+     "range": {
+      "dx": [
+       -14,
+       10
+      ],
+      "dy": [
+       -26,
+       8
+      ],
+      "deg": [
+       -25,
+       25
+      ],
+      "sx": [
+       0.7,
+       1.25
+      ],
+      "sy": [
+       0.7,
+       1.35
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm, bent in front of the body. deg>0 swings it forward and up (left), deg<0 back.",
+     "at": [
+      528,
+      266
+     ],
+     "range": {
+      "deg": [
+       -12,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-hand-near": {
+     "what": "The right forearm and paw. deg>0 lifts the paw, deg<0 lowers it.",
+     "at": [
+      540,
+      330
+     ],
+     "range": {
+      "deg": [
+       -24,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail, which sweeps to the left. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      556,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ]
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The front half of the tail. deg>0 curls the tip up, deg<0 lowers it.",
+     "at": [
+      472,
+      408
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils: where it looks. dx>0 is toward us.",
+     "ids": [
+      "grown-far-pupil",
+      "grown-near-pupil"
+     ],
+     "at": [
+      464,
+      158
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprise, dy>0 is concentration.",
+     "at": [
+      468,
+      132
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "neon-off": {
+     "what": "All its neon goes out: the quills are only dark glass. It does this to sneak, and while it sleeps. Fast off-on-off is a flicker, like an old neon sign.",
+     "show": [],
+     "hide": [
+      "grown-lit1",
+      "grown-lit1h",
+      "grown-lit3",
+      "grown-lit3h",
+      "grown-lit5",
+      "grown-lit5h",
+      "grown-lit7",
+      "grown-lit7h",
+      "grown-lit9",
+      "grown-lit9h",
+      "grown-lit11",
+      "grown-lit11h",
+      "grown-lit13",
+      "grown-lit13h",
+      "grown-lit15",
+      "grown-lit15h",
+      "grown-lit17",
+      "grown-lit17h",
+      "grown-lit19",
+      "grown-lit19h",
+      "grown-lit21",
+      "grown-lit22",
+      "grown-lit23",
+      "grown-lit23h",
+      "grown-lit25",
+      "grown-lit25h",
+      "grown-lit27",
+      "grown-lit27h"
+     ]
+    },
+    "flame-out": {
+     "what": "The small flame over the paw is gone.",
+     "show": [],
+     "hide": [
+      "grown-flame-in"
+     ]
+    }
+   },
+   "asleep": [
+    "neon-off",
+    "flame-out"
+   ],
+   "ideas": {
+    "idle": "grown-all floats slowly up and down, grown-tail-tip follows a moment later, the flame bobs, and one ear twitches.",
+    "working": "It plays with the light: grown-hand-far and grown-hand-near move in turns, grown-flame circles and grows over the paw, grown-pupils follow it, and the quills open and close in a wave from top to low.",
+    "needs-you": "It leans back with grown-upper, opens all three groups of quills like a peacock, holds the flame up high with grown-arm-far, looks at us with grown-pupils and nods with grown-head. The neon flickers twice.",
+    "startled": "grown-all jerks up and back, the neon goes off at once, the quills open wide, the brows jump, and then the light comes back on.",
+    "celebrating": "It sinks and folds its quills, then rises with grown-all, the fan snaps open, both arms up, mouth-open, the crown stretches, and it glides down proudly.",
+    "sleeping": "It lies curled up on its own tail, quills folded, neon off, and breathes with grown-body and grown-upper."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 70,
+     "dx": -25,
+     "dy": -10
+    },
+    "grown-hand-far": {
+     "deg": -10
+    }
+   }
+  },
+  "last": {
+   "about": "Floats and faces us. It has three necks. In the middle is the real fox with a crown of five neon quills and glowing eyes. The head on the left and the one on the right are made of dark red glass with neon tubes, like neon signs: one looks left, the other looks right with its mouth open. The tail is neon glass too, and sweeps to the right. Quills stick out below the side necks. Its arms hang down with claws.",
+   "box": [
+    640,
+    -60,
+    600,
+    545
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. It floats: dy<0 rises, dy>0 sinks. dx glides. sy squashes and stretches.",
+     "at": [
+      950,
+      440
+     ],
+     "range": {
+      "dx": [
+       -20,
+       20
+      ],
+      "dy": [
+       -40,
+       3
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "last-upper": {
+     "what": "Everything above the tail. deg leans to the side, dy>0 crouches.",
+     "at": [
+      948,
+      385
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "last-body": {
+     "what": "The body alone, for breathing.",
+     "at": [
+      942,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The middle head with ears and crown. dy>0 lowers it onto the chest, deg tilts it to the side.",
+     "at": [
+      940,
+      238
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       22
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 68,
+      "deg": -5
+     }
+    },
+    "last-neck": {
+     "at": [
+      940,
+      312
+     ],
+     "follows": {
+      "joint": "last-head",
+      "sy": {
+       "dy": -0.0115
+      }
+     }
+    },
+    "last-ear-left": {
+     "what": "The left ear of the middle head. deg<0 lets it fall outward.",
+     "at": [
+      907,
+      146
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-ear-right": {
+     "what": "The right ear of the middle head. deg>0 lets it fall outward.",
+     "at": [
+      973,
+      146
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-crown": {
+     "what": "The five neon quills on the middle head. sy stretches them.",
+     "at": [
+      940,
+      134
+     ],
+     "range": {
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-neck-left": {
+     "what": "The left neon neck with its head. deg<0 lowers it outward to the left, deg>0 raises it toward the middle.",
+     "at": [
+      902,
+      320
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -42
+     }
+    },
+    "last-head-left": {
+     "what": "The left neon head. deg>0 lifts its nose, deg<0 lowers it.",
+     "at": [
+      806,
+      250
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "last-neck-right": {
+     "what": "The right neon neck with its head. deg>0 lowers it outward to the right, deg<0 raises it toward the middle.",
+     "at": [
+      978,
+      320
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 46
+     }
+    },
+    "last-head-right": {
+     "what": "The right neon head. deg<0 lifts its nose, deg>0 lowers it.",
+     "at": [
+      1072,
+      222
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "last-jaw-right": {
+     "what": "The lower jaw of the right neon head. deg<0 closes it, deg>0 opens it wide.",
+     "at": [
+      1072,
+      220
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-quills-left": {
+     "what": "The quills on the left. deg>0 raises them, deg<0 lets them hang.",
+     "at": [
+      888,
+      334
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-quills-right": {
+     "what": "The quills on the right. deg<0 raises them, deg>0 lets them hang.",
+     "at": [
+      994,
+      328
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-arm-left": {
+     "what": "The left arm with claws. deg>0 swings it outward to the left and up, deg<0 to the middle.",
+     "at": [
+      884,
+      308
+     ],
+     "range": {
+      "deg": [
+       -14,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-arm-right": {
+     "what": "The right arm with claws. deg<0 swings it outward to the right and up, deg>0 to the middle.",
+     "at": [
+      996,
+      308
+     ],
+     "range": {
+      "deg": [
+       -40,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-tail": {
+     "what": "The whole neon tail, on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      950,
+      380
+     ],
+     "range": {
+      "deg": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-tail-tip": {
+     "what": "The end of the tail. deg<0 curls it up, deg>0 lowers it.",
+     "at": [
+      1080,
+      412
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-brows": {
+     "what": "Both brows of the middle head. dy>0 is angry, dy<0 is surprise.",
+     "at": [
+      940,
+      158
+     ],
+     "range": {
+      "dy": [
+       -9,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes of all three heads",
+     "show": [
+      "last-eyes-closed",
+      "last-side-closed-left",
+      "last-side-closed-right"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-side-eye-left",
+      "last-side-eye-right"
+     ]
+    },
+    "mouth-open": {
+     "what": "the middle head roars or laughs",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "neon-off": {
+     "what": "All its neon goes out: the quills are only dark glass. It does this to sneak, and while it sleeps. Fast off-on-off is a flicker, like an old neon sign.",
+     "show": [],
+     "hide": [
+      "last-lit1",
+      "last-lit2",
+      "last-lit3",
+      "last-lit4",
+      "last-lit5",
+      "last-lit6",
+      "last-lit7",
+      "last-lit8",
+      "last-lit9",
+      "last-lit10",
+      "last-lit11",
+      "last-lit12",
+      "last-lit13",
+      "last-lit14",
+      "last-lit15",
+      "last-lit16",
+      "last-lit17",
+      "last-lit18",
+      "last-lit19",
+      "last-lit20",
+      "last-lit21",
+      "last-lit22",
+      "last-lit23",
+      "last-lit24",
+      "last-lit25",
+      "last-lit26",
+      "last-lit27",
+      "last-lit28",
+      "last-lit29",
+      "last-lit29h",
+      "last-lit31",
+      "last-lit31h",
+      "last-lit33",
+      "last-lit33h",
+      "last-lit35",
+      "last-lit35h",
+      "last-lit37",
+      "last-lit37h",
+      "last-lit39",
+      "last-lit39h",
+      "last-lit41",
+      "last-lit41h",
+      "last-lit43",
+      "last-lit43h",
+      "last-lit45",
+      "last-lit45h",
+      "last-lit47",
+      "last-lit47h",
+      "last-lit49",
+      "last-lit49h",
+      "last-lit51",
+      "last-lit51h",
+      "last-lit53",
+      "last-lit53h"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows instead of the angry ones",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brows-angry"
+     ]
+    }
+   },
+   "asleep": [
+    "neon-off",
+    "brows-calm"
+   ],
+   "ideas": {
+    "idle": "last-all floats, the two side heads slowly look around at different times with last-head-left and last-neck-right, and the tail tip sways.",
+    "working": "The two side heads work: last-neck-left and last-neck-right dip in turns, last-jaw-right snaps, both arms move their claws in turns, and the middle head only watches.",
+    "needs-you": "Both side heads turn up and lean out with their necks, the middle head comes toward us with last-head dy, one arm points up, and the neon flickers twice like a sign.",
+    "startled": "All three heads jerk back with their necks at different moments, the quills rise, and the neon goes off and on.",
+    "celebrating": "It crouches with last-upper, then rises, arms outward, quills raised, mouth-open, the side heads up, and the crown stretches.",
+    "sleeping": "It lies on its tail with all three heads down and the neon off, and breathes with last-body and last-upper."
+   },
+   "raise": {
+    "last-arm-right": {
+     "deg": -150,
+     "dx": 25,
+     "dy": -30,
+     "sx": 1.2,
+     "sy": 1.2
+    }
+   }
+  }
+ }
+}

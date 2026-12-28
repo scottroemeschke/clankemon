@@ -1,0 +1,13 @@
+diff --git a/src/shading/stamps/shader_registry.blood b/src/shading/stamps/shader_registry.blood
+index fbaedc7..45c4d18 100644
+--- a/src/shading/stamps/shader_registry.blood
++++ b/src/shading/stamps/shader_registry.blood
+@@ -247,6 +247,8 @@ pub fn custom_shader(id: u32) -> Option<CustomShaderSpec> {
+     if id == CUSTOM_SHADER_DISTORTION_WAVE { return .Some(distortion_wave_spec()) }
+     if id == CUSTOM_SHADER_DISTORTION_WAVE_LINEAR { return .Some(distortion_wave_linear_spec()) }
+     if id == CUSTOM_SHADER_LIGHTNING { return .Some(crimson_lightning_spec()) }
++    if id == CUSTOM_SHADER_VHS { return .Some(vhs_spec()) }
++    if id == CUSTOM_SHADER_CRT { return .Some(crt_spec()) }
+     .None
+ }
+ 

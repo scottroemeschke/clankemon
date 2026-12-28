@@ -1,0 +1,43 @@
+# A canary's trill that climbs and sinks, a voice below that goes the other way, and a sour squeeze of lemon at the end
+length = 0.75
+
+[[voice]]
+wave = "tri"
+at = [0, 0.85]
+pitch = [[0, 1250], [0.3, 1650], [0.55, 1450], [1, 1200]]
+arp = [0, 4]
+arp_rate = 26
+vol = [[0, 0], [0.05, 1], [0.7, 0.8], [1, 0]]
+
+[[voice]]
+wave = "pulse"
+duty = 0.25
+line = "C#5*3 B4*3 C#5*4 E5*6"
+vol = [[0, 0], [0.15, 0.8], [0.6, 0.6], [1, 0.3]]
+gain = 0.45
+
+[[voice]]
+wave = "tri"
+line = "A3 -*7 E3 -*7"
+vol = [[0, 1], [1, 0.2]]
+gain = 0.7
+
+[[voice]]
+wave = "sine"
+at = [0.82, 1]
+pitch = [[0, 900], [1, 2400]]
+vol = [[0, 0.4], [0.8, 1], [1, 0]]
+gain = 0.15
+
+[[voice]]
+wave = "noise"
+at = [0.8, 1]
+pitch = 9000
+filter = "high"
+cut = 3000
+grain = [80, 4]
+vol = [[0, 1], [1, 0.2]]
+gain = 0.24
+
+[holo]  # a fifth above this trill is where the ear hurts
+fifth = 0.3

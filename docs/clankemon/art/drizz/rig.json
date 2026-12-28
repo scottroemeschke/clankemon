@@ -1,0 +1,947 @@
+{
+ "about": "A beetle and a hummingbird in one: a light, elegant creature about as big as a fox, with a long thin beak, eyes of polished steel, a glossy copper shell and feathers like blades. It moves fast and exactly, stops dead, and always lands on its feet.",
+ "forms": {
+  "baby": {
+   "about": "It stands on four stubby legs, low to the ground, and looks left. A big round head with a thin beak, two little feelers with one leaf-shaped feather each, a small copper shell on its back and two tiny blade feathers sticking out behind. A raindrop hangs from the tip of its beak.",
+   "box": [
+    -20,
+    175,
+    350,
+    295
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      190,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 sinks down onto its belly, deg<0 leans forward (left).",
+     "at": [
+      205,
+      425
+     ],
+     "range": {
+      "dy": [
+       -2,
+       16
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-tuft-hold",
+      "baby-body-hold",
+      "baby-head-all"
+     ],
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "baby-body": {
+     "what": "The body with the shell, for breathing.",
+     "at": [
+      205,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with beak and feelers. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      190,
+      370
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 3
+     }
+    },
+    "baby-antenna-far": {
+     "what": "The feeler on the far side. deg<0 droops forward (left), deg>0 swings back.",
+     "at": [
+      134,
+      304
+     ],
+     "range": {
+      "deg": [
+       -32,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "baby-antenna-near": {
+     "what": "The feeler on the near side. deg>0 droops back (right), deg<0 perks up.",
+     "at": [
+      168,
+      302
+     ],
+     "range": {
+      "deg": [
+       -24,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "baby-tuft": {
+     "what": "Two tiny blade feathers behind the shell. They buzz up and down fast when it is happy.",
+     "at": [
+      240,
+      368
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-drop": {
+     "what": "The raindrop at the tip of the beak. deg swings it, sy stretches it.",
+     "at": [
+      44,
+      382
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ],
+      "sy": [
+       0.8,
+       1.25
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right, dy>0 looks down.",
+     "at": [
+      130,
+      351
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-far-pupil",
+      "baby-near-pupil"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both eyebrows. dy<0 is surprised, dy>0 is grumpy.",
+     "at": [
+      130,
+      316
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-paw-up": {
+     "what": "The front leg. deg>0 lifts it forward, under the beak.",
+     "at": [
+      158,
+      415
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak opens wide in a happy call",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body, blinks, and its feelers (antenna-far, antenna-near) twitch one after the other, while the drop swings a little.",
+    "needs-you": "It lifts its head high, brows up and pupils to the right toward the human, hops once with all, and its tuft buzzes. Then it tilts its head and waits.",
+    "celebrating": "It ducks with hip, hops with all, beak wide open, tuft buzzing as if it could fly already, and lands squashed. The feelers follow late.",
+    "sleeping": "It lies flat on its belly with the head on the ground and the feelers drooping. Only the body breathes, and the drop swings a tiny bit."
+   },
+   "raise": {
+    "baby-head": {
+     "deg": 22,
+     "dy": -10
+    },
+    "baby-paw-up": {
+     "deg": 100,
+     "dx": -40,
+     "dy": -5,
+     "sy": 1.5
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on three legs like a proud show horse, and the far front leg is lifted with a loose paw. It looks left, along a beak as long as a rapier. Its shell lies on its back like the body of a race car, the far half of the shell stands open, and blade-like blue feathers fan out behind.",
+   "box": [
+    285,
+    55,
+    440,
+    410
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      526,
+      445
+     ],
+     "range": {
+      "dy": [
+       -48,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs that stand. dy>0 crouches until the belly is on the ground, deg<0 leans forward (left).",
+     "at": [
+      543,
+      406
+     ],
+     "range": {
+      "dy": [
+       -3,
+       28
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-far-hold",
+      "grown-arm-hold",
+      "grown-wing-hold",
+      "grown-body-hold",
+      "grown-thigh",
+      "grown-head-all"
+     ],
+     "sleep": {
+      "dy": 28
+     }
+    },
+    "grown-body": {
+     "what": "Belly, haunch and shell, for breathing.",
+     "at": [
+      543,
+      398
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-shell": {
+     "what": "The near half of the shell. deg<0 lifts its rear end like the hood of a car, deg>0 presses it down.",
+     "at": [
+      491,
+      299
+     ],
+     "range": {
+      "deg": [
+       -13,
+       2
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with beak and feelers. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      470,
+      269
+     ],
+     "range": {
+      "deg": [
+       -15,
+       13
+      ],
+      "dy": [
+       -6,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 24
+     }
+    },
+    "grown-arm": {
+     "what": "The lifted far front leg, from the shoulder. deg>0 raises it forward and up (left), deg<0 lowers it.",
+     "at": [
+      466,
+      346
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ],
+      "dy": [
+       -20,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": -20
+     }
+    },
+    "grown-forearm": {
+     "what": "The lower part of the lifted leg with the paw. deg>0 stretches it forward (left), deg<0 tucks it under.",
+     "at": [
+      409,
+      368
+     ],
+     "range": {
+      "deg": [
+       -24,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-wing": {
+     "what": "The three near blade feathers behind the shell. deg<0 spreads them up, deg>0 folds them down. sx<1 pulls them in under the shell.",
+     "at": [
+      586,
+      338
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ],
+      "sx": [
+       0.75,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "sx": 0.8
+     }
+    },
+    "grown-wing-far": {
+     "what": "The open far half of the shell with two blade feathers. deg<0 opens it further, deg>0 folds it back onto the back.",
+     "at": [
+      543,
+      301
+     ],
+     "range": {
+      "deg": [
+       -14,
+       52
+      ],
+      "sy": [
+       0.65,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 50,
+      "sy": 0.7
+     }
+    },
+    "grown-tail": {
+     "what": "Two copper tail feathers, low at the back. deg<0 flicks them up.",
+     "at": [
+      615,
+      374
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-antenna-far": {
+     "what": "The far feeler with a fan of three feathers. deg<0 swings forward (left), deg>0 back.",
+     "at": [
+      435,
+      207
+     ],
+     "range": {
+      "deg": [
+       -28,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-antenna-near": {
+     "what": "The near feeler with a fan of three feathers. deg>0 droops back (right), deg<0 perks up.",
+     "at": [
+      462,
+      208
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-drop": {
+     "what": "The raindrop under the tip of the beak. dy>0 lets it fall a bit, deg swings it, sy stretches it.",
+     "at": [
+      313,
+      255
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ],
+      "dy": [
+       -3,
+       40
+      ],
+      "sy": [
+       0.8,
+       1.3
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right at the human, dy>0 looks down.",
+     "at": [
+      436,
+      245
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     },
+     "ids": [
+      "grown-far-pupil",
+      "grown-near-pupil"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both eyebrows. dy<0 is surprised, dy>0 is stern.",
+     "at": [
+      436,
+      217
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak opens wide in a happy call",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body, blinks slowly, and its feelers (antenna-far, antenna-near) sway one after the other. Once, the tail flicks.",
+    "working": "It hums over a flower that is not there: wing and wing-far buzz fast with short periods, the shell is lifted, head dips forward and back in quick small stabs, and the drop shakes.",
+    "needs-you": "It lifts the head, turns its pupils to the right toward the human, brows up, raises the arm high and waves twice with forearm. Then smaller, with the feelers perked up, and a pause.",
+    "startled": "The hip crouches and leans back, shell, wing and wing-far snap open, brows go up, the feelers fly back and the drop stretches. It freezes, then folds again.",
+    "celebrating": "It crouches deep with hip, then all jumps with shell, wing and wing-far wide open, beak open and arm high. It lands on its feet with a squash, as always, and lifts its head proudly.",
+    "sleeping": "It lies on its belly with the beak lowered, the shell closed, the blades folded and the feelers drooping. Only the body breathes, and one feeler twitches once."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 35,
+     "dx": -15
+    },
+    "grown-forearm": {
+     "deg": 95,
+     "sy": 1.2
+    }
+   }
+  },
+  "last": {
+   "about": "It stands upright on two strong bird legs, wide apart, as if it had just landed. Its shell has opened into two huge copper crescents, left and right, and long blue blade feathers hang from them like heavy rain. The arms with claws are held out a bit. It looks left, with narrow steel eyes that glow.",
+   "box": [
+    690,
+    -10,
+    530,
+    475
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      953,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the shins. dy>0 crouches deep, deg<0 leans to the left.",
+     "at": [
+      953,
+      344
+     ],
+     "range": {
+      "dy": [
+       -3,
+       46
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-wing-far-hold",
+      "last-wing-near-hold",
+      "last-tail-hold",
+      "last-arm-far-hold",
+      "last-thigh-far",
+      "last-body",
+      "last-thigh-near",
+      "last-hip-fringe",
+      "last-chest-hold"
+     ],
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-chest": {
+     "what": "Chest, near arm, neck and head together. deg<0 leans forward (left), sx and sy breathe.",
+     "at": [
+      951,
+      265
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       8
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "last-head": {
+     "what": "The head with beak and feelers. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      950,
+      194
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ],
+      "dy": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 14
+     }
+    },
+    "last-wing-far": {
+     "what": "The crescent wing on the left with its rain of blades. deg>0 raises it, deg<0 lowers it, and below -12 only together with sx<0.8. sx<1 folds it in toward the body like a cloak.",
+     "at": [
+      911,
+      245
+     ],
+     "range": {
+      "deg": [
+       -45,
+       14
+      ],
+      "sx": [
+       0.45,
+       1.04
+      ],
+      "sy": [
+       0.8,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 0.62,
+      "sy": 0.8,
+      "deg": -42
+     }
+    },
+    "last-wing-near": {
+     "what": "The crescent wing on the right with its rain of blades. deg<0 raises it, deg>0 lowers it, and above 12 only together with sx<0.8. sx<1 folds it in toward the body like a cloak.",
+     "at": [
+      990,
+      245
+     ],
+     "range": {
+      "deg": [
+       -14,
+       45
+      ],
+      "sx": [
+       0.45,
+       1.04
+      ],
+      "sy": [
+       0.8,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 0.62,
+      "sy": 0.8,
+      "deg": 42
+     }
+    },
+    "last-rain-far": {
+     "what": "The hanging blades of the left wing. deg swings them a little, sy>1 lets them shoot down like rain.",
+     "at": [
+      823,
+      221
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ]
+     },
+     "ids": [
+      "last-wing-far-rain"
+     ]
+    },
+    "last-rain-near": {
+     "what": "The hanging blades of the right wing. deg swings them a little, sy>1 lets them shoot down like rain.",
+     "at": [
+      1078,
+      221
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ]
+     },
+     "ids": [
+      "last-wing-near-rain"
+     ]
+    },
+    "last-arm-far": {
+     "what": "The left arm from the shoulder. deg>0 raises it to the side (left), deg<0 lowers it.",
+     "at": [
+      913,
+      243
+     ],
+     "range": {
+      "deg": [
+       -14,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-forearm-far": {
+     "what": "Left forearm with claws. deg>0 bends it outward and up (left), deg<0 inward.",
+     "at": [
+      881,
+      273
+     ],
+     "range": {
+      "deg": [
+       -20,
+       45
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm from the shoulder. deg<0 raises it to the side (right), deg>0 lowers it.",
+     "at": [
+      995,
+      243
+     ],
+     "range": {
+      "deg": [
+       -50,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-forearm-near": {
+     "what": "Right forearm with claws. deg<0 bends it outward and up (right), deg>0 inward.",
+     "at": [
+      1025,
+      273
+     ],
+     "range": {
+      "deg": [
+       -45,
+       20
+      ]
+     }
+    },
+    "last-antenna-far": {
+     "what": "The far feeler with a fan of three feathers. deg<0 swings forward (left), deg>0 back.",
+     "at": [
+      927,
+      131
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "last-antenna-near": {
+     "what": "The near feeler with a fan of three feathers. deg>0 droops back (right), deg<0 perks up.",
+     "at": [
+      953,
+      129
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-tail": {
+     "what": "Two copper tail feathers behind the right leg. deg<0 swings them out to the right.",
+     "at": [
+      971,
+      317
+     ],
+     "range": {
+      "deg": [
+       -32,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right at the human.",
+     "at": [
+      935,
+      162
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak opens wide in a happy call",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with chest, the blades (rain-far, rain-near) sway slowly one after the other, it blinks, and a feeler twitches.",
+    "working": "It conducts the rain: arm-far and arm-near rise and fall in turn with their forearms, and each time the blades on that side (rain-far, rain-near) shoot down. The head nods with the beat.",
+    "needs-you": "It opens both wings wide, looks right at the human with pupils, lifts the head and beckons with arm-near and forearm-near. Then only small beckoning, and a pause.",
+    "startled": "It crouches with hip, both wings snap in halfway (sx), the head jerks back and the feelers fly up. It freezes, then opens the wings again.",
+    "celebrating": "It crouches deep with folded wings, then all jumps, both wings fly up and open, both arms high and beak open. It lands on both feet with a heavy squash, and the blades swing after it.",
+    "sleeping": "It crouches deep on its legs with its wings folded around it like a cloak, the beak on its chest and the feelers drooping. Only the chest breathes, and the blades sway a tiny bit."
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": -80,
+     "dx": 12,
+     "sy": 1.25
+    },
+    "last-forearm-near": {
+     "deg": -45
+    }
+   }
+  }
+ }
+}

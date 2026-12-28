@@ -1,0 +1,878 @@
+{
+ "about": "An axolotl hero that stands upright: midnight blue, silver belly and lower face, a dark mask around gold eyes. Its special thing are its golden gills: feathery like plumes, pointed like flames, and they show how it feels. Springy and sure of itself, about as heavy as a cat.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground with its feet out and its hands on its belly, and looks at you, a bit to the left. Three small gold gills grow on each side of its head, all crooked: some stick up, one hangs down.",
+   "box": [
+    20,
+    170,
+    300,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The small belly, for breathing. The head does not move with it.",
+     "at": [
+      166,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with its gills. deg>0 tips it to the right, deg<0 to the left. dy>0 sinks onto the chest.",
+     "at": [
+      168,
+      397
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 11
+     }
+    },
+    "baby-gills-l": {
+     "what": "The gills on the left. deg>0 lifts them, deg<0 lets them hang.",
+     "at": [
+      116,
+      348
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-gills-r": {
+     "what": "The gills on the right. deg<0 lifts them, deg>0 lets them hang.",
+     "at": [
+      220,
+      348
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-arm-l": {
+     "what": "The left arm, hand on the belly. deg>0 swings the hand out to the left and up: at 125 it is out to the side.",
+     "at": [
+      138,
+      401
+     ],
+     "range": {
+      "deg": [
+       -8,
+       125
+      ]
+     }
+    },
+    "baby-arm-r": {
+     "what": "The right arm, hand on the belly. deg<0 swings the hand out to the right and up: between -90 and -145 it waves.",
+     "at": [
+      192,
+      401
+     ],
+     "range": {
+      "deg": [
+       -145,
+       8
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with its fin, behind on the right. deg>0 lowers it, deg<0 lifts it.",
+     "at": [
+      190,
+      433
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-foot-l": {
+     "what": "The left foot, sole to the front. deg wiggles it.",
+     "at": [
+      118,
+      442
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     }
+    },
+    "baby-foot-r": {
+     "what": "The right foot, sole to the front. deg wiggles it.",
+     "at": [
+      210,
+      443
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open, happy mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "baby-body breathes, baby-gills-l and baby-gills-r flutter one after the other, and baby-foot-r wiggles.",
+    "needs-you": "baby-head tips to one side, baby-arm-r waves up high, and baby-gills-l and baby-gills-r perk up twice as if they are waving, too.",
+    "celebrating": "baby-all squashes and hops, both arms go up, mouth open, and baby-gills-l and baby-gills-r fly up and flop down again after it lands.",
+    "sleeping": "baby-head sinks, both gills hang, and baby-body breathes slowly."
+   },
+   "raise": {
+    "baby-arm-l": {
+     "deg": 160,
+     "dx": -65,
+     "dy": -45,
+     "sx": 1.6,
+     "sy": 1.6
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands with its legs apart and its chest out, looking left with a sure smile. Its left hand is up with the palm open, in a proud greeting. The other fist is on its hip. Four golden gills sweep back from its head like flames in the wind. The tail with a gold fin rises behind it on the right.",
+   "box": [
+    220,
+    -50,
+    570,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, and at 46 it sits on the ground. deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-arm-l-hold",
+      "grown-body",
+      "grown-arm-r-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      534,
+      378
+     ],
+     "range": {
+      "dy": [
+       -4,
+       46
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 43
+     }
+    },
+    "grown-body-breath": {
+     "what": "The chest and belly, for breathing.",
+     "ids": [
+      "grown-torso"
+     ],
+     "at": [
+      534,
+      387
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with all gills. deg>0 lifts the nose, deg<0 lowers it to the left. dy>0 sinks it.",
+     "at": [
+      516,
+      289
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -5,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 14
+     }
+    },
+    "grown-gill-1": {
+     "what": "The big top gill, swept back like a flame in the wind. deg>0 lays it down to the right, deg<0 stands it up.",
+     "at": [
+      534,
+      221
+     ],
+     "range": {
+      "deg": [
+       -10,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-gill-2": {
+     "what": "The middle gill on the right. deg>0 lowers it, deg<0 lifts it.",
+     "at": [
+      557,
+      246
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-brows": {
+     "what": "The heavy brows, always strict. dy<0 lifts them: surprised, friendly, or relaxed. dy>0 makes the look darker.",
+     "at": [
+      483,
+      235
+     ],
+     "range": {
+      "dy": [
+       -9,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -8
+     }
+    },
+    "grown-gills-far": {
+     "what": "The gill on the far side, on top of the head. deg turns it left and right.",
+     "at": [
+      480,
+      208
+     ],
+     "range": {
+      "deg": [
+       -14,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "grown-arm-l": {
+     "what": "The raised arm with the open hand, from the shoulder. deg<0 lowers it, deg>0 lifts it.",
+     "at": [
+      472,
+      322
+     ],
+     "range": {
+      "deg": [
+       -50,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -50
+     }
+    },
+    "grown-forearm-l": {
+     "what": "Its forearm with the open hand, pointing up. deg<0 lays it to the left, deg>0 pulls it to the head. Swinging it between -30 and 6 is a wave.",
+     "at": [
+      415,
+      319
+     ],
+     "range": {
+      "deg": [
+       -75,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-arm-r": {
+     "what": "The arm with the fist on the hip, from the shoulder. deg<0 lifts the elbow, deg>0 lets it hang.",
+     "at": [
+      577,
+      306
+     ],
+     "range": {
+      "deg": [
+       -45,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-forearm-r": {
+     "what": "Its forearm with the fist. deg>0 swings the fist out from the hip and up: with grown-arm-r at -10, 150 is a raised fist.",
+     "at": [
+      642,
+      331
+     ],
+     "range": {
+      "deg": [
+       -8,
+       150
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail from its root. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      553,
+      368
+     ],
+     "range": {
+      "deg": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -13
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The outer half of the tail with the big fin. deg swings it left and right.",
+     "at": [
+      644,
+      387
+     ],
+     "range": {
+      "deg": [
+       -18,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open, happy mouth",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "grown-body-breath breathes, grown-forearm-l sways a little, and the gills move one after the other, like in a light wind: grown-gills-far, grown-gill-1, grown-gill-2.",
+    "working": "It trains like a hero: grown-arm-l and grown-forearm-l strike to the left and come back, grown-hip gives way a bit each time, and the gills whip after every strike.",
+    "needs-you": "grown-forearm-l waves with the open hand, grown-head lifts its nose, and all gills stand up twice like a signal.",
+    "startled": "grown-hip jerks up and leans back, grown-forearm-l is pulled to the head, all gills stand up straight, then they settle one after the other.",
+    "celebrating": "grown-hip crouches, grown-all jumps, the right fist goes up, mouth open, the gills are pressed down on the way up and flare when it lands.",
+    "sleeping": "It sits on the ground with grown-hip down, head low, both arms hanging, gills lying back, and breathes slowly."
+   },
+   "raise": {
+    "grown-arm-l": {
+     "deg": 0,
+     "dy": -45,
+     "dx": -10
+    },
+    "grown-forearm-l": {
+     "deg": 10
+    },
+    "grown-arm-r": {
+     "deg": -45
+    }
+   }
+  },
+  "last": {
+   "about": "Floats just above the ground like a dancer, on the tip of one long foot, with the other knee bent. Slim and calm, it looks left with narrow gold eyes. Its gills have become enormous: two rise over its head like golden antlers, one to each side, and a long one streams behind it to the right like a flame. A fourth is small, below that. It dances with them.",
+   "box": [
+    650,
+    -80,
+    590,
+    565
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. dy moves it up and down in the air.",
+     "at": [
+      900,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       2
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     }
+    },
+    "last-figure": {
+     "what": "The creature, too, but this one sinks and leans. dy>0 sinks: at 84 it kneels, but only with both legs folded. deg<0 leans forward (left).",
+     "at": [
+      905,
+      330
+     ],
+     "range": {
+      "dy": [
+       -12,
+       84
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 84
+     }
+    },
+    "last-torso": {
+     "what": "The slim body, for breathing.",
+     "at": [
+      905,
+      335
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with its gills. deg>0 lifts the nose, deg<0 lowers it to the left.",
+     "at": [
+      893,
+      218
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 7
+     }
+    },
+    "last-gills-far": {
+     "what": "The enormous left antler: the gill of the far side, rising over the head to the left. deg<0 lowers it to the left, deg>0 stands it up. Slow and wide, like a big feather.",
+     "at": [
+      870,
+      160
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 96
+     }
+    },
+    "last-gills-near": {
+     "what": "All three gills on the near side together. deg>0 lowers them, deg<0 lifts them. For waves, move last-gill-1, last-gill-2 and last-gill-3 inside of it one after the other.",
+     "at": [
+      912,
+      182
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-gill-1": {
+     "what": "The enormous right antler, rising over the head to the right. deg>0 lowers it to the right, deg<0 stands it up. With last-gills-far in the other direction, the antlers open wide or close.",
+     "at": [
+      903,
+      162
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-gill-2": {
+     "what": "The long gill that streams behind the head to the right. deg>0 lowers it, deg<0 lifts it. It comes last in every wave.",
+     "at": [
+      920,
+      184
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-gill-3": {
+     "what": "The small gill below it. deg>0 lowers it, deg<0 lifts it.",
+     "at": [
+      916,
+      204
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-arm-far": {
+     "what": "The arm stretched to the left, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      872,
+      262
+     ],
+     "range": {
+      "deg": [
+       -30,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-hand-far": {
+     "what": "Its hand with three long fingers. deg>0 lifts the fingers, deg<0 drops them.",
+     "at": [
+      800,
+      282
+     ],
+     "range": {
+      "deg": [
+       -35,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": -28
+     }
+    },
+    "last-arm": {
+     "what": "The near arm, held out to the back on the right, from the shoulder. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      910,
+      257
+     ],
+     "range": {
+      "deg": [
+       -40,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-forearm": {
+     "what": "Its forearm with the open hand. deg<0 lifts the hand, deg>0 lowers it.",
+     "at": [
+      952,
+      288
+     ],
+     "range": {
+      "deg": [
+       -45,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-leg": {
+     "what": "The long standing leg, from the hip. deg>0 swings the knee forward to the left: at 78 the thigh is flat.",
+     "at": [
+      906,
+      334
+     ],
+     "range": {
+      "deg": [
+       -8,
+       80
+      ]
+     },
+     "sleep": {
+      "deg": 78
+     }
+    },
+    "last-shin": {
+     "what": "Its lower leg with the pointed foot. deg<0 folds it back under the thigh.",
+     "at": [
+      900,
+      386
+     ],
+     "range": {
+      "deg": [
+       -40,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -174
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg, with the knee already bent forward. deg>0 lifts the knee.",
+     "at": [
+      898,
+      328
+     ],
+     "range": {
+      "deg": [
+       -14,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "last-shin-far": {
+     "what": "Its lower leg. deg<0 folds it more, deg>0 kicks it out to the left.",
+     "at": [
+      848,
+      356
+     ],
+     "range": {
+      "deg": [
+       -80,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": -68
+     }
+    },
+    "last-tail": {
+     "what": "The long tail from its root. deg<0 lifts it, deg>0 lowers it. Lift it when the figure sinks.",
+     "at": [
+      918,
+      324
+     ],
+     "range": {
+      "deg": [
+       -24,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-tail-tip": {
+     "what": "The outer half with the big fin, like a train of a dress. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1008,
+      367
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open, happy mouth",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "last-figure floats slowly up and down, and a slow wave runs through the gills: last-gills-far, last-gill-1, last-gill-2, last-gill-3. last-hand-far moves its fingers.",
+    "working": "It dances: last-arm-far and last-hand-far beat a steady rhythm, last-figure sways with it, and the two antlers last-gills-far and last-gill-1 open and close with each beat, with last-gill-2 streaming behind.",
+    "needs-you": "last-head lifts, last-arm rises to the side and beckons with last-forearm, and last-gills-far and last-gill-1 open as wide as they can and stay like that for a moment.",
+    "startled": "last-figure jerks back, last-gills-far and last-gill-1 snap up and close, last-gill-2 flies up, then they open again slowly.",
+    "celebrating": "last-figure sinks a little and rises with both arms lifted, last-shin-far kicks out, all gills are pressed down and then swing up to their full height, mouth open, and it settles without a sound.",
+    "sleeping": "It kneels on the ground with last-leg and last-shin folded, head low and arms hanging, and all of its great gills lie back over it like a blanket."
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 45
+    },
+    "last-hand-far": {
+     "deg": 45
+    }
+   }
+  }
+ }
+}

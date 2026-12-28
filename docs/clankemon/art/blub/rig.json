@@ -1,0 +1,820 @@
+{
+ "about": "A heavy, slow walrus of old brown leather, up to 60 cm tall, padded like an armchair. It's an old professor: it looks at you over its whiskers and takes its time. No legs, only two front flippers and hind flippers.",
+ "forms": {
+  "baby": {
+   "about": "Lies flat on its belly and faces you. The big head rests with its chin between two short front flippers. A round body like a pouf behind it, a small tail at the right.",
+   "box": [
+    -70,
+    120,
+    450,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.87,
+       1.05
+      ]
+     }
+    },
+    "baby-body-hold": {
+     "what": "The round body behind the head. It breathes with sx and sy.",
+     "at": [
+      200,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.88,
+      "sx": 1.05
+     }
+    },
+    "baby-head-hold": {
+     "what": "The big head. deg<0 tilts it to the left, deg>0 to the right. dy<0 lifts the chin off the floor, dy>0 lets it sink.",
+     "at": [
+      148,
+      415
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -14,
+       6
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 15,
+      "deg": -7,
+      "dx": -5
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up over its whiskers.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      146,
+      340
+     ],
+     "range": {
+      "dx": [
+       -3.5,
+       3.5
+      ],
+      "dy": [
+       -2.5,
+       3.5
+      ]
+     }
+    },
+    "baby-whiskers": {
+     "what": "Nose, whisker pads and stubby whiskers. They sniff with small dy, and wrinkle with sx.",
+     "at": [
+      146,
+      372
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "baby-flipper-far": {
+     "what": "The short front flipper at the left. deg>0 lifts its tip off the floor, a pat.",
+     "at": [
+      112,
+      412
+     ],
+     "range": {
+      "deg": [
+       -3,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 2
+     }
+    },
+    "baby-flipper-near": {
+     "what": "The short front flipper at the right. deg<0 lifts its tip off the floor, a pat.",
+     "at": [
+      186,
+      412
+     ],
+     "range": {
+      "deg": [
+       -26,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 3,
+      "dy": 2
+     }
+    },
+    "baby-tail": {
+     "what": "The small tail with its lobes, at the right. deg<0 lifts it, deg>0 lowers it: it claps.",
+     "at": [
+      264,
+      426
+     ],
+     "range": {
+      "deg": [
+       -20,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-keep",
+      "baby-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-flipper-far": {
+     "deg": 70,
+     "dx": -54,
+     "dy": -74,
+     "sx": 1.25,
+     "sy": 1.35
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, its chin on the floor. Now and then the nose sniffs, the eyes wander up, and the tail claps once.",
+    "working": "It pats the floor with both flippers in turn, as if it was turning pages, and the head follows with the eyes.",
+    "needs-you": "One flipper is held straight up next to its head. The tip waves a little. Calm, sleepy face, mouth shut.",
+    "celebrating": "It forgets its dignity: it sinks down, then a heavy hop with both flippers flung out, eyes-glad and mouth-open from the jump until it has landed. The body wobbles, the whiskers bounce, then it settles.",
+    "sleeping": "Head flat on the floor between its flippers. The round body swells and sinks clearly, the head follows later, the whisker pads puff, the tail twitches."
+   }
+  },
+  "grown": {
+   "about": "Lies on its side like someone who reads in a chair, its head at the left. It leans on the far flipper, at the left on the floor. The near flipper rests on its belly. Its body runs out to the hind flippers at the right. It looks at you over its whiskers.",
+   "box": [
+    275,
+    -60,
+    590,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      560,
+      447
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.87,
+       1.05
+      ]
+     }
+    },
+    "grown-upper": {
+     "what": "Body, near flipper and head together. deg<0 leans forward (left), deg>0 leans back. dy>0 presses it down.",
+     "ids": [
+      "grown-body-lean",
+      "grown-head-lean"
+     ],
+     "at": [
+      640,
+      444
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ],
+      "dy": [
+       -1,
+       5
+      ]
+     }
+    },
+    "grown-body-hold": {
+     "what": "The body with the near flipper on it. It breathes with sx and sy.",
+     "at": [
+      600,
+      448
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "sx": 1.03
+     }
+    },
+    "grown-head-hold": {
+     "what": "The head with tusks and whiskers. deg<0 lowers the nose, a nod. deg>0 lifts it. dy>0 sinks.",
+     "at": [
+      490,
+      250
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       9
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 92,
+      "deg": -7,
+      "dx": -8
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up over its whiskers.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      450,
+      186
+     ],
+     "range": {
+      "dx": [
+       -3.5,
+       3.5
+      ],
+      "dy": [
+       -2.5,
+       3.5
+      ]
+     }
+    },
+    "grown-whiskers": {
+     "what": "Nose, whisker pads and the gold moustache. A thoughtful 'hm' with dy, sx puffs it up.",
+     "at": [
+      449,
+      232
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near front flipper, from the shoulder. It rests on the belly. deg>0 lifts it off the belly to the left, deg<0 slides it back.",
+     "at": [
+      596,
+      338
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-arm-near-hand": {
+     "what": "The broad end of the near flipper. deg>0 lifts it: it pats its belly.",
+     "at": [
+      538,
+      404
+     ],
+     "range": {
+      "deg": [
+       -6,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far front flipper at the left, on which it leans. deg>0 swings it forward (left), off the floor.",
+     "at": [
+      420,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "dy": 6
+     }
+    },
+    "grown-tail": {
+     "what": "The hind flippers, two broad fans at the right. deg<0 lifts them, deg>0 lowers them: they clap.",
+     "at": [
+      722,
+      412
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-keep",
+      "grown-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": 150,
+     "dx": 10,
+     "dy": -60
+    },
+    "grown-arm-near-hand": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It lies comfortably and breathes slowly. It thinks: the whiskers move with a 'hm', the eyes go up and come back to you, a small nod. The near flipper pats its belly once, and the hind flippers clap.",
+    "working": "It reads: the head goes slowly from left to right with the eyes, then the near flipper pats, as if it turned a page, and it nods. Again and again, busy but never hasty.",
+    "needs-you": "The near flipper is held high next to its head, like in a lecture. The tip waves a little. Calm face, mouth shut.",
+    "celebrating": "It forgets its dignity: it sinks down, then a heavy hop with both flippers flung out, eyes-glad and mouth-open from the jump until it has landed. The body wobbles, the whiskers bounce, then it settles.",
+    "sleeping": "It fell asleep over its book: the head has sunk down on its chest. The body swells and sinks clearly, the head follows a little later, the moustache puffs, a hind flipper twitches."
+   },
+   "fallen": {
+    "turn": 156,
+    "pose": {
+     "grown-head-hold": {
+      "deg": 14,
+      "dy": 62,
+      "dx": 8
+     },
+     "grown-arm-near": {
+      "deg": 66
+     },
+     "grown-arm-far": {
+      "deg": 30,
+      "dy": 16
+     },
+     "grown-tail": {
+      "deg": -12
+     },
+     "grown-body-hold": {
+      "sy": 0.74
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge old bull, wide as a wing chair, that faces you. The neck folds rise at both sides of its head like the wings of the chair, the light belly is the seat, and the two front flippers lie forward like armrests. The head is sunk into the folds, with a big gold moustache and very long tusks. A hind flipper at the right. Very heavy and slow.",
+   "box": [
+    650,
+    -110,
+    740,
+    580
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      1003,
+      449
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.87,
+       1.05
+      ]
+     }
+    },
+    "last-upper": {
+     "what": "Body and head together. deg<0 leans to the left, deg>0 to the right. dy>0 presses it down.",
+     "ids": [
+      "last-body-lean",
+      "last-head-lean"
+     ],
+     "at": [
+      1000,
+      446
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ],
+      "dy": [
+       -2,
+       7
+      ]
+     }
+    },
+    "last-body-hold": {
+     "what": "The big body with the padded back. It breathes with sx and sy.",
+     "at": [
+      1000,
+      449
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.02
+     }
+    },
+    "last-head-hold": {
+     "what": "The head with tusks and moustache. deg<0 lowers the nose, a nod. deg>0 lifts it. dy>0 sinks.",
+     "at": [
+      985,
+      250
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -7,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": -6,
+      "dx": -3
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up over its whiskers.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      974,
+      182
+     ],
+     "range": {
+      "dx": [
+       -3.5,
+       3.5
+      ],
+      "dy": [
+       -2.5,
+       3.5
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The bushy gold eyebrows. dy<0 lifts them, surprised or amused.",
+     "at": [
+      974,
+      154
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-whiskers": {
+     "what": "Nose, whisker pads and the big gold moustache. dy and sx puff it up: a 'harrumph'.",
+     "at": [
+      973,
+      230
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-arm-near": {
+     "what": "The near front flipper at the right, thick like an armrest, from the shoulder. deg<0 swings it out to the right.",
+     "at": [
+      1158,
+      262
+     ],
+     "range": {
+      "deg": [
+       -12,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "sy": 0.93
+     }
+    },
+    "last-arm-near-hand": {
+     "what": "The broad end of the near flipper. deg<0 lifts its tip: it pats the floor.",
+     "at": [
+      1180,
+      384
+     ],
+     "range": {
+      "deg": [
+       -14,
+       2
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front flipper at the left, from the shoulder. deg>0 swings it out to the left.",
+     "at": [
+      872,
+      262
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "sy": 0.93
+     }
+    },
+    "last-arm-far-hand": {
+     "what": "The broad end of the far flipper. deg>0 lifts its tip: it pats the floor.",
+     "at": [
+      852,
+      384
+     ],
+     "range": {
+      "deg": [
+       -2,
+       14
+      ]
+     }
+    },
+    "last-hind": {
+     "what": "The hind flipper at the right, behind the armrest. deg<0 lifts it, deg>0 lowers it: it claps.",
+     "at": [
+      1200,
+      424
+     ],
+     "range": {
+      "deg": [
+       -12,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-keep",
+      "last-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": -146,
+     "dx": 20,
+     "dy": -14,
+     "sx": 1.05,
+     "sy": 1.08
+    },
+    "last-arm-near-hand": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deeply. A brow goes up, the moustache does a 'harrumph', the eyes come back to you. The hind flipper claps once.",
+    "working": "It dictates: the head nods in rhythm, the moustache puffs, one flipper pats the floor at every point, the brows go up. Steady and busy.",
+    "needs-you": "The near flipper is held high beside the padded back, like in a lecture. The tip waves a little. Calm face, brows a bit up, mouth shut.",
+    "celebrating": "It forgets its dignity: it sinks down, then a heavy hop with both flippers flung out, eyes-glad and mouth-open from the jump until it has landed. The body wobbles, the whiskers bounce, then it settles.",
+    "sleeping": "An old man asleep in his armchair, and he's the armchair, too: the head hangs on the chest. The body swells and sinks clearly, the head follows later, the moustache puffs with every breath, the hind flipper twitches."
+   },
+   "fallen": {
+    "turn": 174,
+    "pose": {
+     "last-body-hold": {
+      "sy": 0.8
+     },
+     "last-head-hold": {
+      "dy": 28,
+      "deg": -14
+     },
+     "last-arm-near": {
+      "deg": -52,
+      "dy": 40
+     },
+     "last-arm-near-hand": {
+      "deg": -14
+     },
+     "last-arm-far": {
+      "deg": 52,
+      "dy": 40
+     },
+     "last-arm-far-hand": {
+      "deg": 14
+     },
+     "last-hind": {
+      "deg": -30
+     }
+    }
+   }
+  }
+ }
+}

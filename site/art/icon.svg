@@ -1,0 +1,44 @@
+<!-- Clankemon, large: for 48 pixels and more. Smaller ones have drawings of their own: icon-small.svg (32), icon-smaller.svg (24, 20), icon-tiny.svg (16). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+  <defs>
+    <path id="egg" d="M128 22C178 22 220 96 220 156C220 210 180 240 128 240C76 240 36 210 36 156C36 96 78 22 128 22Z"/>
+    <linearGradient id="shell" gradientUnits="userSpaceOnUse" x1="70" y1="30" x2="190" y2="240"><stop offset="0" stop-color="#b3a6ff"/><stop offset="0.55" stop-color="#8f7cf8"/><stop offset="1" stop-color="#7a64ee"/></linearGradient>
+    <clipPath id="in"><use xlink:href="#egg"/></clipPath>
+    <path id="low" d="M0 256V172H56L76 190L100 166L128 190L158 164L184 188L202 170H256V256Z"/>
+    <path id="top" d="M0 -40V84L72 116L96 94L126 114L156 88L184 104L256 72V-40Z"/>
+    <clipPath id="lowc"><use xlink:href="#low" y="12"/></clipPath>
+    <clipPath id="topc"><use xlink:href="#top" y="-12"/></clipPath>
+  </defs>
+  <!-- the pale edge, for dark places -->
+  <use xlink:href="#egg" fill="none" stroke="#efeaff" stroke-width="23"/>
+  <use xlink:href="#egg" fill="#160e3a"/>
+  <g clip-path="url(#in)">
+    <!-- the small one inside -->
+    <path d="M52 256V170C52 128 86 104 128 104C170 104 204 128 204 170V256Z" fill="#2d1e78"/>
+    <path d="M68 152C74 132 90 120 108 116" fill="none" stroke="#4634a6" stroke-width="7" stroke-linecap="round"/>
+    <g id="eye">
+      <ellipse cx="93" cy="152" rx="26" ry="29" fill="#ffc533"/>
+      <path d="M67 152C67 136 79 123 93 123C107 123 119 136 119 152C105 142 81 142 67 152Z" fill="#f08a1a"/>
+      <path d="M72 166C79 178 107 178 114 166C110 176 102 181 93 181C84 181 76 176 72 166Z" fill="#fff0a0"/>
+      <ellipse cx="95" cy="152" rx="14" ry="18" fill="#160e3a"/>
+      <circle cx="89" cy="143" r="6.5" fill="#fff"/>
+      <circle cx="101" cy="160" r="3" fill="#fff" opacity="0.85"/>
+    </g>
+    <use xlink:href="#eye" x="70" y="-2"/>
+    <!-- lower shell -->
+    <use xlink:href="#low" fill="#efeaff"/>
+    <g clip-path="url(#lowc)">
+      <rect width="256" height="256" fill="url(#shell)"/>
+      <path d="M0 256V214C70 242 170 236 256 150V256Z" fill="#6a52e0"/>
+      <path d="M66 200C68 210 74 218 83 224" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+    </g>
+    <!-- the lid -->
+    <use xlink:href="#top" fill="#efeaff"/>
+    <g clip-path="url(#topc)">
+      <rect width="256" height="256" fill="url(#shell)"/>
+      <path d="M146 0C196 30 214 70 230 120H190C190 76 176 36 146 0Z" fill="#7a64ee"/>
+      <path d="M74 80C80 60 94 46 112 40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    </g>
+  </g>
+  <use xlink:href="#egg" fill="none" stroke="#2a1a6e" stroke-width="11"/>
+</svg>

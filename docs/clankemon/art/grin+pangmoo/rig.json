@@ -1,0 +1,1181 @@
+{
+ "about": "A quokka: a small, round relative of the kangaroo that always grins, with long feet, short arms and a short tail. Black violet skin, and a coat of meadow in pieces like continents, with a glow in between. It laughs about its own jokes until its sides split. Every laugh is a small earthquake: quick, small shakes that run through the whole body. The last form is as heavy as a mountain.",
+ "forms": {
+  "baby": {
+   "about": "Crouches on all fours like a ball, looks to the left and a bit at you. Its coat is one single plate, with the first crack in its side.",
+   "box": [
+    0,
+    150,
+    350,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      176,
+      372
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 36,
+      "dx": -4
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      118,
+      336
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The cheeks that push up over the eyes when it laughs. dy<0 squeezes the eyes, dy>0 opens them wide.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      118,
+      336
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ]
+     }
+    },
+    "baby-brow-far": {
+     "what": "The spot over the far eye. dy<0 raises it.",
+     "at": [
+      90,
+      304
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-brow-near": {
+     "what": "The spot over the near eye. dy<0 raises it.",
+     "at": [
+      144,
+      303
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear. deg<0 out, deg>0 in.",
+     "at": [
+      98,
+      284
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near ear. deg>0 out.",
+     "at": [
+      178,
+      284
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "baby-body": {
+     "what": "The body with the coat, for breathing with sx and sy. It shakes when it giggles.",
+     "at": [
+      205,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.03
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail. deg<0 lifts the tip.",
+     "at": [
+      240,
+      442
+     ],
+     "range": {
+      "deg": [
+       -16,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-foot-near": {
+     "what": "A long foot, flat on the ground, with its heel under the body. deg>0 lifts the toes: it taps with laughter.",
+     "at": [
+      232,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far front paw. deg>0 lifts it forward.",
+     "at": [
+      116,
+      400
+     ],
+     "range": {
+      "deg": [
+       -6,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near front paw. deg>0 lifts it forward.",
+     "at": [
+      158,
+      400
+     ],
+     "range": {
+      "deg": [
+       -6,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-tuft": {
+     "what": "The one tuft of grass that stands up on its back. deg lets it sway in the wind and shake when it giggles.",
+     "at": [
+      248,
+      292
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 150,
+     "dx": -34,
+     "dy": -86,
+     "sy": 1.7,
+     "sx": 1.3
+    },
+    "baby-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the ears twitch, then something funny comes to its mind: the lids push up and the body shakes with a tiny giggle.",
+    "needs-you": "One front paw is up next to its head and waves. It looks at you with wide eyes and a quiet smile.",
+    "celebrating": "It crouches, then hops high. Eyes-glad and mouth-open are on from 0.1 s to 1.3 s.",
+    "sleeping": "Its chin has sunk to the ground between its paws, ears down, only the body goes up and down.",
+    "stuck": "It has rolled onto its back, feet up. Its eyes stay OPEN and dazed, the lids down (dy>0), the pupils wander."
+   },
+   "fallen": {
+    "turn": 118,
+    "pose": {
+     "baby-head": {
+      "deg": 6
+     },
+     "baby-lids": {
+      "dy": 9
+     },
+     "baby-tail": {
+      "deg": 60
+     },
+     "baby-arm-far": {
+      "deg": 40
+     },
+     "baby-arm-near": {
+      "deg": -20
+     },
+     "baby-foot-near": {
+      "deg": 14
+     },
+     "baby-tuft": {
+      "sy": 0.15
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits upright on its long feet, both hands on its belly to hold its sides, and laughs to the left and a bit at you. Between the plates of its coat it glows.",
+   "box": [
+    330,
+    -10,
+    440,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches. Tiny quick dx from side to side: it quakes with laughter.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet. deg<0 leans forward (left), deg>0 leans back with laughter. sy below 1 crouches.",
+     "ids": [
+      "grown-body-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold",
+      "grown-shoulder-hold",
+      "grown-haunch",
+      "grown-head-hold"
+     ],
+     "at": [
+      580,
+      440
+     ],
+     "range": {
+      "deg": [
+       -5,
+       4
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "sy": 0.84
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears. deg>0 throws it back to laugh, deg<0 lowers the nose.",
+     "at": [
+      530,
+      232
+     ],
+     "range": {
+      "deg": [
+       -10,
+       13
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 42,
+      "dx": -8
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      475,
+      163
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The cheeks that push up over the eyes when it laughs. dy<0 squeezes the eyes, dy>0 opens them wide.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      475,
+      163
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ]
+     }
+    },
+    "grown-brow-far": {
+     "what": "The spot over the far eye. dy<0 raises it.",
+     "at": [
+      454,
+      133
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-brow-near": {
+     "what": "The spot over the near eye. dy<0 raises it.",
+     "at": [
+      496,
+      136
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. deg<0 out, deg>0 in.",
+     "at": [
+      463,
+      122
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear. deg>0 out.",
+     "at": [
+      544,
+      126
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-body": {
+     "what": "The body with the coat, for breathing and for laughing with sx and sy.",
+     "at": [
+      560,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-shoulder": {
+     "follows": {
+      "joint": "grown-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      560,
+      440
+     ]
+    },
+    "grown-tail": {
+     "what": "The tail on the ground. deg<0 lifts the tip.",
+     "at": [
+      606,
+      442
+     ],
+     "range": {
+      "deg": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-foot-far": {
+     "what": "A long foot, flat on the ground, with its heel under the body. deg>0 lifts the toes: it taps with laughter.",
+     "at": [
+      540,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-foot-near": {
+     "what": "A long foot, flat on the ground, with its heel under the body. deg>0 lifts the toes: it taps with laughter.",
+     "at": [
+      596,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm, which comes out from under the shoulder plate. deg turns the hand a bit off its side.",
+     "at": [
+      556,
+      266
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The near hand on its side. deg>0 lifts the fingers: it slaps its belly.",
+     "at": [
+      562,
+      338
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm. deg>0 moves the hand to the left, off the belly.",
+     "at": [
+      466,
+      246
+     ],
+     "range": {
+      "deg": [
+       -5,
+       12
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The far hand on its belly. deg<0 lifts the fingers.",
+     "at": [
+      448,
+      326
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-calm": {
+     "what": "the mouth closed, with a quiet smile: for sleeping, and for a moment when it's stuck or in thought",
+     "show": [
+      "grown-mouth-calm"
+     ],
+     "hide": [
+      "grown-mouth-awake"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-calm"
+   ],
+   "raise": {
+    "grown-arm-near": {
+     "deg": -162,
+     "dx": 34,
+     "dy": -14,
+     "sy": 1.5,
+     "sx": 0.95
+    },
+    "grown-hand-near": {
+     "deg": -74
+    },
+    "grown-head": {
+     "deg": -2,
+     "dx": -6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes and holds its sides. It thinks of a joke, looks up, then it can't hold it: head back, the body shakes in small quick jerks, a hand slaps its belly.",
+    "working": "It chuckles along: the head goes down and up with the work, fingers drum on the belly, one foot taps.",
+    "needs-you": "One arm is high up next to its head and waves. It has stopped laughing (mouth-calm is on) and looks at you, brows up.",
+    "celebrating": "It crouches, jumps and roars with laughter. Eyes-glad and mouth-open are on from 0.1 s to 1.3 s. The landing shakes it.",
+    "sleeping": "Its chin has sunk down onto its chest, both hands on the belly, mouth-calm on. Now and then it shakes: a joke in its dream.",
+    "stuck": "It has laughed itself onto its back and lies there flat, feet up. mouth-calm is on the whole time: the laugh is gone. Its eyes stay OPEN and dazed, the lids down (dy>0), the pupils wander."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "grown-lids": {
+      "dy": 8
+     },
+     "grown-tail": {
+      "deg": 84,
+      "dx": 10
+     },
+     "grown-arm-near": {
+      "deg": -20
+     },
+     "grown-arm-far": {
+      "deg": 40
+     },
+     "grown-head": {
+      "deg": 10
+     },
+     "grown-foot-far": {
+      "deg": 12
+     },
+     "grown-foot-near": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge and heavy. It sits, leans to the left on one big hand that has just slapped the ground, and holds its side with the other. On its back the plates have pushed up into mountains.",
+   "box": [
+    640,
+    -60,
+    590,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant, fixed at the ground. dy<0 jumps, only a little: it's heavy. Tiny quick dx from side to side: an earthquake of laughter.",
+     "at": [
+      980,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet, without the arm on the ground. deg<0 leans forward (left), deg>0 leans back. sy below 1 sinks down.",
+     "ids": [
+      "last-body-hold",
+      "last-arm-near-hold",
+      "last-shoulder-hold",
+      "last-haunch",
+      "last-head-hold"
+     ],
+     "at": [
+      1060,
+      440
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "sy": [
+       0.95,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "deg": -2
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and grass whiskers. deg>0 throws it back to laugh, deg<0 lowers the nose.",
+     "at": [
+      910,
+      250
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "dy": 54,
+      "dx": -6
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      822,
+      182
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The cheeks that push up over the eyes when it laughs. dy<0 squeezes the eyes, dy>0 opens them wide.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      822,
+      182
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ]
+     }
+    },
+    "last-brow-far": {
+     "what": "The spot over the far eye. dy<0 raises it.",
+     "at": [
+      800,
+      152
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-brow-near": {
+     "what": "The spot over the near eye. dy<0 raises it.",
+     "at": [
+      848,
+      162
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear. deg<0 out, deg>0 in.",
+     "at": [
+      806,
+      146
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear. deg>0 out.",
+     "at": [
+      902,
+      152
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-body": {
+     "what": "The body with the coat, for breathing and for laughing with sx and sy.",
+     "at": [
+      1000,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.015
+      ],
+      "sy": [
+       0.98,
+       1.025
+      ]
+     }
+    },
+    "last-shoulder": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      1000,
+      440
+     ]
+    },
+    "last-tail": {
+     "what": "The tail on the ground. deg<0 lifts the tip.",
+     "at": [
+      1084,
+      442
+     ],
+     "range": {
+      "deg": [
+       -10,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-foot-far": {
+     "what": "A long foot, flat on the ground, with its heel under the body. deg>0 lifts the toes: it taps with laughter.",
+     "at": [
+      980,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-foot-near": {
+     "what": "A long foot, flat on the ground, with its heel under the body. deg>0 lifts the toes: it taps with laughter.",
+     "at": [
+      1060,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-arm-near": {
+     "what": "The near arm, which comes out from under the mountains and holds its side.",
+     "at": [
+      944,
+      246
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "The near hand on its side. deg>0 lifts the fingers.",
+     "at": [
+      966,
+      352
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm, planted on the ground. deg>0 lifts it to slap the ground, back to 0 for the slap.",
+     "at": [
+      834,
+      300
+     ],
+     "range": {
+      "deg": [
+       0,
+       34
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The big hand on the ground. deg>0 lifts the fingers before a slap.",
+     "at": [
+      782,
+      412
+     ],
+     "range": {
+      "deg": [
+       0,
+       26
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-calm": {
+     "what": "the mouth closed, with a quiet smile: for sleeping, and for a moment when it's stuck or in thought",
+     "show": [
+      "last-mouth-calm"
+     ],
+     "hide": [
+      "last-mouth-awake"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-calm"
+   ],
+   "raise": {
+    "last-arm-far": {
+     "deg": 136,
+     "dx": -52,
+     "dy": -6,
+     "sy": 1.1
+    },
+    "last-hand-far": {
+     "deg": -54
+    },
+    "last-head": {
+     "deg": -6,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deep, looks around, then the laugh comes: head back, the whole mountain shakes, the hand goes up and slaps the ground once, and everything jumps a little from it.",
+    "working": "It slaps the ground in time with the work, slowly and heavily: arm-far to deg 30, then down to 0 fast, and the body shakes after each slap.",
+    "needs-you": "The big hand is high up next to its head and waves. It has stopped laughing (mouth-calm is on), and looks at you.",
+    "celebrating": "It roars with laughter, a small heavy jump, and lands with an earthquake. Eyes-glad and mouth-open are on from 0.1 s to 1.4 s.",
+    "sleeping": "The head has sunk down onto the arm, mouth-calm on, the mountains go slowly up and down.",
+    "stuck": "It has laughed itself onto its back, the mountains on the ground, the feet up. Its eyes stay OPEN and dazed, the lids down (dy>0), the pupils wander."
+   },
+   "fallen": {
+    "turn": 88,
+    "pose": {
+     "last-lids": {
+      "dy": 8
+     },
+     "last-tail": {
+      "deg": 84,
+      "dx": 10
+     },
+     "last-arm-near": {
+      "deg": -14
+     },
+     "last-arm-far": {
+      "deg": -22
+     },
+     "last-head": {
+      "deg": 8
+     },
+     "last-foot-far": {
+      "deg": 12
+     },
+     "last-foot-near": {
+      "deg": -4
+     }
+    }
+   }
+  }
+ }
+}

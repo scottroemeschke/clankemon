@@ -1,0 +1,968 @@
+{
+ "about": "A long, soft creature between a ferret and a walrus, black with an oily shimmer, with tusks of amber that glow in the dark. About 60 cm long and 4 kg. It lies like a sphinx, moves slowly and with sighs, and drops flat when something startles it. Its last form is thin and very fast, and swims through the air.",
+ "forms": {
+  "baby": {
+   "about": "Lies on its belly, both front flippers in front of it, the big head low over them. It looks at the human. Its hands are empty.",
+   "box": [
+    40,
+    190,
+    300,
+    265
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed on the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-head-hold": {
+     "what": "The big head, moved as a whole. dy>0 sinks onto the flippers, dx looks to the side.",
+     "at": [
+      165,
+      390
+     ],
+     "range": {
+      "dy": [
+       -8,
+       10
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "baby-head": {
+     "what": "Tilts the head. deg>0 tilts to the right, deg<0 to the left.",
+     "at": [
+      165,
+      390
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-body": {
+     "what": "The body behind the head. sx and sy breathe.",
+     "at": [
+      190,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "baby-ear-left": {
+     "what": "The left ear. deg<0 droops outward, deg>0 perks up.",
+     "at": [
+      100,
+      298
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "baby-ear-right": {
+     "what": "The right ear. deg>0 droops outward, deg<0 perks up.",
+     "at": [
+      218,
+      293
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-tail": {
+     "what": "The small amber fan at the back. deg wags it, deg>0 is down.",
+     "at": [
+      232,
+      420
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-paw-left": {
+     "what": "The left flipper on the ground. dy<0 lifts it, deg>0 lifts its tip to pat or wave.",
+     "at": [
+      115,
+      434
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -3,
+       28
+      ]
+     }
+    },
+    "baby-paw-right": {
+     "what": "The right flipper on the ground. dy<0 lifts it, deg>0 lifts its tip.",
+     "at": [
+      221,
+      434
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -3,
+       20
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx and dy look around.",
+     "ids": [
+      "baby-pupil-left",
+      "baby-pupil-right"
+     ],
+     "at": [
+      155,
+      340
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-brow-left": {
+     "what": "The white left brow. dy<0 raises it, deg<0 looks even sadder.",
+     "at": [
+      106,
+      303
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -9,
+       8
+      ]
+     }
+    },
+    "baby-brow-right": {
+     "what": "The white right brow. dy<0 raises it, deg>0 looks even sadder.",
+     "at": [
+      200,
+      302
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -8,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open, the amber tongue hangs out. Good for laughing, yawning and playing dead",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "The body breathes, a sigh lets head-hold sink and rise, and the ears droop one after the other.",
+    "needs-you": "The head tilts, the brows go up, the pupils look at the human, and paw-left pats the ground twice.",
+    "celebrating": "It hops with all, the tail wags fast, both ears perk up, and mouth-open shows the amber tongue.",
+    "sleeping": "The head-hold lies on the flippers, eyes-closed, and only the body breathes slowly."
+   },
+   "raise": {
+    "baby-paw-left": {
+     "deg": 65,
+     "dx": -30,
+     "dy": -10,
+     "sx": 1.3,
+     "sy": 1.1
+    }
+   }
+  },
+  "grown": {
+   "about": "Lies like a sphinx on the ground, with a tall neck and the head held high. It faces left and looks at the human with heavy lids. Its long amber tusks glow a little. Its flippers lie in front of it, and its hands are empty.",
+   "box": [
+    175,
+    40,
+    580,
+    415
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed on the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      510,
+      445
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-front": {
+     "what": "The tall neck with the head, turning low in the chest. deg<0 leans forward and down (left), deg>0 leans back proudly.",
+     "at": [
+      508,
+      396
+     ],
+     "range": {
+      "deg": [
+       -16,
+       7
+      ],
+      "dx": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -60,
+      "dx": 62
+     }
+    },
+    "grown-neck": {
+     "what": "Only the neck and chest. sx breathes.",
+     "at": [
+      508,
+      396
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.035
+      ],
+      "sy": [
+       0.99,
+       1.01
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head on the neck. deg>0 lifts the left side and tilts right, deg<0 hangs it to the left. dy>0 sinks between the shoulders.",
+     "at": [
+      456,
+      212
+     ],
+     "range": {
+      "deg": [
+       -13,
+       12
+      ],
+      "dy": [
+       -4,
+       14
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 60
+     }
+    },
+    "grown-tusks": {
+     "what": "Both amber tusks under the whiskers. A small deg makes them tremble.",
+     "at": [
+      425,
+      238
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "grown-ear-left": {
+     "what": "The left ear. deg<0 droops outward, deg>0 perks up.",
+     "at": [
+      384,
+      140
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-ear-right": {
+     "what": "The right ear. deg>0 droops outward, deg<0 perks up.",
+     "at": [
+      492,
+      146
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-whiskers": {
+     "what": "The thin whiskers. sy and dy make them twitch.",
+     "at": [
+      425,
+      240
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The long back that lies on the ground. sx and sy breathe.",
+     "at": [
+      570,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with the fan. deg swings it, deg>0 to the right and down.",
+     "at": [
+      630,
+      414
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-fan": {
+     "what": "The amber fan at the end of the tail. deg waves it, sx folds and spreads it.",
+     "at": [
+      663,
+      302
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ],
+      "sx": [
+       0.75,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sx": 0.7
+     }
+    },
+    "grown-arm-hand": {
+     "what": "The near front flipper, from the elbow. deg>0 lifts it off the ground to tap, wave or reach.",
+     "at": [
+      480,
+      422
+     ],
+     "range": {
+      "deg": [
+       0,
+       34
+      ]
+     }
+    },
+    "grown-arm-far-hand": {
+     "what": "The far front flipper, from the elbow. deg>0 lifts it.",
+     "at": [
+      504,
+      410
+     ],
+     "range": {
+      "deg": [
+       0,
+       22
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx and dy look around.",
+     "ids": [
+      "grown-pupil-left",
+      "grown-pupil-right"
+     ],
+     "at": [
+      425,
+      190
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "grown-brow-left": {
+     "what": "The white left brow. dy<0 raises it, deg<0 looks sadder.",
+     "at": [
+      384,
+      152
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "grown-brow-right": {
+     "what": "The white right brow. dy<0 raises it, deg>0 looks sadder.",
+     "at": [
+      465,
+      151
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The whole far arm, at the shoulder. deg>0 lifts it.",
+     "at": [
+      500.0,
+      352.0
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The whole near arm, at the shoulder. deg>0 lifts it.",
+     "at": [
+      500.0,
+      352.0
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open, the amber tongue hangs out. Good for laughing, yawning and playing dead",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": []
+    },
+    "lit": {
+     "what": "the tusks light up brightly, like the moment when a dark room is suddenly there",
+     "show": [
+      "grown-glow"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "The neck breathes, a long sigh lets the head sink and come up again, and the fan opens and folds.",
+    "working": "It searches the dark with its light: front leans forward, lit is on, the head swings slowly from side to side, and the pupils follow.",
+    "needs-you": "The head tilts, brow-right goes up, the pupils look at the human, and arm-hand taps on the ground.",
+    "startled": "It plays dead: a short jump with all, then front and head drop to the left, eyes-closed and mouth-open with the tongue out, and one eye peeks.",
+    "celebrating": "It jumps with all, front leans back, lit flashes twice, the fan waves, and mouth-open laughs.",
+    "sleeping": "The neck lies along the ground, the head rests between the flippers with the tusks flat in front, and the body breathes slowly."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 35,
+     "dx": -10,
+     "dy": -10
+    }
+   }
+  },
+  "last": {
+   "about": "Floats and swims through the air like a ribbon in a storm, long and thin. It looks to the left with narrow eyes. The huge amber tusks point forward and glow. Its flippers are fins of amber glass, and its hands are empty.",
+   "box": [
+    620,
+    -50,
+    625,
+    510
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature in the air. dx<0 shoots forward, dy moves up and down, deg<0 dives. sx stretches it when it is fast.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dx": [
+       -25,
+       20
+      ],
+      "dy": [
+       -34,
+       14
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 66,
+      "sy": 0.85
+     }
+    },
+    "last-front": {
+     "what": "The neck with the head, turning in the shoulders. deg<0 lowers it, deg>0 raises it.",
+     "at": [
+      938,
+      134
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -13
+     }
+    },
+    "last-head": {
+     "what": "The head. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      848,
+      212
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dx": [
+       -6,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 9,
+      "dy": 30,
+      "dx": 4
+     }
+    },
+    "last-tusk": {
+     "what": "The big near tusk. deg>0 thrusts it forward.",
+     "at": [
+      790,
+      244
+     ],
+     "range": {
+      "deg": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-tusk-far": {
+     "what": "The far tusk. deg>0 thrusts it forward.",
+     "at": [
+      752,
+      240
+     ],
+     "range": {
+      "deg": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "last-ear": {
+     "what": "The ear, laid back. deg<0 raises it, deg>0 presses it flat.",
+     "at": [
+      866,
+      162
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-whiskers": {
+     "what": "The two long streamers of its moustache in the wind. deg waves them, sx stretches them.",
+     "at": [
+      790,
+      250
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ],
+      "sx": [
+       0.92,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "last-belly": {
+     "what": "The long back. sx breathes.",
+     "at": [
+      1000,
+      230
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.035
+      ],
+      "sy": [
+       0.99,
+       1.01
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The back third of the body, with the tail. deg swings it like a rudder, deg>0 to the right.",
+     "at": [
+      1060,
+      322
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-fan": {
+     "what": "The amber fan at the end of the tail. deg beats it, sx folds and spreads it.",
+     "at": [
+      1146,
+      168
+     ],
+     "range": {
+      "deg": [
+       -24,
+       22
+      ],
+      "sx": [
+       0.65,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "sx": 0.65
+     }
+    },
+    "last-wing": {
+     "what": "The near front fin. deg<0 sweeps it back along the body, deg>0 forward. sx folds it.",
+     "at": [
+      944,
+      180
+     ],
+     "range": {
+      "deg": [
+       -32,
+       20
+      ],
+      "sx": [
+       0.7,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": -44,
+      "sx": 0.6
+     }
+    },
+    "last-wing-far": {
+     "what": "The far front fin, up in the air. deg>0 sweeps it back, deg<0 forward. sx folds it.",
+     "at": [
+      946,
+      126
+     ],
+     "range": {
+      "deg": [
+       -16,
+       26
+      ],
+      "sx": [
+       0.7,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 46,
+      "sx": 0.5
+     }
+    },
+    "last-hind": {
+     "what": "The hind fin. deg<0 sweeps it back.",
+     "at": [
+      1058,
+      320
+     ],
+     "range": {
+      "deg": [
+       -28,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -84
+     }
+    },
+    "last-pupil": {
+     "what": "The narrow pupil. dx looks around, sx makes it wide.",
+     "at": [
+      794,
+      191
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.7,
+       2
+      ]
+     }
+    },
+    "last-brow": {
+     "what": "The white brow. deg<0 is angry, dy<0 is surprised.",
+     "at": [
+      794,
+      172
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open, the amber tongue hangs out. Good for laughing, yawning and playing dead",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": []
+    },
+    "lit": {
+     "what": "the tusks light up brightly, like the moment when a dark room is suddenly there",
+     "show": [
+      "last-glow"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "It swims on the spot: all drifts up and down, tail and fan beat against each other, wing and wing-far row slowly, and the whiskers wave.",
+    "working": "It races: all goes forward and stretches, wing and wing-far sweep back, the tail beats fast, and lit shines ahead.",
+    "needs-you": "The head lifts, the brow goes up, the pupil gets wide and looks at the human, and lit blinks twice.",
+    "startled": "All jumps back, both fins open wide, the ear rises, and then it plays dead: head and front drop, eyes-closed, mouth-open.",
+    "celebrating": "All shoots up, front rises, lit is on, the fins spread, and the fan beats.",
+    "sleeping": "It lies on the ground with a round back, the head and the tusks flat in front, the fins folded, and only the belly breathes."
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -151
+    }
+   }
+  }
+ }
+}

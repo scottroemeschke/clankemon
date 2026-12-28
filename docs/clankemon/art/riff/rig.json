@@ -1,0 +1,1050 @@
+{
+ "about": "A hedgehog with the round shell of a turtle, made of black marble with light veins. Its quills are liquid metal: some are split like tuning forks, and they grow and sink to a beat like an equalizer. Compact and heavy like a stone ball, on short legs, with quick, exact movements of ears and quills.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the floor with its feet out, small shell on its back, and looks at the viewer. A drop of liquid metal wobbles on its head.",
+   "box": [
+    60,
+    140,
+    270,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops, sy squashes and stretches, deg rocks from side to side.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The belly breathes.",
+     "at": [
+      172,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-shell": {
+     "what": "The shell with its small quills. dy<0 lifts it, deg wiggles it.",
+     "at": [
+      200,
+      400
+     ],
+     "range": {
+      "dy": [
+       -5,
+       6
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": 4
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and drop. deg>0 tilts it to the right, deg<0 to the left. dy>0 lowers it between the shoulders.",
+     "at": [
+      168,
+      378
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 46,
+      "deg": -5
+     }
+    },
+    "baby-ear": {
+     "what": "The near ear. deg>0 lays it back.",
+     "at": [
+      206,
+      286
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear. deg<0 lays it outward.",
+     "at": [
+      120,
+      286
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-curl": {
+     "what": "The drop of liquid metal on the head. It wobbles with deg and stretches with sy.",
+     "at": [
+      157,
+      268
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.8,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.75
+     }
+    },
+    "baby-arm": {
+     "what": "The near arm. deg>0 swings the paw a bit to the left and up.",
+     "at": [
+      196,
+      378
+     ],
+     "range": {
+      "deg": [
+       -12,
+       28
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far arm. deg>0 swings the paw a bit outward and up.",
+     "at": [
+      136,
+      380
+     ],
+     "range": {
+      "deg": [
+       -8,
+       26
+      ]
+     }
+    },
+    "baby-foot": {
+     "what": "The near foot turns on the ground.",
+     "at": [
+      196,
+      440
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-foot-far": {
+     "what": "The far foot turns on the ground.",
+     "at": [
+      126,
+      440
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-pupil": {
+     "what": "Where both eyes look.",
+     "at": [
+      142,
+      335
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil",
+      "baby-pupil-far"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open, happy mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 100,
+     "dx": -45,
+     "dy": -55,
+     "sx": 1.8,
+     "sy": 1.8
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with body, wiggles baby-foot to a beat, and the curl on its head wobbles.",
+    "needs-you": "Pupils look at the human, head tilts, both ears go up, and arm-far reaches out.",
+    "celebrating": "Hops with all, arm and arm-far swing out, mouth-open, and the curl stretches.",
+    "sleeping": "Head sinks onto the feet, ears lie back, and shell rises and falls a little."
+   }
+  },
+  "grown": {
+   "about": "Stands on three short legs in side view and looks to the left, with its head high. The front paw with its digging claws is raised, and the quills stand on its round shell.",
+   "box": [
+    300,
+    10,
+    480,
+    470
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      570,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 sinks down over the legs like a turtle, deg<0 leans forward (left).",
+     "at": [
+      575,
+      385
+     ],
+     "range": {
+      "dy": [
+       -4,
+       34
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "grown-arm-hold",
+      "grown-tail-hold",
+      "grown-neck-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 54
+     }
+    },
+    "grown-body": {
+     "what": "Shell, belly and quills breathe.",
+     "at": [
+      574,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-low": {
+     "what": "The low notes: every third quill, like one channel of an equalizer. Above 1 the quills shoot out longer, below 1 they sink in. Keep sx and sy equal.",
+     "at": [
+      574,
+      282
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.1
+      ],
+      "sy": [
+       0.86,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "grown-mid": {
+     "what": "The middle notes: every third quill, like one channel of an equalizer. Above 1 the quills shoot out longer, below 1 they sink in. Keep sx and sy equal.",
+     "at": [
+      574,
+      282
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.1
+      ],
+      "sy": [
+       0.86,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "grown-high": {
+     "what": "The high notes: every third quill, like one channel of an equalizer. Above 1 the quills shoot out longer, below 1 they sink in. Keep sx and sy equal.",
+     "at": [
+      574,
+      282
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.1
+      ],
+      "sy": [
+       0.86,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "grown-neck": {
+     "what": "The neck, with the head on it. deg<0 stretches the head forward and down, deg>0 pulls it back.",
+     "at": [
+      504,
+      322
+     ],
+     "range": {
+      "deg": [
+       -20,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "grown-head-neck": {
+     "follows": {
+      "joint": "grown-neck",
+      "deg": 1
+     },
+     "at": [
+      504,
+      322
+     ]
+    },
+    "grown-head": {
+     "what": "The head with ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      448,
+      258
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 56,
+      "dy": 10
+     }
+    },
+    "grown-ear": {
+     "what": "The near ear. deg>0 lays it back, deg<0 points it forward.",
+     "at": [
+      464,
+      184
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. deg>0 lays it back, deg<0 points it forward.",
+     "at": [
+      402,
+      178
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-arm": {
+     "what": "The raised front leg with its hand. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      482,
+      342
+     ],
+     "range": {
+      "deg": [
+       -16,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-hand": {
+     "what": "The paw with the digging claws. deg>0 lifts the claws forward, deg<0 pulls them in.",
+     "at": [
+      422,
+      350
+     ],
+     "range": {
+      "deg": [
+       -24,
+       42
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "grown-leg-front": {
+     "what": "The front leg on the ground. dy<0 lifts it a bit, to stamp to the beat.",
+     "at": [
+      508,
+      445
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with a drop of metal. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      662,
+      356
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-pupil": {
+     "what": "Where both eyes look.",
+     "at": [
+      404,
+      225
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "grown-pupil",
+      "grown-pupil-far"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 looks surprised.",
+     "at": [
+      410,
+      202
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 1
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open, happy mouth",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "quiet": {
+     "what": "the lines of sound beside the longest quill are gone",
+     "show": [],
+     "hide": [
+      "grown-hum"
+     ]
+    }
+   },
+   "asleep": [
+    "quiet"
+   ],
+   "raise": {
+    "grown-arm": {
+     "deg": 40,
+     "dx": -38,
+     "dy": -5,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "grown-hand": {
+     "deg": 40
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with body, while low, mid and high pulse one after the other, and leg-front stamps the beat.",
+    "working": "Digs: arm and hand scratch down and forward quickly, neck stretched to look, and the quills pulse with every scratch.",
+    "needs-you": "Head lifts, pupils look at the human, brows go up, and hand waves with its claws.",
+    "startled": "All quills shoot out at once, hip ducks down, neck pulls back, and ears lie back.",
+    "celebrating": "Jumps with all, mouth-open, and low, mid and high dance like an equalizer.",
+    "sleeping": "Shell lies over the legs, neck and head flat on the ground, and the quills are sunk in."
+   }
+  },
+  "last": {
+   "about": "Floats and charges to the left with a wide grin and huge claws. Its shell is broken into plates that turn around a core of light, with long quills all around.",
+   "box": [
+    660,
+    -75,
+    580,
+    555
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, floating. dy<0 rises, dy>0 sinks, deg<0 dives forward (left).",
+     "at": [
+      950,
+      300
+     ],
+     "range": {
+      "dx": [
+       -16,
+       16
+      ],
+      "dy": [
+       -26,
+       14
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "last-body": {
+     "what": "The body breathes.",
+     "at": [
+      970,
+      310
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-wheel": {
+     "what": "The broken shell with core and quills. It can turn all the way round like a wheel. dy moves it.",
+     "at": [
+      1010,
+      200
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "last-low": {
+     "what": "The low notes: every third quill, like one channel of an equalizer. Above 1 the quills shoot out longer, below 1 they sink in. Keep sx and sy equal.",
+     "at": [
+      1010,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.1
+      ],
+      "sy": [
+       0.86,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "last-mid": {
+     "what": "The middle notes: every third quill, like one channel of an equalizer. Above 1 the quills shoot out longer, below 1 they sink in. Keep sx and sy equal.",
+     "at": [
+      1010,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.1
+      ],
+      "sy": [
+       0.86,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "last-high": {
+     "what": "The high notes: every third quill, like one channel of an equalizer. Above 1 the quills shoot out longer, below 1 they sink in. Keep sx and sy equal.",
+     "at": [
+      1010,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.1
+      ],
+      "sy": [
+       0.86,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "last-core": {
+     "what": "The white core of light pulses with sx and sy.",
+     "at": [
+      1010,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.75,
+       1.4
+      ],
+      "sy": [
+       0.75,
+       1.4
+      ]
+     }
+    },
+    "last-glow": {
+     "what": "The big soft light around the wheel pulses with sx and sy.",
+     "at": [
+      1010,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.12
+      ],
+      "sy": [
+       0.8,
+       1.12
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      905,
+      235
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dx": [
+       -8,
+       4
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 76,
+      "dx": -4,
+      "deg": -6
+     }
+    },
+    "last-ear": {
+     "what": "The near ear. deg>0 lays it back.",
+     "at": [
+      904,
+      154
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear. deg>0 lays it back.",
+     "at": [
+      856,
+      146
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-arm": {
+     "what": "The near arm from the shoulder. deg>0 lifts it forward, deg<0 pulls it down and back.",
+     "at": [
+      958,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-forearm": {
+     "what": "The near forearm with its hand, from the elbow. deg>0 lifts the claws, deg<0 lowers them.",
+     "at": [
+      912,
+      358
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-hand": {
+     "what": "The near hand. deg>0 lifts the claws, deg<0 lowers them.",
+     "at": [
+      850,
+      364
+     ],
+     "range": {
+      "deg": [
+       -20,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm, raised high behind the head. deg<0 strikes down to the left, deg>0 swings back.",
+     "at": [
+      888,
+      232
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -108
+     }
+    },
+    "last-hand-far": {
+     "what": "The far hand. deg turns its claws.",
+     "at": [
+      822,
+      130
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "last-leg": {
+     "what": "The near leg hangs down. deg>0 swings it forward (left), deg<0 back.",
+     "at": [
+      1050,
+      340
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg hangs down. deg>0 swings it forward (left), deg<0 back.",
+     "at": [
+      1090,
+      325
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-drops": {
+     "what": "Drops of liquid metal below it. dy moves them up and down.",
+     "at": [
+      980,
+      400
+     ],
+     "range": {
+      "dy": [
+       -14,
+       6
+      ],
+      "dx": [
+       -10,
+       10
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a roar with teeth",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows instead of angry ones",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brows"
+     ]
+    },
+    "light-out": {
+     "what": "the core goes dark, without glow and sparkles",
+     "show": [
+      "last-dim"
+     ],
+     "hide": [
+      "last-core-light",
+      "last-glow-light",
+      "last-glints",
+      "last-hum"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-calm",
+    "light-out"
+   ],
+   "raise": {
+    "last-arm-far": {
+     "deg": 10,
+     "dx": -10,
+     "dy": -10,
+     "sx": 1.2,
+     "sy": 1.2
+    },
+    "last-hand-far": {
+     "deg": 20
+    }
+   },
+   "ideas": {
+    "idle": "Floats up and down with all, while wheel turns slowly and core and glow pulse to a beat.",
+    "working": "Wheel spins fast, low, mid and high shoot out in turns, and both arms strike one after the other.",
+    "needs-you": "Leans toward the human with head, brows-calm, and hand lifts its claws like an open palm.",
+    "startled": "All three groups of quills shoot out, glow flares, and arm-far and head pull back.",
+    "celebrating": "Roars with mouth-open, arm-far swings high, and wheel makes a full turn.",
+    "sleeping": "Sinks to the ground, head on the forearm, quills short, and the core is dark."
+   }
+  }
+ }
+}

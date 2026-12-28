@@ -1,0 +1,964 @@
+{
+ "about": "A sacred ibis made of clay that writes on its own body with its long bill and can't read a word of it. Squat and heavy, about 40 cm. Scatterbrained and earnest: it squints at its own writing, tilts its head and tries again.",
+ "forms": {
+  "baby": {
+   "about": "A squat chick of wet gray clay on two lilac feet. It looks left and at the viewer, with its head tilted. On its wing is one crooked scratch.",
+   "box": [
+    -30,
+    60,
+    410,
+    420
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      184,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      182,
+      424
+     ],
+     "range": {
+      "dy": [
+       -3,
+       9
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 11
+     }
+    },
+    "baby-body": {
+     "what": "The round clay body with its wing, for breathing.",
+     "at": [
+      182,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg<0 lowers the bill, deg>0 lifts it. dy>0 pulls the head in.",
+     "at": [
+      178,
+      352
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 17
+     }
+    },
+    "baby-tuft": {
+     "what": "The pinched tuft of clay on its head. It wobbles.",
+     "at": [
+      178,
+      250
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.85,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "baby-wing": {
+     "what": "The near wing with the scratch, folded. deg<0 lifts its tip a bit, for flapping.",
+     "at": [
+      196,
+      372
+     ],
+     "range": {
+      "deg": [
+       -26,
+       8
+      ]
+     }
+    },
+    "baby-wing-up": {
+     "what": "The far wing, hidden behind the body. It only comes out when it needs you or cheers.",
+     "at": [
+      196,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail. deg<0 lifts it.",
+     "at": [
+      226,
+      384
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks. dx>0, dy>0 is at the scratch on its own wing.",
+     "at": [
+      164,
+      298
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 moves them up.",
+     "at": [
+      164,
+      298
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "ids": [
+      "baby-brow-near",
+      "baby-brow-far"
+     ]
+    },
+    "baby-leg-near": {
+     "what": "The near leg. It stands. Tiny taps only.",
+     "at": [
+      204,
+      404
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far leg. It stands.",
+     "at": [
+      152,
+      404
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating. On during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with an open bill, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-up": {
+     "deg": -122,
+     "dx": 46,
+     "dy": -36,
+     "sx": 1.9,
+     "sy": 1.6
+    },
+    "baby-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It looks at the scratch on its own wing (pupils right and down, the head sinks a bit), tilts its head to the other side, puzzled, then looks at you again. The tuft wobbles.",
+    "needs-you": "The hidden wing goes up next to its head and stays there the whole time, waving a little, like a pupil who has a question. The bill stays shut, the brows are up.",
+    "celebrating": "It hops twice. eyes-glad and mouth-open are on without a break from 0.1 s to 1.4 s, the wing flaps.",
+    "sleeping": "It sits down over its feet, head low, bill on its breast. Slow breath.",
+    "stuck": "NO blink at all, no keys for eyes-closed. Its eyes stay OPEN and dazed: it never blinks, eyes-closed stays 0 the whole time. The pupils wander slowly, the feet twitch, the brows are up. The wings, the neck and the tail keep their fallen pose, no keys for them.",
+    "talking": "The bill opens and shuts a few times, the head nods."
+   },
+   "fallen": {
+    "turn": -86,
+    "pose": {
+     "baby-hip": {
+      "deg": 7
+     },
+     "baby-head": {
+      "deg": -34
+     },
+     "baby-tuft": {
+      "deg": 12
+     },
+     "baby-wing": {
+      "deg": 20
+     },
+     "baby-tail": {
+      "deg": -50
+     },
+     "baby-brows": {
+      "dy": -4
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on two feet and faces left, but its long neck is bent back over its body, so its face looks to the RIGHT and the tip of its bill is pressed into its own wing: it writes. One eye is wide open, the other one squints.",
+   "box": [
+    285,
+    -90,
+    530,
+    570
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left, deg>0 to the right.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      530,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "grown-body": {
+     "what": "The clay body with its wing, for breathing.",
+     "at": [
+      530,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The long neck together with the head. deg>0 leans it to the right, over its writing, deg<0 straightens it to the left.",
+     "ids": [
+      "grown-neck",
+      "grown-head-neck"
+     ],
+     "at": [
+      428,
+      290
+     ],
+     "range": {
+      "deg": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-head": {
+     "what": "The head. The bill points to the right and down. deg<0 lifts the bill up from the wing, deg>0 presses it in.",
+     "at": [
+      478,
+      160
+     ],
+     "range": {
+      "deg": [
+       -42,
+       4
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 8
+     }
+    },
+    "grown-lid": {
+     "what": "The lower lid of the eye that squints. dy>0 opens this eye, dy<0 squints more.",
+     "at": [
+      540,
+      140
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ]
+     }
+    },
+    "grown-lid-top": {
+     "follows": {
+      "joint": "grown-lid",
+      "dy": -1
+     },
+     "at": [
+      540,
+      140
+     ]
+    },
+    "grown-wing": {
+     "what": "The near wing with the writing, folded. deg<0 lifts its tip.",
+     "at": [
+      470,
+      300
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     }
+    },
+    "grown-wing-up": {
+     "what": "The far wing, hidden behind the body. It only comes out when it needs you or cheers.",
+     "at": [
+      470,
+      300
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail of dried clay feathers. deg<0 lifts it.",
+     "at": [
+      645,
+      306
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks. dx>0, dy>0 is at its own writing, dx<0 at you.",
+     "at": [
+      510,
+      140
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 moves them up.",
+     "at": [
+      510,
+      140
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "ids": [
+      "grown-brow-near",
+      "grown-brow-far"
+     ]
+    },
+    "grown-leg-near": {
+     "what": "The near leg. It stands. Tiny taps only.",
+     "at": [
+      566,
+      372
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg. It stands.",
+     "at": [
+      478,
+      372
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating. On during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with an open bill, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-up": {
+     "deg": -122,
+     "dx": -26,
+     "dy": -16,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "grown-head": {
+     "deg": -34
+    },
+    "grown-brows": {
+     "dy": -4
+    },
+    "grown-lid": {
+     "dy": 7
+    }
+   },
+   "ideas": {
+    "idle": "It presses the tip of its bill into its wing once (head deg 3), lifts it (deg -14), squints at what it wrote, tilts its head the other way, and shakes it: no idea what that says.",
+    "working": "It writes busily: the bill pecks into the wing in a quick rhythm, press, lift, press, lift (head deg between -10 and 3), the neck and the hip move along to the right, line by line, then a jump back to the left.",
+    "needs-you": "It looks up from its reading: the head lifts the bill (deg -34) and stays there. The hidden wing goes up at the left and stays up the whole time, waving a little, like a pupil who wants to ask something. The bill stays shut.",
+    "celebrating": "It could read a word! From 0.1 s to 1.4 s eyes-glad and mouth-open are on without a break. From 0.1 s to 1.4 s head deg stays at about -36, so the bill points to the right and the laugh is free. wing-up is all the way up (its largest values) from 0.2 s to 1.3 s without swinging back in between. It hops twice.",
+    "sleeping": "It sits down over its feet, its bill lies on its wing. Slow breath.",
+    "stuck": "NO blink at all, no keys for eyes-closed. Its eyes stay OPEN and dazed: it never blinks, eyes-closed stays 0 the whole time. The pupils wander slowly, the feet twitch, the brows are up. The wings, the neck and the tail keep their fallen pose, no keys for them.",
+    "talking": "The head is lifted (deg about -25), the bill opens and shuts a few times, the head nods."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-neck": {
+      "deg": -112
+     },
+     "grown-head": {
+      "deg": -100
+     },
+     "grown-tail": {
+      "deg": -14
+     },
+     "grown-wing": {
+      "deg": 0
+     },
+     "grown-lid": {
+      "dy": 10
+     },
+     "grown-brows": {
+      "dy": -4
+     },
+     "grown-leg-near": {
+      "deg": 10
+     },
+     "grown-leg-far": {
+      "deg": -12
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge bird as heavy as a stone. It faces left, and its wing is an upright clay tablet with a straight top, full of glazed writing. Its neck arches up and over the top edge, and its head hangs UPSIDE DOWN in front of the tablet, bill to the left, and reads. It moves slowly and with weight.",
+   "box": [
+    680,
+    -110,
+    600,
+    590
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left, deg>0 to the right.",
+     "ids": [
+      "last-tail-hold",
+      "last-neck-hold",
+      "last-body-hold",
+      "last-over-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 23
+     }
+    },
+    "last-body": {
+     "what": "The clay body with the tablet, for breathing.",
+     "at": [
+      940,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The long neck that arches over the tablet, together with the head. deg>0 lets the head hang lower, deg<0 lifts it.",
+     "ids": [
+      "last-neck",
+      "last-over",
+      "last-head-neck"
+     ],
+     "at": [
+      800,
+      262
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-head": {
+     "what": "The head hangs upside down from the neck and swings. deg>0 swings it to the left and lifts the bill, deg<0 lowers the bill to the writing.",
+     "at": [
+      986,
+      150
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 6
+     }
+    },
+    "last-shadow": {
+     "follows": {
+      "joint": "last-head",
+      "deg": 0.5,
+      "dy": 1
+     },
+     "at": [
+      986,
+      150
+     ],
+     "sleep": {
+      "deg": -7,
+      "dy": 30
+     }
+    },
+    "last-shadow-in": {
+     "what": "The shadow that the head throws. It never needs keys.",
+     "at": [
+      986,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.01
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The near wing: the tablet itself. It only rocks a tiny bit.",
+     "at": [
+      960,
+      380
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-wing-up": {
+     "what": "The far wing, hidden behind the tablet. It only comes out when it needs you or cheers.",
+     "at": [
+      1060,
+      220
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail of dried clay feathers. deg<0 lifts it.",
+     "at": [
+      1060,
+      334
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "last-pupils": {
+     "what": "Where it looks. dx<0, dy>0 is at its own writing.",
+     "at": [
+      985,
+      215
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 moves them up.",
+     "at": [
+      985,
+      215
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "ids": [
+      "last-brow-near",
+      "last-brow-far"
+     ]
+    },
+    "last-leg-near": {
+     "what": "The near leg. It stands. Tiny taps only.",
+     "at": [
+      1000,
+      372
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg. It stands.",
+     "at": [
+      866,
+      372
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating. On during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with an open bill, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-up": {
+     "deg": -168,
+     "dx": 22,
+     "dy": -52,
+     "sx": 1.12,
+     "sy": 1.12
+    },
+    "last-head": {
+     "deg": 6
+    },
+    "last-brows": {
+     "dy": 3
+    }
+   },
+   "ideas": {
+    "idle": "It reads itself: the head swings slowly along the line to the left (head deg 8) and back (deg -10), the pupils follow the writing. Then it stops, puzzled, looks at you, and starts again from the top.",
+    "working": "It reads busily, line by line: the head swings to the left in small steps, then jumps back to the right and a bit lower (neck deg goes up a little each time). The pupils go along.",
+    "needs-you": "The hidden wing goes up at the right, high above the tablet, and stays up there the whole time, waving a little. The head stays upside down, the pupils look at you. The bill stays shut.",
+    "celebrating": "It could read a word! From 0.1 s to 1.4 s eyes-glad and mouth-open are on without a break. It hops twice, heavily, and the head swings.",
+    "sleeping": "It sits down over its feet, the neck slackens and the head hangs low in front of its own writing. Slow breath, the head swings a tiny bit.",
+    "stuck": "NO blink at all, no keys for eyes-closed. Its eyes stay OPEN and dazed: it never blinks, eyes-closed stays 0 the whole time. The pupils wander slowly, the feet twitch, the brows are up. The wings, the neck and the tail keep their fallen pose, no keys for them.",
+    "talking": "The bill opens and shuts a few times, the head swings a bit."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-neck": {
+      "deg": 30
+     },
+     "last-head": {
+      "deg": -4
+     },
+     "last-tail": {
+      "deg": -12
+     },
+     "last-shadow-in": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-brows": {
+      "dy": -2
+     },
+     "last-leg-near": {
+      "deg": 9
+     },
+     "last-leg-far": {
+      "deg": -9
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,866 @@
+{
+ "about": "A penguin whose white front is starched linen. Stiff and proper: it moves in small, exact jerks and long pauses, with its bill up and its flippers at its sides. The linen never bends. In real life about as heavy as a big dog.",
+ "forms": {
+  "baby": {
+   "about": "A round, gray, fluffy penguin chick that stands upright and looks at you. Half of it is head. A crumpled white napkin hangs from its throat, far too big. Two small flippers, two flat feet. It tries hard to look proper, and the napkin spoils it.",
+   "box": [
+    10,
+    130,
+    330,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole chick, fixed at the feet. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: body, napkin, head and flippers. dy>0 sits down over its feet, deg<0 leans left.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-flipper-far-hold",
+      "baby-flipper-near-hold"
+     ],
+     "at": [
+      170,
+      436
+     ],
+     "range": {
+      "dy": [
+       -3,
+       7
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "sy": 0.9,
+      "sx": 1.05
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the round body, with the napkin.",
+     "at": [
+      170,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-bib": {
+     "what": "The crumpled napkin, hangs from the throat. deg swings its corners, sx and sy make it flutter.",
+     "at": [
+      170,
+      352
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.97
+     }
+    },
+    "baby-head": {
+     "what": "The big round head. deg tilts it to a side, dy<0 lifts the chin to look proper, dy>0 sinks.",
+     "at": [
+      170,
+      356
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -7,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 17,
+      "deg": -9
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy>0 looks down at the napkin.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      170,
+      314
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-flipper-far": {
+     "what": "The left flipper, hangs down to the left. deg>0 lifts it outwards.",
+     "at": [
+      118,
+      362
+     ],
+     "range": {
+      "deg": [
+       -8,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-flipper-near": {
+     "what": "The right flipper, hangs down to the right. deg<0 lifts it outwards.",
+     "at": [
+      220,
+      362
+     ],
+     "range": {
+      "deg": [
+       -50,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot, flat on the ground. dy<0 lifts it for a small step.",
+     "at": [
+      132,
+      444
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot, flat on the ground. dy<0 lifts it for a small step.",
+     "at": [
+      210,
+      444
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. It stays off when it works, talks to itself, is startled or something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-flipper-near": {
+     "deg": -100,
+     "dx": 26,
+     "dy": -14,
+     "sx": 1.2,
+     "sy": 1.2
+    },
+    "baby-head": {
+     "dy": -4,
+     "deg": -4
+    }
+   },
+   "ideas": {
+    "idle": "It stands as straight as it can and holds its breath. Then the napkin slips, it looks down at it, and quickly looks straight ahead again.",
+    "working": "It shuffles from one foot to the other with small, quick steps and bobs its flippers, very busy and very serious, while the napkin swings along. Mouth shut.",
+    "needs-you": "It holds its right flipper up high next to its head like in school, stands very still and looks at you with big eyes. Only the tip waves a little. Calm face, mouth shut.",
+    "startled": "It freezes with both flippers out, the head goes up, the napkin flutters. Then it settles. Mouth shut.",
+    "celebrating": "It crouches, then hops with both flippers out, the napkin flies up. Big laugh with mouth-open and eyes-glad during the whole jump, from 0.4 to 1.7 seconds. It lands a bit crooked and straightens itself.",
+    "sleeping": "It has sunk down over its feet, the head lies on the napkin, eyes closed, and the napkin rises and falls slowly."
+   }
+  },
+  "grown": {
+   "about": "A slim, upright black penguin at attention, bill up to the left, flippers stiff at its sides with only the tips turned out. Its front is a crisp, starched shirt front that never bends.",
+   "box": [
+    285,
+    -10,
+    510,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet: body, linen front, collar, head and flippers. deg<0 bows to the left, deg>0 leans back proudly. dy>0 sits down over its feet.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-collar-hold",
+      "grown-flipper-far-hold",
+      "grown-flipper-near-hold"
+     ],
+     "at": [
+      530,
+      436
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -9,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "sy": 0.93,
+      "sx": 1.04
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body, with the linen front and the collar. Small.",
+     "ids": [
+      "grown-body",
+      "grown-collar"
+     ],
+     "at": [
+      530,
+      408
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the bill, looks left. deg>0 lifts the bill, deg<0 lowers it for a nod.",
+     "at": [
+      540,
+      222
+     ],
+     "range": {
+      "deg": [
+       -16,
+       9
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -44,
+      "dy": 14
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      526,
+      138
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-flipper-far": {
+     "what": "The left flipper, stiff at its side. deg>0 lifts it outwards.",
+     "at": [
+      452,
+      252
+     ],
+     "range": {
+      "deg": [
+       -6,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "grown-flipper-far-tip": {
+     "what": "The tip of the left flipper, turned out. deg>0 bends it further out.",
+     "at": [
+      438,
+      337
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-flipper-near": {
+     "what": "The right flipper, stiff at its side. deg<0 lifts it outwards.",
+     "at": [
+      608,
+      254
+     ],
+     "range": {
+      "deg": [
+       -55,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "grown-flipper-near-tip": {
+     "what": "The tip of the right flipper, turned out. deg<0 bends it further out.",
+     "at": [
+      619,
+      346
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail, split like a tailcoat, behind it at the right. deg<0 up.",
+     "at": [
+      566,
+      390
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left foot, flat on the ground. dy<0 lifts it a little: it taps or takes a small step.",
+     "at": [
+      490,
+      445
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot, flat on the ground. dy<0 lifts it a little: it taps or takes a small step.",
+     "at": [
+      574,
+      445
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. It stays off when it works, talks to itself, is startled or something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-flipper-near": {
+     "deg": -148,
+     "dy": -2
+    },
+    "grown-flipper-near-tip": {
+     "deg": 14
+    },
+    "grown-head": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It stands perfectly still, chin up. Once it straightens itself with a tiny jerk, the flipper tips twitch, and it looks down its bill to see if everybody noticed.",
+    "working": "It serves: small, quick, stiff steps from foot to foot, the body leans forward and back like carrying dishes through a room, the flippers steer, short nods to the left. It never stops. Bill shut.",
+    "needs-you": "It holds its right flipper straight up, high next to its head, like calling a waiter, and stands very still with a calm face. Only the tip waves a little. Bill shut.",
+    "startled": "It jerks upright, both flippers snap out, the head goes up. Then it puts everything back in its place, very slowly. Bill shut.",
+    "celebrating": "It forgets its manners: it crouches, jumps high with both flippers thrown out and the bill up. Big laugh with mouth-open and eyes-glad during the whole jump, from 0.45 to 1.7 seconds. Then it lands, and stands at attention again.",
+    "sleeping": "It has sat down over its feet, the bill has sunk on the collar, eyes closed, and the shirt front rises and falls slowly."
+   }
+  },
+  "last": {
+   "about": "A huge, broad, heavy emperor penguin like a head waiter, with a low center. A stiff shield of folded linen, wider than its chest, stands out in front of it, and a stiff collar stands at its cheeks. Short legs, big flat feet. It bows slightly to the left. It moves slowly and with dignity.",
+   "box": [
+    590,
+    -70,
+    710,
+    555
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet: body, linen front, collar, head and flippers. deg<0 bows to the left, deg>0 leans back proudly. dy>0 sits down over its feet.",
+     "ids": [
+      "last-body-hold",
+      "last-neck-hold",
+      "last-shield-hold",
+      "last-head-hold",
+      "last-collar-hold",
+      "last-flipper-far-hold",
+      "last-flipper-near-hold"
+     ],
+     "at": [
+      950,
+      436
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 20,
+      "sy": 0.93,
+      "sx": 1.03
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body, with the linen front and the collar. Small.",
+     "ids": [
+      "last-body",
+      "last-collar",
+      "last-shield-breath"
+     ],
+     "at": [
+      950,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the bill, looks left. deg>0 lifts the bill, deg<0 lowers it for a nod.",
+     "at": [
+      905,
+      240
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "dy": 34
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      874,
+      104
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-flipper-far": {
+     "what": "The left flipper, stiff at its side. deg>0 lifts it outwards.",
+     "at": [
+      772,
+      250
+     ],
+     "range": {
+      "deg": [
+       -6,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "last-flipper-far-tip": {
+     "what": "The tip of the left flipper, turned out. deg>0 bends it further out.",
+     "at": [
+      752,
+      348
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-flipper-near": {
+     "what": "The right flipper, stiff at its side. deg<0 lifts it outwards.",
+     "at": [
+      1088,
+      212
+     ],
+     "range": {
+      "deg": [
+       -55,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "last-flipper-near-tip": {
+     "what": "The tip of the right flipper, turned out. deg<0 bends it further out.",
+     "at": [
+      1121,
+      322
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-tail": {
+     "what": "The short tail, split like a tailcoat, behind it at the right. deg<0 up.",
+     "at": [
+      1070,
+      405
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The left foot, flat on the ground. dy<0 lifts it a little: it taps or takes a small step.",
+     "at": [
+      836,
+      446
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The right foot, flat on the ground. dy<0 lifts it a little: it taps or takes a small step.",
+     "at": [
+      1006,
+      446
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-neck": {
+     "follows": {
+      "joint": "last-head",
+      "dx": 1,
+      "dy": 1,
+      "deg": 1
+     },
+     "at": [
+      905,
+      240
+     ]
+    },
+    "last-shield": {
+     "what": "The stiff shield of folded linen on its chest. It never bends: it only jolts as one piece. dx<0 pushes it forward (left), deg tilts it a little.",
+     "at": [
+      886,
+      262
+     ],
+     "range": {
+      "dx": [
+       -5,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. It stays off when it works, talks to itself, is startled or something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-flipper-near": {
+     "deg": -146
+    },
+    "last-flipper-near-tip": {
+     "deg": 14
+    },
+    "last-head": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and heavily. Once it bows a little to the left, very politely, and comes up again. The flipper tips twitch.",
+    "working": "It runs the whole room without leaving its place: nods to the left, points with one flipper, then with the other, shifts its weight from foot to foot, bows and comes up, again and again. It never stops. Bill shut.",
+    "needs-you": "It holds its huge right flipper straight up, high next to its head, and stands very still with a calm, kind face. Only the tip waves a little. Bill shut.",
+    "startled": "A plate must have broken: the head jerks up, both flippers go out, the shield jolts. It freezes, then smooths everything slowly. Bill shut.",
+    "celebrating": "It crouches deeply, heaves its heavy body up with both flippers thrown out and the bill high. Big laugh with mouth-open and eyes-glad during the whole jump, from 0.45 to 1.7 seconds. It lands heavily, everything jolts, and it ends with a small bow.",
+    "sleeping": "It has sat down over its feet like a hill, the bill rests on the linen shield, eyes closed, and the whole hill rises and falls slowly."
+   }
+  }
+ }
+}

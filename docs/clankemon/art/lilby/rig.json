@@ -1,0 +1,1092 @@
+{
+ "about": "A bilby, a small Australian animal with a long nose and very long ears, that is a born listener. Its ears are calla lilies: buds as a baby, open funnels later, huge blooms in the end. The ears do most of the acting: they turn to every sound, each on its own. Silky blue-gray fur, calm and attentive, it always leans a little closer to you.",
+ "forms": {
+  "baby": {
+   "about": "A small gray ball that crouches on the ground, its long nose close to the floor on the left, two tight pointed lily buds for ears on top, two front paws under its chin, a short tail with a white tip on the right.",
+   "box": [
+    -10,
+    120,
+    370,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed on the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170.0,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round back. Only for breathing.",
+     "at": [
+      206.0,
+      445.9
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.02
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail with the white tip, on the right. deg<0 lifts it.",
+     "at": [
+      249.2,
+      436.9
+     ],
+     "range": {
+      "deg": [
+       -20,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-leg": {
+     "what": "The hind foot on the ground.",
+     "at": [
+      236.6,
+      431.5
+     ],
+     "range": {
+      "deg": [
+       -2,
+       4
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The front paw on the left, under the chin. dy<0 lifts it, deg>0 swings it to the left.",
+     "at": [
+      128.6,
+      400.9
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The front paw in the middle. dy<0 lifts it.",
+     "at": [
+      175.4,
+      426.1
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The whole head with the ears and the long nose. deg>0 lifts the nose, deg<0 lowers it to the ground. dy>0 lowers it.",
+     "at": [
+      193.4,
+      379.3
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 17,
+      "deg": -1
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left bud. deg<0 tips it forward (left), deg>0 back. Turns to a sound.",
+     "at": [
+      150.2,
+      298.3
+     ],
+     "range": {
+      "deg": [
+       -24,
+       22
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 66,
+      "sy": 0.92
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right bud. deg>0 tips it back (right), deg<0 forward.",
+     "at": [
+      191.6,
+      300.1
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 48,
+      "sy": 0.92
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      143.0,
+      355.9
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       2.5
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, laughing, bent eyes. On together with mouth-open while it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 128,
+     "dx": -34,
+     "dy": -34,
+     "sx": 1.2,
+     "sy": 1.35
+    },
+    "baby-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It listens: one bud turns to the front, then the other, the head tilts a little. It sniffs with small nods, close to the floor.",
+    "needs-you": "One front paw is up high next to its face and waves a little, both buds stand up, and it looks at you, calm.",
+    "startled": "It ducks flat, both buds fold back. Then one bud comes up again and listens.",
+    "celebrating": "It hops with a big laugh and glad eyes, and the buds spring up and out.",
+    "sleeping": "Chin on its paws, both buds folded back over its body. Slow breathing."
+   },
+   "fallen": {
+    "turn": 138,
+    "pose": {
+     "baby-head": {
+      "deg": 8,
+      "dy": 4
+     },
+     "baby-ear-far": {
+      "deg": -36
+     },
+     "baby-ear-near": {
+      "deg": -66
+     },
+     "baby-arm-far": {
+      "deg": 24,
+      "dy": 8
+     },
+     "baby-arm-near": {
+      "deg": -20,
+      "dy": 8
+     },
+     "baby-leg": {
+      "deg": -14
+     },
+     "baby-tail": {
+      "deg": -30
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on two long kangaroo feet and leans in to the left, toward you. Two small arms with digging claws hang calmly in front of its chest. The two very long ears are white lily funnels, open to the front, and they move on their own. The tail is on the ground on the right, and its white tip points up.",
+   "box": [
+    310,
+    -60,
+    480,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      538.6,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.88,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet: body, tail, arms and head. deg<0 leans closer to you (left), deg>0 leans back. dy>0 crouches.",
+     "at": [
+      581.6,
+      406.3
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ],
+      "dy": [
+       -4,
+       12
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 14,
+      "deg": -6
+     }
+    },
+    "grown-body": {
+     "what": "The body. Only for breathing.",
+     "at": [
+      555.8,
+      426.9
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.04
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail on the right. deg<0 lifts it.",
+     "at": [
+      605.7,
+      404.6
+     ],
+     "range": {
+      "deg": [
+       -12,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The white tip of the tail, like a petal. It sways.",
+     "at": [
+      690.0,
+      385.7
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far foot.",
+     "at": [
+      581.6,
+      402.9
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near hind leg, at the hip. It stays on the ground.",
+     "at": [
+      593.6,
+      363.3
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-thigh": {
+     "at": [
+      593.6,
+      371.9
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.7
+     }
+    },
+    "grown-foot-near": {
+     "what": "The long near foot. deg>0 lifts the toes: it taps the ground.",
+     "at": [
+      600.5,
+      437.3
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm in front of the chest. deg>0 lifts it to the left.",
+     "at": [
+      493.9,
+      327.2
+     ],
+     "range": {
+      "deg": [
+       -12,
+       26
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The far hand with its claws.",
+     "at": [
+      475.0,
+      339.2
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm, at the shoulder. deg>0 swings it forward (left), deg<0 back.",
+     "at": [
+      557.5,
+      320.3
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The near forearm, at the elbow. deg>0 lifts the hand, deg<0 lowers it. It digs with it.",
+     "at": [
+      547.2,
+      363.3
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-hand-near": {
+     "what": "The near hand with its claws.",
+     "at": [
+      509.4,
+      353.0
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The whole head with the ears and the long nose. deg>0 lifts the nose, deg<0 lowers it. dx<0 comes closer.",
+     "at": [
+      521.4,
+      277.3
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 96,
+      "dx": -14,
+      "deg": -6
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left lily ear. deg<0 tips it forward (left), deg>0 back. Turns to a sound.",
+     "at": [
+      475.0,
+      208.5
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ],
+      "sx": [
+       0.93,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 74,
+      "sx": 0.86,
+      "sy": 0.9
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right lily ear. deg>0 tips it back (right), deg<0 forward.",
+     "at": [
+      523.1,
+      208.5
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ],
+      "sx": [
+       0.93,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 50,
+      "sx": 0.9,
+      "sy": 0.86
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      473.2,
+      240.3
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       2.5
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, laughing, bent eyes. On together with mouth-open while it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -138,
+     "dx": 30,
+     "dy": -26,
+     "sx": 1.2,
+     "sy": 1.2
+    },
+    "grown-forearm-near": {
+     "deg": -110
+    },
+    "grown-hand-near": {
+     "deg": 50
+    },
+    "grown-ear-near": {
+     "deg": -14
+    },
+    "grown-ear-far": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It listens. One ear turns to the side and back, then the other. It leans in a little, the head tilts, the hands stay still.",
+    "working": "It digs: both forearms scrape quickly in front of its chest, the head looks down at them, one ear stays turned to you.",
+    "needs-you": "It holds one hand up high behind its ear, as if it says: I'm listening. The hand waves a little, the face is calm, and both ears are turned to you.",
+    "startled": "Both ears snap up and back, it leans away, then the ears slowly come forward again.",
+    "celebrating": "A high kangaroo hop with a big laugh and glad eyes, both ears fly out to the sides.",
+    "sleeping": "Curled up on its own feet, the head down on its hands, both lilies folded back. Slow breathing."
+   }
+  },
+  "last": {
+   "about": "A mountain of a bilby: huge hips and back on the right, bent forward on two thick arms on the left, its long head low and close to you. Two huge white lilies in full bloom are its ears. Broad white folds of fur fall from its neck over chest and shoulder. It's slow, heavy and kind.",
+   "box": [
+    580,
+    -50,
+    680,
+    525
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed on the ground. dy<0 is a heavy hop. sy squashes and stretches.",
+     "at": [
+      960.0,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, folds, tail and head together, above the feet. dx<0 leans closer to you. dy>0 sinks.",
+     "at": [
+      1050.0,
+      422.5
+     ],
+     "range": {
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -5,
+       7
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-mantle-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The back and the white folds. Only for breathing.",
+     "at": [
+      960.0,
+      440.5
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "ids": [
+      "last-body",
+      "last-bib",
+      "last-mantle"
+     ],
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.01
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail on the right. deg<0 lifts it.",
+     "at": [
+      1113.0,
+      404.5
+     ],
+     "range": {
+      "deg": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-tail-tip": {
+     "what": "The white tip of the tail, like a petal. It sways.",
+     "at": [
+      1179.6,
+      368.5
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-leg-near": {
+     "what": "The huge hind leg, at the hip. It stays on the ground.",
+     "at": [
+      1077.0,
+      350.5
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-thigh": {
+     "at": [
+      1077.0,
+      429.7
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.6
+     }
+    },
+    "last-foot-near": {
+     "what": "The long hind foot. deg>0 lifts the toes: it thumps slowly.",
+     "at": [
+      1122.0,
+      436.9
+     ],
+     "range": {
+      "deg": [
+       0,
+       6
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm, a pillar on the left, at the shoulder. deg>0 swings it forward (left).",
+     "at": [
+      814.2,
+      318.1
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The far forearm with the claws, at the elbow. deg>0 lifts it forward.",
+     "at": [
+      808.8,
+      373.9
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near arm, at the shoulder under the folds. deg>0 swings it forward (left).",
+     "at": [
+      945.6,
+      310.9
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The near forearm with the claws, at the elbow. deg>0 lifts it forward.",
+     "at": [
+      949.2,
+      370.3
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The long, low head with the two big lilies. deg>0 lifts the nose, deg<0 lowers it. dx<0 comes closer.",
+     "at": [
+      880.8,
+      296.5
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ],
+      "dx": [
+       -10,
+       6
+      ],
+      "dy": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 72,
+      "dx": -6,
+      "deg": 3
+     }
+    },
+    "last-ear-far": {
+     "what": "The left lily. deg<0 tips it forward (left), deg>0 back. Turns to a sound.",
+     "at": [
+      807.0,
+      237.1
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ],
+      "sx": [
+       0.94,
+       1.05
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "sx": 0.86,
+      "sy": 0.8
+     }
+    },
+    "last-ear-near": {
+     "what": "The right lily. deg>0 tips it back (right), deg<0 forward.",
+     "at": [
+      866.4,
+      235.3
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "sx": [
+       0.94,
+       1.05
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 26,
+      "sx": 0.92,
+      "sy": 0.84
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      810.6,
+      271.3
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       2.5
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, laughing, bent eyes. On together with mouth-open while it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 112,
+     "dx": -84,
+     "dy": -48
+    },
+    "last-forearm-far": {
+     "deg": 52
+    },
+    "last-ear-far": {
+     "deg": 20
+    },
+    "last-ear-near": {
+     "deg": 8
+    },
+    "last-head": {
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes like a hill. One big lily turns slowly to a sound, then the other. Then it leans a little closer to you.",
+    "working": "Its two thick arms dig in turn, slow and strong, the head low over them. The lilies nod with each stroke.",
+    "needs-you": "It holds one heavy arm up high next to its head and keeps it there, waves the hand a little, and looks at you, calm and kind.",
+    "startled": "The lilies snap back, the head pulls in. Then both turn to where it came from.",
+    "celebrating": "One heavy hop with a big laugh and glad eyes, the head up, both lilies thrown open, then the folds and the hips land.",
+    "sleeping": "The chin lies on its paws, the lilies hang low, the hill rises and falls slowly."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-head": {
+      "deg": -4,
+      "dy": 14
+     },
+     "last-ear-far": {
+      "deg": -60
+     },
+     "last-ear-near": {
+      "deg": 74
+     },
+     "last-arm-far": {
+      "deg": 22
+     },
+     "last-forearm-far": {
+      "deg": 14
+     },
+     "last-arm-near": {
+      "deg": -16
+     },
+     "last-forearm-near": {
+      "deg": -16
+     },
+     "last-leg-near": {
+      "deg": -12
+     },
+     "last-tail": {
+      "deg": 10
+     },
+     "last-tail-tip": {
+      "deg": 30
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1040 @@
+{
+ "about": "A musk ox in a coat of chain mail, big, very heavy and calm. It stands firm on thick short legs. The wool is soft, and the mail is heavy: it hangs straight down, starts to move late, swings slowly and settles.",
+ "forms": {
+  "baby": {
+   "about": "A woolly calf under a hood of mail that is too big. It stands with its four legs far apart, very serious, and looks at you from under the gold rim. The hood is heavy and slips, the body is soft and light.",
+   "box": [
+    0,
+    185,
+    345,
+    285
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole calf, fixed at the hooves. dy<0 jumps with stiff legs. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body and head. dy>0 crouches, deg<0 leans to the left, dx shifts the weight.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      172,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 28
+     }
+    },
+    "baby-body": {
+     "what": "The woolly body, for breathing.",
+     "at": [
+      172,
+      304
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.87,
+      "sx": 1.04
+     }
+    },
+    "baby-head": {
+     "what": "The big head with hood and ears. deg<0 tips it to the left, dy>0 lowers it.",
+     "at": [
+      168,
+      385
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": -4
+     }
+    },
+    "baby-hood": {
+     "what": "The hood of mail with the two small horns. It's heavy and too big: dy>0 slips down over the eyes, dy<0 is pushed up, deg tips it.",
+     "at": [
+      170,
+      300
+     ],
+     "range": {
+      "dy": [
+       -9,
+       9
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 7,
+      "deg": 2
+     }
+    },
+    "baby-ear-l": {
+     "what": "The left ear, sticks out from under the hood. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      100,
+      318
+     ],
+     "range": {
+      "deg": [
+       -26,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-ear-r": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      238,
+      312
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ],
+     "at": [
+      166,
+      336
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-leg-fl": {
+     "what": "The left front leg. deg>0 swings it out to the left, dy<0 lifts it to stamp.",
+     "at": [
+      122,
+      364
+     ],
+     "range": {
+      "deg": [
+       -6,
+       22
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "baby-leg-fl-shin": {
+     "what": "The lower part of the left front leg with its hoof. deg>0 bends it outward.",
+     "at": [
+      102,
+      402
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     }
+    },
+    "baby-leg-fr": {
+     "what": "The right front leg. deg<0 swings it out to the right, dy<0 lifts it to stamp.",
+     "at": [
+      218,
+      364
+     ],
+     "range": {
+      "deg": [
+       -18,
+       6
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-lids"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. The calf is serious, and its mouth stays shut otherwise",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-fl": {
+     "deg": 126,
+     "dx": -34,
+     "dy": -26
+    },
+    "baby-leg-fl-shin": {
+     "deg": 6
+    },
+    "baby-hip": {
+     "deg": 2
+    },
+    "baby-head": {
+     "deg": 3,
+     "dx": 4
+    }
+   },
+   "ideas": {
+    "idle": "It stands guard. It breathes, the hood slowly slips down over its eyes, and it pushes it up again with a small jerk of the head. An ear flicks.",
+    "needs-you": "It holds its left front leg up next to the hood and keeps it there, very seriously, mouth shut, and looks at you.",
+    "startled": "The hood drops over its eyes, all legs stiffen, then it pushes the hood up again.",
+    "celebrating": "It jumps with stiff legs, the hood flies up and falls down again, ears up, eyes-glad and mouth-open are on during the jumps.",
+    "sleeping": "It lies on its belly with the chin on the ground, and the hood has slid over its forehead. It rises and sinks with its breath."
+   }
+  },
+  "grown": {
+   "about": "A heavy musk ox that stands across your way like a barrier, with its head turned to you. Mail hangs from its back down to its knees in two curtains, front and rear. They are heavy and swing slowly, a bit later than the body.",
+   "box": [
+    215,
+    38,
+    535,
+    437
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole musk ox, fixed at the hooves. dy<0 jumps heavily. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, mail and head. dy>0 crouches, dx shifts the weight, deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-body-mail-back-hold",
+      "grown-body-mail-front-hold",
+      "grown-saddle-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      560,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 50
+     }
+    },
+    "grown-body": {
+     "what": "The body under the mail, for breathing.",
+     "at": [
+      580,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-saddle": {
+     "what": "The thick wool over hump and back. It rises and sinks with the breath, and bristles a bit when it gets bigger.",
+     "at": [
+      570,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ]
+     }
+    },
+    "grown-body-mail-front": {
+     "what": "The front curtain of mail, hangs from the shoulder. Heavy: it swings slowly, deg<0 to the right, deg>0 to the left. sy a bit bigger when it drops.",
+     "at": [
+      540,
+      200
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     }
+    },
+    "grown-body-mail-back": {
+     "what": "The rear curtain of mail, hangs from the back. It swings like the front one, a little later.",
+     "at": [
+      640,
+      195
+     ],
+     "range": {
+      "deg": [
+       -5,
+       4
+      ],
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail on the right. deg<0 lifts it out to the right.",
+     "at": [
+      694,
+      236
+     ],
+     "range": {
+      "deg": [
+       -38,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-head": {
+     "what": "The head with the horns. deg>0 tips it to the right, deg<0 to the left. dy>0 lowers it, dx<0 pushes it forward.",
+     "at": [
+      450,
+      300
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -12,
+       5
+      ],
+      "dy": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": -3
+     }
+    },
+    "grown-helm": {
+     "what": "The horn plate, like a helmet. dy>0 lowers its edge over the eyes like a frown, dy<0 lifts it.",
+     "at": [
+      428,
+      250
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "grown-jaw-wool": {
+     "what": "The beard and the wool around the face. It sways.",
+     "at": [
+      428,
+      290
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.66
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear behind the horns. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      366,
+      246
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear behind the horns. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      492,
+      246
+     ],
+     "range": {
+      "deg": [
+       -18,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      428,
+      285
+     ],
+     "range": {
+      "dx": [
+       -3.5,
+       3.5
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-leg-ff": {
+     "what": "The left front leg from the shoulder. deg>0 swings it forward (left), dy<0 lifts it to stamp or scrape.",
+     "at": [
+      486,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-leg-ff-shin": {
+     "what": "The lower part of the left front leg with its hoof. deg<0 bends it back.",
+     "at": [
+      470,
+      388
+     ],
+     "range": {
+      "deg": [
+       -26,
+       10
+      ]
+     }
+    },
+    "grown-leg-fn": {
+     "what": "The other front leg. dy<0 lifts it to stamp.",
+     "at": [
+      552,
+      310
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-lids"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-ff": {
+     "deg": 141,
+     "dx": -118,
+     "dy": -8
+    },
+    "grown-leg-ff-shin": {
+     "deg": 8
+    },
+    "grown-head": {
+     "deg": 4,
+     "dx": 5
+    },
+    "grown-ear-near": {
+     "deg": -14
+    }
+   },
+   "ideas": {
+    "idle": "It stands guard and breathes. The mail swings slowly, first the front curtain, then the rear one. An ear flicks, the pupils check left and right.",
+    "working": "It scrapes with the left front leg twice, then stamps. With each stamp the mail jolts and swings, and the head goes low with the helmet pulled down over the eyes.",
+    "needs-you": "It holds its left front leg up next to its head and keeps it there, with a calm face, mouth shut, and looks at you.",
+    "startled": "It plants itself: the body drops, the helmet comes down over the eyes, the mail swings hard and settles.",
+    "celebrating": "Heavy jumps with stiff legs. The mail flies up at the sides and falls down again, eyes-glad and mouth-open are on during the jumps.",
+    "sleeping": "It lies on its folded legs under the mail, chin on the ground. Wool and mail rise and sink slowly."
+   }
+  },
+  "last": {
+   "about": "A fortress of a musk ox: very heavy and wide, mail from the shoulders to the floor, head low in front. Only its eyes show between helmet and veil. It moves little and slowly, and the mail follows late and swings heavily.",
+   "box": [
+    555,
+    -20,
+    680,
+    495
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole musk ox, fixed at the hooves. dy<0 jumps heavily. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: mail and head. dy>0 crouches, dx shifts the weight, deg<0 leans forward (left).",
+     "ids": [
+      "last-body-mail-back-hold",
+      "last-body-mail-far-hold",
+      "last-body-mail-shoulder-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 70
+     }
+    },
+    "last-body-mail-shoulder": {
+     "what": "The mail over the near shoulder, the biggest part. It breathes: sx and sy bigger. deg swings the heavy hem.",
+     "at": [
+      980,
+      34
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sy": 0.88,
+      "sx": 1.03
+     }
+    },
+    "last-body-mail-far": {
+     "what": "The mail over the far shoulder, behind the head. It breathes and swings a little later.",
+     "at": [
+      830,
+      76
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ],
+      "deg": [
+       -1.5,
+       2
+      ]
+     },
+     "sleep": {
+      "sy": 0.88,
+      "sx": 1.03
+     }
+    },
+    "last-body-mail-back": {
+     "what": "The mail over the rump, on the right. It swings last. deg<0 swings it out to the right.",
+     "at": [
+      1100,
+      106
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ],
+      "deg": [
+       -3,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sy": 0.89
+     }
+    },
+    "last-head": {
+     "what": "The head with horns and veil. deg>0 tips it to the right, deg<0 to the left. dx<0 pushes it forward, dy>0 lowers it.",
+     "at": [
+      830,
+      320
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dx": [
+       -12,
+       6
+      ],
+      "dy": [
+       -12,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": -34,
+      "deg": -2
+     }
+    },
+    "last-helm": {
+     "what": "The horn plate, like a helmet. dy>0 lowers its edge over the eyes, dy<0 lifts it.",
+     "at": [
+      806,
+      270
+     ],
+     "range": {
+      "dy": [
+       -5,
+       7
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "last-mouth-veil": {
+     "what": "The veil of mail over the muzzle. It swings like a heavy beard: deg to both sides, sy when it breathes out.",
+     "at": [
+      806,
+      330
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.95,
+       1.0
+      ]
+     },
+     "sleep": {
+      "sy": 0.68
+     }
+    },
+    "last-jaw-wool": {
+     "what": "The brown wool beside the veil. It sways.",
+     "at": [
+      806,
+      290
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.95,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.78
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      722,
+      254
+     ],
+     "range": {
+      "deg": [
+       -22,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      890,
+      254
+     ],
+     "range": {
+      "deg": [
+       -18,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They do the talking in this face.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      806,
+      306
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-leg-ff": {
+     "what": "The left front leg, mostly behind the head. deg>0 swings it forward (left), dy<0 lifts it to stamp.",
+     "at": [
+      800,
+      290
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-leg-ff-shin": {
+     "what": "The lower part of the left front leg with its hoof. deg<0 bends it back.",
+     "at": [
+      784,
+      380
+     ],
+     "range": {
+      "deg": [
+       -18,
+       10
+      ]
+     }
+    },
+    "last-leg-fn": {
+     "what": "The near front leg, a pillar. dy<0 lifts it to stamp.",
+     "at": [
+      1018,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-lids"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating and for talking: the lower edge of the veil flips up, and you see the laughing mouth under it",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "last-leg-ff": {
+     "deg": 142,
+     "dx": -98,
+     "dy": 0
+    },
+    "last-leg-ff-shin": {
+     "deg": 8
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 6
+    },
+    "last-ear-near": {
+     "deg": -14
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a wall. The mail rises and sinks with a deep breath, first the near shoulder, then the far one, then the rump. The pupils look slowly from left to right, an ear flicks.",
+    "working": "It stamps slowly with the near front leg, then with the other one. Each hit goes through the mail from front to back, and the head pushes forward with the helmet low.",
+    "needs-you": "It holds its left front leg up next to its head and keeps it there, eyes calm, and looks at you.",
+    "startled": "It sinks down into its mail, the helmet drops over the eyes, the mail swings once and stands still.",
+    "celebrating": "Heavy jumps, the mail flies and falls back in turn, eyes-glad and mouth-open are on during the jumps.",
+    "sleeping": "It has sunk to the ground under its mail like a tent, chin on the floor. The heap rises and sinks slowly."
+   }
+  }
+ }
+}

@@ -1,0 +1,1323 @@
+{
+ "about": "A flying mix of ant and bee, as big as a cat but light, with a shell of plates that lie over each other. It hovers on buzzing wings, bobs and tilts, and drops chalk dust.",
+ "forms": {
+  "baby": {
+   "about": "Hovers in the air, facing left, with short legs that dangle, a tiny wing pair that buzzes, and its mouth shut. Soft chalk dust hangs on its feet.",
+   "box": [
+    0,
+    60,
+    350,
+    420
+   ],
+   "asleep": [
+    "dust-away"
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature in the air. dy<0 flies up, dy>0 sinks. deg<0 leans forward (left).",
+     "at": [
+      170,
+      360
+     ],
+     "range": {
+      "dy": [
+       -45,
+       14
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 43
+     }
+    },
+    "baby-body": {
+     "what": "The chest, for breathing.",
+     "at": [
+      168,
+      358
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with feelers and tongue. deg>0 lifts the face, deg<0 lowers it.",
+     "at": [
+      168,
+      335
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 9
+     }
+    },
+    "baby-feeler": {
+     "what": "The near feeler. deg<0 swings it forward (left), deg>0 back.",
+     "at": [
+      190,
+      240
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "baby-feeler-far": {
+     "what": "The far feeler. deg<0 swings it forward (left), deg>0 back.",
+     "at": [
+      116,
+      242
+     ],
+     "range": {
+      "deg": [
+       -16,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -28
+     }
+    },
+    "baby-arm": {
+     "what": "The near arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      166,
+      361
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "baby-leg": {
+     "what": "The near leg. deg>0 swings it forward (left).",
+     "at": [
+      164,
+      378
+     ],
+     "range": {
+      "deg": [
+       -18,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 72
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far leg. deg>0 swings it forward (left).",
+     "at": [
+      186,
+      376
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 66
+     }
+    },
+    "baby-tail1": {
+     "what": "The striped back part. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      178,
+      362
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-wing": {
+     "what": "The near wing. Quick small swings are buzzing. deg<0 is up, deg>0 is down.",
+     "at": [
+      196,
+      346
+     ],
+     "range": {
+      "deg": [
+       -34,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "baby-wing-far": {
+     "what": "The far wing. It swings with the near one.",
+     "at": [
+      190,
+      340
+     ],
+     "range": {
+      "deg": [
+       -26,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 50
+     }
+    },
+    "baby-lips": {
+     "what": "The whole mouth. sx<1 presses it together before it opens, sx>1 makes it broad.",
+     "at": [
+      152,
+      323
+     ],
+     "range": {
+      "sx": [
+       0.84,
+       1.08
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "baby-mouth": {
+     "what": "The inside of the mouth, only seen with mouth-open. sy 0.15 is shut, 1 is wide open. Start and end at 0.15.",
+     "at": [
+      152,
+      316
+     ],
+     "range": {
+      "sy": [
+       0.15,
+       1
+      ]
+     },
+     "sleep": {
+      "sy": 0.15
+     }
+    },
+    "baby-tongue": {
+     "what": "The see-through tongue, only seen with mouth-open. dy -30 is hidden behind the lip, 0 is out. It comes out after the mouth has opened, and goes in before it shuts.",
+     "at": [
+      152,
+      322
+     ],
+     "range": {
+      "dy": [
+       -30,
+       2
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": -30
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the inside of the mouth and the tongue. On while the mouth moves, and off as soon as it is shut",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": []
+    },
+    "dust-away": {
+     "what": "no chalk dust under it",
+     "show": [],
+     "hide": [
+      "baby-dust-in"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "baby-all bobs up and down while both wings buzz and the legs dangle. The mouth stays shut.",
+    "needs-you": "baby-all comes a bit closer to the ground, baby-head tilts, baby-arm waves below the face, and it calls once with its tongue out, then once more quietly.",
+    "celebrating": "baby-all jumps up, the mouth opens wide and the tongue follows, both wings buzz wide, and the legs kick.",
+    "sleeping": "It sits on the ground with its legs in front, wings and feelers down, and only baby-body breathes."
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": 100,
+     "dx": -75,
+     "dy": -15,
+     "sx": 1.5,
+     "sy": 1.5
+    }
+   }
+  },
+  "grown": {
+   "about": "Hovers upright, chest out, facing left, with its mouth shut. Both hands are held out in front, below the face, with soft chalk dust on the far one. The striped tail with the sting points down to the right.",
+   "box": [
+    280,
+    -50,
+    500,
+    530
+   ],
+   "asleep": [
+    "dust-away"
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature in the air. dy<0 flies up, dy>0 sinks. deg<0 leans forward (left).",
+     "at": [
+      530,
+      330
+     ],
+     "range": {
+      "dy": [
+       -45,
+       16
+      ],
+      "dx": [
+       -18,
+       18
+      ],
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 82
+     }
+    },
+    "grown-body": {
+     "what": "The chest, for breathing.",
+     "at": [
+      522,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with feelers, jaws and tongue. deg>0 lifts the face, deg<0 lowers it.",
+     "at": [
+      500,
+      250
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 24
+     }
+    },
+    "grown-feeler": {
+     "what": "The near feeler. deg<0 swings it forward (left), deg>0 back.",
+     "at": [
+      510,
+      124
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "grown-feeler-tip": {
+     "what": "The front half of the near feeler. deg<0 lowers the dusty tip, as if it taps something.",
+     "at": [
+      520,
+      66
+     ],
+     "range": {
+      "deg": [
+       -26,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-feeler-far": {
+     "what": "The far feeler. deg<0 swings it forward (left), deg>0 back.",
+     "at": [
+      432,
+      126
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-jaw": {
+     "what": "The near jaw below the face. deg<0 opens it, together with the mouth. deg>0 closes it.",
+     "at": [
+      518,
+      242
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-jaw-far": {
+     "what": "The far jaw below the face. deg>0 opens it, together with the mouth. deg<0 closes it.",
+     "at": [
+      412,
+      243
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-brow": {
+     "what": "The near brow. deg>0 looks soft, deg<0 looks at it sharply. dy<0 lifts it.",
+     "at": [
+      494,
+      170
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ],
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 20,
+      "dy": -2
+     }
+    },
+    "grown-brow-far": {
+     "what": "The far brow. deg<0 looks soft, deg>0 looks at it sharply. dy<0 lifts it.",
+     "at": [
+      428,
+      174
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-arm": {
+     "what": "The near arm from the shoulder. deg>0 swings it forward and up (left), deg<0 back. The hand stays below the face.",
+     "at": [
+      530,
+      294
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-hand": {
+     "what": "The near lower arm with the hand. deg>0 lifts the hand. Together with grown-hand-far it claps chalk dust. The hand stays below the face.",
+     "at": [
+      510,
+      349
+     ],
+     "range": {
+      "deg": [
+       -20,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 13
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm from the shoulder, with the cloud. deg>0 lifts it, deg<0 lowers it. The hand stays below the face.",
+     "at": [
+      482,
+      288
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "grown-hand-far": {
+     "what": "The far lower arm with the open hand. deg>0 lifts the hand, deg<0 lowers it. The hand stays below the face.",
+     "at": [
+      448,
+      330
+     ],
+     "range": {
+      "deg": [
+       -30,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-puff": {
+     "what": "The soft chalk dust on the far hand. sx and sy make it burst, dy<0 lets it rise.",
+     "at": [
+      392,
+      331
+     ],
+     "range": {
+      "dy": [
+       -22,
+       8
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.5,
+       1.3
+      ],
+      "sy": [
+       0.5,
+       1.3
+      ]
+     }
+    },
+    "grown-leg1": {
+     "what": "The near front leg. deg>0 swings it forward (left).",
+     "at": [
+      508,
+      330
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 59
+     }
+    },
+    "grown-leg1-low": {
+     "what": "The lower half of it. deg<0 bends it back, deg>0 stretches it forward.",
+     "at": [
+      486,
+      370
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -117
+     }
+    },
+    "grown-leg2": {
+     "what": "The near back leg. deg>0 swings it forward (left).",
+     "at": [
+      538,
+      334
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 107
+     }
+    },
+    "grown-leg2-low": {
+     "what": "The lower half of it. deg>0 bends it back under it.",
+     "at": [
+      556,
+      378
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -146
+     }
+    },
+    "grown-leg3": {
+     "what": "The far leg. deg>0 swings it forward (left).",
+     "at": [
+      532,
+      330
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 77
+     }
+    },
+    "grown-leg3-low": {
+     "what": "The lower half of it.",
+     "at": [
+      524,
+      372
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -135
+     }
+    },
+    "grown-tail1": {
+     "what": "The whole striped tail with the sting. deg<0 lifts it, deg>0 swings it forward under the body.",
+     "at": [
+      548,
+      322
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-tail3": {
+     "what": "The back half of the tail. deg<0 lifts it, deg>0 bends the sting down and forward.",
+     "at": [
+      615,
+      352
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-wing": {
+     "what": "The big near wing. Quick small swings are buzzing. deg<0 is up, deg>0 is down.",
+     "at": [
+      562,
+      270
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "grown-wing-low": {
+     "what": "The small near wing. It swings with the big one.",
+     "at": [
+      568,
+      282
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing. It swings with the others.",
+     "at": [
+      560,
+      262
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 54
+     }
+    },
+    "grown-lips": {
+     "what": "The whole mouth. sx<1 presses it together before it opens, sx>1 makes it broad.",
+     "at": [
+      457,
+      238
+     ],
+     "range": {
+      "sx": [
+       0.55,
+       1.06
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "grown-mouth": {
+     "what": "The inside of the mouth, only seen with mouth-open. sy 0.15 is shut, 1 is wide open. Start and end at 0.15.",
+     "at": [
+      457,
+      228
+     ],
+     "range": {
+      "sy": [
+       0.15,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.15
+     }
+    },
+    "grown-tongue": {
+     "what": "The see-through tongue, only seen with mouth-open. dy -46 is hidden behind the lip, 0 is out. It comes out after the mouth has opened, and goes in before it shuts.",
+     "at": [
+      458,
+      236
+     ],
+     "range": {
+      "dy": [
+       -46,
+       2
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": -46
+     }
+    },
+    "grown-gasp": {
+     "what": "The small round mouth of a shock, only seen with mouth-gasp. It starts and ends flat: sy 0.3.",
+     "at": [
+      457,
+      240
+     ],
+     "range": {
+      "sx": [
+       1,
+       1.8
+      ],
+      "sy": [
+       0.25,
+       1.1
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the inside of the mouth and the tongue. On while the mouth moves, and off as soon as it is shut",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": []
+    },
+    "dust-away": {
+     "what": "no chalk dust",
+     "show": [],
+     "hide": [
+      "grown-puff-in",
+      "grown-trail-in"
+     ]
+    },
+    "mouth-gasp": {
+     "what": "a small round mouth, for a shock",
+     "show": [
+      "grown-mouth-gasp"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "grown-all bobs in the air, the three wings buzz, the legs dangle and grown-tail1 sways.",
+    "working": "It claps chalk dust below its face: grown-hand and grown-hand-far meet, and grown-puff bursts and rises. The mouth opens only once, for a short laugh.",
+    "needs-you": "grown-head tilts, grown-feeler-tip taps the air twice, grown-hand waves, and it calls with its tongue out.",
+    "startled": "grown-all shoots up with a gasp, both jaws open with the mouth, both feelers fly back and the wings stand still for a moment.",
+    "celebrating": "grown-all flies up, mouth and jaws open together, the tongue follows, both arms are out, and grown-puff bursts.",
+    "sleeping": "It lies on the ground on its folded legs, wings flat over the tail, head and feelers down, and only grown-body breathes."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 80,
+     "dx": -70,
+     "dy": -60,
+     "sx": 1.5,
+     "sy": 1.5
+    },
+    "grown-hand-far": {
+     "deg": 40
+    },
+    "grown-puff": {
+     "sx": 0.01,
+     "sy": 0.01
+    }
+   }
+  },
+  "last": {
+   "about": "Cream with red jaws and wings. Hovers low and attacks to the left. Its mouth is two huge red jaws that grow out of the front of the head, here drawn wide open, with a long see-through tongue between them. There is no other mouth. The tail with the sting is bent forward under the body.",
+   "box": [
+    620,
+    -70,
+    620,
+    550
+   ],
+   "asleep": [
+    "dust-away"
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature in the air. dy<0 flies up, dy>0 sinks. deg<0 leans forward (left).",
+     "at": [
+      980,
+      240
+     ],
+     "range": {
+      "dy": [
+       -45,
+       12
+      ],
+      "dx": [
+       -20,
+       14
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": -8
+     }
+    },
+    "last-body": {
+     "what": "The chest, for breathing.",
+     "at": [
+      982,
+      236
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with jaws, tongue and feelers. deg>0 lifts the face, deg<0 lowers it.",
+     "at": [
+      940,
+      220
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dx": [
+       -12,
+       6
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -2,
+      "dy": 17
+     }
+    },
+    "last-jaw-up": {
+     "what": "The upper half of its mouth. deg -33 is shut, 0 is open, more is wider. Always together with last-jaw-low.",
+     "at": [
+      848,
+      256
+     ],
+     "range": {
+      "deg": [
+       -33,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -33
+     }
+    },
+    "last-jaw-low": {
+     "what": "The lower half of its mouth. deg 34 is shut, 0 is open, less is wider. Always together with last-jaw-up.",
+     "at": [
+      848,
+      256
+     ],
+     "range": {
+      "deg": [
+       -10,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-tongue": {
+     "what": "The long see-through tongue. dx 80, dy -36, sx and sy 0.6 is hidden inside the head, 0 and 1 is out. Only when the jaws are open.",
+     "at": [
+      848,
+      256
+     ],
+     "range": {
+      "dx": [
+       0,
+       80
+      ],
+      "dy": [
+       -36,
+       0
+      ],
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.6,
+       1.1
+      ],
+      "sy": [
+       0.6,
+       1.1
+      ]
+     },
+     "sleep": {
+      "dx": 80,
+      "dy": -36,
+      "sx": 0.6,
+      "sy": 0.6
+     }
+    },
+    "last-feeler": {
+     "what": "The near feeler. deg<0 swings it forward (left), deg>0 back.",
+     "at": [
+      916,
+      146
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-feeler-far": {
+     "what": "The far feeler. deg<0 swings it forward (left), deg>0 back.",
+     "at": [
+      846,
+      150
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-wing": {
+     "what": "The big near wing. Quick small swings are buzzing. deg<0 is up, deg>0 is down.",
+     "at": [
+      986,
+      204
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "last-wing-low": {
+     "what": "The small near wing. It swings with the big one.",
+     "at": [
+      1000,
+      222
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing. It swings with the others.",
+     "at": [
+      960,
+      190
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "last-leg1": {
+     "what": "The near front leg with claws. deg>0 swings it forward (left).",
+     "at": [
+      958,
+      284
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-leg1-low": {
+     "what": "The lower half of it. deg>0 lifts the claws.",
+     "at": [
+      944,
+      322
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "last-leg2": {
+     "what": "The near back leg with claws. deg>0 swings it forward (left).",
+     "at": [
+      992,
+      280
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "last-leg2-low": {
+     "what": "The lower half of it. deg>0 lifts the claws.",
+     "at": [
+      1008,
+      318
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-leg3": {
+     "what": "The far leg. deg>0 swings it forward (left).",
+     "at": [
+      954,
+      276
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-tail1": {
+     "what": "The whole tail with the sting. deg>0 swings it forward under the body, deg<0 back.",
+     "at": [
+      1022,
+      252
+     ],
+     "range": {
+      "deg": [
+       -12,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-tail3": {
+     "what": "The tail from its widest part. deg>0 curls the sting forward, deg<0 stretches it out.",
+     "at": [
+      1094,
+      283
+     ],
+     "range": {
+      "deg": [
+       -14,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-tail5": {
+     "what": "The end of the tail with the sting. deg>0 lifts the sting, deg<0 lowers it.",
+     "at": [
+      1077,
+      366
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "nothing: the two jaws are the mouth",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": []
+    },
+    "dust-away": {
+     "what": "no chalk dust",
+     "show": [],
+     "hide": [
+      "last-trail-in"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "last-all hovers with buzzing wings, last-tail3 slowly curls and stretches. The jaws stay shut.",
+    "working": "The two jaws open slowly and snap shut, once big and once small.",
+    "needs-you": "last-head tilts and comes closer, the jaws open, last-tongue slides out and waves, and last-tail5 lifts the sting.",
+    "startled": "last-all jumps up, the jaws fly open, freeze, and shut again.",
+    "celebrating": "last-all flies up with one long roar, the tongue out, and the jaws snap shut before it lands.",
+    "sleeping": "It rests on its curled tail with the head on the ground, jaws shut, wings folded, and only last-body breathes."
+   },
+   "raise": {
+    "last-all": {
+     "deg": 22
+    },
+    "last-wing": {
+     "deg": -14
+    },
+    "last-wing-far": {
+     "deg": -10
+    },
+    "last-feeler": {
+     "deg": 14
+    },
+    "last-feeler-far": {
+     "deg": 14
+    }
+   }
+  }
+ }
+}

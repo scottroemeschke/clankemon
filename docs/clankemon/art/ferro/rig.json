@@ -1,0 +1,941 @@
+{
+ "about": "A deer and an otter in one: the long body, whiskers and thick tail of an otter, with the antlers, ears and hooves of a deer. It always walks upright on two legs. Antlers, chest, claws and hooves are polished iron, the hair is the color of rust. It moves smoothly and with confidence, its antlers are springy, and it always lands on its feet.",
+ "forms": {
+  "baby": {
+   "about": "Stands upright on two very short legs with little iron hooves, in front of its thick tail. It looks at the viewer, a bit to the left. Its arms are stretched out to both sides for balance. Nothing in its hands.",
+   "box": [
+    20,
+    150,
+    300,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it over a little: it wobbles.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 sits down, deg leans left (<0) or right (>0).",
+     "at": [
+      170,
+      415
+     ],
+     "ids": [
+      "baby-body-hold",
+      "baby-arm-far-hold",
+      "baby-arm-near-hold",
+      "baby-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 19
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the round body with the small iron plate on its chest.",
+     "at": [
+      168,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears, tiny antlers and tuft. deg>0 tilts it to the right, deg<0 to the left. dy>0 lowers it.",
+     "at": [
+      160,
+      355
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 13
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it hang down, deg>0 lifts it.",
+     "at": [
+      98,
+      290
+     ],
+     "range": {
+      "deg": [
+       -24,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 lets it hang down, deg<0 lifts it.",
+     "at": [
+      216,
+      290
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "baby-tuft": {
+     "what": "The rust-colored tuft of hair on its head. It flops.",
+     "at": [
+      163,
+      274
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm, stretched out to the left. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      142,
+      374
+     ],
+     "range": {
+      "deg": [
+       -40,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -48
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm, stretched out to the right. deg<0 lifts the hand, deg>0 lowers it.",
+     "at": [
+      198,
+      376
+     ],
+     "range": {
+      "deg": [
+       -16,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "baby-tail": {
+     "what": "The thick tail behind it, lying on the ground on the right. deg<0 lifts it.",
+     "at": [
+      200,
+      415
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big grin with the mouth open",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (body), wobbles a tiny bit (all deg) and catches its balance with arm-far and arm-near. An ear twitches.",
+    "needs-you": "It lifts both arms (arm-far, arm-near) as if it wants to be picked up, hops once (all), then tilts its head and waits with its ears up.",
+    "celebrating": "It crouches (hip), jumps (all) with both arms up and the mouth open, lands exactly on its feet, wobbles and is surprised that it worked.",
+    "sleeping": "It has sat down over its feet, with its head sunk on its chest, ears and arms hanging. Only the body breathes, and the head goes along a little."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 45,
+     "dx": -30,
+     "sx": 1.4
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two legs with iron hooves, chest out, looking to the left and a bit at the viewer with a crooked smile. The right hand is on its hip. The left hand is up in front of it, with the claws open. Nothing in its hands.",
+   "box": [
+    325,
+    0,
+    430,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs, with the tail. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "at": [
+      520,
+      337
+     ],
+     "ids": [
+      "grown-tail-hold",
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-arm-near-hold",
+      "grown-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       26
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 44,
+      "deg": -3
+     }
+    },
+    "grown-thigh-far": {
+     "at": [
+      480,
+      327
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     }
+    },
+    "grown-thigh-near": {
+     "at": [
+      552,
+      327
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the body with the polished iron plates on its chest.",
+     "at": [
+      520,
+      359
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-mane": {
+     "what": "The rust-colored mane down its neck, behind the head. It bristles and sways.",
+     "at": [
+      531,
+      222
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, antlers and hair. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      506,
+      245
+     ],
+     "range": {
+      "deg": [
+       -13,
+       10
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 20
+     }
+    },
+    "grown-antlers": {
+     "what": "Both iron antlers with the hair between them. They are springy: after each sharp movement they swing a little.",
+     "at": [
+      488,
+      177
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-quiff": {
+     "what": "The big rust-colored wave of hair above its forehead. deg<0 falls forward.",
+     "at": [
+      488,
+      175
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 lets it hang, deg>0 lifts it.",
+     "at": [
+      432,
+      183
+     ],
+     "range": {
+      "deg": [
+       -26,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -28
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear, with an iron ring. deg>0 lets it hang, deg<0 lifts it.",
+     "at": [
+      542,
+      185
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "grown-arm-far": {
+     "what": "The whole left arm, from the shoulder. deg>0 lifts it forward and up, deg<0 lets it down.",
+     "at": [
+      472,
+      267
+     ],
+     "range": {
+      "deg": [
+       -26,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The left forearm with the open hand, from the elbow. deg>0 bends the hand up towards its face, deg<0 stretches it down.",
+     "at": [
+      432,
+      304
+     ],
+     "range": {
+      "deg": [
+       -60,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "grown-arm-near": {
+     "what": "The whole right arm, from the shoulder. The hand is on its hip. deg<0 swings the elbow out to the right.",
+     "at": [
+      546,
+      263
+     ],
+     "range": {
+      "deg": [
+       -26,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The right forearm, from the elbow. At 0 the hand is on its hip. deg<0 takes the hand off the hip and down, further it points to the right.",
+     "at": [
+      616,
+      299
+     ],
+     "range": {
+      "deg": [
+       -120,
+       6
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The thick tail, from its root. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      552,
+      343
+     ],
+     "range": {
+      "deg": [
+       -10,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The end of the tail, pointing up. deg>0 lets it swing out to the right, deg<0 to the left.",
+     "at": [
+      636,
+      361
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 60
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big grin with the mouth open",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "brows-soft": {
+     "what": "relaxed brows instead of the bold ones: friendly or tired",
+     "show": [
+      "grown-brows-soft"
+     ],
+     "hide": [
+      "grown-brows"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (body, with the head following) and looks sure of itself. The tail-tip sways slowly, now and then an ear flicks.",
+    "working": "It polishes the iron plates on its chest: arm-far lifts and forearm-far rubs quickly up and down, the head looks down at it (deg<0). Then it stops, lifts its nose and checks the shine.",
+    "needs-you": "It turns to the human, lifts its nose (head) and waves them over with forearm-far: twice big, then small. Then it waits with the hand on its hip and the tail-tip tapping.",
+    "startled": "It jerks back (hip deg>0), the mane, the ears and the tail-tip shoot up, both hands fly up. The antlers go on trembling when it already stands still.",
+    "celebrating": "It crouches low (hip), jumps high (all), throws up arm-far with the mouth open, and lands exactly on both feet with a squash. Then the head goes back, as if it had been easy.",
+    "sleeping": "It has sat down on its hooves, with its head sunk forward, ears hanging, hands down. Only the body breathes, with the head following."
+   },
+   "asleep": [
+    "brows-soft"
+   ],
+   "raise": {
+    "grown-arm-far": {
+     "deg": 40,
+     "dx": -45,
+     "sx": 1.1
+    }
+   }
+  },
+  "last": {
+   "about": "Stands up tall on two legs, legs apart, facing the viewer, with the head lowered. Huge antlers go out to both sides, and their tips are red-hot. Its chest is a cage of iron ribs with fire behind it. Both arms hang away from its body, with iron claws. Nothing in its hands.",
+   "box": [
+    655,
+    -50,
+    580,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps. sy squashes and stretches. It is heavy.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs, without the tail. dy>0 crouches, deg leans to the left (<0) or right (>0).",
+     "at": [
+      940,
+      340
+     ],
+     "ids": [
+      "last-mane-hold",
+      "last-body-hold",
+      "last-arm-far-hold",
+      "last-arm-near-hold",
+      "last-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       22
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-thigh-far": {
+     "at": [
+      890,
+      330
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     }
+    },
+    "last-thigh-near": {
+     "at": [
+      990,
+      330
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the body with the iron ribs and the fire behind them.",
+     "at": [
+      940,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-mane": {
+     "what": "The rust-colored mane behind its shoulders. sx and sy above 1 make it bristle.",
+     "at": [
+      940,
+      195
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.08
+      ],
+      "sy": [
+       0.96,
+       1.08
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and antlers. dy>0 lowers it, dy<0 lifts it. deg tilts it to the left (<0) or right (>0).",
+     "at": [
+      938,
+      222
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 36
+     }
+    },
+    "last-antler-far": {
+     "what": "The left antler. deg<0 lets it bend down, deg>0 lifts it. It is springy, like a drawn bow.",
+     "at": [
+      918,
+      138
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "last-antler-near": {
+     "what": "The right antler. deg>0 lets it bend down, deg<0 lifts it. It is springy too.",
+     "at": [
+      962,
+      138
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-quiff": {
+     "what": "The flame of hair between the antlers.",
+     "at": [
+      940,
+      148
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.94,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lets it hang, deg>0 lifts it.",
+     "at": [
+      884,
+      162
+     ],
+     "range": {
+      "deg": [
+       -20,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 lets it hang, deg<0 lifts it.",
+     "at": [
+      996,
+      162
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-arm-far": {
+     "what": "The whole left arm, from the shoulder. deg>0 lifts it out to the left, deg<0 brings it to the body.",
+     "at": [
+      850,
+      222
+     ],
+     "range": {
+      "deg": [
+       -10,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": -4
+     }
+    },
+    "last-forearm-far": {
+     "what": "The left forearm with the iron cuff and the claws, from the elbow. deg>0 lifts the claws out to the left, deg<0 brings them in.",
+     "at": [
+      796,
+      280
+     ],
+     "range": {
+      "deg": [
+       -26,
+       60
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-arm-near": {
+     "what": "The whole right arm, from the shoulder. deg<0 lifts it out to the right, deg>0 brings it to the body.",
+     "at": [
+      1030,
+      222
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "dy": -4
+     }
+    },
+    "last-forearm-near": {
+     "what": "The right forearm with the iron cuff and the claws, from the elbow. deg<0 lifts the claws out to the right, deg>0 brings them in.",
+     "at": [
+      1083,
+      276
+     ],
+     "range": {
+      "deg": [
+       -60,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "last-tail": {
+     "what": "The heavy tail, from its root. deg<0 lifts it.",
+     "at": [
+      985,
+      360
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    },
+    "last-tail-tip": {
+     "what": "The end of the tail with the iron blade, pointing up. deg>0 swings it out to the right, deg<0 to the left.",
+     "at": [
+      1082,
+      410
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big grin with the mouth open",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "fire-low": {
+     "what": "the fire in its chest is only an ember",
+     "show": [
+      "last-fire-low"
+     ],
+     "hide": [
+      "last-fire"
+     ]
+    },
+    "brows-soft": {
+     "what": "relaxed brows instead of the angry ones: tired or friendly",
+     "show": [
+      "last-brows-soft"
+     ],
+     "hide": [
+      "last-brows"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and heavily (body), the mane and the quiff flicker like fire, and the tail-tip with the blade sways.",
+    "working": "It forges: it lifts arm-near and forearm-near high, strikes down hard, crouches with it (hip), and both antlers swing on after each strike. Always in the same rhythm.",
+    "needs-you": "It lifts its head, spreads both arms with open claws (arm-far, arm-near, forearms), as if to say: so? Then it lowers them and tilts its head, waiting.",
+    "startled": "It jumps back a little (all, hip), the fire goes low for a moment (fire-low), the mane bristles, and the antlers tremble for a long time.",
+    "celebrating": "It crouches deep (hip), jumps (all), spreads arms and antlers wide with the mouth open, and lands with its whole weight, exactly on both feet. Everything swings on.",
+    "sleeping": "It has sunk down on its hooves, the head on its chest, antlers and ears hanging, the fire low. Only the body breathes, with the head following."
+   },
+   "asleep": [
+    "fire-low",
+    "brows-soft"
+   ],
+   "raise": {
+    "last-arm-far": {
+     "deg": 60
+    },
+    "last-forearm-far": {
+     "deg": 50
+    }
+   }
+  }
+ }
+}

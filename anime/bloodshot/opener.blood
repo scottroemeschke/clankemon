@@ -1,0 +1,138 @@
+/// Opener. The two cards of the show: one painted picture that holds still, and a light that runs around the logo.
+/// --set card=1 dusk, at the start of the film, 2 pastel, at its end. The pictures are in `target/opener/`: the
+/// background, the logo, 44 drawings of the light, and the star. As in the film, even the light and
+/// the star move on every second picture only. With --set twos=0 they move on every one.
+namespace bloodshot.opener
+
+priv const W: f32 = 1680.0
+priv const H: f32 = 1080.0
+priv const BACK: u32 = 1u32
+priv const LOGO: u32 = 2u32
+priv const RIM: u32 = 3u32
+priv const GLEAM: u32 = 50u32
+priv const END_X: f32 = 0.7099
+priv const END_Y: f32 = 0.0207
+
+/// Where a picture goes: its center, its size, and how it's stretched, turned and faded about its center.
+@derive(Copy)
+priv struct Pose {
+    x: f32
+    y: f32
+    w: f32
+    h: f32
+    sx: f32 = 1.0
+    sy: f32 = 1.0
+    turn: f32 = 0.0
+    alpha: f32 = 1.0
+    blur: f32 = 0.0
+    add: bool = false
+}
+
+priv fn put(mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>, slot: u32, p: Pose) {
+    if p.alpha <= 0.002 || p.sx.abs() < 0.004 { return }
+    let blend = if p.add { bloodshot.gpu.LayerBlend.Add } else { bloodshot.gpu.LayerBlend.Normal }
+    // Drawn in the middle of the canvas, where all of it fits, and then moved to its place.
+    stage.layer_begin(v, bloodshot.gpu.LayerTransform {
+        tx: p.x - W * 0.5, ty: p.y - H * 0.5, sx: p.sx, sy: p.sy, rotate_deg: p.turn
+        anchor_x: W * 0.5, anchor_y: H * 0.5, opacity: p.alpha, blur_px: p.blur, blend
+    })
+    stage.image(slot, ui.Rect.new((W - p.w) * 0.5, (H - p.h) * 0.5, p.w, p.h), 1.0)
+    stage.layer_end(v)
+}
+
+/// 1 at `s` = 0, then away. 0 before.
+priv fn kick(s: f32, decay: f32) -> f32 {
+    if s < 0.0 { 0.0 } else { (0.0 - decay * s).exp() }
+}
+
+/// Only a light moves: it runs once around the edge of the logo, like the lamp behind the cel that they used in
+/// the 1990s, and ends in a star.
+priv fn still(mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>, now: f32) {
+    let star: f32 = 2.06
+    // The film never sat perfectly still in the camera.
+    let cel = (now * 12.0).floor()
+    let dx = (cel * 2.3).sin() * 0.5
+    let dy = (cel * 1.7).cos() * 0.6
+    put(mut stage, mut v, BACK, Pose { x: W * 0.5 + dx, y: H * 0.5 + dy, w: W, h: H, sx: 1.003, sy: 1.003 })
+    let w: f32 = 960.0
+    let h: f32 = w * 1059.0 / 1972.0
+    let logo = Pose { x: 1115.0 + dx, y: 768.0 + dy, w, h }
+    let end = now - star
+    put(mut stage, mut v, LOGO, logo)
+    // The light is painted at half the logo's size, with 60 pixels of room around it.
+    let k = w / 986.0
+    let ring = Pose { w: 1106.0 * k, h: 649.0 * k, add: true, ..logo }
+    let step = ((now - 0.12) * 24.0 + 0.01).floor()
+    if step >= 0.0 && step < 44.0 { put(mut stage, mut v, RIM + step.to_u32(), ring) }
+    if step >= 44.0 { put(mut stage, mut v, RIM + 43u32, Pose { alpha: kick(now - 0.12 - 44.0 / 24.0, 5.0), ..ring }) }
+    if end >= 0.0 {
+        put(mut stage, mut v, LOGO, Pose { alpha: kick(end, 7.0) * 0.45, add: true, ..logo })
+        // The star opens fast, stays a moment, and closes slowly while it turns.
+        let open = if end < 0.12 { 0.35 + 5.4 * end } else { 1.0 - ui.clamp01((end - 0.30) / 1.0) }
+        let size = open * (1.0 + 0.06 * (now * 150.0).sin())
+        put(mut stage, mut v, GLEAM, Pose { x: logo.x + (END_X - 0.5) * w, y: logo.y + (END_Y - 0.5) * h, w: 720.0, h: 720.0, sx: size, sy: size, turn: end * 22.0, add: true })
+    }
+}
+
+pub struct Opener { priv twos: bool }
+
+impl bloodshot.Painter for Opener {
+    fn draw(r: Opener, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        let real = bloodshot.secs(sample.t_ns) + 0.0001
+        let now = if r.twos { (real * 12.0).floor() / 12.0 + 0.0001 } else { real }
+        let st = v.style(ui.Style { bg: .Some(ui.Color.srgb(2u8, 1u8, 6u8, 1.0)) })
+        v.stack("root", ui.Box { style: st, w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut v =>
+            still(mut stage, mut v, now)
+        }
+    }
+}
+
+priv fn add(mut list: Vec<bloodshot.ImageSpec>, slot: u32, name: str) {
+    list.push(bloodshot.ImageSpec { slot, path: "target/opener/$name.png" })
+}
+
+priv fn film(card: u64, twos: bool) -> bloodshot.Scene<Opener> fails { bloodshot.Error } {
+    let ms: u64 = 4000
+    let images: Vec<bloodshot.ImageSpec> = []
+    add(mut images, BACK, if card == 2 { "pastel" } else { "dusk" })
+    add(mut images, LOGO, "logo")
+    for i in 0..44 { let n = i + 1; add(mut images, RIM + i.to_u32(), "rim-$n") }
+    add(mut images, GLEAM, "gleam")
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Card")
+    seq.seek(bloodshot.ms(ms))
+    bloodshot.Scene<Opener> {
+        title: "Opener", duration_ns: bloodshot.ms(ms), rig: Opener { twos }
+        spec: bloodshot.CanvasSpec {
+            width_px: bloodshot.EvenPx(1680u32), height_px: bloodshot.EvenPx(1080u32), fps: bloodshot.Fps(24u32)
+            scale: bloodshot.BackingScale.OneX, shutter_deg: bloodshot.ShutterDeg(0u16)
+            ..bloodshot.CanvasSpec.hd1080p60()
+        }
+        tl: seq.compile_timeline()?, audio: [bloodshot.AudioClip.single("target/opener/card-$card.wav")], images: move images
+    }
+}
+
+pub fn run(args: Vec<str>) -> u8 needs {
+    std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio, std.sys.Clock,
+    ui.WindowHost, bloodshot.Host, bloodshot.TextHost
+} {
+    let p = try { bloodshot.FilmParams.parse(args)? } catch { u => return cli.report(u) }
+    try {
+        p.apply_cli_overrides()?
+        let card = p.float(bloodshot.FloatParam { name: "card", domain: .Look, initial: 1.0, min: 1.0, max: 2.0, help: "1 dusk, 2 pastel" })?
+        let twos = p.float(bloodshot.FloatParam { name: "twos", domain: .Look, initial: 1.0, min: 0.0, max: 1.0, help: "1 to move only on every second picture" })?
+        let .Some(opts) = p.finish()? else { return 0u8 }
+        bloodshot.run_scene_cli(film(card.to_u64(), twos > 0.5)?, move opts)
+    } catch {
+        e => {
+            std.sys.Stdio.eprintln("bloodshot error [${e.kind}]: ${e.detail}")
+            1u8
+        }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        run(std.os.args())
+    }
+}

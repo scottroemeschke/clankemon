@@ -1,0 +1,993 @@
+{
+ "about": "A spider monkey made of twisted rope, with knots for fists and feet. The baby is a ball of rope, the grown one hangs by its tail and dangles, and the last one is a huge ape that sits on its knuckles. Rope is soft, but the knots are heavy.",
+ "forms": {
+  "baby": {
+   "about": "A round ball of rope with a dark monkey face in it. It sits on the ground on two tiny knot feet and rolls and wobbles like a ball. A loop stands off from its top, and one loose rope end is its tail. It has no arms.",
+   "box": [
+    0,
+    130,
+    424,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature. Fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-roll": {
+     "what": "The ball with its face. deg<0 rolls to the left, deg>0 to the right, like a ball that rocks. dy>0 sinks down on its feet.",
+     "at": [
+      165,
+      430
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": 5
+     }
+    },
+    "baby-breath": {
+     "what": "Breathing: the whole ball.",
+     "at": [
+      165,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 droops, deg>0 lifts.",
+     "at": [
+      92,
+      345
+     ],
+     "range": {
+      "deg": [
+       -20,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear, mirrored. deg>0 droops, deg<0 lifts.",
+     "at": [
+      238,
+      345
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-loop": {
+     "what": "The loose loop of rope on its head. It wobbles after every movement.",
+     "at": [
+      180,
+      288
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.85,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "sy": 0.72
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      165,
+      355
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-tail": {
+     "what": "The loose rope end, its tail, on the ground at the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      205,
+      402
+     ],
+     "range": {
+      "deg": [
+       -14,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The upper half of the tail with the red end. deg<0 bends it over the head, deg>0 outward and down. It wags.",
+     "at": [
+      298,
+      372
+     ],
+     "range": {
+      "deg": [
+       -28,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 104
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot, a small knot. deg taps it.",
+     "at": [
+      126,
+      420
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot, a small knot. deg taps it.",
+     "at": [
+      200,
+      422
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-wrap",
+      "baby-eyes-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "baby-tail": {
+     "deg": -12,
+     "sy": 1.25
+    },
+    "baby-tail-tip": {
+     "deg": 10,
+     "sy": 1.45
+    },
+    "baby-roll": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It rocks a little like a ball, looks around, the red end of its tail wags, and once the loop on its head wobbles.",
+    "needs-you": "The tail is up as high as it goes, with the red end like a small flag, and the tip waves a little. It looks at the human, calm.",
+    "celebrating": "It bounces up and down like a rubber ball, squashes when it lands, the loop and the tail fly about. mouth-open and eyes-glad from 0.45 to 1.7 seconds.",
+    "sleeping": "The ball has rolled a bit to the side, ears and tail lie down. It breathes slowly."
+   }
+  },
+  "grown": {
+   "about": "A spider monkey of rope that hangs in the air by its tail, which is hooked over something you cannot see. It never touches the ground. Its long limbs dangle, with heavy knots for fists and feet, and one arm has a loop in it. The head is at the left and looks at you. Everything swings like ropes with weights: it starts late and swings on. Goofy.",
+   "box": [
+    258,
+    -48,
+    500,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature with its tail. Fixed at the hook at the top. dy<0 jumps up. sy stretches it like a rubber band.",
+     "at": [
+      620,
+      30
+     ],
+     "range": {
+      "dy": [
+       -40,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     }
+    },
+    "grown-swing": {
+     "what": "The whole monkey swings from the hook of its tail like a pendulum. deg>0 swings it to the left, deg<0 to the right.",
+     "at": [
+      598,
+      34
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail that it hangs by. Leave it nearly alone.",
+     "at": [
+      576,
+      184
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      558,
+      195
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears. deg<0 tilts it to the left and lets it hang, deg>0 lifts the chin. dy>0 lets it sink.",
+     "at": [
+      474,
+      226
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -27,
+      "dy": 10
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 droops, deg>0 lifts.",
+     "at": [
+      382,
+      182
+     ],
+     "range": {
+      "deg": [
+       -20,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear, mirrored. deg>0 droops, deg<0 lifts.",
+     "at": [
+      490,
+      182
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      436,
+      170
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3.5,
+       3.5
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-arm-near": {
+     "what": "The near arm from its shoulder, with the loop in it. It hangs down. deg>0 swings it to the left, deg<0 to the right.",
+     "at": [
+      504,
+      232
+     ],
+     "range": {
+      "deg": [
+       -34,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-forearm-near": {
+     "what": "Its forearm with the loop and the fist. deg>0 swings it to the left, deg<0 to the right.",
+     "at": [
+      505,
+      284
+     ],
+     "range": {
+      "deg": [
+       -34,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-hand-near": {
+     "what": "Its fist, a heavy knot. It swings after the arm.",
+     "at": [
+      496,
+      378
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm from its shoulder. It dangles to the lower left. deg>0 swings it further to the left and up, deg<0 to the right.",
+     "at": [
+      470,
+      232
+     ],
+     "range": {
+      "deg": [
+       -30,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-forearm-far": {
+     "what": "Its forearm with the fist. deg>0 bends it to the left and up.",
+     "at": [
+      432,
+      292
+     ],
+     "range": {
+      "deg": [
+       -24,
+       60
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-hand-far": {
+     "what": "Its fist, a heavy knot.",
+     "at": [
+      422,
+      356
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg from its hip. It dangles. deg>0 swings it to the left, deg<0 to the right and up.",
+     "at": [
+      578,
+      188
+     ],
+     "range": {
+      "deg": [
+       -32,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-shin-near": {
+     "what": "Its lower leg with the foot. deg>0 bends it to the left, deg<0 to the right and up.",
+     "at": [
+      622,
+      260
+     ],
+     "range": {
+      "deg": [
+       -45,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-foot-near": {
+     "what": "Its foot, a heavy knot.",
+     "at": [
+      616,
+      322
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg from its hip, it dangles at the right. deg>0 lowers it, deg<0 lifts it to the right and up.",
+     "at": [
+      576,
+      172
+     ],
+     "range": {
+      "deg": [
+       -26,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "grown-shin-far": {
+     "what": "Its lower leg with the foot. deg<0 swings it out to the right and up, deg>0 to the left.",
+     "at": [
+      651,
+      196
+     ],
+     "range": {
+      "deg": [
+       -60,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "grown-foot-far": {
+     "what": "Its foot, a heavy knot.",
+     "at": [
+      672,
+      250
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-wrap",
+      "grown-eyes-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": 170
+    },
+    "grown-forearm-near": {
+     "deg": 10
+    },
+    "grown-head": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It swings slowly from its tail, the four knots dangle and swing after it, each one a bit later. It looks at the loop in its arm once and grins.",
+    "working": "It climbs in the air: arms and legs swing in turns, left and right, as if it goes from branch to branch, and the whole body swings along. The pupils follow the hands.",
+    "needs-you": "The arm with the loop is straight up next to its head, and the fist waves a little. It hangs still and looks at the human, calm.",
+    "celebrating": "It bounces up on its tail like on a rubber band, and all four knots fly out to the sides. mouth-open and eyes-glad from 0.45 to 1.7 seconds.",
+    "sleeping": "It hangs like laundry: the head has sunk, and all four limbs hang straight down. It swings very slowly."
+   }
+  },
+  "last": {
+   "about": "A huge, heavy ape of thick ship rope. It sits at the right on its rump and leans on two straight arms with giant knots for fists, like a gorilla. Thick ropes come up out of its forearms, cross once over the broad shoulders and run on into the coils of its back. The head is at the left, low in front of the shoulders. It is calm, friendly and very heavy, and moves slowly.",
+   "box": [
+    568,
+    -40,
+    660,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant. Fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, both shoulders and head, above the arms and legs. It turns around its rump at the right. deg<0 sinks down in front, deg>0 lifts the chest. dy>0 sinks.",
+     "at": [
+      1120,
+      410
+     ],
+     "range": {
+      "deg": [
+       -4,
+       2
+      ],
+      "dy": [
+       -3,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-shoulder-far-hold",
+      "last-shoulder-near-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "deg": -20,
+      "dx": 52,
+      "dy": 6
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the coiled back.",
+     "at": [
+      1010,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-shoulder-near": {
+     "what": "The near shoulder, broad ropes that run from the arm into the back. dy<0 shrugs, deg rolls it.",
+     "at": [
+      940,
+      200
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -8,
+       5
+      ]
+     }
+    },
+    "last-shoulder-far": {
+     "what": "The far shoulder, ropes that cross over the top of the arm. dy<0 shrugs, deg rolls it.",
+     "at": [
+      792,
+      250
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -8,
+       5
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears. deg<0 tilts it to the left, deg>0 to the right. dy>0 lowers it.",
+     "at": [
+      812,
+      205
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "dy": 72,
+      "dx": 6
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 droops, deg>0 lifts.",
+     "at": [
+      718,
+      160
+     ],
+     "range": {
+      "deg": [
+       -18,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear, mirrored. deg>0 droops, deg<0 lifts.",
+     "at": [
+      846,
+      160
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      778,
+      160
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-arm-near": {
+     "what": "The near arm from the shoulder, a column with a fist on the ground. deg>0 swings the fist forward (left) and off the ground, deg<0 backward. dy<0 lifts it, to knock on the ground.",
+     "at": [
+      937,
+      225
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ],
+      "dy": [
+       -20,
+       0
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "Its fist, a giant knot. deg turns it at the wrist.",
+     "at": [
+      920,
+      350
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm from the shoulder, a column with a fist on the ground. deg>0 swings the fist forward (left), dy<0 lifts it.",
+     "at": [
+      792,
+      262
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ],
+      "dy": [
+       -18,
+       0
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "Its fist. deg turns it at the wrist.",
+     "at": [
+      782,
+      366
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg, folded, with its foot on the ground. deg taps a little.",
+     "at": [
+      1112,
+      392
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far foot behind it. Leave it alone.",
+     "at": [
+      1010,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-rope": {
+     "what": "The tail, which lies on the ground at the right, with a red end. deg>0 lifts the red end a little.",
+     "at": [
+      1144,
+      400
+     ],
+     "range": {
+      "deg": [
+       -1,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-wrap",
+      "last-eyes-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 138,
+     "dx": -34,
+     "dy": -62
+    },
+    "last-hand-far": {
+     "deg": 10
+    },
+    "last-head": {
+     "deg": 4,
+     "dx": 5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and heavily, looks around, one shoulder rolls, and the red end of the tail taps the ground.",
+    "working": "It hauls: the shoulders go up and down in turns, the fists knock on the ground one after the other, slowly and with weight, and the head nods along.",
+    "needs-you": "Its far fist is up in the air next to its head, on the left, and sways a little. It looks at the human, calm.",
+    "celebrating": "It jumps with its whole weight, lands with a squash, and both shoulders bounce. mouth-open and eyes-glad from 0.45 to 1.7 seconds.",
+    "sleeping": "It has slumped down in front, and its head lies on its fist. The huge back rises and falls."
+   }
+  }
+ }
+}

@@ -1,0 +1,1169 @@
+{
+ "about": "A sporty poodle that is part jellyfish. Its fur is jelly: glowing bells with small tentacles on the head, chest, ankles and tail. Medium size, light and springy. It moves like a sprinter who's resting: quick and elastic, and the bells pump a moment later. Its wooden antlers clack.",
+ "forms": {
+  "baby": {
+   "about": "Sits upright facing you, with its feet out and its paws on its belly. The bell on its head is like a cap that's too big. Tiny antlers stick out of it.",
+   "box": [
+    10,
+    120,
+    320,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      158,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: body, head and arms. dy>0 slumps, deg sways to the side.",
+     "at": [
+      158,
+      436
+     ],
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-arm-far",
+      "baby-arm-near"
+     ]
+    },
+    "baby-head-turn": {
+     "what": "The head with ears, antlers and the bell. deg tilts it, dy>0 pulls it in.",
+     "at": [
+      156,
+      378
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 34
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the belly.",
+     "at": [
+      158,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-topknot": {
+     "what": "The jelly bell on the head. sy squashes it, like a jellyfish that pumps.",
+     "at": [
+      156,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.03
+     }
+    },
+    "baby-ear-near": {
+     "what": "The ear on the right. deg<0 lifts it outward.",
+     "at": [
+      212,
+      300
+     ],
+     "range": {
+      "deg": [
+       -35,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-ear-far": {
+     "what": "The ear on the left, which static holds up. deg>0 lifts it, deg<0 drops it.",
+     "at": [
+      100,
+      312
+     ],
+     "range": {
+      "deg": [
+       -35,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -50
+     }
+    },
+    "baby-antler-far": {
+     "what": "Left antler. deg wiggles it.",
+     "at": [
+      108,
+      250
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     }
+    },
+    "baby-antler-near": {
+     "what": "Right antler. deg wiggles it.",
+     "at": [
+      200,
+      248
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "Tail with a small jellyfish at the end. deg<0 lifts it.",
+     "at": [
+      192,
+      424
+     ],
+     "range": {
+      "deg": [
+       -22,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      148,
+      331
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-arm-far-up": {
+     "what": "The left front leg, between the hind feet. deg>0 lifts it out to the left and up.",
+     "at": [
+      112,
+      385
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "static-off": {
+     "what": "no sparks, for sleeping",
+     "show": [],
+     "hide": [
+      "baby-sparks"
+     ]
+    }
+   },
+   "asleep": [
+    "static-off"
+   ],
+   "ideas": {
+    "idle": "body breathes, topknot pumps slowly, and tail wags a little.",
+    "needs-you": "head-turn tilts, pupils look up, ear-near lifts, and tail wags.",
+    "celebrating": "all hops, both ears fly up, topknot pumps, mouth-open.",
+    "sleeping": "head-turn sinks over the belly, both ears hang down, body breathes."
+   },
+   "raise": {
+    "baby-arm-far-up": {
+     "deg": 130,
+     "dx": -17,
+     "sy": 1.5
+    }
+   }
+  },
+  "grown": {
+   "about": "Lies like a sphinx with its head up high, facing left, front paws forward. Its tail stands up behind it with a jellyfish at the end. It clacks its antlers together.",
+   "box": [
+    285,
+    -60,
+    640,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-chest": {
+     "what": "Mane and head above the lying body. dy<0 sits up taller, dy>0 sinks, deg<0 leans forward (left).",
+     "at": [
+      560,
+      400
+     ],
+     "range": {
+      "dy": [
+       -6,
+       10
+      ],
+      "deg": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     },
+     "ids": [
+      "grown-mane-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-head-turn": {
+     "what": "The head with ears, antlers and topknot. deg>0 lifts the nose, deg<0 lowers it. dy>0 ducks.",
+     "at": [
+      484,
+      238
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 122,
+      "dx": -10
+     }
+    },
+    "grown-mane": {
+     "what": "The big jelly bell around chest and shoulders. It breathes, and pumps like a jellyfish.",
+     "at": [
+      530,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "sx": 1.03
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the back.",
+     "at": [
+      600,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "Front leg nearer to us, from the elbow. deg>0 lifts the paw off the ground.",
+     "at": [
+      552,
+      414
+     ],
+     "range": {
+      "deg": [
+       0,
+       13
+      ]
+     }
+    },
+    "grown-arm-near-hand": {
+     "what": "Its paw. deg>0 bends it up. deg<0 pats down. Only pat while arm-near is lifted.",
+     "at": [
+      438,
+      419
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The other front leg, from the elbow. deg>0 lifts the paw.",
+     "at": [
+      504,
+      404
+     ],
+     "range": {
+      "deg": [
+       0,
+       22
+      ]
+     }
+    },
+    "grown-arm-far-hand": {
+     "what": "Its paw. deg>0 bends it up, as for a high five. It's the paw to wave with, because the mane doesn't cover it.",
+     "at": [
+      412,
+      409
+     ],
+     "range": {
+      "deg": [
+       -4,
+       34
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail. deg swings it. deg>0 is away from the body.",
+     "at": [
+      662,
+      394
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "grown-tail-tip": {
+     "what": "Upper half of the tail with the jellyfish. deg swings it.",
+     "at": [
+      708,
+      330
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-antler-far": {
+     "what": "Left antler. deg>0 knocks it inward against the other one, deg<0 is outward.",
+     "at": [
+      440,
+      158
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-antler-near": {
+     "what": "Right antler. deg<0 knocks it inward, deg>0 is outward.",
+     "at": [
+      480,
+      158
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-ear-near": {
+     "what": "The long ear in front. deg<0 lifts it backward (right) as if static pulls it.",
+     "at": [
+      492,
+      184
+     ],
+     "range": {
+      "deg": [
+       -32,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-ear-far": {
+     "what": "The other ear, which static holds up. deg<0 drops it, deg>0 lifts it.",
+     "at": [
+      428,
+      184
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-topknot": {
+     "what": "The jelly bell on the head. sy squashes it, deg tips it.",
+     "at": [
+      460,
+      170
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      434,
+      206
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The brows. dy<0 raises them.",
+     "at": [
+      434,
+      180
+     ],
+     "range": {
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "static-off": {
+     "what": "no sparks, for sleeping",
+     "show": [],
+     "hide": [
+      "grown-sparks"
+     ]
+    }
+   },
+   "asleep": [
+    "static-off"
+   ],
+   "ideas": {
+    "idle": "mane and topknot pump slowly one after the other, tail and tail-tip sway, ear-near floats a bit.",
+    "working": "antler-far and antler-near clack together in a steady rhythm, and arm-near taps along with arm-near-hand. topknot bounces on each beat.",
+    "needs-you": "head-turn tilts toward you, brows go up, and arm-far lifts its paw and waves with arm-far-hand.",
+    "startled": "all jumps a little, both ears fly up, both antlers spread outward, and mane squashes.",
+    "celebrating": "mouth-open, all bounces, the antlers clack fast, and tail wags wide.",
+    "sleeping": "head-turn lies on the front paws, tail lies on the ground, and only mane and body breathe."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 24,
+     "dx": -50,
+     "sx": 1.05
+    },
+    "grown-arm-far-hand": {
+     "deg": 65
+    }
+   }
+  },
+  "last": {
+   "about": "Floats like a jellyfish: a poodle in front, and tentacles instead of hind legs. Its front paws reach forward to the left. Its antlers have come apart into wooden pieces that hover on static and knock against each other.",
+   "box": [
+    620,
+    -80,
+    620,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature in the air. dy<0 rises, dy>0 sinks. deg<0 dives forward.",
+     "at": [
+      940,
+      300
+     ],
+     "range": {
+      "dx": [
+       -16,
+       16
+      ],
+      "dy": [
+       -34,
+       16
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 28
+     }
+    },
+    "last-head-turn": {
+     "what": "The head with ears, crest and all antler pieces. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      900,
+      250
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 66,
+      "deg": -2,
+      "dx": -6
+     }
+    },
+    "last-mane": {
+     "what": "The big jelly bell. It breathes, and pumps like a jellyfish.",
+     "at": [
+      960,
+      290
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "last-arm-near": {
+     "what": "Front leg nearer to us, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      940,
+      356
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     }
+    },
+    "last-arm-near-low": {
+     "what": "Its lower half, from the elbow. deg>0 lifts the paw.",
+     "at": [
+      876,
+      386
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     }
+    },
+    "last-arm-near-hand": {
+     "what": "Its paw with claws. deg>0 turns it up.",
+     "at": [
+      812,
+      394
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The other front leg, from the shoulder. deg>0 lifts it.",
+     "at": [
+      930,
+      320
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-arm-far-low": {
+     "what": "Its lower half, from the elbow. deg>0 lifts the paw.",
+     "at": [
+      850,
+      332
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-tent-b": {
+     "what": "Big tentacle. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1010,
+      322
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-tent-b-tip": {
+     "what": "Its end. deg curls it.",
+     "at": [
+      1134,
+      336
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-tent-c": {
+     "what": "Lower big tentacle. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      990,
+      342
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ]
+     }
+    },
+    "last-tent-c-tip": {
+     "what": "Its end. deg curls it.",
+     "at": [
+      1092,
+      384
+     ],
+     "range": {
+      "deg": [
+       -24,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-tent-a": {
+     "what": "Thin upper tentacle. deg swings it.",
+     "at": [
+      1010,
+      290
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-tent-a-tip": {
+     "what": "Its end. deg curls it.",
+     "at": [
+      1122,
+      262
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "last-antler-far-mid": {
+     "what": "Middle pieces of the left antler. They hover: dx>0 with dy>0 knocks them against the stump, the other way they fly off.",
+     "at": [
+      770,
+      100
+     ],
+     "range": {
+      "dx": [
+       -10,
+       9
+      ],
+      "dy": [
+       -10,
+       7
+      ],
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "dx": 8,
+      "dy": 6
+     }
+    },
+    "last-antler-far-top": {
+     "what": "Outer pieces of the left antler. dx>0 with dy>0 knocks them against the middle ones.",
+     "at": [
+      720,
+      70
+     ],
+     "range": {
+      "dx": [
+       -12,
+       10
+      ],
+      "dy": [
+       -12,
+       6
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "dx": 16,
+      "dy": 10
+     }
+    },
+    "last-antler-near-mid": {
+     "what": "Middle pieces of the right antler. dx<0 with dy>0 knocks them against the stump.",
+     "at": [
+      982,
+      92
+     ],
+     "range": {
+      "dx": [
+       -9,
+       10
+      ],
+      "dy": [
+       -10,
+       7
+      ],
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "dx": -9,
+      "dy": 7
+     }
+    },
+    "last-antler-near-top": {
+     "what": "Next pieces of the right antler. dx<0 with dy>0 knocks them against the middle ones.",
+     "at": [
+      1050,
+      72
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -12,
+       7
+      ],
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "dx": -18,
+      "dy": 11
+     }
+    },
+    "last-antler-near-tip": {
+     "what": "Outermost piece of the right antler. dx<0 with dy>0 knocks it against the one before.",
+     "at": [
+      1130,
+      50
+     ],
+     "range": {
+      "dx": [
+       -14,
+       12
+      ],
+      "dy": [
+       -12,
+       8
+      ],
+      "deg": [
+       -18,
+       18
+      ]
+     },
+     "sleep": {
+      "dx": -32,
+      "dy": 16
+     }
+    },
+    "last-ear-near": {
+     "what": "The ear that flies backward (right). deg>0 drops it, deg<0 lifts it.",
+     "at": [
+      908,
+      214
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-ear-far": {
+     "what": "The ear on the left. deg<0 drops it, deg>0 lifts it.",
+     "at": [
+      804,
+      204
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-topknot": {
+     "what": "The crest of spikes. sy pulls it up, deg tips it.",
+     "at": [
+      882,
+      190
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "sy": 0.88
+     }
+    },
+    "last-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      822,
+      222
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-grin"
+     ]
+    },
+    "static-off": {
+     "what": "no sparks, for sleeping",
+     "show": [],
+     "hide": [
+      "last-sparks"
+     ]
+    },
+    "mouth-calm": {
+     "what": "a closed mouth without the grin",
+     "show": [
+      "last-mouth-calm"
+     ],
+     "hide": [
+      "last-mouth-grin"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brows-angry"
+     ]
+    },
+    "bolts-off": {
+     "what": "no lightning between the antler pieces",
+     "show": [],
+     "hide": [
+      "last-antler-far-bolts",
+      "last-antler-near-bolts"
+     ]
+    }
+   },
+   "asleep": [
+    "static-off",
+    "mouth-calm",
+    "brows-calm",
+    "bolts-off"
+   ],
+   "ideas": {
+    "idle": "all floats up and down, mane pumps, the tentacles trail behind, and now and then one antler piece knocks against the next.",
+    "working": "the antler pieces knock against each other one after the other, faster and faster, and arm-near-low beats time.",
+    "needs-you": "head-turn lifts and tilts, arm-near-low waves with arm-near-hand, pupils look at you, and all antler pieces hold still.",
+    "startled": "all antler pieces fly apart at once, topknot shoots up, and the tentacles curl.",
+    "celebrating": "mouth-open, all rises and turns a bit, and the antler pieces clack wildly.",
+    "sleeping": "all sinks to the ground, head-turn lies on the paws, and the antler pieces have clicked back together. mane breathes."
+   },
+   "raise": {
+    "last-arm-far": {
+     "dx": -75
+    },
+    "last-arm-far-low": {
+     "deg": 48
+    }
+   }
+  }
+ }
+}

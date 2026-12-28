@@ -1,0 +1,1127 @@
+{
+ "about": "A cockatoo that is a shuttlecock: a round, heavy head like cork, a red band around the neck, and behind it a cone of stiff white feathers. The head is always the heaviest part, so it tips forward. It's dizzy and unstoppable: it gets knocked over, shakes itself, and wants to go again. Its cone and its crest snap open when it's excited.",
+ "forms": {
+  "baby": {
+   "about": "A chick that is nearly all head, tipped forward so that its beak rests on the ground. Behind the head: a red band, a small round body, three stiff feathers that stick up, a short wing, and two feet on the ground.",
+   "box": [
+    10,
+    120,
+    370,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole chick, fixed on the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The small body with feathers and wing. deg<0 tips forward onto the head, deg>0 sinks back. dy>0 sits down.",
+     "at": [
+      234,
+      415
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "baby-body": {
+     "what": "The body. For breathing.",
+     "at": [
+      220,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-feather-up": {
+     "what": "The first stiff feather. deg<0 leans it forward, deg>0 back. It twitches and rattles.",
+     "at": [
+      214,
+      325
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-feather-mid": {
+     "what": "The middle feather. Same as the first.",
+     "at": [
+      226,
+      338
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-feather-low": {
+     "what": "The lowest feather. Same.",
+     "at": [
+      240,
+      350
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "baby-wing-near": {
+     "what": "The short wing on this side. deg<0 lifts it up, deg>0 lowers it. It flaps when the chick loses its balance.",
+     "at": [
+      218,
+      370
+     ],
+     "range": {
+      "deg": [
+       -50,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-wing-far": {
+     "what": "The other short wing, hidden behind the body. deg<0 brings it out over the back.",
+     "at": [
+      214,
+      352
+     ],
+     "range": {
+      "deg": [
+       -70,
+       0
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big, heavy head. It rolls on its beak: deg>0 lifts the beak up, deg<0 presses it down. dy<0 lifts the whole head off the ground.",
+     "at": [
+      180,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       16
+      ],
+      "dy": [
+       -12,
+       2
+      ],
+      "dx": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 2,
+      "dy": 4
+     }
+    },
+    "baby-crest": {
+     "what": "The yellow tuft. sy>1 pops up, sy<1 lies flat. deg sways it.",
+     "at": [
+      104,
+      302
+     ],
+     "range": {
+      "sy": [
+       0.6,
+       1.25
+      ],
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "sy": 0.7
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      120,
+      330
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look around, and roll a little when it's dizzy.",
+     "at": [
+      120,
+      370
+     ],
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The leg on this side. It stays on the ground.",
+     "at": [
+      216,
+      405
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The other leg. It stays on the ground.",
+     "at": [
+      252,
+      405
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-rest"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak is wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -108,
+     "sx": 1.5,
+     "sy": 1.35,
+     "dx": 6,
+     "dy": -22
+    }
+   },
+   "ideas": {
+    "idle": "It rests on its beak, looks up at you, and its feathers sway. Once it tips a bit too far and flaps with its wing.",
+    "needs-you": "The wing is up behind its head and waves a little. It looks at you.",
+    "celebrating": "It squashes flat, hops off its beak, the three feathers spread, and it lands on its beak again.",
+    "sleeping": "It simply stays on its beak and sleeps, feathers low.",
+    "stuck": "It has toppled over onto its back, eyes OPEN and dazed, pupils slowly drifting."
+   },
+   "fallen": {
+    "turn": -172,
+    "pose": {
+     "baby-hip": {
+      "deg": 7
+     },
+     "baby-feather-up": {
+      "deg": 10
+     },
+     "baby-feather-low": {
+      "deg": 40
+     },
+     "baby-head": {
+      "deg": 34
+     },
+     "baby-crest": {
+      "deg": -40
+     },
+     "baby-leg-near": {
+      "deg": 24
+     },
+     "baby-leg-far": {
+      "deg": -20
+     },
+     "baby-wing-near": {
+      "deg": -50
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on two thick, fluffy legs and leans far forward, ready to be served. The round head is on the left with a tall yellow crest, then the red band, then the cone of feathers that opens up to the right. The near wing lies on the side of the cone.",
+   "box": [
+    300,
+    -30,
+    450,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      545,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans even further forward, deg>0 straightens up.",
+     "ids": [
+      "grown-body-hold",
+      "grown-wing-near-hold",
+      "grown-wing-far-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      560,
+      350
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -7,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 36,
+      "deg": 9
+     }
+    },
+    "grown-body": {
+     "what": "Body and cone. For breathing.",
+     "at": [
+      520,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-fan-up": {
+     "what": "The upper feathers of the cone. deg<0 flares them open, deg>0 folds them in.",
+     "at": [
+      490,
+      280
+     ],
+     "range": {
+      "deg": [
+       -9,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "grown-fan-mid": {
+     "what": "The middle feathers of the cone. deg sways them.",
+     "at": [
+      490,
+      295
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-fan-low": {
+     "what": "The lower feathers of the cone. deg>0 flares them open, deg<0 folds them in.",
+     "at": [
+      495,
+      320
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-wing-near": {
+     "what": "The wing on this side, along the cone. deg<0 lifts it up, deg>0 lowers it.",
+     "at": [
+      527,
+      298
+     ],
+     "range": {
+      "deg": [
+       -40,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-wing-far": {
+     "what": "The other wing, hidden behind the cone. deg<0 brings it up behind the head.",
+     "at": [
+      501,
+      266
+     ],
+     "range": {
+      "deg": [
+       -60,
+       0
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The round, heavy head with the crest. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      452,
+      316
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 20
+     }
+    },
+    "grown-crest-front": {
+     "what": "The two front crest feathers. deg<0 pops the crest open, deg>0 lays it back.",
+     "at": [
+      416,
+      262
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "grown-crest-back": {
+     "what": "The two back crest feathers. deg<0 opens, deg>0 lays them back.",
+     "at": [
+      438,
+      268
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      405,
+      275
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look around, and roll a little when it's dizzy.",
+     "at": [
+      400,
+      310
+     ],
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg. It stays on the ground.",
+     "at": [
+      530,
+      345
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg. It stays on the ground.",
+     "at": [
+      590,
+      335
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-thigh-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      530,
+      345
+     ]
+    },
+    "grown-thigh-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      590,
+      335
+     ]
+    },
+    "grown-foot-near": {
+     "what": "The near foot. deg>0 lifts the toes a little, it taps.",
+     "at": [
+      508,
+      432
+     ],
+     "range": {
+      "deg": [
+       0,
+       8
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The far foot.",
+     "at": [
+      582,
+      432
+     ],
+     "range": {
+      "deg": [
+       -1,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-rest"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak is wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -104,
+     "sx": 1.45,
+     "sy": 1.2,
+     "dx": -6,
+     "dy": -16
+    }
+   },
+   "ideas": {
+    "idle": "It leans forward and can't wait. The crest pops up, the cone opens a bit and snaps shut, a foot taps.",
+    "working": "It rocks back and forth like before a serve, eyes on the work, cone half open.",
+    "needs-you": "The wing is straight up between crest and cone and waves a little. It looks at you.",
+    "celebrating": "It crouches, shoots up, cone and crest wide open, both wings up, and lands leaning forward.",
+    "sleeping": "It sits down over its feet, head on the ground, crest flat, cone folded.",
+    "stuck": "It lies there like a shuttlecock after the point, eyes OPEN and dazed, pupils slowly drifting."
+   },
+   "fallen": {
+    "turn": -141,
+    "pose": {
+     "grown-crest-front": {
+      "deg": 44
+     },
+     "grown-crest-back": {
+      "deg": 16
+     },
+     "grown-leg-near": {
+      "deg": 26
+     },
+     "grown-leg-far": {
+      "deg": -22
+     },
+     "grown-wing-near": {
+      "deg": 48
+     },
+     "grown-fan-low": {
+      "deg": 7
+     },
+     "grown-head": {
+      "deg": 10
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A big, heavy cockatoo that hovers in a head-first dive. The head is the lowest point on the left, the round chest behind it is as wide as a barrel, then the wide red band, and above it the cone of feathers wide open. The wings are laid back on both sides, the feet are tucked up on the right.",
+   "box": [
+    585,
+    -80,
+    690,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole bird, in the air. dy>0 dives down, dy<0 is lifted up. sy stretches it.",
+     "at": [
+      930,
+      300
+     ],
+     "range": {
+      "dy": [
+       -34,
+       24
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "last-tilt": {
+     "what": "The whole bird turns. deg<0 dives steeper, deg>0 flattens out.",
+     "at": [
+      900,
+      300
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 36,
+      "dy": 54
+     }
+    },
+    "last-body": {
+     "what": "Chest, band and cone. For breathing.",
+     "at": [
+      915,
+      260
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-fan-up": {
+     "what": "The left feathers of the cone. deg<0 flares them open, deg>0 folds them in.",
+     "at": [
+      880,
+      215
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-fan-mid": {
+     "what": "The middle feathers of the cone. deg sways them in the wind.",
+     "at": [
+      922,
+      232
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-fan-low": {
+     "what": "The right feathers of the cone. deg>0 flares them open, deg<0 folds them in.",
+     "at": [
+      965,
+      255
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-wing-near": {
+     "what": "The big wing on this side, laid back to the right. deg<0 lifts it toward the cone, deg>0 beats it down.",
+     "at": [
+      978,
+      295
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -60
+     }
+    },
+    "last-wing-far": {
+     "what": "The other big wing, laid back to the upper left. deg>0 lifts it toward the cone, deg<0 beats it down.",
+     "at": [
+      869,
+      207
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "last-head": {
+     "what": "The head. deg>0 lifts the beak to look ahead, deg<0 lowers it.",
+     "at": [
+      850,
+      315
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -48,
+      "dx": -4,
+      "dy": 4
+     }
+    },
+    "last-crest-front": {
+     "what": "The two front feathers of the crest, blown flat. They flutter. deg<0 lifts them off.",
+     "at": [
+      826,
+      282
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "last-crest-back": {
+     "what": "The two back feathers of the crest. They flutter.",
+     "at": [
+      850,
+      286
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      820,
+      298
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look around, and roll a little when it's dizzy.",
+     "at": [
+      820,
+      330
+     ],
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The tucked near leg with its foot. deg>0 lets it hang.",
+     "at": [
+      930,
+      320
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -58
+     }
+    },
+    "last-leg-far": {
+     "what": "The tucked far leg. deg>0 lets it hang.",
+     "at": [
+      995,
+      290
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -60
+     }
+    },
+    "last-foot-near": {
+     "what": "The near foot. deg opens and shuts the claw a bit.",
+     "at": [
+      1000,
+      345
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The far foot.",
+     "at": [
+      1055,
+      310
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The lower lids, which are pushed up from laughing into the wind. dy>0 opens the eyes a bit more.",
+     "at": [
+      815,
+      352
+     ],
+     "range": {
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-rest"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak is wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-far": {
+     "deg": -42,
+     "sx": 1.35,
+     "sy": 1.2,
+     "dx": -4,
+     "dy": -16
+    }
+   },
+   "ideas": {
+    "idle": "It hangs in the air in its dive, the wind goes through the crest and the feathers.",
+    "working": "Short, steep dives, one after the other, wings tight, eyes forward.",
+    "needs-you": "The far wing is stretched out in front, above its head, and waves a little.",
+    "celebrating": "It shoots down, brakes with everything open, and shoots up again.",
+    "sleeping": "It has landed, and lies on its side like a shuttlecock on the lawn, head on the ground.",
+    "stuck": "It lies on its back, eyes OPEN and dazed, pupils slowly drifting."
+   },
+   "fallen": {
+    "turn": -106,
+    "pose": {
+     "last-wing-near": {
+      "deg": -66
+     },
+     "last-wing-far": {
+      "deg": 48
+     },
+     "last-crest-front": {
+      "deg": -30
+     },
+     "last-leg-near": {
+      "deg": -50
+     },
+     "last-leg-far": {
+      "deg": -20
+     },
+     "last-head": {
+      "deg": 10
+     },
+     "last-lids": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  }
+ }
+}

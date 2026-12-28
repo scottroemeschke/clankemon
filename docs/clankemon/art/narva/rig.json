@@ -1,0 +1,782 @@
+{
+ "about": "A cheerful narwhal whose chin and chest are the bow of an icebreaker. Its lower lip is the rail of the ship and smiles. It lies on its belly, leans on its flippers, and rocks on its keel like a boat. Friendly and unstoppable.",
+ "forms": {
+  "baby": {
+   "about": "A round, light calf. It lies on a belly like a round dinghy and rocks. Two flippers stick out like oars, a small fluke is behind it.",
+   "box": [
+    -20,
+    130,
+    390,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      166,
+      446
+     ],
+     "range": {
+      "dy": [
+       -44,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.03
+     }
+    },
+    "baby-hip": {
+     "what": "The whole body with bow and head, as one: it rocks on its keel like a boat. deg<0 leans to the left and forward, deg>0 leans to the right. dy>0 sinks down.",
+     "ids": [
+      "baby-hull-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      161,
+      447
+     ],
+     "range": {
+      "deg": [
+       -9,
+       11
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-hull": {
+     "what": "Breathing of the chest, which is a ship's bow with the lower lip as its rail.",
+     "at": [
+      161,
+      447
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with eyes and tusk. It sits behind the lip. deg<0 turns the tusk to the left and down, deg>0 lifts it to the right. dy<0 stretches up, dy>0 sinks down behind the lip.",
+     "at": [
+      153,
+      381
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 15,
+      "deg": 3
+     }
+    },
+    "baby-tusk": {
+     "what": "The tusk on top of the head. deg sways it a bit.",
+     "at": [
+      121,
+      288
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right.",
+     "at": [
+      135,
+      317
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-flipper-far": {
+     "what": "The far flipper, on the left, sticks out like an oar. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      98,
+      392
+     ],
+     "range": {
+      "deg": [
+       -22,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-flipper-near": {
+     "what": "The near flipper, on the right, sticks out like an oar. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      221,
+      393
+     ],
+     "range": {
+      "deg": [
+       -40,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with the fluke, behind on the right. deg>0 lets it down to the right, deg<0 lifts it to the left.",
+     "at": [
+      236,
+      401
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of celebrating, together with mouth-open, and never at the same time as eyes-closed",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works, asks or is startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "baby-flipper-near": {
+     "deg": -84,
+     "dx": 20,
+     "dy": -46,
+     "sx": 1.15,
+     "sy": 1.15
+    },
+    "baby-hip": {
+     "deg": -4
+    }
+   },
+   "ideas": {
+    "idle": "It rocks on its round belly like a little boat and can't stop. The flippers balance like oars, a bit later than the body.",
+    "needs-you": "One flipper is up high next to its head and waves a little at the tip. It holds still for once and looks at you with a calm face.",
+    "celebrating": "It hops off its belly with both flippers up. eyes-glad and mouth-open are both on from 0.4 to 1.6 seconds, eyes-closed stays off. Then it lands and rocks from side to side until it settles.",
+    "sleeping": "It has tipped over to one side like a boat on the beach. The head has sunk down behind its lip, the flippers lie on the ground."
+   }
+  },
+  "grown": {
+   "about": "A tugboat of a narwhal. It leans on two flippers like a seal, with a sharp ship's bow as its chest, up front. The long back and the fluke are behind it, on the right. Solid and quick.",
+   "box": [
+    245,
+    -40,
+    590,
+    510
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      504,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.03
+     }
+    },
+    "grown-hip": {
+     "what": "The whole body with bow and head, as one: it rocks on its keel like a boat. deg<0 leans to the left and forward, deg>0 leans to the right. dy>0 sinks down.",
+     "ids": [
+      "grown-back-hold",
+      "grown-hull-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      494,
+      446
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-back": {
+     "what": "Breathing of the big back.",
+     "at": [
+      594,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-hull": {
+     "what": "Breathing of the chest, which is a ship's bow with the lower lip as its rail.",
+     "at": [
+      494,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with eyes and tusk. It sits behind the lip. deg<0 turns the tusk to the left and down, deg>0 lifts it to the right. dy<0 stretches up, dy>0 sinks down behind the lip.",
+     "at": [
+      490,
+      280
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 28,
+      "deg": 3
+     }
+    },
+    "grown-tusk": {
+     "what": "The tusk on top of the head. deg sways it a bit.",
+     "at": [
+      460,
+      170
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right.",
+     "at": [
+      464,
+      190
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-ice": {
+     "what": "The cracked sheet of ice that sticks to the bow. dy<0 pushes it up, deg and dx shake it, in small, hard jerks.",
+     "at": [
+      490,
+      350
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       3
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "grown-flipper-far": {
+     "what": "The far flipper, on the left, stands on the ground. deg>0 lifts it to the left and up.",
+     "at": [
+      402,
+      336
+     ],
+     "range": {
+      "deg": [
+       -4,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-flipper-near": {
+     "what": "The near flipper, on the right, stands on the ground. deg<0 lifts it to the right and up.",
+     "at": [
+      634,
+      334
+     ],
+     "range": {
+      "deg": [
+       -28,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-hand-near": {
+     "what": "The orange end of the near flipper. deg<0 bends it up. It waves with it.",
+     "at": [
+      646,
+      396
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with the fluke, behind on the right. deg>0 lets it down to the right, deg<0 lifts it to the left.",
+     "at": [
+      654,
+      425
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of celebrating, together with mouth-open, and never at the same time as eyes-closed",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works, asks or is startled",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "grown-flipper-near": {
+     "deg": -116,
+     "dx": 10,
+     "dy": -52,
+     "sx": 1.12,
+     "sy": 1.12
+    },
+    "grown-hand-near": {
+     "deg": -10
+    },
+    "grown-hip": {
+     "deg": -3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with a full chest and looks around for somebody to talk to. The fluke moves up and down once.",
+    "working": "It breaks ice: the whole body leans back, then pushes forward and down with its bow in a steady beat, the ice jerks and shakes at every push, and the fluke drives it. The mouth stays shut, it smiles.",
+    "needs-you": "It leans a bit away from the raised flipper, which is up high next to its head and waves a little at the end. A calm, friendly face, eyes open.",
+    "startled": "It ran into something: the body jerks back to the right, the head ducks behind the lip, the ice jumps, the flippers fly out. The mouth stays shut.",
+    "celebrating": "It crouches, jumps with the near flipper up. eyes-glad and mouth-open are both on from 0.4 to 1.6 seconds, eyes-closed stays off. It comes down heavily on its keel so that the ice jumps, and rocks until it settles.",
+    "sleeping": "It lies tipped to one side like a ship at low tide. The head has sunk down behind the lip, the eyes are closed, the back rises and falls slowly."
+   }
+  },
+  "last": {
+   "about": "A gigantic icebreaker of a narwhal: a steel bow like a wall as its chest, a hill of a back behind it, two thick flippers that it leans on, and a sheet of ice that breaks on its bow. Very heavy and slow to start, and nothing stops it.",
+   "box": [
+    580,
+    -50,
+    710,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      898,
+      446
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.03
+     }
+    },
+    "last-hip": {
+     "what": "The whole body with bow and head, as one: it rocks on its keel like a boat. deg<0 leans to the left and forward, deg>0 leans to the right. dy>0 sinks down.",
+     "ids": [
+      "last-back-hold",
+      "last-hull-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      878,
+      446
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-back": {
+     "what": "Breathing of the big back.",
+     "at": [
+      994,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-hull": {
+     "what": "Breathing of the chest, which is a ship's bow with the lower lip as its rail.",
+     "at": [
+      878,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with eyes and tusk. It sits behind the lip. deg<0 turns the tusk to the left and down, deg>0 lifts it to the right. dy<0 stretches up, dy>0 sinks down behind the lip.",
+     "at": [
+      840,
+      239
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 27,
+      "deg": 3
+     }
+    },
+    "last-tusk": {
+     "what": "The tusk on top of the head. deg sways it a bit.",
+     "at": [
+      813,
+      152
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right.",
+     "at": [
+      816,
+      181
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-ice": {
+     "what": "The cracked sheet of ice that sticks to the bow. dy<0 pushes it up, deg and dx shake it, in small, hard jerks.",
+     "at": [
+      869,
+      344
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       3
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "last-flipper-far": {
+     "what": "The far flipper, on the left, stands on the ground. deg>0 lifts it to the left and up.",
+     "at": [
+      729,
+      269
+     ],
+     "range": {
+      "deg": [
+       -3,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "last-flipper-near": {
+     "what": "The near flipper, on the right, stands on the ground. deg<0 lifts it to the right and up.",
+     "at": [
+      1080,
+      275
+     ],
+     "range": {
+      "deg": [
+       -22,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-hand-near": {
+     "what": "The orange end of the near flipper. deg<0 bends it up. It waves with it.",
+     "at": [
+      1095,
+      392
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail with the fluke, behind on the right. deg>0 lets it down to the right, deg<0 lifts it to the left.",
+     "at": [
+      1099,
+      431
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of celebrating, together with mouth-open, and never at the same time as eyes-closed",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works, asks or is startled",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "last-flipper-near": {
+     "deg": -127,
+     "dx": -4,
+     "dy": -66,
+     "sx": 1.12,
+     "sy": 1.12
+    },
+    "last-hand-near": {
+     "deg": -10
+    },
+    "last-hip": {
+     "deg": -2
+    }
+   },
+   "ideas": {
+    "idle": "A calm mountain. It breathes slowly and deeply, the ice on its chest creaks once and shifts, it blinks kindly.",
+    "working": "An icebreaker at full power: it leans back slowly, then throws its whole weight forward onto the bow, again and again in a steady, heavy beat. The ice jerks up and shakes at every push, the fluke drives. The mouth stays shut, it smiles.",
+    "needs-you": "It holds one huge flipper up high next to its head, and only the end of it waves slowly. A calm, friendly face, eyes open.",
+    "startled": "It stops dead: the body jerks back, the head sinks behind the lip, the ice jumps and trembles, then it settles. The mouth stays shut.",
+    "celebrating": "It gathers its weight, a short heavy jump with one huge flipper up. eyes-glad and mouth-open are both on from 0.4 to 1.6 seconds, eyes-closed stays off. It lands with a crash so that the ice jumps, and it rocks slowly until it stands still.",
+    "sleeping": "It has settled to one side like a ship at low tide. The head has sunk deep behind its lip, eyes closed. The hill of its back rises and falls slowly."
+   }
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{"type":"session.created","properties":{"sessionID":"ses_1","info":{"id":"ses_1","directory":"/tmp/project","title":"New session - 2026-12-25T22:28:40.428Z","agent":"build","tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"time":{"created":1798237720428,"updated":1798237720428}}}}
+{"message":{"i":{"sessionID":"ses_1","agent":"build"},"o":{"message":{"id":"msg_1","role":"user","sessionID":"ses_1","time":{"created":1798237720447},"agent":"build"},"parts":[{"type":"text","text":"run-perm now","sessionID":"ses_1","id":"prt_1"}]}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"text","text":"run-perm now","sessionID":"ses_1","id":"prt_1"},"time":1798237720455}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_2","sessionID":"ses_1","type":"tool","tool":"bash","callID":"call_1","state":{"status":"pending","input":{}}},"time":1798237722132}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"bash","callID":"call_1","state":{"status":"running","input":{"command":"touch needs-permission.txt","description":"Runs it"},"time":{"start":1798237722140}},"id":"prt_2","sessionID":"ses_1"},"time":1798237722141}}
+{"type":"permission.asked","properties":{"id":"per_1","sessionID":"ses_1","permission":"bash","patterns":["touch needs-permission.txt"],"metadata":{"command":"touch needs-permission.txt"},"tool":{"callID":"call_1"}}}
+{"type":"permission.replied","properties":{"sessionID":"ses_1","requestID":"per_1","reply":"once"}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"bash","callID":"call_1","state":{"metadata":{"output":""},"status":"running","input":{"command":"touch needs-permission.txt","description":"Runs it"},"time":{"start":1798237725436}},"id":"prt_2","sessionID":"ses_1"},"time":1798237725436}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"bash","callID":"call_1","state":{"status":"completed","input":{"command":"touch needs-permission.txt","description":"Runs it"},"output":"(no output)","metadata":{"output":"(no output)","exit":0,"truncated":false},"title":"touch needs-permission.txt","time":{"start":1798237725436,"end":1798237725448}},"id":"prt_2","sessionID":"ses_1"},"time":1798237725449}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_3","reason":"tool-calls","sessionID":"ses_1","type":"step-finish","tokens":{"total":120,"input":60,"output":20,"reasoning":0,"cache":{"write":0,"read":40}}},"time":1798237725538}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_4","sessionID":"ses_1","type":"text","text":"","time":{"start":1798237725669}},"time":1798237725669}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_4","sessionID":"ses_1","type":"text","text":"Done with it.","time":{"start":1798237725669,"end":1798237725673}},"time":1798237725673}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_5","reason":"stop","sessionID":"ses_1","type":"step-finish","tokens":{"total":120,"input":60,"output":20,"reasoning":0,"cache":{"write":0,"read":40}}},"time":1798237725724}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"idle"}}}
+{"type":"session.idle","properties":{"sessionID":"ses_1"}}
+{"message":{"i":{"sessionID":"ses_1","agent":"build"},"o":{"message":{"id":"msg_2","role":"user","sessionID":"ses_1","time":{"created":1798237729248},"agent":"build"},"parts":[{"type":"text","text":"run-perm again","sessionID":"ses_1","id":"prt_6"}]}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"text","text":"run-perm again","sessionID":"ses_1","id":"prt_6"},"time":1798237729251}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_7","sessionID":"ses_1","type":"tool","tool":"bash","callID":"call_2","state":{"status":"pending","input":{}}},"time":1798237729310}}
+{"type":"permission.asked","properties":{"id":"per_2","sessionID":"ses_1","permission":"bash","patterns":["touch needs-permission.txt"],"metadata":{"command":"touch needs-permission.txt"},"tool":{"callID":"call_2"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"bash","callID":"call_2","state":{"status":"running","input":{"command":"touch needs-permission.txt","description":"Runs it"},"time":{"start":1798237729317}},"id":"prt_7","sessionID":"ses_1"},"time":1798237729317}}
+{"type":"permission.replied","properties":{"sessionID":"ses_1","requestID":"per_2","reply":"reject"}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"bash","callID":"call_2","state":{"status":"error","input":{"command":"touch needs-permission.txt","description":"Runs it"},"error":"The user rejected permission to use this specific tool call.","time":{"start":1798237729317,"end":1798237732271}},"id":"prt_7","sessionID":"ses_1"},"time":1798237732271}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_8","reason":"tool-calls","sessionID":"ses_1","type":"step-finish","tokens":{"total":120,"input":60,"output":20,"reasoning":0,"cache":{"write":0,"read":40}}},"time":1798237732281}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"idle"}}}
+{"type":"session.idle","properties":{"sessionID":"ses_1"}}
+{"message":{"i":{"sessionID":"ses_1","agent":"build"},"o":{"message":{"id":"msg_3","role":"user","sessionID":"ses_1","time":{"created":1798237739646},"agent":"build"},"parts":[{"type":"text","text":"run-ask now","sessionID":"ses_1","id":"prt_9"}]}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"text","text":"run-ask now","sessionID":"ses_1","id":"prt_9"},"time":1798237739650}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_10","sessionID":"ses_1","type":"tool","tool":"question","callID":"call_3","state":{"status":"pending","input":{}}},"time":1798237739720}}
+{"type":"question.asked","properties":{"id":"que_1","sessionID":"ses_1","questions":[{"question":"Which color?","header":"Color","options":[{"label":"Red","description":"r"},{"label":"Blue","description":"b"}]}],"tool":{"callID":"call_3"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"question","callID":"call_3","state":{"status":"running","input":{"questions":[{"id":"q","header":"Color","question":"Which color?","options":[{"label":"Red","description":"r"},{"label":"Blue","description":"b"}]}]},"time":{"start":1798237739728}},"id":"prt_10","sessionID":"ses_1"},"time":1798237739728}}
+{"type":"question.replied","properties":{"sessionID":"ses_1","requestID":"que_1","answers":[["Red"]]}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"question","callID":"call_3","state":{"status":"completed","input":{"questions":[{"id":"q","header":"Color","question":"Which color?","options":[{"label":"Red","description":"r"},{"label":"Blue","description":"b"}]}]},"output":"User has answered your questions: \"Which color?\"=\"Red\". You can now continue with the user's answers in mind.","metadata":{"answers":[["Red"]],"truncated":false},"title":"Asked 1 question","time":{"start":1798237739728,"end":1798237742645}},"id":"prt_10","sessionID":"ses_1"},"time":1798237742645}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_11","reason":"tool-calls","sessionID":"ses_1","type":"step-finish","tokens":{"total":120,"input":60,"output":20,"reasoning":0,"cache":{"write":0,"read":40}}},"time":1798237742655}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_12","sessionID":"ses_1","type":"text","text":"","time":{"start":1798237742737}},"time":1798237742737}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_12","sessionID":"ses_1","type":"text","text":"You chose.","time":{"start":1798237742737,"end":1798237742740}},"time":1798237742740}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_13","reason":"stop","sessionID":"ses_1","type":"step-finish","tokens":{"total":120,"input":60,"output":20,"reasoning":0,"cache":{"write":0,"read":40}}},"time":1798237742755}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"idle"}}}
+{"type":"session.idle","properties":{"sessionID":"ses_1"}}
+{"message":{"i":{"sessionID":"ses_1","agent":"build"},"o":{"message":{"id":"msg_4","role":"user","sessionID":"ses_1","time":{"created":1798237746460},"agent":"build"},"parts":[{"type":"text","text":"run-slow now","sessionID":"ses_1","id":"prt_14"}]}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"text","text":"run-slow now","sessionID":"ses_1","id":"prt_14"},"time":1798237746464}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_15","sessionID":"ses_1","type":"tool","tool":"bash","callID":"call_4","state":{"status":"pending","input":{}}},"time":1798237746532}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"bash","callID":"call_4","state":{"metadata":{"output":""},"status":"running","input":{"command":"sleep 20","description":"Runs it"},"time":{"start":1798237746540}},"id":"prt_15","sessionID":"ses_1"},"time":1798237746540}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"bash","callID":"call_4","state":{"metadata":{"output":""},"status":"running","input":{"command":"sleep 20","description":"Runs it"},"time":{"start":1798237746540}},"id":"prt_15","sessionID":"ses_1"},"time":1798237746543}}
+{"type":"session.error","properties":{"sessionID":"ses_1","error":{"name":"MessageAbortedError","data":{"message":"Aborted"}}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"idle"}}}
+{"type":"session.idle","properties":{"sessionID":"ses_1"}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"bash","callID":"call_4","state":{"status":"completed","input":{"command":"sleep 20","description":"Runs it"},"output":"(no output)\n\n<shell_metadata>\nUser aborted the command\n</shell_metadata>","metadata":{"output":"(no output)\n\n<shell_metadata>\nUser aborted the command\n</shell_metadata>","exit":null,"truncated":false},"title":"sleep 20","time":{"start":1798237746540,"end":1798237749992}},"id":"prt_15","sessionID":"ses_1"},"time":1798237749992}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"idle"}}}
+{"type":"session.idle","properties":{"sessionID":"ses_1"}}
+{"message":{"i":{"sessionID":"ses_1","agent":"build"},"o":{"message":{"id":"msg_5","role":"user","sessionID":"ses_1","time":{"created":1798237753776},"agent":"build"},"parts":[{"type":"text","text":"run-helper now","sessionID":"ses_1","id":"prt_16"}]}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"text","text":"run-helper now","sessionID":"ses_1","id":"prt_16"},"time":1798237753778}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_17","sessionID":"ses_1","type":"tool","tool":"task","callID":"call_5","state":{"status":"pending","input":{}}},"time":1798237753854}}
+{"type":"session.created","properties":{"sessionID":"ses_2","info":{"id":"ses_2","directory":"/tmp/project","parentID":"ses_1","title":"Look (@general subagent)","agent":"general","permission":[{"permission":"task","pattern":"*","action":"deny"}],"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"time":{"created":1798237753859,"updated":1798237753859}}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"task","callID":"call_5","state":{"title":"Look","metadata":{"parentSessionId":"ses_1","sessionId":"ses_2"},"status":"running","input":{"description":"Look","prompt":"run-child please","subagent_type":"general"},"time":{"start":1798237753861}},"id":"prt_17","sessionID":"ses_1"},"time":1798237753861}}
+{"message":{"i":{"sessionID":"ses_2","agent":"general"},"o":{"message":{"id":"msg_6","role":"user","sessionID":"ses_2","time":{"created":1798237753865},"agent":"general"},"parts":[{"type":"text","text":"run-child please","sessionID":"ses_2","id":"prt_18"}]}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"type":"text","text":"run-child please","sessionID":"ses_2","id":"prt_18"},"time":1798237753870}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"task","callID":"call_5","state":{"title":"Look","metadata":{"parentSessionId":"ses_1","sessionId":"ses_2"},"status":"running","input":{"description":"Look","prompt":"run-child please","subagent_type":"general"},"time":{"start":1798237753861}},"id":"prt_17","sessionID":"ses_1"},"time":1798237753875}}
+{"type":"session.status","properties":{"sessionID":"ses_2","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"id":"prt_19","sessionID":"ses_2","type":"tool","tool":"bash","callID":"call_6","state":{"status":"pending","input":{}}},"time":1798237753922}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"type":"tool","tool":"bash","callID":"call_6","state":{"metadata":{"output":""},"status":"running","input":{"command":"echo child","description":"Runs it"},"time":{"start":1798237753925}},"id":"prt_19","sessionID":"ses_2"},"time":1798237753926}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"type":"tool","tool":"bash","callID":"call_6","state":{"metadata":{"output":""},"status":"running","input":{"command":"echo child","description":"Runs it"},"time":{"start":1798237753925}},"id":"prt_19","sessionID":"ses_2"},"time":1798237753928}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"type":"tool","tool":"bash","callID":"call_6","state":{"metadata":{"output":"child\n"},"status":"running","input":{"command":"echo child","description":"Runs it"},"time":{"start":1798237753942}},"id":"prt_19","sessionID":"ses_2"},"time":1798237753943}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"type":"tool","tool":"bash","callID":"call_6","state":{"status":"completed","input":{"command":"echo child","description":"Runs it"},"output":"child\n","metadata":{"output":"child\n","exit":0,"truncated":false},"title":"echo child","time":{"start":1798237753942,"end":1798237753946}},"id":"prt_19","sessionID":"ses_2"},"time":1798237753946}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"id":"prt_20","reason":"tool-calls","sessionID":"ses_2","type":"step-finish","tokens":{"total":120,"input":60,"output":20,"reasoning":0,"cache":{"write":0,"read":40}}},"time":1798237753955}}
+{"type":"session.status","properties":{"sessionID":"ses_2","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"id":"prt_21","sessionID":"ses_2","type":"text","text":"","time":{"start":1798237754022}},"time":1798237754022}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"id":"prt_21","sessionID":"ses_2","type":"text","text":"Child result.","time":{"start":1798237754022,"end":1798237754024}},"time":1798237754024}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_2","part":{"id":"prt_22","reason":"stop","sessionID":"ses_2","type":"step-finish","tokens":{"total":120,"input":60,"output":20,"reasoning":0,"cache":{"write":0,"read":40}}},"time":1798237754041}}
+{"type":"session.status","properties":{"sessionID":"ses_2","status":{"type":"busy"}}}
+{"type":"session.status","properties":{"sessionID":"ses_2","status":{"type":"idle"}}}
+{"type":"session.idle","properties":{"sessionID":"ses_2"}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"type":"tool","tool":"task","callID":"call_5","state":{"status":"completed","input":{"description":"Look","prompt":"run-child please","subagent_type":"general"},"output":"<task id=\"ses_2\" state=\"completed\">\n<task_result>\nChild result.\n</task_result>\n</task>","metadata":{"parentSessionId":"ses_1","sessionId":"ses_2","truncated":false},"title":"Look","time":{"start":1798237753861,"end":1798237754064}},"id":"prt_17","sessionID":"ses_1"},"time":1798237754064}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_23","reason":"tool-calls","sessionID":"ses_1","type":"step-finish","tokens":{"total":120,"input":60,"output":20,"reasoning":0,"cache":{"write":0,"read":40}}},"time":1798237754095}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_24","sessionID":"ses_1","type":"text","text":"","time":{"start":1798237754195}},"time":1798237754195}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_24","sessionID":"ses_1","type":"text","text":"The helper is done.","time":{"start":1798237754195,"end":1798237754197}},"time":1798237754197}}
+{"type":"message.part.updated","properties":{"sessionID":"ses_1","part":{"id":"prt_25","reason":"stop","sessionID":"ses_1","type":"step-finish","tokens":{"total":120,"input":60,"output":20,"reasoning":0,"cache":{"write":0,"read":40}}},"time":1798237754213}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"idle"}}}
+{"type":"session.idle","properties":{"sessionID":"ses_1"}}
+{"message":{"i":{"sessionID":"ses_1"},"o":{"parts":[{"type":"text","text":"run-401 now"}]}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"session.error","properties":{"sessionID":"ses_1","error":{"name":"APIError","data":{"message":"pretend 401","statusCode":401,"isRetryable":false}}}}
+{"type":"session.idle","properties":{"sessionID":"ses_1"}}
+{"message":{"i":{"sessionID":"ses_1"},"o":{"parts":[{"type":"text","text":"run-429 now"}]}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"busy"}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"retry","attempt":1,"message":"pretend 429","next":1798237810311}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"retry","attempt":2,"message":"pretend 429","next":1798237815141}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"retry","attempt":1,"message":"5 hour usage limit reached. It will reset in 3 hours.","next":4102444800000}}}
+{"type":"session.status","properties":{"sessionID":"ses_1","status":{"type":"retry","attempt":1,"message":"5 hour usage limit reached. It will reset in 3 hours.","next":4102444800000}}}

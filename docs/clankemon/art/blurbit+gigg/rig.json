@@ -1,0 +1,918 @@
+{
+ "about": "A laughing owl that plays peekaboo with its own wings and always gives itself away. Shaggy auburn fur, a pale face with green eyes, enormous feet, and long wing feathers in the colors of sunset sandstone. It's giggly, a bit shy, and bad at hiding.",
+ "forms": {
+  "baby": {
+   "about": "A round ball of fluff on two big feet, seen from the front. It covers its eyes with its two short wings, so that nobody can see it. One wing has slipped, and one eye looks out.",
+   "box": [
+    -30,
+    50,
+    400,
+    430
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg leans to the side.",
+     "at": [
+      170,
+      425
+     ],
+     "range": {
+      "dy": [
+       -4,
+       12
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 15
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-wing-right-hold",
+      "baby-wing-left-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "The ball of fluff with its face, for breathing and for shaking with giggles.",
+     "at": [
+      170,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-wing-left": {
+     "what": "The wing over the eye on the left. deg<0 opens it to the outside, and the eye comes out: peekaboo. deg 0 covers the eye.",
+     "at": [
+      82,
+      392
+     ],
+     "range": {
+      "deg": [
+       -62,
+       4
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 6
+     }
+    },
+    "baby-wing-right": {
+     "what": "The wing that has slipped down under the other eye. deg>0 lifts it over the eye and further up to the outside.",
+     "at": [
+      266,
+      396
+     ],
+     "range": {
+      "deg": [
+       -6,
+       70
+      ],
+      "dy": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 4
+     }
+    },
+    "baby-foot-left": {
+     "what": "The big foot on the left. deg taps it a little.",
+     "at": [
+      124,
+      418
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The big foot on the right.",
+     "at": [
+      220,
+      418
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      168,
+      326
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The lower lids, which giggle. dy<0 squeezes the eyes, dy>0 opens them wide.",
+     "at": [
+      168,
+      326
+     ],
+     "range": {
+      "dy": [
+       -4,
+       9
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      168,
+      288
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-left": {
+     "deg": -46,
+     "dx": -8,
+     "dy": -22
+    },
+    "baby-lids": {
+     "dy": 6
+    },
+    "baby-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It hides behind its wings and shakes with little giggles. Now and then the left wing opens a bit, both eyes look at you, and it quickly shuts again.",
+    "needs-you": "One wing goes up high beside its head and stays there, waving a little. Both eyes look at you, wide open.",
+    "celebrating": "Peekaboo: both wings fly open at 0.1 s (left deg -55, right deg 65) and stay open until 1.5 s, while it hops twice. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.5 s.",
+    "sleeping": "It sits down over its feet and sleeps behind its wings. Slow, soft breath.",
+    "stuck": "It lies there with both wings flung out, so you see its whole face. Its eyes stay OPEN and dazed and it never blinks: do not use eyes-closed at all, the pupils wander slowly, the feet twitch.",
+    "talking": "The mouth opens and shuts, and the right wing moves along."
+   },
+   "fallen": {
+    "turn": -94,
+    "pose": {
+     "baby-body": {
+      "sx": 0.8
+     },
+     "baby-wing-left": {
+      "deg": -84,
+      "dx": 40,
+      "dy": 24,
+      "sx": 0.75,
+      "sy": 0.75
+     },
+     "baby-wing-right": {
+      "deg": -22,
+      "dx": -54,
+      "dy": 12,
+      "sx": 0.9
+     },
+     "baby-lids": {
+      "dy": 9
+     },
+     "baby-brows": {
+      "dy": -3
+     },
+     "baby-foot-left": {
+      "deg": 10,
+      "dx": 10
+     },
+     "baby-foot-right": {
+      "deg": -10,
+      "dx": -30
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "An upright laughing owl on two enormous feet. It holds one broad wing up in front of its beak, like a cape, and giggles behind it. Its long feathers fan out from the wrist, in the colors of sandstone at sunset.",
+   "box": [
+    250,
+    -90,
+    520,
+    570
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left.",
+     "at": [
+      545,
+      370
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 36
+     },
+     "ids": [
+      "grown-far-wing-hold",
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-wing-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "The shaggy body, for breathing and for shaking with giggles.",
+     "at": [
+      545,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg tips it, dy>0 ducks behind the wing, dy<0 looks over it.",
+     "at": [
+      512,
+      262
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 12
+     }
+    },
+    "grown-wing": {
+     "what": "The big wing in front of its beak. deg<0 lowers it and shows the whole laugh, deg>0 lifts it over the eyes.",
+     "at": [
+      632,
+      292
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-far-wing": {
+     "what": "The other wing, hidden behind the body. It only comes out when it goes up. deg>0 swings it out to the left and up.",
+     "at": [
+      476,
+      262
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail on the right. deg<0 lifts it.",
+     "at": [
+      618,
+      326
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-foot-left": {
+     "what": "The leg and the big foot on the left. deg taps it a little.",
+     "at": [
+      474,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-leg-left",
+      "grown-foot-left"
+     ]
+    },
+    "grown-foot-right": {
+     "what": "The leg and the big foot on the right.",
+     "at": [
+      616,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-leg-right",
+      "grown-foot-right"
+     ]
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      500,
+      188
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The lower lids, which giggle. dy<0 squeezes the eyes, dy>0 opens them wide.",
+     "at": [
+      500,
+      188
+     ],
+     "range": {
+      "dy": [
+       -4,
+       11
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      500,
+      146
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-far-wing": {
+     "deg": 142,
+     "dx": -62,
+     "dy": -14,
+     "sx": 1.15,
+     "sy": 1.45
+    },
+    "grown-lids": {
+     "dy": 5
+    },
+    "grown-brows": {
+     "dy": -4
+    },
+    "grown-wing": {
+     "deg": -11
+    }
+   },
+   "ideas": {
+    "idle": "It tries not to laugh. The body shakes with a silent giggle, the lids squeeze, and it pulls itself together again. Its eyes look to the side: has anybody seen it?",
+    "working": "It works behind its wing: the wing taps up and down in an even beat, the head nods along, and now and then a giggle gets out.",
+    "needs-you": "The other wing comes out and goes up high beside its head, and stays there. Its eyes are OPEN and look straight at you: eyes-glad and eyes-closed stay off, lids dy is 5.",
+    "celebrating": "It can't hold it any longer: the wing goes down (deg -12, dy 8), the far wing flies up, and it laughs out loud while it jumps. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.5 s.",
+    "sleeping": "It has sunk down over its feet and sleeps behind its wing as if it were a blanket. Slow, deep breath.",
+    "stuck": "It lies on its back, its wing flung away. Its eyes stay OPEN and dazed, the pupils wander. The feet twitch, and the wing trembles a little.",
+    "talking": "The wing sinks a bit so that you see the beak (deg -11, dy 6), and the mouth opens and shuts."
+   },
+   "fallen": {
+    "turn": 94,
+    "pose": {
+     "grown-hip": {
+      "deg": 3
+     },
+     "grown-head": {
+      "deg": 6
+     },
+     "grown-wing": {
+      "deg": -48
+     },
+     "grown-far-wing": {
+      "deg": 14
+     },
+     "grown-lids": {
+      "dy": 11
+     },
+     "grown-tail": {
+      "deg": 30,
+      "sy": 0.7
+     },
+     "grown-foot-left": {
+      "deg": 14
+     },
+     "grown-foot-right": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant ground owl, as wide as a cliff, on two colossal feet. It's far too big to hide, so it has opened its wings and laughs. The wings hang down to the floor like canyon walls. Heavy and slow.",
+   "box": [
+    500,
+    -150,
+    860,
+    640
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant, fixed at the feet. dy<0 jumps heavily. sy squashes and stretches.",
+     "at": [
+      930,
+      446
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg leans to the side.",
+     "at": [
+      930,
+      410
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 26
+     },
+     "ids": [
+      "last-wing-left-hold",
+      "last-body-hold",
+      "last-wing-right-hold",
+      "last-thighs-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The huge body with its thighs, for breathing and for shaking with laughter.",
+     "at": [
+      930,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.025
+      ]
+     },
+     "ids": [
+      "last-body",
+      "last-thighs"
+     ]
+    },
+    "last-head": {
+     "what": "The head. deg tips it, deg>0 throws it back to the right. dy>0 lowers it.",
+     "at": [
+      872,
+      250
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 34
+     }
+    },
+    "last-wing-left": {
+     "what": "The wing on the left. deg>0 opens it to the left and up.",
+     "at": [
+      838,
+      205
+     ],
+     "range": {
+      "deg": [
+       -3,
+       28
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": -1,
+      "sy": 0.88
+     }
+    },
+    "last-wing-right": {
+     "what": "The heavy wing on the right, a wall of feathers. deg<0 opens it to the right and up.",
+     "at": [
+      1000,
+      180
+     ],
+     "range": {
+      "deg": [
+       -22,
+       2
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": 0,
+      "sy": 0.88
+     }
+    },
+    "last-foot-left": {
+     "what": "The colossal foot on the left. deg taps it a little.",
+     "at": [
+      836,
+      385
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-right": {
+     "what": "The colossal foot on the right.",
+     "at": [
+      986,
+      385
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      868,
+      176
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The lower lids, which giggle. dy<0 squeezes the eyes, dy>0 opens them wide.",
+     "at": [
+      868,
+      176
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      868,
+      140
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "mouth-calm": {
+     "what": "a small, calm smile instead of the laugh, for sleeping, for needs-you and when it's stuck",
+     "show": [
+      "last-mouth-calm"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-calm"
+   ],
+   "raise": {
+    "last-wing-left": {
+     "deg": 112,
+     "dx": -26,
+     "dy": 0
+    },
+    "last-lids": {
+     "dy": 7
+    },
+    "last-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "mouth-calm stays OFF, so it laughs all the time. Its whole body shakes with a deep, slow laugh. The wings open a bit, boo, and sink down again. It looks at you: did that scare you?",
+    "working": "mouth-calm stays OFF. It fans with both wings in turn, slow and heavy, and nods along. Dust would fly.",
+    "needs-you": "The left wing goes up high beside its head and stays there. mouth-calm is on, and it looks at you with raised brows.",
+    "celebrating": "It throws its head back and laughs, both wings open, and it makes one heavy hop that shakes everything. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.7 s.",
+    "sleeping": "It has sunk down onto its feet, its wings around it like a tent, the chin on its chest. Very slow, deep breath.",
+    "stuck": "It lies flat on its back with its wings spread, feet up. mouth-calm is on and it never blinks. Its eyes stay OPEN and dazed, the pupils wander, the wings twitch, the feet hang in the air.",
+    "talking": "The mouth opens and shuts, and the left wing moves along."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-body": {
+      "sy": 0.5
+     },
+     "last-hip": {
+      "dy": -110
+     },
+     "last-head": {
+      "dy": 112,
+      "deg": 4
+     },
+     "last-wing-left": {
+      "deg": 92,
+      "dy": 152,
+      "dx": -10
+     },
+     "last-wing-right": {
+      "deg": -88,
+      "dy": 152,
+      "dx": 10
+     },
+     "last-lids": {
+      "dy": 14
+     },
+     "last-brows": {
+      "dy": -3
+     },
+     "last-foot-left": {
+      "deg": -9,
+      "dy": -128
+     },
+     "last-foot-right": {
+      "deg": 9,
+      "dy": -128
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,72 @@
+# What has to pass before anything is merged: the code, the server, and both parts at Cloudflare, without
+# publishing anything. It gets no secrets, so it's also safe for a pull request from a stranger.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only the newest one counts. What started it is part of the name: otherwise a push that has nothing to do would stop
+# the one that you started by hand.
+concurrency:
+  group: ${{ github.workflow }}-checks-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # While the project is private, its free minutes are few. So a push to main only starts it once it's public.
+    if: github.event_name != 'push' || github.ref_type == 'tag' || !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_TERM_COLOR: always
+      # Smaller, or the disk gets full.
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The quick ones first.
+      - name: Format
+        run: cargo fmt --all --check
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: The server and the website
+        working-directory: server
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm check
+
+      - name: Install what the window needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libfontconfig-dev libfreetype-dev
+
+      # Only main fills it, so that pull requests don't push each other out.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      # The same as `just check`.
+      - name: Clippy
+        run: |
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo clippy --locked -p clankemon --no-default-features -- -D warnings
+
+      # So that nobody finds out only when we make a version.
+      - name: The licenses of everything in the program
+        run: cargo run --quiet --locked -p clankemon-tools -- licenses --check
+
+      - name: Test
+        run: cargo test --locked --workspace

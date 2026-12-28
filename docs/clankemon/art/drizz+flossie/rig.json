@@ -1,0 +1,1168 @@
+{
+ "about": "Sweevilized, a boll weevil the size of a cat: a glossy copper beetle with a very long dark snout, heavy pink lids and candy floss that bursts out of its wing cases. It's snooty: slow, small, precise movements, the snout in the air, sidelong looks down on you. It's a bit afraid of water, because it would melt.",
+ "forms": {
+  "baby": {
+   "about": "Stands on four stubby feet. The shell is still closed, one tuft of floss sticks out. The snout is so heavy that its tip rests on the floor. It tries to lift it into the air, and it sinks again.",
+   "box": [
+    -50,
+    100,
+    400,
+    375
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with its long snout. deg>0 puts the snout even higher in the air: snooty. deg<0 lowers it.",
+     "at": [
+      150,
+      385
+     ],
+     "range": {
+      "deg": [
+       -5,
+       12
+      ],
+      "dy": [
+       -8,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "dy": 10
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dy>0 looks down on you.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      125,
+      340
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-lid-near": {
+     "what": "The heavy lids of both eyes. sy<1 opens the eyes wide (startled), sy>1 nearly shuts them (snooty, bored).",
+     "at": [
+      144,
+      318
+     ],
+     "range": {
+      "sy": [
+       0.3,
+       1.35
+      ]
+     }
+    },
+    "baby-lid-far": {
+     "at": [
+      95,
+      325
+     ],
+     "follows": {
+      "joint": "baby-lid-near",
+      "sy": 1
+     }
+    },
+    "baby-feeler-far": {
+     "what": "The left feeler on the snout, held like a little finger at tea. It sways.",
+     "at": [
+      50,
+      398
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-feeler-near": {
+     "what": "The right feeler on the snout. It sways.",
+     "at": [
+      66,
+      390
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-body-hold": {
+     "what": "The closed shell with the tuft of floss. dy>0 crouches.",
+     "at": [
+      200,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 13
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      200,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-tuft": {
+     "what": "The tuft of candy floss that sticks out of the shell. It sways, and stretches when it's glad.",
+     "at": [
+      226,
+      286
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "sy": [
+       0.75,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sy": 0.7
+     }
+    },
+    "baby-leg-front-near": {
+     "what": "The right front foot. It taps the ground. In needs-you it's held up.",
+     "at": [
+      158,
+      384
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-front-far": {
+     "what": "The left front foot.",
+     "at": [
+      104,
+      396
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-back-near": {
+     "what": "The right hind foot.",
+     "at": [
+      240,
+      400
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-back-far": {
+     "what": "The left hind foot.",
+     "at": [
+      226,
+      400
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-openhold",
+      "baby-eyes-closedhold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-front-near": {
+     "deg": -158,
+     "dx": 30,
+     "dy": -80
+    }
+   },
+   "ideas": {
+    "idle": "It lifts the snout to look snooty, and the snout slowly sinks again. A slow blink.",
+    "needs-you": "One front foot stays up beside its head, the lids a bit wider open. A little wave.",
+    "celebrating": "eyes-glad and mouth-open are on. It hops, and the tuft puffs up.",
+    "sleeping": "Crouched, snout on the floor, the tuft hangs. Slow breath.",
+    "stuck": "Its eyes stay OPEN and dazed, the lids wide open (lid sy 0.3).",
+    "talking": "The snout bobs up a little with each word."
+   },
+   "fallen": {
+    "turn": -168,
+    "pose": {
+     "baby-head": {
+      "deg": 20
+     },
+     "baby-body-hold": {
+      "deg": 3
+     },
+     "baby-tuft": {
+      "deg": 12,
+      "sy": 0.6
+     },
+     "baby-lid-near": {
+      "sy": 0.3
+     },
+     "baby-leg-front-near": {
+      "deg": -22
+     },
+     "baby-leg-back-near": {
+      "deg": 24
+     },
+     "baby-leg-front-far": {
+      "deg": 14
+     },
+     "baby-pupils": {
+      "dy": -3
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two short legs, looks to the left with the snout high up, both hands hang limply before its chest. The wing cases are open behind it like a tailcoat, with a train of floss.",
+   "box": [
+    262,
+    -125,
+    528,
+    600
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      545,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with its long snout. deg>0 puts the snout even higher in the air: snooty. deg<0 lowers it.",
+     "at": [
+      532,
+      196
+     ],
+     "range": {
+      "deg": [
+       -16,
+       9
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -42,
+      "dy": 12,
+      "dx": 6
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dy>0 looks down on you.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      490,
+      154
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-lid-near": {
+     "what": "The heavy lids of both eyes. sy<1 opens the eyes wide (startled), sy>1 nearly shuts them (snooty, bored).",
+     "at": [
+      508,
+      130
+     ],
+     "range": {
+      "sy": [
+       0.3,
+       1.35
+      ]
+     }
+    },
+    "grown-lid-far": {
+     "at": [
+      464,
+      129
+     ],
+     "follows": {
+      "joint": "grown-lid-near",
+      "sy": 1
+     }
+    },
+    "grown-feeler-far": {
+     "what": "The left feeler on the snout, held like a little finger at tea. It sways.",
+     "at": [
+      394,
+      124
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-feeler-near": {
+     "what": "The right feeler on the snout. It sways.",
+     "at": [
+      416,
+      142
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "grown-back-hold",
+      "grown-armfar-hold",
+      "grown-body-hold",
+      "grown-shell-hold",
+      "grown-stole-hold",
+      "grown-arm-hold",
+      "grown-puff-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      540,
+      390
+     ],
+     "range": {
+      "dy": [
+       -3,
+       20
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      540,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-floss": {
+     "what": "The train of candy floss behind it. It sways and puffs up when it's glad.",
+     "at": [
+      620,
+      240
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.84
+     }
+    },
+    "grown-shell-near": {
+     "what": "The right wing case. deg<0 opens it, deg>0 shuts it over the floss, as if it had felt a drop of rain.",
+     "at": [
+      572,
+      236
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     },
+     "sleep": {
+      "sy": 0.86
+     }
+    },
+    "grown-shell-far": {
+     "what": "The left wing case, behind the floss. deg<0 opens it.",
+     "at": [
+      640,
+      215
+     ],
+     "range": {
+      "deg": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "sy": 0.84
+     }
+    },
+    "grown-stole": {
+     "what": "The collar of floss under its chin. It ruffles.",
+     "at": [
+      520,
+      240
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.96,
+       1.08
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm from the shoulder, held with a limp wrist. deg<0 reaches forward and down, deg>0 pulls it back.",
+     "at": [
+      540,
+      268
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The right forearm. deg>0 lifts it, deg<0 lets it sink.",
+     "at": [
+      526,
+      312
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-hand-near": {
+     "what": "The limp right hand. It flaps you away.",
+     "at": [
+      484,
+      318
+     ],
+     "range": {
+      "deg": [
+       -20,
+       34
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm.",
+     "at": [
+      486,
+      258
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The limp left hand.",
+     "at": [
+      456,
+      296
+     ],
+     "range": {
+      "deg": [
+       -16,
+       26
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg.",
+     "at": [
+      508,
+      366
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg. It taps when it has to wait.",
+     "at": [
+      560,
+      366
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-openhold",
+      "grown-eyes-closedhold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": 168,
+     "dx": 50,
+     "dy": -44
+    },
+    "grown-forearm-near": {
+     "deg": -50
+    },
+    "grown-hand-near": {
+     "deg": 52
+    }
+   },
+   "ideas": {
+    "idle": "It lifts the snout, looks down at you, and looks away again. The feelers sway like little fingers.",
+    "working": "A limp hand flicks small things away, one after the other, with a nod. The floss sways.",
+    "needs-you": "The right arm stays high up beside its head. It looks at you, lids wider open, a small wave.",
+    "celebrating": "eyes-glad and mouth-open are on. eyes-glad stays on during the whole jump, from the first moment to the landing. It jumps, the wing cases open and the floss puffs up.",
+    "sleeping": "Squats down in its floss, the snout sinks. Slow breath.",
+    "stuck": "Its eyes stay OPEN and dazed, the lids wide open (lid sy 0.3).",
+    "talking": "Short nods with the snout, and a hand that flicks."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "grown-head": {
+      "deg": -40
+     },
+     "grown-feeler-near": {
+      "deg": 16
+     },
+     "grown-hip": {
+      "deg": 5
+     },
+     "grown-shell-far": {
+      "deg": -6
+     },
+     "grown-arm-near": {
+      "deg": 50
+     },
+     "grown-forearm-near": {
+      "deg": 18
+     },
+     "grown-arm-far": {
+      "deg": 14
+     },
+     "grown-lid-near": {
+      "sy": 0.3
+     },
+     "grown-leg-near": {
+      "deg": -14
+     },
+     "grown-leg-far": {
+      "deg": 14
+     },
+     "grown-pupils": {
+      "dy": -3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Sits, huge and heavy, on two thick front legs. Its shell has burst into three curved lobes, and a mountain of floss stands in it. The snout is a great hook. It looks down on you.",
+   "box": [
+    576,
+    -70,
+    640,
+    545
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with its long snout. deg>0 puts the snout even higher in the air: snooty. deg<0 lowers it.",
+     "at": [
+      870,
+      205
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 12
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dy>0 looks down on you.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      815,
+      154
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-lid-near": {
+     "what": "The heavy lids of both eyes. sy<1 opens the eyes wide (startled), sy>1 nearly shuts them (snooty, bored).",
+     "at": [
+      838,
+      128
+     ],
+     "range": {
+      "sy": [
+       0.3,
+       1.35
+      ]
+     }
+    },
+    "last-lid-far": {
+     "at": [
+      788,
+      126
+     ],
+     "follows": {
+      "joint": "last-lid-near",
+      "sy": 1
+     }
+    },
+    "last-feeler-far": {
+     "what": "The left feeler on the snout, held like a little finger at tea. It sways.",
+     "at": [
+      712,
+      130
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-feeler-near": {
+     "what": "The right feeler on the snout. It sways.",
+     "at": [
+      744,
+      136
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-hip": {
+     "what": "Head and shoulders. dy>0 sinks down on its front legs.",
+     "ids": [
+      "last-stole-hold",
+      "last-puff-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      880,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       18
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 56
+     }
+    },
+    "last-body-hold": {
+     "at": [
+      860,
+      440
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.005
+      }
+     }
+    },
+    "last-leg-far-hold": {
+     "at": [
+      768,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0054
+      }
+     }
+    },
+    "last-leg-near-hold": {
+     "at": [
+      895,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     }
+    },
+    "last-foot-far": {
+     "at": [
+      768,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0068
+      }
+     }
+    },
+    "last-foot-near-keep": {
+     "at": [
+      895,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0068
+      }
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the chest.",
+     "at": [
+      860,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-floss": {
+     "what": "The mountain of candy floss that bursts out of its shell. It breathes and wobbles, and puffs up when it's glad.",
+     "at": [
+      985,
+      390
+     ],
+     "range": {
+      "deg": [
+       -2.5,
+       2.5
+      ],
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.02
+     }
+    },
+    "last-stole": {
+     "what": "The left half of the collar of floss. It ruffles.",
+     "at": [
+      800,
+      270
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.96,
+       1.07
+      ]
+     }
+    },
+    "last-wig": {
+     "what": "The lock of floss on its forehead. It bounces.",
+     "at": [
+      905,
+      120
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-leg-near": {
+     "what": "The right front leg. In needs-you it's held up high.",
+     "at": [
+      895,
+      290
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The right front foot. It taps and waves.",
+     "at": [
+      895,
+      408
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The left front leg.",
+     "at": [
+      776,
+      290
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-openhold",
+      "last-eyes-closedhold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-near": {
+     "deg": -164,
+     "dx": 66,
+     "dy": -52
+    },
+    "last-foot-near": {
+     "deg": 14
+    }
+   },
+   "ideas": {
+    "idle": "Breathes slowly. The snout goes up a little, the lids sink, it looks away.",
+    "working": "It inspects something at its feet over its snout, nods once, looks at the next one. The floss wobbles.",
+    "needs-you": "The right front leg stays high up beside its head. The foot waves a little.",
+    "celebrating": "eyes-glad and mouth-open are on. The floss puffs up, and it bounces heavily.",
+    "sleeping": "Sinks down on its chest, the snout to the floor. The floss breathes slowly.",
+    "stuck": "Its eyes stay OPEN and dazed, the lids wide open (lid sy 0.3).",
+    "talking": "The head bobs slowly, the lock on its forehead bounces."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "last-wig": {
+      "deg": 5
+     },
+     "last-floss": {
+      "sy": 0.7,
+      "sx": 1.06
+     },
+     "last-head": {
+      "dy": 58,
+      "deg": -14
+     },
+     "last-lid-near": {
+      "sy": 0.3
+     },
+     "last-leg-near": {
+      "deg": -16
+     },
+     "last-leg-far": {
+      "deg": 14
+     },
+     "last-foot-near": {
+      "deg": 14
+     },
+     "last-pupils": {
+      "dy": -3
+     }
+    }
+   }
+  }
+ }
+}

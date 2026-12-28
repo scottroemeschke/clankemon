@@ -1,0 +1,1471 @@
+{
+ "about": "A bookworm: a pink caterpillar whose segments are thick old leather books, with their spines toward you and their pages at the back. Its feelers are ribbon bookmarks, and its markings look like round glasses. Always engrossed in a story.",
+ "forms": {
+  "baby": {
+   "about": "A big round head with glasses and two short ribbons for feelers, and behind it one single fat red book as a body, on stubby feet. It looks down a bit to the left, as if it reads the floor.",
+   "box": [
+    -50,
+    165,
+    390,
+    315
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: the book and the head. dy>0 crouches, and the feet shorten by themselves. deg<0 leans forward (left).",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      165,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       7
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the book, which is its body.",
+     "at": [
+      208,
+      428
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-ribbon": {
+     "what": "The pink ribbon bookmark that hangs out of its book, like a tail. deg>0 flips down, deg<0 up.",
+     "at": [
+      226,
+      298
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-head": {
+     "what": "The head. deg<0 bends it down to the left, deg>0 lifts it. dy>0 nods.",
+     "at": [
+      165,
+      410
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "dy": [
+       -8,
+       5
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 5
+     }
+    },
+    "baby-feeler-far": {
+     "what": "The left feeler, a short ribbon. deg<0 lets it hang to the left, deg>0 pricks it up.",
+     "at": [
+      92,
+      310
+     ],
+     "range": {
+      "deg": [
+       -18,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-feeler-near": {
+     "what": "The right feeler, a short ribbon. deg>0 lets it hang to the right, deg<0 pricks it up.",
+     "at": [
+      146,
+      306
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "baby-arm-up": {
+     "what": "A front leg that's hidden behind the head. Only for holding it up: the hand waves a little.",
+     "at": [
+      120,
+      412
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-hand": {
+     "what": "The front foot at the left. dy<0 lifts it to tap.",
+     "at": [
+      74,
+      420
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-leg-mid": {
+     "what": "The front foot at the right.",
+     "at": [
+      180,
+      420
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-back": {
+     "what": "The hind foot.",
+     "at": [
+      224,
+      420
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-back-far": {
+     "what": "The far hind foot.",
+     "at": [
+      254,
+      420
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dy>0 down. For reading, they go slowly along a line and jump back.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      112,
+      362
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      112,
+      362
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "baby-hand-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.03
+      }
+     },
+     "at": [
+      74,
+      445
+     ]
+    },
+    "baby-leg-mid-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.03
+      }
+     },
+     "at": [
+      180,
+      445
+     ]
+    },
+    "baby-leg-back-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.03
+      }
+     },
+     "at": [
+      224,
+      445
+     ]
+    },
+    "baby-leg-back-far-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.03
+      }
+     },
+     "at": [
+      254,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-keep",
+      "baby-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails, always 0 when stuck",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-up": {
+     "dx": -44,
+     "dy": -24,
+     "deg": -30
+    },
+    "baby-hand": {
+     "sx": 0.01,
+     "sy": 0.01
+    }
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "baby-feeler-far": {
+      "deg": -60
+     },
+     "baby-feeler-near": {
+      "deg": 60
+     },
+     "baby-ribbon": {
+      "deg": 20
+     },
+     "baby-head": {
+      "deg": 4,
+      "dx": -6,
+      "dy": -12
+     },
+     "baby-hand": {
+      "dy": -10
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It's in the middle of a book in its thoughts: slow breathing, the pupils go along a line to the right and jump back to the left, and once a feeler twitches.",
+    "needs-you": "The hidden front leg is up high next to its head and stays there the whole time, like a child in school. The hand waves a little. It looks at the human, mouth closed.",
+    "celebrating": "eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s. It crouches, jumps with book and all, the ribbon and the feelers fly up and flop back.",
+    "sleeping": "It fell asleep over its book: chin on the floor, slow deep breaths, the feelers hang and twitch, the ribbon goes up and down.",
+    "stuck": "It has fallen over and lies on its back. Its eyes stay OPEN and dazed, mouth closed. eyes-closed is always 0, except for one very short blink. The feet kick in the air a little, the ribbons tremble.",
+    "talking": "It tells what it has read: small nods, the feelers bob, the head tilts once."
+   }
+  },
+  "grown": {
+   "about": "A caterpillar of five old books in a row, spines toward you. The last three stand upright, the two in front rear up, and the head sits on top. Slow, soft and engrossed. It has a moustache, glasses and two long ribbons for feelers.",
+   "box": [
+    135,
+    10,
+    650,
+    470
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "All books and the head. dy>0 crouches, and the feet shorten by themselves.",
+     "ids": [
+      "grown-body-hold",
+      "grown-front-hold"
+     ],
+     "at": [
+      560,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the three standing books.",
+     "at": [
+      600,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.025
+      ],
+      "sy": [
+       0.97,
+       1.035
+      ]
+     }
+    },
+    "grown-end": {
+     "what": "The last, small book, where a caterpillar has its behind. deg>0 leans it away (right), deg<0 pushes it against the others.",
+     "at": [
+      668,
+      428
+     ],
+     "range": {
+      "deg": [
+       -5,
+       10
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-ribbon": {
+     "what": "The ribbon bookmark that hangs out of the last book like a tail. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      692,
+      346
+     ],
+     "range": {
+      "deg": [
+       -26,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-front": {
+     "what": "The two front books and the head: it rears up. deg<0 lowers all of it forward (left), deg>0 rears up higher.",
+     "at": [
+      478,
+      420
+     ],
+     "range": {
+      "deg": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "grown-chest": {
+     "what": "The front book, two arms and the head. deg<0 bends forward (left), deg>0 back.",
+     "at": [
+      452,
+      330
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-ribbon-front": {
+     "what": "A ribbon bookmark that hangs out of the front book. It swings.",
+     "at": [
+      512,
+      282
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg<0 bends down to the left, deg>0 lifts it. dy>0 nods.",
+     "at": [
+      444,
+      268
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -8,
+       5
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 58,
+      "dx": -90,
+      "dy": 14
+     }
+    },
+    "grown-feeler-far": {
+     "what": "The left feeler, a long ribbon. deg<0 lets it hang to the left, deg>0 pricks it up.",
+     "at": [
+      397,
+      164
+     ],
+     "range": {
+      "deg": [
+       -16,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-feeler-near": {
+     "what": "The right feeler, a long ribbon. deg>0 lets it hang to the right, deg<0 pricks it up.",
+     "at": [
+      446,
+      160
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-arm-up": {
+     "what": "An arm that's hidden behind the head. Only for holding it up: the hand waves a little.",
+     "at": [
+      428,
+      268
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The upper far arm. deg>0 lifts it.",
+     "at": [
+      404,
+      294
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 55
+     }
+    },
+    "grown-arm-near": {
+     "what": "The upper near arm. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      404,
+      320
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "grown-arm-low": {
+     "what": "The lower arm. deg>0 lifts it.",
+     "at": [
+      430,
+      378
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 45
+     }
+    },
+    "grown-leg-end": {
+     "what": "A foot (end).",
+     "at": [
+      662,
+      425
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-back": {
+     "what": "A foot (back).",
+     "at": [
+      594,
+      425
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-front": {
+     "what": "A foot (front).",
+     "at": [
+      462,
+      425
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-end-far": {
+     "what": "A foot (end-far).",
+     "at": [
+      690,
+      425
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-back-far": {
+     "what": "A foot (back-far).",
+     "at": [
+      628,
+      425
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-front-far": {
+     "what": "A foot (front-far).",
+     "at": [
+      494,
+      425
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dy>0 down. For reading, they go slowly along a line and jump back.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      415,
+      208
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      415,
+      208
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "grown-leg-end-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.026
+      }
+     },
+     "at": [
+      662,
+      445
+     ]
+    },
+    "grown-leg-back-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.026
+      }
+     },
+     "at": [
+      594,
+      445
+     ]
+    },
+    "grown-leg-front-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.026
+      }
+     },
+     "at": [
+      462,
+      445
+     ]
+    },
+    "grown-leg-end-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.026
+      }
+     },
+     "at": [
+      690,
+      445
+     ]
+    },
+    "grown-leg-back-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.026
+      }
+     },
+     "at": [
+      628,
+      445
+     ]
+    },
+    "grown-leg-front-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.026
+      }
+     },
+     "at": [
+      494,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-keep",
+      "grown-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails, always 0 when stuck",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-up": {
+     "dx": -50,
+     "dy": -12,
+     "deg": -32
+    },
+    "grown-arm-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    }
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-front": {
+      "deg": -30
+     },
+     "grown-chest": {
+      "deg": -34
+     },
+     "grown-head": {
+      "deg": 58,
+      "dx": -88,
+      "dy": 12
+     },
+     "grown-feeler-far": {
+      "deg": -50
+     },
+     "grown-feeler-near": {
+      "deg": 50
+     },
+     "grown-lids": {
+      "dy": -7
+     }
+    }
+   },
+   "ideas": {
+    "idle": "Engrossed: it breathes slowly, the pupils go along a line to the right and jump back to the left, twice, and one feeler dips.",
+    "working": "It reads fast: the pupils race along line after line, the head follows each line a little and jumps back, the arms knead as if they turned pages, the last book taps along, the feelers bob. The feet stay.",
+    "needs-you": "The hidden arm is up high next to its head and stays there the whole time. The hand waves a little. It looks at the human over its glasses, calm, mouth closed.",
+    "celebrating": "eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s. That was a good ending! It crouches, throws itself up, front rears back, all arms fly up, the ribbons whip, and the books land one after the other.",
+    "sleeping": "It has laid down flat, chin on the floor, all books in a row. A slow deep wave of breath goes through the books, the feelers and ribbons twitch.",
+    "stuck": "It has fallen over and lies on its back. Its eyes stay OPEN and dazed, mouth closed. eyes-closed is always 0, except for one very short blink. All its feet stick up and kick a little, one after the other, the ribbons tremble. Joints stay at their fallen values, no keys for grown-front, grown-chest.",
+    "talking": "It recites with feeling: nods, tilts, and the near arm goes along."
+   }
+  },
+  "last": {
+   "about": "A huge old bookworm that has stacked itself: a row of eight standing books curls around the front, and behind it rises a leaning tower of six lying tomes. On top, the head with moustache, brows and glasses looks down at you. Heavy and slow, and the tower always sways a bit.",
+   "box": [
+    545,
+    -90,
+    670,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-tower-hold": {
+     "what": "The whole tower with the head, behind the row. dy>0 sinks down behind it, deg leans it: deg<0 to the left.",
+     "at": [
+      985,
+      440
+     ],
+     "range": {
+      "dy": [
+       -6,
+       16
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "last-tower": {
+     "what": "Breathing: the tower.",
+     "at": [
+      985,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-middle": {
+     "what": "Everything from the third tome up. It sways: deg<0 to the left, dx slides it.",
+     "at": [
+      975,
+      310
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -1
+     }
+    },
+    "last-upper": {
+     "what": "The two upper tomes with the hands and the head. deg<0 leans it further to the left, dx slides it.",
+     "at": [
+      950,
+      210
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-head": {
+     "what": "The head. deg<0 bends down to the left, over the edge, deg>0 lifts it. dy>0 nods.",
+     "at": [
+      860,
+      150
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dy": [
+       -8,
+       6
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 26,
+      "dx": -16
+     }
+    },
+    "last-feeler-far": {
+     "what": "The left feeler, a long ribbon that hangs down. deg>0 lifts it up, deg<0 lowers it.",
+     "at": [
+      803,
+      50
+     ],
+     "range": {
+      "deg": [
+       -10,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-feeler-near": {
+     "what": "The right feeler, a long ribbon that hangs down. deg<0 lifts it up, deg>0 lowers it.",
+     "at": [
+      852,
+      46
+     ],
+     "range": {
+      "deg": [
+       -28,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-brow-far": {
+     "what": "The left bushy brow. dy<0 lifts it.",
+     "at": [
+      790,
+      64
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-brow-near": {
+     "what": "The right bushy brow. dy<0 lifts it.",
+     "at": [
+      842,
+      62
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-arm-up": {
+     "what": "An arm that's hidden behind the head. Only for holding it up: the hand waves a little.",
+     "at": [
+      836,
+      160
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The upper far hand at the edge of the tower. deg>0 lifts it.",
+     "at": [
+      812,
+      184
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "The upper near hand at the edge of the tower. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      838,
+      208
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     }
+    },
+    "last-leg-mid": {
+     "what": "The lower near arm. deg>0 lifts it.",
+     "at": [
+      850,
+      292
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     }
+    },
+    "last-leg-mid-far": {
+     "what": "The lower far arm. deg>0 lifts it.",
+     "at": [
+      838,
+      270
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     }
+    },
+    "last-ribbon-top": {
+     "what": "The upper ribbon bookmark. It swings.",
+     "at": [
+      1000,
+      134
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "last-ribbon-low": {
+     "what": "The lower ribbon bookmark. It swings.",
+     "at": [
+      1112,
+      268
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-row": {
+     "what": "Breathing: the row of standing books in front.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "last-books-right": {
+     "what": "The two books at the right. dy<0 hops.",
+     "at": [
+      1110,
+      440
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-books-middle": {
+     "what": "The two books in the middle. dy<0 hops.",
+     "at": [
+      995,
+      440
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-books-left": {
+     "what": "The next two books to the left. dy<0 hops.",
+     "at": [
+      875,
+      440
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-books-end": {
+     "what": "The two smallest books, the tip of the caterpillar. deg<0 lifts the tip, dy<0 hops.",
+     "at": [
+      820,
+      440
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -3,
+       7
+      ]
+     }
+    },
+    "last-ribbon-tail": {
+     "what": "The ribbon at the very end. deg>0 lifts it.",
+     "at": [
+      752,
+      396
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dy>0 down. For reading, they go slowly along a line and jump back.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      815,
+      88
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      815,
+      88
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-keep",
+      "last-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails, always 0 when stuck",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-up": {
+     "dx": -58,
+     "dy": -14,
+     "deg": -30
+    },
+    "last-hand-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "last-feeler-far": {
+     "deg": 34
+    }
+   },
+   "fallen": {
+    "turn": 0,
+    "pose": {
+     "last-all": {
+      "dx": -130
+     },
+     "last-middle": {
+      "deg": 50,
+      "dx": 40,
+      "dy": 10
+     },
+     "last-upper": {
+      "deg": 45,
+      "dx": 36,
+      "dy": 12
+     },
+     "last-head": {
+      "deg": -30,
+      "dx": 176,
+      "dy": -48
+     },
+     "last-ribbon-top": {
+      "deg": -80
+     },
+     "last-ribbon-low": {
+      "deg": -100
+     },
+     "last-lids": {
+      "dy": -7
+     }
+    }
+   },
+   "ideas": {
+    "idle": "The tower sways very slowly, each part a bit later than the one below. It looks down over its glasses. The pupils go along a line and jump back, a ribbon swings. One slow blink.",
+    "working": "It reads and digests: the pupils go fast along line after line, the head follows, and a wave runs through the standing books, one group after the other hops up a little like piano keys. The hands knead the edge.",
+    "needs-you": "The hidden arm is up high next to its head and stays there the whole time. The hand waves a little. It looks down at the human over its glasses, brows up, mouth closed.",
+    "celebrating": "eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s. The tower crouches, then everything hops: the tomes fly apart a little and stack up again from below, and it wobbles afterwards, but it doesn't fall. Brows up.",
+    "sleeping": "It fell asleep on its own tower: the head hangs over the edge, slow deep breaths go up through the tomes, the ribbons sway, the feelers twitch.",
+    "stuck": "The tower has toppled over to the left, and the head lies on the floor. Its eyes stay OPEN and dazed, mouth closed. eyes-closed is always 0, except for one very short blink. The arms twitch, the ribbons and feelers tremble. No keys for last-middle and last-upper.",
+    "talking": "Like a professor from up there: slow nods, brows go up, the near hand explains, the tower sways along."
+   }
+  }
+ }
+}

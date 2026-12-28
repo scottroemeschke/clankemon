@@ -1,0 +1,42 @@
+# One call flies off spinning until it's nearly gone, a small voice wonders what it wanted, and the same call comes back and bumps into it
+length = 0.85
+
+[[voice]]
+wave = "pulse"
+duty = [[0, 0.25], [0.3, 0.5], [0.7, 0.25]]
+pitch = [[0, 420], [0.35, 270], [0.5, 260], [0.65, 270], [0.93, 420], [1, 340]]
+vol = [[0, 0.6], [0.05, 1], [0.35, 0.15], [0.42, 0], [0.58, 0], [0.65, 0.15], [0.93, 1], [1, 0]]
+trem = [12, 0.7]
+
+[[voice]]
+wave = "sine"
+line = "-*6 F5*2 B5*2 -*6"
+vol = [[0, 0], [0.3, 1], [1, 0.2]]
+bend = [[0, 0], [1, 1]]
+gain = 0.35
+
+[[voice]]
+wave = "noise"
+pitch = 5000
+filter = "band"
+cut = [[0, 1400], [0.5, 350], [0.93, 1500], [1, 600]]
+q = 2
+trem = [12, 0.9]
+vol = [[0, 0.7], [0.4, 0.3], [0.6, 0.3], [0.93, 1], [1, 0]]
+gain = 0.4
+
+[[voice]]
+wave = "tri"
+line = "D3*5 -*6 A2*5"
+vol = [[0, 0.8], [1, 0.2]]
+gain = 0.45
+
+[[voice]]
+wave = "noise"
+at = [0.92, 0.98]
+pitch = 1500
+filter = "band"
+cut = 700
+q = 3
+vol = [[0, 1], [1, 0]]
+gain = 0.8

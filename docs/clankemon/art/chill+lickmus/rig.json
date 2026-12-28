@@ -1,0 +1,1180 @@
+{
+ "about": "A slow loris that freezes whenever it's asked something. Cream fur with navy eye patches, hands and feet of frosted ice, and flat paper tongues: one pink, one blue. Everything it does is slow and stiff, with sudden stops, except for its eyes and tongues.",
+ "forms": {
+  "baby": {
+   "about": "A ball of cream down that lies low on all fours, facing you, with its fingers spread stiffly on the ground, frost on every fingertip. The head is huge. One wide, flat pink paper tongue hangs out onto the floor. It looks up, frozen.",
+   "box": [
+    -30,
+    130,
+    410,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps.",
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      190,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The head with the tongue. deg tilts it, dy>0 lowers it.",
+     "at": [
+      150,
+      392
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -12,
+       6
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 32,
+      "deg": -6
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear.",
+     "at": [
+      84,
+      302
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear.",
+     "at": [
+      222,
+      300
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx>0 looks to the right.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      149,
+      328
+     ],
+     "range": {
+      "dx": [
+       -2,
+       9
+      ],
+      "dy": [
+       -2,
+       8
+      ]
+     }
+    },
+    "baby-tongue": {
+     "what": "The paper tongue. sy<1 rolls it in, sy>1 sticks it out.",
+     "at": [
+      150,
+      378
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "sy": [
+       0.55,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.42
+     }
+    },
+    "baby-tongue-tip": {
+     "what": "The folded end of the tongue, inside the tongue. deg>0 flips it up.",
+     "at": [
+      142,
+      420
+     ],
+     "range": {
+      "deg": [
+       -4,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm. dy<0 lifts it off the ground.",
+     "at": [
+      122,
+      376
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {
+      "dx": 8
+     }
+    },
+    "baby-hand-far": {
+     "what": "The left hand with spread fingers.",
+     "at": [
+      72,
+      410
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm. dy<0 lifts it off the ground.",
+     "at": [
+      192,
+      376
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {
+      "dx": -4
+     }
+    },
+    "baby-hand-near": {
+     "what": "The right hand with spread fingers.",
+     "at": [
+      228,
+      412
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The hind foot. It stays.",
+     "at": [
+      276,
+      400
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -154,
+     "dx": 58,
+     "dy": -34,
+     "sy": 1.75
+    },
+    "baby-hand-near": {
+     "sy": 0.8
+    },
+    "baby-tongue": {
+     "sy": 0.5
+    }
+   },
+   "ideas": {
+    "idle": "It lies there frozen and breathes quickly. The eyes dart to the right and back, the end of the tongue flips up once, an ear twitches.",
+    "needs-you": "One small hand is up beside its head, fingers spread, and trembles. The tongue is rolled in.",
+    "celebrating": "It ducks and hops up with all fingers spread. mouth-open and eyes-glad are both on without a break from 0.1 s to 1.3 s. The tongue flaps.",
+    "sleeping": "The chin lies on the floor between its hands. The body swells and sinks, the end of the tongue twitches with every breath.",
+    "stuck": "It lies on its back with its hands in the air, fingers spread. Its eyes stay OPEN and dazed, eyes-closed is always 0. One hand trembles."
+   }
+  },
+  "grown": {
+   "about": "It crouches facing you on two wide-set feet of ice, with both hands of ice held up beside its head: wait! Two flat paper tongues hang out of its mouth, the pink one folded to the left, the blue one to the right. Its eyes slide to the right, away from the question.",
+   "box": [
+    290,
+    -60,
+    480,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      442
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Chest, arms and head. dy>0 crouches lower. deg leans to one side.",
+     "ids": [
+      "grown-head-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold"
+     ],
+     "at": [
+      530,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       24
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 62
+     }
+    },
+    "grown-body-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0046
+      },
+      "deg": 1
+     },
+     "at": [
+      530,
+      430
+     ],
+     "sleep": {
+      "sy": 0.7,
+      "sx": 1.06
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      530,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the tongues. deg tilts it. dy>0 ducks.",
+     "at": [
+      518,
+      258
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 76,
+      "deg": -7
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear.",
+     "at": [
+      438,
+      165
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear.",
+     "at": [
+      604,
+      163
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks back at you and to the left, dx=0 looks away to the right.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      518,
+      188
+     ],
+     "range": {
+      "dx": [
+       -13,
+       1
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     }
+    },
+    "grown-tongue-pink": {
+     "what": "The pink tongue. sy<1 rolls it in, sy>1 sticks it out. deg>0 swings it left.",
+     "at": [
+      502,
+      238
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ],
+      "sy": [
+       0.4,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.44
+     }
+    },
+    "grown-tip-pink": {
+     "what": "The folded end of the pink tongue, inside the tongue. deg>0 flips it up, deg<0 lets it hang.",
+     "at": [
+      478,
+      321
+     ],
+     "range": {
+      "deg": [
+       -26,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-tongue-blue": {
+     "what": "The blue tongue. sy<1 rolls it in, sy>1 sticks it out. deg<0 swings it right.",
+     "at": [
+      534,
+      238
+     ],
+     "range": {
+      "deg": [
+       -14,
+       7
+      ],
+      "sy": [
+       0.4,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sy": 0.42
+     }
+    },
+    "grown-tip-blue": {
+     "what": "The folded end of the blue tongue, inside the tongue. deg<0 flips it up, deg>0 lets it hang.",
+     "at": [
+      559,
+      328
+     ],
+     "range": {
+      "deg": [
+       -22,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-arm-far": {
+     "what": "Its arm on the left, from the shoulder. deg>0 lifts the hand higher.",
+     "at": [
+      476,
+      300
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": -24
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The left forearm with the hand of ice.",
+     "at": [
+      416,
+      344
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 108,
+      "sy": 0.8
+     }
+    },
+    "grown-hand-far": {
+     "what": "The left hand, stiff. It trembles or waves.",
+     "at": [
+      388,
+      250
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-arm-near": {
+     "what": "Its arm on the right, from the shoulder. deg<0 lifts the hand higher.",
+     "at": [
+      590,
+      298
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dy": -24
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The right forearm with the hand of ice.",
+     "at": [
+      662,
+      340
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -92,
+      "sy": 0.7
+     }
+    },
+    "grown-hand-near": {
+     "what": "The right hand, stiff. It trembles or waves.",
+     "at": [
+      687,
+      232
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg with its foot of ice. It stays on the ground.",
+     "at": [
+      470,
+      385
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg with its foot of ice. It stays on the ground.",
+     "at": [
+      594,
+      385
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -26,
+     "dy": -34,
+     "dx": 6
+    },
+    "grown-forearm-near": {
+     "deg": 18,
+     "dy": -6,
+     "sy": 1.18
+    },
+    "grown-hand-near": {
+     "deg": 0
+    },
+    "grown-arm-far": {
+     "deg": -40,
+     "dx": -4,
+     "dy": -26
+    },
+    "grown-forearm-far": {
+     "deg": -78,
+     "sy": 0.7
+    },
+    "grown-hand-far": {
+     "deg": -6
+    },
+    "grown-tongue-pink": {
+     "sy": 0.5
+    },
+    "grown-tongue-blue": {
+     "sy": 0.5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, frozen in its pose. The eyes slide back to you and quickly away again. The tips of both tongues twitch in turn.",
+    "working": "It creeps through the answer in slow motion: it sinks a little, the arms take turns moving up and down, very slowly and stiffly, and the tongues swing in opposite directions, one word in each language.",
+    "needs-you": "One hand of ice has gone up very slowly and stays there, high, fingers spread. The tongues are rolled in. Only that hand trembles a little, and the eyes slide to you and away.",
+    "celebrating": "It thaws all at once: it sinks down and jumps with both arms up. mouth-open and eyes-glad are both on without a break from 0.1 s to 1.4 s. Both tongues whip up and out like streamers.",
+    "sleeping": "It has curled down into a ball over its feet, chin on the floor, tongues out in front. The body swells and sinks slowly, a tongue tip twitches.",
+    "stuck": "It has fallen over on its back, still in the same frozen pose, hands up. Its eyes stay OPEN and dazed, eyes-closed is always 0. One hand trembles, the tongues hang."
+   }
+  },
+  "last": {
+   "about": "It sits broad and heavy like a frozen oracle, leaning on two thick arms with huge hands of ice on the ground. Its body is one block of layered ice, blue on top and pink at the bottom. Both tongues come out of its mouth and are frozen into one big knot in front of its chest. Calm, heavy lids, and it looks away to the right.",
+   "box": [
+    660,
+    -140,
+    560,
+    610
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps, heavily. sy squashes.",
+     "at": [
+      950,
+      442
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Head and shoulders. dy>0 sinks between the arms. dx leans.",
+     "ids": [
+      "last-head-hold"
+     ],
+     "at": [
+      950,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "last-body-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0024
+      }
+     },
+     "at": [
+      960,
+      440
+     ],
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.02
+     }
+    },
+    "last-body": {
+     "what": "The block of ice, for breathing.",
+     "at": [
+      960,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the knot. deg tilts it, dy>0 nods.",
+     "at": [
+      886,
+      240
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 46,
+      "deg": -6
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear.",
+     "at": [
+      794,
+      156
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear.",
+     "at": [
+      980,
+      154
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks at you and to the left, dx=0 looks away to the right.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      886,
+      182
+     ],
+     "range": {
+      "dx": [
+       -15,
+       1
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Its heavy upper lids. dy<0 opens the eyes wide, dy>0 closes them more.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      886,
+      165
+     ],
+     "range": {
+      "dy": [
+       -20,
+       6
+      ]
+     }
+    },
+    "last-tongues": {
+     "what": "Both tongues with the knot. deg swings it like a pendulum, sy stretches it.",
+     "at": [
+      886,
+      238
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-loop-pink": {
+     "what": "The left loop of the knot, inside the tongues. deg>0 lifts it.",
+     "at": [
+      872,
+      340
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-loop-blue": {
+     "what": "The right loop of the knot, inside the tongues. deg<0 lifts it.",
+     "at": [
+      904,
+      342
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-tail-pink": {
+     "what": "The left end that hangs from the knot.",
+     "at": [
+      888,
+      350
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-tail-blue": {
+     "what": "The right end that hangs from the knot.",
+     "at": [
+      890,
+      350
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-arm-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0042
+      }
+     },
+     "at": [
+      792,
+      440
+     ],
+     "sleep": {
+      "sy": 0.88
+     }
+    },
+    "last-arm-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0042
+      }
+     },
+     "at": [
+      1018,
+      440
+     ],
+     "sleep": {
+      "sy": 0.88
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm, planted on the ground. dy<0 lifts it a bit.",
+     "at": [
+      806,
+      268
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The left hand of ice. deg<0 lifts the fingers on the right, for tapping.",
+     "at": [
+      770,
+      425
+     ],
+     "range": {
+      "deg": [
+       -9,
+       3
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm, planted on the ground. dy<0 lifts it a bit.",
+     "at": [
+      988,
+      268
+     ],
+     "range": {
+      "deg": [
+       -3,
+       2
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "The right hand of ice. deg>0 lifts the fingers on the left, for tapping.",
+     "at": [
+      1040,
+      425
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The hind foot of ice. It mostly stays.",
+     "at": [
+      1116,
+      390
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": -152,
+     "dx": 22,
+     "dy": 34,
+     "sy": 1.45
+    },
+    "last-hand-near": {
+     "sy": 0.8
+    },
+    "last-lids": {
+     "dy": -14
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly like something very heavy. The eyes slide to you and away again. The ends of the knot sway a little.",
+    "working": "It tries to say something, but its tongues are tied: the head pushes forward and nods, the loops of the knot lift and drop in turn, and the fingers of one hand tap on the ground.",
+    "needs-you": "One huge hand of ice is up high beside its head, fingers spread, and trembles very slightly. The lids are up, it looks at you. The knot hangs still.",
+    "celebrating": "It rocks down and does a short, heavy jump. mouth-open and eyes-glad are both on without a break from 0.1 s to 1.4 s. The loops of the knot flap like wings, the ends fly up, and it lands with a bounce.",
+    "sleeping": "The head has sunk down between the arms, on top of the knot. The body swells and sinks slowly, an ear twitches.",
+    "stuck": "It has fallen over on its side, stiff as a block. Its eyes stay OPEN and dazed, eyes-closed is always 0, last-lids are up. The hand in the air trembles, the knot hangs."
+   }
+  }
+ }
+}

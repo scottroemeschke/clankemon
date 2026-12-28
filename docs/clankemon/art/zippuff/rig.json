@@ -1,0 +1,916 @@
+{
+ "about": "A shy pufferfish whose skin is a puffer jacket: fat, quilted rolls in mustard and cream, with a rust orange collar and a zip down the belly. It's always cold, and snug about it: it pulls its chin into the collar and keeps the fins close. Everything on it is soft and full of air, so it squashes, swells and bobs.",
+ "forms": {
+  "baby": {
+   "about": "A thin little fish that lies on the floor in a flat jacket that's far too big. The wide collar is zipped up over its nose, and only two huge round eyes look out. Two empty sleeves lie on the floor on both sides. Light and quick, like cloth.",
+   "box": [
+    -40,
+    120,
+    420,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The flat jacket, for breathing.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "baby-upper": {
+     "what": "Collar and head together. dy>0 sinks down into the jacket, dy<0 stretches up. deg tips.",
+     "at": [
+      168,
+      380
+     ],
+     "range": {
+      "dy": [
+       -6,
+       14
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 18,
+      "deg": -4
+     }
+    },
+    "baby-head": {
+     "what": "The head inside of the collar. dy>0 hides in it, dy<0 comes out.",
+     "at": [
+      168,
+      340
+     ],
+     "range": {
+      "dy": [
+       -7,
+       20
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 15
+     }
+    },
+    "baby-collar": {
+     "what": "The front of the collar. It rubs along the nose and swells when it breathes into it.",
+     "at": [
+      168,
+      380
+     ],
+     "range": {
+      "sy": [
+       0.95,
+       1.06
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-sleeve-left": {
+     "what": "The left empty sleeve. deg>0 lifts it up.",
+     "at": [
+      118,
+      356
+     ],
+     "range": {
+      "deg": [
+       -4,
+       50
+      ]
+     }
+    },
+    "baby-sleeve-left-end": {
+     "what": "The end of the left sleeve, limp. It follows later.",
+     "at": [
+      76,
+      400
+     ],
+     "range": {
+      "deg": [
+       -24,
+       30
+      ]
+     }
+    },
+    "baby-sleeve-right": {
+     "what": "The right empty sleeve. deg<0 lifts it up.",
+     "at": [
+      220,
+      356
+     ],
+     "range": {
+      "deg": [
+       -50,
+       4
+      ]
+     }
+    },
+    "baby-sleeve-right-end": {
+     "what": "The end of the right sleeve, limp. It follows later.",
+     "at": [
+      262,
+      400
+     ],
+     "range": {
+      "deg": [
+       -30,
+       24
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail fin that looks out on the right. deg<0 lifts it.",
+     "at": [
+      212,
+      394
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      168,
+      290
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On from the jump until it has landed, only when celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails. The collar slides down from its mouth for it",
+     "show": [
+      "baby-collar-down"
+     ],
+     "hide": [
+      "baby-collar-up"
+     ]
+    }
+   },
+   "raise": {
+    "baby-sleeve-left": {
+     "deg": 104,
+     "dx": -24,
+     "dy": -16
+    },
+    "baby-sleeve-left-end": {
+     "deg": 24
+    },
+    "baby-upper": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes into its collar, so the collar swells a bit. The eyes look left, then right over the edge. Once it sinks deeper in, and comes up again.",
+    "needs-you": "One empty sleeve is up high next to its head, and the limp end waves.",
+    "celebrating": "It hops, both empty sleeves fly up and flap, the collar slides down once and stays down (mouth-open stays on without a break from 0.35 to 1.2 seconds), so you see it laugh, with eyes-glad on for just as long. Then it sinks back into the jacket.",
+    "sleeping": "The head has sunk into the collar so that only the closed eyes and the top show. The jacket rises and sinks.",
+    "talking": "The collar slides down each time it says something, and one sleeve waves around."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "baby-sleeve-left": {
+      "deg": 38
+     },
+     "baby-sleeve-left-end": {
+      "deg": 30
+     },
+     "baby-sleeve-right": {
+      "deg": 58
+     },
+     "baby-sleeve-right-end": {
+      "deg": 6
+     },
+     "baby-tail": {
+      "deg": -58
+     },
+     "baby-head": {
+      "dy": -7
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It's blown up into a round ball of fat rolls and swims in the air, seen from the front left. The head sits in a thick orange collar on the left, the tail is on the right, a small fin is on its back. Two short sleeves with thin fins stick out. It bobs like a balloon.",
+   "box": [
+    215,
+    -10,
+    590,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature. It floats: dy<0 rises, dy>0 sinks. deg rocks it. sx and sy squash and swell.",
+     "at": [
+      510,
+      405
+     ],
+     "range": {
+      "dy": [
+       -42,
+       10
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     },
+     "sleep": {
+      "dy": 38,
+      "sx": 1.03,
+      "sy": 0.93
+     }
+    },
+    "grown-body": {
+     "what": "The rolls of the jacket, for breathing: it puffs up.",
+     "at": [
+      500,
+      270
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.045
+      ],
+      "sy": [
+       0.98,
+       1.045
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head in its collar. dy>0 pulls the chin in, dy<0 looks out. deg tips it.",
+     "at": [
+      418,
+      280
+     ],
+     "range": {
+      "dy": [
+       -5,
+       13
+      ],
+      "dx": [
+       -5,
+       6
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 13,
+      "deg": -6
+     }
+    },
+    "grown-zip-pull": {
+     "what": "The pull of the zip, hangs at the collar and swings.",
+     "at": [
+      404,
+      308
+     ],
+     "range": {
+      "deg": [
+       -28,
+       28
+      ]
+     }
+    },
+    "grown-fin-near": {
+     "what": "The short sleeve on the right with its fin. deg<0 lifts it up, deg>0 lets it hang.",
+     "at": [
+      574,
+      250
+     ],
+     "range": {
+      "deg": [
+       -45,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-fin-near-tip": {
+     "what": "The thin fin at the end of the right sleeve. It flutters.",
+     "at": [
+      633,
+      279
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-fin-far": {
+     "what": "The short sleeve on the left with its fin. deg>0 lifts it up, deg<0 lets it hang.",
+     "at": [
+      384,
+      308
+     ],
+     "range": {
+      "deg": [
+       -20,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-fin-far-tip": {
+     "what": "The thin fin at the end of the left sleeve. It flutters.",
+     "at": [
+      330,
+      332
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-tail": {
+     "what": "The end of the jacket with the tail fin. deg turns it up (deg<0) or down.",
+     "at": [
+      630,
+      232
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "grown-tailfin": {
+     "what": "The tail fin alone. It paddles, a bit later than the tail.",
+     "at": [
+      684,
+      219
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ],
+      "sx": [
+       0.8,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-backfin": {
+     "what": "The small fin on its back. It flutters.",
+     "at": [
+      590,
+      136
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      400,
+      238
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On from the jump until it has landed, only when celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-fin-far": {
+     "deg": 98,
+     "dx": -52,
+     "dy": -72,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "grown-fin-far-tip": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It bobs in the air, slowly, and the tail fin paddles a little. It pulls its chin into the collar, stays there, and comes out again.",
+    "working": "It swims on the spot: tail and tail fin paddle fast, both fins row in turn, the body rocks and the zip pull swings.",
+    "needs-you": "The left sleeve is up high next to its head, and the thin fin waves. It floats calmly.",
+    "celebrating": "It takes a breath, puffs up, shoots up with both fins out, laughs with eyes-glad, and sinks down like a balloon.",
+    "sleeping": "It has sunk to the floor and lies there like a pillow. The rolls swell and sink, the chin is in the collar.",
+    "talking": "The head nods, one fin explains, the zip pull swings."
+   },
+   "fallen": {
+    "turn": 171,
+    "pose": {
+     "grown-backfin": {
+      "deg": 70
+     },
+     "grown-head": {
+      "deg": 8,
+      "dy": -5
+     },
+     "grown-fin-near": {
+      "deg": -30
+     },
+     "grown-fin-near-tip": {
+      "deg": -20
+     },
+     "grown-fin-far": {
+      "deg": 20
+     },
+     "grown-tail": {
+      "deg": 12
+     },
+     "grown-tailfin": {
+      "deg": -22
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A ball as big as a snowman that sits on the floor, sunk under its own fat rolls. At the upper left the small, content face looks out of a wide collar of rust orange fur. Two short sleeves with fins hang at the sides. The tail fin sticks out at the upper right, a fin is on its back. Very heavy to look at, but soft: it wobbles.",
+   "box": [
+    620,
+    -70,
+    650,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 is a heavy hop. sy squashes and stretches.",
+     "at": [
+      950,
+      442
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.94
+     }
+    },
+    "last-body": {
+     "what": "The mountain of rolls, for breathing and wobbling.",
+     "at": [
+      950,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.035
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The small head in the fur. dy>0 snuggles down, dy<0 looks out. deg tips it.",
+     "at": [
+      863,
+      170
+     ],
+     "range": {
+      "dy": [
+       -6,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": -7
+     }
+    },
+    "last-collar": {
+     "what": "The fur around its neck. It swells and wobbles later than the body.",
+     "ids": [
+      "last-collar",
+      "last-collar-back"
+     ],
+     "at": [
+      866,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.07
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-zip-pull": {
+     "what": "The pull of the zip under the fur. It swings.",
+     "at": [
+      862,
+      284
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     }
+    },
+    "last-fin-near": {
+     "what": "The short sleeve on the right with its fin. deg<0 lifts it up, deg>0 lets it hang.",
+     "at": [
+      1072,
+      290
+     ],
+     "range": {
+      "deg": [
+       -45,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-fin-near-tip": {
+     "what": "The thin fin at the end of the right sleeve. It flutters.",
+     "at": [
+      1125,
+      349
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-fin-far": {
+     "what": "The short sleeve on the left with its fin. deg>0 lifts it up, deg<0 lets it hang.",
+     "at": [
+      800,
+      322
+     ],
+     "range": {
+      "deg": [
+       -20,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-fin-far-tip": {
+     "what": "The thin fin at the end of the left sleeve. It flutters.",
+     "at": [
+      751,
+      380
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-tail": {
+     "what": "The big tail fin at the upper right. It sways.",
+     "at": [
+      1068,
+      206
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-backfin": {
+     "what": "The fin on its back.",
+     "at": [
+      1008,
+      98
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      863,
+      126
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On from the jump until it has landed, only when celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-fin-far": {
+     "deg": 118,
+     "dx": -52,
+     "dy": -48,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "last-fin-far-tip": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "The rolls rise and sink slowly. It snuggles its chin into the fur and comes out again, the tail fin sways.",
+    "working": "It pats its own belly with both fins in turn, the rolls wobble after each pat, and the head nods along.",
+    "needs-you": "The left sleeve is up high next to its head, and the fin at its end waves. The rest sits still.",
+    "celebrating": "It goes down, then one heavy hop with both fins up, a big laugh and eyes-glad, and when it lands all the rolls wobble.",
+    "sleeping": "The face has sunk into the fur up to the closed eyes. The whole mountain breathes, deep and slow.",
+    "talking": "The head nods over the fur, and one fin explains."
+   },
+   "fallen": {
+    "turn": 122,
+    "pose": {
+     "last-head": {
+      "deg": -9,
+      "dy": -4
+     },
+     "last-fin-near": {
+      "deg": 38
+     },
+     "last-fin-near-tip": {
+      "deg": 20
+     },
+     "last-fin-far": {
+      "deg": 40
+     },
+     "last-fin-far-tip": {
+      "deg": 20
+     },
+     "last-tail": {
+      "deg": 105
+     },
+     "last-backfin": {
+      "deg": -75
+     }
+    }
+   }
+  }
+ }
+}

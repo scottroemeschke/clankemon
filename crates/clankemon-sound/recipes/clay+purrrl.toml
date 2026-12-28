@@ -1,0 +1,44 @@
+# A small rolled "mrrp?" asks right away, then the cat holds still while three whispers come back through the shell, and a pearl drops on china
+length = 0.75
+
+[[voice]]
+wave = "pulse"
+duty = [[0, 0.5], [0.3, 0.25], [0.7, 0.125]]
+at = [0, 0.4]
+pitch = [[0, 494], [0.35, 466], [0.75, 740], [1, 880]]
+vol = [[0, 0], [0.15, 0.8], [0.7, 1], [1, 0]]
+trem = [26, 0.6]
+
+[[voice]]
+wave = "noise"
+line = "-*15 8000*4 -*1 8000*3 -*1 8000*5 -*3"
+filter = "band"
+cut = [[0, 1000], [0.47, 1000], [0.58, 1900], [0.63, 1200], [0.72, 2300], [0.75, 1700], [0.9, 900], [1, 900]]
+q = 2.5
+vol = [[0, 0], [0.35, 1], [1, 0]]
+gain = 0.8
+
+[[voice]]
+wave = "pulse"
+duty = 0.5
+line = "D5*3 A4*3 F4*3 -*7"
+vol = [[0, 0], [0.2, 0.8], [1, 0.3]]
+gain = 0.3
+
+[[voice]]
+wave = "noise"
+at = [0.36, 1]
+pitch = 4000
+filter = "low"
+cut = [[0, 200], [0.5, 500], [1, 200]]
+vol = [[0, 0], [0.5, 1], [1, 0.2]]
+gain = 0.25
+
+[[voice]]
+wave = "sine"
+at = [0.88, 1]
+pitch = 2349
+arp = [0, 7]
+arp_rate = 22
+vol = [[0, 1], [0.3, 0.5], [1, 0]]
+gain = 0.3

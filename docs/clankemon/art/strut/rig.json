@@ -1,0 +1,1142 @@
+{
+ "about": "A rhino-headed ostrich whose body is storm wind: rough gray skin with wrinkles on head and neck, and torn red and black feathers that are always blown to the right. The baby is wobbly, the grown-up is light and extremely fast, the last form is massive and heavy.",
+ "forms": {
+  "baby": {
+   "about": "Stands on two legs that are too long for it. Its body is a ball of down, ruffled to the right by the wind. Faces left.",
+   "box": [
+    40,
+    70,
+    290,
+    390
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 jumps. deg tips it over a little. sy squashes and stretches.",
+     "at": [
+      174,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 bends the knees, deg<0 leans forward (left).",
+     "ids": [
+      "baby-gust-hold",
+      "baby-body-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      176,
+      384
+     ],
+     "range": {
+      "dy": [
+       -2,
+       18
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 60
+     }
+    },
+    "baby-body": {
+     "what": "The ball of down, for breathing.",
+     "at": [
+      180,
+      384
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      176,
+      298
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 14
+     }
+    },
+    "baby-crest": {
+     "what": "The torn little crest. deg>0 blows it flat to the right.",
+     "at": [
+      176,
+      204
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-ear": {
+     "what": "The near ear. deg>0 lets it droop.",
+     "at": [
+      205,
+      212
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-wing": {
+     "what": "The tiny near wing. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      204,
+      344
+     ],
+     "range": {
+      "deg": [
+       -34,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-gust": {
+     "what": "Thin see-through wind behind it. sx stretches it to the right.",
+     "at": [
+      200,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.75,
+       1.2
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "baby-leg": {
+     "what": "The near leg. deg>0 swings the foot forward (left), dy<0 lifts it.",
+     "at": [
+      196,
+      374
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far leg. deg>0 swings the foot forward (left), dy<0 lifts it.",
+     "at": [
+      150,
+      374
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "baby-pupil": {
+     "what": "Both pupils look around. dx<0 is left.",
+     "at": [
+      171,
+      254
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-pupil-far": {
+     "follows": {
+      "joint": "baby-pupil",
+      "dx": 0.7,
+      "dy": 1
+     },
+     "at": [
+      127,
+      252
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs are tucked in under the body, only for lying on the ground",
+     "show": [
+      "baby-legs-folded"
+     ],
+     "hide": [
+      "baby-leg-out",
+      "baby-leg-far-out"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "baby-wing": {
+     "deg": -80,
+     "dx": 35,
+     "dy": -10,
+     "sx": 1.8,
+     "sy": 1.8
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, crest and gust flutter in the wind, now and then leg or leg-far lifts because it can't stand still.",
+    "needs-you": "head lifts and tilts, pupil looks up at you, wing flaps, hip bounces.",
+    "celebrating": "all jumps high, leg and leg-far kick, wing flaps, mouth-open.",
+    "sleeping": "hip sits down on the ground, body breathes, head rests on the ball of down."
+   }
+  },
+  "grown": {
+   "about": "Stands on two legs that blur from speed: below the thighs they are only see-through streaks. Neck held high, looks left. Has no hands, only a wing.",
+   "box": [
+    225,
+    -50,
+    620,
+    515
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. dx is a quick dash. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "dx": [
+       -22,
+       16
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.03
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left) into the run.",
+     "ids": [
+      "grown-legs-folded-hold",
+      "grown-tail",
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-ruff-hold",
+      "grown-wing-hold"
+     ],
+     "at": [
+      566,
+      345
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 88
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      570,
+      345
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-ruff": {
+     "what": "The torn down around the foot of the neck. It puffs up.",
+     "at": [
+      520,
+      266
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.08
+      ],
+      "sy": [
+       0.97,
+       1.08
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The long neck with the head. deg<0 bends it forward and down (left), deg>0 pulls it back.",
+     "at": [
+      508,
+      262
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -50
+     }
+    },
+    "grown-neck-top": {
+     "what": "The upper half of the neck with the head. deg<0 bends it forward.",
+     "at": [
+      506,
+      186
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -60
+     }
+    },
+    "grown-head": {
+     "what": "The head with horns, ears and crest. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      466,
+      136
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 101
+     }
+    },
+    "grown-crest": {
+     "what": "The torn crest. deg>0 blows it flat to the right.",
+     "at": [
+      446,
+      94
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-ear": {
+     "what": "The near ear. deg>0 lets it droop, deg<0 pricks it up.",
+     "at": [
+      468,
+      106
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-wing": {
+     "what": "The near wing, layers of torn feathers. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      548,
+      272
+     ],
+     "range": {
+      "deg": [
+       -24,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-tail-high": {
+     "what": "The upper tail feathers, black and red. deg<0 lifts them.",
+     "at": [
+      606,
+      276
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-tail-low": {
+     "what": "The lower tail feathers. deg>0 lowers them.",
+     "at": [
+      606,
+      316
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-gust": {
+     "what": "See-through sheets of wind behind it. sx stretches them to the right.",
+     "at": [
+      610,
+      290
+     ],
+     "range": {
+      "sx": [
+       0.7,
+       1.14
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-leg": {
+     "what": "The near leg. deg>0 swings it forward (left).",
+     "at": [
+      590,
+      316
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg. deg>0 swings it forward (left).",
+     "at": [
+      532,
+      316
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-leg-blur": {
+     "what": "The blurred lower part of the near leg. Trembles very fast from side to side with deg, and gets wider with sx.",
+     "at": [
+      598,
+      370
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.8,
+       1.2
+      ]
+     }
+    },
+    "grown-leg-far-blur": {
+     "what": "The blurred lower part of the far leg. Trembles very fast, against the near one.",
+     "at": [
+      540,
+      370
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.8,
+       1.2
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      430,
+      118
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -4
+     }
+    },
+    "grown-pupil": {
+     "what": "Both pupils look around. dx<0 is left.",
+     "at": [
+      436,
+      135
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-pupil-far": {
+     "follows": {
+      "joint": "grown-pupil",
+      "dx": 0.7,
+      "dy": 1
+     },
+     "at": [
+      396,
+      134
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs are tucked in under the body, only for lying on the ground",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-leg-out",
+      "grown-leg-far-out"
+     ]
+    },
+    "calm": {
+     "what": "no wind behind it, only for sleeping",
+     "show": [],
+     "hide": [
+      "grown-gust-in"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows",
+     "show": [
+      "grown-brows-calm"
+     ],
+     "hide": [
+      "grown-brows-angry"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded",
+    "calm",
+    "brows-calm"
+   ],
+   "raise": {
+    "grown-wing": {
+     "deg": -75
+    }
+   },
+   "ideas": {
+    "idle": "leg-blur and leg-far-blur tremble fast and never stop, crest, tail-high and gust flutter, body breathes calmly.",
+    "working": "It runs on the spot: hip leans forward with small fast bounces, leg-blur and leg-far-blur race, gust stretches long, neck stays still.",
+    "needs-you": "neck pulls up, head tilts, pupil looks at you, ruff puffs up and wing lifts.",
+    "startled": "neck and head pull back, crest and ear go up, wing and tail-high spread, all jumps.",
+    "celebrating": "all jumps and dashes, wing beats, gust stretches, mouth-open.",
+    "sleeping": "hip sits down on the ground, neck lies in front with the head on the ground, body breathes."
+   }
+  },
+  "last": {
+   "about": "A massive wall of rough rhino skin on two thick legs, head low and horn first, ready to charge to the left. A heavy coat of torn feathers and see-through sheets of wind blows off its back and flank to the right. Very heavy: slow, powerful, never bouncy.",
+   "box": [
+    655,
+    -75,
+    610,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 is a short heavy hop. sy squashes and stretches.",
+     "at": [
+      970,
+      445
+     ],
+     "range": {
+      "dy": [
+       -22,
+       0
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, dx<0 pushes forward (left), deg<0 lowers the front.",
+     "ids": [
+      "last-sheets-hold",
+      "last-body-hold",
+      "last-veil-hold",
+      "last-torn",
+      "last-head-hold"
+     ],
+     "at": [
+      985,
+      380
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "dx": [
+       -14,
+       12
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 66
+     }
+    },
+    "last-body": {
+     "what": "The huge body with its armor and coat, for breathing.",
+     "at": [
+      985,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-shoulder": {
+     "what": "The big shoulder plate. It shifts over the plate below.",
+     "at": [
+      1010,
+      180
+     ],
+     "range": {
+      "dy": [
+       -6,
+       6
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-head": {
+     "what": "The low head with the horns. deg>0 lifts the horn, deg<0 aims it at the ground. dx<0 thrusts it forward.",
+     "at": [
+      900,
+      250
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dx": [
+       -16,
+       10
+      ],
+      "dy": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": -2
+     }
+    },
+    "last-jaw": {
+     "what": "The lower jaw. deg<0 opens it.",
+     "at": [
+      876,
+      340
+     ],
+     "range": {
+      "deg": [
+       -9,
+       1
+      ]
+     }
+    },
+    "last-ear": {
+     "what": "The near ear. deg<0 pricks it up, deg>0 lays it back.",
+     "at": [
+      898,
+      234
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-mantle": {
+     "what": "The torn feathers over the shoulders. deg<0 raises them like a bull's hackles.",
+     "at": [
+      960,
+      120
+     ],
+     "range": {
+      "deg": [
+       -7,
+       4
+      ],
+      "sx": [
+       0.98,
+       1.06
+      ]
+     }
+    },
+    "last-cloak": {
+     "what": "The storm coat on its flank, layers of torn feathers. deg<0 lifts it.",
+     "at": [
+      1040,
+      260
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "sx": [
+       0.96,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-sheet-high": {
+     "what": "See-through sheets of wind off its back. sx stretches them to the right.",
+     "at": [
+      1040,
+      110
+     ],
+     "range": {
+      "sx": [
+       0.75,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ],
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "sx": 0.8
+     }
+    },
+    "last-sheet-low": {
+     "what": "See-through sheets of wind off its flank. sx stretches them to the right.",
+     "at": [
+      1050,
+      310
+     ],
+     "range": {
+      "sx": [
+       0.75,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ],
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "deg": -10
+     }
+    },
+    "last-veil": {
+     "what": "A see-through veil of wind over the near leg.",
+     "at": [
+      1000,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.85,
+       1.1
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ],
+      "deg": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "sx": 0.9,
+      "sy": 0.8
+     }
+    },
+    "last-torn-1": {
+     "what": "A torn-off feather that flutters over its back.",
+     "at": [
+      1145,
+      30
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -14,
+       16
+      ],
+      "deg": [
+       -22,
+       22
+      ]
+     }
+    },
+    "last-torn-2": {
+     "what": "A torn-off feather that flutters behind its foot.",
+     "at": [
+      1140,
+      408
+     ],
+     "range": {
+      "dx": [
+       -10,
+       16
+      ],
+      "dy": [
+       -22,
+       6
+      ],
+      "deg": [
+       -22,
+       22
+      ]
+     }
+    },
+    "last-leg": {
+     "what": "The near leg, braced. dy<0 lifts it for a heavy stomp.",
+     "at": [
+      1050,
+      380
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The front leg. It scrapes the ground: dy<0 lifts it, dx<0 reaches forward, dx>0 pulls back.",
+     "at": [
+      884,
+      380
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "dx": [
+       -16,
+       14
+      ]
+     }
+    },
+    "last-pupil": {
+     "what": "Both pupils. dx<0 is left.",
+     "at": [
+      868,
+      272
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-pupil-far": {
+     "follows": {
+      "joint": "last-pupil",
+      "dx": 0.6,
+      "dy": 1
+     },
+     "at": [
+      818,
+      271
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "it bellows, best with the jaw open",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brows-angry"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs are tucked in under the body, only for lying on the ground",
+     "show": [
+      "last-legs-folded"
+     ],
+     "hide": [
+      "last-leg-out",
+      "last-leg-far-out"
+     ]
+    },
+    "calm": {
+     "what": "no torn feathers in the air, only for sleeping",
+     "show": [],
+     "hide": [
+      "last-torn-in"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-calm",
+    "legs-folded",
+    "calm"
+   ],
+   "raise": {
+    "last-hip": {
+     "deg": 14
+    },
+    "last-head": {
+     "deg": 12
+    },
+    "last-leg-far": {
+     "deg": 50,
+     "dx": -10,
+     "dy": -10
+    }
+   },
+   "ideas": {
+    "idle": "body breathes heavily, cloak, mantle and the sheets blow in the wind, torn-1 and torn-2 flutter.",
+    "working": "It gets ready to charge: head goes low, leg-far scrapes the ground several times, hip sways back and pushes forward, sheets stretch.",
+    "needs-you": "head lifts and turns up to you, ear pricks up, pupil looks at you, brows-calm, leg stomps once.",
+    "startled": "head pulls back, mantle rises like hackles, sheets stretch, all makes a short hop.",
+    "celebrating": "head tosses the horn up, mouth-open with the jaw, leg and leg-far stomp, cloak and sheets blow wide.",
+    "sleeping": "hip sinks to the ground like a hill, head lies on the ground, body breathes slowly."
+   }
+  }
+ }
+}

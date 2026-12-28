@@ -1,0 +1,1215 @@
+{
+ "about": "A mastiff with a coat of real bark that peels off in strips. The skin under it is orange and violet-blue, like wet paint. Heavy, slow and softhearted: it looks stern, with hanging jowls and brows of bark, but it loves everybody.",
+ "forms": {
+  "baby": {
+   "about": "A small, plump puppy, sitting, seen from the front, its head tilted. Its head is half of it. A strip of bark sticks up from its head.",
+   "box": [
+    -45,
+    95,
+    400,
+    385
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole puppy, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, tail and head, above the feet. dy>0 crouches, deg<0 leans left.",
+     "at": [
+      185,
+      440
+     ],
+     "range": {
+      "dy": [
+       -2,
+       8
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {},
+     "ids": [
+      "baby-body-hold",
+      "baby-tail-hold",
+      "baby-head-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      185,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.72,
+      "sx": 1.06
+     }
+    },
+    "baby-tail": {
+     "what": "The little tail. deg wags it, quickly when it's glad.",
+     "at": [
+      240,
+      424
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears. deg tilts it to the side, dy>0 lowers it.",
+     "at": [
+      165,
+      372
+     ],
+     "range": {
+      "deg": [
+       -9,
+       13
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 60,
+      "deg": 5
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg>0 lifts it off to the left.",
+     "at": [
+      104,
+      266
+     ],
+     "range": {
+      "deg": [
+       -6,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg<0 lifts it off to the right.",
+     "at": [
+      214,
+      252
+     ],
+     "range": {
+      "deg": [
+       -28,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-peel": {
+     "what": "The strip of bark on top of its head. It sways like a lock of hair. deg.",
+     "at": [
+      178,
+      252
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      148,
+      310
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      148,
+      282
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left front leg, from the shoulder. deg>0 lifts it off to the left.",
+     "at": [
+      140,
+      392
+     ],
+     "range": {
+      "deg": [
+       -2,
+       14
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     },
+     "sleep": {
+      "sy": 0.6,
+      "dy": 21
+     }
+    },
+    "baby-leg-near": {
+     "what": "The right front leg. dy<0 lifts the foot to tap.",
+     "at": [
+      188,
+      392
+     ],
+     "range": {
+      "deg": [
+       -5,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     },
+     "sleep": {
+      "sy": 0.6,
+      "dy": 21
+     }
+    },
+    "baby-thigh": {
+     "what": "The hind leg it sits on.",
+     "at": [
+      232,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-far": {
+     "deg": 138,
+     "dx": -46,
+     "dy": -22,
+     "sy": 2.1
+    },
+    "baby-head": {
+     "deg": 9,
+     "dx": 10
+    }
+   },
+   "ideas": {
+    "idle": "Calm breaths. The eyes wander to one side and come back, one ear twitches, and a loose strip of bark sways a little. Now and then the tail beats, if it has one.",
+    "working": "It works along with you, friendly and busy: it nods in time and taps one front foot. The strips sway with it.",
+    "needs-you": "It gives you its paw: it holds the raised front leg up high next to its head and keeps it there, with a calm, friendly face and the mouth shut. Only the paw waves a little.",
+    "celebrating": "Two happy jumps with everything, like a dog whose human comes home. eyes-glad and mouth-open are on during them. Ears and strips fly up, and it lands with a squash.",
+    "sleeping": "It lies flat with its chin on the ground, eyes closed. Slow, deep breaths, and the strips of bark rise and sink with them. Once an ear twitches, as if it dreams.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, the pupils drift. A leg twitches weakly.",
+    "startled": "The ears fly up, the head jerks back, one short hop.",
+    "talking": "The mouth opens and shuts a few times, and the head nods."
+   },
+   "fallen": {
+    "turn": 172,
+    "pose": {
+     "baby-all": {
+      "sy": 0.86
+     },
+     "baby-leg-far": {
+      "deg": 28
+     },
+     "baby-leg-near": {
+      "deg": -22
+     },
+     "baby-thigh": {
+      "sy": 0.9
+     },
+     "baby-tail": {
+      "deg": 70
+     },
+     "baby-head": {
+      "deg": -14,
+      "dy": 14
+     },
+     "baby-ear-far": {
+      "deg": 60
+     },
+     "baby-ear-near": {
+      "deg": -60
+     },
+     "baby-brows": {
+      "dy": -4
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands square on four thick legs, its body to the left, its head turned to you. Loose strips of bark hang down at its side.",
+   "box": [
+    205,
+    10,
+    650,
+    470
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole dog, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      545,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, bark, tail and head. dy>0 crouches, deg<0 leans forward (left).",
+     "at": [
+      560,
+      340
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 86
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-bark-hold",
+      "grown-tail-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      560,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "grown-bark": {
+     "follows": {
+      "joint": "grown-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      560,
+      350
+     ]
+    },
+    "grown-tail": {
+     "what": "The strong tail of bark, at the rump. deg wags it: >0 to the right and down, <0 up.",
+     "at": [
+      706,
+      222
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 78
+     }
+    },
+    "grown-head": {
+     "what": "The heavy head. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      478,
+      220
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 66
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg>0 lifts it.",
+     "at": [
+      412,
+      131
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     },
+     "sleep": {}
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg<0 lifts it.",
+     "at": [
+      482,
+      129
+     ],
+     "range": {
+      "deg": [
+       -30,
+       6
+      ]
+     },
+     "sleep": {}
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      430,
+      160
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows of bark. dy<0 lifts them, dy>0 lowers them.",
+     "at": [
+      430,
+      138
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "grown-peel-a": {
+     "what": "Strip of bark at the rump. deg sways it.",
+     "at": [
+      681,
+      192
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ]
+     }
+    },
+    "grown-peel-b": {
+     "what": "Strip of bark at the flank. deg sways it.",
+     "at": [
+      631,
+      182
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     }
+    },
+    "grown-peel-c": {
+     "what": "Short strip of bark. deg sways it.",
+     "at": [
+      574,
+      174
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-peel-d": {
+     "what": "Strip of bark at the shoulder. deg sways it.",
+     "at": [
+      518,
+      166
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far front leg, from the shoulder.",
+     "at": [
+      416,
+      280
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "grown-leg-far-foot": {
+     "what": "Its foot. deg>0 lifts the toes.",
+     "at": [
+      416,
+      386
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near front leg, from the shoulder. deg>0 swings it forward (left).",
+     "at": [
+      480,
+      280
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "grown-leg-near-foot": {
+     "what": "Its foot. deg>0 lifts the toes to tap.",
+     "at": [
+      480,
+      386
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "grown-hind-far": {
+     "what": "The far hind leg, from the hip.",
+     "at": [
+      596,
+      260
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-hind-near": {
+     "what": "The near hind leg, from the hip.",
+     "at": [
+      668,
+      260
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "legs-folded": {
+     "what": "Legs folded for lying down. ONLY while sleeping, never otherwise",
+     "show": [
+      "grown-folded"
+     ],
+     "hide": [
+      "grown-far-legs",
+      "grown-near-legs"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "grown-leg-near": {
+     "deg": 126,
+     "dx": -62,
+     "dy": -44,
+     "sy": 1.1
+    },
+    "grown-leg-near-foot": {
+     "deg": 14
+    },
+    "grown-head": {
+     "deg": 3,
+     "dx": 4
+    }
+   },
+   "ideas": {
+    "idle": "Calm breaths. The eyes wander to one side and come back, one ear twitches, and a loose strip of bark sways a little. Now and then the tail beats, if it has one.",
+    "working": "It works along with you, friendly and busy: it nods in time and taps one front foot. The strips sway with it.",
+    "needs-you": "It gives you its paw: it holds the raised front leg up high next to its head and keeps it there, with a calm, friendly face and the mouth shut. Only the paw waves a little.",
+    "celebrating": "Two happy jumps with everything, like a dog whose human comes home. eyes-glad and mouth-open are on during them. Ears and strips fly up, and it lands with a squash.",
+    "sleeping": "It lies flat with its chin on the ground, eyes closed. Slow, deep breaths, and the strips of bark rise and sink with them. Once an ear twitches, as if it dreams.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, the pupils drift. A leg twitches weakly.",
+    "startled": "The ears fly up, the head jerks back, one short hop.",
+    "talking": "The mouth opens and shuts a few times, and the head nods."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-hip": {
+      "dy": 46
+     },
+     "grown-all": {
+      "sy": 0.88
+     },
+     "grown-leg-far": {
+      "deg": 24,
+      "dy": 20
+     },
+     "grown-leg-near": {
+      "deg": -16,
+      "dy": 20
+     },
+     "grown-leg-near-foot": {
+      "deg": 18
+     },
+     "grown-hind-far": {
+      "deg": 14,
+      "dy": 20
+     },
+     "grown-hind-near": {
+      "deg": -18,
+      "dy": 20
+     },
+     "grown-head": {
+      "deg": 10
+     },
+     "grown-tail": {
+      "deg": 60
+     },
+     "grown-ear-near": {
+      "deg": -60
+     },
+     "grown-ear-far": {
+      "deg": 50
+     },
+     "grown-brows": {
+      "dy": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant that sits upright like the trunk of a tree, seen from the front, on two thick front legs. A cloak of loose bark hangs over its shoulders. Extremely heavy, slow and kind. It has no tail that you see.",
+   "box": [
+    560,
+    -50,
+    690,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, cloak and head, above the legs. deg<0 leans left.",
+     "at": [
+      960,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {},
+     "ids": [
+      "last-body-hold",
+      "last-cloak-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "Breathing of the body. Slow and deep.",
+     "at": [
+      960,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.7,
+      "sx": 1.02
+     }
+    },
+    "last-cloak": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      960,
+      444
+     ]
+    },
+    "last-head": {
+     "what": "The big, heavy head. deg tilts it, dy>0 lowers it.",
+     "at": [
+      890,
+      215
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 186,
+      "deg": -2
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg>0 lifts it.",
+     "at": [
+      826,
+      76
+     ],
+     "range": {
+      "deg": [
+       -5,
+       26
+      ]
+     },
+     "sleep": {}
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg<0 lifts it.",
+     "at": [
+      942,
+      76
+     ],
+     "range": {
+      "deg": [
+       -26,
+       5
+      ]
+     },
+     "sleep": {}
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      882,
+      106
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows of bark. dy<0 lifts them, dy>0 lowers them.",
+     "at": [
+      882,
+      82
+     ],
+     "range": {
+      "dy": [
+       -8,
+       3
+      ]
+     }
+    },
+    "last-peel-a": {
+     "what": "The outer strip of bark on the right. deg<0 lifts it off.",
+     "at": [
+      1036,
+      146
+     ],
+     "range": {
+      "deg": [
+       -9,
+       3
+      ]
+     }
+    },
+    "last-peel-b": {
+     "what": "The long, hanging strip on the right. deg sways it.",
+     "at": [
+      1006,
+      138
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-peel-c": {
+     "what": "The strip next to the head. deg sways it.",
+     "at": [
+      966,
+      134
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-peel-e": {
+     "what": "The outer strip on the left. deg>0 lifts it off.",
+     "at": [
+      850,
+      140
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ]
+     }
+    },
+    "last-peel-f": {
+     "what": "The strip on the left, over the chest. deg sways it.",
+     "at": [
+      890,
+      144
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The left front leg, from the shoulder. deg>0 swings it to the left.",
+     "at": [
+      836,
+      265
+     ],
+     "range": {
+      "deg": [
+       -2,
+       6
+      ]
+     }
+    },
+    "last-leg-far-foot": {
+     "what": "Its foot. deg>0 lifts it at the left, to tap.",
+     "at": [
+      836,
+      390
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right front leg, from the shoulder.",
+     "at": [
+      966,
+      265
+     ],
+     "range": {
+      "deg": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-leg-near-foot": {
+     "what": "Its foot. deg<0 lifts it at the right, to tap.",
+     "at": [
+      966,
+      390
+     ],
+     "range": {
+      "deg": [
+       -9,
+       3
+      ]
+     }
+    },
+    "last-hind-far": {
+     "what": "The left hind leg on the ground.",
+     "at": [
+      770,
+      444
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-hind-near": {
+     "what": "The big right hind leg on the ground.",
+     "at": [
+      1100,
+      444
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.88
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "legs-folded": {
+     "what": "Legs folded for lying down. ONLY while sleeping, never otherwise",
+     "show": [
+      "last-folded"
+     ],
+     "hide": [
+      "last-front-legs"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "last-leg-far": {
+     "deg": 138,
+     "dx": -52,
+     "dy": -46,
+     "sy": 1.15
+    },
+    "last-leg-far-foot": {
+     "deg": 12
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "Calm breaths. The eyes wander to one side and come back, one ear twitches, and a loose strip of bark sways a little. Now and then the tail beats, if it has one.",
+    "working": "It works along with you, friendly and busy: it nods in time and taps one front foot. The strips sway with it.",
+    "needs-you": "It gives you its paw: it holds the raised front leg up high next to its head and keeps it there, with a calm, friendly face and the mouth shut. Only the paw waves a little.",
+    "celebrating": "One slow, heavy jump, then a small one. eyes-glad and mouth-open are on during them. The ears and the strips of bark fly up, and the ground nearly shakes when it lands.",
+    "sleeping": "It lies flat with its chin on the ground, eyes closed. Slow, deep breaths, and the strips of bark rise and sink with them. Once an ear twitches, as if it dreams.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, the pupils drift. A leg twitches weakly.",
+    "startled": "The ears fly up, the head jerks back, one short hop.",
+    "talking": "The mouth opens and shuts a few times, and the head nods."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-all": {
+      "sy": 0.76,
+      "sx": 1.04
+     },
+     "last-leg-far": {
+      "deg": 20
+     },
+     "last-leg-near": {
+      "deg": -16
+     },
+     "last-leg-far-foot": {
+      "deg": 14
+     },
+     "last-hind-far": {
+      "deg": 24
+     },
+     "last-hind-near": {
+      "deg": -14
+     },
+     "last-head": {
+      "deg": 8,
+      "dy": 20
+     },
+     "last-ear-far": {
+      "deg": 40
+     },
+     "last-ear-near": {
+      "deg": -40
+     },
+     "last-peel-a": {
+      "deg": -20
+     },
+     "last-peel-e": {
+      "deg": 20
+     },
+     "last-brows": {
+      "dy": -7
+     }
+    }
+   }
+  }
+ }
+}

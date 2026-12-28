@@ -1,0 +1,981 @@
+{
+ "about": "A fox with tiger stripes that stands upright on two legs, and parts of its fur are frozen into clear, hard ice. As a grown-up it is light and quick. Its last form is massive and slow like a gorilla, with forearms of ice that hit the ground hard. The ice is part of its body and never comes off.",
+ "forms": {
+  "baby": {
+   "about": "It stands on two very short feet, with both arms out for balance. It looks left, and a bit at the viewer. The tuft on its head and the tip of its right ear are frozen, so it shivers a bit.",
+   "box": [
+    45,
+    130,
+    260,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg<0 leans left. Tiny quick dx is how it shivers.",
+     "at": [
+      168,
+      434
+     ],
+     "range": {
+      "dy": [
+       -2,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-arm-far-hold",
+      "baby-arm-near-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "baby-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      168,
+      434
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears and frozen tuft. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      166,
+      376
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 22
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 folds it outward and down.",
+     "at": [
+      130,
+      288
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 folds it outward and down.",
+     "at": [
+      206,
+      286
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      146,
+      390
+     ],
+     "range": {
+      "deg": [
+       -25,
+       35
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      190,
+      390
+     ],
+     "range": {
+      "deg": [
+       -35,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": 25
+     }
+    },
+    "baby-tail": {
+     "what": "The tail. deg<0 lifts it.",
+     "at": [
+      186,
+      414
+     ],
+     "range": {
+      "deg": [
+       -14,
+       2
+      ]
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils.",
+     "at": [
+      150,
+      325
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-1",
+      "baby-pupil-2"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      150,
+      292
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-tuft": {
+     "what": "The frozen tuft on its head. It's stiff, and trembles with quick, tiny deg.",
+     "at": [
+      168,
+      276
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open, happy mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It stands and wobbles a bit. Twice in the loop it shivers for half a second: hip with tiny quick dx, and tuft trembles with it. Then look goes up to its frozen tuft.",
+    "needs-you": "It looks right at you, lifts arm-near and brows, tilts its head, and shivers once with hip and tuft.",
+    "celebrating": "It jumps with all, throws up both arms, mouth-open, and tuft trembles when it lands.",
+    "sleeping": "It has sunk down with its head on its belly, and only body breathes. tuft trembles a tiny bit once."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 70,
+     "dx": -30,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands upright on two legs and looks left, and a bit at the viewer. The near hand (right in the picture) is on its hip, the far hand (left) is open and empty. The upper half of its ears, its near shoulder and the tip of its tail are frozen into clear ice.",
+   "box": [
+    340,
+    -10,
+    375,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      525,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, and the knees bend by themselves. deg<0 leans forward (left).",
+     "at": [
+      533,
+      363
+     ],
+     "range": {
+      "dy": [
+       -2,
+       14
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-arm-near-hold"
+     ],
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "grown-body": {
+     "what": "The body with the chest fur, for breathing.",
+     "at": [
+      528,
+      374
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      518,
+      279
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 16
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear, half of it ice, so it's stiff. deg<0 folds it outward and down.",
+     "at": [
+      475,
+      215
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear, half of it ice, so it's stiff. deg>0 folds it outward and down.",
+     "at": [
+      540,
+      219
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm with the open hand, from the shoulder. deg>0 lifts it.",
+     "at": [
+      497,
+      303
+     ],
+     "range": {
+      "deg": [
+       -14,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-forearm-far": {
+     "what": "Its forearm with the hand, from the elbow. deg>0 lifts the hand and brings it to the face.",
+     "at": [
+      468,
+      333
+     ],
+     "range": {
+      "deg": [
+       -22,
+       35
+      ]
+     },
+     "sleep": {
+      "deg": -28
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm, from the shoulder. deg<0 lifts the elbow. The hand leaves the hip then.",
+     "at": [
+      556,
+      298
+     ],
+     "range": {
+      "deg": [
+       -30,
+       6
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "Its forearm with the fist, from the elbow. deg<0 lowers the fist, below the elbow and then to the right. deg>0 lifts it to the chest.",
+     "at": [
+      600,
+      324
+     ],
+     "range": {
+      "deg": [
+       -60,
+       35
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail, from the hip. deg<0 lifts it, and it swings left.",
+     "at": [
+      554,
+      360
+     ],
+     "range": {
+      "deg": [
+       -10,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The frozen tip of the tail, heavy ice.",
+     "at": [
+      642,
+      289
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils.",
+     "at": [
+      489,
+      245
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-1",
+      "grown-pupil-2"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      489,
+      226
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-thigh-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 1.05
+      }
+     },
+     "at": [
+      516,
+      346
+     ]
+    },
+    "grown-thigh-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 1.05
+      }
+     },
+     "at": [
+      549,
+      348
+     ]
+    },
+    "grown-shin-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -1.5
+      }
+     },
+     "at": [
+      505,
+      433
+     ]
+    },
+    "grown-shin-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -1.5
+      }
+     },
+     "at": [
+      561,
+      433
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a laugh with fangs",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, the tail sways slowly and the heavy tail-tip follows later, and one ear flicks.",
+    "working": "It shapes frost in the air: arm-far and forearm-far sweep slowly up and down with the open hand, look and head follow the hand, tail swings in the same beat, and the ears twitch in turn.",
+    "needs-you": "It turns to you with look and head, lifts its brows, and arm-far with forearm-far holds the open hand out to you and waves twice.",
+    "startled": "It ducks with hip, both ears fold back, brows go up, and the tail jerks up.",
+    "celebrating": "It jumps with all and mouth-open, throws up arm-far and forearm-far, lifts arm-near, and the tail swings wide.",
+    "sleeping": "It sits on its folded legs with its head down, and only body breathes."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 15,
+     "dx": -15
+    },
+    "grown-forearm-far": {
+     "deg": 50
+    }
+   }
+  },
+  "last": {
+   "about": "It is massive, low and wide, and stands like a gorilla on its two short hind legs and its right fist (right in the picture). The left fist is a bit above the ground. Both forearms and fists are huge blocks of half see-through ice with the furry arms frozen inside, and slabs of ice cover its shoulders and back. The small head looks at the viewer. Its hands are empty.",
+   "box": [
+    590,
+    30,
+    645,
+    440
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, only a little, because it's heavy. sy squashes and stretches.",
+     "at": [
+      926,
+      445
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches. The legs get shorter by themselves, and the right fist stays on the ground. deg<0 leans forward (left).",
+     "at": [
+      963,
+      394
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-arm-left-hold",
+      "last-body-hold",
+      "last-arm-right-hold",
+      "last-plate-hold",
+      "last-ruff-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-body": {
+     "what": "The body with the ice on its back, for breathing.",
+     "at": [
+      945,
+      375
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-plate": {
+     "what": "The big slab of ice on its shoulder. It is heavy. dy<0 lifts it a bit, and it settles again.",
+     "at": [
+      967,
+      189
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The small head with ears. deg>0 lifts the nose, deg<0 lowers it. dy>0 lowers it.",
+     "at": [
+      842,
+      292
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 52
+     }
+    },
+    "last-ear-left": {
+     "what": "The left ear, half ice. deg<0 lowers it.",
+     "at": [
+      803,
+      234
+     ],
+     "range": {
+      "deg": [
+       -18,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "last-ear-right": {
+     "what": "The right ear, half ice. deg>0 lowers it.",
+     "at": [
+      874,
+      234
+     ],
+     "range": {
+      "deg": [
+       -8,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-arm-left": {
+     "what": "The whole left arm from the shoulder. Its fist of ice is a bit above the ground, about to step. deg>0 swings it forward and up (left).",
+     "at": [
+      801,
+      230
+     ],
+     "range": {
+      "deg": [
+       -6,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-forearm-left": {
+     "what": "Its left forearm and fist, one heavy block of ice. dy>0 pounds the fist on the ground (24 touches it), dy<0 lifts it. deg turns it at the elbow, deg>0 to the front.",
+     "at": [
+      766,
+      275
+     ],
+     "range": {
+      "dy": [
+       -22,
+       24
+      ],
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": -8,
+      "deg": -9
+     }
+    },
+    "last-arm-right": {
+     "what": "The whole right arm from the shoulder, which stands on the ground. deg>0 swings it forward (left). Only use it while the fist is lifted.",
+     "at": [
+      959,
+      230
+     ],
+     "range": {
+      "deg": [
+       -5,
+       10
+      ]
+     }
+    },
+    "last-forearm-right": {
+     "what": "Its right forearm and fist, one heavy block of ice that stands on the ground. dy<0 lifts it, and back to 0 it pounds the ground. deg turns it at the elbow.",
+     "at": [
+      950,
+      282
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "deg": [
+       -7,
+       9
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail. deg<0 swings it to the left and up, deg>0 lowers it.",
+     "at": [
+      1092,
+      331
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-tail-tip": {
+     "what": "The frozen tip of the tail, heavy ice.",
+     "at": [
+      1153,
+      279
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-look": {
+     "what": "The bright slits in the glowing eyes.",
+     "at": [
+      839,
+      245
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-pupil-1",
+      "last-pupil-2"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      839,
+      237
+     ],
+     "range": {
+      "dy": [
+       -4,
+       1.5
+      ]
+     }
+    },
+    "last-ruff": {
+     "follows": {
+      "joint": "last-head",
+      "dy": 0.6,
+      "deg": 0.4
+     },
+     "at": [
+      842,
+      292
+     ]
+    },
+    "last-forearm-right-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -1,
+      "deg": -1
+     },
+     "at": [
+      963,
+      394
+     ]
+    },
+    "last-thigh-near": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0067
+      }
+     },
+     "at": [
+      1099,
+      446
+     ]
+    },
+    "last-thigh-far": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0067
+      }
+     },
+     "at": [
+      889,
+      446
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a roar with four fangs",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "calm": {
+     "what": "a relaxed face without the snarl",
+     "show": [
+      "last-brows-calm",
+      "last-mouth-calm"
+     ],
+     "hide": [
+      "last-brows-stern",
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes heavily and plate rises and settles with it a bit later, tail-tip swings, and look wanders.",
+    "working": "It pounds the ground with both fists in turn: forearm-left goes up and then hits the ground, then forearm-right does the same. At every hit hip sinks quickly, and plate jumps and settles.",
+    "needs-you": "It leans down with hip and head, look goes to you, brows go up, and arm-left with forearm-left knocks on the ground twice, gently.",
+    "startled": "It crouches with hip, the ears go down, forearm-left hits the ground, and plate jumps.",
+    "celebrating": "It roars with mouth-open and lifts its head, swings arm-left up, jumps a little with all, lands heavily with sy, and plate rattles.",
+    "sleeping": "It has sunk to the ground with its head between its two fists, and only body and plate breathe slowly."
+   },
+   "asleep": [
+    "calm"
+   ],
+   "raise": {
+    "last-arm-left": {
+     "deg": 110
+    }
+   }
+  }
+ }
+}

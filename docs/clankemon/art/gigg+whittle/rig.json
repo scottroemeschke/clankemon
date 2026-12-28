@@ -1,0 +1,1046 @@
+{
+ "about": "A frogmouth, a broad night bird, made of petrified wood. It's scared of everything: it freezes, stiff as a board, and pretends to be a broken branch. It trembles in quick, tiny steps, its eyes dart about, and the curled red shavings over its eyes shoot up when it's startled. Bark and stone don't bend, so its body stays stiff.",
+ "forms": {
+  "baby": {
+   "about": "A chick like a round knob of fresh wood, head and body in one. A cap of bark that's too big sits low over its scared eyes, and it holds both wings in front of its beak.",
+   "box": [
+    10,
+    110,
+    340,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it over a tiny bit, stiff as a board.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dx trembles in short, quick, tiny steps. dy>0 ducks. deg leans.",
+     "at": [
+      172,
+      436
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       5
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "baby-body-hold"
+     ],
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-body": {
+     "what": "The round body, for breathing.",
+     "at": [
+      172,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.03
+     }
+    },
+    "baby-cap": {
+     "what": "The cap of bark with the splinters and the red brows. dy>0 slips down over the eyes, dy<0 hops up, startled.",
+     "at": [
+      172,
+      320
+     ],
+     "range": {
+      "dy": [
+       -14,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 10,
+      "deg": -3
+     }
+    },
+    "baby-brow-far": {
+     "what": "The curled red shaving over the left eye. It's springy: sy>1 shoots up with fright, deg sways it.",
+     "at": [
+      118,
+      326
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.86,
+       1.25
+      ]
+     }
+    },
+    "baby-brow-near": {
+     "what": "The curled red shaving over the right eye. It's springy: sy>1 shoots up with fright, deg sways it.",
+     "at": [
+      214,
+      318
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.86,
+       1.25
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "Both upper lids. dy>0 lowers them, dy<0 opens the eyes wide with fright.",
+     "at": [
+      166,
+      340
+     ],
+     "range": {
+      "dy": [
+       -6,
+       24
+      ]
+     },
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ]
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. They dart from side to side.",
+     "at": [
+      160,
+      358
+     ],
+     "range": {
+      "dx": [
+       -8,
+       20
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-wing-far": {
+     "what": "The left wing, held in front of the beak. deg>0 swings it out to the left and up.",
+     "at": [
+      94,
+      376
+     ],
+     "range": {
+      "deg": [
+       -4,
+       60
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-wing-near": {
+     "what": "The right wing, held in front of the beak. deg<0 swings it out to the right and up.",
+     "at": [
+      250,
+      374
+     ],
+     "range": {
+      "deg": [
+       -60,
+       4
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left foot. dy<0 patters.",
+     "at": [
+      130,
+      440
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The right foot. dy<0 patters.",
+     "at": [
+      210,
+      440
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with a huge open beak, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -192,
+     "dx": 22,
+     "dy": -34,
+     "sy": 1.15
+    },
+    "baby-cap": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "Holds very still and breathes. The pupils dart to one side and back. Then it hears something: the cap hops up, the brows shoot up, it trembles with quick tiny dx steps for half a second, and ducks under the cap again.",
+    "needs-you": "wing-near stays high up next to the head the whole time and waves a little, pupils look at the human, the cap is up.",
+    "celebrating": "Both wings fly out from the beak and it jumps, twice. eyes-glad and mouth-open are BOTH on from 0.1 s to 1.4 s without a break. The cap hops a beat later.",
+    "sleeping": "Sunk together, the cap has slipped down, slow breath. Once a brow twitches.",
+    "stuck": "It has tipped over, stiff as a board. Its eyes stay OPEN and dazed, the pupils drift, one foot twitches."
+   },
+   "fallen": {
+    "turn": 104,
+    "pose": {
+     "baby-cap": {
+      "deg": 6
+     },
+     "baby-lids": {
+      "dy": -6
+     },
+     "baby-pupils": {
+      "dx": 8,
+      "dy": -3
+     },
+     "baby-wing-far": {
+      "deg": 40
+     },
+     "baby-leg-far": {
+      "deg": -14
+     },
+     "baby-leg-near": {
+      "deg": 10
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands bolt upright, thin with fear, and pretends to be a broken branch: wings pressed to its sides, knees knocking together, huge round eyes with tiny pupils that look to the left. Only its eyes and its trembling give it away.",
+   "box": [
+    290,
+    -80,
+    480,
+    560
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it over a tiny bit, stiff as a board.",
+     "at": [
+      534,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dx trembles in short, quick, tiny steps. dy>0 crouches, dy<0 stretches even taller. deg leans, stiff as a board.",
+     "at": [
+      532,
+      390
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       11
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-wings-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "grown-body": {
+     "what": "The narrow body, for breathing.",
+     "at": [
+      530,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "grown-head": {
+     "what": "The head with the splinters on top. dy>0 pulls it in between the wings, dy<0 stretches it up. deg tilts it. dx slides it sideways to peek.",
+     "at": [
+      528,
+      276
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -9,
+       16
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": -6
+     }
+    },
+    "grown-crown": {
+     "what": "The broken splinters of pale wood on top of the head. They rattle a tiny bit.",
+     "at": [
+      528,
+      150
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "grown-brow-far": {
+     "what": "The curled red shaving over the left eye. It's springy: sy>1 shoots up with fright, deg sways it.",
+     "at": [
+      472,
+      182
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.86,
+       1.25
+      ]
+     }
+    },
+    "grown-brow-near": {
+     "what": "The curled red shaving over the right eye. It's springy: sy>1 shoots up with fright, deg sways it.",
+     "at": [
+      584,
+      178
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.86,
+       1.25
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both upper lids. dy>0 lowers them, dy<0 opens the eyes wide with fright.",
+     "at": [
+      525,
+      190
+     ],
+     "range": {
+      "dy": [
+       -3,
+       40
+      ]
+     },
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ]
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. They dart from side to side.",
+     "at": [
+      520,
+      206
+     ],
+     "range": {
+      "dx": [
+       -7,
+       24
+      ],
+      "dy": [
+       -14,
+       12
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-wing-far": {
+     "what": "The left wing, pressed to the body like a plank. deg>0 swings it out to the left and up.",
+     "at": [
+      466,
+      284
+     ],
+     "range": {
+      "deg": [
+       -2,
+       55
+      ],
+      "sy": [
+       0.92,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.83,
+      "deg": 3
+     }
+    },
+    "grown-wing-near": {
+     "what": "The right wing, pressed to the body like a plank. deg<0 swings it out to the right and up.",
+     "at": [
+      596,
+      284
+     ],
+     "range": {
+      "deg": [
+       -55,
+       2
+      ],
+      "sy": [
+       0.92,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.83,
+      "deg": -3
+     }
+    },
+    "grown-tail": {
+     "what": "The stiff tail that it leans on. deg<0 lifts it.",
+     "at": [
+      566,
+      376
+     ],
+     "range": {
+      "deg": [
+       -24,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -38
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg, up to the hip. deg turns the knee, dy<0 patters.",
+     "at": [
+      504,
+      384
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg, up to the hip. deg turns the knee, dy<0 patters.",
+     "at": [
+      558,
+      384
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with a huge open beak, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -152,
+     "dx": 14,
+     "dy": -4
+    },
+    "grown-head": {
+     "dx": -8,
+     "deg": -3
+    }
+   },
+   "ideas": {
+    "idle": "Pretends to be a branch: absolutely still for a long time, only breath. The pupils slide slowly from left to right. Then something creaks: brows shoot up, head stretches up, it trembles with quick tiny dx steps for half a second, pulls its head in, and is a branch again.",
+    "working": "Peeks to the left, head slides sideways, pulls back in fright, knees knock together (both legs, quick), then nods stiffly along. Pupils busy.",
+    "needs-you": "wing-near stays high up next to the head the whole time and waves a little, pupils look at the human, brows up, beak shut.",
+    "celebrating": "It forgets to be scared: both wings fly out and it jumps, twice. eyes-glad and mouth-open are BOTH on from 0.1 s to 1.4 s without a break. The brows bounce a beat later.",
+    "sleeping": "Sunk down over its feet, head deep between the wings, slow breath. Once it trembles in a dream.",
+    "stuck": "It has tipped over like a felled tree, stiff as a board. Its eyes stay OPEN and dazed, the pupils drift, one leg twitches."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "grown-hip": {
+      "deg": 5
+     },
+     "grown-wing-near": {
+      "deg": -16
+     },
+     "grown-tail": {
+      "deg": -20
+     },
+     "grown-pupils": {
+      "dx": 8,
+      "dy": -3
+     },
+     "grown-leg-far": {
+      "deg": 6
+     },
+     "grown-leg-near": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant that lies there like a fallen trunk, all stone and very heavy. Two big feet in front, a wing like a slab that hangs down its side. It's so petrified that nothing can scare it any more: calm, with a wide, content beak. It moves slowly and little.",
+   "box": [
+    610,
+    -90,
+    690,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it over a tiny bit, stiff as a board.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-trunk": {
+     "what": "The long trunk behind it, bark over bands of stone. It breathes slowly.",
+     "at": [
+      1030,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.97,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sy": 0.97
+     }
+    },
+    "last-body": {
+     "what": "The chest, for breathing. The head and the wings ride on it.",
+     "at": [
+      868,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.02
+     }
+    },
+    "last-wing-far-hold": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -150
+      }
+     },
+     "at": [
+      770,
+      300
+     ]
+    },
+    "last-wing-near-hold": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -60
+      }
+     },
+     "at": [
+      1010,
+      240
+     ]
+    },
+    "last-head-hold": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -160
+      }
+     },
+     "at": [
+      850,
+      300
+     ]
+    },
+    "last-head": {
+     "what": "The heavy head with the splinters of stone on top. deg tilts it, dy>0 lowers it, dy<0 lifts it.",
+     "at": [
+      850,
+      310
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -14,
+       22
+      ],
+      "dx": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": -5
+     }
+    },
+    "last-brow-far": {
+     "what": "The curled red shaving over the left eye. It's springy: sy>1 shoots up with fright, deg sways it.",
+     "at": [
+      772,
+      220
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.86,
+       1.25
+      ]
+     }
+    },
+    "last-brow-near": {
+     "what": "The curled red shaving over the right eye. It's springy: sy>1 shoots up with fright, deg sways it.",
+     "at": [
+      910,
+      218
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.86,
+       1.25
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both upper lids. dy>0 lowers them, dy<0 opens the eyes wide with fright.",
+     "at": [
+      838,
+      226
+     ],
+     "range": {
+      "dy": [
+       -14,
+       12
+      ]
+     },
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ]
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. They dart from side to side.",
+     "at": [
+      838,
+      240
+     ],
+     "range": {
+      "dx": [
+       -6,
+       12
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-wing-far": {
+     "what": "The left wing behind the chest. deg>0 swings it out to the left and up.",
+     "at": [
+      768,
+      300
+     ],
+     "range": {
+      "deg": [
+       -2,
+       50
+      ]
+     }
+    },
+    "last-wing-near": {
+     "what": "The right wing, a heavy slab of bark that hangs down its side. deg<0 swings it out to the right and up.",
+     "at": [
+      1012,
+      240
+     ],
+     "range": {
+      "deg": [
+       -50,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-leg-far": {
+     "what": "The left foot. dy<0 taps.",
+     "at": [
+      798,
+      440
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right foot. dy<0 taps.",
+     "at": [
+      912,
+      440
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with a huge open beak, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -138,
+     "dx": 10,
+     "dy": -20
+    },
+    "last-head": {
+     "dx": -6,
+     "deg": -4
+    },
+    "last-lids": {
+     "dy": -10
+    }
+   },
+   "ideas": {
+    "idle": "Lies there like a rock and breathes slowly. The pupils wander over. The head tilts a little, content, and one foot taps twice. Once it blinks, very slowly.",
+    "working": "Nods slowly and heavily along, taps with the near foot in the same beat, the pupils follow something from left to right, brows bob a little.",
+    "needs-you": "wing-near stays high up in the air the whole time and waves a little, pupils look at the human, calm face.",
+    "celebrating": "Throws up both wings and laughs with its whole body, two heavy hops. eyes-glad and mouth-open are BOTH on from 0.1 s to 1.5 s without a break. The head goes up, the brows bounce.",
+    "sleeping": "Head down on its feet, slow deep breath, sound asleep.",
+    "stuck": "It has rolled over like a log. Its eyes stay OPEN and dazed, the pupils drift, one foot twitches."
+   },
+   "fallen": {
+    "turn": -179,
+    "pose": {
+     "last-trunk": {
+      "sy": 0.84
+     },
+     "last-body": {
+      "sy": 0.84
+     },
+     "last-head": {
+      "deg": 18,
+      "dy": -16
+     },
+     "last-lids": {
+      "dy": -14
+     },
+     "last-pupils": {
+      "dx": 5,
+      "dy": -3
+     },
+     "last-wing-far": {
+      "deg": 75
+     },
+     "last-wing-near": {
+      "deg": -45
+     }
+    }
+   }
+  }
+ }
+}

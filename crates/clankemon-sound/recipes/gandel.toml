@@ -1,0 +1,40 @@
+# A goose hisses first, then honks twice, and each honk cracks up into a higher voice, while an offended low voice steps down and seeds float off
+length = 0.8
+
+[[voice]]
+wave = "pulse"
+duty = 0.25
+notes = [[0, 0], [0.32, 311], [0.57, 0], [0.63, 330], [0.92, 0]]
+bend = [[0, -1], [0.35, 0], [0.38, 8], [0.85, 7], [1, 4]]
+vol = [[0, 0], [0.05, 0.7], [0.35, 0.7], [0.4, 1], [0.8, 0.8], [1, 0]]
+
+[[voice]]
+wave = "pulse"
+duty = 0.125
+line = "-*5 Bb3*4 - A3*3 G#3*3"
+vol = [[0, 0], [0.15, 1], [1, 0.3]]
+gain = 0.35
+
+[[voice]]
+wave = "noise"
+at = [0, 0.3]
+pitch = 11000
+filter = "high"
+cut = [[0, 6500], [1, 4500]]
+vol = [[0, 0], [0.6, 0.7], [0.9, 1], [1, 0]]
+gain = 0.3
+
+[[voice]]
+wave = "tri"
+line = "-*5 D3*2 -*3 A2*2 -*4"
+vol = [[0, 1], [1, 0.1]]
+gain = 0.7
+
+[[voice]]
+wave = "sine"
+at = [0.86, 1]
+pitch = [[0, 1500], [1, 1900]]
+arp = [0, 5, 2, 9]
+arp_rate = 28
+vol = [[0, 0], [0.3, 1], [1, 0]]
+gain = 0.12

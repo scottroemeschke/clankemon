@@ -1,0 +1,973 @@
+{
+ "about": "A nervous sheep whose wool is popcorn. It's light and jumpy, with stiff legs and hooves like two golden kernels. Whenever it's startled, a piece of its popcorn pops: it swells up fast, a bit too far, and settles.",
+ "forms": {
+  "baby": {
+   "about": "A lamb in a smooth golden hull, with one popped tuft on its forehead, which it squints up at. Big head, tiny stiff legs apart. Light and wobbly.",
+   "box": [
+    20,
+    90,
+    320,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 hops with stiff legs. sy squashes and stretches.",
+     "at": [
+      160,
+      445
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body and head. dy>0 crouches, deg<0 lifts the front, deg>0 leans forward (right).",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      150,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 28
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body, with all of its popcorn.",
+     "at": [
+      150,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears and tuft. It looks right. deg<0 lifts the nose, deg>0 lowers it.",
+     "at": [
+      172,
+      376
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "dy": 9
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near ear, points left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      124,
+      306
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear, points right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      238,
+      304
+     ],
+     "range": {
+      "deg": [
+       -24,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-tuft": {
+     "what": "The popcorn tuft on top of the head. It pops: a quick sx and sy up to the end of the range, then back. deg wobbles.",
+     "at": [
+      174,
+      252
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.28
+      ],
+      "sy": [
+       0.82,
+       1.35
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right. It's nervous, so they dart.",
+     "at": [
+      190,
+      330
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -2,
+       8
+      ]
+     }
+    },
+    "baby-leg-ff": {
+     "what": "The far front leg, on the right, a stiff stub. deg<0 swings it forward (right).",
+     "at": [
+      214,
+      378
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "baby-leg-fn": {
+     "what": "The near front leg, a stiff stub. deg<0 swings it forward (right).",
+     "at": [
+      180,
+      385
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-leg-hn": {
+     "what": "The near hind leg, on the left. deg>0 swings it back (left).",
+     "at": [
+      108,
+      385
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "deg": -12
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-ff": {
+     "deg": -122,
+     "dx": 18,
+     "dy": -26,
+     "sx": 1.1,
+     "sy": 1.45
+    },
+    "baby-hip": {
+     "deg": -4
+    },
+    "baby-head": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes fast, squints up at its tuft, and once the tuft pops a little and it blinks.",
+    "needs-you": "It holds its little front leg up next to its head, with the ears up.",
+    "celebrating": "A stiff little hop with all four legs, the tuft pops big, and it laughs.",
+    "sleeping": "It has sunk down on its legs, the head hangs, the ears hang. The hull breathes."
+   }
+  },
+  "grown": {
+   "about": "Stands on tiptoe with four stiff legs that point apart, in the middle of a startled hop. The rump is a smooth golden kernel, chest and neck have burst into popcorn. It looks back at what popped.",
+   "box": [
+    280,
+    -24,
+    530,
+    494
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 hops with stiff legs. sy squashes and stretches.",
+     "at": [
+      510,
+      445
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body and head. dy>0 crouches, deg<0 lifts the front, deg>0 leans forward (right).",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      470,
+      390
+     ],
+     "range": {
+      "dy": [
+       -4,
+       26
+      ],
+      "deg": [
+       -9,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 68
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body, with all of its popcorn.",
+     "at": [
+      500,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and tuft. It looks right. deg<0 lifts the nose, deg>0 lowers it.",
+     "at": [
+      596,
+      250
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "dy": 46
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear, points left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      592,
+      204
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, points right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      682,
+      184
+     ],
+     "range": {
+      "deg": [
+       -24,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-tuft": {
+     "what": "The popcorn tuft on top of the head. It pops: a quick sx and sy up to the end of the range, then back. deg wobbles.",
+     "at": [
+      638,
+      170
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.28
+      ],
+      "sy": [
+       0.82,
+       1.35
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right. It's nervous, so they dart.",
+     "at": [
+      648,
+      203
+     ],
+     "range": {
+      "dx": [
+       -3,
+       12
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     }
+    },
+    "grown-wool-back": {
+     "what": "The popcorn on back and neck, high up. It pops: quickly to the end of the range, then back.",
+     "at": [
+      530,
+      230
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.12
+      ],
+      "sy": [
+       0.94,
+       1.15
+      ]
+     }
+    },
+    "grown-wool-chest": {
+     "what": "The big popcorn on chest and shoulder. It pops: quickly to the end of the range, then back.",
+     "at": [
+      570,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.08
+      ],
+      "sy": [
+       0.96,
+       1.08
+      ]
+     }
+    },
+    "grown-leg-ff": {
+     "what": "The far front leg, on the right. Stiff. deg<0 swings it forward (right) and up.",
+     "at": [
+      606,
+      318
+     ],
+     "range": {
+      "deg": [
+       -26,
+       16
+      ]
+     },
+     "sleep": {
+      "sx": 0.5,
+      "sy": 0.6
+     }
+    },
+    "grown-leg-ff-shin": {
+     "what": "The lower part of the far front leg with the hoof. deg<0 bends it forward and up, deg>0 back.",
+     "at": [
+      635,
+      355
+     ],
+     "range": {
+      "deg": [
+       -30,
+       34
+      ]
+     }
+    },
+    "grown-leg-fn": {
+     "what": "The near front leg. Stiff. deg<0 swings it forward (right).",
+     "at": [
+      552,
+      325
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-leg-fn-shin": {
+     "what": "The lower part of the near front leg with the hoof.",
+     "at": [
+      562,
+      368
+     ],
+     "range": {
+      "deg": [
+       -20,
+       26
+      ]
+     }
+    },
+    "grown-leg-hn": {
+     "what": "The near hind leg, on the left. Stiff. deg>0 swings it back (left).",
+     "at": [
+      418,
+      312
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "sx": 0.4,
+      "sy": 0.6
+     }
+    },
+    "grown-leg-hf": {
+     "what": "The far hind leg. Stiff. deg>0 swings it back (left).",
+     "at": [
+      452,
+      318
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "sy": 0.6
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-ff": {
+     "deg": -98,
+     "dx": 54,
+     "dy": -18,
+     "sx": 1.2,
+     "sy": 1.4
+    },
+    "grown-leg-ff-shin": {
+     "deg": -14
+    },
+    "grown-hip": {
+     "deg": -4
+    },
+    "grown-head": {
+     "deg": -8,
+     "dx": -6
+    },
+    "grown-pupils": {
+     "dx": 6,
+     "dy": 1
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, its eyes dart, and once a piece of popcorn on its back pops and the ears shoot up.",
+    "working": "It's popping: chest, back and tuft pop quickly one after the other like in a hot pot, each to the full end of its range. With every second pop the whole creature jumps up stiffly (all dy to -25 or more), the ears shoot up, and it lands with a small squash. Its eyes follow each pop. The mouth stays shut.",
+    "needs-you": "It holds its front leg up next to its head, ears up.",
+    "startled": "All its popcorn pops at once, it hops up with stiff legs and freezes with wide open eyes. The mouth stays shut, it does not laugh.",
+    "celebrating": "A high stiff-legged hop, all popcorn bursts, front leg up, big laugh.",
+    "sleeping": "It has sunk down on its folded legs like a loaf, chin low, ears hanging. The popcorn breathes."
+   }
+  },
+  "last": {
+   "about": "A gigantic, very heavy ram that is one burst piece of popcorn, on four short thick legs that are dug in. Thick golden husks as horns. It's huge and still scared of everything. It moves slowly, but its popcorn pops fast.",
+   "box": [
+    650,
+    -50,
+    645,
+    510
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 hops with stiff legs. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body and head. dy>0 crouches, deg<0 lifts the front, deg>0 leans forward (right).",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      930,
+      410
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body, with all of its popcorn.",
+     "at": [
+      930,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and tuft. It looks right. deg<0 lifts the nose, deg>0 lowers it.",
+     "at": [
+      1030,
+      270
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "dy": 44
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear, points left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      1030,
+      262
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear, points right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      1134,
+      240
+     ],
+     "range": {
+      "deg": [
+       -24,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-tuft": {
+     "what": "The popcorn tuft on top of the head. It pops: a quick sx and sy up to the end of the range, then back. deg wobbles.",
+     "at": [
+      1074,
+      212
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.28
+      ],
+      "sy": [
+       0.82,
+       1.35
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right. It's nervous, so they dart.",
+     "at": [
+      1088,
+      246
+     ],
+     "range": {
+      "dx": [
+       -3,
+       12
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     }
+    },
+    "last-wool-top": {
+     "what": "The biggest lobe, on top of the back. It pops: quickly to the end of the range, then back.",
+     "at": [
+      892,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.12
+      ],
+      "sy": [
+       0.94,
+       1.15
+      ]
+     }
+    },
+    "last-wool-front": {
+     "what": "The lobe behind the head. It pops.",
+     "at": [
+      1030,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.12
+      ],
+      "sy": [
+       0.94,
+       1.15
+      ]
+     }
+    },
+    "last-wool-rear": {
+     "what": "The lobe over the rump. It pops.",
+     "at": [
+      800,
+      260
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.12
+      ],
+      "sy": [
+       0.94,
+       1.15
+      ]
+     }
+    },
+    "last-wool-chest": {
+     "what": "The huge lobes on shoulder and chest. They swell.",
+     "at": [
+      980,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "last-leg-ff": {
+     "what": "The far front leg, on the right, short and thick. deg<0 swings it forward (right) and up.",
+     "at": [
+      1090,
+      345
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.85
+     }
+    },
+    "last-leg-ff-shin": {
+     "what": "The lower part of the far front leg with the hoof. deg<0 bends it forward and up.",
+     "at": [
+      1111,
+      376
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "last-leg-fn": {
+     "what": "The near front leg, short and thick. deg<0 swings it forward (right).",
+     "at": [
+      990,
+      345
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-leg-hn": {
+     "what": "The near hind leg, on the left, short and thick. deg>0 swings it back (left).",
+     "at": [
+      782,
+      345
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "sx": 0.5,
+      "sy": 0.8
+     }
+    },
+    "last-leg-hf": {
+     "what": "The far hind leg, short and thick.",
+     "at": [
+      856,
+      350
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating. It stays off when it works or is startled",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-ff": {
+     "deg": -98,
+     "dx": 60,
+     "dy": -34,
+     "sx": 1.25,
+     "sy": 1.65
+    },
+    "last-leg-ff-shin": {
+     "deg": -12
+    },
+    "last-hip": {
+     "deg": -3
+    },
+    "last-head": {
+     "deg": -6,
+     "dx": -12
+    },
+    "last-pupils": {
+     "dx": 6,
+     "dy": 1
+    }
+   },
+   "ideas": {
+    "idle": "It breathes heavily, its eyes dart to the side, and once the top of its fleece pops and it flinches.",
+    "working": "A popcorn machine: the big lobes on top, in front, behind and on its chest pop one after the other without a break, and its body shakes with each one. The mouth stays shut.",
+    "needs-you": "It holds one thick front leg up next to its head.",
+    "startled": "The whole mountain bursts bigger, it pulls its head in and digs in, with wide open eyes. The mouth stays shut, it does not laugh.",
+    "celebrating": "A heavy hop, all lobes burst, the front leg is up high next to the head from 0.6 to 1.2 seconds, a big laugh from 0.4 to 1.7 seconds, and it lands so that everything wobbles.",
+    "sleeping": "It has sunk to the ground like a heap, the chin on the floor, ears hanging. The mountain breathes."
+   }
+  }
+ }
+}

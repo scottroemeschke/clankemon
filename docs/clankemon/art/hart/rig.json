@@ -1,0 +1,922 @@
+{
+ "about": "A young stag in sunset colors with short, leather-like fur. Its forelock, mane, tail and lower legs are see-through sea water that breaks into foam. Medium weight and springy. The fur moves like an animal, the water swells, sinks and flows on a little after each movement.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground with its hooves in front, and looks at the viewer. Its head is almost as big as its body, with two little nubs and one wet tuft that curls like a small wave. No hands.",
+   "box": [
+    30,
+    130,
+    290,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole fawn, fixed where it sits. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears, the wet tuft and two nubs. deg<0 tips it to the left, deg>0 to the right. dy>0 sinks.",
+     "at": [
+      170,
+      372
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -4,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 30
+     }
+    },
+    "baby-ear-far": {
+     "what": "The ear on the left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      106,
+      322
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "baby-ear-near": {
+     "what": "The ear on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      230,
+      316
+     ],
+     "range": {
+      "deg": [
+       -16,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-hair": {
+     "what": "The wet tuft that curls like a small wave. deg<0 breaks forward, sy>1 swells up. It wobbles after each movement.",
+     "at": [
+      182,
+      284
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.86
+     }
+    },
+    "baby-tail": {
+     "what": "The tiny tail of water. deg<0 lifts it, deg>0 lowers it. Wags fast.",
+     "at": [
+      212,
+      412
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The front leg on the right. deg>0 swings the hoof out to the left, deg<0 to the right.",
+     "at": [
+      189,
+      390
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The front leg on the left. deg>0 swings the hoof out to the left, deg<0 to the right.",
+     "at": [
+      150,
+      390
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      150,
+      320
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 is surprised or begging.",
+     "at": [
+      150,
+      284
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, hair swells softly like a small wave, one ear flicks, then head tips to one side and tail wags twice. The eyes stay open, with only one short blink.",
+    "needs-you": "head tips far to one side, brows go up, pupils look at the human, and leg-near taps the ground.",
+    "celebrating": "all hops twice with mouth-open, both legs swing out, the ears fly up and hair swells high.",
+    "sleeping": "head sinks onto the legs, ears hang, and body breathes slowly."
+   },
+   "raise": {
+    "baby-leg-far": {
+     "deg": 75,
+     "dx": -22
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on three legs and faces left, chest out, with one front hoof in the air. Its two antlers are shaped like breaking waves. Forelock, mane, tail and lower legs are water with foam. No hands, the raised hoof does everything.",
+   "box": [
+    305,
+    -50,
+    440,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole deer, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the boots: body, head and tail, and the raised leg. dy>0 crouches, dy<0 stands taller, deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-leg-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      550,
+      340
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 70
+     }
+    },
+    "grown-body": {
+     "what": "The body with neck and mane, for breathing.",
+     "at": [
+      550,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, the forelock and both antlers. deg<0 lowers the nose, deg>0 lifts it. dy>0 ducks.",
+     "at": [
+      470,
+      268
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dx": -6,
+      "dy": 54
+     }
+    },
+    "grown-ear-far": {
+     "what": "The ear on the left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      414,
+      220
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-ear-near": {
+     "what": "The ear on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      490,
+      222
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-hair": {
+     "what": "The forelock, a small wave that breaks over the forehead. deg<0 breaks forward, sy>1 swells up.",
+     "at": [
+      472,
+      204
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.88
+     }
+    },
+    "grown-tail": {
+     "what": "The tail of water, with a crest of foam. deg<0 lifts it, deg>0 lowers it. Swings softly, or wags fast.",
+     "at": [
+      640,
+      306
+     ],
+     "range": {
+      "deg": [
+       -24,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      430,
+      248
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised, dy>0 is stern.",
+     "at": [
+      430,
+      228
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg": {
+     "what": "The raised front leg, from the shoulder. deg>0 lifts it higher, deg<0 lowers it.",
+     "at": [
+      462,
+      345
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     }
+    },
+    "grown-shin": {
+     "what": "The lower half of the raised leg. deg>0 kicks forward (left), deg<0 tucks it in. Taps a beat.",
+     "at": [
+      387,
+      366
+     ],
+     "range": {
+      "deg": [
+       -18,
+       32
+      ]
+     }
+    },
+    "grown-mane": {
+     "what": "The mane, a row of small waves behind the neck. sy>1 swells up, sy<1 sinks, deg<0 rolls forward (left).",
+     "at": [
+      550,
+      300
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.88
+     }
+    },
+    "grown-flow": {
+     "what": "The light streaks inside of the mane. dx<0 flows forward. Drifts slowly back and forth.",
+     "at": [
+      550,
+      260
+     ],
+     "range": {
+      "dx": [
+       -9,
+       9
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big open mouth, laughing or calling",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "legs folded under the body, only for lying down",
+     "show": [
+      "grown-folded"
+     ],
+     "hide": [
+      "grown-boots",
+      "grown-boots-far",
+      "grown-leg-show",
+      "grown-cuffs"
+     ]
+    },
+    "brows-soft": {
+     "what": "relaxed brows instead of stern ones",
+     "show": [
+      "grown-brows-soft"
+     ],
+     "hide": [
+      "grown-brows-stern"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, mane and hair swell and sink softly one after the other, flow drifts, an ear flicks, and the raised shin swings a little.",
+    "working": "shin paws the air in a calm rhythm, a swell runs from tail through mane to hair with each step, and head nods along.",
+    "needs-you": "head lifts, brows go up, pupils look at the human, and leg with shin waves the hoof while mane swells.",
+    "startled": "hip jumps up, both ears lift, brows shoot up, mane and hair shoot high and then sink with a wobble.",
+    "celebrating": "all jumps with mouth-open, leg kicks forward, mane and hair splash up and tail wags fast.",
+    "sleeping": "hip goes all the way down on folded legs, head rests on the front leg, mane and hair lie flat and swell slowly like a calm sea, body breathes slowly."
+   },
+   "asleep": [
+    "legs-folded",
+    "brows-soft"
+   ],
+   "raise": {
+    "grown-leg": {
+     "deg": 30,
+     "dx": -15
+    },
+    "grown-shin": {
+     "deg": 60
+    }
+   }
+  },
+  "last": {
+   "about": "Runs to the left. The front is a deer in fur: head, chest, shoulder and front legs. From the shoulders back, its body is a running wave of see-through water with three crests, and the surf at its end is on the ground. No hands, a front hoof reaches forward.",
+   "box": [
+    655,
+    -50,
+    590,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole deer, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The deer in front: chest, shoulder, head and the front leg in the air. dy>0 crouches, dy<0 stands taller, deg<0 leans forward (left). The wave behind follows it.",
+     "ids": [
+      "last-leg-hold",
+      "last-body-hold",
+      "last-fold-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      920,
+      340
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-wave-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0047
+      }
+     },
+     "at": [
+      960,
+      445
+     ]
+    },
+    "last-body": {
+     "what": "Chest and shoulder, for breathing.",
+     "at": [
+      900,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears, the forelock and both antlers. deg<0 lowers the nose, deg>0 lifts it. dy>0 ducks.",
+     "at": [
+      838,
+      268
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dx": -5,
+      "dy": 36
+     }
+    },
+    "last-ear-far": {
+     "what": "The ear on the left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      756,
+      234
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-ear-near": {
+     "what": "The ear on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      846,
+      240
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      790,
+      264
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 is surprised, dy>0 is stern.",
+     "at": [
+      790,
+      216
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-hair": {
+     "what": "The forelock, a small wave that breaks over the forehead. deg<0 breaks forward, sy>1 swells up.",
+     "at": [
+      834,
+      226
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "last-leg": {
+     "what": "The front leg that reaches forward. deg>0 lifts it higher, deg<0 lowers it.",
+     "at": [
+      822,
+      358
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ]
+     }
+    },
+    "last-wave": {
+     "what": "Its whole body behind the shoulders, a running wave. It's fixed on the ground. sy>1 swells up, sy<1 sinks, sx>1 stretches to the back. The most important movement here, like breathing sea.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.07
+      ]
+     }
+    },
+    "last-flow": {
+     "what": "The light and dark currents inside of the wave. dx<0 flows forward (left).",
+     "at": [
+      1040,
+      320
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-crest": {
+     "what": "The foam on the three crests. It trembles a little.",
+     "at": [
+      1030,
+      210
+     ],
+     "range": {
+      "dx": [
+       -2,
+       2
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-surf": {
+     "what": "The surf on the ground. dx<0 runs forward, sy>1 splashes up.",
+     "at": [
+      1080,
+      445
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.8,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big open mouth, laughing or calling",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "legs folded under the body, only for lying down",
+     "show": [
+      "last-folded",
+      "last-surf-calm"
+     ],
+     "hide": [
+      "last-boots",
+      "last-hind",
+      "last-leg-show",
+      "last-shoulder"
+     ]
+    },
+    "brows-soft": {
+     "what": "relaxed brows instead of stern ones",
+     "show": [
+      "last-brows-soft"
+     ],
+     "hide": [
+      "last-brows-stern"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded",
+    "brows-soft"
+   ],
+   "ideas": {
+    "idle": "wave swells and sinks slowly like the sea, flow drifts forward and back, surf laps, body breathes, an ear flicks.",
+    "working": "It gallops on the spot: hip rises and dips, leg reaches forward, wave rolls in the same rhythm, flow streams and surf splashes.",
+    "needs-you": "head lifts, brows go up, pupils look at the human, leg paws twice, and wave swells and waits.",
+    "startled": "hip ducks and head jerks back, wave shoots up and stands still, surf splashes, then all settles.",
+    "celebrating": "all jumps, wave swells high with mouth-open, surf splashes, leg kicks forward and hair flies.",
+    "sleeping": "hip lies down on folded legs, head sinks onto them, wave is low and flat and swells slowly like a calm sea, body breathes slowly."
+   },
+   "raise": {
+    "last-leg": {
+     "deg": 30
+    }
+   }
+  }
+ }
+}

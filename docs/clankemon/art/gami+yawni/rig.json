@@ -1,0 +1,1212 @@
+{
+ "about": "A Great Dane that is a bedtime story book: the ears are folded-over page corners of stiff paper, the back is a padded violet book cover with a spine, the white chest is loose pages, and the tail is a ribbon. Sleepy, gentle, heavy. It keeps nodding off and jerks awake again to hear how the story goes on.",
+ "forms": {
+  "baby": {
+   "about": "Lies flat on its belly like an open booklet, facing left, front paws beside the chin, one hind leg stretched out behind. The left ear still stands up, the right one is folded.",
+   "box": [
+    -40,
+    60,
+    430,
+    400
+   ],
+   "joints": {
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      130,
+      350
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "Both heavy upper lids. dy<0 opens the eyes wider (awake for a moment), dy>0 lets them sink. They sink slowly and jump up again.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      130,
+      350
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      130,
+      330
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear, still a page corner that stands up. deg<0 bends it outward to the left.",
+     "at": [
+      96,
+      308
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ],
+      "sy": [
+       0.85,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -42,
+      "sy": 0.8
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear, a folded page corner. It hangs from its crease. sy<1 lifts the flap, like a page that wants to turn.",
+     "at": [
+      188,
+      283
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.75,
+       1.06
+      ]
+     }
+    },
+    "baby-arm-up": {
+     "what": "A front leg that's hidden upright behind the head. Only for needs-you and celebrating, always 0 otherwise.",
+     "at": [
+      104,
+      420
+     ],
+     "range": {
+      "deg": [
+       0,
+       2
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "baby-all": {
+     "what": "The whole creature, on the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the thin padded body.",
+     "at": [
+      214,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.96,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the ears. deg<0 lowers the nose, dy>0 sinks onto the paws.",
+     "at": [
+      165,
+      395
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": -5
+     }
+    },
+    "baby-tail": {
+     "what": "The ribbon tail. deg<0 lifts it. It wags.",
+     "at": [
+      258,
+      352
+     ],
+     "range": {
+      "deg": [
+       -24,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front paw, flat on the ground.",
+     "at": [
+      100,
+      436
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front leg, flat on the ground.",
+     "at": [
+      190,
+      436
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-arm-near-paw": {
+     "what": "Its paw. deg>0 lifts the toes, it taps.",
+     "at": [
+      192,
+      440
+     ],
+     "range": {
+      "deg": [
+       -2,
+       14
+      ]
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The hind leg, stretched out behind. deg<0 lifts the foot.",
+     "at": [
+      250,
+      430
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    },
+    "baby-leg-hind-foot": {
+     "what": "Its foot. It wiggles.",
+     "at": [
+      300,
+      425
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open, during the whole jump. Never when it's stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "baby-arm-up": {
+     "deg": -40,
+     "sy": 1.45,
+     "dx": -8
+    },
+    "baby-arm-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "baby-ear-near": {
+     "sy": -1
+    },
+    "baby-lids": {
+     "dy": -9
+    },
+    "baby-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It nods off: the lids sink slowly, the head follows, then the head jerks up a little, the lids open wide for a moment, and it starts again. One ear lifts like a page in a draft.",
+    "needs-you": "It holds one front paw up high next to its head and waves slowly. The near ear is folded up straight, like a page that has been opened. Eyes awake, mouth shut, calm.",
+    "celebrating": "It crouches, jumps with one paw up, both ears fly up, and it lands heavily. eyes-glad and mouth-open are on from 0.1 s until it has landed.",
+    "sleeping": "Deep asleep, chin down. Very slow, deep breathing, the pages rise and sink, one ear flap lifts a little with each breath.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, no keys for eyes-closed or lids. The pupils wander. No keys for the tail and none for arm-up.",
+    "talking": "It tells a story: the mouth opens and shuts a few times, the brows go up, the ears lift now and then."
+   },
+   "fallen": {
+    "turn": -176,
+    "pose": {
+     "baby-ear-far": {
+      "deg": -45
+     },
+     "baby-ear-near": {
+      "deg": -45
+     },
+     "baby-arm-far": {
+      "deg": -14
+     },
+     "baby-arm-near": {
+      "deg": 12
+     },
+     "baby-leg-hind": {
+      "deg": 6
+     },
+     "baby-lids": {
+      "dy": -10
+     },
+     "baby-head": {
+      "deg": 5
+     },
+     "baby-tail": {
+      "deg": -14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits upright like a book on a shelf, facing left, front paws on the ground, about to nod off. Both ears are folded down.",
+   "box": [
+    250,
+    -150,
+    530,
+    630
+   ],
+   "joints": {
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      460,
+      152
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both heavy upper lids. dy<0 opens the eyes wider (awake for a moment), dy>0 lets them sink. They sink slowly and jump up again.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      460,
+      152
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      460,
+      132
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear, a page corner. sy=1 as it is, sy<1 lifts the flap.",
+     "at": [
+      418,
+      70
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "sy": [
+       0.8,
+       1.06
+      ]
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear, a folded page corner. It hangs from its crease. sy<1 lifts the flap, like a page that wants to turn.",
+     "at": [
+      540,
+      72
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.75,
+       1.06
+      ]
+     }
+    },
+    "grown-arm-up": {
+     "what": "A front leg that's hidden upright behind the head. Only for needs-you and celebrating, always 0 otherwise.",
+     "at": [
+      436,
+      318
+     ],
+     "range": {
+      "deg": [
+       0,
+       2
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "grown-all": {
+     "what": "The whole creature, on the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -44,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "The upright body. dy>0 lets it sag down, deg<0 leans it forward (left).",
+     "ids": [
+      "grown-head-hold"
+     ],
+     "at": [
+      570,
+      445
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 78
+     }
+    },
+    "grown-body-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": 1,
+      "sy": {
+       "dy": -0.003861003861003861
+      }
+     },
+     "at": [
+      570,
+      445
+     ]
+    },
+    "grown-pages-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": 1,
+      "sy": {
+       "dy": -0.003861003861003861
+      }
+     },
+     "at": [
+      570,
+      445
+     ]
+    },
+    "grown-cover-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": 1,
+      "sy": {
+       "dy": -0.003861003861003861
+      }
+     },
+     "at": [
+      570,
+      445
+     ]
+    },
+    "grown-leg-far-top": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.003861003861003861
+      }
+     },
+     "at": [
+      436,
+      445
+     ]
+    },
+    "grown-leg-near-top": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.003861003861003861
+      }
+     },
+     "at": [
+      490,
+      445
+     ]
+    },
+    "grown-haunch": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0024
+      }
+     },
+     "at": [
+      600,
+      445
+     ]
+    },
+    "grown-body": {
+     "what": "Breathing: cover and chest together.",
+     "ids": [
+      "grown-body",
+      "grown-cover"
+     ],
+     "at": [
+      570,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "grown-pages": {
+     "what": "The loose pages of the chest. sx>1 fluffs them up, deg swings them.",
+     "at": [
+      466,
+      240
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.98,
+       1.02
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The big head with the ears. deg<0 lowers the nose, dy>0 lets it sink onto the chest.",
+     "at": [
+      520,
+      240
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dy": [
+       -8,
+       18
+      ]
+     },
+     "sleep": {
+      "dy": 64,
+      "deg": -9,
+      "dx": -6
+     }
+    },
+    "grown-tail": {
+     "what": "The ribbon tail on the ground at the right. deg<0 lifts it. It wags.",
+     "at": [
+      664,
+      424
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "dy": 2
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far front leg, stands on the ground.",
+     "at": [
+      440,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near front leg, stands on the ground.",
+     "at": [
+      488,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-leg-near-paw": {
+     "what": "Its paw. deg>0 lifts the toes, it taps.",
+     "at": [
+      510,
+      440
+     ],
+     "range": {
+      "deg": [
+       -2,
+       16
+      ]
+     }
+    },
+    "grown-foot": {
+     "what": "The hind foot. deg>0 lifts the toes, it taps.",
+     "at": [
+      606,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open, during the whole jump. Never when it's stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "grown-arm-up": {
+     "deg": -32,
+     "sy": 1.35,
+     "dx": -8
+    },
+    "grown-leg-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "grown-ear-near": {
+     "sy": -1
+    },
+    "grown-lids": {
+     "dy": -9
+    },
+    "grown-head": {
+     "deg": 4,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "It nods off: the lids sink slowly, the head follows, then the head jerks up a little, the lids open wide for a moment, and it starts again. One ear lifts like a page in a draft.",
+    "needs-you": "It holds one front paw up high next to its head and waves slowly. The near ear is folded up straight, like a page that has been opened. Eyes awake, mouth shut, calm.",
+    "celebrating": "It crouches, jumps with one paw up, both ears fly up, and it lands heavily. eyes-glad and mouth-open are on from 0.1 s until it has landed.",
+    "sleeping": "Deep asleep, chin down. Very slow, deep breathing, the pages rise and sink, one ear flap lifts a little with each breath.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, no keys for eyes-closed or lids. The pupils wander. No keys for the tail and none for arm-up.",
+    "talking": "It tells a story: the mouth opens and shuts a few times, the brows go up, the ears lift now and then.",
+    "working": "It reads along: the pupils go from left to right and jump back, the head follows a little, the near paw taps, the pages of the chest rustle. Mouth shut. Once the lids sink, and it catches itself."
+   },
+   "fallen": {
+    "turn": 97,
+    "pose": {
+     "grown-ear-far": {
+      "deg": 12
+     },
+     "grown-ear-near": {
+      "sy": -1,
+      "deg": -30
+     },
+     "grown-head": {
+      "deg": 8
+     },
+     "grown-tail": {
+      "deg": 84
+     },
+     "grown-leg-far": {
+      "deg": 14
+     },
+     "grown-leg-near": {
+      "deg": -10
+     },
+     "grown-foot": {
+      "deg": 10
+     },
+     "grown-lids": {
+      "dy": -13
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge and heavy, stands on four big paws, facing left. The two covers slope down like a roof over a thick block of pages, and its chin rests on the pages like on a pillow.",
+   "box": [
+    535,
+    -90,
+    705,
+    560
+   ],
+   "joints": {
+    "last-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      830,
+      190
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both heavy upper lids. dy<0 opens the eyes wider (awake for a moment), dy>0 lets them sink. They sink slowly and jump up again.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      830,
+      190
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      830,
+      170
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear, a page corner. sy=1 as it is, sy<1 lifts the flap.",
+     "at": [
+      770,
+      125
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "sy": [
+       0.8,
+       1.06
+      ]
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear, a folded page corner. It hangs from its crease. sy<1 lifts the flap, like a page that wants to turn.",
+     "at": [
+      912,
+      122
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.75,
+       1.06
+      ]
+     }
+    },
+    "last-arm-up": {
+     "what": "A front leg that's hidden upright behind the head. Only for needs-you and celebrating, always 0 otherwise.",
+     "at": [
+      796,
+      336
+     ],
+     "range": {
+      "deg": [
+       0,
+       2
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-pages-hold",
+      "last-cover-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      960,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "last-leg-hind-top": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0042
+      }
+     },
+     "at": [
+      1110,
+      440
+     ]
+    },
+    "last-body": {
+     "what": "Breathing of the huge padded book.",
+     "ids": [
+      "last-body",
+      "last-cover"
+     ],
+     "at": [
+      1000,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.02
+      ]
+     }
+    },
+    "last-pages": {
+     "what": "The thick block of loose pages under its chin. sx>1 fluffs them up, deg swings them.",
+     "at": [
+      850,
+      220
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the ears, rests on the pages. deg<0 lowers the nose, dy>0 sinks.",
+     "at": [
+      880,
+      270
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 58,
+      "deg": -4,
+      "dx": -6
+     }
+    },
+    "last-tail": {
+     "what": "The ribbon tail, hangs down behind on the right. deg<0 swings it out to the right.",
+     "at": [
+      1134,
+      146
+     ],
+     "range": {
+      "deg": [
+       -26,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-leg-far": {
+     "what": "The far front leg, stands on the ground.",
+     "at": [
+      780,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near front leg, stands on the ground.",
+     "at": [
+      924,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-near-paw": {
+     "what": "Its huge paw. deg>0 lifts the toes, it taps.",
+     "at": [
+      960,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1,
+       8
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "The near hind leg, stands on the ground.",
+     "at": [
+      1110,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-hind-far": {
+     "what": "The far hind leg, stands on the ground.",
+     "at": [
+      1028,
+      370
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open, during the whole jump. Never when it's stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "last-arm-up": {
+     "deg": -45,
+     "sy": 1.5,
+     "dx": -14,
+     "dy": -6
+    },
+    "last-leg-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "last-ear-near": {
+     "sy": -1
+    },
+    "last-lids": {
+     "dy": -8
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "It nods off: the lids sink slowly, the head follows, then the head jerks up a little, the lids open wide for a moment, and it starts again. One ear lifts like a page in a draft.",
+    "needs-you": "It holds one front paw up high next to its head and waves slowly. The near ear is folded up straight, like a page that has been opened. Eyes awake, mouth shut, calm.",
+    "celebrating": "It crouches, jumps with one paw up, both ears fly up, and it lands heavily. eyes-glad and mouth-open are on from 0.1 s until it has landed.",
+    "sleeping": "Deep asleep, chin down. Very slow, deep breathing, the pages rise and sink, one ear flap lifts a little with each breath.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, no keys for eyes-closed or lids. The pupils wander. No keys for the tail and none for arm-up.",
+    "talking": "It tells a story: the mouth opens and shuts a few times, the brows go up, the ears lift now and then.",
+    "working": "It reads along slowly: the pupils go from left to right and jump back, one huge paw taps in a slow beat, the pages under its chin rise and sink. Mouth shut."
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "last-ear-far": {
+      "deg": 60
+     },
+     "last-ear-near": {
+      "deg": -55
+     },
+     "last-hip": {
+      "deg": -2
+     },
+     "last-tail": {
+      "deg": -75
+     },
+     "last-leg-far": {
+      "deg": 16
+     },
+     "last-leg-near": {
+      "deg": -12
+     },
+     "last-leg-hind": {
+      "deg": 6
+     },
+     "last-leg-hind-far": {
+      "deg": -12
+     },
+     "last-lids": {
+      "dy": -10
+     }
+    }
+   }
+  }
+ }
+}

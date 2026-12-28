@@ -1,0 +1,892 @@
+{
+ "about": "A shy rabbit whose fur is house dust, the dust bunny from under your bed. Dark slate blue face, ears and paws, and a big, soft, light coat of pale dust that wobbles, puffs up and sheds see-through wisps. It likes to hide in its own dust. Its moves are soft and small, with quick little ducks.",
+ "forms": {
+  "baby": {
+   "about": "A small ball of pale fluff that lies pressed to the floor, seen from the front. A dark face with big orange eyes looks out low between the locks, two little paws under it. One ear is up, the other one folds over to the right. Shy.",
+   "box": [
+    20,
+    150,
+    300,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole ball of fluff, fixed at the floor. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The ball of dust, for breathing. It also puffs up when it is startled.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.93
+     }
+    },
+    "baby-wisps": {
+     "what": "See-through fluff at the edge, moves softly behind everything else.",
+     "at": [
+      170,
+      365
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.08
+      ],
+      "sy": [
+       0.96,
+       1.08
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The face with both ears and the fringe. dy>0 sinks into the fluff to hide, dy<0 peeks out. deg tips it.",
+     "at": [
+      170,
+      400
+     ],
+     "range": {
+      "dy": [
+       -6,
+       7
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "baby-ears-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 10,
+      "deg": -3
+     }
+    },
+    "baby-ear-left": {
+     "what": "The ear that stands up, on the left. deg<0 lets it fall outwards to the left, deg>0 turns it to the middle.",
+     "at": [
+      136,
+      300
+     ],
+     "range": {
+      "deg": [
+       -28,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -46
+     }
+    },
+    "baby-ear-right": {
+     "what": "The folded ear on the right. deg>0 lets it hang outwards, deg<0 lifts it.",
+     "at": [
+      204,
+      300
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "baby-ear-tip": {
+     "what": "The part of the right ear that folds over. deg<0 lifts it a bit, deg>0 lets it hang.",
+     "at": [
+      224,
+      232
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-fringe": {
+     "what": "The locks over the forehead. dy>0 falls over the eyes, dy<0 lifts and shows them.",
+     "at": [
+      170,
+      290
+     ],
+     "range": {
+      "dy": [
+       -7,
+       9
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-arm-left": {
+     "what": "The front paw on the left. dy<0 lifts it, deg>0 swings the paw out to the left.",
+     "at": [
+      145,
+      376
+     ],
+     "range": {
+      "dy": [
+       -5,
+       0
+      ],
+      "deg": [
+       -4,
+       8
+      ]
+     }
+    },
+    "baby-arm-right": {
+     "what": "The front paw on the right. dy<0 lifts it, deg<0 swings the paw out to the right.",
+     "at": [
+      193,
+      376
+     ],
+     "range": {
+      "dy": [
+       -5,
+       0
+      ],
+      "deg": [
+       -8,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left. It likes to look away.",
+     "at": [
+      168,
+      372
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-left": {
+     "deg": 150,
+     "dx": -48,
+     "dy": -62,
+     "sy": 1.2
+    },
+    "baby-fringe": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "The dust breathes and the wisps drift. The left ear turns and listens. It looks to one side, then sinks a bit into its fluff and slowly comes up again.",
+    "needs-you": "It holds one paw up high beside its head and keeps it there, peeks out from under the lifted fringe and looks at you, a bit shy.",
+    "startled": "It sinks into its fluff at once, the fringe falls over the eyes, the dust puffs up, and both ears drop. Then one eye peeks out.",
+    "celebrating": "It hops up twice with a big laugh, both ears fly up, and the fluff bounces after it.",
+    "sleeping": "A flat ball of fluff with the ears down and the fringe over the closed eyes. It breathes slowly."
+   }
+  },
+  "grown": {
+   "about": "A rabbit that crouches low in a coat of dust that is much too big, seen from the front. Head in the middle, two forelegs close together, long hind feet left and right. The left ear stands up very tall, the right one folds over outwards and hangs down beside its head. Both eyes are free. Shy.",
+   "box": [266, 0, 520, 480],
+   "joints": {
+    "grown-all": {
+     "what": "The whole rabbit, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The coat of dust on back and haunches, for breathing. It also puffs up.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.88
+     }
+    },
+    "grown-wisps": {
+     "what": "See-through fluff that comes off at the edge. It drifts slowly, a bit later than the body.",
+     "at": [
+      540,
+      330
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.97,
+       1.08
+      ],
+      "sy": [
+       0.97,
+       1.08
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "grown-ruff": {
+     "what": "The collar of dust under the head. sy>1 puffs up, dy>0 sinks.",
+     "at": [
+      518,
+      340
+     ],
+     "range": {
+      "dy": [
+       -5,
+       8
+      ],
+      "sx": [
+       0.96,
+       1.06
+      ],
+      "sy": [
+       0.95,
+       1.07
+      ]
+     },
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "grown-head": {
+     "what": "The head with both ears. dy>0 ducks into the collar to hide, dy<0 looks up. deg<0 tips it to the left, deg>0 to the right.",
+     "at": [
+      518,
+      360
+     ],
+     "range": {
+      "dy": [
+       -8,
+       16
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "ids": [
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 52,
+      "deg": -4
+     }
+    },
+    "grown-ear-left": {
+     "what": "The tall ear on the left. deg<0 lets it fall outwards to the left, deg>0 turns it to the middle.",
+     "at": [
+      492,
+      262
+     ],
+     "range": {
+      "deg": [
+       -30,
+       10
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": -56
+     }
+    },
+    "grown-ear-right": {
+     "what": "The folded ear on the right, its tip hangs outside beside the head. deg<0 lifts it to the middle, deg>0 lets it sink outwards to the right.",
+     "at": [
+      546,
+      262
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-ear-tip": {
+     "what": "The part of the right ear that folds outwards and hangs down beside the head. deg<0 swings it away to the right, deg>0 brings it closer to the cheek. It never covers the eye.",
+     "at": [
+      594,
+      112
+     ],
+     "range": {
+      "deg": [
+       -18,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-tuft": {
+     "what": "The locks on the forehead, wobble a bit later than the head.",
+     "at": [
+      518,
+      240
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     }
+    },
+    "grown-arm-left": {
+     "what": "The foreleg on the left. dy<0 lifts it, deg>0 swings the paw out to the left.",
+     "at": [
+      487,
+      350
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -3,
+       9
+      ]
+     }
+    },
+    "grown-arm-right": {
+     "what": "The foreleg on the right. dy<0 lifts it, deg<0 swings the paw out to the right.",
+     "at": [
+      549,
+      350
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -9,
+       3
+      ]
+     }
+    },
+    "grown-foot-left": {
+     "what": "The long hind foot on the left. deg>0 lifts the toes, for tapping.",
+     "at": [
+      466,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    },
+    "grown-foot-right": {
+     "what": "The long hind foot on the right. deg<0 lifts the toes, for tapping.",
+     "at": [
+      612,
+      440
+     ],
+     "range": {
+      "deg": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      518,
+      304
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised or begging.",
+     "at": [
+      518,
+      272
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-left": {
+     "deg": 152,
+     "dx": -48,
+     "dy": -66,
+     "sy": 1.22
+    }
+   },
+   "ideas": {
+    "idle": "The coat breathes and wisps drift. The tall ear turns and listens on its own. The folded ear sways softly beside the head, the eyes look over to you, then shyly away again.",
+    "working": "It dusts: both paws pat the floor in turn, quick and small, the head low and looking down at them, the tall ear bobs, and the coat wobbles after it.",
+    "needs-you": "It holds one front paw up high beside its head and keeps it there. The folded ear hangs still beside the head. Both eyes look at you with raised brows.",
+    "startled": "It ducks into its collar, both ears fall, and the dust puffs up. Then it slowly comes up again.",
+    "celebrating": "A big hop with a laugh, both ears fly open, then right back down, and the whole coat bounces. A second, smaller hop.",
+    "sleeping": "The head lies deep in the collar on the paws, both ears lie down, the coat has sunk flat. Slow breathing."
+   }
+  },
+  "last": {
+   "about": "A giant rabbit as wide as a sofa, seen from the front, crouching under an avalanche of pale dust that rises to the right. In a dark gap low on the left you see its small dark face with orange eyes and two thick front paws. Two huge ears hang down beside the gap like curtains. Heavy, slow and shy.",
+   "box": [650, 0, 580, 480],
+   "joints": {
+    "last-all": {
+     "what": "The whole heavy rabbit, fixed at the floor. dy<0 is a heavy, low hop. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The mountain of dust, for breathing. It also puffs up and shakes.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.01,
+      "sy": 0.92
+     }
+    },
+    "last-wisps": {
+     "what": "See-through fluff on top that comes off. It drifts slowly, later than the body.",
+     "at": [
+      980,
+      280
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.98,
+       1.06
+      ],
+      "sy": [
+       0.98,
+       1.07
+      ]
+     },
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "last-hem": {
+     "what": "The dust over the hind foot, follows the body a bit later.",
+     "at": [
+      1080,
+      350
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The small head in the gap. dy>0 ducks, dy<0 looks up. dx<0 to the left. deg tips it.",
+     "at": [
+      868,
+      380
+     ],
+     "range": {
+      "dy": [
+       -7,
+       14
+      ],
+      "dx": [
+       -9,
+       9
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "last-ear-left": {
+     "what": "The left curtain ear. deg<0 closes it over the face, deg>0 swings it open to the left.",
+     "at": [
+      782,
+      178
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ],
+      "sx": [
+       0.92,
+       1.06
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "last-ear-right": {
+     "what": "The right curtain ear. deg>0 closes it over the face, deg<0 swings it open to the right.",
+     "at": [
+      954,
+      178
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ],
+      "sx": [
+       0.92,
+       1.06
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-fringe": {
+     "what": "The heavy locks over the forehead, like the edge of an avalanche. dy>0 slides over the eyes, dy<0 lifts.",
+     "at": [
+      868,
+      190
+     ],
+     "range": {
+      "dy": [
+       -8,
+       14
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "last-arm-left": {
+     "what": "The thick front leg on the left. dy<0 lifts it, for patting the floor.",
+     "at": [
+      814,
+      370
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -2,
+       4
+      ]
+     }
+    },
+    "last-arm-right": {
+     "what": "The thick front leg on the right. dy<0 lifts it, for patting the floor.",
+     "at": [
+      922,
+      370
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -4,
+       2
+      ]
+     }
+    },
+    "last-foot": {
+     "what": "The big hind foot on the right. deg>0 lifts the toes, for thumping.",
+     "at": [
+      1140,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       7
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      868,
+      332
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 is surprised or begging.",
+     "at": [
+      868,
+      302
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-ear-left": {
+     "deg": 163,
+     "sy": 0.68,
+     "dx": 16,
+     "dy": 18
+    },
+    "last-fringe": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "The mountain of dust breathes slowly and the wisps drift. The ears close a bit like curtains, stay, and open again. The eyes look to one side and back.",
+    "working": "The two thick paws pat the floor in turn, slow and steady, the head looks down at them, and the dust wobbles after each pat.",
+    "needs-you": "It lifts one curtain ear up high beside the mountain and keeps it there, so that its face is free. Both eyes look at you with raised brows, calm.",
+    "startled": "Both curtains close over the face at once, the fringe slides down, and the dust puffs up. Then the curtains open by a hand and the eyes look out.",
+    "celebrating": "Both curtains fly open, a big laugh, one heavy hop and right back down, and the whole mountain wobbles like jelly.",
+    "sleeping": "The curtains are nearly closed, the head lies on the paws, the fringe is down, and the mountain has sunk. Slow, deep breathing."
+   }
+  }
+ }
+}

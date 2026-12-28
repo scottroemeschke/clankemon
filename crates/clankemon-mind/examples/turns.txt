@@ -1,0 +1,68 @@
+new-features|let people pin a note. needs a column, the endpoint and the button in the list|Added a pinned column, the endpoint to pin and unpin, and a pin button. Pinned notes come first.
+new-features|add an undo for deleting a project, everywhere|Deleting now marks the project for 30 days. Added undo in the toast, the API and the trash page.
+new-projects-and-prototypes|start a new repo for a small habit tracker, next + sqlite, just the skeleton|Created the project with one page, a database file and a README.
+web-frontends|build the settings page with three tabs, use our Tabs component|Built SettingsPage with Profile, Billing and Notifications, each with its own form.
+mobile-and-desktop-apps|the swift app needs a share sheet on the detail screen|Added a share button to DetailView that opens the system share sheet with the link and the title.
+command-line-tools|add a --json flag and a subcommand 'list' to our cli|Added the list subcommand and a --json option for all commands. Help texts are updated.
+backends-and-apis|we need an endpoint that returns orders by customer, paginated|Added GET /customers/:id/orders with cursor pagination.
+integrations-with-other-services|hook up stripe webhooks so a paid invoice activates the account|Added a webhook route that checks Stripe's signature and activates the account on invoice.paid.
+libraries-and-packages|make the public api of our date lib smaller, and publish 2.0 to npm|Reduced the exports to six functions, wrote a changelog and published 2.0.0.
+automation-and-scripts|write me something that backs up my notes folder every night|Wrote backup.sh and a cron entry for 2:30. It keeps the last 14 copies.
+games-and-graphics|enemies should flank the player instead of running straight at him|Enemies now pick a point beside the player and path around obstacles. Tuned the distance to 4 meters.
+games-and-graphics|the water shader looks flat, add foam at the edges|Added depth based foam and a second normal map that scrolls slower.
+hardware-and-embedded|read the bme280 over i2c on the esp32 and print it every 10s|Added a driver for the sensor and a task that prints temperature and humidity every ten seconds.
+bugs|totals are off by one cent sometimes, why|Prices were added as floats. Changed it to cents as integers, and the totals match now.
+bugs|the date picker shows the wrong month in january|The month was computed with a modulo that returned 0 for December. Fixed.
+incidents|checkout is returning 500s for everyone since 10 minutes, help|The new config had an empty payment key. Rolled it back, errors stopped at 14:12.
+incidents|write the timeline of yesterday's outage, what we knew when|Wrote the timeline from the first alert to the fix, with three open follow-ups.
+performance|the dashboard takes 6 seconds to load, make it fast|Loaded the four widgets in parallel and cached the totals. It's 0.9 seconds now.
+refactoring-and-cleanup|this file is 1400 lines, split it up without changing behavior|Split it into five modules. All tests pass, no behavior changed.
+dependencies-and-upgrades|bump react to 19 and fix whatever breaks|Updated React and two libraries, replaced the removed APIs in nine files.
+porting-and-migrations|move this from jquery to plain ts, file by file|Ported the first six files. The old plugin is gone.
+porting-and-migrations|we're leaving heroku for fly, move everything|Created the Fly configuration, moved the variables and the database, and switched the worker.
+testing|cover the discount logic with unit tests|Added 14 tests for percentages, fixed amounts and expired codes. All pass.
+testing|this test fails about every tenth time|It depended on the order of two promises. It now waits for both, 200 runs passed.
+code-review|look at PR 212 and tell me what worries you|Two problems: the lock isn't released on an error, and the retry has no limit. The rest looks good.
+code-review|write the pr description|Wrote a description with the reason, the changes and how to test it.
+security|is there any way to inject something through the search field|Yes, the sort parameter went into the query unchecked. It's a fixed list of columns now.
+logins-and-permissions|add sign in with google and keep the session for 30 days|Added Google sign-in and a session cookie that lasts 30 days.
+logins-and-permissions|editors shouldn't be able to delete workspaces|Added a role check to the delete route and hid the button for editors.
+accessibility|can you use the menu with only the keyboard? fix it if not|The menu now opens with Enter, moves with the arrow keys and returns the focus on Escape.
+git-and-version-control|i committed to main by accident, move the last 3 commits to a branch|Created feature/import with the three commits and reset main to origin.
+git-and-version-control|resolve the conflicts|Resolved four conflicts in two files, kept both changes in routes.ts and finished the merge.
+computer-and-environment-setup|node is the wrong version in my terminal but right in vscode|Your .zshrc loaded an old nvm default. Set it to 24 and removed the second entry.
+computer-and-environment-setup|set up neovim like my vscode keys|Installed the plugins and mapped the 20 shortcuts you use most.
+builds-and-project-configuration|vite build can't find the alias @/lib|Added the alias to vite.config.ts and tsconfig.json. The build works.
+builds-and-project-configuration|turn on strict in tsconfig and set up biome|Turned on strict, added a Biome config and a format command.
+converting-and-processing-files|turn these 40 word files into markdown|Converted 40 files. Two had tables that I checked by hand.
+converting-and-processing-files|regex to pull all invoice numbers out of this text|The pattern is INV-\d{4}-\d{5}. It finds 212 numbers in your file.
+ci-pipelines|the github action fails at the install step|The cache key pointed to an old lockfile. Fixed the workflow, the run is green.
+cloud-and-infrastructure|terraform for an s3 bucket behind cloudfront with our domain|Wrote the bucket, the distribution, the certificate and the DNS record.
+containers|the docker image is 2gb, wtf|Used a slim base and a second stage. It's 180 MB now.
+containers|pods keep restarting with OOMKilled|The memory limit was 128 MB. Raised it to 512 MB and added a request.
+releases-and-deployments|ship it|Tagged v3.4.0, deployed to all regions, health checks are fine.
+monitoring-and-logging|i want an alert when the queue is longer than 1000 for 5 minutes|Added a metric for the queue length and an alert that goes to the on-call channel.
+databases|this query does a full scan, what index do i need|Added an index on (tenant_id, created_at). It takes 4 ms instead of 900.
+data-pipelines-and-scraping|get all job posts from these 12 pages into a csv every morning|Wrote a scraper that collects title, city and salary, removes doubles and writes a CSV each day.
+data-analysis-and-charts|did the new onboarding change anything? data is in signups.csv|Activation went from 31 to 38 percent. With 1,900 people in each group, that's unlikely to be chance. The chart is in report.html.
+machine-learning|fine-tune the small model on our support tickets|Prepared 8,000 examples, trained three epochs. Accuracy on the test set went from 71 to 84 percent.
+ai-features-and-prompts|the summary prompt keeps inventing dates|Added a rule to only use dates from the text, and two examples. 20 of 20 test texts are right now.
+agents-and-agent-setup|make a skill that writes our release notes|Created the skill release-notes with instructions and an example.
+agents-and-agent-setup|claude keeps running the slow tests, stop it from doing that|Added a rule to CLAUDE.md and a hook that blocks the full test run.
+understanding-code|where do we decide if a user is on the free plan|In plan.ts, getPlan() reads the subscription. It's called from three places, and the middleware caches it.
+understanding-code|explain what this function does like i'm new here|It groups events by session and drops those without an end. The odd loop handles events that arrive late.
+research-and-learning|what's the difference between sse and websockets, when would i use which|SSE sends only from the server and is simpler. WebSockets go both ways. For your progress bar, SSE is enough.
+architecture-and-technical-planning|how should we split this into services? don't write code yet|I'd keep one service and split off only the image work. The document has three options with their trade-offs.
+product|turn these 30 interview notes into the top problems|Five problems came up more than six times. The biggest one is finding old invoices.
+product|write the requirements for team accounts|Wrote the goals, eight requirements, and what we leave out.
+project-management|what did we get done this week, for the monday meeting|Seven tickets are done, two are blocked by the review. The summary is in the document.
+leading-people|help me write feedback for someone who is great but misses every deadline|Wrote a draft with two concrete examples, what works well, and one agreement for next month.
+marketing|write three posts for our launch on product hunt and linkedin|Wrote three posts with different angles, each with a short and a long version.
+business-and-finances|what should the pro plan cost? here are our costs per user|At 4 euros cost per user, I'd start at 15. The table shows three prices and their margins.
+ui-and-visual-design|this page looks crowded, make it calmer|Doubled the spacing between sections, removed four borders and used one accent color.
+technical-writing|write a getting started guide for the sdk|Wrote a guide with installation, the first request and common errors.
+writing-and-presenting|i have a 10 minute talk about caching on thursday, make an outline|Made an outline with six parts and a story for the start.
+writing-and-presenting|make this email to the whole company shorter and friendlier|Cut it from 300 to 120 words, and put the date at the top.
+translation-and-localization|add german and french, all strings are in en.json|Created de.json and fr.json with 340 texts each. Twelve that were unclear are marked.
+translation-and-localization|dates and prices should look right for people in japan|Dates and prices now follow the language of the browser, with yen without decimals.
+translation-and-localization|the german buttons are too long and break the layout, find shorter words|Found shorter words for nine buttons, for example Sichern instead of Einstellungen speichern.

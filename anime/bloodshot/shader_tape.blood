@@ -1,0 +1,260 @@
+/// A picture played from a worn VHS tape, and a picture on a curved television tube.
+///
+/// Both read the finished frame through `device const uchar4 *src [[buffer(2)]]`, so they stack:
+/// stamp the tape first, then the tube. Every amount at 0 leaves its part of the picture alone.
+/// `frame` is the picture's number, so noise and wobble are the same on every render.
+namespace bloodshot.gpu
+
+pub const CUSTOM_SHADER_VHS: u32 = 40u32
+pub const CUSTOM_SHADER_CRT: u32 = 41u32
+
+/// Slots of `vhs`, sizes in pixels of a 1080-line picture:
+/// 0 softness of the lines, 1 width of the color bleed, 2 color shift to the right,
+/// 3 noise, 4 color noise, 5 wobble, 6 torn lines at the bottom, 7 tracking error,
+/// 8 scan lines, 9 saturation, 10 lifted blacks, 11 bright edges, 12 white dropouts, 13 frame.
+priv const VHS_MSL: str = "
+inline float vhs_rnd(uint x, uint y, uint s) {
+    return bm_u01(bm_hash32((x * 0x1f123bb5u) ^ bm_hash32((y * 0x05491333u) ^ bm_hash32(s))));
+}
+inline float3 vhs_yiq(device const uchar4 *src, constant BmCustomUni &u, float x, int y) {
+    float cx = clamp(x, 0.0f, float(u.w) - 1.0f);
+    int x0 = int(floor(cx));
+    int x1 = min(x0 + 1, int(u.w) - 1);
+    int cy = clamp(y, 0, int(u.h) - 1);
+    float f = cx - float(x0);
+    uchar4 a = src[uint(cy) * u.stride + uint(x0)];
+    uchar4 b = src[uint(cy) * u.stride + uint(x1)];
+    float3 p = mix(float3(float(a.z), float(a.y), float(a.x)), float3(float(b.z), float(b.y), float(b.x)), f) / 255.0f;
+    return float3(dot(p, float3(0.299f, 0.587f, 0.114f)),
+                  dot(p, float3(0.596f, -0.274f, -0.322f)),
+                  dot(p, float3(0.211f, -0.523f, 0.312f)));
+}
+kernel void vhs_pass(
+    device uchar4 *img [[buffer(0)]],
+    constant BmCustomUni &u [[buffer(1)]],
+    device const uchar4 *src [[buffer(2)]],
+    uint2 gid [[thread_position_in_grid]]
+) {
+    if (gid.x >= u.rw || gid.y >= u.rh) return;
+    uint gx = u.x0 + gid.x;
+    uint gy = u.y0 + gid.y;
+    if (gx >= u.w || gy >= u.h) return;
+    float k = float(u.h) / 1080.0f;
+    uint fr = uint(max(u.params[13], 0.0f));
+    // A tape holds 480 lines. Each is a bit more than two of our pixels high.
+    float line_h = float(u.h) / 480.0f;
+    uint ln = uint(floor(float(gy) / line_h));
+    int sy = int(floor((float(ln) + 0.5f) * line_h));
+    float v = float(gy) / float(u.h);
+
+    // The tape never runs quite evenly: a slow sway and a small jump of each line.
+    float ft = float(fr);
+    float sway = sin(v * 9.0f + ft * 0.21f) * 0.6f + sin(v * 23.0f - ft * 0.13f) * 0.4f;
+    float jump = vhs_rnd(ln, fr, 11u) - 0.5f;
+    float dx = u.params[5] * k * (sway * 0.7f + jump * 0.9f);
+
+    // The bottom lines, where the head switches.
+    float bottom = clamp((v - 0.972f) / 0.028f, 0.0f, 1.0f) * clamp(u.params[6], 0.0f, 1.0f);
+    dx += bottom * k * (60.0f + 90.0f * vhs_rnd(ln, fr, 12u));
+
+    // A tracking error is a band that wanders upwards.
+    float track = clamp(u.params[7], 0.0f, 1.0f);
+    float pos = 1.2f - fract(ft * 0.0065f + 0.31f) * 1.4f;
+    float band = track * (1.0f - smoothstep(0.0f, 0.055f, abs(v - pos)));
+    dx += band * k * (vhs_rnd(ln, fr, 13u) - 0.3f) * 90.0f;
+
+    float x = float(gx) - dx;
+    float soft = max(u.params[0], 0.0f) * k;
+    float yy = 0.0f;
+    float wide = 0.0f;
+    float ws = 0.0f;
+    for (int i = -4; i <= 4; i++) {
+        float t = float(i) / 4.0f;
+        float w = exp(-2.2f * t * t);
+        yy += w * vhs_yiq(src, u, x + t * soft * 2.0f, sy).x;
+        wide += w * vhs_yiq(src, u, x + t * soft * 5.0f, sy).x;
+        ws += w;
+    }
+    yy /= ws;
+    wide /= ws;
+    // The recorder sharpens what it lost, so edges get a thin bright line.
+    yy += (yy - wide) * max(u.params[11], 0.0f);
+
+    float bleed = max(u.params[1], 0.0f) * k;
+    float shift = u.params[2] * k;
+    float2 iq = float2(0.0f);
+    float cs = 0.0f;
+    for (int j = -8; j <= 8; j++) {
+        float t = float(j) / 8.0f;
+        float w = exp(-2.0f * t * t);
+        float3 c = vhs_yiq(src, u, x - shift + t * bleed, sy + ((j & 1) == 0 ? 0 : int(line_h)));
+        iq += w * c.yz;
+        cs += w;
+    }
+    iq /= cs;
+
+    float dirt = 1.0f + 5.0f * band + 5.0f * bottom;
+    uint nx = uint(float(gx) / (2.5f * k));
+    float n = vhs_rnd(nx, ln, fr * 7u + 1u) - 0.5f;
+    float n2 = vhs_rnd(nx / 3u, ln, fr * 7u + 2u) - 0.5f;
+    yy += (n * 0.6f + n2 * 0.6f) * max(u.params[3], 0.0f) * dirt;
+    uint bx = uint(float(gx) / (22.0f * k));
+    float ci = vhs_rnd(bx, ln / 2u, fr * 7u + 3u) - 0.5f;
+    float cq = vhs_rnd(bx, ln / 2u, fr * 7u + 4u) - 0.5f;
+    iq += float2(ci, cq) * max(u.params[4], 0.0f) * dirt;
+
+    // Where the coating is gone, the player shows a short white streak.
+    float drop = max(u.params[12], 0.0f);
+    float hit = vhs_rnd(ln, fr, 21u);
+    if (hit < drop * (0.004f + 0.25f * band)) {
+        float start = vhs_rnd(ln, fr, 22u) * float(u.w);
+        float len = (0.03f + 0.10f * vhs_rnd(ln, fr, 23u)) * float(u.w);
+        float d = (float(gx) - start) / len;
+        if (d >= 0.0f && d <= 1.0f) yy = mix(yy, 0.95f, (1.0f - d) * 0.8f);
+    }
+
+    iq *= max(u.params[9], 0.0f) * (1.0f - 0.7f * band);
+    float lift = clamp(u.params[10], 0.0f, 0.5f);
+    yy = lift + yy * (1.0f - lift * 1.4f);
+    float scan = clamp(u.params[8], 0.0f, 1.0f);
+    yy *= 1.0f - scan * (((ln + fr) & 1u) == 0u ? 0.0f : 0.5f);
+
+    float3 rgb = float3(yy + 0.956f * iq.x + 0.621f * iq.y,
+                        yy - 0.272f * iq.x - 0.647f * iq.y,
+                        yy - 1.106f * iq.x + 1.703f * iq.y);
+    uint idx = gy * u.stride + gx;
+    uchar4 old = src[idx];
+    float3 was = float3(float(old.z), float(old.y), float(old.x)) / 255.0f;
+    rgb = clamp(mix(was, rgb, clamp(u.alpha, 0.0f, 1.0f)), 0.0f, 1.0f) * 255.0f + 0.5f;
+    img[idx] = uchar4(uchar(rgb.z), uchar(rgb.y), uchar(rgb.x), old.w);
+}
+"
+
+/// Slots of `crt`: 0 curve of the glass, 1 scan lines, 2 colored dots, 3 width of a dot triple in
+/// pixels, 4 glow, 5 dark corners, 6 brightness, 7 number of lines, 8 flicker, 9 reflection on the
+/// glass, 10 colors apart at the edges, 11 how far the thick rim of the glass bends the picture,
+/// in pixels, 12 light and shade on the rim, 13 frame, 14 radius of the corners in pixels,
+/// 15 above 0 fills the whole rectangle: still bent, but without a black edge, to be put behind a drawn television.
+/// With 1, 2 and 4 at 0 only the glass is left.
+priv const CRT_MSL: str = "
+inline float3 crt_px(device const uchar4 *src, constant BmCustomUni &u, float2 p) {
+    float2 q = clamp(p - 0.5f, float2(0.0f), float2(float(u.w) - 1.001f, float(u.h) - 1.001f));
+    uint x0 = uint(q.x);
+    uint y0 = uint(q.y);
+    float2 f = q - float2(float(x0), float(y0));
+    uint i = y0 * u.stride + x0;
+    uchar4 a = src[i];
+    uchar4 b = src[i + 1u];
+    uchar4 c = src[i + u.stride];
+    uchar4 d = src[i + u.stride + 1u];
+    float3 t = mix(float3(float(a.z), float(a.y), float(a.x)), float3(float(b.z), float(b.y), float(b.x)), f.x);
+    float3 l = mix(float3(float(c.z), float(c.y), float(c.x)), float3(float(d.z), float(d.y), float(d.x)), f.x);
+    return bm_to_lin(mix(t, l, f.y) / 255.0f);
+}
+kernel void crt_pass(
+    device uchar4 *img [[buffer(0)]],
+    constant BmCustomUni &u [[buffer(1)]],
+    device const uchar4 *src [[buffer(2)]],
+    uint2 gid [[thread_position_in_grid]]
+) {
+    if (gid.x >= u.rw || gid.y >= u.rh) return;
+    uint gx = u.x0 + gid.x;
+    uint gy = u.y0 + gid.y;
+    if (gx >= u.w || gy >= u.h) return;
+    float2 size = float2(float(u.w), float(u.h));
+    float k = size.y / 1080.0f;
+    float2 at = float2(float(gx) + 0.5f, float(gy) + 0.5f);
+    float2 c = at / size * 2.0f - 1.0f;
+    float bend = max(u.params[0], 0.0f);
+    float2 w = c * (1.0f + bend * float2(c.y * c.y, c.x * c.x));
+    // Full: just so much bigger that the corners of the picture are in the corners of the frame.
+    bool full = u.params[15] > 0.5f;
+    if (full) w /= 1.0f + bend;
+    float2 p = (w * 0.5f + 0.5f) * size;
+
+    // Rounded corners of the tube, soft over two pixels.
+    float2 edge = (1.0f - abs(w)) * size * 0.5f;
+    float r = max(u.params[14], 0.0f) * k;
+    float2 o = max(float2(r) - edge, float2(0.0f));
+    float inside = min(min(edge.x, edge.y), r - length(o));
+    float cover = (!full && (bend > 0.0f || r > 0.0f)) ? smoothstep(0.0f, 2.5f * k, inside) : 1.0f;
+
+    // The glass is thick at its rim. It pulls the picture inwards there, a lot at the very edge,
+    // and each color by a different amount.
+    float rim_w = 95.0f * k;
+    float2 near = clamp(1.0f - edge / rim_w, 0.0f, 1.0f);
+    float2 pull = float2(w.x < 0.0f ? 1.0f : -1.0f, w.y < 0.0f ? 1.0f : -1.0f) * near * near * near * max(u.params[11], 0.0f) * k;
+    p += pull;
+
+    float2 apart = w * u.params[10] * k - pull * 0.16f;
+    float3 col = crt_px(src, u, p);
+    if (abs(apart.x) + abs(apart.y) > 0.001f) {
+        col.x = crt_px(src, u, p + apart).x;
+        col.z = crt_px(src, u, p - apart).z;
+    }
+
+    // Bright parts light up the glass around them.
+    float glow = max(u.params[4], 0.0f);
+    if (glow > 0.0f) {
+        float3 sum = float3(0.0f);
+        float ws = 0.0f;
+        for (int i = 0; i < 24; i++) {
+            float a = float(i) * 2.39996f;
+            float d = sqrt((float(i) + 0.5f) / 24.0f);
+            float g = exp(-1.8f * d * d);
+            sum += g * crt_px(src, u, p + float2(cos(a), sin(a)) * d * 26.0f * k);
+            ws += g;
+        }
+        col += (sum / ws) * glow;
+    }
+
+    float lum = clamp(dot(col, float3(0.2126f, 0.7152f, 0.0722f)), 0.0f, 1.0f);
+    float lines = max(u.params[7], 60.0f);
+    float ph = fract(p.y / size.y * lines);
+    float beam = 0.5f - 0.5f * cos(ph * 6.2831853f);
+    // A bright line is thicker, so it nearly closes the gap to the next one.
+    float scan = clamp(u.params[1], 0.0f, 1.0f) * (1.0f - 0.55f * lum);
+    col *= 1.0f - scan * (1.0f - beam);
+
+    float mask = clamp(u.params[2], 0.0f, 1.0f);
+    float pitch = max(u.params[3], 3.0f);
+    float stripe = fract(float(gx) / pitch) * 3.0f;
+    float3 dotc = float3(stripe < 1.0f ? 1.0f : 0.0f, (stripe >= 1.0f && stripe < 2.0f) ? 1.0f : 0.0f, stripe >= 2.0f ? 1.0f : 0.0f);
+    col *= mix(float3(1.0f), dotc * 1.9f + 0.37f, mask);
+
+    float2 vg = 1.0f - w * w;
+    float dark = pow(clamp(vg.x * vg.y * 1.6f + 0.04f, 0.0f, 1.0f), 0.55f);
+    col *= mix(1.0f, dark, clamp(u.params[5], 0.0f, 1.0f));
+    float fl = bm_u01(bm_hash32(uint(max(u.params[13], 0.0f)) + 77u)) - 0.5f;
+    col *= max(u.params[6], 0.0f) * (1.0f + fl * max(u.params[8], 0.0f));
+
+    // A window far behind you, on the upper left of the glass.
+    float2 h = (w - float2(-0.52f, -0.60f)) / float2(0.40f, 0.26f);
+    float shine = exp(-2.4f * dot(h, h)) * max(u.params[9], 0.0f);
+    col += float3(0.75f, 0.88f, 1.0f) * shine;
+
+    // The rim is a bit darker, with a thin light on it that is strongest at the top left.
+    float rim = max(u.params[12], 0.0f);
+    if (rim > 0.0f) {
+        float t = clamp(1.0f - inside / (42.0f * k), 0.0f, 1.0f);
+        col *= 1.0f - 0.55f * min(rim, 1.0f) * t * t;
+        float line = (inside - 5.0f * k) / (3.2f * k);
+        float side = clamp(0.5f - 0.32f * w.x - 0.42f * w.y, 0.0f, 1.0f);
+        col += float3(0.80f, 0.90f, 1.0f) * exp(-line * line) * side * side * 0.16f * rim;
+    }
+
+    uint idx = gy * u.stride + gx;
+    uchar4 old = src[idx];
+    float3 was = float3(float(old.z), float(old.y), float(old.x)) / 255.0f;
+    float3 rgb = mix(was, bm_to_srgb(col * cover), clamp(u.alpha, 0.0f, 1.0f)) * 255.0f + 0.5f;
+    img[idx] = uchar4(uchar(rgb.z), uchar(rgb.y), uchar(rgb.x), old.w);
+}
+"
+
+pub fn vhs_spec() -> CustomShaderSpec {
+    CustomShaderSpec { id: CUSTOM_SHADER_VHS, name: "vhs", entry: "vhs_pass", msl: VHS_MSL }
+}
+
+pub fn crt_spec() -> CustomShaderSpec {
+    CustomShaderSpec { id: CUSTOM_SHADER_CRT, name: "crt", entry: "crt_pass", msl: CRT_MSL }
+}

@@ -1,0 +1,166 @@
+/// Ending. "Rendered with Bloodshot" rises out of a pool of blood, after the television is off. Then physics gets
+/// hold of the letters: they crumble to sand, and the sand runs out through three slits in the middle.
+/// The movement comes from Bloodshot's material solver (`melt.blood`). `target/ending.mp4` and `target/ending-pool.mp4`
+/// are the moving letters and their mirror image. This draws their glow, the pool and the rain.
+/// The look comes from Kit Langton's BLOOD film: red serif letters on black that glow, blood rain,
+/// and their reflection in a pool that ripples when they land. Try --params.
+namespace bloodshot.ending
+
+priv const W: f32 = 1680.0
+priv const H: f32 = 1080.0
+priv const MID: f32 = W * 0.5
+priv const POOL: f32 = 690.0
+priv const FACE: u8 = 16u8
+priv const LENGTH_MS: u64 = 8500
+priv const SMALL_MS: u64 = 450
+priv const HIT_MS: u64 = 1250
+priv const OUT_MS: u64 = 7600
+/// The picture at which the simulation takes over.
+priv const LOOSE: u64 = 80
+/// When the slits open. From then on the pool is gone, and the sand may be seen below it.
+priv const SLITS_MS: u64 = 4833
+priv const RED: ui.Color = ui.Color.srgb(255u8, 58u8, 44u8, 1.0)
+priv const DEEP: ui.Color = ui.Color.srgb(214u8, 30u8, 30u8, 1.0)
+priv const BLACK: ui.Color = ui.Color.srgb(3u8, 1u8, 2u8, 1.0)
+
+pub struct Ending {
+    priv small: bloodshot.DisplayLine
+    priv big: bloodshot.DisplayLine
+    priv rain: f32
+    priv glow: f32
+    priv loose: bloodshot.VideoPlate
+    priv pool: bloodshot.VideoPlate
+}
+
+impl bloodshot.Painter for Ending {
+    fn draw(r: Ending, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        let t = sample.t_ns
+        let st = v.style(ui.Style { bg: .Some(BLACK) })
+        v.stack("root", ui.Box { style: st, w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut v =>
+            let now = bloodshot.secs(t)
+            let since = now - bloodshot.secs(bloodshot.ms(HIT_MS))
+            let out = 1.0 - bloodshot.ramp(t, bloodshot.ms(OUT_MS), bloodshot.ms(880))
+            let hit = bloodshot.flash(t, bloodshot.ms(HIT_MS + 120), bloodshot.ms(900))
+
+            // The letters come up out of the pool, so nothing below its surface may show.
+            let rise = bloodshot.WordLanding {
+                since_s: since, stagger: .CenterOut, gap_s: 0.028, response_s: 0.62, damping: 0.78
+                from_scale: 1.0, from_dy_pt: 230.0
+            }
+            let spot = bloodshot.DisplaySpot { x: MID, y: POOL - 14.0, ink: RED, top_ink: .Some(DEEP), seat_sole: true }
+            let halo = bloodshot.HalationPass {
+                tight_intensity: 0.34 * r.glow, wide_intensity: 0.46 * r.glow
+                wide_radius_px: 60.0, flare: hit * 0.9 * r.glow
+            }
+            let size = r.big.face.size_pt
+            let above = bloodshot.gpu.Mask {
+                shape: .RoundedBox, center_x_px: MID, center_y_px: POOL - 1000.0
+                half_width_px: 16384.0, half_height_px: 1000.0, feather_px: 3.0
+            }
+            let free = sample.frame >= LOOSE
+            let vt = if free { ((sample.frame - LOOSE) * 2 + 1) * 1_000_000_000 / 48 } else { 0u64 }
+            let dry = 1.0 - bloodshot.ramp(t, bloodshot.ms(SLITS_MS - 250), bloodshot.ms(500))
+            let all = ui.Rect.new(0.0, 0.0, W, H)
+            let key = bloodshot.gpu.LumaKey { tolerance: 0.002, feather: 0.045 }
+            for pass in 0..2 {
+                stage.layer_begin(v, bloodshot.gpu.LayerTransform { opacity: out })
+                // The movie has a black background, which would cover the glow and the rain.
+                if free { stage.layer_effect(bloodshot.gpu.LayerEffect.luma_key(key)) }
+                if !free { stage.layer_effect(bloodshot.gpu.LayerEffect.mask(above)) }
+                if pass == 0 { halo.apply(mut stage) }
+                if free { stage.video(r.loose, vt, all, 1.0) }
+                else { r.big.draw_with(mut stage, spot) { i, n => rise.pose(i, n, size) } }
+                stage.layer_end(v)
+            }
+
+            // The pool: the same letters upside down. They shake hard on landing, and then settle.
+            let calm = 9.0 + 46.0 * hit
+            let mirror = bloodshot.MirrorReflect {
+                gap_pt: 14.0, opacity: 0.62 * out * dry, squash_y: 0.92, depth_cap: 1.05, feather_cap: 0.5
+                blur_px: 2.0, ripple_x_px: calm, ripple_y_px: calm * 0.5, ripple_time_s: now * 6.0
+            }
+            let below = bloodshot.gpu.Mask { center_y_px: POOL + 1000.0, ..above }
+            mirror.draw_layer(mut stage, v, (POOL, r.big.cap_pt)) { mut s =>
+                if free { s.layer_effect(bloodshot.gpu.LayerEffect.luma_key(key)) }
+                s.layer_effect(bloodshot.gpu.LayerEffect.mask(below))
+                if free { s.video(r.pool, vt, all, 1.0) }
+                else { r.big.draw_with(mut s, spot) { i, n => mirror.reflect_pose(rise.pose(i, n, size), r.big.cap_pt) } }
+            }
+
+            let first = bloodshot.ramp(t, bloodshot.ms(SMALL_MS), bloodshot.ms(420)) * out
+            let over = bloodshot.DisplaySpot { x: MID, y: POOL - 300.0, ink: RED }
+            // Its glow grows to that of the big letters, because the sand of both lines glows the same.
+            let warm = bloodshot.ramp(t, bloodshot.ms(2300), bloodshot.ms(1000))
+            let faint = bloodshot.HalationPass {
+                tight_intensity: 0.22 + (0.34 * r.glow - 0.22) * warm, wide_intensity: 0.24 + (0.46 * r.glow - 0.24) * warm
+            }
+            if !free {
+                bloodshot.draw_halated(mut stage, v, faint, first) { mut s => r.small.draw(mut s, over) }
+            }
+
+            let storm = r.rain * bloodshot.ramp(t, bloodshot.ms(250), bloodshot.ms(700)) * out
+            let drops = bloodshot.gpu.blood_rain_params(storm, 0.07, 0.8, hit * 0.35, 7.0)
+            stage.shader(ui.Rect.new(0.0, 0.0, W, H), bloodshot.gpu.ShaderKind.custom(bloodshot.gpu.CUSTOM_SHADER_BLOOD_RAIN, drops.raw()), now, 1.0)
+        }
+    }
+}
+
+priv fn film(font: str, squeeze: f32, rain: f32, glow: f32, wav: str, loose: bloodshot.VideoPlate, pool: bloodshot.VideoPlate) -> bloodshot.Scene<Ending>
+    needs { std.sys.Fs, bloodshot.TextHost } fails { bloodshot.Error } {
+    if !bloodshot.register_font_file(font, FACE) { fail bloodshot.err(bloodshot.ErrorKind.Host, "cannot load the font $font") }
+    let big = bloodshot.DisplayLine.shape("BLOODSHOT", bloodshot.DisplayFace { slot: FACE, size_pt: 262.0, squeeze, tracking_em: 0.005 })?
+    let small = bloodshot.DisplayLine.shape("RENDERED WITH", bloodshot.DisplayFace { slot: FACE, size_pt: 46.0, squeeze: 0.86, tracking_em: 0.16 })?
+
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Black")
+    seq.seek(bloodshot.ms(HIT_MS))
+    let _ = seq.beat("Rise")
+    seq.seek(bloodshot.ms(LENGTH_MS))
+    let track = audio.sfx.Track.new(bloodshot.ms(LENGTH_MS), 48000u32)
+    let at = HIT_MS.to_f64() / 1000.0
+    track.add_velvet_swell(bloodshot.ms(SMALL_MS), audio.sfx.VelvetCue { dur_s: 7.3, hit_s: at + 0.1 - 0.45, gong_level: 0.6, bass_level: 1.6 })
+    track.add_cinema_impact(at + 0.1, 0.7, -9.0)
+    bloodshot.write_wav_i16(wav, track.master_clean(-20.0, -2.0))?
+    bloodshot.Scene<Ending> {
+        title: "Ending", duration_ns: bloodshot.ms(LENGTH_MS), rig: Ending { small: move small, big: move big, rain, glow, loose, pool }
+        spec: bloodshot.CanvasSpec {
+            width_px: bloodshot.EvenPx(1680u32), height_px: bloodshot.EvenPx(1080u32), fps: bloodshot.Fps(24u32)
+            scale: bloodshot.BackingScale.OneX, shutter_deg: bloodshot.ShutterDeg(0u16)
+            ..bloodshot.CanvasSpec.hd1080p60()
+        }
+        tl: seq.compile_timeline()?, audio: [bloodshot.AudioClip.single(wav)]
+        fonts: [bloodshot.FontSpec { slot: FACE, spec: font.clone() }]
+    }
+}
+
+pub fn run(args: Vec<str>) -> u8 needs {
+    std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio, std.sys.Clock,
+    ui.WindowHost, bloodshot.Host, bloodshot.TextHost
+} {
+    let p = try { bloodshot.FilmParams.parse(args)? } catch { u => return cli.report(u) }
+    try {
+        p.apply_cli_overrides()?
+        let squeeze = p.float(bloodshot.FloatParam { name: "squeeze", domain: .Look, initial: 0.8, min: 0.4, max: 1.4, help: "How narrow the letters are" })?
+        let rain = p.float(bloodshot.FloatParam { name: "rain", domain: .Look, initial: 0.55, min: 0.0, max: 1.5, help: "How much blood rain" })?
+        let glow = p.float(bloodshot.FloatParam { name: "glow", domain: .Look, initial: 1.0, min: 0.0, max: 3.0, help: "How much the letters glow" })?
+        let .Some(opts) = p.finish()? else { return 0u8 }
+        let font = "target/ending-font.ttf"
+        let loose = bloodshot.VideoSource.open("target/ending.mp4")?
+        defer loose.close()
+        let pool = bloodshot.VideoSource.open("target/ending-pool.mp4")?
+        defer pool.close()
+        let scene = film(font, squeeze.to_f32(), rain.to_f32(), glow.to_f32(), "target/ending.wav", loose.plate(), pool.plate())?
+        bloodshot.run_scene_cli(scene, move opts)
+    } catch {
+        e => {
+            std.sys.Stdio.eprintln("bloodshot error [${e.kind}]: ${e.detail}")
+            1u8
+        }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        run(std.os.args())
+    }
+}

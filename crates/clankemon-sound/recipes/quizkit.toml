@@ -1,0 +1,37 @@
+# A sphinx asks a riddle in four smug steps upwards, but there's a hole where the third should be, cardboard clicks around it, and at the very end the missing one is pressed in after all, and it's from another box
+length = 0.75
+
+[[voice]]
+wave = "pulse"
+duty = 0.25
+at = [0, 0.72]
+line = "C4*3 -*1 E4*3 -*5 G#4*4"
+bend = [[0, -2], [0.3, 0], [0.7, 0], [1, 2]]
+vol = [[0, 0], [0.12, 1], [0.7, 0.8], [1, 0]]
+filter = "low"
+cut = 1800
+q = 1.5
+gain = 1.1
+
+[[voice]]
+wave = "sine"
+at = [0.84, 1]
+pitch = [[0, 700], [0.15, 659], [1, 659]]
+vol = [[0, 0], [0.1, 1], [0.4, 0.6], [1, 0]]
+gain = 0.8
+
+[[voice]]
+wave = "pulse"
+duty = 0.5
+line = "A3*4 G3*3 -*3 E3*5 -*3"
+vol = [[0, 0], [0.2, 0.8], [1, 0.2]]
+gain = 0.35
+
+[[voice]]
+wave = "noise"
+notes = [[0, 0], [0.17, 4500], [0.2, 0], [0.33, 4500], [0.36, 0], [0.4, 3500], [0.43, 0], [0.47, 4500], [0.5, 0], [0.8, 3000], [0.84, 0]]
+filter = "band"
+cut = 1250
+q = 3
+vol = [[0, 1], [1, 0]]
+gain = 2.2

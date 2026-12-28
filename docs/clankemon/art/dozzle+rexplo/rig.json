@@ -1,0 +1,1047 @@
+{
+ "about": "A T. rex pup in the baggy skin of a bloodhound. The skin is orange silk with blue stripes, and it's a hot air balloon that fills up from form to form. Small blue gas flames are its teeth. It's soft and light for its size, and it swells and sinks when it breathes. Its long blue silk ears hang down, and it can fill one with air so that it stands up.",
+ "forms": {
+  "baby": {
+   "about": "Sits facing the viewer in the heap of its own folded skin, on the ground. A big head, two tiny arms in front, and two very long ears that lie on the floor at both sides. One gas flame burns in its mouth.",
+   "box": [
+    -60,
+    30,
+    460,
+    440
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body and head together. dy>0 sinks into the heap, deg<0 leans left.",
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "The heap of folds breathes.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.94,
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The big head with its ears. deg<0 tilts left. dy>0 sinks into the folds.",
+     "at": [
+      170,
+      362
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": -3
+     }
+    },
+    "baby-ear-far": {
+     "what": "The long ear on the left. deg>0 lifts it away from the floor.",
+     "at": [
+      118,
+      272
+     ],
+     "range": {
+      "deg": [
+       -4,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "baby-ear-near": {
+     "what": "The long ear on the right. deg<0 lifts it away from the floor.",
+     "at": [
+      222,
+      272
+     ],
+     "range": {
+      "deg": [
+       -22,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -25
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      170,
+      304
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-brows": {
+     "what": "The eyebrows, high on the inside, like a dog that hopes for something. dy<0 surprised.",
+     "at": [
+      170,
+      276
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The tiny arm on the left. deg>0 lifts it outward.",
+     "at": [
+      127,
+      378
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The tiny arm on the right. deg<0 lifts it outward.",
+     "at": [
+      213,
+      378
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     }
+    },
+    "baby-flames": {
+     "what": "The pilot light in its mouth. sy above 1 burns higher, below 1 lower.",
+     "at": [
+      170,
+      380
+     ],
+     "range": {
+      "sy": [
+       0.65,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.6
+     }
+    },
+    "baby-tail": {
+     "what": "The empty tail, flat on the floor at the right. deg<0 lifts it.",
+     "at": [
+      234,
+      434
+     ],
+     "range": {
+      "deg": [
+       -12,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes bent from laughing, for the jump when it celebrates. Never while it sleeps or works",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": -84,
+    "pose": {
+     "baby-ear-far": {
+      "deg": 138
+     },
+     "baby-ear-near": {
+      "deg": 4
+     },
+     "baby-head": {
+      "deg": -6
+     },
+     "baby-arm-far": {
+      "deg": 24
+     },
+     "baby-arm-near": {
+      "deg": -24
+     }
+    }
+   },
+   "raise": {
+    "baby-ear-far": {
+     "deg": 138
+    }
+   },
+   "ideas": {
+    "idle": "The heap of folds swells and sinks (body), the pilot light flickers (flames), it tilts its head (head) and looks up (pupils).",
+    "needs-you": "One long ear has filled with air and stands straight up (ear-far). Its head is tilted a little, and it looks at the human with hope (head, brows).",
+    "celebrating": "It sinks into its folds (hip), hops (all), both ears fly up (ear-far, ear-near), the arms go out, and it laughs with glad eyes (mouth-open, eyes-glad).",
+    "sleeping": "All the air is out. The head has sunk into the folds (head), the ears lie flat (ear-far, ear-near), the heap swells and sinks (body), and the pilot light burns low (flames)."
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two legs like a T. rex, facing left. Its chest is full of warm air, round and tight, but hips, legs and tail are still empty and hang in folds. Its tiny arms are in front of the chest with nothing in them. The long near ear hangs down behind its cheek. Four blue gas flames stand on its lower lip like teeth.",
+   "box": [
+    290,
+    -140,
+    490,
+    620
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      535,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "at": [
+      535,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     },
+     "ids": [
+      "grown-hips-hold",
+      "grown-chest-hold",
+      "grown-neck-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-chest": {
+     "what": "The round chest with its arms, full of air. sx and sy together: it swells and sinks.",
+     "at": [
+      540,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.08,
+      "sy": 0.62
+     }
+    },
+    "grown-hips": {
+     "what": "The empty folds at the hips. They wobble.",
+     "at": [
+      535,
+      390
+     ],
+     "range": {
+      "sy": [
+       0.94,
+       1.06
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The neck.",
+     "at": [
+      490,
+      205
+     ],
+     "sleep": {
+      "dy": 95
+     },
+     "follows": {
+      "joint": "grown-chest",
+      "dy": {
+       "sy": -140
+      }
+     }
+    },
+    "grown-head": {
+     "what": "The head with its ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      480,
+      175
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 176,
+      "dx": -22,
+      "deg": -3
+     }
+    },
+    "grown-ear-near": {
+     "what": "The long near ear, hanging. deg<0 lifts it backward, deg>0 swings it to the front.",
+     "at": [
+      496,
+      90
+     ],
+     "range": {
+      "deg": [
+       -30,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-ear-near-tip": {
+     "what": "The lower half of the near ear.",
+     "at": [
+      551,
+      166
+     ],
+     "range": {
+      "deg": [
+       -28,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, half hidden behind the head. deg>0 lifts it forward.",
+     "at": [
+      404,
+      88
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      430,
+      115
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "The eyebrows, high on the inside, like a dog that hopes for something. dy<0 surprised.",
+     "at": [
+      430,
+      90
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "grown-flames": {
+     "what": "The gas flames on its lower lip. sy above 1 burns higher, below 1 lower.",
+     "at": [
+      396,
+      190
+     ],
+     "range": {
+      "sy": [
+       0.6,
+       1.25
+      ]
+     },
+     "sleep": {
+      "sy": 0.45
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far tiny arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      464,
+      258
+     ],
+     "range": {
+      "deg": [
+       -24,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near tiny arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      552,
+      272
+     ],
+     "range": {
+      "deg": [
+       -24,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg in baggy folds. It stays on the ground.",
+     "at": [
+      490,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg in baggy folds. It stays on the ground.",
+     "at": [
+      572,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far-foot": {
+     "what": "The far foot. deg>0 taps the toes.",
+     "at": [
+      494,
+      436
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "grown-leg-near-foot": {
+     "what": "The near foot. deg>0 taps the toes.",
+     "at": [
+      576,
+      436
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The empty tail, lying on the floor. deg<0 lifts it.",
+     "at": [
+      590,
+      425
+     ],
+     "range": {
+      "deg": [
+       -42,
+       1
+      ]
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The end of the tail. deg<0 lifts it.",
+     "at": [
+      660,
+      428
+     ],
+     "range": {
+      "deg": [
+       -48,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes bent from laughing, for the jump when it celebrates. Never while it sleeps or works",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": 91,
+    "pose": {
+     "grown-ear-near": {
+      "deg": -104
+     },
+     "grown-ear-near-tip": {
+      "deg": -28
+     },
+     "grown-head": {
+      "deg": 6
+     },
+     "grown-tail": {
+      "deg": -42
+     },
+     "grown-tail-tip": {
+      "deg": -48
+     },
+     "grown-arm-far": {
+      "deg": 34
+     },
+     "grown-arm-near": {
+      "deg": -24
+     },
+     "grown-leg-far": {
+      "deg": 2
+     },
+     "grown-leg-near": {
+      "deg": -2
+     }
+    }
+   },
+   "raise": {
+    "grown-ear-near": {
+     "deg": -146
+    },
+    "grown-ear-near-tip": {
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "Its chest swells and sinks like a balloon (chest), the flames flicker (flames), and the end of its tail lifts and drops (tail-tip).",
+    "working": "It pumps itself up in a steady beat: the chest swells wide and sinks (chest), the flames burn high with it (flames), both tiny arms pat the chest in turn (arm-far, arm-near), the hips wobble (hips), one foot taps (leg-near-foot), and it looks down at itself (head, pupils).",
+    "needs-you": "Its near ear has filled with air and stands straight up (ear-near), and the end of it waves (ear-near-tip). It looks at the human with hope (head, brows).",
+    "celebrating": "It sinks into its folds (hip), hops (all), the ears and tiny arms fly up (ear-near, arm-far, arm-near), the chest swells (chest), and it laughs with glad eyes (mouth-open, eyes-glad).",
+    "sleeping": "The air is out of its chest (chest), its chin lies on the floor (head), the ear lies flat (ear-near), and the flames are tiny (flames). The chest swells and sinks slowly."
+   }
+  },
+  "last": {
+   "about": "A giant round T. rex, full of warm air to the last seam, on two short thick legs, facing left. The body is one huge globe. The tiny arms stick out in front with nothing in them. Its ears are filled and stand up, the tail stands up at the right. A row of blue gas flames burns on its lower jaw. It moves slowly and softly, like something big that weighs less than it looks.",
+   "box": [
+    650,
+    -140,
+    670,
+    620
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 sinks, deg<0 leans forward (left).",
+     "at": [
+      965,
+      410
+     ],
+     "range": {
+      "dy": [
+       -5,
+       15
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The huge round body with its arms. sx and sy together: it swells and sinks.",
+     "at": [
+      970,
+      402
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.68
+     }
+    },
+    "last-head": {
+     "what": "The head with its ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      860,
+      215
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dx": [
+       -6,
+       5
+      ],
+      "dy": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 108,
+      "dx": -8,
+      "deg": -3
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear, full of air. deg<0 stands up straighter, deg>0 lies back.",
+     "at": [
+      866,
+      150
+     ],
+     "range": {
+      "deg": [
+       -22,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 74
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear, full of air. deg>0 stands up straighter, deg<0 lies down.",
+     "at": [
+      774,
+      136
+     ],
+     "range": {
+      "deg": [
+       -26,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "last-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      790,
+      160
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-brows": {
+     "what": "The eyebrows, high on the inside, like a dog that hopes for something. dy<0 surprised.",
+     "at": [
+      790,
+      130
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "last-flames": {
+     "what": "The row of gas flames in its mouth. sy above 1 burns higher, below 1 lower.",
+     "at": [
+      788,
+      272
+     ],
+     "range": {
+      "sy": [
+       0.6,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.35
+     }
+    },
+    "last-arm-far": {
+     "what": "The far tiny arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      836,
+      306
+     ],
+     "range": {
+      "deg": [
+       -26,
+       36
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-arm-near": {
+     "what": "The near tiny arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      972,
+      310
+     ],
+     "range": {
+      "deg": [
+       -26,
+       36
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg, short and thick. It stays on the ground.",
+     "at": [
+      886,
+      335
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg, short and thick. It stays on the ground.",
+     "at": [
+      1042,
+      335
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-far-foot": {
+     "what": "The far foot. deg>0 taps the toes.",
+     "at": [
+      905,
+      436
+     ],
+     "range": {
+      "deg": [
+       0,
+       7
+      ]
+     }
+    },
+    "last-leg-near-foot": {
+     "what": "The near foot. deg>0 taps the toes.",
+     "at": [
+      1060,
+      436
+     ],
+     "range": {
+      "deg": [
+       0,
+       7
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail, full of air, stands up at the right. deg>0 sinks to the right.",
+     "at": [
+      1096,
+      350
+     ],
+     "range": {
+      "deg": [
+       -6,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes bent from laughing, for the jump when it celebrates. Never while it sleeps or works",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "mouth-shut": {
+     "what": "lips closed, only while it sleeps",
+     "show": [
+      "last-mouth-shut"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-ear-near": {
+     "deg": -40,
+     "sx": 1.8,
+     "sy": 1.8
+    }
+   },
+   "ideas": {
+    "idle": "The huge body swells and sinks (body), the row of flames flickers (flames), and the tail sways (tail).",
+    "working": "It fires its burners in a steady beat: the flames shoot up (flames), the body swells and rises (body, hip), then sinks again. Both tiny arms paddle in turn (arm-far, arm-near), and it looks ahead (head, pupils).",
+    "needs-you": "Its near ear has filled up to double its size and stands straight up (ear-near). It looks at the human with hope (head, brows, pupils).",
+    "celebrating": "It sinks deep (hip, body), then it takes off (all), arms, ears and tail fly up (arm-far, arm-near, ear-near, ear-far, tail), and it laughs with glad eyes (mouth-open, eyes-glad). It comes down softly.",
+    "sleeping": "Half of the air is out of its body (body), its chin lies on the floor (head), ears and tail have sunk down (ear-near, ear-far, tail), and the flames are only pilot lights (flames). The body swells and sinks slowly."
+   }
+  }
+ }
+}

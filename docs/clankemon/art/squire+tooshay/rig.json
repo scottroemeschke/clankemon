@@ -1,0 +1,1680 @@
+{
+ "about": "A shield bug that's a swashbuckler. Its own back is a heavy domed shield, half quilted leather and half hammered steel. Its two feelers are thin steel foils that never bend, only turn at their small brass guards. It moves like a fencer: still, then one quick exact thrust or parry, then still again. The shield is heavy and hardly moves.",
+ "forms": {
+  "baby": {
+   "about": "A small round bug on short legs, seen from the front left, with a round buckler for a back. Its two short practice foils with blunt tips stand out at both sides of the face.",
+   "box": [
+    -70,
+    120,
+    420,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole bug, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, all feet stay on the ground. deg<0 leans forward (left).",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      180,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10.0
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the body and the shield.",
+     "ids": [
+      "baby-body"
+     ],
+     "at": [
+      180,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "baby-shield": {
+     "what": "The shield, its own back, fixed at the neck. A small tilt, as if it braces against a hit.",
+     "at": [
+      160,
+      380
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with both feelers. deg>0 lifts the chin, deg<0 lowers it. dx<0 pushes forward.",
+     "at": [
+      130,
+      400
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "dx": [
+       -7,
+       6
+      ],
+      "dy": [
+       -8,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 12
+     }
+    },
+    "baby-foil-far": {
+     "what": "The left feeler, a short foil. deg<0 lowers it forward (left), deg>0 swings it up toward the head.",
+     "at": [
+      80,
+      385
+     ],
+     "range": {
+      "deg": [
+       -30,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -54
+     }
+    },
+    "baby-foil-near": {
+     "what": "The right feeler, a short foil. deg<0 swings it up, deg>0 lowers it to the right.",
+     "at": [
+      168,
+      389
+     ],
+     "range": {
+      "deg": [
+       -26,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look around.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      118,
+      366
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-leg-far-back-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0132
+      }
+     },
+     "at": [
+      226,
+      445
+     ]
+    },
+    "baby-leg-far-back": {
+     "what": "The far-back leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      226,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-shin-far-back": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      236,
+      398
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-foot-far-back": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": 0.0178
+      }
+     },
+     "at": [
+      232,
+      445
+     ]
+    },
+    "baby-leg-mid-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0148
+      }
+     },
+     "at": [
+      196,
+      445
+     ]
+    },
+    "baby-leg-mid": {
+     "what": "The mid leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      196,
+      380
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-shin-mid": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      200,
+      404
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-foot-mid": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": 0.021
+      }
+     },
+     "at": [
+      196,
+      445
+     ]
+    },
+    "baby-leg-back-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0132
+      }
+     },
+     "at": [
+      246,
+      445
+     ]
+    },
+    "baby-leg-back": {
+     "what": "The back leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      246,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-shin-back": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      270,
+      398
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-foot-back": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": 0.0178
+      }
+     },
+     "at": [
+      276,
+      445
+     ]
+    },
+    "baby-leg-far-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0157
+      }
+     },
+     "at": [
+      108,
+      445
+     ]
+    },
+    "baby-leg-far": {
+     "what": "The far leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      108,
+      384
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-shin-far": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      86,
+      404
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": 0.023
+      }
+     },
+     "at": [
+      82,
+      445
+     ]
+    },
+    "baby-leg-near-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0168
+      }
+     },
+     "at": [
+      150,
+      445
+     ]
+    },
+    "baby-leg-near": {
+     "what": "The near leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back. dy<0 lifts it for a stamp of the foot, as fencers do.",
+     "at": [
+      150,
+      388
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-shin-near": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      152,
+      406
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": 0.0254
+      }
+     },
+     "at": [
+      145,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open. Always 0 when stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-foil-near": {
+     "deg": -39,
+     "dx": 10,
+     "dy": -16
+    },
+    "baby-foil-far": {
+     "deg": -46
+    },
+    "baby-head": {
+     "deg": 4,
+     "dy": -8
+    }
+   },
+   "ideas": {
+    "idle": "It stands guard, chin up, very serious. One foil dips and comes up again, it blinks, it shifts its feet a little.",
+    "needs-you": "One feeler goes straight up in a salute, high above its head, and stays there with a small wave. The other one points forward. Mouth shut, chin up, it looks at you.",
+    "celebrating": "It hops, both foils swing up and out, eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s. It lands and plants its feet.",
+    "sleeping": "It has sunk under its buckler like under a lid, the foils lie at both sides. Slow breaths.",
+    "stuck": "It lies on its back like a beetle, on its shield. Its eyes stay OPEN and dazed, mouth shut. Its feet twitch weakly in the air and the two foils droop. No other joint moves away from the fallen pose."
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "baby-foil-far": {
+      "deg": -50
+     },
+     "baby-foil-near": {
+      "deg": 52
+     },
+     "baby-head": {
+      "deg": -6
+     },
+     "baby-leg-near": {
+      "deg": 12
+     },
+     "baby-leg-far": {
+      "deg": 18
+     },
+     "baby-leg-back": {
+      "deg": -16
+     },
+     "baby-leg-mid": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A bug in a fencer's lunge, facing left: the near front leg is far forward, one foil points forward, the other one stands up. Its back is a big pointed shield that slopes down to the right.",
+   "box": [
+    130,
+    -60,
+    650,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bug, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, all feet stay on the ground. deg<0 leans forward (left).",
+     "ids": [
+      "grown-body-hold",
+      "grown-shield-hold",
+      "grown-lames-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      560,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the body and the shield.",
+     "ids": [
+      "grown-body",
+      "grown-shield-breath"
+     ],
+     "at": [
+      560,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "grown-shield": {
+     "what": "The shield, its own back, fixed at the neck. A small tilt, as if it braces against a hit.",
+     "at": [
+      510,
+      240
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with both feelers. deg>0 lifts the chin, deg<0 lowers it. dx<0 pushes forward.",
+     "at": [
+      486,
+      250
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ],
+      "dx": [
+       -12,
+       6
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 52,
+      "dx": 4
+     }
+    },
+    "grown-lames": {
+     "follows": {
+      "joint": "grown-head",
+      "dx": 0.6,
+      "dy": 0.55,
+      "deg": 0.5
+     },
+     "at": [
+      486,
+      250
+     ]
+    },
+    "grown-foil-far": {
+     "what": "The foil that points forward (left). deg>0 raises it, deg<0 lowers it. dx<0 thrusts.",
+     "at": [
+      389,
+      253
+     ],
+     "range": {
+      "deg": [
+       -16,
+       34
+      ],
+      "dx": [
+       -10,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-foil-near": {
+     "what": "The foil that stands up. deg<0 tips it forward (left) over the head, deg>0 tips it back over the shield.",
+     "at": [
+      475,
+      255
+     ],
+     "range": {
+      "deg": [
+       -14,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 68
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look around.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      420,
+      232
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far-mid-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0096
+      }
+     },
+     "at": [
+      540,
+      445
+     ]
+    },
+    "grown-leg-far-mid": {
+     "what": "The far-mid leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      540,
+      345
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-shin-far-mid": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      522,
+      376
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot-far-mid": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0161
+      }
+     },
+     "at": [
+      494,
+      445
+     ]
+    },
+    "grown-leg-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0077
+      }
+     },
+     "at": [
+      486,
+      445
+     ]
+    },
+    "grown-leg-far": {
+     "what": "The far leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      486,
+      320
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-shin-far": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      446,
+      352
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0113
+      }
+     },
+     "at": [
+      424,
+      445
+     ]
+    },
+    "grown-leg-far-back-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0101
+      }
+     },
+     "at": [
+      600,
+      445
+     ]
+    },
+    "grown-leg-far-back": {
+     "what": "The far-back leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      600,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-shin-far-back": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      630,
+      376
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot-far-back": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0176
+      }
+     },
+     "at": [
+      640,
+      445
+     ]
+    },
+    "grown-leg-back-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0103
+      }
+     },
+     "at": [
+      612,
+      445
+     ]
+    },
+    "grown-leg-back": {
+     "what": "The back leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      612,
+      352
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-shin-back": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      664,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot-back": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0182
+      }
+     },
+     "at": [
+      700,
+      445
+     ]
+    },
+    "grown-leg-mid-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0101
+      }
+     },
+     "at": [
+      546,
+      445
+     ]
+    },
+    "grown-leg-mid": {
+     "what": "The mid leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      546,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-shin-mid": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      546,
+      384
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot-mid": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0176
+      }
+     },
+     "at": [
+      560,
+      445
+     ]
+    },
+    "grown-leg-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0078
+      }
+     },
+     "at": [
+      488,
+      445
+     ]
+    },
+    "grown-leg-near": {
+     "what": "The near leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back. dy<0 lifts it for a stamp of the foot, as fencers do.",
+     "at": [
+      488,
+      322
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-shin-near": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      404,
+      346
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0116
+      }
+     },
+     "at": [
+      362,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open. Always 0 when stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-foil-far": {
+     "deg": 66,
+     "dx": -12,
+     "dy": -14
+    },
+    "grown-foil-near": {
+     "deg": 26
+    },
+    "grown-head": {
+     "deg": 4,
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "En garde and quite still. The front foil draws a tiny circle in the air, it blinks, the weight goes a little forward and back.",
+    "working": "It practices: parry, parry, then one quick thrust forward with head and hip, the front foot stamps, and it goes back to its guard. The shield braces each time.",
+    "needs-you": "The front foil goes straight up in a salute and stays there, swaying a little. Mouth shut, it looks at you.",
+    "celebrating": "It jumps, both foils cut through the air and click together above its head, eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s. It lands in its lunge.",
+    "sleeping": "It has sunk down under its shield, head on the ground, the foils lowered. Slow breaths.",
+    "stuck": "It lies on its back like a beetle, on its shield. Its eyes stay OPEN and dazed, mouth shut. Its feet twitch weakly in the air and the two foils droop. No other joint moves away from the fallen pose."
+   },
+   "fallen": {
+    "turn": 146,
+    "pose": {
+     "grown-head": {
+      "deg": 14
+     },
+     "grown-foil-far": {
+      "deg": 6
+     },
+     "grown-foil-near": {
+      "deg": 100
+     },
+     "grown-leg-near": {
+      "deg": 14
+     },
+     "grown-shin-near": {
+      "deg": -30
+     },
+     "grown-leg-back": {
+      "deg": -14
+     },
+     "grown-shin-back": {
+      "deg": 22
+     },
+     "grown-leg-mid": {
+      "deg": 8
+     },
+     "grown-leg-far": {
+      "deg": -10
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge bug that stands upright, turned three-quarters, on braced legs. Its back is a tall kite shield with a skirt of chain mail below. Its two long foils are crossed in front of its face, and it looks out between them like through a visor.",
+   "box": [
+    530,
+    -150,
+    680,
+    630
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole bug, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, all feet stay on the ground. deg<0 leans forward (left).",
+     "ids": [
+      "last-body-hold",
+      "last-skirt-hold",
+      "last-shield-hold",
+      "last-lames-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      970,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the body and the shield.",
+     "ids": [
+      "last-body",
+      "last-shield-breath"
+     ],
+     "at": [
+      970,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "last-shield": {
+     "what": "The shield, its own back, fixed at the neck. A small tilt, as if it braces against a hit.",
+     "at": [
+      960,
+      150
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with both feelers. deg>0 lifts the chin, deg<0 lowers it. dx<0 pushes forward.",
+     "at": [
+      900,
+      230
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 70,
+      "dx": -6
+     }
+    },
+    "last-lames": {
+     "follows": {
+      "joint": "last-head",
+      "dx": 0.6,
+      "dy": 0.55,
+      "deg": 0.5
+     },
+     "at": [
+      900,
+      230
+     ]
+    },
+    "last-foil-far": {
+     "what": "The foil with its guard at the left cheek. It leans to the upper right across the face. deg<0 swings it to the left and opens the visor, deg>0 lays it flatter to the right. A turn of more than 4 degrees to the left and less than 60 covers an eye, so pass it quickly.",
+     "at": [
+      826,
+      224
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 27
+     }
+    },
+    "last-foil-near": {
+     "what": "The foil with its guard at the right cheek. It leans to the upper left across the face. deg>0 swings it to the right and opens the visor, deg<0 lays it flatter to the left. Between 4 and 25 degrees it covers an eye, so pass it quickly.",
+     "at": [
+      900,
+      226
+     ],
+     "range": {
+      "deg": [
+       -8,
+       4
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -27
+     }
+    },
+    "last-skirt": {
+     "what": "The skirt of chain mail. It sways very little, it's heavy.",
+     "at": [
+      975,
+      215
+     ],
+     "range": {
+      "deg": [
+       -1.2,
+       1.2
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look around.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      862,
+      176
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0083
+      }
+     },
+     "at": [
+      900,
+      445
+     ]
+    },
+    "last-leg-far": {
+     "what": "The far leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      900,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-shin-far": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      892,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-far": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0119
+      }
+     },
+     "at": [
+      880,
+      445
+     ]
+    },
+    "last-leg-far-back-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0091
+      }
+     },
+     "at": [
+      1060,
+      445
+     ]
+    },
+    "last-leg-far-back": {
+     "what": "The far-back leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      1060,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-shin-far-back": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      1062,
+      384
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-far-back": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0136
+      }
+     },
+     "at": [
+      1056,
+      445
+     ]
+    },
+    "last-leg-mid-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0091
+      }
+     },
+     "at": [
+      980,
+      445
+     ]
+    },
+    "last-leg-mid": {
+     "what": "The mid leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      980,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-shin-mid": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      980,
+      378
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-mid": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0136
+      }
+     },
+     "at": [
+      974,
+      445
+     ]
+    },
+    "last-leg-back-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0083
+      }
+     },
+     "at": [
+      1090,
+      445
+     ]
+    },
+    "last-leg-back": {
+     "what": "The back leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back.",
+     "at": [
+      1090,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-shin-back": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      1116,
+      374
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-back": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0119
+      }
+     },
+     "at": [
+      1124,
+      445
+     ]
+    },
+    "last-leg-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0047
+      }
+     },
+     "at": [
+      884,
+      445
+     ]
+    },
+    "last-leg-near": {
+     "what": "The near leg from the hip. deg>0 swings the foot to the left (forward), deg<0 back. dy<0 lifts it for a stamp of the foot, as fencers do.",
+     "at": [
+      884,
+      240
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-shin-near": {
+     "what": "Its lower part, with the foot. deg>0 swings the foot forward (left).",
+     "at": [
+      816,
+      304
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-near": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0056
+      }
+     },
+     "at": [
+      790,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open. Always 0 when stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-foil-near": {
+     "deg": 44,
+     "dx": 34,
+     "dy": -6
+    },
+    "last-foil-far": {
+     "deg": -112,
+     "dx": -10,
+     "dy": -8
+    },
+    "last-head": {
+     "deg": 3,
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a gate. The crossed foils press together a little and give way again, the mail sways, it blinks behind them and looks from one side to the other.",
+    "working": "It braces: hip a little down, shield tilts, the crossed foils push up against an invisible blow and hold, then they give way again. The front foot stamps once.",
+    "needs-you": "The visor opens: one foil goes straight up in a salute and stays there, the other one points forward. Now you see its whole face. Mouth shut, it looks at you.",
+    "celebrating": "The visor flies open: both foils swing apart to the outside and up, it hops heavily, eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s. It lands with weight, and the foils cross again.",
+    "sleeping": "It has sunk down behind its shield, the head is low, and the foils are still crossed, but slack. Slow breaths.",
+    "stuck": "It lies on its back like a beetle, on its shield. Its eyes stay OPEN and dazed, mouth shut. Its feet twitch weakly in the air and the two foils droop. No other joint moves away from the fallen pose."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "last-head": {
+      "deg": 14
+     },
+     "last-foil-near": {
+      "deg": -6
+     },
+     "last-foil-far": {
+      "deg": -6
+     },
+     "last-leg-near": {
+      "deg": 16
+     },
+     "last-shin-near": {
+      "deg": -22
+     },
+     "last-leg-back": {
+      "deg": 42
+     },
+     "last-leg-far-back": {
+      "deg": 14
+     },
+     "last-leg-far": {
+      "deg": 14
+     }
+    }
+   }
+  }
+ }
+}

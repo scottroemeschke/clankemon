@@ -1,0 +1,972 @@
+{
+ "about": "A small, soft spider made of thunder cloud, with only four pointed legs, a big round face and two small, plain antlers with nothing between them. Its body is one half see-through bank of pink cloud that lights up from inside. It is light, soft and quick. Under its chin it has two small arms.",
+ "forms": {
+  "baby": {
+   "about": "A puff of cloud with a big face. It stands low on four legs that are much too short, and looks at the human. Two tiny arms are in front of its chin. Its cloud glows a little on the right side.",
+   "box": [
+    10,
+    130,
+    325,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: cloud body, arms and head. dy>0 crouches. dx sways.",
+     "ids": [
+      "baby-body-hold",
+      "baby-palps-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      168,
+      415
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "baby-body": {
+     "what": "The cloud puff that is its whole body. It swells and breathes with sx and sy.",
+     "at": [
+      170,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.07
+      ],
+      "sy": [
+       0.96,
+       1.07
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big face with its cloud curls and the antlers. deg tilts it, dy>0 lowers it.",
+     "at": [
+      166,
+      385
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 16
+     }
+    },
+    "baby-antlers": {
+     "what": "Both small antlers. deg wiggles them.",
+     "at": [
+      164,
+      262
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     }
+    },
+    "baby-palp-near": {
+     "what": "The small arm on the right. deg<0 raises it, as if to wave.",
+     "at": [
+      186,
+      392
+     ],
+     "range": {
+      "deg": [
+       -38,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 18,
+      "dy": 14,
+      "dx": 8
+     }
+    },
+    "baby-palp-far": {
+     "what": "The small arm on the left. deg>0 raises it, as if to wave.",
+     "at": [
+      140,
+      392
+     ],
+     "range": {
+      "deg": [
+       -22,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": -22,
+      "dy": 16,
+      "dx": -6
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look.",
+     "at": [
+      160,
+      326
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big open mouth with two tiny fangs",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "glow-off": {
+     "what": "the light inside of the cloud is out. Switch it on and off quickly, and it flashes.",
+     "show": [],
+     "hide": [
+      "baby-glow-in"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (body), looks around with pupils, and once the light in its cloud flickers (glow-off), and it looks surprised about it with a small head tilt.",
+    "needs-you": "Both arms go up toward the human (palp-near, palp-far), the head tilts, body swells, the light flickers twice with glow-off, and it hops a little with hip.",
+    "celebrating": "It crouches with hip, jumps with all, both arms up, mouth open, body swells like a puff, and the light flickers.",
+    "sleeping": "It has sunk down over its feet with its chin on the ground. body breathes slowly, and the light is out."
+   },
+   "asleep": [
+    "glow-off"
+   ],
+   "raise": {
+    "baby-palp-far": {
+     "deg": 115,
+     "dx": -62,
+     "dy": -10,
+     "sx": 1.5,
+     "sy": 1.5
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on three pointed, fluffy legs and raises the fourth, its front leg, on the left like a greeting. It looks left and at the human. Two small arms are held in front of the chest. From the neck on, its body is a real thunder cloud that rises on the right and lights up from inside. Short sparks jump from the points of its legs.",
+   "box": [
+    210,
+    30,
+    580,
+    440
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      535,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, cloud, head, arms and the raised front leg. dy>0 crouches, and the legs bend by themselves. dx leans left or right.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-palps-hold",
+      "grown-head-hold",
+      "grown-lance-hold"
+     ],
+     "at": [
+      530,
+      320
+     ],
+     "range": {
+      "dy": [
+       -6,
+       22
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 86
+     }
+    },
+    "grown-body": {
+     "what": "The small firm chest inside of the cloud. It breathes a little.",
+     "at": [
+      530,
+      345
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The thunder cloud that is its back part, the largest part of it. sx and sy swell it: it breathes and builds up. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      540,
+      345
+     ],
+     "range": {
+      "deg": [
+       -7,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.07
+      ],
+      "sy": [
+       0.94,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 1,
+      "sy": 0.95
+     }
+    },
+    "grown-head": {
+     "what": "The head with its cloud curls and the antlers. deg<0 lowers it to the left, deg>0 throws it back proudly.",
+     "at": [
+      500,
+      300
+     ],
+     "range": {
+      "deg": [
+       -13,
+       9
+      ],
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": -2
+     }
+    },
+    "grown-antlers": {
+     "what": "Both small antlers. A tiny swing after the head.",
+     "at": [
+      452,
+      205
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     }
+    },
+    "grown-lance": {
+     "what": "The raised front leg on the left, the whole leg. deg>0 raises it to strike, deg<0 lowers it.",
+     "at": [
+      484,
+      312
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-blade": {
+     "what": "The long pointed lower part of the raised front leg. deg<0 stabs forward to the left, deg>0 pulls it back.",
+     "at": [
+      376,
+      326
+     ],
+     "range": {
+      "deg": [
+       -36,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -58
+     }
+    },
+    "grown-palp-near": {
+     "what": "The small arm in front, the hand points left. deg>0 raises the hand, deg<0 lowers it.",
+     "at": [
+      498,
+      336
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "grown-palp-far": {
+     "what": "The small arm behind it. deg>0 raises the hand, deg<0 lowers it.",
+     "at": [
+      462,
+      334
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 50
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look.",
+     "at": [
+      450,
+      266
+     ],
+     "range": {
+      "dx": [
+       -4,
+       8
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-thigh-front": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.51
+      }
+     },
+     "at": [
+      506,
+      322
+     ],
+     "sleep": {
+      "dy": 86,
+      "deg": 43.82
+     }
+    },
+    "grown-shin-front": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -0.033
+      }
+     },
+     "at": [
+      384,
+      447
+     ],
+     "sleep": {
+      "deg": 10.16
+     }
+    },
+    "grown-thigh-back": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.586
+      }
+     },
+     "at": [
+      560,
+      322
+     ],
+     "sleep": {
+      "dy": 86,
+      "deg": -48.22
+     }
+    },
+    "grown-shin-back": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.026
+      }
+     },
+     "at": [
+      686,
+      447
+     ],
+     "sleep": {
+      "deg": -11.28
+     }
+    },
+    "grown-thigh-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.959
+      }
+     },
+     "at": [
+      548,
+      320
+     ],
+     "sleep": {
+      "dy": 86,
+      "deg": -97.01
+     }
+    },
+    "grown-shin-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.213
+      }
+     },
+     "at": [
+      588,
+      440
+     ],
+     "sleep": {
+      "deg": -18.11
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big open mouth with two tiny fangs",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "vanished": {
+     "what": "it disappears: the whole body turns into a big thunder cloud on the ground, and only the head still looks out. Only for a moment, not while hip moves.",
+     "show": [
+      "grown-cover"
+     ],
+     "hide": [
+      "grown-solid"
+     ]
+    },
+    "glow-off": {
+     "what": "the lightning inside of the cloud is out. Switch it on and off quickly, and it flashes.",
+     "show": [],
+     "hide": [
+      "grown-glow-in"
+     ]
+    },
+    "sparks-off": {
+     "what": "the sparks at the points of the legs are gone. Switch it on and off quickly, and they crackle.",
+     "show": [],
+     "hide": [
+      "grown-sparks-back-in",
+      "grown-sparks-far-in",
+      "grown-sparks-front-in",
+      "grown-sparks-lance-in"
+     ]
+    }
+   },
+   "asleep": [
+    "glow-off",
+    "sparks-off"
+   ],
+   "ideas": {
+    "idle": "It breathes, the cloud (tail) slowly swells and sinks, the raised lance and blade sway a little, the sparks crackle now and then (sparks-off), and the lightning flashes twice (glow-off).",
+    "working": "It builds up a storm: the cloud (tail) swells in steps, with a flash (glow-off) at each step, palp-near and palp-far knead in turns, blade taps in the same beat with crackling sparks, and pupils look down.",
+    "needs-you": "It waves with lance and blade, head goes back, pupils look at the human, the lightning flashes twice, then blade taps twice in the air and it waits.",
+    "startled": "hip jerks up and back, the cloud (tail) puffs up, and it is vanished in its cloud for a third of a second.",
+    "celebrating": "It crouches with hip, jumps with all, lance and blade thrust up, mouth open, head thrown back, and the cloud swells with flashing lightning.",
+    "sleeping": "It lies flat on the ground between its folded legs, with its chin down, without light or sparks. body and tail breathe slowly."
+   },
+   "raise": {
+    "grown-lance": {
+     "deg": 35
+    },
+    "grown-blade": {
+     "deg": -30
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, calm thunder cloud, seen from the front. The cloud is its whole body and hangs around it like a thick coat, with veils of rain below. It stands high on four long legs of lightning. A friendly, sleepy face with two small antlers looks out at the bottom, with two small paws under the chin. It hardly moves, and everything is slow, soft and heavy.",
+   "box": [
+    670,
+    -50,
+    555,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 lifts it. sy squashes and stretches.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -22,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: the cloud coat, rain, face and arms. dy>0 sinks, dy<0 rises, and the legs get shorter and longer by themselves. dx sways.",
+     "ids": [
+      "last-body-hold",
+      "last-rain-hold",
+      "last-palps-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      945,
+      300
+     ],
+     "range": {
+      "dy": [
+       -16,
+       40
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 122
+     }
+    },
+    "last-body": {
+     "what": "The huge cloud that is its whole body, like a thick coat. sx and sy swell it slowly, deg lets it lean.",
+     "at": [
+      945,
+      296
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.07
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-rain": {
+     "what": "The veils of rain below the hem. sy makes them longer or shorter, dx drifts.",
+     "at": [
+      930,
+      298
+     ],
+     "range": {
+      "sy": [
+       0.5,
+       1.35
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sy": 0.2
+     }
+    },
+    "last-head": {
+     "what": "The face that looks out of the cloud, with the antlers. deg tilts it slowly to one side, dy>0 bows.",
+     "at": [
+      924,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       7
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 0
+     }
+    },
+    "last-antlers": {
+     "what": "Both small antlers. A tiny, slow swing after the head.",
+     "at": [
+      924,
+      190
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "last-palp-left": {
+     "what": "The small paw on the left, below the chin. deg>0 swings it out to the left, dy moves it.",
+     "at": [
+      866,
+      280
+     ],
+     "range": {
+      "deg": [
+       -10,
+       55
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": -10
+     }
+    },
+    "last-palp-right": {
+     "what": "The small paw on the right, below the chin. deg<0 swings it out to the right, dy moves it.",
+     "at": [
+      974,
+      280
+     ],
+     "range": {
+      "deg": [
+       -55,
+       10
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": -10
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look, below the heavy lids.",
+     "at": [
+      920,
+      254
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-thigh-fl": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "dx": 1
+     },
+     "at": [
+      830,
+      232
+     ]
+    },
+    "last-shin-fl": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00338
+      },
+      "deg": {
+       "dx": 0.194
+      }
+     },
+     "at": [
+      712,
+      446
+     ]
+    },
+    "last-thigh-fr": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "dx": 1
+     },
+     "at": [
+      1066,
+      232
+     ]
+    },
+    "last-shin-fr": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00329
+      },
+      "deg": {
+       "dx": 0.188
+      }
+     },
+     "at": [
+      1180,
+      446
+     ]
+    },
+    "last-thigh-bl": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "dx": 1
+     },
+     "at": [
+      880,
+      250
+     ]
+    },
+    "last-shin-bl": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00641
+      },
+      "deg": {
+       "dx": 0.367
+      }
+     },
+     "at": [
+      832,
+      442
+     ]
+    },
+    "last-thigh-br": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "dx": 1
+     },
+     "at": [
+      1010,
+      250
+     ]
+    },
+    "last-shin-br": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00641
+      },
+      "deg": {
+       "dx": 0.367
+      }
+     },
+     "at": [
+      1060,
+      442
+     ]
+    },
+    "last-bolt-left": {
+     "what": "The whole front lightning leg on the left. deg>0 lifts it out and up.",
+     "at": [
+      850,
+      260
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big open mouth with two tiny fangs",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "glow-off": {
+     "what": "the lightning inside of the cloud is out. Switch it on and off quickly, and it flashes.",
+     "show": [],
+     "hide": [
+      "last-glow-in"
+     ]
+    }
+   },
+   "asleep": [
+    "glow-off"
+   ],
+   "ideas": {
+    "idle": "It breathes very slowly (body, hip), the rain drifts, it blinks slowly, and the lightning in the cloud flickers once (glow-off).",
+    "working": "It gathers a storm: hip sinks and rises in a slow beat, body swells, rain gets longer and shorter, the lightning flashes on each beat (glow-off), and pupils look down at palp-left and palp-right, which knead in turns.",
+    "needs-you": "It bends down to the human with hip and head, opens both paws, looks at them, the lightning flickers twice, and it waits.",
+    "startled": "hip jerks up, body puffs up, the lightning flickers three times, rain gets short, and then it is calm again.",
+    "celebrating": "It sinks deep with hip, then rises to its full height with open paws, mouth open, body swells, the rain pours and the lightning flashes.",
+    "sleeping": "The whole cloud has sunk down to the ground like fog, with its chin on the ground and the light out. Only body breathes slowly."
+   },
+   "raise": {
+    "last-bolt-left": {
+     "deg": 100,
+     "dx": 10
+    }
+   }
+  }
+ }
+}

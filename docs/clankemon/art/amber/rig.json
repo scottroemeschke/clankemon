@@ -1,0 +1,1214 @@
+{
+ "about": "An armadillo in autumn. Its armour is made of leaves: soft and green on the baby, orange on the grown-up, hard glowing amber on the last form. The antlers are maple leaves of the same material. The plates can lift open and snap shut, one after the other, and that's what it does with every feeling.",
+ "forms": {
+  "baby": {
+   "about": "A small, round one that has just unrolled halfway: a big head with huge eyes, two paws in front, and soft green leaves as plates on its curved back. It looks to the left.",
+   "box": [
+    -62,
+    80,
+    424,
+    400
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body with all plates, for breathing. sy<1 ducks.",
+     "at": [
+      200,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.03
+     }
+    },
+    "baby-plate-a": {
+     "what": "The front leaf plate, right behind the head. deg>0 closes it, deg<0 lifts it open.",
+     "at": [
+      140,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-plate-b": {
+     "what": "The middle leaf plate. deg>0 closes it, deg<0 lifts it open.",
+     "at": [
+      178,
+      280
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-plate-c": {
+     "what": "The last leaf plate. deg>0 closes it, deg<0 lifts it open.",
+     "at": [
+      214,
+      310
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "baby-tail": {
+     "what": "The short leaf tail on the ground. deg<0 lifts its tip.",
+     "at": [
+      232,
+      436
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and antlers. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      176,
+      370
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -8,
+       10
+      ],
+      "dx": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 15,
+      "deg": -3
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      74,
+      336
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      196,
+      334
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-antler-far": {
+     "what": "The left antler, two soft young leaves. It sways a little.",
+     "at": [
+      118,
+      280
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-antler-near": {
+     "what": "The right antler. It sways a little.",
+     "at": [
+      150,
+      280
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-pupil-far": {
+     "what": "The left pupil. dx<0 looks left.",
+     "at": [
+      82,
+      362
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-pupil-near": {
+     "follows": {
+      "joint": "baby-pupil-far",
+      "dx": 1.2,
+      "dy": 1.1
+     },
+     "at": [
+      148,
+      362
+     ]
+    },
+    "baby-arm-far": {
+     "what": "The left paw, in front. deg lifts it off the ground a bit.",
+     "at": [
+      112,
+      388
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right paw, in front of the chin.",
+     "at": [
+      158,
+      400
+     ],
+     "range": {
+      "deg": [
+       -4,
+       10
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-any",
+      "baby-eyes-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 120,
+     "dx": -54,
+     "dy": 0,
+     "sy": 1.45,
+     "sx": 1.12
+    },
+    "baby-ear-far": {
+     "deg": 24
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the leaf plates lift and settle one after the other from front to back, as if wind blew through them. One slow blink, one ear twitches.",
+    "needs-you": "arm-far is held up next to its face the whole time, and waves a little. A calm, friendly face, closed mouth.",
+    "startled": "All three plates snap shut and the head ducks. Then it peeks out again.",
+    "celebrating": "body crouches and the plates press down, then all jumps. eyes-glad and mouth-open are on during the whole jump, from 0.4 s to 1.7 s. In the air, all plates and both ears fly open, and they rattle shut on landing.",
+    "sleeping": "It has nearly rolled up: chin on its paws, ears down, all plates closed like a blanket. Only the plates move with its slow breath.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there like a leaf that fell from the tree. The plates tremble, and a paw twitches twice."
+   }
+  },
+  "grown": {
+   "about": "It crouches like a dog that wants to play: chin and both forearms low in front, the rump up in the air, the leaf tail raised, ready to roll off. It looks to the left and up at the human.",
+   "box": [
+    222,
+    10,
+    612,
+    470
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      525,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-rump": {
+     "what": "The back half: rump, plates and tail. deg<0 lifts it, deg>0 lowers it. Quick small swings look like a cat before it jumps.",
+     "at": [
+      470,
+      405
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-back-hold"
+     ],
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-leg-near-hold": {
+     "follows": {
+      "joint": "grown-rump",
+      "sy": {
+       "deg": -0.021
+      }
+     },
+     "at": [
+      648,
+      445
+     ]
+    },
+    "grown-leg-far-hold": {
+     "follows": {
+      "joint": "grown-rump",
+      "sy": {
+       "deg": -0.021
+      }
+     },
+     "at": [
+      616,
+      445
+     ]
+    },
+    "grown-leg-near": {
+     "what": "The right hind leg. It stays on the ground.",
+     "at": [
+      650,
+      300
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left hind leg. It stays on the ground.",
+     "at": [
+      616,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The belly, for breathing.",
+     "at": [
+      560,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The raised leaf tail. deg swings it.",
+     "at": [
+      668,
+      232
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 18,
+      "dy": 4
+     }
+    },
+    "grown-plate-c": {
+     "what": "The leaf plate on the rump. deg<0 lifts it open, deg>0 closes it.",
+     "at": [
+      580,
+      200
+     ],
+     "range": {
+      "deg": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-plate-b": {
+     "what": "The leaf plate in the middle of the back. deg<0 lifts it open, deg>0 closes it.",
+     "at": [
+      520,
+      230
+     ],
+     "range": {
+      "deg": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-chest": {
+     "what": "Shoulders and head together. dy>0 presses them down, dy<0 lifts them.",
+     "at": [
+      470,
+      380
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-mantle-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "grown-plate-a": {
+     "what": "The leaf plate on the shoulders. deg<0 lifts it open, deg>0 closes it.",
+     "at": [
+      462,
+      270
+     ],
+     "range": {
+      "deg": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and antlers. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      474,
+      330
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 50,
+      "deg": -6
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      388,
+      286
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      490,
+      290
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "grown-antler-far": {
+     "what": "The left leaf antler. It sways a little.",
+     "at": [
+      412,
+      250
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-antler-near": {
+     "what": "The right leaf antler. It sways a little.",
+     "at": [
+      450,
+      250
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-pupil-far": {
+     "what": "The left pupil. dx<0 looks left.",
+     "at": [
+      380,
+      304
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-pupil-near": {
+     "follows": {
+      "joint": "grown-pupil-far",
+      "dx": 1.3,
+      "dy": 1.2
+     },
+     "at": [
+      438,
+      313
+     ]
+    },
+    "grown-arm-far": {
+     "what": "The left upper arm, under the chin.",
+     "at": [
+      470,
+      362
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The left forearm, flat on the ground. deg>0 lifts the paw.",
+     "at": [
+      466,
+      416
+     ],
+     "range": {
+      "deg": [
+       -1,
+       16
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The right forearm, flat on the ground in front. deg>0 lifts the paw, and it can drum or scrape the ground.",
+     "at": [
+      546,
+      414
+     ],
+     "range": {
+      "deg": [
+       -1,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-any",
+      "grown-eyes-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 40,
+     "dx": -112,
+     "dy": -4
+    },
+    "grown-forearm-far": {
+     "deg": 30
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the plates lift and settle one after the other like leaves in the wind, the tail swings slowly, a blink.",
+    "working": "It digs: forearm-far and forearm-near scrape the ground in turns, quickly, the pupils look down at the paws, the plates rattle along, and the rump sways.",
+    "needs-you": "arm-far with forearm-far is held up next to its nose the whole time, and the paw waves a little. A calm, friendly face, closed mouth. The tail swings.",
+    "startled": "Tail and rump go up, and all plates snap shut.",
+    "celebrating": "body crouches and the plates press down, then all jumps. eyes-glad and mouth-open are on during the whole jump, from 0.4 s to 1.7 s. In the air, all plates and both ears fly open, and they rattle shut on landing. The tail swings widely.",
+    "sleeping": "It lies flat, the chin on its forearms, rump and tail down, ears down. The plates move with its slow breath.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there like a leaf that fell from the tree. The plates tremble, and a paw twitches twice."
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "grown-head": {
+      "deg": -34
+     },
+     "grown-ear-far": {
+      "deg": -16
+     },
+     "grown-ear-near": {
+      "deg": 20
+     },
+     "grown-forearm-far": {
+      "deg": 24
+     },
+     "grown-leg-near": {
+      "deg": 14
+     },
+     "grown-leg-far": {
+      "deg": -14
+     },
+     "grown-tail": {
+      "deg": 40
+     },
+     "grown-plate-c": {
+      "deg": -4
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A massive armadillo that leans on two huge digging arms like a gorilla. Heavy plates of glowing amber lie over its back like roof tiles, from the forehead to the tail, and its antlers are two maple leaves of amber. It weighs a lot, moves slowly and is very calm.",
+   "box": [
+    590,
+    -52,
+    625,
+    532
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. Heavy.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Shoulders, back and head above the arms. dy>0 sinks down, deg<0 leans forward.",
+     "at": [
+      950,
+      440
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -2.5,
+       2
+      ]
+     },
+     "ids": [
+      "last-back2-hold",
+      "last-mantle-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "last-body-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      900,
+      445
+     ]
+    },
+    "last-back-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0046
+      }
+     },
+     "at": [
+      1120,
+      445
+     ]
+    },
+    "last-tail-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.004
+      }
+     },
+     "at": [
+      1140,
+      445
+     ]
+    },
+    "last-leg-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.006
+      }
+     },
+     "at": [
+      1026,
+      445
+     ]
+    },
+    "last-arm-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0055
+      }
+     },
+     "at": [
+      930,
+      445
+     ]
+    },
+    "last-arm-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0055
+      }
+     },
+     "at": [
+      780,
+      445
+     ]
+    },
+    "last-body": {
+     "what": "The chest, for breathing.",
+     "at": [
+      891.8,
+      421.8
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-plate-a": {
+     "what": "The huge amber plate on the shoulders. deg<0 lifts it open, deg>0 closes it.",
+     "at": [
+      910.4,
+      152.0
+     ],
+     "range": {
+      "deg": [
+       -4,
+       2.5
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-plate-b": {
+     "what": "The amber plate behind it. deg<0 lifts it open, deg>0 closes it.",
+     "at": [
+      1022.0,
+      170.6
+     ],
+     "range": {
+      "deg": [
+       -4,
+       2.5
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "last-plate-c": {
+     "what": "The amber plate on the rump. deg<0 lifts it open, deg>0 closes it.",
+     "at": [
+      1072.2,
+      263.6
+     ],
+     "range": {
+      "deg": [
+       -4,
+       2
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The short tail plate on the ground. deg<0 lifts it.",
+     "at": [
+      1096.4,
+      431.0
+     ],
+     "range": {
+      "deg": [
+       -7,
+       1
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The heavy head with ears and antlers. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      874.7,
+      258.8
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 60,
+      "deg": -3
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      772.2,
+      225.9
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      890.2,
+      225.9
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-antler-far": {
+     "what": "The left amber antler. Heavy, it only trembles.",
+     "at": [
+      803.1,
+      171.8
+     ],
+     "range": {
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "last-antler-near": {
+     "what": "The right amber antler. Heavy, it only trembles.",
+     "at": [
+      865.0,
+      171.8
+     ],
+     "range": {
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "last-pupil-far": {
+     "what": "The left pupil. dx<0 looks left.",
+     "at": [
+      777.0,
+      241.4
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-pupil-near": {
+     "follows": {
+      "joint": "last-pupil-far",
+      "dx": 1.3,
+      "dy": 1.1
+     },
+     "at": [
+      842.8,
+      243.3
+     ]
+    },
+    "last-leg-near": {
+     "what": "The right hind leg. It stays on the ground.",
+     "at": [
+      1036.9,
+      365.9
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm, planted on the ground.",
+     "at": [
+      806.2,
+      269.2
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The left forearm with the big claws. deg>0 swings the claws forward.",
+     "at": [
+      789.5,
+      343.6
+     ],
+     "range": {
+      "deg": [
+       -1,
+       14
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm, planted on the ground.",
+     "at": [
+      947.6,
+      272.9
+     ],
+     "range": {
+      "deg": [
+       -1,
+       4
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The right forearm with the biggest claws. deg>0 swings the claws forward, dy<0 lifts it.",
+     "at": [
+      942.0,
+      319.4
+     ],
+     "range": {
+      "deg": [
+       -1,
+       12
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-any",
+      "last-eyes-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 66,
+     "dx": -38,
+     "dy": 40
+    },
+    "last-forearm-far": {
+     "deg": 92,
+     "sy": 1.12
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and deeply. The amber plates lift and settle one after the other, from the shoulders to the tail. A slow blink, an ear turns.",
+    "working": "It digs calmly and with huge strength: forearm-near and forearm-far lift and pull through the ground in turns, the hip rocks along, the pupils look down, and the plates knock against each other.",
+    "needs-you": "arm-far with forearm-far is held up next to its head the whole time, claws up, and the paw waves a little. A calm, friendly face, closed mouth.",
+    "startled": "All plates snap shut at once, and the head goes down between the shoulders.",
+    "celebrating": "body crouches and the plates press down, then all jumps. eyes-glad and mouth-open are on during the whole jump, from 0.4 s to 1.7 s. In the air, all plates and both ears fly open, and they rattle shut on landing. It lands so heavily that everything trembles.",
+    "sleeping": "It has sunk down onto its arms, the chin lies on its claws, ears down. The plates move with its slow, deep breath.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there like a leaf that fell from the tree. The plates tremble, and a paw twitches twice."
+   },
+   "fallen": {
+    "turn": 177,
+    "pose": {
+     "last-head": {
+      "deg": -62,
+      "dy": -10
+     },
+     "last-antler-far": {
+      "deg": -14
+     },
+     "last-antler-near": {
+      "deg": -22
+     },
+     "last-arm-far": {
+      "deg": 44
+     },
+     "last-ear-far": {
+      "deg": -14
+     },
+     "last-leg-near": {
+      "deg": 10
+     },
+     "last-plate-c": {
+      "deg": -4
+     }
+    }
+   }
+  }
+ }
+}

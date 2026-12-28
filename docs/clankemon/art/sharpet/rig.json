@@ -1,0 +1,1114 @@
+{
+ "about": "A wobbegong, a carpet shark, that's really a carpet: thick, soft knotted wool, wide, flat and heavy, with stiff cream tassels. Lazy and good-natured, it moves in slow, soft ripples that run from the head to the tail. It has no legs.",
+ "forms": {
+  "baby": {
+   "about": "A short, fat roll of rug that lies on the floor. A round face looks at the viewer out of the front end, a tail tip comes out of the other end on the right, and one corner of the rug has come loose on top: that's its hand.",
+   "box": [
+    -55,
+    20,
+    470,
+    460
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      150,
+      446
+     ],
+     "range": {
+      "dy": [
+       -44,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-roll": {
+     "what": "The roll with the face in it. It rocks on the floor like a barrel: deg<0 to the left, deg>0 to the right.",
+     "at": [
+      140,
+      446
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "The roll. Breathing: it swells with sx and sy.",
+     "at": [
+      140,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.96
+     }
+    },
+    "baby-head": {
+     "what": "The round face in the end of the roll. dy>0 sinks into the roll, dy<0 peeks out. deg tilts it.",
+     "at": [
+      128,
+      380
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -8,
+       8
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "deg": -5
+     }
+    },
+    "baby-beard": {
+     "what": "Three short tassels under the chin. sx and deg sway them.",
+     "at": [
+      128,
+      424
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.08
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     }
+    },
+    "baby-corner": {
+     "what": "The loose corner on top, its hand. 0 leans to the right, deg<0 stands up straight, deg>0 flops down onto the roll.",
+     "at": [
+      164,
+      266
+     ],
+     "range": {
+      "deg": [
+       -34,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 48
+     }
+    },
+    "baby-corner-tip": {
+     "what": "The tassel at the loose corner. It swings after it.",
+     "at": [
+      190,
+      212
+     ],
+     "range": {
+      "deg": [
+       -35,
+       35
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "baby-tail": {
+     "what": "The tail that comes out of the back end. deg>0 lowers it to the right, deg<0 lifts it.",
+     "at": [
+      250,
+      342
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 46
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The tail fin with its fringe. It wags.",
+     "at": [
+      300,
+      300
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      126,
+      357
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ]
+    },
+    "baby-lids": {
+     "what": "The heavy, sleepy eyelids. dy<0 opens the eyes wide, dy>0 lowers the lids until it looks half asleep.",
+     "at": [
+      126,
+      357
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4.8999999999999995
+      ]
+     },
+     "ids": [
+      "baby-lid-l",
+      "baby-lid-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, relaxed",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, during the jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-keep",
+      "baby-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": 166,
+    "pose": {
+     "baby-corner": {
+      "deg": 62
+     },
+     "baby-corner-tip": {
+      "deg": 20
+     },
+     "baby-tail": {
+      "deg": 40
+     },
+     "baby-tail-tip": {
+      "deg": 30
+     },
+     "baby-head": {
+      "dy": -6,
+      "deg": 8
+     },
+     "baby-lids": {
+      "dy": -7
+     }
+    }
+   },
+   "raise": {
+    "baby-corner": {
+     "deg": -26,
+     "sx": 1.35,
+     "sy": 1.55
+    },
+    "baby-corner-tip": {
+     "deg": -12
+    }
+   },
+   "ideas": {
+    "idle": "It rocks a tiny bit in its roll, looks around, and the loose corner flops over and comes back.",
+    "needs-you": "The loose corner stands up high and stays there, its tassel waves. The face peeks out (head dy<0), lids up, it looks at you. Mouth closed.",
+    "celebrating": "It squashes, then jumps with the whole roll, the corner and the tail fly up, eyes-glad and mouth-open are on during the whole jump. It lands heavily and rocks from side to side.",
+    "sleeping": "The face has sunk back into the roll, the corner lies over the roll like a blanket, the tail lies down. The body breathes deeply, the roll rocks very slowly.",
+    "stuck": "Its eyes stay OPEN and dazed: lids up (dy<0), pupils drift. Never eyes-closed for longer than a blink. It has rolled over onto its side and lies there. The corner and the tail flop now and then."
+   }
+  },
+  "grown": {
+   "about": "A wide, flat, heavy shark made of carpet that lies on the floor with its chin on the floor, and looks at the viewer. Its back goes up to the right, one side fin lies out to the left behind its head, one to the right in front, and the tail curls up at the far right. It has no legs.",
+   "box": [
+    140,
+    20,
+    810,
+    470
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      520,
+      446
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.86,
+       1.06
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The wide back with fins and tail. Breathing: it swells with sx and sy, like a rug with a draft under it. sy<1 flattens it.",
+     "at": [
+      560,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.02,
+      "sy": 0.92
+     }
+    },
+    "grown-head": {
+     "what": "The wide, flat head, chin on the floor. dy<0 lifts it off the floor. deg>0 tilts to the right, deg<0 to the left.",
+     "at": [
+      470,
+      390
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -34,
+       3
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 5,
+      "deg": -3
+     },
+     "ids": [
+      "grown-head-hold"
+     ]
+    },
+    "grown-beard": {
+     "what": "The row of tassels under its mouth. deg and sx sway them.",
+     "at": [
+      440,
+      420
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.8,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "grown-tassel-l": {
+     "what": "The long tassel at the left corner of the mouth, swings.",
+     "at": [
+      330,
+      394
+     ],
+     "range": {
+      "deg": [
+       -26,
+       24
+      ]
+     }
+    },
+    "grown-tassel-r": {
+     "what": "The long tassel at the right corner of the mouth, swings.",
+     "at": [
+      558,
+      396
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     }
+    },
+    "grown-fin-far": {
+     "what": "The side fin on the left, its hand. 0 lies out to the left. deg>0 lifts it up: 70 is straight up behind the head. deg<0 lowers it.",
+     "at": [
+      378,
+      302
+     ],
+     "range": {
+      "deg": [
+       -14,
+       60
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-fin-far-tip": {
+     "what": "The outer half of that fin. It ripples and waves.",
+     "at": [
+      314,
+      276
+     ],
+     "range": {
+      "deg": [
+       -11,
+       11
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-fin-near": {
+     "what": "The side fin on the right in front, flat on the floor. deg<0 lifts it.",
+     "at": [
+      620,
+      404
+     ],
+     "range": {
+      "deg": [
+       -30,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "grown-fin-near-tip": {
+     "what": "The outer half of the right fin. deg<0 lifts it off the floor, it ripples.",
+     "at": [
+      690,
+      406
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-dorsal-front": {
+     "what": "The front one of two fins on its back. deg>0 lets it lean back.",
+     "at": [
+      602,
+      254
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-dorsal-back": {
+     "what": "The one behind it.",
+     "at": [
+      682,
+      238
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-tail": {
+     "what": "The tail. 0 curls up at the far right. deg>0 lowers it to the right, deg<0 lifts it to the left.",
+     "at": [
+      700,
+      240
+     ],
+     "range": {
+      "deg": [
+       -10,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The tail fin with its fringe. It wags slowly.",
+     "at": [
+      768,
+      178
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      433,
+      340
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ]
+    },
+    "grown-lids": {
+     "what": "The heavy, sleepy eyelids. dy<0 opens the eyes wide, dy>0 lowers the lids until it looks half asleep.",
+     "at": [
+      433,
+      340
+     ],
+     "range": {
+      "dy": [
+       -9,
+       6.3
+      ]
+     },
+     "ids": [
+      "grown-lid-l",
+      "grown-lid-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, relaxed",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, during the jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-keep",
+      "grown-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-body": {
+      "sy": 0.86
+     },
+     "grown-head": {
+      "deg": 6,
+      "dy": 10
+     },
+     "grown-dorsal-front": {
+      "deg": 58
+     },
+     "grown-dorsal-back": {
+      "deg": 56
+     },
+     "grown-tail": {
+      "deg": 70
+     },
+     "grown-tail-tip": {
+      "deg": 14
+     },
+     "grown-fin-far": {
+      "deg": 14
+     },
+     "grown-fin-far-tip": {
+      "deg": 10
+     },
+     "grown-fin-near": {
+      "deg": -6
+     },
+     "grown-fin-near-tip": {
+      "deg": -6
+     },
+     "grown-lids": {
+      "dy": -9
+     }
+    }
+   },
+   "raise": {
+    "grown-fin-far": {
+     "deg": 66,
+     "dx": 6,
+     "dy": 34,
+     "sx": 1.3,
+     "sy": 1.15
+    },
+    "grown-fin-far-tip": {
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "It lies there and is fine with everything. The back swells and sinks, a slow ripple runs through the fins and the tail tip wags once.",
+    "working": "It shakes itself out like a rug: ripples run from the head through both fins and the back to the tail, quickly, one after another, while the eyes follow its work.",
+    "needs-you": "The left fin stands straight up behind the head and stays there, its outer half waves a little. The head lifts slightly, lids up, it looks at you. Mouth closed.",
+    "celebrating": "It flattens itself, then the whole rug jumps, both fins fly up, head up, tassels swing, eyes-glad and mouth-open are on during the whole jump. It lands flat, with a ripple.",
+    "sleeping": "It's a rug: completely flat, the tail lies down, the fins hang. The back swells and sinks deeply, the head goes with it, the tail tip and one tassel twitch.",
+    "stuck": "Its eyes stay OPEN and dazed: lids up (dy<0), pupils drift. Never eyes-closed for longer than a blink. It lies upside down like a flipped rug. The fins and the tail flop now and then."
+   }
+  },
+  "last": {
+   "about": "A huge flying carpet of a shark that floats above the floor and faces the viewer. The front edge with the wide head is raised at the left, the back billows up behind it, one side fin reaches out to the left, one sweeps down to the right in front, and the tail curls up at the far right. Long tassels hang from its chin, its fins and its tail.",
+   "box": [
+    540,
+    -100,
+    770,
+    610
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. dy<0 flies up, dy>0 sinks. sy squashes and stretches.",
+     "at": [
+      900,
+      420
+     ],
+     "range": {
+      "dy": [
+       -46,
+       12
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "last-float": {
+     "what": "The whole carpet, how it floats: dy up and down, deg<0 lowers the front, deg>0 lifts the front edge.",
+     "at": [
+      900,
+      260
+     ],
+     "range": {
+      "dy": [
+       -14,
+       16
+      ],
+      "deg": [
+       -5,
+       6
+      ],
+      "dx": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -2
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The billowing back with fins and tail. Breathing: it swells with sx and sy, like a rug with wind under it.",
+     "at": [
+      930,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.78
+     }
+    },
+    "last-head": {
+     "what": "The raised front edge with the wide head. dy<0 lifts it, dy>0 lowers it. deg>0 tilts to the right, deg<0 to the left.",
+     "at": [
+      840,
+      300
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -18,
+       14
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "deg": -3
+     }
+    },
+    "last-beard": {
+     "what": "The long tassels under its chin. deg and sx sway them.",
+     "at": [
+      798,
+      346
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.62
+     }
+    },
+    "last-tassel-l": {
+     "what": "The long tassel at the left corner of the mouth, swings.",
+     "at": [
+      698,
+      314
+     ],
+     "range": {
+      "deg": [
+       -28,
+       26
+      ]
+     },
+     "sleep": {
+      "sy": 0.62,
+      "deg": 14
+     }
+    },
+    "last-tassel-r": {
+     "what": "The long tassel at the right corner of the mouth, swings.",
+     "at": [
+      894,
+      314
+     ],
+     "range": {
+      "deg": [
+       -26,
+       28
+      ]
+     },
+     "sleep": {
+      "sy": 0.62,
+      "deg": -10
+     }
+    },
+    "last-fin-far": {
+     "what": "The side fin on the left, its hand. 0 reaches out to the left. deg>0 lifts it: 70 is straight up. deg<0 lowers it.",
+     "at": [
+      800,
+      170
+     ],
+     "range": {
+      "deg": [
+       -10,
+       56
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-fin-far-tip": {
+     "what": "The outer half of that fin. It ripples like cloth in the wind.",
+     "at": [
+      738,
+      144
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-fin-near": {
+     "what": "The side fin that sweeps down to the right in front. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      930,
+      312
+     ],
+     "range": {
+      "deg": [
+       -26,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-fin-near-tip": {
+     "what": "The outer half of the right fin. It ripples like cloth in the wind.",
+     "at": [
+      1000,
+      352
+     ],
+     "range": {
+      "deg": [
+       -13,
+       11
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-dorsal-front": {
+     "what": "The front one of two fins on its back. deg>0 lets it lean back.",
+     "at": [
+      980,
+      144
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-dorsal-back": {
+     "what": "The one behind it.",
+     "at": [
+      1076,
+      150
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-tail": {
+     "what": "The tail. 0 curls up at the far right. deg>0 lowers it to the right, deg<0 lifts it to the left.",
+     "at": [
+      1104,
+      178
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-tail-tip": {
+     "what": "The tail fin with its long fringe. It sways slowly.",
+     "at": [
+      1152,
+      116
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      790,
+      264
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ]
+    },
+    "last-lids": {
+     "what": "The heavy, sleepy eyelids. dy<0 opens the eyes wide, dy>0 lowers the lids until it looks half asleep.",
+     "at": [
+      790,
+      264
+     ],
+     "range": {
+      "dy": [
+       -8,
+       5.6
+      ]
+     },
+     "ids": [
+      "last-lid-l",
+      "last-lid-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, relaxed",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, during the jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-keep",
+      "last-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-body": {
+      "sy": 0.74,
+      "sx": 1.04
+     },
+     "last-head": {
+      "deg": 7,
+      "dy": 44
+     },
+     "last-dorsal-front": {
+      "deg": 60
+     },
+     "last-dorsal-back": {
+      "deg": 48
+     },
+     "last-tail": {
+      "deg": 58
+     },
+     "last-tail-tip": {
+      "deg": 26
+     },
+     "last-fin-far": {
+      "deg": 12
+     },
+     "last-fin-far-tip": {
+      "deg": 8
+     },
+     "last-fin-near": {
+      "deg": -4
+     },
+     "last-tassel-l": {
+      "deg": -50
+     },
+     "last-tassel-r": {
+      "deg": 46
+     },
+     "last-beard": {
+      "sy": 0.7
+     },
+     "last-lids": {
+      "dy": -8
+     }
+    }
+   },
+   "raise": {
+    "last-fin-far": {
+     "deg": 66,
+     "dy": 30,
+     "dx": 6,
+     "sx": 1.2,
+     "sy": 1.15
+    },
+    "last-fin-far-tip": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "It floats: slowly up and down, a wave runs from the front edge through the fins to the tail, and all the tassels swing after it.",
+    "working": "It flies hard without leaving its place: front edge down, both fins beat in strong ripples one after another, the tail steers, the tassels stream.",
+    "needs-you": "The left fin stands straight up next to the head and stays there, its outer half waves a little. The rest floats quietly, lids up, it looks at you. Mouth closed.",
+    "celebrating": "It sinks and flattens, then shoots up, the front edge rears, both fins fly up, all tassels swing, eyes-glad and mouth-open are on during the whole jump. It glides back and settles with a ripple.",
+    "sleeping": "It has landed. The rug lies on the floor, the head has sunk down, the tail hangs. The back swells and sinks deeply, the fringes twitch.",
+    "stuck": "Its eyes stay OPEN and dazed: lids up (dy<0), pupils drift. Never eyes-closed for longer than a blink. It has crashed and lies on the floor on its back. The fins and the tail flop now and then."
+   }
+  }
+ }
+}

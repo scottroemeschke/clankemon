@@ -1,0 +1,1184 @@
+{
+ "about": "A chubby blue-tongued skink of thick, torn blotting paper, with a flat strip of litmus paper for a tongue. It is low and heavy, moves slowly on tiny legs, but its tongue and its nose are always quicker than it is. Nosy and goofy: it tastes everything first.",
+ "forms": {
+  "baby": {
+   "about": "A chubby baby lizard that lies almost on its belly, low on four stubs. Its head is half of it, nose up, looking left. The tip of a pink paper tongue hangs out in front. A short tail points up on the right.",
+   "box": [
+    -10,
+    170,
+    410,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      185,
+      447
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body and head, above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      240,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 7
+     }
+    },
+    "baby-body": {
+     "what": "The banded body, for breathing.",
+     "at": [
+      230,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks. dx<0 pushes the nose forward.",
+     "at": [
+      190,
+      370
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dy": [
+       -6,
+       14
+      ],
+      "dx": [
+       -10,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 29
+     }
+    },
+    "baby-tongue": {
+     "what": "The tip of the paper tongue in front. deg swings it, sy>1 sticks it out further, sy<1 pulls it in.",
+     "at": [
+      90,
+      352
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.6,
+       1.5
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sy": 0.8
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 is left.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      120,
+      316
+     ],
+     "range": {
+      "dx": [
+       -4,
+       8
+      ],
+      "dy": [
+       -5,
+       7
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      278,
+      404
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The end of the tail, inside the tail. deg<0 curls it up.",
+     "at": [
+      300,
+      406
+     ],
+     "range": {
+      "deg": [
+       -18,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near front leg, on the ground. deg>0 swings it forward (left). dy<0 lifts it.",
+     "at": [
+      176,
+      400
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-hand-near": {
+     "what": "The near front foot. deg>0 lifts the toes.",
+     "at": [
+      172,
+      434
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far front leg, on the ground. dy<0 lifts it.",
+     "at": [
+      102,
+      398
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-hand-far": {
+     "what": "The far front foot. deg>0 lifts the toes.",
+     "at": [
+      98,
+      431
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The hind leg, on the ground. dy<0 lifts it.",
+     "at": [
+      270,
+      404
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-wide": {
+     "what": "eyes without their lids, wide open: when it is startled, and always when it is stuck",
+     "show": [],
+     "hide": [
+      "baby-lids"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -158,
+     "dx": 52,
+     "dy": -62,
+     "sy": 2,
+     "sx": 1.25
+    },
+    "baby-hand-near": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the nose comes up and forward because it smells something, and the tongue flips out once. The tail tip sways.",
+    "needs-you": "It holds one little front foot up high behind its head and waves the toes. It looks at you, curious.",
+    "celebrating": "It crouches, hops with glad eyes and a big laugh, the tongue flies up, the tail whips, it lands on its belly and wobbles.",
+    "sleeping": "Chin on the floor between its front feet, the tongue tip still out. The body swells and sinks, the tongue twitches, the tail tip curls.",
+    "stuck": "It lies on its back with its feet in the air and its tongue out. eyes-wide is on: its eyes stay OPEN and dazed. One foot kicks."
+   },
+   "fallen": {
+    "turn": -178,
+    "pose": {
+     "baby-head": {
+      "deg": -20,
+      "dy": -4
+     },
+     "baby-tongue": {
+      "deg": -14,
+      "sy": 1.7
+     },
+     "baby-tail": {
+      "deg": -6
+     },
+     "baby-tail-tip": {
+      "deg": -30
+     },
+     "baby-arm-near": {
+      "deg": -34,
+      "sy": 1.3
+     },
+     "baby-arm-far": {
+      "deg": 30,
+      "sy": 1.4
+     },
+     "baby-leg-hind": {
+      "deg": -30,
+      "sy": 1.2
+     },
+     "baby-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A fat lizard on tiny legs, propped up on its front legs, so its back slopes down to the right into a pink, tapered tail. Its head is up on the left, looking left, and a long flat paper tongue with a fold sticks far out in front of it. Low and heavy, but nosy and quick with its tongue.",
+   "box": [
+    100,
+    0,
+    740,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      520,
+      447
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "The body and the head, turning at the rump. deg<0 lets the front sink down, deg>0 pushes it up. dx<0 leans forward.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      655,
+      395
+     ],
+     "range": {
+      "deg": [
+       -9,
+       4
+      ],
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": 2
+     }
+    },
+    "grown-body": {
+     "what": "The banded body, for breathing.",
+     "at": [
+      560,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sy": 0.82
+     }
+    },
+    "grown-head": {
+     "what": "The head with the tongue. deg>0 lifts the nose, deg<0 lowers it. dx<0 pushes the nose forward.",
+     "at": [
+      456,
+      205
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "dy": 146,
+      "dx": 2
+     }
+    },
+    "grown-tongue": {
+     "what": "The long paper tongue. deg>0 lifts it, deg<0 lowers it. sx>1 shoots it out further, sx<1 pulls it in.",
+     "at": [
+      350,
+      194
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.55,
+       1.35
+      ]
+     },
+     "sleep": {
+      "deg": 5,
+      "sx": 0.9
+     }
+    },
+    "grown-tongue-tip": {
+     "what": "The outer half of the tongue, folded at a crease, inside the tongue. deg>0 flips it up and out, deg<0 lets it hang.",
+     "at": [
+      256,
+      218
+     ],
+     "range": {
+      "deg": [
+       -22,
+       48
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 is left, toward the tongue.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      385,
+      142
+     ],
+     "range": {
+      "dx": [
+       -3,
+       9
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The thick pink tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      660,
+      385
+     ],
+     "range": {
+      "deg": [
+       -8,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "sy": 0.86
+     }
+    },
+    "grown-tail-end": {
+     "what": "The second part of the tail, inside the tail.",
+     "at": [
+      702,
+      392
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The pointed end of the tail, inside the second part. deg<0 curls it up.",
+     "at": [
+      738,
+      392
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-arm-near-fold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "deg": 0.042
+      }
+     },
+     "at": [
+      470,
+      449
+     ],
+     "ids": [
+      "grown-arm-near-hold"
+     ]
+    },
+    "grown-arm-near": {
+     "what": "The near front leg, on the ground. deg>0 swings it forward (left). dy<0 lifts it.",
+     "at": [
+      476,
+      345
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The near front foot. deg>0 lifts the toes, for tapping.",
+     "at": [
+      478,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     }
+    },
+    "grown-arm-far-fold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "deg": 0.042
+      }
+     },
+     "at": [
+      400,
+      443
+     ],
+     "ids": [
+      "grown-arm-far-hold"
+     ]
+    },
+    "grown-arm-far": {
+     "what": "The far front leg, on the ground. dy<0 lifts it.",
+     "at": [
+      408,
+      330
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The far front foot. deg>0 lifts the toes, for tapping.",
+     "at": [
+      408,
+      426
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     }
+    },
+    "grown-leg-hind": {
+     "what": "The hind leg, on the ground. dy<0 lifts it.",
+     "at": [
+      626,
+      385
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far hind leg. It mostly stays.",
+     "at": [
+      580,
+      390
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-wide": {
+     "what": "eyes without their lids, wide open: when it is startled, and always when it is stuck",
+     "show": [],
+     "hide": [
+      "grown-lids"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -158,
+     "dx": 58,
+     "dy": -70,
+     "sy": 1.5,
+     "sx": 1.12
+    },
+    "grown-hand-near": {
+     "deg": -8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes. The nose goes up, the tongue shoots out a bit, tastes the air, and the pupils follow it. The tail tip sways.",
+    "working": "It tastes thing after thing: the head pushes forward, the tongue flicks out and back quickly, two or three times, then the head nods as if it had understood, and the near toes tap.",
+    "needs-you": "It keeps one front leg up high next to its head and waves the toes slowly. The tongue hangs still, it looks at you.",
+    "celebrating": "It sinks down, then jumps. mouth-open and eyes-glad are both on, without a break, from the jump (0.45) until after the landing (1.4), and off after that. The tongue whips up like a streamer, the tail follows, and it lands heavily on its belly.",
+    "sleeping": "The front has sunk to the floor, chin down, the tongue lies out in front. The body swells and sinks, the tongue tip twitches, the tail tip curls.",
+    "stuck": "It lies on its back with its legs in the air and its tongue flopped out. eyes-wide is on: its eyes stay OPEN and dazed. One leg kicks, the tongue flutters."
+   },
+   "fallen": {
+    "turn": 158,
+    "pose": {
+     "grown-hip": {
+      "deg": -9
+     },
+     "grown-body": {
+      "sy": 0.9
+     },
+     "grown-head": {
+      "deg": 34,
+      "dy": 34,
+      "dx": -6
+     },
+     "grown-tongue": {
+      "deg": 14
+     },
+     "grown-tongue-tip": {
+      "deg": 30
+     },
+     "grown-tail": {
+      "deg": -4
+     },
+     "grown-tail-end": {
+      "deg": -10
+     },
+     "grown-tail-tip": {
+      "deg": -26
+     },
+     "grown-arm-near": {
+      "deg": -30,
+      "sy": 1.5
+     },
+     "grown-arm-far": {
+      "deg": 34,
+      "sy": 1.5
+     },
+     "grown-leg-hind": {
+      "deg": -26
+     },
+     "grown-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant skink like a loaf of bread: a huge round back in blue and cream paper bands on four short, thick legs. The wide head sticks out low on the left, and a wide blue paper tongue with a fold hangs from its mouth down to the floor like a flag. Extremely heavy, slow and good-natured, and still nosy.",
+   "box": [
+    560,
+    -50,
+    690,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant, fixed at the feet. dy<0 is a heavy, low hop. sy squashes and stretches.",
+     "at": [
+      920,
+      449
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The loaf, the head and the tail, above the legs. dy>0 sinks, deg<0 leans forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      950,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       12
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "last-body": {
+     "what": "The huge back, for breathing.",
+     "at": [
+      960,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.95
+     }
+    },
+    "last-head": {
+     "what": "The wide head with the tongue. deg>0 lifts the nose, deg<0 lowers it. dx<0 pushes the nose forward.",
+     "at": [
+      900,
+      260
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 74
+     }
+    },
+    "last-tongue": {
+     "what": "The hanging tongue. deg>0 swings it to the left, deg<0 to the right. sy<1 pulls it up.",
+     "at": [
+      744,
+      276
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ],
+      "sy": [
+       0.6,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": 40,
+      "sy": 0.72
+     }
+    },
+    "last-tongue-tip": {
+     "what": "The lower half of the tongue, folded at a crease, inside the tongue. deg>0 flips it to the left.",
+     "at": [
+      730,
+      364
+     ],
+     "range": {
+      "deg": [
+       -14,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 is left.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      790,
+      228
+     ],
+     "range": {
+      "dx": [
+       -4,
+       9
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thick start of the tail. deg<0 lifts it.",
+     "at": [
+      1080,
+      330
+     ],
+     "range": {
+      "deg": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-tail-end": {
+     "what": "The second part of the tail, inside the tail.",
+     "at": [
+      1118,
+      370
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ]
+     }
+    },
+    "last-tail-tip": {
+     "what": "The pink pointed end of the tail, inside the second part. deg<0 curls it up.",
+     "at": [
+      1136,
+      392
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-arm-near": {
+     "what": "The thick near front leg, on the ground. dy<0 lifts it, for a slow stamp.",
+     "at": [
+      914,
+      340
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "The near front foot. deg>0 lifts the toes, for tapping.",
+     "at": [
+      918,
+      424
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg, on the ground. dy<0 lifts it.",
+     "at": [
+      812,
+      335
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The far front foot. deg>0 lifts the toes, for tapping.",
+     "at": [
+      812,
+      418
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "The near hind leg, on the ground. dy<0 lifts it.",
+     "at": [
+      1066,
+      360
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far hind leg. It mostly stays.",
+     "at": [
+      985,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-wide": {
+     "what": "eyes without their lids, wide open: when it is startled, and always when it is stuck",
+     "show": [],
+     "hide": [
+      "last-lids"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 166,
+     "dx": -66,
+     "dy": -80,
+     "sy": 1.8,
+     "sx": 1.1
+    },
+    "last-hand-far": {
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "The loaf rises and sinks slowly. The tongue sways like a flag, the pupils wander, and the pink tail tip curls.",
+    "working": "It tastes the floor: the head goes down and forward, the tongue sweeps left and right, then the head comes up, nods, and the near toes tap.",
+    "needs-you": "It keeps one thick front leg up high over its snout and waves the toes slowly. The tongue hangs still, it looks at you.",
+    "celebrating": "It sinks, then one heavy hop. mouth-open and eyes-glad are both on from the jump (0.5) until after the landing (1.5). The front legs only dangle by a few degrees and never go up to the face. The tongue flaps up like a flag in the wind, and the whole loaf wobbles when it lands.",
+    "sleeping": "The loaf has sunk down, chin on the floor, the tongue folded out in front. Deep, slow breathing, the tongue tip flutters.",
+    "stuck": "It lies on its round back with its feet up and its tongue flopped out. eyes-wide is on: its eyes stay OPEN and dazed. One foot twitches."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-body": {
+      "sy": 0.74,
+      "sx": 1.06
+     },
+     "last-head": {
+      "deg": -4,
+      "dy": -26,
+      "dx": -14
+     },
+     "last-tongue": {
+      "deg": 60
+     },
+     "last-tongue-tip": {
+      "deg": 34
+     },
+     "last-tail": {
+      "deg": 0,
+      "dy": 26,
+      "sy": 0.72
+     },
+     "last-tail-end": {
+      "deg": -6
+     },
+     "last-tail-tip": {
+      "deg": -30
+     },
+     "last-arm-near": {
+      "deg": -24
+     },
+     "last-arm-far": {
+      "deg": 24
+     },
+     "last-leg-hind": {
+      "deg": -26
+     },
+     "last-leg-far": {
+      "deg": 12
+     },
+     "last-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  }
+ }
+}

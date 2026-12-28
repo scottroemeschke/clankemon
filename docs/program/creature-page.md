@@ -1,0 +1,25 @@
+# Window: A clankemon's page
+
+**Everything about one clankemon: how it looks, where it's from, and its family.** [What's on it](window.md#a-clankemons-page)
+
+![The page of Scribbanda, number 0572: a large picture, its three forms with their numbers, the last one still a black shape, five rows about it, and its story as a line](../images/program-creature.png)
+
+## A picture to share
+
+***Copy picture* puts a picture of it on the clipboard:** on a dark card, with its name. You can paste it into any chat. It has the form that you see, and its rare colors and traits.
+
+## Where it's from
+
+**"Found on November 20, 2026, in checkout-api, while planning how to build something."** The day and the folder are facts. The last part is a ready-made line, one for each of the 49 categories.
+
+- **No AI writes it.** So it never says more than the kind of work: no people, customers or companies.
+- **If the work was delicate,** the folder isn't shown. Your AI model decides that with a yes or no.
+- **You can't change it.**
+
+## Its numbers
+
+**Each of its three forms has its own number, below its picture.** The one next to its name belongs to the form that it has reached. [All about the numbers](collection.md#the-numbers)
+
+## Its file
+
+**There isn't one, and there are no memories either.** Both only changed how a clankemon talks, and [nothing talks](window.md#a-clankemons-page). If you miss them, they can come back as one closed row.

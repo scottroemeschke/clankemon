@@ -1,0 +1,819 @@
+{
+ "about": "A fat coral pelican that drinks the sea and keeps the salt. It is greedy in a goofy way and never lets go of a drop: everything it does ends with a look at its pouch. Heavy in front, tiny legs. Water sloshes late and slowly after each movement.",
+ "forms": {
+  "baby": {
+   "about": "A ball of down in side view, facing left. Its pouch is a bag of sea water, bigger than the bird, that lies on the ground and pulls it forward. It squints down at the water. The rump is up, the feet barely hold it.",
+   "box": [
+    -26,
+    150,
+    390,
+    312
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      447
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, wing and tail, behind the head. dy>0 sits down on the feet, dy<0 lifts the rump, deg>0 lets the rump sink, deg<0 lifts it.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-wing-hold"
+     ],
+     "at": [
+      200,
+      380
+     ],
+     "range": {
+      "dy": [
+       -5,
+       9
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": 2
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      226,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.035
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with bill, pouch and tuft. The full pouch rests on the ground, so it only moves a little. deg>0 lifts the bill, deg<0 presses it down.",
+     "at": [
+      190,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       9
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 7,
+      "deg": -2
+     }
+    },
+    "baby-pouch": {
+     "what": "The full bag of water under the bill. It wobbles like a water balloon: sx up while sy goes down, and back.",
+     "at": [
+      110,
+      449
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.05,
+      "dy": -5
+     }
+    },
+    "baby-water": {
+     "what": "The water in the pouch. It sloshes: deg tilts the surface, and dx follows. Slow waves, a bit later than the head.",
+     "at": [
+      104,
+      374
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-tuft": {
+     "what": "The tuft of down on the head. deg sways it.",
+     "at": [
+      190,
+      264
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy>0 looks down at the water.",
+     "at": [
+      170,
+      312
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -9,
+       3
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The little wing, points back (right). deg<0 lifts it, deg>0 lets it hang. It flaps to keep its balance.",
+     "at": [
+      256,
+      332
+     ],
+     "range": {
+      "deg": [
+       -52,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail. deg wags it.",
+     "at": [
+      280,
+      376
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating. Never together with eyes-closed",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with the bill wide open. Only for celebrating. It stays off when it works, is startled, waits or fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -78,
+     "sx": 1.5,
+     "sy": 1.35,
+     "dx": 6,
+     "dy": -22
+    },
+    "baby-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the water sloshes slowly, and once it looks up and then right down at its water again.",
+    "working": "It rocks the bag a little from side to side and watches the water.",
+    "needs-you": "It holds its little wing straight up behind its head and looks at you, with a calm face.",
+    "startled": "The rump jumps up and the water sloshes.",
+    "celebrating": "A hop, the bag wobbles, the wing flaps, eyes-glad and mouth-open while it is up and shortly after.",
+    "sleeping": "It has sat down behind its bag, the head lies on the water like on a pillow. Only the breath and a very slow wave."
+   }
+  },
+  "grown": {
+   "about": "A fat pelican in side view, facing left. It stands wide on tiny legs with big webbed feet and leans back, because the huge pouch under its bill is heavy: half full of sea water, with cubes of salt along the bill and at the bottom. The near wing is folded, its shoulder is in front.",
+   "box": [
+    238,
+    52,
+    566,
+    406
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      570,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-wing-hold"
+     ],
+     "at": [
+      585,
+      420
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      580,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.035
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with bill and pouch. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      532,
+      196
+     ],
+     "range": {
+      "deg": [
+       -5,
+       12
+      ],
+      "dy": [
+       -6,
+       6
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 6
+     }
+    },
+    "grown-crest": {
+     "what": "The three long feathers at the back of the head. deg<0 raises them, deg>0 lets them sink.",
+     "at": [
+      552,
+      158
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-pouch": {
+     "what": "The skin of the hanging pouch with the water. It swings and stretches with the weight: sy>1 hangs lower.",
+     "at": [
+      430,
+      226
+     ],
+     "range": {
+      "sy": [
+       0.95,
+       1.05
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "sy": 0.97
+     }
+    },
+    "grown-water": {
+     "what": "The water in the pouch. It sloshes: deg tilts the surface. Slow waves, a bit later than the head.",
+     "at": [
+      424,
+      330
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -7,
+       8
+      ]
+     }
+    },
+    "grown-salt-low": {
+     "what": "The salt cubes at the bottom of the pouch. They shift and settle with a small jolt.",
+     "at": [
+      404,
+      404
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -4,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy>0 looks down at the pouch.",
+     "at": [
+      498,
+      152
+     ],
+     "range": {
+      "dx": [
+       -3,
+       10
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The near wing, folded, points down to the right. deg<0 lifts it, deg>0 presses it to the body.",
+     "at": [
+      594,
+      272
+     ],
+     "range": {
+      "deg": [
+       -46,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-wingtip": {
+     "what": "The long feathers at the end of the near wing. deg<0 spreads them up.",
+     "at": [
+      652,
+      330
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail. deg wags it.",
+     "at": [
+      680,
+      326
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating. Never together with eyes-closed",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with the bill wide open. Only for celebrating. It stays off when it works, is startled, waits or fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -118,
+     "dx": 6,
+     "dy": -8
+    },
+    "grown-wingtip": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the pouch swings a little, the water follows, and it looks down to see that everything is still there.",
+    "working": "It sways its bill gently from side to side so that the water moves over the salt, and taps with the wing.",
+    "needs-you": "It holds the near wing straight up behind its head, and looks at you calmly. The feathers at the end wave a little.",
+    "startled": "Head up, crest up, the water splashes high in the pouch.",
+    "celebrating": "A hop with a flap of the wing, the pouch bounces after it. eyes-glad and mouth-open while it is up and shortly after.",
+    "sleeping": "It has sat down on its feet, the bill is low, the pouch rests on the ground."
+   }
+  },
+  "last": {
+   "about": "A huge, heavy pelican that sits behind a block of clear salt as big as itself: its own throat and chest. The bill is stuck in the block from above, with the tip in the last bit of sea water. It leans on it, and the near wing lies around it. The block never moves. Slow and content.",
+   "box": [
+    648,
+    -60,
+    592,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature with the block, fixed at the ground. Very heavy: dy<0 is a small, heavy hop. sy squashes and stretches.",
+     "at": [
+      950,
+      447
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, wings, tail and head. dy>0 sinks, deg<0 leans on the block (left), deg>0 leans back.",
+     "ids": [
+      "last-tail-hold",
+      "last-wing-far-hold",
+      "last-body-hold",
+      "last-head-hold",
+      "last-bib-hold",
+      "last-wing-near-hold"
+     ],
+     "at": [
+      1000,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 6,
+      "deg": -1
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body.",
+     "at": [
+      980,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the bill. The bill slides in the salt: dx<0 together with dy>0 (as 6 to 8) pushes it deeper and lowers the head, dx>0 with dy<0 pulls it up. deg turns it around the place where the bill goes in: deg>0 leans it back.",
+     "at": [
+      834,
+      244
+     ],
+     "range": {
+      "dx": [
+       -12,
+       8
+      ],
+      "dy": [
+       -11,
+       16
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dx": -20,
+      "dy": 27,
+      "deg": 1
+     }
+    },
+    "last-crest": {
+     "what": "The three long feathers at the back of the head. deg<0 raises them, deg>0 lets them sink.",
+     "at": [
+      1024,
+      108
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy>0 looks down at the water.",
+     "at": [
+      950,
+      100
+     ],
+     "range": {
+      "dx": [
+       -2,
+       14
+      ],
+      "dy": [
+       -5,
+       2
+      ]
+     }
+    },
+    "last-water": {
+     "what": "The last bit of sea inside the block. sy lets it rise and sink a little.",
+     "at": [
+      850,
+      424
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.01
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-wing-near": {
+     "what": "The near wing, hangs down and lies around the block. deg<0 lifts it away to the right, deg>0 hugs the block.",
+     "at": [
+      1092,
+      206
+     ],
+     "range": {
+      "deg": [
+       -34,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-wingtip-near": {
+     "what": "The long feathers at the end of the near wing. deg taps with them on the salt.",
+     "at": [
+      1100,
+      326
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing behind the block, its tips look out on the left. deg>0 lifts them, deg<0 lowers them.",
+     "at": [
+      840,
+      260
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "last-tail": {
+     "what": "The short tail on the right. deg wags it.",
+     "at": [
+      1126,
+      390
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating. Never together with eyes-closed",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with the bill wide open. Only for celebrating. It stays off when it works, is startled, waits or fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -186,
+     "dy": 10
+    },
+    "last-wingtip-near": {
+     "deg": -5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, pushes its bill a bit deeper for a sip, the water sinks a little, and it comes up again.",
+    "working": "It taps on the salt with the feathers, listens, sips, and looks into the block.",
+    "needs-you": "It holds the near wing high above its head and looks at you, with a calm face and its bill still in the salt.",
+    "startled": "The head pulls up, the crest stands up, the wing presses the block closer.",
+    "celebrating": "A small, heavy hop with the wing wide out. eyes-glad and mouth-open while it is up and shortly after.",
+    "sleeping": "The bill has slid deep into the salt, the head lies on the block, the wing around it."
+   }
+  }
+ }
+}

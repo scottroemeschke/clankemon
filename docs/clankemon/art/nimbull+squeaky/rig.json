@@ -1,0 +1,1174 @@
+{
+ "about": "A grumpy rain frog that only sings in the shower. It is made of lilac soap that still has to be washed clean of its brown, with golden eyes and golden toes, and with lather on its head that grows from a blob to a quiff to a whole thundercloud. Round, heavy and dead serious about its singing. It moves like an opera singer: big, slow gestures, and the soft lather wobbles after everything.",
+ "forms": {
+  "baby": {
+   "about": "A small round frog that sits on the floor and faces you, with a deep frown. The hands stand in front of it, the hind legs are folded at both sides. On its head is a blob of lather with two little horns, like the ones that children make in the bathtub.",
+   "box": [
+    -40,
+    100,
+    420,
+    375
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole frog, fixed at the ground. dy<0 hops.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, face, lather and hands above the legs. dx and deg sway it.",
+     "at": [
+      170,
+      436
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-body-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "The round body with face and lather, for breathing. It puffs itself up with sx and sy.",
+     "at": [
+      170,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.87,
+      "sx": 1.05
+     }
+    },
+    "baby-face": {
+     "what": "Eyes and mouth. They slide over the round body when it looks around.",
+     "at": [
+      170,
+      360
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "baby-lather": {
+     "what": "The blob of lather with its two little horns. It wobbles after every movement.",
+     "at": [
+      170,
+      330
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "sy": 0.86,
+      "dy": 4
+     }
+    },
+    "baby-arm-l": {
+     "what": "The left arm. deg>0 lifts it to the left.",
+     "at": [
+      134,
+      406
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-hand-l": {
+     "what": "The left hand. It taps the beat on the floor, and waves when it is up.",
+     "at": [
+      129,
+      430
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "baby-arm-r": {
+     "what": "The right arm. deg<0 lifts it to the right.",
+     "at": [
+      206,
+      406
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-hand-r": {
+     "what": "The right hand. It taps the beat on the floor.",
+     "at": [
+      211,
+      430
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     }
+    },
+    "baby-leg-l": {
+     "what": "The left hind leg with its foot.",
+     "at": [
+      104,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-leg-r": {
+     "what": "The right hind leg with its foot.",
+     "at": [
+      236,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils: where it looks.",
+     "at": [
+      170,
+      338
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ]
+    },
+    "baby-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide, dy>0 lets them droop.",
+     "at": [
+      170,
+      338
+     ],
+     "range": {
+      "dy": [
+       -12,
+       5
+      ]
+     },
+     "ids": [
+      "baby-lid-l",
+      "baby-lid-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-l": {
+     "deg": 168,
+     "dx": -62,
+     "dy": -32,
+     "sy": 2.25,
+     "sx": 1.15
+    },
+    "baby-hand-l": {
+     "deg": 10
+    },
+    "baby-lids": {
+     "dy": -7
+    }
+   },
+   "ideas": {
+    "idle": "It puffs itself up, sinks again, and the lather with its horns wobbles after it. It hums with a closed mouth and sways, then it looks to the side to see if anybody heard it.",
+    "needs-you": "One hand is up next to its head and waves a little. The eyes are open, it looks at the human, mouth closed.",
+    "celebrating": "It crouches, then hops high, and the lather stretches. eyes-glad and mouth-open are on during the whole jump, until it has landed.",
+    "sleeping": "It has sunk down flat, eyes shut, the lather has sunk. Slow breath.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on its back, the hands twitch weakly. At most one very short blink.",
+    "talking": "The mouth opens and shuts, the body sways, the lather wobbles."
+   },
+   "fallen": {
+    "turn": -98,
+    "pose": {
+     "baby-leg-l": {
+      "deg": 30
+     },
+     "baby-leg-r": {
+      "deg": -30
+     },
+     "baby-lather": {
+      "deg": -6,
+      "sx": 0.82
+     },
+     "baby-arm-l": {
+      "deg": 30
+     },
+     "baby-arm-r": {
+      "deg": -50
+     },
+     "baby-lids": {
+      "dy": -12
+     },
+     "baby-body": {
+      "sx": 0.86
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A frog that sits upright and faces a bit to the left, with a tall quiff of shampoo lather. It sings with its mouth open: its left hand is on its heart, and its right arm is up and scrubs the lather.",
+   "box": [
+    300,
+    -60,
+    470,
+    535
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole frog, fixed at the ground. dy<0 jumps.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-upper": {
+     "what": "Head and both arms together. dy>0 sinks, deg leans.",
+     "at": [
+      530,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-arm-l-hold",
+      "grown-head-hold",
+      "grown-arm-r-hold"
+     ],
+     "sleep": {
+      "dy": 18
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing. It fills up before a note.",
+     "at": [
+      530,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.94,
+      "sx": 1.03
+     }
+    },
+    "grown-head": {
+     "what": "The head with the quiff. deg>0 lifts the chin for a high note, deg<0 lowers it.",
+     "at": [
+      530,
+      326
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -5,
+       9
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 22
+     }
+    },
+    "grown-lather": {
+     "what": "The quiff. It wobbles, and grows with sy when it is scrubbed.",
+     "at": [
+      520,
+      214
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "sy": 0.92
+     }
+    },
+    "grown-lather-back": {
+     "what": "The lather at the back of its head.",
+     "at": [
+      590,
+      232
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.93,
+       1.08
+      ]
+     }
+    },
+    "grown-arm-l": {
+     "what": "The left arm with the hand on its heart, from the shoulder. deg>0 lifts the elbow.",
+     "at": [
+      452,
+      350
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-forearm-l": {
+     "what": "The left forearm. deg<0 lifts the hand off the chest and points it at the audience.",
+     "at": [
+      402,
+      392
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-hand-l": {
+     "what": "The left hand. It pats its heart, and waves when it is up.",
+     "at": [
+      476,
+      376
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "grown-arm-r": {
+     "what": "The right arm, from the shoulder. It scrubs with small turns.",
+     "at": [
+      612,
+      352
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "grown-forearm-r": {
+     "what": "The right forearm. It rubs the hand through the lather, back and forth.",
+     "at": [
+      680,
+      308
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -112
+     }
+    },
+    "grown-hand-r": {
+     "what": "The right hand with a cuff of lather. It scrubs.",
+     "at": [
+      632,
+      212
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-leg-l": {
+     "what": "The left hind leg with its foot. It taps.",
+     "at": [
+      450,
+      436
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-r": {
+     "what": "The right hind leg with its foot. It taps.",
+     "at": [
+      600,
+      436
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils: where it looks.",
+     "at": [
+      502,
+      224
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ]
+    },
+    "grown-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide, dy>0 lets them droop.",
+     "at": [
+      502,
+      224
+     ],
+     "range": {
+      "dy": [
+       -14,
+       5
+      ]
+     },
+     "ids": [
+      "grown-lid-l",
+      "grown-lid-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-sing-hold",
+      "grown-shut-hold"
+     ]
+    },
+    "mouth-shut": {
+     "what": "The mouth is a long, closed, grumpy line. Without it, it sings with an open mouth. It is on for pauses between two notes, and all the time in needs-you.",
+     "show": [
+      "grown-mouth-shut"
+     ],
+     "hide": [
+      "grown-mouth-sing"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "raise": {
+    "grown-arm-l": {
+     "deg": 58,
+     "dx": -10,
+     "dy": -14
+    },
+    "grown-forearm-l": {
+     "deg": -138,
+     "sx": 1.0
+    },
+    "grown-hand-l": {
+     "deg": 10
+    },
+    "grown-head": {
+     "deg": 3,
+     "dx": 5
+    },
+    "grown-lids": {
+     "dy": -8
+    }
+   },
+   "ideas": {
+    "idle": "It sings to itself: the chin goes up, the body fills, one long note. Then mouth-shut is on for a moment, it scrubs its head twice, and the quiff wobbles.",
+    "working": "It shampoos in time with its song: the right hand scrubs fast through the lather, the quiff swells and wobbles, the head sways, and mouth-shut goes on and off with the notes.",
+    "needs-you": "The left arm is up high next to its head and the hand waves a little. It has stopped singing: mouth-shut is on ALL the time. Its eyes are open and it looks at the human, calm.",
+    "celebrating": "It crouches, then jumps with its chin up, and the quiff stretches. eyes-glad and mouth-open are on during the whole jump, until it has landed.",
+    "sleeping": "The scrubbing arm has come down onto its belly, the head has sunk, mouth shut, eyes shut. Slow breath, and the lather rises with it.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there, a hand twitches weakly, the lather wobbles. At most one very short blink.",
+    "talking": "It talks as if it sang: hand on its heart, chin up, the mouth opens and shuts."
+   },
+   "fallen": {
+    "turn": -92,
+    "pose": {
+     "grown-lather": {
+      "deg": -6,
+      "sx": 0.86
+     },
+     "grown-lather-back": {
+      "sx": 0.8
+     },
+     "grown-arm-l": {
+      "deg": 58
+     },
+     "grown-forearm-l": {
+      "deg": 30
+     },
+     "grown-arm-r": {
+      "deg": 92
+     },
+     "grown-forearm-r": {
+      "deg": 100
+     },
+     "grown-leg-r": {
+      "deg": -30
+     },
+     "grown-leg-l": {
+      "deg": 10
+     },
+     "grown-head": {
+      "deg": -6,
+      "sx": 0.92
+     },
+     "grown-lids": {
+      "dy": -13
+     },
+     "grown-body": {
+      "sx": 0.9
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant, very wide frog that sits and faces you. Its lather is a whole thundercloud with a flat top, and it sings its last note with a huge mouth. The left hand is on its heart, the right one stands on the floor.",
+   "box": [
+    610,
+    -90,
+    650,
+    565
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant, fixed at the ground. dy<0 jumps.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-upper": {
+     "what": "Head and left arm together. dy>0 sinks, deg leans.",
+     "at": [
+      940,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       9
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "last-arm-l-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "last-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      940,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.03
+     }
+    },
+    "last-head": {
+     "what": "The huge head with all its lather. deg tilts it, dy>0 sinks.",
+     "at": [
+      930,
+      340
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ],
+      "dy": [
+       -6,
+       9
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 24
+     }
+    },
+    "last-lather": {
+     "what": "The flat top of the thundercloud. It rolls and swells.",
+     "at": [
+      960,
+      170
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.07
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "last-curls": {
+     "what": "The front of the lather, between the eyes. It wobbles.",
+     "at": [
+      960,
+      214
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "last-mane": {
+     "what": "The lather that pours down at the right. It sways.",
+     "at": [
+      1070,
+      180
+     ],
+     "range": {
+      "deg": [
+       -4,
+       3
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "last-arm-l": {
+     "what": "The left arm with the hand on its heart, from the shoulder. deg>0 lifts the elbow.",
+     "at": [
+      800,
+      352
+     ],
+     "range": {
+      "deg": [
+       -4,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-forearm-l": {
+     "what": "The left forearm. deg<0 lifts the hand off the chest.",
+     "at": [
+      752,
+      400
+     ],
+     "range": {
+      "deg": [
+       -10,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-hand-l": {
+     "what": "The left hand. It pats its heart, and waves when it is up.",
+     "at": [
+      862,
+      404
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-arm-r": {
+     "what": "The right arm that stands on the floor.",
+     "at": [
+      1078,
+      346
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-hand-r": {
+     "what": "The right hand on the floor. It drums the beat.",
+     "at": [
+      1036,
+      404
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "last-leg-l": {
+     "what": "The left hind leg with its foot. It taps.",
+     "at": [
+      815,
+      440
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-r": {
+     "what": "The right hind leg with its foot. It taps.",
+     "at": [
+      1075,
+      440
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils: where it looks.",
+     "at": [
+      926,
+      194
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ]
+    },
+    "last-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide, dy>0 lets them droop.",
+     "at": [
+      926,
+      194
+     ],
+     "range": {
+      "dy": [
+       -18,
+       5
+      ]
+     },
+     "ids": [
+      "last-lid-l",
+      "last-lid-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-sing-hold",
+      "last-shut-hold"
+     ]
+    },
+    "mouth-shut": {
+     "what": "The mouth is a long, closed, grumpy line. Without it, it sings with an open mouth. It is on for pauses between two notes, and all the time in needs-you.",
+     "show": [
+      "last-mouth-shut"
+     ],
+     "hide": [
+      "last-mouth-sing"
+     ]
+    },
+    "glow": {
+     "what": "The lightning in the lather goes OUT while this is on. Very short, for a flicker of thunder.",
+     "show": [],
+     "hide": [
+      "last-glow",
+      "last-flash"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut",
+    "glow"
+   ],
+   "raise": {
+    "last-arm-l": {
+     "deg": 58,
+     "dx": -36,
+     "dy": -44
+    },
+    "last-forearm-l": {
+     "deg": -146
+    },
+    "last-hand-l": {
+     "deg": 8
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 8
+    },
+    "last-lids": {
+     "dy": -8
+    }
+   },
+   "ideas": {
+    "idle": "It holds one long, low note, and its lather swells with it. The lightning flickers twice, like applause. Then mouth-shut is on for a while, and it enjoys the silence.",
+    "working": "It gives a whole concert: it sways from side to side, the hand beats on its heart and then points at the audience, mouth-shut goes on and off with the notes, the cloud rolls, the lightning flickers.",
+    "needs-you": "The left arm is up high next to its head and the hand waves a little. It has stopped singing: mouth-shut is on ALL the time. Its eyes are open and it looks at the human, calm.",
+    "celebrating": "It crouches, then the whole giant jumps, and the cloud rolls after it. eyes-glad and mouth-open are on during the whole jump, until it has landed.",
+    "sleeping": "The head has sunk down, mouth shut, eyes shut, the lightning is out. Slow, deep breath, and the whole cloud rises with it.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there, a hand twitches weakly, the cloud wobbles. At most one very short blink.",
+    "talking": "It talks as if on a stage: hand on its heart, the mouth opens and shuts, the cloud wobbles."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-all": {
+      "sy": 0.8
+     },
+     "last-lather": {
+      "sy": 0.6
+     },
+     "last-curls": {
+      "sy": 0.85
+     },
+     "last-mane": {
+      "deg": 20
+     },
+     "last-arm-l": {
+      "deg": 20
+     },
+     "last-forearm-l": {
+      "deg": 40
+     },
+     "last-arm-r": {
+      "deg": -40
+     },
+     "last-hand-r": {
+      "deg": -25
+     },
+     "last-lids": {
+      "dy": -16
+     },
+     "last-leg-l": {
+      "deg": 10
+     },
+     "last-leg-r": {
+      "deg": -10
+     }
+    }
+   }
+  }
+ }
+}

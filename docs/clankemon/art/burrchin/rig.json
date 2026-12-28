@@ -1,0 +1,1106 @@
+{
+ "about": "A shy hedgehog that is a chestnut in its husk. The spikes are bristly and light, the chestnut is smooth, hard and heavy. It opens slowly and shuts quickly.",
+ "forms": {
+  "baby": {
+   "about": "A tight green ball of soft spikes, seen from the front, with one crack across it. Two big eyes and a small nose look out. Two tiny feet at the bottom. It shuts the crack when it's shy.",
+   "box": [
+    -10,
+    150,
+    370,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole ball, fixed at the feet. dy<0 hops. sy squashes and stretches. deg rocks it.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The ball without the feet, for breathing and for ducking. dy>0 sits down on its feet.",
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ],
+      "dy": [
+       -3,
+       4
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 4,
+      "sy": 0.95,
+      "sx": 1.03
+     }
+    },
+    "baby-lid": {
+     "what": "The upper edge of the crack. dy>0 lowers it over the eyes, shy.",
+     "at": [
+      160,
+      300
+     ],
+     "range": {
+      "dy": [
+       -3,
+       20
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "sx": 0.86
+     }
+    },
+    "baby-lip": {
+     "what": "The lower edge of the crack. dy<0 lifts it. Together with baby-lid it shuts the ball nearly completely.",
+     "at": [
+      160,
+      390
+     ],
+     "range": {
+      "dy": [
+       -20,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": -42,
+      "sx": 1.02
+     }
+    },
+    "baby-face": {
+     "what": "The face behind the crack. dx looks to a side, dy>0 hides lower.",
+     "at": [
+      160,
+      350
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-snout": {
+     "what": "The nose tip that sticks out. It sniffs: small, quick dy and deg. It moves with the face.",
+     "at": [
+      155,
+      378
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       5
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": -14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 is left.",
+     "at": [
+      156,
+      350
+     ],
+     "range": {
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-arm": {
+     "what": "One small arm, hidden behind the ball. It only comes out when it needs you, and in the jump for joy.",
+     "at": [
+      218,
+      322
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-hand": {
+     "what": "The paw at its end. deg waves.",
+     "at": [
+      218,
+      364
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "baby-foot-left": {
+     "what": "The left foot. deg lifts the toes.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The right foot. deg<0 lifts the toes.",
+     "at": [
+      186,
+      445
+     ],
+     "range": {
+      "deg": [
+       -9,
+       0
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    }
+   },
+   "asleep": [
+    "crack-shut"
+   ],
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "crack-shut": {
+     "what": "hides what is behind the crack. Only for sleeping, never otherwise",
+     "show": [],
+     "hide": [
+      "baby-behind"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": 104,
+    "pose": {
+     "baby-body": {
+      "sx": 0.86,
+      "sy": 1.08,
+      "deg": -8
+     },
+     "baby-arm": {
+      "dx": -22
+     },
+     "baby-lid": {
+      "dy": 4
+     },
+     "baby-pupils": {
+      "dx": -3,
+      "dy": -3
+     },
+     "baby-foot-left": {
+      "deg": 8
+     },
+     "baby-foot-right": {
+      "deg": -9
+     }
+    }
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": -146,
+     "dx": 18,
+     "dy": -26
+    }
+   },
+   "ideas": {
+    "idle": "The nose sniffs. The crack closes a bit, waits, and opens again, wider than before. The eyes look to one side and back.",
+    "working": "The ball rocks from foot to foot, the nose sniffs quickly, and the eyes read from left to right.",
+    "needs-you": "One small arm comes out next to the ball, high up, and waves a little. Both eyes look at you, calm.",
+    "celebrating": "The crack flies open, it hops twice with a big laugh and glad eyes, one arm up, and wobbles when it lands.",
+    "sleeping": "The crack is shut, and only the nose tip looks out. The ball swells and sinks slowly.",
+    "stuck": "It has rolled onto its back, feet up. Its eyes stay OPEN and dazed. The feet twitch once."
+   }
+  },
+  "grown": {
+   "about": "A hedgehog on its short hind legs in a tall husk like a coat, looking left. Both hands hold the two halves together over a glossy belly. Shy, narrow and light. About 330 high.",
+   "box": [
+    320,
+    -20,
+    470,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      525,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: coat, belly, arms and head. dy>0 crouches, deg<0 leans forward (left).",
+     "at": [
+      525,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-arms-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "grown-body": {
+     "what": "The coat and the belly, for breathing.",
+     "at": [
+      530,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.95
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and hood. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks into the coat, shy.",
+     "at": [
+      540,
+      235
+     ],
+     "range": {
+      "deg": [
+       -13,
+       12
+      ],
+      "dy": [
+       -8,
+       18
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 68,
+      "deg": -15
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, up on the left. deg turns it.",
+     "at": [
+      470,
+      160
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear on the right. deg turns it.",
+     "at": [
+      570,
+      190
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look to the right, toward you. dx<0 looks left.",
+     "at": [
+      490,
+      190
+     ],
+     "range": {
+      "dx": [
+       -10,
+       2
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised or begging.",
+     "at": [
+      490,
+      158
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "ids": [
+      "grown-brow-far",
+      "grown-brow-near"
+     ]
+    },
+    "grown-arm-far": {
+     "what": "The far upper arm with its sleeve of spikes. Small turns pull the coat.",
+     "at": [
+      446,
+      280
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The far forearm. It pulls its half of the coat together or lets go.",
+     "at": [
+      421,
+      342
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The far hand, holds the edge of the coat.",
+     "at": [
+      466,
+      322
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near upper arm with its sleeve of spikes. Small turns pull the coat.",
+     "at": [
+      602,
+      280
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The near forearm. It pulls its half of the coat together or lets go.",
+     "at": [
+      627,
+      342
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The near hand, holds the edge of the coat.",
+     "at": [
+      582,
+      322
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg, on the ground.",
+     "at": [
+      474,
+      372
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left foot. deg>0 lifts the toes.",
+     "at": [
+      494,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg, on the ground.",
+     "at": [
+      576,
+      372
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot. deg>0 lifts the toes, for tapping.",
+     "at": [
+      596,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -124,
+     "dx": 24,
+     "dy": -18
+    },
+    "grown-forearm-near": {
+     "deg": -135
+    },
+    "grown-hand-near": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It pulls its coat tighter, sinks its head into it, then stretches up and looks around with wide eyes.",
+    "working": "It stands tall and looks left and right, reading, the hands open and close the coat a little, and one foot taps.",
+    "needs-you": "It lets go of its coat with one hand and holds it up next to its head, waving a little. It looks at you, shy and calm.",
+    "celebrating": "It crouches, jumps with a big laugh, glad eyes and one arm up, lands softly, and quickly holds its coat shut again.",
+    "sleeping": "It sits in its coat on the ground, the head sunk deep into it, the chin on its hands. Slow breathing.",
+    "stuck": "It lies on its back in its husk, flat on the floor, arms and feet up. Its eyes stay OPEN and dazed. One foot twitches."
+   }
+  },
+  "last": {
+   "about": "A giant, broad hedgehog, sitting on its haunches and leaning on both arms, the husk thrown open. Its chest is one huge chestnut, two big halves of husk are folded out over its shoulders. The head looks left. Very heavy, slow and warm.",
+   "box": [
+    590,
+    -60,
+    680,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant, fixed at the floor. dy<0 is a heavy, low hop. sy squashes and stretches.",
+     "at": [
+      890,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Chest, back, husk and head, but not the arms and feet. dy>0 sinks, deg leans.",
+     "at": [
+      890,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-back-hold",
+      "last-body-hold",
+      "last-flaps-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-back": {
+     "what": "The hill of spikes behind. It bristles with sx and sy, a bit later than the chest.",
+     "at": [
+      920,
+      435
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.88,
+      "sx": 1.03
+     }
+    },
+    "last-body": {
+     "what": "The chestnut chest, for breathing.",
+     "at": [
+      872,
+      432
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.03
+     }
+    },
+    "last-flap-far": {
+     "what": "The left half of the husk. deg>0 swings it up and open, deg<0 lets it droop.",
+     "at": [
+      790,
+      258
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "sx": [
+       0.93,
+       1.06
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "deg": -14
+     }
+    },
+    "last-flap-near": {
+     "what": "The right half of the husk. deg<0 swings it up and open, deg>0 lets it droop.",
+     "at": [
+      960,
+      250
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "sx": [
+       0.93,
+       1.06
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "deg": 14
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and mane. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks.",
+     "at": [
+      860,
+      170
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       20
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 66,
+      "deg": -14
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear, up on the left. deg turns it.",
+     "at": [
+      770,
+      122
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear on the right. deg turns it.",
+     "at": [
+      892,
+      150
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 is left.",
+     "at": [
+      800,
+      154
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 is surprised.",
+     "at": [
+      800,
+      120
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "ids": [
+      "last-brow-far",
+      "last-brow-near"
+     ]
+    },
+    "last-arm-far": {
+     "what": "The thick left arm, on the ground. dy<0 lifts it, for patting the floor.",
+     "at": [
+      712,
+      300
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The left hand on the ground. deg>0 lifts the fingers.",
+     "at": [
+      740,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       8
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The thick right arm, on the ground. dy<0 lifts it, for patting the floor.",
+     "at": [
+      1044,
+      300
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -5,
+       3
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "The right hand on the ground. deg<0 lifts the fingers.",
+     "at": [
+      1044,
+      420
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The left hind foot. deg>0 lifts the toes.",
+     "at": [
+      860,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The right hind foot. deg>0 lifts the toes.",
+     "at": [
+      966,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-wide": {
+     "what": "eyes without their lids, wide open: when it is startled, and always when it is stuck",
+     "show": [],
+     "hide": [
+      "last-lids"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "last-body": {
+      "sy": 0.74,
+      "sx": 1.05
+     },
+     "last-back": {
+      "sy": 0.7,
+      "sx": 1.06
+     },
+     "last-head": {
+      "deg": -20,
+      "dy": 98,
+      "dx": -14
+     },
+     "last-flap-far": {
+      "dy": 32,
+      "deg": 26
+     },
+     "last-flap-near": {
+      "dy": 70,
+      "deg": -4
+     },
+     "last-arm-far": {
+      "dy": 50,
+      "sy": 0.68,
+      "deg": 12
+     },
+     "last-arm-near": {
+      "dy": 50,
+      "sy": 0.68,
+      "deg": -12
+     },
+     "last-pupils": {
+      "dy": -3,
+      "dx": 3
+     },
+     "last-foot-far": {
+      "deg": -10
+     },
+     "last-foot-near": {
+      "deg": 12
+     }
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": -164,
+     "dx": 58,
+     "dy": -96,
+     "sy": 1.22
+    },
+    "last-hand-near": {
+     "deg": -8
+    },
+    "last-flap-near": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "The chest rises and sinks. The two halves of the husk open a bit and settle, and it looks at you kindly.",
+    "working": "It pats the floor slowly with one hand, then the other. The head nods as it reads, and the husk bounces late.",
+    "needs-you": "It lifts one huge arm high above the open husk and keeps it there, the hand waves slowly. It looks at you, calm.",
+    "celebrating": "The husk flies wide open, a big laugh with glad eyes, one arm up, one heavy hop, and everything wobbles.",
+    "sleeping": "The chin lies on the chestnut, the husk droops over the arms, and the hill has sunk. Deep, slow breathing.",
+    "stuck": "It lies on its back, the husk flat under it, feet up. eyes-wide is on: its eyes stay OPEN and dazed. One foot twitches."
+   }
+  }
+ }
+}

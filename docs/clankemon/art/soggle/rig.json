@@ -1,0 +1,1057 @@
+{
+ "about": "A cormorant of terry cloth whose wings are two striped towels. It gets soaked, hangs itself out, and is grumpy until it's dry; then it's fluffy, big and very pleased with itself. Heavy, slow movements, long sighs, and now and then a quick shake.",
+ "forms": {
+  "baby": {
+   "about": "A soaked little cormorant that sits in a heavy heap on the floor. Its head is half of it, turned to the left, with a long hooked yellow bill that points down and a drop on its tip. Both wings hang to the floor like wet washcloths, one on each side. The two flat feet stay where they are.",
+   "box": [
+    10,
+    130,
+    340,
+    335
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      178,
+      443
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. deg<0 leans left (forward), dy>0 slumps down with a sigh.",
+     "ids": [
+      "baby-wing-left-hold",
+      "baby-wing-right-hold",
+      "baby-neck-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      178,
+      436
+     ],
+     "range": {
+      "dy": [
+       -5,
+       6
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the wet little body. A sigh: sy up to 1.04, then slowly down.",
+     "at": [
+      178,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.98
+     }
+    },
+    "baby-neck": {
+     "what": "The neck, with the head on it. deg<0 bends it forward (left), dy>0 pulls it in, dy<0 stretches it.",
+     "ids": [
+      "baby-neck",
+      "baby-head-wrap"
+     ],
+     "at": [
+      182,
+      380
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 16
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the bill, deg<0 lets it hang. Quick small turns shake the water off.",
+     "at": [
+      182,
+      328
+     ],
+     "range": {
+      "deg": [
+       -9,
+       16
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 14,
+      "dx": -8
+     }
+    },
+    "baby-wing-left": {
+     "what": "The left wing, a wet cloth that hangs to the floor. deg>0 lifts it out to the left.",
+     "at": [
+      144,
+      354
+     ],
+     "range": {
+      "deg": [
+       -3,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-wing-right": {
+     "what": "The right wing, a wet cloth that hangs to the floor. deg<0 lifts it out to the right.",
+     "at": [
+      212,
+      352
+     ],
+     "range": {
+      "deg": [
+       -34,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "baby-lids": {
+     "what": "Both upper lids, half down: that is its look. dy<0 opens the eyes wide, dy>0 narrows them.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      140,
+      270
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks further left, dx>0 looks back to the right.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      140,
+      286
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-drop": {
+     "what": "The drop on the tip of its bill. sy>1 lets it grow longer, deg swings it.",
+     "at": [
+      71,
+      369
+     ],
+     "range": {
+      "sy": [
+       0.7,
+       1.35
+      ],
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "sy": 1.2
+     }
+    },
+    "baby-foot-left": {
+     "what": "The left foot, flat on the floor. A tiny turn.",
+     "at": [
+      150,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The right foot, flat on the floor. A tiny turn.",
+     "at": [
+      204,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-wrap",
+      "baby-eyes-shut-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-right": {
+     "deg": -112,
+     "dx": 16,
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It sits and drips. A long sigh: the body rises, then the whole heap slumps. The drop grows and swings. Now and then a short shiver.",
+    "needs-you": "One wet wing goes up next to its head and stays there, like a washcloth. It looks at you from below, a bit annoyed.",
+    "celebrating": "It hops, both wings flap wet and heavy, glad eyes and a big laugh during the jump.",
+    "sleeping": "Slumped into its own wet heap, the head sunk down, the bill almost on the floor. It breathes slowly.",
+    "stuck": "It has fallen over and lies flat like a dropped washcloth. Its eyes stay OPEN and dazed, the lids go up, the pupils drift."
+   },
+   "fallen": {
+    "turn": 86,
+    "pose": {
+     "baby-neck": {
+      "deg": 14
+     },
+     "baby-head": {
+      "deg": -8,
+      "dx": 10
+     },
+     "baby-wing-left": {
+      "deg": -24,
+      "dx": 22
+     },
+     "baby-wing-right": {
+      "deg": 16,
+      "dx": -10
+     },
+     "baby-foot-left": {
+      "deg": -20
+     },
+     "baby-foot-right": {
+      "deg": -30
+     },
+     "baby-lids": {
+      "dy": -11
+     },
+     "baby-pupils": {
+      "dx": 5,
+      "dy": -3
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A cormorant seen from the front, on two short legs with big webbed feet, its head turned to the left with a long hooked yellow bill. It holds both wings out to the sides, and two striped towels hang from them, dry and fluffy above, wet below. A bent neck. It's grumpy and waits until it's dry.",
+   "box": [
+    270,
+    0,
+    530,
+    470
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      534,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-left-hold",
+      "grown-wing-right-hold",
+      "grown-neck-hold",
+      "grown-body-hold",
+      "grown-tuck-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      534,
+      412
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body. A deep sigh: sy up to 1.03, then slowly down.",
+     "at": [
+      534,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The bent neck, with the head on it. deg<0 bends it forward (left), dy>0 pulls it in, dy<0 stretches it.",
+     "ids": [
+      "grown-neck",
+      "grown-head-wrap"
+     ],
+     "at": [
+      544,
+      290
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 48
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the bill, deg<0 lowers it. Quick small turns shake the water off.",
+     "at": [
+      556,
+      166
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 8
+     }
+    },
+    "grown-wing-left": {
+     "what": "The left wing with its towel. deg>0 lifts it, deg<0 lets it hang. Small quick turns flap it dry.",
+     "at": [
+      502,
+      284
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     }
+    },
+    "grown-wing-right": {
+     "what": "The right wing with its towel. deg<0 lifts it, deg>0 lets it hang. Small quick turns flap it dry.",
+     "at": [
+      566,
+      284
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     }
+    },
+    "grown-cloth-left": {
+     "what": "The towel on the left wing. deg sways it like in the wind, always a bit later than the wing. sy>1: it stretches down with the weight of the water.",
+     "at": [
+      430,
+      222
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "grown-cloth-right": {
+     "what": "The towel on the right wing. deg sways it like in the wind, always a bit later than the wing. sy>1: it stretches down with the weight of the water.",
+     "at": [
+      638,
+      222
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both upper lids, half down: that is its look. dy<0 opens the eyes wide, dy>0 narrows them.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      490,
+      130
+     ],
+     "range": {
+      "dy": [
+       -10,
+       6
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks further left, dx>0 looks back to the right.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      490,
+      138
+     ],
+     "range": {
+      "dx": [
+       -3,
+       7
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-left": {
+     "what": "The left leg, with its foot. It stays on the floor.",
+     "at": [
+      505,
+      385
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-right": {
+     "what": "The right leg, with its foot. It stays on the floor.",
+     "at": [
+      562,
+      385
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-wrap",
+      "grown-eyes-shut-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "tucked": {
+     "what": "Only for sleeping: it has wrapped itself in its own two towels. The spread wings are gone.",
+     "show": [
+      "grown-tuck"
+     ],
+     "hide": [
+      "grown-wing-left-in",
+      "grown-wing-right-in"
+     ]
+    }
+   },
+   "asleep": [
+    "tucked"
+   ],
+   "raise": {
+    "grown-wing-right": {
+     "deg": -62,
+     "dx": 46,
+     "dy": -14
+    },
+    "grown-cloth-right": {
+     "deg": 36
+    }
+   },
+   "ideas": {
+    "idle": "It stands with its wings out and waits to get dry. The towels sway a little. It sighs, and looks to the side.",
+    "working": "It flaps itself dry: short, quick beats with both wings, the towels swing after them, then it holds still and checks one wing.",
+    "needs-you": "One wing goes up high next to its head, with the towel hanging from it, and stays there. It looks at you and waits.",
+    "celebrating": "It jumps, both wings flap up, glad eyes and a big laugh during the jump.",
+    "sleeping": "Wrapped in its own two towels, neck pulled in, bill down on the cloth. It breathes slowly.",
+    "stuck": "It lies on the floor like a towel that fell off the line. Its eyes stay OPEN and dazed, the lids go up, the pupils drift."
+   },
+   "fallen": {
+    "turn": 88,
+    "pose": {
+     "grown-wing-left": {
+      "deg": -95,
+      "dx": 42
+     },
+     "grown-cloth-left": {
+      "deg": 62
+     },
+     "grown-wing-right": {
+      "deg": 95,
+      "dx": -46
+     },
+     "grown-cloth-right": {
+      "deg": -66
+     },
+     "grown-neck": {
+      "deg": 14
+     },
+     "grown-head": {
+      "deg": -34
+     },
+     "grown-leg-left": {
+      "deg": 2
+     },
+     "grown-leg-right": {
+      "deg": -6
+     },
+     "grown-lids": {
+      "dy": -9
+     },
+     "grown-pupils": {
+      "dx": 3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy, completely dry cormorant, seen from the front, on two short thick legs with very big webbed feet. The body is three thick rolls of terry cloth: a coral collar, a white chest, a coral belly. The head is turned to the left, the big hooked bill points up a bit, smug. Both wings are held out wide, with two huge striped beach towels hanging from them.",
+   "box": [
+    600,
+    -60,
+    690,
+    525
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      944,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 sits down, deg<0 leans to the left. Slow and heavy.",
+     "ids": [
+      "last-tail-hold",
+      "last-wing-left-hold",
+      "last-wing-right-hold",
+      "last-neck-hold",
+      "last-body-hold",
+      "last-tuck-hold",
+      "last-ruff-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      944,
+      408
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 18
+     }
+    },
+    "last-body": {
+     "what": "The chest and the belly breathe, slow and deep. It fluffs itself up with sx and sy above 1.",
+     "at": [
+      944,
+      402
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-ruff": {
+     "what": "The thick collar. sx and sy above 1 puff it up, proud and soft. deg wobbles.",
+     "at": [
+      942,
+      250
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.96,
+       1.07
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.98,
+      "dy": 4
+     }
+    },
+    "last-neck": {
+     "what": "The thick neck, with the head on it. deg<0 bends it forward (left), dy>0 sinks into the collar.",
+     "ids": [
+      "last-neck",
+      "last-head-wrap"
+     ],
+     "at": [
+      944,
+      220
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 40
+     }
+    },
+    "last-head": {
+     "what": "The head. deg>0 lifts the bill even higher, deg<0 lowers it.",
+     "at": [
+      960,
+      130
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 12
+     }
+    },
+    "last-wing-left": {
+     "what": "The left wing with its beach towel. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      864,
+      232
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ]
+     }
+    },
+    "last-wing-right": {
+     "what": "The right wing with its beach towel. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      1020,
+      232
+     ],
+     "range": {
+      "deg": [
+       -12,
+       7
+      ]
+     }
+    },
+    "last-cloth-left": {
+     "what": "The big towel on the left wing. deg sways it slowly, always later than the wing.",
+     "at": [
+      770,
+      160
+     ],
+     "range": {
+      "deg": [
+       -4,
+       7
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     }
+    },
+    "last-cloth-right": {
+     "what": "The big towel on the right wing. deg sways it slowly, always later than the wing.",
+     "at": [
+      1114,
+      160
+     ],
+     "range": {
+      "deg": [
+       -7,
+       4
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both upper lids, half down: that is its look. dy<0 opens the eyes wide, dy>0 narrows them.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      890,
+      78
+     ],
+     "range": {
+      "dy": [
+       -14,
+       8
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks further left, dx>0 looks back to the right.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      890,
+      80
+     ],
+     "range": {
+      "dx": [
+       -4,
+       9
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "last-leg-left": {
+     "what": "The left leg, with its foot. It stays on the floor.",
+     "at": [
+      886,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-right": {
+     "what": "The right leg, with its foot. It stays on the floor.",
+     "at": [
+      1002,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-wrap",
+      "last-eyes-shut-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "tucked": {
+     "what": "Only for sleeping: it has wrapped itself in its own two towels. The spread wings are gone.",
+     "show": [
+      "last-tuck"
+     ],
+     "hide": [
+      "last-wing-left-in",
+      "last-wing-right-in"
+     ]
+    }
+   },
+   "asleep": [
+    "tucked"
+   ],
+   "raise": {
+    "last-wing-right": {
+     "deg": -60,
+     "dx": 44,
+     "dy": -10
+    },
+    "last-cloth-right": {
+     "deg": 34
+    }
+   },
+   "ideas": {
+    "idle": "It stands there, dry and smug. The chest rises and falls slowly, the collar puffs up, the towels sway in a warm breeze.",
+    "working": "It fans itself with slow, wide beats of both wings, the towels swing after them, and it puffs up its collar.",
+    "needs-you": "One huge wing goes up high next to its head and stays there. It looks down at you, calm, one towel hanging.",
+    "celebrating": "A heavy jump, both wings up, everything wobbles when it lands. Glad eyes and a big laugh.",
+    "sleeping": "Wrapped in its own beach towels, the head sunk into the thick collar. Very slow, deep breaths.",
+    "stuck": "It has toppled over and lies there like a pile of laundry. Its eyes stay OPEN and dazed, the lids go up, the pupils drift."
+   },
+   "fallen": {
+    "turn": 88,
+    "pose": {
+     "last-body": {
+      "sx": 0.88
+     },
+     "last-ruff": {
+      "sx": 0.88
+     },
+     "last-wing-left": {
+      "deg": -95,
+      "dx": 72
+     },
+     "last-cloth-left": {
+      "deg": 64
+     },
+     "last-wing-right": {
+      "deg": 95,
+      "dx": -76
+     },
+     "last-cloth-right": {
+      "deg": -66
+     },
+     "last-neck": {
+      "deg": 13,
+      "dx": 14
+     },
+     "last-head": {
+      "deg": -30
+     },
+     "last-leg-left": {
+      "sx": 0.6,
+      "deg": 0
+     },
+     "last-leg-right": {
+      "sx": 0.6,
+      "deg": 0
+     },
+     "last-lids": {
+      "dy": -13
+     },
+     "last-pupils": {
+      "dx": 4
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1050 @@
+{
+ "about": "Periwiguana, a snooty marine iguana with coral pink skin and long jade gloves. Its crest is a powdered wig of dried sea salt, because it sneezes salt onto its own head. It moves little and with great dignity, always with the nose up, until it has to sneeze.",
+ "forms": {
+  "baby": {
+   "about": "Lies flat on its belly, chin nearly on the ground, looks at you. A crooked dab of salt with one curl sits on its head.",
+   "box": [
+    -10,
+    150,
+    340,
+    325
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the small body behind the head.",
+     "at": [
+      195,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.92
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the wig. deg>0 lifts the nose, up to the right. deg<0 lowers it. dy<0 lifts it before a sneeze, dy>0 lets it drop.",
+     "at": [
+      176,
+      400
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -10,
+       8
+      ],
+      "dx": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": -3
+     }
+    },
+    "baby-wig": {
+     "what": "The dab of salt with its curl. It wobbles, and slips a little after each jerk of the head.",
+     "at": [
+      190,
+      300
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "dy": [
+       -3,
+       1
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      132,
+      346
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide: a sneeze is coming. dy>0 lowers them.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      132,
+      330
+     ],
+     "range": {
+      "dy": [
+       -7,
+       8
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail. It twitches.",
+     "at": [
+      232,
+      410
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front leg. It's what it holds up when it needs you.",
+     "at": [
+      126,
+      402
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "baby-hand-far": {
+     "what": "The left front foot, in its jade glove. Small turns pat the ground.",
+     "at": [
+      94,
+      422
+     ],
+     "range": {
+      "deg": [
+       -4,
+       10
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front leg.",
+     "at": [
+      206,
+      394
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "baby-hand-near": {
+     "what": "The right front foot. Small turns pat the ground.",
+     "at": [
+      200,
+      424
+     ],
+     "range": {
+      "deg": [
+       -4,
+       10
+      ]
+     }
+    },
+    "baby-foot": {
+     "what": "The hind foot.",
+     "at": [
+      250,
+      424
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-look",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 76,
+     "dx": -58,
+     "dy": -62
+    },
+    "baby-hand-far": {
+     "deg": 30
+    },
+    "baby-head": {
+     "dx": 5,
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes. Its lids sink, then a sneeze comes: the lids go up wide, the head lifts slowly, stops, and jerks down. The wig wobbles. It looks around whether anybody saw that.",
+    "needs-you": "One gloved front foot is up high next to its head, held very still, like somebody calling a waiter. It looks at you with a calm, bored face. The hand waves a little.",
+    "celebrating": "It crouches flat and jumps with a big laugh, eyes-glad and mouth-open on during the whole jump. The wig wobbles.",
+    "sleeping": "Its chin lies on the ground, the eyes are closed. It breathes slowly, and the tail twitches once."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "baby-head": {
+      "deg": 16
+     },
+     "baby-tail": {
+      "deg": -60
+     },
+     "baby-arm-far": {
+      "deg": 76
+     },
+     "baby-foot": {
+      "deg": -40
+     },
+     "baby-hand-far": {
+      "deg": 30
+     },
+     "baby-lids": {
+      "dy": -6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits very straight, chest out and nose up, on straight front legs in long jade gloves, seen from the side, looking left. It wears a powdered wig of salt with side curls. The tail lies on the ground behind it, to the right.",
+   "box": [
+    320,
+    -20,
+    470,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body and head. deg<0 leans forward (left), deg>0 leans back. dy>0 sinks.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      590,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the steep chest and the neck.",
+     "at": [
+      550,
+      434
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.74,
+      "sx": 1.02
+     }
+    },
+    "grown-head": {
+     "what": "The head with the wig. deg>0 lifts the nose higher, deg<0 lowers it. dy>0 pulls it in.",
+     "at": [
+      515,
+      250
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ],
+      "dy": [
+       -5,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -19,
+      "dy": 112,
+      "dx": -14
+     }
+    },
+    "grown-wig": {
+     "what": "The curls. They wobble a little after the head, heavy like salt.",
+     "at": [
+      535,
+      170
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2.5
+      ],
+      "dy": [
+       -2,
+       1.5
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at you or back to the right.",
+     "ids": [
+      "grown-far-pupil-x",
+      "grown-near-pupil-x"
+     ],
+     "at": [
+      470,
+      175
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both heavy upper lids. dy<0 opens the eyes wide: a sneeze is coming. dy>0 lowers them.",
+     "ids": [
+      "grown-far-lid-x",
+      "grown-near-lid-x"
+     ],
+     "at": [
+      470,
+      165
+     ],
+     "range": {
+      "dy": [
+       -9,
+       8
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The front leg that's closer to you, from the shoulder. deg>0 swings it forward (left).",
+     "at": [
+      522,
+      318
+     ],
+     "range": {
+      "deg": [
+       -4,
+       10
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "Its forearm in the long glove, from the elbow.",
+     "at": [
+      519,
+      362
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "Its foot, turned out like a dancer's. deg>0 lifts the toes to tap.",
+     "at": [
+      510,
+      424
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The front leg behind, from the shoulder. It's what it holds up when it needs you. deg>0 swings it forward (left).",
+     "at": [
+      462,
+      318
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "Its forearm in the long glove, from the elbow.",
+     "at": [
+      449,
+      362
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "Its foot. deg>0 lifts the toes to tap.",
+     "at": [
+      442,
+      424
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "grown-leg": {
+     "what": "The hind leg with its foot, folded.",
+     "at": [
+      620,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, from its root. It lies on the ground, so it only turns a little.",
+     "at": [
+      620,
+      412
+     ],
+     "range": {
+      "deg": [
+       -3,
+       1
+      ]
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The end of the tail. deg<0 lifts it. It flicks when something annoys it.",
+     "at": [
+      690,
+      427
+     ],
+     "range": {
+      "deg": [
+       -24,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-far-eyes-closed",
+      "grown-near-eyes-closed"
+     ],
+     "hide": [
+      "grown-far-eyes-open",
+      "grown-near-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "grown-far-eyes-glad",
+      "grown-near-eyes-glad"
+     ],
+     "hide": [
+      "grown-far-eyes-look",
+      "grown-near-eyes-look",
+      "grown-far-eyes-shut",
+      "grown-near-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "lying": {
+     "what": "the front legs folded on the ground, only while it sleeps",
+     "show": [
+      "grown-arms-lying"
+     ],
+     "hide": [
+      "grown-arm-near-in",
+      "grown-arm-far-in"
+     ]
+    }
+   },
+   "asleep": [
+    "lying"
+   ],
+   "raise": {
+    "grown-arm-far": {
+     "deg": 112,
+     "dx": -26,
+     "dy": -40
+    },
+    "grown-forearm-far": {
+     "deg": 44,
+     "dy": 8
+    },
+    "grown-hand-far": {
+     "deg": 14
+    },
+    "grown-head": {
+     "dx": 10,
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with its chest out, very still, and looks down its nose at you. Then a sneeze comes: the lids go up wide, the nose lifts slowly, stops, and the head jerks down. The curls wobble. It lifts its nose again as if nothing had happened, and flicks the tail.",
+    "working": "It works like at a court dance: the two front feet tap in turn, quickly and evenly, the head nods along with the nose high, the curls wobble, and the tail tip flicks. In the middle it stops, looks at you to check that you're watching, and goes on.",
+    "needs-you": "One gloved front foot is up high next to its head, held very still, like somebody calling a waiter. It looks at you with a calm, bored face. The hand waves a little.",
+    "celebrating": "It crouches, then jumps with a big laugh, eyes-glad and mouth-open on during the whole jump. The front legs swing forward, the curls wobble when it lands. Then the nose goes up again.",
+    "sleeping": "It has sunk down on its folded front legs, the chin lies on its gloves. It breathes slowly, and the tail tip twitches once."
+   },
+   "fallen": {
+    "turn": 100,
+    "pose": {
+     "grown-head": {
+      "deg": 8,
+      "dy": 8
+     },
+     "grown-arm-far": {
+      "deg": 48
+     },
+     "grown-forearm-far": {
+      "deg": 24
+     },
+     "grown-arm-near": {
+      "deg": 14
+     },
+     "grown-forearm-near": {
+      "deg": 30
+     },
+     "grown-tail": {
+      "deg": 66
+     },
+     "grown-tail-tip": {
+      "deg": 16
+     },
+     "grown-lids": {
+      "dy": -8
+     },
+     "grown-leg": {
+      "deg": 10
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant that has settled down and won't get up. It faces you, on two thick front legs in jade gloves, with a double chin. A judge's wig of heavy salt curls falls from its head to the ground on both sides. Its body and tail are behind, to the right.",
+   "box": [
+    600,
+    -60,
+    650,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, chest, wig and head. deg<0 leans to the left. dy>0 sinks.",
+     "ids": [
+      "last-body-hold",
+      "last-mass-hold",
+      "last-chest-hold",
+      "last-curls-far-hold",
+      "last-curls-near-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      930,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the whole big body with the back of the wig.",
+     "ids": [
+      "last-body",
+      "last-wig-back",
+      "last-chest"
+     ],
+     "at": [
+      920,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.02
+     }
+    },
+    "last-head": {
+     "what": "The head with the double chin and the two curls on top. deg<0 tilts it to the left, deg>0 to the right. dy<0 lifts it, dy>0 lets it sink into the chin.",
+     "at": [
+      890,
+      290
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 66,
+      "deg": -6
+     }
+    },
+    "last-wig": {
+     "what": "The two big curls on top. They wobble a little after the head.",
+     "at": [
+      890,
+      130
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "last-curls-far": {
+     "what": "The curls on the left side. They swing a little, heavy like stone.",
+     "at": [
+      770,
+      200
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "last-curls-near": {
+     "what": "The curls on the right side. They swing a little after the rest.",
+     "at": [
+      1020,
+      150
+     ],
+     "range": {
+      "deg": [
+       -3,
+       2
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      870,
+      176
+     ],
+     "range": {
+      "dx": [
+       -6,
+       7
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both heavy upper lids. dy<0 opens the eyes wide: a sneeze is coming. dy>0 lowers them.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      870,
+      160
+     ],
+     "range": {
+      "dy": [
+       -11,
+       9
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left front leg, from the shoulder. It's what it holds up when it needs you. deg>0 swings it out to the left.",
+     "at": [
+      828,
+      300
+     ],
+     "range": {
+      "deg": [
+       -2,
+       6
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "Its forearm in the glove, from the elbow.",
+     "at": [
+      812,
+      350
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "Its foot. deg>0 lifts the toes to tap.",
+     "at": [
+      800,
+      418
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right front leg, from the shoulder. deg<0 swings it out to the right.",
+     "at": [
+      966,
+      300
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "Its foot. deg>0 lifts the toes to tap.",
+     "at": [
+      968,
+      418
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "last-leg": {
+     "what": "The thigh of the hind leg.",
+     "at": [
+      1100,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail, which lies around it on the ground. It only shifts a little.",
+     "at": [
+      1160,
+      360
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1
+      ],
+      "dx": [
+       -3,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-look",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 124,
+     "dx": -44,
+     "dy": -50
+    },
+    "last-forearm-far": {
+     "deg": 18
+    },
+    "last-hand-far": {
+     "deg": 14
+    },
+    "last-head": {
+     "dx": 5,
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly like a judge who has heard it all. The pupils go to the side and back. Then a sneeze comes: the lids go up wide, the head lifts slowly, stops, and drops. All curls wobble. The lids sink again.",
+    "working": "It hears a case: one front foot taps like a judge's hammer, slow and heavy, three times, the head nods with it, the curls swing. It looks left, then right, then at you, and taps again.",
+    "needs-you": "One gloved front foot is up high next to its head, held very still, like somebody calling a waiter. It looks at you with a calm, bored face. The hand waves a little.",
+    "celebrating": "It crouches deep and jumps heavily with a big laugh, eyes-glad and mouth-open on during the whole jump. It lands like a wardrobe, and all curls swing.",
+    "sleeping": "Its head has sunk into its chin, the wig has slipped forward. It breathes deeply."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "last-head": {
+      "deg": -8
+     },
+     "last-arm-far": {
+      "deg": 40
+     },
+     "last-forearm-far": {
+      "deg": 14
+     },
+     "last-arm-near": {
+      "deg": 14
+     },
+     "last-lids": {
+      "dy": -10
+     }
+    }
+   }
+  }
+ }
+}

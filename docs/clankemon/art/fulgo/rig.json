@@ -1,0 +1,885 @@
+{
+ "about": "A small desert cobra with a chest of glass that has lightning in it, about 30 cm long and 2 kg. It has no legs: it sits on its coils and sways, rears and flicks its tail. In its last form it floats in pieces that lightning holds together.",
+ "forms": {
+  "baby": {
+   "about": "A round little bun sitting on its own coil, looking at the viewer, with two small hoods like ears and a glowing chest. Its tail tip with a spark sticks out on the left.",
+   "box": [
+    0,
+    185,
+    320,
+    290
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops, sy squashes and stretches, deg rocks it.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.08
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything that rests in the coil: hoods, chest and head. dy>0 sinks into the coil.",
+     "at": [
+      170,
+      420
+     ],
+     "range": {
+      "dy": [
+       -6,
+       9
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 9
+     },
+     "ids": [
+      "baby-hood-l-hold",
+      "baby-hood-r-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ]
+    },
+    "baby-coil": {
+     "what": "The round coil it sits in, for breathing.",
+     "at": [
+      170,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg<0 tilts it left, dy>0 lets it sink onto the coil.",
+     "at": [
+      168,
+      370
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -8,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 22,
+      "dx": -4
+     }
+    },
+    "baby-hood-l": {
+     "what": "The small left hood, like an ear. deg<0 droops it, sx>1 spreads it.",
+     "at": [
+      130,
+      360
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "sx": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": -18,
+      "sx": 0.9
+     }
+    },
+    "baby-hood-r": {
+     "what": "The small right hood. deg>0 droops it, sx>1 spreads it.",
+     "at": [
+      208,
+      360
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "sx": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 18,
+      "sx": 0.9
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with its spark, on the left. deg>0 lifts the tip.",
+     "at": [
+      150,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       10
+      ]
+     }
+    },
+    "baby-tongue": {
+     "what": "The little forked tongue. sy<1 pulls it in, sy>1 flicks it out.",
+     "at": [
+      171,
+      352
+     ],
+     "range": {
+      "sy": [
+       0,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sy": 0
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils: where it looks.",
+     "at": [
+      166,
+      328
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (baby-coil), flicks its tongue (baby-tongue) and tilts its head (baby-head).",
+    "needs-you": "It stretches up (baby-all), looks at the human (baby-look), flaps its hoods and opens its mouth.",
+    "celebrating": "It squashes, hops (baby-all), spreads both hoods and waves its tail, mouth open.",
+    "sleeping": "Its head sinks onto its coil, the hoods droop, the tongue is in, eyes closed; only baby-coil breathes."
+   },
+   "raise": {
+    "baby-tail": {
+     "deg": 12
+    },
+    "baby-hood-l": {
+     "deg": 30,
+     "sx": 1.3
+    },
+    "baby-hood-r": {
+     "deg": -30,
+     "sx": 1.3
+    },
+    "baby-head": {
+     "dy": -15
+    }
+   }
+  },
+  "grown": {
+   "about": "It sits on two coils with its neck raised in an S and its head turned left, looking at the spark on its upright tail. Behind it is the wide hood, with a row of gills on each half. They're nearly closed and glow a little.",
+   "box": [
+    330,
+    50,
+    390,
+    420
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole cobra, fixed at the ground. dy<0 jumps, sy squashes and stretches.",
+     "at": [
+      560,
+      442
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ]
+     }
+    },
+    "grown-coil": {
+     "what": "The coils, for breathing.",
+     "at": [
+      560,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.025
+     },
+     "ids": [
+      "grown-coil-high-back",
+      "grown-coil-low",
+      "grown-coil-high"
+     ]
+    },
+    "grown-lean": {
+     "what": "Neck, head and hood together. deg<0 leans left, deg>0 draws back.",
+     "at": [
+      565,
+      385
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "ids": [
+      "grown-hood-l-lean",
+      "grown-hood-r-lean",
+      "grown-neck-lean",
+      "grown-head-lean"
+     ]
+    },
+    "grown-neck": {
+     "what": "How high the neck is raised. sy<1 lowers it into the coil, sy>1 rears up. The head and hood ride along.",
+     "at": [
+      565,
+      388
+     ],
+     "range": {
+      "sy": [
+       0.82,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.36
+     }
+    },
+    "grown-head-ride": {
+     "at": [
+      550,
+      200
+     ],
+     "follows": {
+      "joint": "grown-neck",
+      "dy": {
+       "sy": -196
+      }
+     }
+    },
+    "grown-hood-ride": {
+     "at": [
+      570,
+      330
+     ],
+     "follows": {
+      "joint": "grown-neck",
+      "dy": {
+       "sy": -90
+      }
+     },
+     "ids": [
+      "grown-hood-l-ride",
+      "grown-hood-r-ride"
+     ]
+    },
+    "grown-head": {
+     "what": "The head. deg<0 lowers the nose, deg>0 lifts it, dx<0 reaches forward.",
+     "at": [
+      590,
+      200
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dx": [
+       -10,
+       6
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 4
+     }
+    },
+    "grown-hood-l": {
+     "what": "The left half of the hood with its gills. sx>1 spreads it, sx<1 folds it behind the neck.",
+     "at": [
+      560,
+      310
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.12
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "sx": 0.62,
+      "sy": 0.72,
+      "deg": -6
+     }
+    },
+    "grown-hood-r": {
+     "what": "The right half of the hood with its gills. sx>1 spreads it, sx<1 folds it behind the neck.",
+     "at": [
+      580,
+      310
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.12
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "sx": 0.62,
+      "sy": 0.72,
+      "deg": 6
+     }
+    },
+    "grown-tail": {
+     "what": "The upright tail with the spark, swinging from where it leaves the coil. deg<0 swings it out to the left, deg>0 brings the spark toward the face.",
+     "at": [
+      495,
+      422
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ]
+     }
+    },
+    "grown-bolt": {
+     "what": "The lightning in the glass chest. sx makes it flicker.",
+     "at": [
+      568,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.7,
+       1.25
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      545,
+      148
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils: where it looks. dx<0 to the spark.",
+     "at": [
+      540,
+      170
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes. The gills on the hood go dark for that moment, too",
+     "show": [
+      "grown-eyes-closed",
+      "grown-hood-l-shut",
+      "grown-hood-r-shut"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide open mouth",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "tail-curled": {
+     "what": "the tail lies curled on the ground with its spark",
+     "show": [
+      "grown-tail-curl"
+     ],
+     "hide": [
+      "grown-tail-up"
+     ]
+    }
+   },
+   "asleep": [
+    "tail-curled"
+   ],
+   "ideas": {
+    "idle": "It breathes (grown-coil), sways slowly (grown-lean) and its tail sways (grown-tail).",
+    "working": "It studies the spark: it brings the spark close (grown-tail), leans in (grown-lean, grown-head), follows it with its pupils while the bolt flickers.",
+    "needs-you": "It rears up (grown-neck), spreads its hood wide, looks at the human and opens its mouth.",
+    "startled": "It jerks back (grown-lean), rears up, hood flared, brows high, bolt flickering.",
+    "celebrating": "It jumps (grown-all), sways with a flared hood, waves the tail, mouth open.",
+    "sleeping": "The neck sinks and the head rests on the coils, the hood folds behind, the tail curls up on the ground, eyes closed and gills dark; only grown-coil breathes."
+   },
+   "raise": {
+    "grown-tail": {
+     "sy": 1.18
+    },
+    "grown-hood-l": {
+     "deg": 14
+    },
+    "grown-hood-r": {
+     "deg": -14
+    }
+   }
+  },
+  "last": {
+   "about": "It floats: a huge hood with a row of blazing gills on each side, the head in front of it with glowing eyes that look at the viewer, and the body broken into pieces held by lightning above its shadow.",
+   "box": [
+    710,
+    -60,
+    480,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. dy<0 rises, sy squashes and stretches.",
+     "at": [
+      944,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-float": {
+     "what": "Hood, neck and head, floating. dy moves them up and down.",
+     "at": [
+      944,
+      300
+     ],
+     "range": {
+      "dy": [
+       -18,
+       12
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 92
+     },
+     "ids": [
+      "last-crown-float",
+      "last-neck-float",
+      "last-head-float"
+     ]
+    },
+    "last-hood": {
+     "what": "The huge hood with its gills. sx>1 spreads it, sx<1 folds it.",
+     "at": [
+      944,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.06
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "sx": 0.72,
+      "sy": 0.7
+     }
+    },
+    "last-glass": {
+     "what": "The glass neck with lightning, for breathing.",
+     "at": [
+      944,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.66
+     }
+    },
+    "last-head": {
+     "what": "The head. deg tilts it, dy>0 lowers it.",
+     "at": [
+      944,
+      180
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 58,
+      "deg": -6
+     }
+    },
+    "last-body": {
+     "what": "All loose body pieces together, for breathing.",
+     "at": [
+      960,
+      432
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.015
+     }
+    },
+    "last-piece-1": {
+     "what": "The big curled piece on the right.",
+     "at": [
+      1105,
+      360
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 18
+     }
+    },
+    "last-piece-2": {
+     "what": "The second piece from the right.",
+     "at": [
+      1000,
+      404
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "last-piece-3": {
+     "what": "The third piece.",
+     "at": [
+      900,
+      404
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "last-piece-4": {
+     "what": "The piece next to the tail.",
+     "at": [
+      816,
+      378
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -18
+     }
+    },
+    "last-tail": {
+     "what": "The floating tail tip with its spark. deg turns it, dy moves it.",
+     "at": [
+      774,
+      335
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ],
+      "dy": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -72,
+      "dy": 66,
+      "dx": 60
+     }
+    },
+    "last-look": {
+     "what": "Both pupils: where it looks.",
+     "at": [
+      944,
+      170
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2.4,
+       3.2
+      ]
+     },
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-hood-eyes-closed"
+     ],
+     "hide": [
+      "last-hood-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "its mouth opens",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "bolts-off": {
+     "what": "the lightning to the neck and tail goes out",
+     "show": [],
+     "hide": [
+      "last-bolt-neck",
+      "last-bolt-tail"
+     ]
+    },
+    "gills-closed": {
+     "what": "the gills on the hood close and stop glowing",
+     "show": [
+      "last-gills-shut"
+     ],
+     "hide": [
+      "last-gills-open"
+     ]
+    }
+   },
+   "asleep": [
+    "bolts-off",
+    "gills-closed"
+   ],
+   "ideas": {
+    "idle": "It floats (last-float) and the pieces bob one after another (last-piece-1 to 4).",
+    "working": "It looks around (last-look) while the pieces drift and the tail turns.",
+    "needs-you": "It rises (last-float), spreads the hood, opens its mouth and looks at the human (last-look).",
+    "startled": "The hood flares (last-hood), the pieces jump apart and the eyes dart.",
+    "celebrating": "It rises high (last-all), the hood spreads, the pieces dance in a wave, mouth open.",
+    "sleeping": "It settles to the ground: hood folded, gills and eyes closed, head resting over the pieces, tail laid down, the loose lightning out."
+   },
+   "raise": {
+    "last-hood": {
+     "sx": 1.05,
+     "sy": 1.06
+    },
+    "last-tail": {
+     "dy": -14,
+     "deg": 16
+    },
+    "last-head": {
+     "dy": -8
+    }
+   }
+  }
+ }
+}

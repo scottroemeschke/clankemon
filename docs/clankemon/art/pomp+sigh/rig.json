@@ -1,0 +1,1018 @@
+{
+ "about": "A sturdy echidna with a blue beak, rose gold skin and blue claws. Its quills are stiff columns of basalt with hot lava between them. It's huffy: it sighs at everything. A sigh: the chest swells and lifts, holds, then sinks low while the head drops, and the lava glows up. The columns never bend, they only shift and rattle a little.",
+ "forms": {
+  "baby": {
+   "about": "Stands on four tiny feet, a ball that's mostly head. The body is behind the head at the right. It holds its breath, with round cheeks, and looks up.",
+   "box": [
+    -30,
+    140,
+    370,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      155,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, columns and head together, the feet stay. dy>0 crouches, dy<0 swells up with air.",
+     "ids": [
+      "baby-columns-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      180,
+      430
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ],
+      "dx": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      195,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-columns": {
+     "what": "The stubby columns on its back. deg shifts them.",
+     "at": [
+      190,
+      400
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg<0 tilts to the left, dy>0 sinks. sx up to 1.05 puffs up the cheeks.",
+     "at": [
+      142,
+      420
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 13,
+      "deg": -4,
+      "sx": 1.03,
+      "sy": 0.96
+     }
+    },
+    "baby-crest": {
+     "what": "The three stubs on its head. dy<0: they hop up a little when it huffs.",
+     "at": [
+      142,
+      300
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. At rest they look up at the ceiling. dy>0 looks at you or down, dx to the sides.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      135,
+      350
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -2,
+       10
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Brows. dy<0 lifts them, dy>0 frowns.",
+     "at": [
+      135,
+      318
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The near front foot. dy<0 lifts it: it stamps.",
+     "at": [
+      178,
+      424
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -6,
+       10
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far front foot. deg>0 lifts it forward (left). It's what it holds up when it needs you.",
+     "at": [
+      92,
+      392
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg": {
+     "what": "The near hind foot.",
+     "at": [
+      234,
+      418
+     ],
+     "range": {
+      "dy": [
+       -5,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far hind foot.",
+     "at": [
+      180,
+      412
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the beak open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "glow": {
+     "what": "The lava between the columns flares up. On for about half a second at the end of each sigh, when the chest has sunk",
+     "show": [
+      "baby-glow-back",
+      "baby-glow-crest"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 112,
+     "dx": -28,
+     "dy": -52
+    }
+   },
+   "ideas": {
+    "idle": "It fills its cheeks with air, holds it, holds it, and lets it out: the head sinks and the lava glows up. Then it looks to see if you noticed.",
+    "working": "It stamps with one front foot, then the other, with little puffs.",
+    "needs-you": "The far front foot is up next to its cheek and stays there, waving a little. It looks at you, mouth closed.",
+    "celebrating": "A crouch, a jump with glad eyes and a big laugh, and the lava glows.",
+    "sleeping": "It has sunk onto its belly, chin on the ground, and breathes slowly.",
+    "stuck": "It lies on its back like a beetle, on its columns, feet in the air. Eyes wide OPEN nearly all the time, only one or two quick blinks (0.15 s). The pupils look around: really? A foot kicks, then one annoyed huff with a glow of the lava. It's awake and stuck, never asleep."
+   },
+   "fallen": {
+    "turn": 122,
+    "pose": {
+     "baby-arm": {
+      "deg": -24
+     },
+     "baby-arm-far": {
+      "deg": 30
+     },
+     "baby-leg": {
+      "deg": -20
+     },
+     "baby-leg-far": {
+      "deg": 18
+     },
+     "baby-head": {
+      "deg": 5
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits upright on its long feet, arms crossed, beak to the left, a fan of columns behind its back. It looks up at the ceiling.",
+   "box": [
+    255,
+    0,
+    510,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      500,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. deg<0 leans forward (left), deg>0 leans back. dy<0 swells up with air, dy>0 sinks.",
+     "ids": [
+      "grown-columns-hold",
+      "grown-body-hold",
+      "grown-arm-far-hold",
+      "grown-arm-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      520,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       3
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 0
+     }
+    },
+    "grown-body": {
+     "what": "Breathing. sy up to 1.03 before a sigh.",
+     "at": [
+      510,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-columns-top": {
+     "what": "The long columns behind. deg shifts them a little.",
+     "at": [
+      540,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-columns-low": {
+     "what": "The short columns in front. deg shifts them a little.",
+     "at": [
+      540,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg<0 lowers the beak, deg>0 lifts it. dy>0 sinks between the shoulders: the end of a sigh.",
+     "at": [
+      470,
+      248
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "dy": 34,
+      "dx": 4
+     }
+    },
+    "grown-crest": {
+     "what": "The short columns on its head. dy<0: they hop a little when it huffs.",
+     "at": [
+      454,
+      170
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. At rest they look up at the ceiling. dy>0 looks at you or down, dx to the sides.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      440,
+      196
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -2,
+       9
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Brows. dy<0 lifts them, dy>0 frowns.",
+     "at": [
+      450,
+      166
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The near arm, crossed over the other. deg>0 lifts the hand.",
+     "at": [
+      540,
+      276
+     ],
+     "range": {
+      "deg": [
+       -2,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-forearm": {
+     "what": "The near forearm with the claws. The hand taps on the other arm: deg>0 up, 0 back.",
+     "at": [
+      570,
+      338
+     ],
+     "range": {
+      "deg": [
+       -3,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm, tucked under the near one. It's what it holds up when it needs you.",
+     "at": [
+      439,
+      276
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "Its forearm. Nearly still.",
+     "at": [
+      414,
+      328
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg": {
+     "what": "The near thigh. Nearly still.",
+     "at": [
+      590,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot": {
+     "what": "The long near foot. deg>0 lifts the toes: it taps the ground, impatient.",
+     "at": [
+      600,
+      436
+     ],
+     "range": {
+      "deg": [
+       0,
+       8
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The far foot. deg>0 lifts the toes.",
+     "at": [
+      505,
+      436
+     ],
+     "range": {
+      "deg": [
+       0,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the beak open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "glow": {
+     "what": "The lava between the columns flares up. On for about half a second at the end of each sigh, when the chest has sunk",
+     "show": [
+      "grown-glow-top",
+      "grown-glow-low",
+      "grown-glow-crest"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 128,
+     "dx": -34,
+     "dy": -4
+    },
+    "grown-forearm-far": {
+     "deg": 146
+    }
+   },
+   "ideas": {
+    "idle": "One long, deep sigh: the chest swells, holds, sinks, the head drops, the lava glows up. Then it looks up at the ceiling and taps its foot.",
+    "working": "It taps with the toes of one foot and with the claws on its arm, nods along, and huffs once.",
+    "needs-you": "The far arm is up next to its head and stays there, waving a little. It looks at you, mouth closed.",
+    "celebrating": "It forgets to be huffy: a jump with glad eyes and a big laugh, and all the lava glows. Both arms stay crossed the whole time: arm-far and forearm-far do not move at all.",
+    "sleeping": "It sleeps as it sits, arms crossed, beak on its arms. Slow, deep breaths.",
+    "stuck": "It lies on its back like a beetle, on its columns, feet in the air. Eyes wide OPEN nearly all the time, only one or two quick blinks (0.15 s). The pupils look around: really? A foot kicks, then one annoyed huff with a glow of the lava. It's awake and stuck, never asleep."
+   },
+   "fallen": {
+    "turn": 148,
+    "pose": {
+     "grown-foot": {
+      "deg": 20
+     },
+     "grown-foot-far": {
+      "deg": 8
+     },
+     "grown-head": {
+      "deg": 10
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant on four pillars, body to the right, the big head low at the left with the beak near the ground. Tall columns stand on its back like a cliff. Very heavy and slow.",
+   "box": [
+    575,
+    -50,
+    650,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, columns and head together, the legs stay. dy>0 sinks, dy<0 swells up with air.",
+     "ids": [
+      "last-columns-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      980,
+      400
+     ],
+     "range": {
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "last-body": {
+     "what": "Breathing.",
+     "at": [
+      980,
+      404
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-columns-back": {
+     "what": "The tall columns behind. dy>0 sinks, deg shifts them. They grind against each other.",
+     "at": [
+      980,
+      360
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "last-columns-front": {
+     "what": "The columns in front, the same.",
+     "at": [
+      980,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The heavy head. deg>0 swings the beak to the left and up, deg<0 to the right. dy>0 sinks.",
+     "at": [
+      800,
+      310
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ],
+      "dy": [
+       -14,
+       6
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 27,
+      "dy": 10
+     }
+    },
+    "last-crest": {
+     "what": "The columns on its head. dy<0: they hop a little when it huffs.",
+     "at": [
+      792,
+      250
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. At rest they look up at the ceiling. dy>0 looks at you or down, dx to the sides.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      774,
+      296
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -2,
+       9
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Brows. dy<0 lifts them, dy>0 frowns.",
+     "at": [
+      774,
+      264
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The near front leg. dy<0 lifts it a little, for one heavy step.",
+     "at": [
+      955,
+      310
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {
+      "dy": 0,
+      "sx": 1.04
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg from the shoulder. deg>0 swings it forward (left). It's what it holds up when it needs you.",
+     "at": [
+      828,
+      318
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "Its paw. deg>0 lifts the claws: it taps the ground.",
+     "at": [
+      826,
+      424
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "The near hind leg. Nearly still.",
+     "at": [
+      1120,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "last-leg-far-hind": {
+     "what": "The far hind leg. Nearly still.",
+     "at": [
+      1045,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the beak open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "glow": {
+     "what": "The lava between the columns flares up. On for about half a second at the end of each sigh, when the chest has sunk",
+     "show": [
+      "last-glow-back",
+      "last-glow-front",
+      "last-glow-crest"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 158,
+     "dx": -128,
+     "dy": 14
+    },
+    "last-hand-far": {
+     "deg": -66
+    }
+   },
+   "ideas": {
+    "idle": "A sigh like a mountain: the whole body rises, holds, and sinks. The columns settle one after the other, and the lava glows up between them. It looks up, then at you.",
+    "working": "It taps the ground with one paw, slowly, and nods. A short huff now and then.",
+    "needs-you": "The far front paw is up high next to its head and stays there, waving a little. It looks at you, mouth closed.",
+    "celebrating": "A deep crouch, then a heavy jump with glad eyes and a big laugh. The columns hop, all the lava glows.",
+    "sleeping": "It has sunk to the ground, its beak lies flat in front of it. The cliff rises and sinks slowly.",
+    "stuck": "It lies on its back like a beetle, on its tall columns, feet in the air. The switch eyes-closed is OFF: at most one quick blink. The pupils look around: really? The head shakes a little, then one annoyed huff with a glow of the lava. It's awake and stuck, never asleep."
+   },
+   "fallen": {
+    "turn": 172,
+    "pose": {
+     "last-arm": {
+      "deg": -12
+     },
+     "last-arm-far": {
+      "deg": 24
+     },
+     "last-leg-hind": {
+      "deg": 12
+     },
+     "last-leg-far-hind": {
+      "deg": -8
+     },
+     "last-head": {
+      "deg": 10
+     }
+    }
+   }
+  }
+ }
+}

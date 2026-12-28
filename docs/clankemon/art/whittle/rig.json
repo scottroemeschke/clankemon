@@ -1,0 +1,928 @@
+{
+ "about": "A woodpecker carved from wood, hard and heavy, with springy red shavings for a crest. It's obsessed: it stares at one spot on the floor, down on its left, with its head tilted, and can't leave it alone. Its body is stiff and moves in short, exact jerks like a real woodpecker. Only the shavings are soft: they bounce and swing after each jerk.",
+ "forms": {
+  "baby": {
+   "about": "A small sawn block of wood on two feet, tipped forward (left) over the spot that it stares at. Eyes and a short bill on the front, a wing stub on the right, a tail peg behind it, and two red shavings on top. The block is head and body in one.",
+   "box": [
+    30,
+    130,
+    310,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The whole block with face, wing and shavings, above the feet. deg<0 tips it forward (left), so that the bill comes close to the floor: that's how it knocks. deg>0 tips it back. dy>0 sits down.",
+     "at": [
+      185,
+      415
+     ],
+     "range": {
+      "dy": [
+       -5,
+       5
+      ],
+      "deg": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 17,
+      "deg": 3
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the block.",
+     "at": [
+      180,
+      415
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The wing stub on the right side. deg<0 lifts it, deg>0 lets it hang. It flutters quickly.",
+     "at": [
+      222,
+      350
+     ],
+     "range": {
+      "deg": [
+       -45,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "baby-crest-front": {
+     "what": "The front red shaving on its head, springy like a coil. deg>0 falls back (right), deg<0 lifts forward. sx, sy: it springs open above 1. It bounces after every knock.",
+     "at": [
+      162,
+      275
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "sy": 0.86
+     }
+    },
+    "baby-crest-back": {
+     "what": "The back red shaving on its head, springy like a coil. deg>0 falls back (right), deg<0 lifts forward. sx, sy: it springs open above 1. It bounces after every knock.",
+     "at": [
+      200,
+      272
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sy": 0.9
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They stare at one spot on the floor, down on the left. dx and dy look elsewhere, only for a moment.",
+     "at": [
+      150,
+      350
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6.4
+      ],
+      "dy": [
+       -6.4,
+       2.4
+      ]
+     },
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ]
+    },
+    "baby-tail": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -1
+      }
+     },
+     "at": [
+      215,
+      388
+     ]
+    },
+    "baby-leg-near": {
+     "what": "The near leg, turns at the hip, inside the body. It stands on the ground, so it nearly never moves. Limp and flung out when it has fallen over.",
+     "at": [
+      208,
+      402
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far leg, turns at the hip, inside the body. It stands on the ground, so it nearly never moves. Limp and flung out when it has fallen over.",
+     "at": [
+      138,
+      404
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big laugh, only for celebrating. Never when it works, knocks or is startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -78,
+     "dx": 8,
+     "dy": -44,
+     "sx": 1.8,
+     "sy": 1.5
+    },
+    "baby-hip": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It stares at its spot and doesn't blink for a long time. The head creeps closer and closer, then one tiny knock with the bill, and it looks again. The shavings bob.",
+    "needs-you": "It holds its wing stub straight up and flutters it, and looks up from its spot at you.",
+    "celebrating": "It ducks, one hop with the bill open in a big laugh and glad eyes (mouth-open and eyes-glad from 0.45 to 1.7 seconds), the wing flutters and both shavings spring open. It lands, squashes and wobbles.",
+    "sleeping": "The block has sunk down on its feet, eyes closed, shavings hanging. It breathes slowly and tips a tiny bit."
+   }
+  },
+  "grown": {
+   "about": "It stands upright and leans back on its stiff tail, as if it clung to a trunk. It looks down along its long chisel of a bill, one eye narrowed. A folded wing on the right side, three curled red shavings on its head.",
+   "box": [
+    325,
+    -45,
+    460,
+    525
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      527,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, wing and head. deg<0 throws it forward (left), deg>0 leans it back on the tail. dy>0 crouches.",
+     "at": [
+      540,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -9,
+       6
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-wing-hold"
+     ],
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      530,
+      405
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with bill and shavings. deg<0 swings the bill down, deg>0 lifts it. The knock: deg from 10 to -14 within 0.06 seconds. dx<0 pushes it forward.",
+     "at": [
+      540,
+      205
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -36,
+      "dy": 18
+     }
+    },
+    "grown-crest-front": {
+     "what": "The front red shaving on its head, springy like a coil. deg>0 falls back (right), deg<0 lifts forward. sx, sy: it springs open above 1. It bounces after every knock.",
+     "at": [
+      492,
+      122
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.9
+     }
+    },
+    "grown-crest-mid": {
+     "what": "The middle red shaving on its head, springy like a coil. deg>0 falls back (right), deg<0 lifts forward. sx, sy: it springs open above 1. It bounces after every knock.",
+     "at": [
+      525,
+      118
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sy": 0.92
+     }
+    },
+    "grown-crest-back": {
+     "what": "The back red shaving on its head, springy like a coil. deg>0 falls back (right), deg<0 lifts forward. sx, sy: it springs open above 1. It bounces after every knock.",
+     "at": [
+      548,
+      122
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "sy": 0.92
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them, amazed. dy>0 frowns.",
+     "at": [
+      500,
+      140
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They stare at one spot on the floor, down on the left. dx and dy look elsewhere, only for a moment.",
+     "at": [
+      500,
+      165
+     ],
+     "range": {
+      "dx": [
+       -3.5,
+       5.6000000000000005
+      ],
+      "dy": [
+       -5.6000000000000005,
+       2.1
+      ]
+     },
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ]
+    },
+    "grown-wing": {
+     "what": "The folded wing. deg<0 lifts it away from the body to the right, deg>0 presses it on.",
+     "at": [
+      588,
+      250
+     ],
+     "range": {
+      "deg": [
+       -34,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-tail": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.52
+      }
+     },
+     "at": [
+      575,
+      365
+     ]
+    },
+    "grown-leg-near": {
+     "what": "The near leg, turns at the hip, inside the body. It stands on the ground, so it nearly never moves. Limp and flung out when it has fallen over.",
+     "at": [
+      544,
+      392
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg, turns at the hip, inside the body. It stands on the ground, so it nearly never moves. Limp and flung out when it has fallen over.",
+     "at": [
+      484,
+      394
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big laugh, only for celebrating. Never when it works, knocks or is startled",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -138,
+     "dx": 14,
+     "dy": 6,
+     "sx": 1.15,
+     "sy": 1.25
+    },
+    "grown-head": {
+     "deg": 10
+    },
+    "grown-hip": {
+     "deg": -2
+    }
+   },
+   "ideas": {
+    "idle": "It stares at one spot and tilts the head, first a bit to one side, then to the other, like somebody who checks if an edge is straight. Then a single careful knock, and it looks at it again.",
+    "working": "It knocks: a burst of five or six very fast, hard knocks with head and hip, then it stops dead and looks closely at the spot while the shavings are still bouncing. Then again. The bill stays shut.",
+    "needs-you": "It holds the wing high up next to its head and looks up from the spot at you. The tip waves a little.",
+    "celebrating": "It ducks until 0.3 seconds, then one hop: at 0.65 seconds it's at the top, wing out, shavings springing open, laughing with mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands at 1.0 seconds, squashes and wobbles.",
+    "sleeping": "It has sunk down over its feet, the bill rests on its chest, eyes closed, shavings limp. Slow breath."
+   }
+  },
+  "last": {
+   "about": "A huge, heavy figure as wide as a tree trunk, upright on two block feet and a stiff tail. Its head is bowed and its huge chisel of a bill points at a spot on the floor. A wing on each side, and four long red shavings that curl back from its head over its shoulders. Slow, sure and very strong.",
+   "box": [
+    610,
+    -75,
+    625,
+    555
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, wings and head. deg<0 leans its whole weight forward (left), deg>0 back on the tail. dy>0 sinks.",
+     "at": [
+      960,
+      395
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -5,
+       4
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold",
+      "last-wing-hold",
+      "last-wing-far-hold"
+     ],
+     "sleep": {
+      "dy": 38
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body.",
+     "at": [
+      950,
+      395
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with bill and shavings. deg<0 swings the bill down, deg>0 lifts it. One knock: deg from 9 to -8 within 0.08 seconds. dx<0 pushes it forward.",
+     "at": [
+      885,
+      185
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -7,
+       8
+      ],
+      "dx": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -22,
+      "dy": 22
+     }
+    },
+    "last-crest-front": {
+     "what": "The front red shaving on its head, springy like a coil. deg>0 falls back (right), deg<0 lifts forward. sx, sy: it springs open above 1. It bounces after every knock.",
+     "at": [
+      838,
+      85
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.92
+     }
+    },
+    "last-crest-mid": {
+     "what": "The second red shaving on its head, springy like a coil. deg>0 falls back (right), deg<0 lifts forward. sx, sy: it springs open above 1. It bounces after every knock.",
+     "at": [
+      892,
+      100
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 9,
+      "sy": 0.92
+     }
+    },
+    "last-crest-back": {
+     "what": "The longest red shaving on its head, springy like a coil. deg>0 falls back (right), deg<0 lifts forward. sx, sy: it springs open above 1. It bounces after every knock.",
+     "at": [
+      925,
+      122
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 9,
+      "sy": 0.94
+     }
+    },
+    "last-crest-low": {
+     "what": "The lowest red shaving on its head, springy like a coil. deg>0 falls back (right), deg<0 lifts forward. sx, sy: it springs open above 1. It bounces after every knock.",
+     "at": [
+      935,
+      155
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-brows": {
+     "what": "Both heavy brows. dy<0 lifts them. dy>0 frowns.",
+     "at": [
+      835,
+      125
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They stare at one spot on the floor, down on the left. dx and dy look elsewhere, only for a moment.",
+     "at": [
+      832,
+      150
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4.800000000000001
+      ],
+      "dy": [
+       -4.800000000000001,
+       1.7999999999999998
+      ]
+     },
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ]
+    },
+    "last-wing": {
+     "what": "The near wing, on the right side. deg<0 lifts it out to the right, deg>0 presses it on.",
+     "at": [
+      1045,
+      195
+     ],
+     "range": {
+      "deg": [
+       -28,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, on the left side behind the body. deg>0 lifts it out to the left, deg<0 presses it on.",
+     "at": [
+      846,
+      212
+     ],
+     "range": {
+      "deg": [
+       -4,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-tail-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.52
+      }
+     },
+     "at": [
+      1030,
+      360
+     ]
+    },
+    "last-tail": {
+     "what": "The stiff tail that it leans on. deg<0 lifts the tip off the floor for a moment.",
+     "at": [
+      1040,
+      365
+     ],
+     "range": {
+      "deg": [
+       -8,
+       1
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg, turns at the hip, inside the body. It stands on the ground, so it nearly never moves. Limp and flung out when it has fallen over.",
+     "at": [
+      1000,
+      366
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-far": {
+     "follows": {
+      "joint": "last-leg-near",
+      "deg": -1
+     },
+     "at": [
+      856,
+      364
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big laugh, only for celebrating. Never when it works, knocks or is startled",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-far": {
+     "deg": 112,
+     "dx": -44,
+     "dy": -34,
+     "sx": 1.35,
+     "sy": 1.35
+    },
+    "last-head": {
+     "deg": 4,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "It looks at its spot in total calm. A slow, deep breath, a slow tilt of the head. One single heavy knock now and then, and the long shavings swing for a while.",
+    "working": "It lifts the head slowly and takes aim, then strikes once with all its weight, hip and head together, so that the whole body shakes and all four shavings bounce. It looks closely. Two quick knocks. Then it takes aim again. The bill stays shut.",
+    "needs-you": "It holds the far wing high up next to its head on the left, very calm, and looks up at you. Only the tip waves.",
+    "celebrating": "It sinks, then a heavy hop with both wings out: laughing with mouth-open and eyes-glad from 0.45 to 1.8 seconds, shavings springing open. It lands hard, squashes, and everything shakes.",
+    "sleeping": "It has sunk down over its feet like a mountain, the bill on its chest, eyes closed. Very slow, deep breath, the shavings rise and fall."
+   }
+  }
+ }
+}

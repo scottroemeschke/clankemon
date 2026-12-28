@@ -1,0 +1,1085 @@
+{
+ "about": "A mellow butterfly made of cool, firm butter. It is soft and heavy, about 40 cm, and does everything slowly: it leans, sinks, and settles. Its wings open and close like a slow breath and never flutter. Hands and feet are toast.",
+ "forms": {
+  "baby": {
+   "about": "A fat little caterpillar. It lies on its belly to the right, and its front end is up on the left: a big ball of a head on a soft chest, with two short arms. Behind come three soft pats of butter, and the last bit is a thin shaving that curls up. It looks at the viewer.",
+   "box": [
+    -15,
+    140,
+    330,
+    335
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      148,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-front": {
+     "what": "The raised front end: chest, arms and head. deg<0 leans forward (left), deg>0 rears up. dy>0 sinks.",
+     "at": [
+      143,
+      436
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "baby-chest": {
+     "what": "The chest. It breathes with sx and sy.",
+     "at": [
+      120,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg<0 tilts to the left, deg>0 to the right, dy>0 sinks onto the chest.",
+     "at": [
+      108,
+      374
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 56,
+      "dx": -10
+     }
+    },
+    "baby-feeler-far": {
+     "what": "The left feeler. It lags behind the head and sways slowly. deg<0 lowers it to the left, deg>0 raises it.",
+     "at": [
+      82,
+      268
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-feeler-near": {
+     "what": "The right feeler. It lags behind the head and sways slowly.",
+     "at": [
+      130,
+      266
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy>0 looks down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      103,
+      330
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-pat1": {
+     "what": "The first pat of its body, behind the chest. A soft wave runs through the three pats when it moves: dy<0 lifts it, sy stretches it, one after the other.",
+     "at": [
+      148,
+      444
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "sy": [
+       0.94,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "baby-pat2": {
+     "what": "The second pat of the body.",
+     "at": [
+      186,
+      444
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "sy": [
+       0.94,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "baby-pat3": {
+     "what": "The third pat of the body.",
+     "at": [
+      218,
+      444
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "sy": [
+       0.94,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "baby-curl": {
+     "what": "The curled end, like a thin shaving. deg>0 opens it to the right, deg<0 rolls it in. Soft and springy.",
+     "at": [
+      222,
+      430
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ],
+      "sy": [
+       0.94,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm in the picture. deg>0 swings it out to the left and up.",
+     "at": [
+      94,
+      382
+     ],
+     "range": {
+      "deg": [
+       -10,
+       34
+      ]
+     }
+    },
+    "baby-hand-far": {
+     "what": "The left hand, turns at the wrist.",
+     "at": [
+      84,
+      404
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm in the picture. deg>0 swings it out to the left.",
+     "at": [
+      132,
+      384
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, laughing, bent eyes. Only while it celebrates, during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-closed-hold",
+      "baby-eyes-open-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 122,
+     "dx": -43,
+     "dy": -18,
+     "sx": 1.7,
+     "sy": 1.7
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, a slow wave runs once through pat1, pat2, pat3 and the curl, and the feelers sway.",
+    "needs-you": "One arm stays up next to its head, the hand waves a little, and it looks at you.",
+    "celebrating": "It pulls together (all three pats squash), hops with the curl flying open, eyes-glad and mouth-open on during the whole jump, and lands softly.",
+    "sleeping": "Its head has sunk to the floor over its arms, the pats breathe one after the other, the curl opens a bit and rolls in again."
+   }
+  },
+  "grown": {
+   "about": "A butterfly that sits on its round bottom, with its feet in front and its hands on its belly. Its body is three soft pats of butter. Four thin, ridged wings stand up behind it like a tulip. It looks at the viewer, relaxed and content.",
+   "box": [
+    265,
+    -30,
+    530,
+    505
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      492,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet. deg<0 leans forward (left), deg>0 leans back, dy>0 sinks.",
+     "ids": [
+      "grown-wing-far-hold",
+      "grown-wing-near-hold",
+      "grown-body-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      497,
+      438
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 3,
+      "dy": 3
+     }
+    },
+    "grown-body": {
+     "what": "The round body. It breathes with sx and sy.",
+     "at": [
+      492,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.97,
+      "sx": 1.02
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg<0 tilts to the left, deg>0 to the right, dy>0 sinks onto the chest.",
+     "at": [
+      470,
+      304
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 24,
+      "dx": -4
+     }
+    },
+    "grown-feeler-far": {
+     "what": "The left feeler. It lags behind the head and sways slowly. deg<0 lowers it to the left, deg>0 raises it.",
+     "at": [
+      424,
+      200
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-feeler-near": {
+     "what": "The right feeler. It lags behind the head and sways slowly.",
+     "at": [
+      484,
+      196
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12.0
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy>0 looks down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      452,
+      254
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-wing-far": {
+     "what": "The left pair of wings. deg<0 opens it to the left, deg>0 closes it toward the other one. It moves slowly, like a sail, and never flutters.",
+     "at": [
+      510,
+      322
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-wing-near": {
+     "what": "The right pair of wings. deg>0 opens it to the right and down, deg<0 closes it. It moves slowly, like a sail, a bit later than the left one.",
+     "at": [
+      524,
+      324
+     ],
+     "range": {
+      "deg": [
+       -16,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-fore-near": {
+     "what": "The upper wing on the right, inside of wing-near. A small bend, later than the wing.",
+     "at": [
+      528,
+      316
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-hind-near": {
+     "what": "The lower wing on the right, inside of wing-near. deg>0 lowers it.",
+     "at": [
+      532,
+      332
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-hind-far": {
+     "what": "The lower wing on the left, inside of wing-far. deg<0 lowers it.",
+     "at": [
+      502,
+      322
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm in the picture, its hand rests on the belly. deg>0 swings it out to the left and up.",
+     "at": [
+      438,
+      320
+     ],
+     "range": {
+      "deg": [
+       -8,
+       46
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The left hand, turns at the wrist.",
+     "at": [
+      426,
+      358
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm in the picture, its hand rests on the belly. deg<0 swings it out to the right, deg>0 to the left. Good for patting its belly.",
+     "at": [
+      526,
+      320
+     ],
+     "range": {
+      "deg": [
+       -40,
+       10
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The right hand, turns at the wrist.",
+     "at": [
+      522,
+      366
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left foot. deg taps it: the toes go up with deg>0.",
+     "at": [
+      418,
+      432
+     ],
+     "range": {
+      "deg": [
+       -4,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot. deg taps it: the toes go up with deg>0.",
+     "at": [
+      528,
+      434
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, laughing, bent eyes. Only while it celebrates, during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-closed-hold",
+      "grown-eyes-open-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 132,
+     "dx": -42,
+     "dy": -26,
+     "sx": 1.5,
+     "sy": 1.5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, opens and closes its wings once very slowly, and taps one foot.",
+    "working": "It pats and smooths its belly like butter: both arms swing in turns, the hands follow, the body leans from side to side, wings open and close in the same slow beat.",
+    "needs-you": "One arm stays up next to its head, the hand waves a little, wings half open.",
+    "celebrating": "It crouches, wings close, then it hops with both wings wide open and arms out, eyes-glad and mouth-open on during the whole jump, and plops down on its bottom.",
+    "sleeping": "It sleeps sitting, its head on its chest, the wings closed and leaning to the right. The belly breathes, a feeler twitches, the wings sink a bit deeper and come back."
+   }
+  },
+  "last": {
+   "about": "A huge, heavy butterfly that lies on its belly like a stick of butter. Its low, wide head is in front on the left, on its two front feet. Behind it is a tall block of a chest, a long block of a body, and two pats that are cut loose at the end. Four thick slabs of wings rise half open from its back. It is slow and content, and very heavy.",
+   "box": [
+    560,
+    -55,
+    690,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      918,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet: chest, body, wings and head. dy<0 lifts it up a bit on its legs, deg<0 leans forward (left).",
+     "ids": [
+      "last-wing-far-hold",
+      "last-wing-near-hold",
+      "last-body-hold",
+      "last-chest-hold",
+      "last-arm-far-hold",
+      "last-arm-near-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      918,
+      438
+     ],
+     "range": {
+      "dy": [
+       -9,
+       3
+      ],
+      "deg": [
+       -1.5,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-body": {
+     "what": "The long block of the body. It breathes with sy.",
+     "at": [
+      958,
+      439
+     ],
+     "range": {
+      "sy": [
+       0.98,
+       1.03
+      ],
+      "sx": [
+       0.99,
+       1.02
+      ]
+     }
+    },
+    "last-chest": {
+     "what": "The tall chest. It breathes with sx and sy.",
+     "at": [
+      813,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The low head. dy<0 lifts it, dy>0 lowers it to the floor. deg tilts it.",
+     "at": [
+      794,
+      390
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -20,
+       8
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 29,
+      "deg": -3,
+      "dx": -6
+     }
+    },
+    "last-feeler-far": {
+     "what": "The left feeler. It lags behind the head and sways slowly. deg<0 lowers it to the left, deg>0 raises it.",
+     "at": [
+      748,
+      302
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "last-feeler-near": {
+     "what": "The right feeler. It lags behind the head and sways slowly.",
+     "at": [
+      824,
+      298
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -13.2
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy>0 looks down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      780,
+      356
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The left pair of heavy wing slabs. deg<0 sinks to the left, deg>0 closes. Slow and heavy.",
+     "at": [
+      876,
+      286
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "last-wing-near": {
+     "what": "The right pair of heavy wing slabs. deg>0 sinks to the right, deg<0 closes. Slow and heavy, a bit later than the left one.",
+     "at": [
+      910,
+      280
+     ],
+     "range": {
+      "deg": [
+       -13,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "last-fore-near": {
+     "what": "The upper slab on the right, inside of wing-near.",
+     "at": [
+      910,
+      272
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-fore-far": {
+     "what": "The upper slab on the left, inside of wing-far.",
+     "at": [
+      876,
+      284
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-pat2": {
+     "what": "The first pat that is cut loose, at the back. deg>0 tips it away to the right, dy<0 lifts it.",
+     "at": [
+      1088,
+      438
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-pat3": {
+     "what": "The last pat, at the very back. deg>0 tips it away to the right. It wobbles later than the other.",
+     "at": [
+      1128,
+      438
+     ],
+     "range": {
+      "deg": [
+       -3,
+       7
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-arm-far": {
+     "what": "The left front leg, stretched out on the floor. deg>0 lifts it to the left and up.",
+     "at": [
+      756,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-hand-far": {
+     "what": "The left front foot, turns at the ankle.",
+     "at": [
+      736,
+      418
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right front leg, stretched out on the floor. deg>0 lifts it to the left and up.",
+     "at": [
+      892,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "The right front foot, turns at the ankle.",
+     "at": [
+      872,
+      420
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "last-leg-mid": {
+     "what": "The middle leg. deg taps the foot.",
+     "at": [
+      978,
+      410
+     ],
+     "range": {
+      "deg": [
+       -2,
+       9
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "The hind leg. deg taps the foot.",
+     "at": [
+      1062,
+      410
+     ],
+     "range": {
+      "deg": [
+       -2,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, laughing, bent eyes. Only while it celebrates, during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-closed-hold",
+      "last-eyes-open-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 108,
+     "dx": -62,
+     "dy": -62,
+     "sx": 1.3,
+     "sy": 1.3
+    },
+    "last-feeler-far": {
+     "deg": 52
+    },
+    "last-wing-far": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, its wings sink and rise once very slowly, and one front foot taps.",
+    "working": "It kneads the floor with both front feet in turns, hands follow, the head nods along, the wings go up and down in a slow, heavy beat, and the loose pats wobble.",
+    "needs-you": "One front leg stays up next to its head, the foot waves a little, and the head is lifted.",
+    "celebrating": "It presses itself flat, then a heavy hop: wings close and swing wide open, the two loose pats fly up later, eyes-glad and mouth-open on during the whole jump, and it lands with a squash.",
+    "sleeping": "Chin on the floor, wings sunk low. The chest breathes deeply, the head goes up and down with it, the wing slabs follow, a foot twitches."
+   }
+  }
+ }
+}

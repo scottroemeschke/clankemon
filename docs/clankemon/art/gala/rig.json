@@ -1,0 +1,913 @@
+{
+ "about": "An upright mix of tapir and owl, about as high as a cat and light as a bird. It has a soft long snout, wings instead of arms, and three antlers with stars at the ends. It moves elegantly, a bit like a dancer, and lands softly.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground with its feet to the front, both stubby wings hanging down. It looks a bit to the left. Its hands are empty.",
+   "box": [
+    20,
+    170,
+    300,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed where it sits on the ground. dy<0 hops, sy<1 squashes, deg rocks from side to side.",
+     "at": [
+      170,
+      447
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round belly. sx and sy breathe.",
+     "at": [
+      170,
+      447
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.97
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears, antlers and snout. deg<0 tips it to the left and lowers the snout, deg>0 lifts the snout. dy>0 sinks onto the belly.",
+     "at": [
+      168,
+      384
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 22
+     }
+    },
+    "baby-ear-l": {
+     "what": "Left ear. deg<0 lets it hang, deg>0 lifts it.",
+     "at": [
+      122,
+      298
+     ],
+     "range": {
+      "deg": [
+       -22,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-ear-r": {
+     "what": "Right ear. deg>0 lets it hang, deg<0 lifts it.",
+     "at": [
+      214,
+      300
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-snout": {
+     "what": "The soft snout. deg>0 swings the tip up to the left, deg<0 swings it down to the right.",
+     "at": [
+      163,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       9
+      ]
+     }
+    },
+    "baby-wing-l": {
+     "what": "Left stubby wing, its hand. deg>0 lifts it out to the left and up, deg<0 presses it to the belly.",
+     "at": [
+      142,
+      388
+     ],
+     "range": {
+      "deg": [
+       -10,
+       55
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-wing-r": {
+     "what": "Right stubby wing. deg<0 lifts it out to the right and up, deg>0 presses it to the belly.",
+     "at": [
+      198,
+      388
+     ],
+     "range": {
+      "deg": [
+       -55,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-leg-l": {
+     "what": "Left foot, sticking out to the front. deg wiggles it from the heel.",
+     "at": [
+      136,
+      445
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-leg-r": {
+     "what": "Right foot. deg wiggles it from the heel.",
+     "at": [
+      203,
+      445
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right, toward the human. dy<0 looks up.",
+     "at": [
+      162,
+      330
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth wide open, laughing or calling",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body, and wiggles leg-l now and then. ear-r flicks once.",
+    "needs-you": "It lifts wing-l and wing-r high like it wants to be picked up, head tips back, pupils look at the human.",
+    "celebrating": "It squashes with all, hops up with both wings out and mouth open, ears fly up and then hang.",
+    "sleeping": "Its head sinks onto its belly, ears hang, and body breathes slowly."
+   },
+   "raise": {
+    "baby-wing-l": {
+     "deg": 112,
+     "dx": -35,
+     "sy": 1.6
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two short legs with a proud chest and looks to the left. Its left wing is held out and a small star floats above it. Its right wing hangs like a cape, and two plumes stream from its neck to the right.",
+   "box": [
+    285,
+    20,
+    445,
+    460
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy<1 squashes. deg leans the whole body, feet included, so use it only a little.",
+     "at": [
+      525,
+      446
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head, both wings, the plumes. dy>0 crouches over the feet, dy<0 stands on tiptoe. deg<0 leans forward to the left, like a bow. deg>0 leans back.",
+     "at": [
+      530,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -8,
+       6
+      ]
+     },
+     "ids": [
+      "grown-back-hold",
+      "grown-arm-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "grown-body": {
+     "what": "Chest and belly. sx and sy breathe.",
+     "at": [
+      526,
+      391
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.98
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, three antlers and the snout. deg<0 lowers the snout, deg>0 lifts it proudly. dy>0 sinks into the chest.",
+     "at": [
+      511,
+      288
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 20
+     }
+    },
+    "grown-ear-l": {
+     "what": "Left ear. deg<0 lets it hang, deg>0 lifts it.",
+     "at": [
+      459,
+      205
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-ear-r": {
+     "what": "Right ear. deg>0 lets it hang, deg<0 lifts it.",
+     "at": [
+      558,
+      209
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "grown-snout": {
+     "what": "The long snout. deg>0 swings the tip up to the left, deg<0 swings it down.",
+     "at": [
+      492,
+      209
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The left wing, held out like a hand. The star floats above it by itself. deg>0 lifts the whole wing, deg<0 lowers it.",
+     "at": [
+      502,
+      304
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-fore": {
+     "what": "The outer part of the left wing, from the elbow: the fan of blue feathers. deg>0 folds it up, deg<0 lowers it, as if it offers something.",
+     "at": [
+      455,
+      336
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-star": {
+     "what": "The little star that floats over the left wing. dx, dy make it float around, sx and sy make it bigger or smaller, deg spins it.",
+     "at": [
+      353,
+      236
+     ],
+     "range": {
+      "dx": [
+       -14,
+       24
+      ],
+      "dy": [
+       -34,
+       22
+      ],
+      "deg": [
+       -45,
+       45
+      ],
+      "sx": [
+       0.6,
+       1.5
+      ],
+      "sy": [
+       0.6,
+       1.5
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "dx": 6,
+      "sx": 0.6,
+      "sy": 0.6
+     }
+    },
+    "grown-wing": {
+     "what": "The right wing, worn like a cape. deg<0 swings it out to the right and up, deg>0 pulls it over the belly.",
+     "at": [
+      563,
+      297
+     ],
+     "range": {
+      "deg": [
+       -38,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "sy": 0.82
+     }
+    },
+    "grown-wing-low": {
+     "what": "The pink feathers at the end of the cape. deg<0 spreads them to the right, deg>0 pulls them in.",
+     "at": [
+      589,
+      343
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     }
+    },
+    "grown-plume-1": {
+     "what": "The upper, pink plume at its neck. It streams to the right in the wind. deg<0 up, deg>0 down.",
+     "at": [
+      558,
+      267
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-plume-2": {
+     "what": "The lower, blue plume. deg<0 up, deg>0 down. It moves a bit later than plume-1.",
+     "at": [
+      558,
+      284
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised, dy>0 is serious.",
+     "at": [
+      494,
+      205
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left at the star, dx>0 looks at the human. dy<0 looks up.",
+     "at": [
+      494,
+      235
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth wide open, laughing or calling",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, plume-1 and plume-2 stream in a light wind, and the star bobs over its wing.",
+    "working": "It makes the star dance: arm and fore move up and down in turns, star circles and spins, pupils and head follow it.",
+    "needs-you": "It bows with hip and head, holds out arm and fore, then looks up at the human with pupils and brows, and the star grows.",
+    "startled": "hip jerks back, brows and ears go up, wing flies out, star jumps up. Then it freezes for a moment and settles.",
+    "celebrating": "It crouches with hip, jumps with all, throws arm and wing wide open with its mouth open, star shoots up and spins, and it lands softly.",
+    "sleeping": "It sits down over its feet, head sinks into the chest, the cape wraps around it, and the star is small and low."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 45,
+     "dx": -40
+    }
+   }
+  },
+  "last": {
+   "about": "Hovers just over the ground, seen almost from the front, with both wings up. Together they are a huge heart full of stars. Two plumes flow away to both sides at the bottom. It has no hands, and the tip of its snout does that job.",
+   "box": [
+    660,
+    -50,
+    560,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. It hovers just over the ground. dy<0 rises, deg tilts it, sy squashes and stretches.",
+     "at": [
+      938,
+      446
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-wing-l": {
+     "what": "The huge left wing, half of the heart. deg<0 opens it to the left, deg>0 closes it toward the head. sx<1 turns it to the back, as in a slow beat.",
+     "at": [
+      908,
+      300
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ],
+      "sx": [
+       0.72,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.03
+      ]
+     }
+    },
+    "last-wing-r": {
+     "what": "The huge right wing, the other half. deg>0 opens it to the right, deg<0 closes it toward the head. sx<1 turns it to the back.",
+     "at": [
+      966,
+      300
+     ],
+     "range": {
+      "deg": [
+       -5,
+       9
+      ],
+      "sx": [
+       0.72,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.03
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The coat of feathers, and the closed wings while it sleeps. sx and sy breathe.",
+     "at": [
+      937,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "ids": [
+      "last-body",
+      "last-cloak-hold"
+     ],
+     "sleep": {
+      "sx": 1.02,
+      "sy": 0.99
+     }
+    },
+    "last-head": {
+     "what": "The head with ears, antlers, snout and the big star. deg<0 lowers the snout, deg>0 lifts it. dy>0 sinks into the coat.",
+     "at": [
+      934,
+      243
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dy": [
+       -4,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 50
+     }
+    },
+    "last-ear-l": {
+     "what": "Left ear. deg<0 lets it hang, deg>0 lifts it.",
+     "at": [
+      883,
+      168
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "last-ear-r": {
+     "what": "Right ear. deg>0 lets it hang, deg<0 lifts it.",
+     "at": [
+      994,
+      166
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-snout": {
+     "what": "The long snout. deg>0 swings the tip up to the left, deg<0 swings it down.",
+     "at": [
+      934,
+      168
+     ],
+     "range": {
+      "deg": [
+       -4,
+       7
+      ]
+     }
+    },
+    "last-star": {
+     "what": "The big star on the middle antler. dy<0 lets it rise from the antler, deg spins it, sx and sy make it flare up.",
+     "at": [
+      936,
+      46
+     ],
+     "range": {
+      "dy": [
+       -14,
+       4
+      ],
+      "deg": [
+       -45,
+       45
+      ],
+      "sx": [
+       0.7,
+       1.35
+      ],
+      "sy": [
+       0.7,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sx": 0.7,
+      "sy": 0.7
+     }
+    },
+    "last-plume-l": {
+     "what": "The long blue plume at the lower left. deg>0 lifts the tip, deg<0 lowers it.",
+     "at": [
+      922,
+      378
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "last-plume-r": {
+     "what": "The long blue plume at the lower right. deg<0 lifts the tip, deg>0 lowers it.",
+     "at": [
+      954,
+      378
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ]
+     }
+    },
+    "last-leg-l": {
+     "what": "Left foot, hanging under the coat. deg>0 swings it to the left.",
+     "at": [
+      902,
+      370
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ]
+     }
+    },
+    "last-leg-r": {
+     "what": "Right foot, hanging under the coat. deg<0 swings it to the right.",
+     "at": [
+      978,
+      366
+     ],
+     "range": {
+      "deg": [
+       -14,
+       7
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both glowing brows. dy<0 is surprised, dy>0 is strict.",
+     "at": [
+      934,
+      176
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils, shaped like stars. dx<0 looks left, dx>0 looks at the human.",
+     "at": [
+      934,
+      195
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "asleep": [
+    "wings-closed"
+   ],
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth wide open, laughing or calling",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "wings-closed": {
+     "what": "Only for sleeping: the open wings disappear, and it is wrapped in its closed wings, like in a coat.",
+     "show": [
+      "last-cloak"
+     ],
+     "hide": [
+      "last-wings-open"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "all hovers slowly up and down, wing-l and wing-r breathe a little, the plumes flow, and star glimmers.",
+    "working": "wing-l and wing-r beat slowly with sx, all rises with each beat, star spins and flares, and pupils read from left to right.",
+    "needs-you": "Both wings open wide, head bends down to the human, pupils look at them, and star flares twice.",
+    "startled": "all jerks up, wings snap to the back with sx, brows and ears go up, and star jumps off the antler. Then it freezes and settles.",
+    "celebrating": "It sinks a bit and closes the wings with sx, then rises with wide open wings, head up, mouth open, and star flares at the top.",
+    "sleeping": "It sits on the ground, wrapped in its closed wings, with its head on top. body breathes slowly."
+   },
+   "raise": {
+    "last-wing-l": {
+     "sy": 1.12
+    },
+    "last-wing-r": {
+     "sy": 1.12
+    }
+   }
+  }
+ }
+}

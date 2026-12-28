@@ -1,0 +1,1160 @@
+{
+ "about": "A Pomeranian that's a yarn pom-pom: a round, dense ball of cut wool with a small fox face. It's your biggest fan. It bounces on the spot, wags, and cheers for everything you do. It moves like a ball: squash, bounce, wobble.",
+ "forms": {
+  "baby": {
+   "about": "A tiny puppy that's a loose ball of yarn loops with a face in front and two pointed ears. It stands low on four stubs of legs. One end of the yarn trails out to the right like a tail.",
+   "box": [
+    -20,
+    150,
+    400,
+    320
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole puppy, fixed at the feet. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.86,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 sinks down over the paws, dy<0 rises. dx wiggles.",
+     "at": [
+      170,
+      410
+     ],
+     "range": {
+      "dy": [
+       -5,
+       14
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-ball-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "baby-ball": {
+     "what": "The ball of loops behind the face. Only for breathing.",
+     "at": [
+      170,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The face with the ears. deg<0 tilts it to the left, deg>0 to the right. dy>0 lowers it.",
+     "at": [
+      166,
+      392
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 5,
+      "deg": -7
+     }
+    },
+    "baby-tail": {
+     "what": "The loose end of the yarn. It wags very quickly.",
+     "at": [
+      236,
+      364
+     ],
+     "range": {
+      "deg": [
+       -24,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-leg-front-left": {
+     "what": "The front paw on the left. It taps from joy.",
+     "at": [
+      142,
+      398
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg-front-right": {
+     "what": "The front paw on the right. It taps from joy.",
+     "at": [
+      200,
+      398
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg-hind-left": {
+     "what": "The far hind paw on the left.",
+     "at": [
+      128,
+      398
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-leg-hind-right": {
+     "what": "The far hind paw on the right.",
+     "at": [
+      214,
+      398
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brow spots. dy<0 raises them: excited or curious.",
+     "at": [
+      166,
+      328
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      166,
+      354
+     ],
+     "range": {
+      "dx": [
+       -3.5,
+       3.5
+      ],
+      "dy": [
+       -3.0,
+       3.0
+      ]
+     },
+     "ids": [
+      "baby-pupil-left",
+      "baby-pupil-right"
+     ]
+    },
+    "baby-ear-left": {
+     "what": "The pointed ear on the left. It flicks. deg<0 lays it out to the left.",
+     "at": [
+      120,
+      306
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-ear-right": {
+     "what": "The pointed ear on the right. It flicks. deg>0 lays it out to the right.",
+     "at": [
+      212,
+      306
+     ],
+     "range": {
+      "deg": [
+       -10,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump in celebrating, never in stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the tongue in it, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "mouth-shut": {
+     "what": "the mouth is shut and calm. On the whole time in needs-you and sleeping. Never used in celebrating or talking",
+     "show": [
+      "baby-mouth-shut"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "raise": {
+    "baby-leg-front-left": {
+     "deg": 128,
+     "dx": -52,
+     "dy": -66,
+     "sx": 1.25,
+     "sy": 1.5
+    }
+   },
+   "ideas": {
+    "idle": "It looks up at you, the yarn end wags in quick bursts, and an ear flicks.",
+    "needs-you": "One front paw is up next to its head and waves.",
+    "celebrating": "It squashes flat like a ball and bounces up with laughing eyes (eyes-glad during the jump), ears out, tail flying, and lands with a wobble.",
+    "sleeping": "It has sunk down over its paws, a round heap of yarn. The ball swells and sinks, the yarn end twitches."
+   },
+   "fallen": {
+    "turn": 104,
+    "pose": {
+     "baby-all": {
+      "sx": 0.82
+     },
+     "baby-head": {
+      "deg": -14,
+      "dx": 4
+     },
+     "baby-tail": {
+      "deg": 60
+     },
+     "baby-ear-left": {
+      "deg": -26
+     },
+     "baby-ear-right": {
+      "deg": 14
+     },
+     "baby-leg-front-left": {
+      "deg": 34,
+      "dy": 4
+     },
+     "baby-leg-front-right": {
+      "deg": -6,
+      "dy": 4
+     },
+     "baby-leg-hind-left": {
+      "deg": 46
+     },
+     "baby-leg-hind-right": {
+      "deg": -14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A perfectly round, dense ball of cut yarn with a small fox face high up in front, two pointed ears on top, and a smaller pom for a tail on the right. It stands upright on two short hind legs, and holds both front paws together at its chest, like just before clapping. Very light and bouncy: it's your biggest fan, and can't stand still.",
+   "box": [
+    330,
+    -20,
+    410,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches, like a ball.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.86,
+       1.07
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the hind legs. dy>0 crouches, dy<0 stands on its toes. deg rocks it from side to side.",
+     "at": [
+      532,
+      410
+     ],
+     "range": {
+      "dy": [
+       -6,
+       18
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-ball-hold",
+      "grown-arm-left-hold",
+      "grown-arm-right-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 38
+     }
+    },
+    "grown-ball": {
+     "what": "The big yarn ball. Only for breathing.",
+     "at": [
+      535,
+      405
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.035
+      ],
+      "sy": [
+       0.975,
+       1.035
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The face with the ears. deg<0 tilts it to the left, deg>0 to the right. dy>0 lowers it.",
+     "at": [
+      520,
+      280
+     ],
+     "range": {
+      "deg": [
+       -11,
+       11
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -7,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": -8
+     }
+    },
+    "grown-arm-left": {
+     "what": "The front leg on the left, paw at the chest. deg>0 lifts the elbow side and moves the paw down to the left, deg<0 lifts the paw up to the face. Quick small beats with the other one look like clapping.",
+     "at": [
+      462,
+      302
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ],
+      "dx": [
+       -5,
+       3
+      ]
+     }
+    },
+    "grown-arm-right": {
+     "what": "The front leg on the right, paw at the chest. deg<0 moves the paw down to the right, deg>0 lifts the paw up to the face.",
+     "at": [
+      578,
+      302
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ],
+      "dx": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The smaller pom that is its tail. It wags quickly.",
+     "at": [
+      622,
+      262
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-thread": {
+     "what": "The one loose end of yarn on the ball. It dangles, always a bit late.",
+     "at": [
+      646,
+      320
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     }
+    },
+    "grown-leg-left": {
+     "what": "The hind leg on the left. It taps on the spot.",
+     "at": [
+      492,
+      392
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-leg-right": {
+     "what": "The hind leg on the right. It taps on the spot.",
+     "at": [
+      572,
+      392
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brow spots. dy<0 raises them: excited or curious.",
+     "at": [
+      520,
+      206
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      520,
+      232
+     ],
+     "range": {
+      "dx": [
+       -3.5,
+       3.5
+      ],
+      "dy": [
+       -3.0,
+       3.0
+      ]
+     },
+     "ids": [
+      "grown-pupil-left",
+      "grown-pupil-right"
+     ]
+    },
+    "grown-ear-left": {
+     "what": "The pointed ear on the left. It flicks. deg<0 lays it out to the left.",
+     "at": [
+      472,
+      192
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-ear-right": {
+     "what": "The pointed ear on the right. It flicks. deg>0 lays it out to the right.",
+     "at": [
+      568,
+      192
+     ],
+     "range": {
+      "deg": [
+       -10,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump in celebrating, never in stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the tongue in it, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "mouth-shut": {
+     "what": "the mouth is shut and calm. On the whole time in needs-you and sleeping. Never used in celebrating or talking",
+     "show": [
+      "grown-mouth-shut"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "raise": {
+    "grown-arm-left": {
+     "deg": -154,
+     "dx": -27,
+     "dy": -14,
+     "sx": 1.5,
+     "sy": 1.6
+    }
+   },
+   "ideas": {
+    "idle": "It rocks a little from foot to foot, the tail wags in bursts, and it looks up at you.",
+    "working": "It cheers for the agent: it dances on the spot, left foot, right foot, the ball rocks, both paws clap quickly, the tail wags the whole time.",
+    "needs-you": "One front paw is up high next to its ear and waves.",
+    "celebrating": "It squashes down like a ball, then bounces up as high as it can with both paws up and laughing eyes (eyes-glad during the jump), and lands with a wobble.",
+    "sleeping": "The ball has sunk to the ground over its feet. It swells and sinks deeply, one ear flicks, the tail pom twitches."
+   },
+   "fallen": {
+    "turn": -104,
+    "pose": {
+     "grown-all": {
+      "sx": 0.86
+     },
+     "grown-head": {
+      "deg": 16,
+      "dx": -4,
+      "dy": 4
+     },
+     "grown-tail": {
+      "deg": 62,
+      "dy": 14,
+      "dx": -8
+     },
+     "grown-ear-left": {
+      "deg": -12
+     },
+     "grown-ear-right": {
+      "deg": 36
+     },
+     "grown-arm-right": {
+      "deg": -80,
+      "dx": 14,
+      "sx": 1.2,
+      "sy": 1.2
+     },
+     "grown-arm-left": {
+      "deg": 36
+     },
+     "grown-thread": {
+      "deg": 70
+     },
+     "grown-leg-right": {
+      "deg": -34,
+      "dy": 5
+     },
+     "grown-leg-left": {
+      "deg": 6,
+      "dy": 5
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A big, heavy sled dog seen from three-quarter left. Its mane is one giant round pom-pom of yarn that is wider than the rest of the dog, the head with a fox face sits in front of it on the left. Thick cream legs, a woolly rump on the right, and a pom of a tail that lies over its back. Friendly and proud, it wags so hard that the whole rump goes along.",
+   "box": [
+    590,
+    -40,
+    610,
+    515
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole dog, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "at": [
+      940,
+      410
+     ],
+     "range": {
+      "dy": [
+       -5,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-mane-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 54
+     }
+    },
+    "last-body": {
+     "what": "The woolly rump on the right. dx wags it from side to side, together with the tail.",
+     "at": [
+      1040,
+      390
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.975,
+       1.04
+      ]
+     }
+    },
+    "last-mane": {
+     "what": "The giant pom of a mane. For breathing, and it wobbles after a jump.",
+     "at": [
+      872,
+      384
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.975,
+       1.035
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and muzzle. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      830,
+      200
+     ],
+     "range": {
+      "deg": [
+       -11,
+       12
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": -12,
+      "dx": -8
+     }
+    },
+    "last-tail": {
+     "what": "The big pom of a tail over the back. It wags quickly.",
+     "at": [
+      1092,
+      238
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-leg-front-near": {
+     "what": "The front leg on the left. It stamps from joy.",
+     "at": [
+      806,
+      350
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-paw-front-near": {
+     "what": "The paw of that leg. It bends a little when it stamps.",
+     "at": [
+      804,
+      404
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-arm-front": {
+     "what": "The front leg when it's lifted. It's hidden behind the mane and only comes out in needs-you and celebrating. Leave it alone in all other movements.",
+     "at": [
+      862,
+      322
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-hand-front": {
+     "what": "The paw of the lifted leg. It waves in needs-you, and nobody sees it otherwise.",
+     "at": [
+      861,
+      226
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-leg-front-far": {
+     "what": "The far front leg.",
+     "at": [
+      922,
+      350
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-leg-hind-near": {
+     "what": "The near hind leg on the right.",
+     "at": [
+      1092,
+      360
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-leg-hind-far": {
+     "what": "The far hind leg.",
+     "at": [
+      1012,
+      360
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brow spots. dy<0 raises them: excited or curious.",
+     "at": [
+      772,
+      134
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      772,
+      160
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3.5,
+       3.5
+      ]
+     },
+     "ids": [
+      "last-pupil-left",
+      "last-pupil-right"
+     ]
+    },
+    "last-ear-left": {
+     "what": "The pointed ear on the left. It flicks. deg<0 lays it out to the left.",
+     "at": [
+      734,
+      128
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-ear-right": {
+     "what": "The pointed ear on the right. It flicks. deg>0 lays it out to the right.",
+     "at": [
+      850,
+      128
+     ],
+     "range": {
+      "deg": [
+       -10,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump in celebrating, never in stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the tongue in it, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "mouth-shut": {
+     "what": "the mouth is shut and calm. On the whole time in needs-you and sleeping. Never used in celebrating or talking",
+     "show": [
+      "last-mouth-shut"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "raise": {
+    "last-leg-front-near": {
+     "dy": -132,
+     "dx": 46
+    },
+    "last-arm-front": {
+     "dx": -118,
+     "dy": -34,
+     "deg": -41
+    },
+    "last-hand-front": {
+     "deg": 14
+    }
+   },
+   "ideas": {
+    "idle": "It looks at you, the tail wags in slow, strong bursts, the mane swells with each breath.",
+    "working": "It cheers for the agent: it stamps with both front feet in turn, the tail and the rump wag the whole time, the head nods along to the beat.",
+    "needs-you": "The front paw is up high, next to its face, and waves.",
+    "celebrating": "It crouches with its whole weight, jumps with all four feet and laughing eyes (eyes-glad during the jump), and lands so heavily that the mane wobbles.",
+    "sleeping": "It lies on the ground like a huge heap of wool, chin on its paws. The mane swells and sinks deeply, an ear flicks, the tail twitches."
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "last-all": {
+      "sy": 0.86
+     },
+     "last-mane": {
+      "sy": 0.92
+     },
+     "last-head": {
+      "deg": -16,
+      "dy": 34,
+      "dx": -14
+     },
+     "last-tail": {
+      "deg": 34,
+      "dy": 26
+     },
+     "last-ear-left": {
+      "deg": -30
+     },
+     "last-ear-right": {
+      "deg": 10
+     },
+     "last-leg-front-near": {
+      "deg": 38
+     },
+     "last-leg-front-far": {
+      "deg": -20
+     },
+     "last-leg-hind-near": {
+      "deg": -42
+     },
+     "last-leg-hind-far": {
+      "deg": 22
+     }
+    }
+   }
+  }
+ }
+}

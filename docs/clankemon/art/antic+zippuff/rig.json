@@ -1,0 +1,974 @@
+{
+ "about": "Flambuoyant, a frigatebird that plays the bold pirate and is scared of water. The red throat that these birds really blow up is its own life jacket, with a zip. Its great gesture is always the same: it takes a deep breath, and the jacket gets fat.",
+ "forms": {
+  "baby": {
+   "about": "A round ball of white down with a small hooked bill, sitting on the floor in a red life jacket that is its own skin. One half of the jacket is full of air already, the other half is still flat. It plays the bold pirate and is worried about water.",
+   "box": [
+    -10,
+    90,
+    370,
+    390
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      166,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Head and wings. dy>0 ducks into the jacket, dy<0 stretches.",
+     "at": [
+      166,
+      430
+     ],
+     "range": {
+      "dy": [
+       -5,
+       6
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 7
+     },
+     "ids": [
+      "baby-head-hold",
+      "baby-wing-left-hold",
+      "baby-wing-right-hold"
+     ]
+    },
+    "baby-body-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     },
+     "at": [
+      166,
+      444
+     ]
+    },
+    "baby-body": {
+     "what": "The jacket. sx and sy above 1 blow it up: it takes a deep breath, holds it, and lets it out.",
+     "at": [
+      166,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.97,
+       1.07
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 leans right, deg<0 leans left.",
+     "at": [
+      166,
+      368
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 7
+     }
+    },
+    "baby-wing-left": {
+     "what": "The little wing of down on the left. deg>0 lifts it.",
+     "at": [
+      106,
+      398
+     ],
+     "range": {
+      "deg": [
+       -12,
+       34
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-wing-right": {
+     "what": "The little wing of down on the right. deg<0 lifts it.",
+     "at": [
+      210,
+      398
+     ],
+     "range": {
+      "deg": [
+       -36,
+       12
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-foot-left": {
+     "what": "The webbed foot on the left. deg taps it.",
+     "at": [
+      128,
+      424
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The webbed foot on the right. deg taps it.",
+     "at": [
+      206,
+      424
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left, dy>0 looks at the floor, to check that there's no water.",
+     "at": [
+      164,
+      308
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ]
+    },
+    "baby-lids": {
+     "what": "The upper lids. dy<0 opens the eyes wide with worry, dy>0 makes them narrow and bold.",
+     "at": [
+      164,
+      308
+     ],
+     "range": {
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "ids": [
+      "baby-lid-l",
+      "baby-lid-r"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      163,
+      276
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when it's stuck or needs you",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-right": {
+     "deg": -72,
+     "dx": 44,
+     "dy": -58,
+     "sx": 1.3
+    },
+    "baby-lids": {
+     "dy": -4
+    },
+    "baby-brows": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It takes a deep breath and blows its jacket up (body sx 1.05, sy 1.06), holds it proudly, and then the air slowly goes out again. Its eyes look down at the floor: is that water?",
+    "needs-you": "The right wing goes up high beside its head and stays there, waving a little. It looks straight at you with wide open eyes.",
+    "celebrating": "It hops twice, the jacket puffs up, and both little wings flap. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "The head has sunk into the jacket. The jacket goes slowly up and down.",
+    "stuck": "It has fallen over and lies there, held by its jacket. The feet kick a little, the wings twitch. Its eyes stay OPEN and dazed and it never blinks: eyes-closed, eyes-glad and mouth-open stay off all the time. The pupils wander slowly.",
+    "talking": "The bill opens and shuts, the head nods."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "baby-hip": {
+      "deg": -5
+     },
+     "baby-head": {
+      "deg": 22
+     },
+     "baby-wing-left": {
+      "deg": 40
+     },
+     "baby-wing-right": {
+      "deg": 14
+     },
+     "baby-lids": {
+      "dy": -3
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "An upright frigatebird, a big seabird with a long hooked bill and long pointed wings. Its throat is blown up into a fat red life jacket with a zip, as wide as the whole bird. Two short legs with webbed feet. Looks to the left. Light, bouncy, a show-off who is scared of water.",
+   "box": [
+    320,
+    -80,
+    560,
+    560
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back and shows its chest.",
+     "at": [
+      532,
+      410
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 17,
+      "deg": 0
+     },
+     "ids": [
+      "grown-far-wing-hold",
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "The jacket. sx and sy above 1 blow it up: it takes a deep breath, holds it, and lets it out.",
+     "at": [
+      545,
+      405
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with its long bill. deg>0 lifts the bill, deg<0 lowers it onto the jacket.",
+     "at": [
+      530,
+      190
+     ],
+     "range": {
+      "deg": [
+       -5,
+       16
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 7
+     }
+    },
+    "grown-crest": {
+     "what": "The two long feathers at the back of the head, like the ends of a headscarf. They swing after the head.",
+     "at": [
+      562,
+      126
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-wing": {
+     "what": "The folded wing on the right. deg<0 lifts it to the right, away from the body.",
+     "at": [
+      590,
+      218
+     ],
+     "range": {
+      "deg": [
+       -26,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -19,
+      "dy": -3
+     }
+    },
+    "grown-far-wing": {
+     "what": "The other wing, hidden behind the body. It only comes out when it goes up.",
+     "at": [
+      588,
+      222
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sy": 0.85
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail at the back. deg<0 lifts it.",
+     "at": [
+      582,
+      384
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -64,
+      "dy": -16
+     }
+    },
+    "grown-foot-left": {
+     "what": "The leg and foot on the left. deg taps it a little.",
+     "at": [
+      500,
+      390
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foot-right": {
+     "what": "The leg and foot on the right. deg taps it a little.",
+     "at": [
+      558,
+      390
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left, dy>0 looks at the floor, to check that there's no water.",
+     "at": [
+      494,
+      144
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ]
+    },
+    "grown-lids": {
+     "what": "The upper lids. dy<0 opens the eyes wide with worry, dy>0 makes them narrow and bold.",
+     "at": [
+      494,
+      144
+     ],
+     "range": {
+      "dy": [
+       -7,
+       8
+      ]
+     },
+     "ids": [
+      "grown-lid-l",
+      "grown-lid-r"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      494,
+      112
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when it's stuck or needs you",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-far-wing": {
+     "deg": -158,
+     "dx": 16,
+     "dy": 4,
+     "sy": 1.35
+    },
+    "grown-lids": {
+     "dy": -6
+    },
+    "grown-brows": {
+     "dy": -2
+    },
+    "grown-crest": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It leans back and blows its jacket up as far as it goes (hip deg 5, body sx 1.05), and holds it with narrow, bold eyes. Then it looks down at the floor for a moment, lids wide open: is that water? No. The air goes out.",
+    "working": "It works in an even beat: the bill pecks at the zip, down and up, the wing beats time, and the jacket goes a little fuller with each beat, then lets the air out.",
+    "needs-you": "The other wing comes out and goes up high beside its head, and stays there, waving a little. Lids dy -6, and it looks at you.",
+    "celebrating": "It jumps with the jacket full of air, the wing flaps (deg -26), the bill goes up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "It has sat down over its feet, and the bill lies on its jacket like on a pillow. The jacket goes slowly up and down.",
+    "stuck": "It lies on its back on its own jacket and floats there like a buoy. The feet twitch, the wing trembles. Its eyes stay OPEN and dazed and it never blinks: eyes-closed, eyes-glad and mouth-open stay off all the time. The pupils wander slowly.",
+    "talking": "The bill opens and shuts, the head nods, and the chest puffs up for the important words."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "grown-hip": {
+      "deg": 6
+     },
+     "grown-body": {
+      "sx": 0.94
+     },
+     "grown-wing": {
+      "deg": 30,
+      "dx": -6
+     },
+     "grown-tail": {
+      "deg": 6
+     },
+     "grown-head": {
+      "deg": -5
+     },
+     "grown-lids": {
+      "dy": -5
+     },
+     "grown-crest": {
+      "deg": -45
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge old frigatebird, as wide as a lifeboat, with a big hooked bill and a white beard. Its life jacket has grown all around its body. Frigatebirds can hardly walk, so it stands on its two folded wings like a gorilla on its fists, and its small feet hardly carry anything. Heavy and slow.",
+   "box": [
+    466,
+    -120,
+    900,
+    600
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body and head between the two wings. dy>0 sinks, deg leans to the side.",
+     "at": [
+      940,
+      400
+     ],
+     "range": {
+      "dy": [
+       -5,
+       16
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-wing-left-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0032
+      }
+     },
+     "at": [
+      744,
+      445
+     ]
+    },
+    "last-wing-right-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0032
+      }
+     },
+     "at": [
+      1124,
+      445
+     ]
+    },
+    "last-body": {
+     "what": "The jacket. sx and sy above 1 blow it up: it takes a deep breath, holds it, and lets it out.",
+     "at": [
+      940,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with its heavy bill. deg<0 lifts the bill to the left, deg>0 pulls it in.",
+     "at": [
+      900,
+      220
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": 3
+     }
+    },
+    "last-crest": {
+     "what": "The two long feathers at the back of the head, like the ends of a headscarf. They swing after the head.",
+     "at": [
+      958,
+      128
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-wing-left": {
+     "what": "The wing on the left that it stands on. deg>0 lifts it to the outside.",
+     "at": [
+      776,
+      176
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-wing-right": {
+     "what": "The wing on the right that it stands on. deg<0 lifts it to the outside.",
+     "at": [
+      1090,
+      176
+     ],
+     "range": {
+      "deg": [
+       -8,
+       2
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-foot-left": {
+     "what": "The small foot on the left. deg taps it.",
+     "at": [
+      904,
+      396
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-foot-right": {
+     "what": "The small foot on the right. deg taps it.",
+     "at": [
+      984,
+      396
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left, dy>0 looks at the floor, to check that there's no water.",
+     "at": [
+      873,
+      156
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ]
+    },
+    "last-lids": {
+     "what": "The upper lids. dy<0 opens the eyes wide with worry, dy>0 makes them narrow and bold.",
+     "at": [
+      873,
+      156
+     ],
+     "range": {
+      "dy": [
+       -7,
+       8
+      ]
+     },
+     "ids": [
+      "last-lid-l",
+      "last-lid-r"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      875,
+      126
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when it's stuck or needs you",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-left": {
+     "deg": 146,
+     "dx": -6,
+     "dy": 24
+    },
+    "last-lids": {
+     "dy": -6
+    },
+    "last-brows": {
+     "dy": -1
+    }
+   },
+   "ideas": {
+    "idle": "It breathes in, slowly and deeply, until the jacket creaks (body sx 1.04), and holds it. One look down at the floor with wide eyes, then calm again. The feathers at the back of its head swing after.",
+    "working": "It works like a captain at the pumps: the body sinks and rises between its wings in a slow, even beat, the bill nods along, and with each beat the jacket gets a little fuller.",
+    "needs-you": "The left wing goes up high beside its head and stays there, waving a little. Lids dy -6, and it looks at you.",
+    "celebrating": "It pushes itself off the floor with both wings and jumps, heavy, with the jacket full of air. The wings go out a bit (left deg 8, right deg -8). eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "It has sunk down between its wings, the bill on its jacket. A slow, deep breath.",
+    "stuck": "It lies on its back, on its own jacket, with its wings flung out. The small feet twitch in the air. Its eyes stay OPEN and dazed and it never blinks: eyes-closed, eyes-glad and mouth-open stay off all the time. The pupils wander slowly.",
+    "talking": "The bill opens and shuts, slowly, and the head nods."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-body": {
+      "sy": 0.92
+     },
+     "last-hip": {
+      "dy": -6
+     },
+     "last-wing-left": {
+      "deg": 76,
+      "sy": 0.8,
+      "dy": 30
+     },
+     "last-wing-right": {
+      "deg": -76,
+      "sy": 0.8,
+      "dy": 30
+     },
+     "last-head": {
+      "deg": 6,
+      "dy": 58
+     },
+     "last-lids": {
+      "dy": -4
+     },
+     "last-crest": {
+      "deg": -20
+     }
+    }
+   }
+  }
+ }
+}

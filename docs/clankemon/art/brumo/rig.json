@@ -1,0 +1,1479 @@
+{
+ "about": "A gorilla with the long neck and thin legs of a flamingo, half blue and half pink, with a storm of frozen fog in its fluffy chest. About 50 cm, strong and heavy in the arms, light and springy in the legs: it moves with weight, and its neck sways.",
+ "forms": {
+  "baby": {
+   "about": "A round baby sitting on the ground, facing left, laughing, one thin leg kicked up to the right. Its two fists rest on the ground.",
+   "box": [
+    60,
+    205,
+    250,
+    265
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, chest, arms, head and tail, above the leg on the ground. dy>0 slumps down, deg<0 leans left.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-arm-far-hold",
+      "baby-chest-hold",
+      "baby-arm-near-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      185,
+      425
+     ],
+     "range": {
+      "dy": [
+       -2,
+       6
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-body": {
+     "what": "The belly and fluffy chest, for breathing.",
+     "ids": [
+      "baby-body",
+      "baby-chest"
+     ],
+     "at": [
+      170,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "baby-light": {
+     "what": "The small cold light in its chest fluff. sx and sy make it glow bigger or smaller.",
+     "at": [
+      157,
+      404
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.35
+      ],
+      "sy": [
+       0.8,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sx": 0.7,
+      "sy": 0.7
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg tilts it, dy>0 lets it sink into the fluff.",
+     "at": [
+      166,
+      375
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -4,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 22,
+      "deg": -17
+     }
+    },
+    "baby-crest": {
+     "what": "The little feathers on top of the head. sy>1 raises them, sy<1 flattens them.",
+     "at": [
+      166,
+      298
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "sy": [
+       0.7,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.75,
+      "deg": 10
+     }
+    },
+    "baby-brows": {
+     "what": "Both little brows. dy<0 raises them.",
+     "at": [
+      158,
+      310
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ]
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      150,
+      335
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The pink arm in front, with its fist on the ground. deg<0 swings it out to the right and lifts it, deg>0 pulls it in.",
+     "at": [
+      208,
+      385
+     ],
+     "range": {
+      "deg": [
+       -30,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-arm-far": {
+     "what": "The blue arm on the left, with its fist. deg>0 swings it out to the left and lifts it.",
+     "at": [
+      130,
+      382
+     ],
+     "range": {
+      "deg": [
+       -10,
+       42
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-leg-up": {
+     "what": "The flamingo leg it kicks up on the right, from the hip. deg<0 kicks higher, deg>0 lowers it to the ground.",
+     "at": [
+      236,
+      386
+     ],
+     "range": {
+      "deg": [
+       -20,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": 48
+     }
+    },
+    "baby-shin-up": {
+     "what": "The lower half of the kicking leg with its foot, from the knee. It wiggles.",
+     "at": [
+      259,
+      394
+     ],
+     "range": {
+      "deg": [
+       -30,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "baby-tail": {
+     "what": "The pink tail tuft behind. deg wags it.",
+     "at": [
+      218,
+      362
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-fog-ground": {
+     "ids": [
+      "baby-fog-ground"
+     ],
+     "follows": {
+      "joint": "baby-all",
+      "dy": -1
+     },
+     "at": [
+      170,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big squawking laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "beak-closed": {
+     "what": "the beak shut",
+     "show": [
+      "baby-beak-closed"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "asleep": [
+    "beak-closed"
+   ],
+   "ideas": {
+    "idle": "It breathes (body), tilts its head (head), wiggles the raised foot (shin-up) and the light in its chest pulses (light).",
+    "needs-you": "It lifts the pink arm and waves (arm-near), tilts its head (head), looks up (look) and squawks (mouth-open).",
+    "celebrating": "It squashes and hops (all), both arms up (arm-near, arm-far), feet kicking (leg-up, shin-up), mouth open, the light flaring (light).",
+    "sleeping": "The head sinks onto its chest (head), the kicking leg lies down (leg-up), the beak is shut and the light is dim."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 105,
+     "dx": -25,
+     "sx": 0.9,
+     "sy": 0.9
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on its two gorilla knuckles in front and two thin flamingo legs behind, facing left and smirking, a storm window open in its chest fluff, two fog clouds floating behind.",
+   "box": [
+    290,
+    30,
+    480,
+    450
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      528,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, chest, arms, neck, head, tail. dy>0 crouches down on its bent flamingo knees, deg leans.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-haunch-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold",
+      "grown-neck-hold",
+      "grown-chest-hold",
+      "grown-frost-hold",
+      "grown-head-hip"
+     ],
+     "at": [
+      645,
+      370
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 48
+     }
+    },
+    "grown-thigh-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -1.15
+      }
+     },
+     "at": [
+      676,
+      366
+     ]
+    },
+    "grown-shin-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.487
+      }
+     },
+     "at": [
+      684,
+      438
+     ]
+    },
+    "grown-thigh-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.817
+      }
+     },
+     "at": [
+      622,
+      345
+     ]
+    },
+    "grown-shin-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.963
+      }
+     },
+     "at": [
+      630,
+      436
+     ]
+    },
+    "grown-body": {
+     "what": "The chest fluff and body, for breathing.",
+     "ids": [
+      "grown-body",
+      "grown-chest"
+     ],
+     "at": [
+      540,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.02
+     }
+    },
+    "grown-tufts": {
+     "what": "The white tufts around the storm, like a shutter. deg turns them, sx and sy>1 open the fluff, <1 close it over the storm.",
+     "at": [
+      514,
+      302
+     ],
+     "range": {
+      "deg": [
+       -25,
+       25
+      ],
+      "sx": [
+       0.85,
+       1.15
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sx": 0.85,
+      "sy": 0.85,
+      "deg": 20
+     }
+    },
+    "grown-core": {
+     "what": "The window into the storm in its chest. sx and sy pulse.",
+     "at": [
+      514,
+      302
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.2
+      ],
+      "sy": [
+       0.8,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sx": 0.72,
+      "sy": 0.6
+     }
+    },
+    "grown-swirl": {
+     "what": "The swirl of frozen fog inside the window. deg spins it.",
+     "at": [
+      514,
+      302
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ]
+     }
+    },
+    "grown-frost": {
+     "what": "Nothing visible any more. Leave it out.",
+     "at": [
+      514,
+      302
+     ],
+     "range": {
+      "sx": [
+       0.85,
+       1.12
+      ],
+      "sy": [
+       0.85,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 0.86,
+      "sy": 0.86
+     }
+    },
+    "grown-neck": {
+     "what": "The long flamingo neck, from its base in the fluff. deg>0 swings it right, sy<1 pulls it in, sy>1 stretches it. The head goes with it.",
+     "at": [
+      538,
+      285
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.88,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.5,
+      "deg": -6
+     }
+    },
+    "grown-head-hold": {
+     "follows": {
+      "joint": "grown-neck",
+      "dy": {
+       "sy": -148
+      },
+      "dx": {
+       "deg": 2.5
+      }
+     },
+     "at": [
+      520,
+      140
+     ]
+    },
+    "grown-head": {
+     "what": "The head with beak and crest. deg<0 lowers the beak, deg>0 lifts it.",
+     "at": [
+      540,
+      150
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ],
+      "dy": [
+       -4,
+       10
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -27,
+      "dy": 24
+     }
+    },
+    "grown-crest": {
+     "what": "The three crest feathers. sy>1 raises them, sy<1 flattens them, deg turns them.",
+     "at": [
+      530,
+      110
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ],
+      "sy": [
+       0.7,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.75,
+      "deg": 14
+     }
+    },
+    "grown-brows": {
+     "what": "The heavy brow. dy<0 raises it.",
+     "at": [
+      505,
+      115
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -2
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      505,
+      135
+     ],
+     "range": {
+      "dx": [
+       -2,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The big pink gorilla arm in front, from the shoulder, fist on the ground. deg>0 swings it forward (left) and up, deg<0 out to the right.",
+     "at": [
+      605,
+      270
+     ],
+     "range": {
+      "deg": [
+       -28,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The pink forearm with the fist, from the elbow. deg>0 bends it to the left.",
+     "at": [
+      602,
+      335
+     ],
+     "range": {
+      "deg": [
+       -18,
+       50
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The pink fist, from the wrist.",
+     "at": [
+      585,
+      405
+     ],
+     "range": {
+      "deg": [
+       -25,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": -38
+     }
+    },
+    "grown-arm-far": {
+     "what": "The blue gorilla arm behind, from the shoulder. deg>0 swings it forward (left) and up.",
+     "at": [
+      458,
+      268
+     ],
+     "range": {
+      "deg": [
+       -15,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The blue forearm with the fist, from the elbow. deg>0 bends it up to the left.",
+     "at": [
+      432,
+      328
+     ],
+     "range": {
+      "deg": [
+       -18,
+       50
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The blue fist, from the wrist.",
+     "at": [
+      424,
+      402
+     ],
+     "range": {
+      "deg": [
+       -25,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": -36
+     }
+    },
+    "grown-tail": {
+     "what": "The pink tail tuft behind. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      670,
+      320
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-fog-left": {
+     "what": "The fog cloud that floats behind it on the left. dx, dy drift, sx and sy swell.",
+     "at": [
+      420,
+      240
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -14,
+       12
+      ],
+      "sx": [
+       0.85,
+       1.15
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "dy": 120,
+      "dx": 10,
+      "sx": 0.8,
+      "sy": 0.7
+     }
+    },
+    "grown-fog-right": {
+     "what": "The fog cloud that floats behind it on the right. dx, dy drift, sx and sy swell.",
+     "at": [
+      660,
+      220
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -14,
+       12
+      ],
+      "sx": [
+       0.85,
+       1.15
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "dy": 150,
+      "dx": -6,
+      "sx": 0.8,
+      "sy": 0.7
+     }
+    },
+    "grown-fog-ground": {
+     "ids": [
+      "grown-fog-ground"
+     ],
+     "follows": {
+      "joint": "grown-all",
+      "dy": -1
+     },
+     "at": [
+      540,
+      446
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak open: it hoots or laughs",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (body), the storm turns slowly (swirl), the clouds drift (fog-left, fog-right) and the tail flicks (tail).",
+    "working": "It kneads its fog: the blue fist lifts and circles (arm-far, forearm-far) while the storm spins (swirl), the tufts open and close (tufts) and it watches its fist (head, look).",
+    "needs-you": "It drums the pink fist on the ground (arm-near, forearm-near), stretches its neck toward you (neck), tilts its head, raises its brows and hoots.",
+    "startled": "It jerks up and back (hip, neck), crest up, tufts slam shut (tufts), the clouds behind it puff up (fog-left, fog-right).",
+    "celebrating": "It crouches, jumps (all) and pounds its chest with both fists (arm-near, forearm-near, arm-far, forearm-far), beak open, storm flaring (core, tufts).",
+    "sleeping": "It sinks down on folded legs (hip), arms stretched forward on the ground, the neck pulls in so the head rests on the chest fluff (neck, head), the clouds settle."
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -150
+    }
+   }
+  },
+  "last": {
+   "about": "It towers facing left: its chest is one big storm cloud around the open vortex, and the cloud reaches up along both wings. A second cloud bank lies on the ground under its feet. One flamingo leg stands, one is raised, one fist is on the ground and the blue hand is held out.",
+   "box": [
+    630,
+    -60,
+    610,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches down, deg leans.",
+     "ids": [
+      "last-wing-blue-hold",
+      "last-wing-pink-hold",
+      "last-leg-up-hold",
+      "last-body-hold",
+      "last-arm-pink-hold",
+      "last-arm-blue-hold",
+      "last-door-blue-hold",
+      "last-door-pink-hold",
+      "last-neck-hold",
+      "last-chest-hold",
+      "last-blast-hold",
+      "last-head-hip"
+     ],
+     "at": [
+      950,
+      370
+     ],
+     "range": {
+      "dy": [
+       -5,
+       10
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.743
+      }
+     },
+     "at": [
+      932,
+      342
+     ]
+    },
+    "last-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.841
+      }
+     },
+     "at": [
+      934,
+      438
+     ]
+    },
+    "last-body": {
+     "what": "The chest and body, for breathing.",
+     "ids": [
+      "last-body",
+      "last-chest"
+     ],
+     "at": [
+      945,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.02
+     }
+    },
+    "last-tufts": {
+     "what": "The blue light that the vortex throws on the cloud around it. sx and sy make it glow wider or narrower. deg does nothing visible.",
+     "at": [
+      944,
+      246
+     ],
+     "range": {
+      "deg": [
+       -30,
+       30
+      ],
+      "sx": [
+       0.85,
+       1.15
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sx": 0.62,
+      "sy": 0.62,
+      "deg": 22
+     }
+    },
+    "last-core": {
+     "what": "The open window into the storm in its chest. sx and sy pulse.",
+     "at": [
+      944,
+      246
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.18
+      ],
+      "sy": [
+       0.8,
+       1.18
+      ]
+     },
+     "sleep": {
+      "sx": 0.6,
+      "sy": 0.5
+     }
+    },
+    "last-swirl": {
+     "what": "The swirl of frozen fog. deg spins it.",
+     "at": [
+      944,
+      246
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ]
+     }
+    },
+    "last-blast": {
+     "what": "The cloud bank that rolls out of the lower edge of the vortex, across the chest. sx and sy swell it, deg sways it.",
+     "at": [
+      944,
+      246
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.82,
+       1.07
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 0.94,
+      "sy": 0.94
+     }
+    },
+    "last-wing-blue": {
+     "what": "The left blue wing, with a bank of cloud along it, from the shoulder. deg>0 raises it, the other way lowers it.",
+     "ids": [
+      "last-wing-blue-arm",
+      "last-door-blue"
+     ],
+     "at": [
+      908,
+      236
+     ],
+     "range": {
+      "deg": [
+       -28,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "last-feathers-blue": {
+     "what": "The long blades at the end of the left blue wing. deg fans them, sx and sy<1 pull them in.",
+     "at": [
+      838,
+      160
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.85,
+       1.08
+      ],
+      "sy": [
+       0.85,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "last-wing-pink": {
+     "what": "The right pink wing, with a bank of cloud along it, from the shoulder. deg<0 raises it, the other way lowers it.",
+     "ids": [
+      "last-wing-pink-arm",
+      "last-door-pink"
+     ],
+     "at": [
+      980,
+      240
+     ],
+     "range": {
+      "deg": [
+       -14,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "last-feathers-pink": {
+     "what": "The long blades at the end of the right pink wing. deg fans them, sx and sy<1 pull them in.",
+     "at": [
+      1056,
+      164
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.85,
+       1.08
+      ],
+      "sy": [
+       0.85,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "last-neck": {
+     "what": "The long neck. deg>0 swings it right, sy<1 pulls it in. The head goes with it.",
+     "at": [
+      945,
+      225
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.88,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.5,
+      "deg": -6
+     }
+    },
+    "last-head-hold": {
+     "follows": {
+      "joint": "last-neck",
+      "dy": {
+       "sy": -158
+      },
+      "dx": {
+       "deg": 2.7
+      }
+     },
+     "at": [
+      945,
+      70
+     ]
+    },
+    "last-head": {
+     "what": "The head with beak and crest. deg<0 lowers the beak, deg>0 lifts it.",
+     "at": [
+      955,
+      90
+     ],
+     "range": {
+      "deg": [
+       -18,
+       16
+      ],
+      "dy": [
+       -4,
+       10
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -27,
+      "dy": 22
+     }
+    },
+    "last-crest": {
+     "what": "The five big crest feathers. sy>1 raises them, sy<1 flattens them.",
+     "at": [
+      945,
+      50
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "sy": [
+       0.7,
+       1.14
+      ]
+     },
+     "sleep": {
+      "sy": 0.7,
+      "deg": 14
+     }
+    },
+    "last-brows": {
+     "what": "The fierce brow. dy<0 raises it.",
+     "at": [
+      925,
+      45
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -3
+     }
+    },
+    "last-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      925,
+      60
+     ],
+     "range": {
+      "dx": [
+       -2,
+       2
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-arm-pink": {
+     "what": "The huge pink arm on the right, fist on the ground. deg<0 swings it out and up, deg>0 pulls it in under the chest.",
+     "at": [
+      1035,
+      240
+     ],
+     "range": {
+      "deg": [
+       -35,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -25
+     }
+    },
+    "last-forearm-pink": {
+     "what": "The pink forearm with the fist, from the elbow. deg<0 lifts it outward.",
+     "at": [
+      1092,
+      322
+     ],
+     "range": {
+      "deg": [
+       -35,
+       18
+      ]
+     }
+    },
+    "last-hand-pink": {
+     "what": "The pink fist, from the wrist.",
+     "at": [
+      1100,
+      405
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 25
+     }
+    },
+    "last-arm-blue": {
+     "what": "The blue arm on the left, holding its open hand out at you. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      868,
+      232
+     ],
+     "range": {
+      "deg": [
+       -10,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "last-forearm-blue": {
+     "what": "The blue forearm and open hand, from the elbow. deg>0 raises the hand, deg<0 lowers it.",
+     "ids": [
+      "last-forearm-blue",
+      "last-hand-blue"
+     ],
+     "at": [
+      814,
+      306
+     ],
+     "range": {
+      "deg": [
+       -20,
+       35
+      ]
+     }
+    },
+    "last-leg-up": {
+     "what": "The raised flamingo leg, from the hip. deg turns it.",
+     "at": [
+      968,
+      340
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-shin-up": {
+     "what": "The lower half of the raised leg, from the knee.",
+     "at": [
+      1024,
+      374
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-foot-up": {
+     "what": "The raised foot. deg<0 flattens it toward the ground.",
+     "at": [
+      968,
+      400
+     ],
+     "range": {
+      "deg": [
+       -40,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "last-fog-ground": {
+     "ids": [
+      "last-fog-ground",
+      "last-fog"
+     ],
+     "follows": {
+      "joint": "last-all",
+      "dy": -1
+     },
+     "at": [
+      945,
+      446
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a fierce screech",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "beak-closed": {
+     "what": "the beak shut",
+     "show": [
+      "last-beak-closed"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "asleep": [
+    "beak-closed"
+   ],
+   "ideas": {
+    "idle": "It breathes (body), the blades sway (feathers-blue, feathers-pink), the storm turns (swirl) and the cloud on its chest swells (blast).",
+    "working": "It steers the storm: the cloud on its chest sways (blast), the swirl spins fast (swirl), its light pulses (tufts), the blue hand conducts (arm-blue, forearm-blue) and it watches.",
+    "needs-you": "It screeches, raises both wings twice (wing-blue, wing-pink) and beckons with the blue hand (arm-blue, forearm-blue), head tilted toward you.",
+    "startled": "It jerks back (hip, neck), wings fly up, crest up, the cloud shrinks together (blast).",
+    "celebrating": "It crouches, heaves up (all), throws both wings high with blades fanned, pumps the pink fist (arm-pink), screeches, the storm flaring (core, blast).",
+    "sleeping": "It sinks down (hip), folds both wings to the sides (wing-blue, wing-pink), the storm calms down and its light fades (core, tufts), the head rests on the chest (neck, head)."
+   },
+   "raise": {
+    "last-arm-blue": {
+     "deg": 110
+    },
+    "last-forearm-blue": {
+     "deg": 30
+    }
+   }
+  }
+ }
+}

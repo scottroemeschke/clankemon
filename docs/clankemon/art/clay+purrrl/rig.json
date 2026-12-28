@@ -1,0 +1,951 @@
+{
+ "about": "A cat whose giant ears are seashells of fine china. It's nosy: it hears everything and acts as if it weren't listening. Its movements are smooth and small, then an ear snaps around. The shells are hard and heavy, so they swing late and rattle a little.",
+ "forms": {
+  "baby": {
+   "about": "A kitten that lies like a loaf, mostly head. One thin shell ear stands up on the right, the other one lies on the floor at the left. Looks at the viewer.",
+   "box": [
+    -40,
+    130,
+    400,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole kitten, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the small body behind the head.",
+     "at": [
+      180,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.97
+     }
+    },
+    "baby-head": {
+     "what": "The big head with both ears. deg tilts it, dy>0 lowers it.",
+     "at": [
+      160,
+      408
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dy": [
+       -12,
+       5
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 9,
+      "deg": -4
+     }
+    },
+    "baby-ear-near": {
+     "what": "The standing shell ear at the right. deg>0 lets it fall to the right, deg<0 turns it up.",
+     "at": [
+      196,
+      312
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "baby-ear-far": {
+     "what": "The shell ear that lies on the floor at the left. deg>0 lifts it off the floor.",
+     "at": [
+      108,
+      322
+     ],
+     "range": {
+      "deg": [
+       0,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-pearl": {
+     "what": "The tiny pearl in its ear. It glows: sx and sy together.",
+     "at": [
+      223,
+      274
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.15
+      ],
+      "sy": [
+       0.92,
+       1.15
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      150,
+      356
+     ],
+     "range": {
+      "dx": [
+       -6,
+       8
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ]
+    },
+    "baby-tail": {
+     "what": "The short bushy tail. deg>0 lets it fall to the right.",
+     "at": [
+      236,
+      432
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front paw. It's what it holds up when it needs you.",
+     "at": [
+      120,
+      402
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ],
+      "dx": [
+       -6,
+       2
+      ]
+     }
+    },
+    "baby-paw-far": {
+     "what": "The left paw itself. It waves when it's up.",
+     "at": [
+      119,
+      424
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front paw. It kneads.",
+     "at": [
+      186,
+      404
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-look",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 132,
+     "dx": -30,
+     "dy": -34,
+     "sy": 1.5
+    },
+    "baby-paw-far": {
+     "deg": 22
+    },
+    "baby-ear-far": {
+     "deg": 116
+    },
+    "baby-head": {
+     "deg": 8,
+     "dx": 10,
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It looks away as if it weren't listening, and then one shell ear turns toward the human by itself. The pearl gets a bit bigger and smaller. A tail tip sways.",
+    "needs-you": "All ears: both shells are up, one paw is high next to its head and waves a little. It looks at the human, friendly, mouth closed.",
+    "celebrating": "It crouches, then jumps with everything: the shell ears fly up and rattle, tail up, eyes-glad and mouth-open on from the jump until it has landed. It lands, and the shells swing after it.",
+    "sleeping": "The shells have sunk down like lids, the eyes are closed. It breathes slowly, the pearl swells a tiny bit with each breath, and a shell twitches at a sound."
+   },
+   "fallen": {
+    "turn": 172,
+    "pose": {
+     "baby-arm-far": {
+      "deg": 46,
+      "dx": -4
+     },
+     "baby-arm-near": {
+      "deg": -34
+     },
+     "baby-ear-far": {
+      "deg": 48
+     },
+     "baby-ear-near": {
+      "deg": 74
+     },
+     "baby-head": {
+      "deg": -6
+     },
+     "baby-tail": {
+      "deg": 26
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A slim cat that sits very properly with its front legs together, body to the left. Its shell ears are nearly as big as its body. The right one is open toward the human, with a pearl in it. It looks to the left, as if it weren't listening.",
+   "box": [
+    290,
+    -50,
+    470,
+    520
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole cat, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      545,
+      445
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body and head together. deg<0 leans to the left, deg>0 to the right. dy>0 crouches a little.",
+     "at": [
+      570,
+      440
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       0,
+       8
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "Breathing: the body behind the legs.",
+     "at": [
+      545,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 0.66
+     }
+    },
+    "grown-head": {
+     "what": "The head with both shell ears. deg tilts it toward a sound, dy>0 lowers it.",
+     "at": [
+      505,
+      285
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 118,
+      "dx": -6,
+      "deg": -5
+     }
+    },
+    "grown-ear-near": {
+     "what": "The big shell ear at the right, open to the human. deg>0 lets it fall to the right, deg<0 turns it up.",
+     "at": [
+      538,
+      204
+     ],
+     "range": {
+      "deg": [
+       -22,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 46
+     }
+    },
+    "grown-ear-far": {
+     "what": "The shell ear at the left, turned away. deg<0 lets it fall to the left, deg>0 turns it up.",
+     "at": [
+      460,
+      204
+     ],
+     "range": {
+      "deg": [
+       -26,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -44
+     }
+    },
+    "grown-pearl": {
+     "what": "The pearl in its ear. It glows: sx and sy together.",
+     "at": [
+      583,
+      148
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.14
+      ],
+      "sy": [
+       0.92,
+       1.14
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. Normal: they look away to the left. dx 8 looks at the human, dx 14 to the right.",
+     "at": [
+      488,
+      235
+     ],
+     "range": {
+      "dx": [
+       -3,
+       14
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ]
+    },
+    "grown-tail": {
+     "what": "The bushy tail, bent like a question mark. deg>0 lets it fall to the right, deg<0 brings it to the body.",
+     "at": [
+      612,
+      430
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left front leg, from the shoulder. deg>0 lifts it forward (left). It's what it holds up when it needs you.",
+     "at": [
+      466,
+      352
+     ],
+     "range": {
+      "deg": [
+       -2,
+       24
+      ]
+     }
+    },
+    "grown-paw-far": {
+     "what": "The left paw. It waves when it's up.",
+     "at": [
+      464,
+      420
+     ],
+     "range": {
+      "deg": [
+       -6,
+       22
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right front leg, from the shoulder. deg>0 swings it forward (left).",
+     "at": [
+      518,
+      354
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "grown-paw-near": {
+     "what": "The right paw. It taps.",
+     "at": [
+      514,
+      420
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-look",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "lying": {
+     "what": "front legs folded, only while it sleeps",
+     "show": [
+      "grown-arms-folded"
+     ],
+     "hide": [
+      "grown-arm-far-in",
+      "grown-arm-near-in"
+     ]
+    }
+   },
+   "asleep": [
+    "lying"
+   ],
+   "raise": {
+    "grown-arm-far": {
+     "deg": 146,
+     "dx": -34,
+     "dy": -52,
+     "sy": 1.12
+    },
+    "grown-paw-far": {
+     "deg": 14
+    },
+    "grown-head": {
+     "deg": 6
+    },
+    "grown-pupils": {
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It looks away as if it weren't listening, and then one shell ear turns toward the human by itself. The pearl gets a bit bigger and smaller. A tail tip sways.",
+    "needs-you": "All ears: both shells are up, one paw is high next to its head and waves a little. It looks at the human, friendly, mouth closed.",
+    "celebrating": "It crouches, then jumps with everything: the shell ears fly up and rattle, tail up, eyes-glad and mouth-open on from the jump until it has landed. It lands, and the shells swing after it.",
+    "sleeping": "The shells have sunk down like lids, the eyes are closed. It breathes slowly, the pearl swells a tiny bit with each breath, and a shell twitches at a sound.",
+    "working": "It eavesdrops on the agent. The head tilts toward the sound and the big ear leans after it, holds still, and the pearl grows. Then the other ear turns, the left leg taps twice, and the eyes go from side to side."
+   },
+   "fallen": {
+    "turn": 97,
+    "pose": {
+     "grown-arm-far": {
+      "deg": 38
+     },
+     "grown-arm-near": {
+      "deg": -6
+     },
+     "grown-paw-far": {
+      "deg": 16
+     },
+     "grown-paw-near": {
+      "deg": 10
+     },
+     "grown-head": {
+      "deg": -12,
+      "dy": 4
+     },
+     "grown-ear-near": {
+      "deg": -22
+     },
+     "grown-ear-far": {
+      "deg": -34
+     },
+     "grown-tail": {
+      "deg": -8
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy cat, crouching. Its head is tilted and one giant clam shell of an ear is pressed on the ground at the left. The other one stands high above its shoulders, with a big pearl in it.",
+   "box": [
+    590,
+    -70,
+    650,
+    545
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole cat, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      970,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the huge body.",
+     "at": [
+      970,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.02,
+      "sy": 0.93
+     }
+    },
+    "last-thigh": {
+     "what": "The thigh. It breathes with the body.",
+     "at": [
+      1070,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with both shell ears. Normal: one ear is on the ground. deg>0 straightens the head and lifts that ear off the ground, dy<0 lifts it.",
+     "at": [
+      890,
+      345
+     ],
+     "range": {
+      "deg": [
+       -2,
+       16
+      ],
+      "dy": [
+       -26,
+       3
+      ],
+      "dx": [
+       -4,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 9
+     }
+    },
+    "last-ear-near": {
+     "what": "The giant shell ear that stands up. deg>0 lets it fall to the right over its back, deg<0 turns it up.",
+     "at": [
+      904,
+      268
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "last-ear-far": {
+     "what": "The giant shell ear that's pressed on the ground. deg>0 lifts it to the left and up.",
+     "at": [
+      816,
+      322
+     ],
+     "range": {
+      "deg": [
+       0,
+       30
+      ]
+     }
+    },
+    "last-pearl": {
+     "what": "The big pearl. It glows: sx and sy together.",
+     "at": [
+      958,
+      181
+     ],
+     "range": {
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.93,
+       1.1
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. Normal: they look to the right.",
+     "at": [
+      868,
+      316
+     ],
+     "range": {
+      "dx": [
+       -10,
+       3
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ]
+    },
+    "last-tail": {
+     "what": "The bushy tail. deg>0 lets it fall to the right, deg<0 brings it to the body.",
+     "at": [
+      1110,
+      425
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-arm-far": {
+     "what": "The left front leg, from the shoulder. It's what it holds up when it needs you.",
+     "at": [
+      844,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ]
+     }
+    },
+    "last-paw-far": {
+     "what": "The left paw. It waves when it's up.",
+     "at": [
+      838,
+      412
+     ],
+     "range": {
+      "deg": [
+       -4,
+       12
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right front leg, a thick column, from the shoulder.",
+     "at": [
+      970,
+      260
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "last-paw-near": {
+     "what": "The right paw. It taps on the ground.",
+     "at": [
+      985,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-look",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-head": {
+     "deg": 25,
+     "dx": 46,
+     "dy": -50
+    },
+    "last-ear-far": {
+     "deg": 84
+    },
+    "last-arm-far": {
+     "deg": 140,
+     "dx": -66,
+     "dy": -20,
+     "sy": 1.3
+    },
+    "last-paw-far": {
+     "deg": 20
+    }
+   },
+   "ideas": {
+    "idle": "It looks away as if it weren't listening, and then one shell ear turns toward the human by itself. The pearl gets a bit bigger and smaller. A tail tip sways.",
+    "needs-you": "All ears: both shells are up, one paw is high next to its head and waves a little. It looks at the human, friendly, mouth closed.",
+    "celebrating": "It crouches, then jumps with everything: the shell ears fly up and rattle, tail up, eyes-glad and mouth-open on from the jump until it has landed. It lands, and the shells swing after it.",
+    "sleeping": "The shells have sunk down like lids, the eyes are closed. It breathes slowly, the pearl swells a tiny bit with each breath, and a shell twitches at a sound.",
+    "working": "It listens to the ground, and the left ear stays on the ground the whole time: head deg between -2 and 3, ear-far deg 0. The head presses down, everything holds still, the pearl swells. Then the right paw knocks on the ground two or three times, the standing ear turns, and it listens again."
+   },
+   "fallen": {
+    "turn": 174,
+    "pose": {
+     "last-arm-far": {
+      "deg": 52,
+      "dx": -6
+     },
+     "last-paw-far": {
+      "deg": 14
+     },
+     "last-arm-near": {
+      "deg": -9
+     },
+     "last-head": {
+      "deg": 20,
+      "dx": 6
+     },
+     "last-ear-near": {
+      "deg": 56
+     },
+     "last-ear-far": {
+      "deg": 36
+     },
+     "last-tail": {
+      "deg": 18
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,827 @@
+{
+ "about": "A drama queen of a crocodile whose back plates are big tears of cut glass. Heavy, smooth and slow, with grand gestures. It sobs: small quick shakes of shoulders and head, then it peeks whether you look. The glass drops sway and tinkle after each movement.",
+ "forms": {
+  "baby": {
+   "about": "A hatchling flat on its belly, mostly head, with brimming eyes and one glass bead on its cheek. Short thick arms on the floor.",
+   "box": [
+    10,
+    170,
+    340,
+    290
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, head and near arm together. dy>0 sinks, deg<0 leans forward (left).",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-arm-near-hold"
+     ],
+     "at": [
+      230,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      200,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head. deg>0 throws it back, deg<0 lowers the snout.",
+     "at": [
+      190,
+      390
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 22,
+      "dx": -4
+     }
+    },
+    "baby-bead": {
+     "what": "The glass bead on its cheek. It sways from its point: deg.",
+     "at": [
+      212,
+      304
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-tail": {
+     "what": "The tail. deg<0 lifts it, deg>0 lays it down.",
+     "at": [
+      236,
+      410
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near arm, its hand on the floor in front. deg>0 lifts the hand and pounds the floor.",
+     "at": [
+      188,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       24
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx>0 peeks at the viewer, dx<0 looks away to the left, dy<0 looks up to the sky.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      165,
+      280
+     ],
+     "range": {
+      "dx": [
+       -6,
+       5
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never otherwise",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, only for celebrating. It stays off when it works, needs you or is startled",
+     "show": [
+      "baby-mouth-open",
+      "baby-line-open"
+     ],
+     "hide": [
+      "baby-mouth-shut",
+      "baby-line-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": 142,
+     "dx": 50,
+     "dy": -22,
+     "sx": 1.35,
+     "sy": 1.35
+    },
+    "baby-head": {
+     "deg": 3
+    },
+    "baby-pupils": {
+     "dx": 4
+    }
+   },
+   "ideas": {
+    "idle": "It sobs: two small shakes of the head, a deep breath, then the pupils peek at you, and quickly look away again. The bead sways.",
+    "needs-you": "It holds its near arm up next to its head and waits, with a calm face, looking at you.",
+    "celebrating": "It bounces up on its belly, laughs with glad eyes, the tail whips and the bead swings.",
+    "sleeping": "It has cried itself to sleep: chin on the floor, eyes closed, deep slow breaths."
+   }
+  },
+  "grown": {
+   "about": "An opera singer: it sits upright on its thick tail, hands clasped in front of its chest, head thrown back, snout to the sky. It faces left.",
+   "box": [
+    210,
+    -30,
+    620,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      580,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head, arms. dy>0 sinks, deg<0 bows forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-arm-near-hold",
+      "grown-arm-far-hold"
+     ],
+     "at": [
+      600,
+      425
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -9,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": -4,
+      "dx": 10
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      580,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.74,
+      "sx": 1.05
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 throws it back even more, deg<0 lowers the snout.",
+     "at": [
+      574,
+      220
+     ],
+     "range": {
+      "deg": [
+       -24,
+       8
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -28,
+      "dy": 142,
+      "dx": -8
+     }
+    },
+    "grown-tears": {
+     "what": "The three glass tears from the eye to the jaw. They sway like an earring: deg.",
+     "at": [
+      560,
+      128
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-plate-top": {
+     "what": "The upper glass drop on its back. It trembles and tinkles: deg.",
+     "at": [
+      618,
+      224
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-plate-mid": {
+     "what": "The middle glass drop on its back. It trembles and tinkles: deg.",
+     "at": [
+      646,
+      294
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-plate-low": {
+     "what": "The lowest and biggest glass drop on its back. deg.",
+     "at": [
+      668,
+      374
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near upper arm. deg>0 lifts the elbow forward (left), deg<0 pulls it back.",
+     "at": [
+      582,
+      284
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 2,
+      "dy": 54
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The near forearm, its hand clasped in front of the chest. deg>0 lifts the hand to the throat, deg<0 lowers it.",
+     "at": [
+      538,
+      354
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far upper arm. deg>0 lifts it forward (left).",
+     "at": [
+      500,
+      286
+     ],
+     "range": {
+      "deg": [
+       -8,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 2,
+      "dy": 54
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The far forearm with its hand. deg>0 lifts the hand toward the snout, deg<0 stretches the arm out to the left.",
+     "at": [
+      462,
+      340
+     ],
+     "range": {
+      "deg": [
+       -50,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-tail": {
+     "what": "The thick tail on the ground. deg<0 lifts it.",
+     "at": [
+      650,
+      420
+     ],
+     "range": {
+      "deg": [
+       -9,
+       2
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx>0 peeks at the viewer, dx<0 looks away to the left, dy<0 looks up to the sky.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      580,
+      130
+     ],
+     "range": {
+      "dx": [
+       -6,
+       3
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never otherwise",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, only for celebrating. It stays off when it works, needs you or is startled",
+     "show": [
+      "grown-mouth-open",
+      "grown-line-open"
+     ],
+     "hide": [
+      "grown-mouth-shut",
+      "grown-line-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 150,
+     "dx": -8,
+     "dy": -128,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "grown-forearm-far": {
+     "deg": -120
+    },
+    "grown-head": {
+     "deg": -4
+    },
+    "grown-pupils": {
+     "dx": 2
+    }
+   },
+   "ideas": {
+    "idle": "It sobs: the shoulders shake two or three times, the glass tears tinkle, a deep sigh, then it peeks at you and quickly looks up to the sky again.",
+    "working": "It sings its aria: the body sways from side to side, the forearms rise and sink in wide gestures, the head goes back with each long note, and the plates tremble one after the other. Mouth shut.",
+    "needs-you": "It holds its far hand up above its snout and waits, with a calm face, looking at you. The other hand stays on its heart.",
+    "startled": "It flinches back, pulls its head in, all the plates tremble hard, the eyes are wide. The mouth stays shut, it doesn't laugh.",
+    "celebrating": "It throws its head back, laughs with glad eyes and hops, the arms open wide and all the glass swings.",
+    "sleeping": "It has sunk forward onto its hands, head on the floor, eyes closed, and breathes deeply."
+   }
+  },
+  "last": {
+   "about": "A gigantic, very heavy diva, broad and low, under tiers of huge cut glass drops like a chandelier. One hand lies on its chest, the far front leg stands like a pillar. It faces left, head thrown back.",
+   "box": [
+    645,
+    -40,
+    565,
+    500
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, head and near arm together. dy>0 sinks, deg<0 leans forward (left).",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold",
+      "last-arm-near-hold"
+     ],
+     "at": [
+      980,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       7
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body, with all of its glass.",
+     "at": [
+      960,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head. deg>0 throws it back even more, deg<0 lowers the snout.",
+     "at": [
+      890,
+      270
+     ],
+     "range": {
+      "deg": [
+       -20,
+       8
+      ],
+      "dy": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -29,
+      "dy": 112,
+      "dx": -4
+     }
+    },
+    "last-tears": {
+     "what": "The three glass tears from the eye to the jaw. They sway like an earring: deg.",
+     "at": [
+      862,
+      170
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-tier-top": {
+     "what": "The upper tier of glass drops. It sways and tinkles: deg.",
+     "at": [
+      970,
+      160
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-tier-mid": {
+     "what": "The middle tier of glass drops. It sways, a bit later than the upper one: deg.",
+     "at": [
+      1010,
+      240
+     ],
+     "range": {
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "last-tier-low": {
+     "what": "The lowest and widest tier. It sways last: deg.",
+     "at": [
+      1050,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near upper arm, thick. deg>0 lifts the elbow forward (left).",
+     "at": [
+      900,
+      318
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 14
+     }
+    },
+    "last-forearm-near": {
+     "what": "The near forearm, its hand on its chest. deg>0 lifts the hand to the throat, deg<0 lowers it and sweeps it out.",
+     "at": [
+      858,
+      384
+     ],
+     "range": {
+      "deg": [
+       -30,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "last-leg-front-far": {
+     "what": "The far front leg, a pillar. deg>0 lifts the foot forward (left).",
+     "at": [
+      800,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The far front hand on the ground. deg>0 lifts the fingers.",
+     "at": [
+      780,
+      412
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail on the ground. deg<0 lifts it.",
+     "at": [
+      1080,
+      420
+     ],
+     "range": {
+      "deg": [
+       -6,
+       1
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx>0 peeks at the viewer, dx<0 looks away to the left, dy<0 looks up to the sky.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      880,
+      170
+     ],
+     "range": {
+      "dx": [
+       -5,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never otherwise",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, only for celebrating. It stays off when it works, needs you or is startled",
+     "show": [
+      "last-mouth-open",
+      "last-line-open"
+     ],
+     "hide": [
+      "last-mouth-shut",
+      "last-line-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-front-far": {
+     "deg": 165,
+     "dx": -10,
+     "dy": -140
+    },
+    "last-hand-far": {
+     "deg": -72
+    },
+    "last-head": {
+     "deg": -6
+    },
+    "last-pupils": {
+     "dx": 2
+    }
+   },
+   "ideas": {
+    "idle": "It sobs with its whole mass: a slow deep breath, the chest shakes three times, the tiers tinkle one after the other from top to bottom, then it peeks at you.",
+    "working": "A grand aria: it sways heavily from side to side, the hand sweeps from its chest outward and back again and again, the head goes back on the long notes, and the three tiers swing one after the other like a chandelier. Mouth shut.",
+    "needs-you": "It holds its far front leg up above its snout and waits, with a calm face, looking at you. The other hand stays on its chest.",
+    "startled": "It jerks back, presses the hand to its chest, eyes wide, and all the glass trembles. The mouth stays shut, it doesn't laugh.",
+    "celebrating": "It throws its head back, laughs with glad eyes and makes a heavy hop, and the whole chandelier swings when it lands.",
+    "sleeping": "It has laid its head on the floor in front of its chest, eyes closed. The mountain of glass rises and sinks slowly."
+   }
+  }
+ }
+}

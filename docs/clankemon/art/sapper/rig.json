@@ -1,0 +1,842 @@
+{
+ "about": "A blue-violet toad whose back is oak bark that weeps amber sap. Heavy, close to the ground, and very patient: every movement is slow and takes its time. Its lids are bark.",
+ "forms": {
+  "baby": {
+   "about": "A small, round toad that lies flat on its belly, looking left. Smooth young bark on its back, with one drop of sap that is far too big for it.",
+   "box": [
+    -52,
+    184,
+    372,
+    286
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      443
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body and head together, above the hands and feet. dy<0 sits up a little. deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      170,
+      443
+     ],
+     "range": {
+      "dy": [
+       -9,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body, with the bark on it. Slow and deep.",
+     "at": [
+      170,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.97,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.02
+     }
+    },
+    "baby-back": {
+     "what": "The bark on its back. It creaks: tiny, slow stretching with sy, a little later than the breath.",
+     "at": [
+      170,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big, heavy head. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks onto the hands.",
+     "at": [
+      190,
+      390
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ],
+      "dy": [
+       -9,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 17
+     }
+    },
+    "baby-lids": {
+     "what": "Both bark eyelids. dy<0 opens the eyes wide, dy>0 lowers them slowly, like somebody who has a lot of time.",
+     "at": [
+      138,
+      320
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right. They move slowly.",
+     "at": [
+      138,
+      320
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far arm (left), from the shoulder. It rests on the ground. deg>0 lifts it off to the left.",
+     "at": [
+      96,
+      400
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "baby-forearm-far": {
+     "what": "The far forearm with its hand. deg<0 lifts the fingers, as if it taps them.",
+     "at": [
+      82,
+      418
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near arm (right), from the shoulder.",
+     "at": [
+      196,
+      408
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-forearm-near": {
+     "what": "The near forearm. Its hand lies in front. deg>0 lifts the fingers, to tap them patiently.",
+     "at": [
+      208,
+      422
+     ],
+     "range": {
+      "deg": [
+       -2,
+       11
+      ]
+     }
+    },
+    "baby-thigh": {
+     "what": "The folded hind leg. Breathes a little.",
+     "at": [
+      250,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-drop": {
+     "what": "The big drop of sap on its back. sy>1 swells and hangs lower, deg wobbles like jelly.",
+     "at": [
+      240,
+      286
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.94,
+       1.1
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "long": [
+      "stuck"
+     ],
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-lids-hold"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-lids-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating, never when it works, waits or is startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 95,
+     "dx": -44,
+     "dy": -50,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "baby-forearm-far": {
+     "deg": 130
+    },
+    "baby-head": {
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, looks slowly to one side, and the drop wobbles.",
+    "working": "It taps its fingers and looks down at them.",
+    "needs-you": "It holds its far arm up high, left of its head, and keeps it there, with a calm face. It has all the time in the world. Only the hand waves a little.",
+    "startled": "The lids fly up, the head jerks back, the whole body gives one short hop. Then it settles again, slowly.",
+    "celebrating": "A slow, heavy jump with everything, eyes-glad and mouth-open are on during it, and it lands with a squash. Glad, not proud.",
+    "sleeping": "The head has sunk onto the hands, the eyes are closed, the body is lower. Very slow, deep breaths, and the bark moves with them."
+   }
+  },
+  "grown": {
+   "about": "It squats, looking left, with one hand on top of the other on the ground in front of it. A high back of thick bark.",
+   "box": [
+    244,
+    -58,
+    500,
+    528
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      550,
+      441
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body and head together, above the hands and feet. dy<0 sits up a little. deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      550,
+      441
+     ],
+     "range": {
+      "dy": [
+       -9,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body, with the bark on it. Slow and deep.",
+     "at": [
+      550,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.97,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.02
+     }
+    },
+    "grown-back": {
+     "what": "The bark on its back. It creaks: tiny, slow stretching with sy, a little later than the breath.",
+     "at": [
+      550,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The big, heavy head. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks onto the hands.",
+     "at": [
+      540,
+      300
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ],
+      "dy": [
+       -9,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 28
+     }
+    },
+    "grown-lids": {
+     "what": "Both bark eyelids. dy<0 opens the eyes wide, dy>0 lowers them slowly, like somebody who has a lot of time.",
+     "at": [
+      465,
+      210
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right. They move slowly.",
+     "at": [
+      465,
+      210
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm (left), from the shoulder. It rests on the ground. deg>0 lifts it off to the left.",
+     "at": [
+      412,
+      345
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The far forearm with its hand. deg<0 lifts the fingers, as if it taps them.",
+     "at": [
+      384,
+      392
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm (right), from the shoulder.",
+     "at": [
+      552,
+      345
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The near forearm. Its hand lies in front. deg>0 lifts the fingers, to tap them patiently.",
+     "at": [
+      580,
+      390
+     ],
+     "range": {
+      "deg": [
+       -2,
+       11
+      ]
+     }
+    },
+    "grown-thigh": {
+     "what": "The folded hind leg. Breathes a little.",
+     "at": [
+      650,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "long": [
+      "stuck"
+     ],
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-lids-hold"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-lids-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating, never when it works, waits or is startled",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 98,
+     "dx": -34,
+     "dy": -46,
+     "sx": 1.12,
+     "sy": 1.12
+    },
+    "grown-forearm-far": {
+     "deg": 128
+    },
+    "grown-head": {
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "Slow breaths, the bark creaks, once a very slow blink with the lids, and a long look to the side.",
+    "working": "It taps the fingers of its near hand one after the other, and nods slowly.",
+    "needs-you": "It holds its far arm up high, left of its head, and keeps it there, with a calm face. It has all the time in the world. Only the hand waves a little.",
+    "startled": "The lids fly up, the head jerks back, the whole body gives one short hop. Then it settles again, slowly.",
+    "celebrating": "A slow, heavy jump with everything, eyes-glad and mouth-open are on during it, and it lands with a squash. Glad, not proud.",
+    "sleeping": "The head has sunk onto the hands, the eyes are closed, the body is lower. Very slow, deep breaths, and the bark moves with them."
+   }
+  },
+  "last": {
+   "about": "As wide as a tree stump, low on the ground, looking left. Its near hand lies in front of its throat. Extremely heavy.",
+   "box": [
+    508,
+    -26,
+    712,
+    496
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      441
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body and head together, above the hands and feet. dy<0 sits up a little. deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      950,
+      441
+     ],
+     "range": {
+      "dy": [
+       -9,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body, with the bark on it. Slow and deep.",
+     "at": [
+      950,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.97,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sy": 0.94,
+      "sx": 1.02
+     }
+    },
+    "last-back": {
+     "what": "The bark on its back. It creaks: tiny, slow stretching with sy, a little later than the breath.",
+     "at": [
+      950,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big, heavy head. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks onto the hands.",
+     "at": [
+      930,
+      330
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ],
+      "dy": [
+       -9,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -2,
+      "dy": 24
+     }
+    },
+    "last-lids": {
+     "what": "Both bark eyelids. dy<0 opens the eyes wide, dy>0 lowers them slowly, like somebody who has a lot of time.",
+     "at": [
+      822,
+      240
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right. They move slowly.",
+     "at": [
+      822,
+      240
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm (left), from the shoulder. It rests on the ground. deg>0 lifts it off to the left.",
+     "at": [
+      735,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The far forearm with its hand. deg<0 lifts the fingers, as if it taps them.",
+     "at": [
+      702,
+      386
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near arm (right), from the shoulder.",
+     "at": [
+      1016,
+      344
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The near forearm. Its hand lies in front. deg>0 lifts the fingers, to tap them patiently.",
+     "at": [
+      1030,
+      386
+     ],
+     "range": {
+      "deg": [
+       -2,
+       11
+      ]
+     }
+    },
+    "last-thigh": {
+     "what": "The folded hind leg. Breathes a little.",
+     "at": [
+      1120,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "long": [
+      "stuck"
+     ],
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-lids-hold"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-lids-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh. Only for celebrating, never when it works, waits or is startled",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 98,
+     "dx": -44,
+     "dy": -62,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "last-forearm-far": {
+     "deg": 136
+    },
+    "last-head": {
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "Very slow, deep breaths. The bark creaks. Its eyes wander to one side and come back.",
+    "working": "It taps its near hand slowly, and the body rocks a little.",
+    "needs-you": "It holds its far arm up high, left of its head, and keeps it there, with a calm face. It has all the time in the world. Only the hand waves a little.",
+    "startled": "The lids fly up, the head jerks back, the whole body gives one short hop. Then it settles again, slowly.",
+    "celebrating": "A slow, heavy jump with everything, eyes-glad and mouth-open are on during it, and it lands with a squash. Glad, not proud.",
+    "sleeping": "The head has sunk onto the hands, the eyes are closed, the body is lower. Very slow, deep breaths, and the bark moves with them."
+   }
+  }
+ }
+}

@@ -1,0 +1,884 @@
+{
+ "about": "A shaggy white yeti with a penguin's face, on four strong legs, under a mushroom cap. Its fur is feathers like blades, with green glowing tips. The baby is light and clumsy, the grown up walks heavily and proudly, and the last form floats slowly, like something very big under water.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground facing you, with its orange soles to the front and its two arms hanging down. The mushroom cap is a bit too big for its head. Nothing in its hands.",
+   "box": [
+    50,
+    185,
+    260,
+    285
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-upper": {
+     "what": "Everything but the feet: body, arms, tail and head. dy>0 sinks down, deg leans to the side.",
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       4
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-body": {
+     "what": "The round belly. For breathing.",
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with the cap. deg<0 tilts it to the left, deg>0 to the right. dy>0 pulls it in.",
+     "at": [
+      170,
+      372
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 21
+     }
+    },
+    "baby-cap": {
+     "what": "The mushroom cap on the head. dy<0 lifts it a little, dy>0 pulls it over the eyes, deg wobbles it.",
+     "at": [
+      164,
+      300
+     ],
+     "range": {
+      "dy": [
+       -14,
+       12
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "deg": -3
+     }
+    },
+    "baby-arm-left": {
+     "what": "The arm on the left. deg>0 swings it out to the left and up. Use dx=-16 together with deg above 50, so that it shows beside the head.",
+     "at": [
+      143,
+      380
+     ],
+     "range": {
+      "deg": [
+       -10,
+       110
+      ],
+      "dx": [
+       -18,
+       0
+      ]
+     }
+    },
+    "baby-arm-right": {
+     "what": "The arm on the right. deg<0 swings it out to the right and up. Use dx=16 together with deg below -50, so that it shows beside the head.",
+     "at": [
+      194,
+      380
+     ],
+     "range": {
+      "deg": [
+       -110,
+       10
+      ],
+      "dx": [
+       0,
+       20
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "Two blade feathers at the right. deg<0 lifts them, for wagging.",
+     "at": [
+      203,
+      416
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks.",
+     "at": [
+      160,
+      331
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-spores": {
+     "what": "Two glowing spores in the air to the right. They drift up.",
+     "at": [
+      262,
+      338
+     ],
+     "range": {
+      "dx": [
+       -8,
+       10
+      ],
+      "dy": [
+       -22,
+       16
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open: a call or a laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with baby-body, wobbles baby-cap a little, looks around with baby-pupils and wags baby-tail.",
+    "needs-you": "Looks up with baby-pupils, tilts baby-head, and waves with baby-arm-left.",
+    "celebrating": "Hops with baby-all, throws up both arms, and the cap (baby-cap) flies up a bit each time. Mouth open.",
+    "sleeping": "baby-head sinks to the side, the cap slides over its face, eyes closed, and baby-body breathes slowly."
+   },
+   "raise": {
+    "baby-arm-left": {
+     "deg": 120,
+     "dx": -35,
+     "dy": -10
+    }
+   }
+  },
+  "grown": {
+   "about": "Walks to the left on heavy legs, chest out, with one front paw lifted. It looks to the left and a bit at you. Three legs stand on the ground. One tail feather has just been shot and flies behind it, with a trail of light. Nothing in its paws.",
+   "box": [
+    280,
+    20,
+    510,
+    460
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      500,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-upper": {
+     "what": "Everything above the three standing legs: body, head, lifted paw and tail. dy>0 crouches until the fur covers the legs, deg<0 leans forward (left).",
+     "at": [
+      530,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       30
+      ],
+      "deg": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 29
+     }
+    },
+    "grown-body": {
+     "what": "The body with shoulder and hip. For breathing: sx and sy between 0.985 and 1.03. sy down to 0.88 only for lying flat.",
+     "at": [
+      530,
+      416
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.04
+      ],
+      "sy": [
+       0.88,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.03
+     }
+    },
+    "grown-ruff": {
+     "what": "The collar of blade feathers. It puffs up with sx and sy, and shakes with deg.",
+     "at": [
+      444,
+      273
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.07
+      ],
+      "sy": [
+       0.97,
+       1.08
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       30
+      ]
+     },
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "grown-head": {
+     "what": "The head with the cap. deg>0 lifts the beak, deg<0 lowers it. dy>0 pulls it down into the collar.",
+     "at": [
+      457,
+      284
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ],
+      "dy": [
+       -5,
+       66
+      ],
+      "dx": [
+       -12,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 64,
+      "dx": -10
+     }
+    },
+    "grown-cap": {
+     "what": "The mushroom cap. dy<0 lifts it a little, dy>0 pulls it down over the eyes. deg>0 tips it back.",
+     "at": [
+      455,
+      208
+     ],
+     "range": {
+      "dy": [
+       -8,
+       14
+      ],
+      "deg": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "grown-arm": {
+     "what": "The lifted front leg, turns at the shoulder. deg>0 lifts it forward and up, deg<0 pulls it in under the chest. dy>0 only while lying down.",
+     "at": [
+      430,
+      335
+     ],
+     "range": {
+      "deg": [
+       -14,
+       30
+      ],
+      "dy": [
+       0,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "dy": 22
+     }
+    },
+    "grown-hand": {
+     "what": "Lower part of the lifted leg with three claws, turns at the elbow. deg>0 swings the claws forward and up.",
+     "at": [
+      376,
+      363
+     ],
+     "range": {
+      "deg": [
+       -22,
+       55
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "grown-tail": {
+     "what": "The bundle of blade feathers with the flying one. deg<0 raises it, deg>0 lowers it. Fast little turns make it whirr.",
+     "at": [
+      596,
+      335
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-tail-shot": {
+     "what": "The feather that it shoots. dx>0 with dy<0 flies away up to the right, dx=-28 with dy=45 puts it back into the tail.",
+     "at": [
+      645,
+      199
+     ],
+     "range": {
+      "dx": [
+       -28,
+       40
+      ],
+      "dy": [
+       -60,
+       45
+      ],
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "dx": -28,
+      "dy": 45
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks. dx<0 is forward, dx>0 is at the human.",
+     "at": [
+      411,
+      235
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The brows. dy<0 raises them, dy>0 looks stern.",
+     "at": [
+      420,
+      212
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-spores": {
+     "what": "Five glowing spores that its neck leaves behind. dx>0 drifts back, dy<0 up.",
+     "at": [
+      557,
+      226
+     ],
+     "range": {
+      "dx": [
+       -8,
+       26
+      ],
+      "dy": [
+       -26,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open: a call or a laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with grown-body and grown-ruff, holds up its head, and leaves a trail of grown-spores behind its neck.",
+    "working": "Target practice: grown-tail whirrs with fast little turns, then grown-tail-shot flies off and comes back again, while grown-pupils follow it.",
+    "needs-you": "Looks at the human with grown-pupils, raises grown-brows, and beckons with grown-hand while grown-arm is up.",
+    "startled": "Crouches with grown-upper, grown-ruff puffs up, grown-cap hops up, and grown-tail-shot goes off by accident.",
+    "celebrating": "Jumps with grown-all, lifts the beak with grown-head and calls, and shoots grown-tail-shot high up.",
+    "sleeping": "Sinks with grown-upper until the fur covers its legs, pulls grown-head into the collar and the cap over its eyes. grown-body breathes slowly."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 50
+    },
+    "grown-hand": {
+     "deg": 60
+    }
+   }
+  },
+  "last": {
+   "about": "Floats in the air under a huge glowing mushroom cap, and never touches the ground. It looks right at you from the shadow of the cap. The arms are spread with open claws, the hind legs hang down. Three tail feathers fly next to it on their own.",
+   "box": [
+    650,
+    -60,
+    590,
+    590
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature in the air. dy<0 rises, dy>0 sinks, dx glides, deg tilts it.",
+     "at": [
+      940,
+      240
+     ],
+     "range": {
+      "dy": [
+       -45,
+       14
+      ],
+      "dx": [
+       -20,
+       20
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "last-cap-all": {
+     "what": "The huge cap with the glowing gills. dy>0 lowers it over the face like a lid, dy<0 opens it. sx wide and sy flat, for beating like a jellyfish.",
+     "ids": [
+      "last-gills",
+      "last-cap"
+     ],
+     "at": [
+      940,
+      150
+     ],
+     "range": {
+      "dy": [
+       -16,
+       66
+      ],
+      "sx": [
+       0.94,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 62,
+      "sx": 0.97
+     }
+    },
+    "last-head": {
+     "what": "The head in the shadow of the cap. deg tilts it, dy>0 lowers it.",
+     "at": [
+      940,
+      240
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -3,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "last-body": {
+     "what": "The body. For breathing.",
+     "at": [
+      940,
+      250
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-ruff": {
+     "what": "The collar of blade feathers. It puffs up with sx and sy.",
+     "at": [
+      940,
+      225
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.07
+      ],
+      "sy": [
+       0.96,
+       1.1
+      ]
+     }
+    },
+    "last-arm-left": {
+     "what": "The arm on the left. deg>0 raises it to the side, deg<0 lets it hang down.",
+     "at": [
+      874,
+      256
+     ],
+     "range": {
+      "deg": [
+       -34,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-hand-left": {
+     "what": "The left hand with four claws. deg>0 turns the claws out, deg<0 in.",
+     "at": [
+      794,
+      318
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     }
+    },
+    "last-arm-right": {
+     "what": "The arm on the right. deg<0 raises it to the side, deg>0 lets it hang down.",
+     "at": [
+      1010,
+      256
+     ],
+     "range": {
+      "deg": [
+       -14,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "last-hand-right": {
+     "what": "The right hand with four claws. deg<0 turns the claws out, deg>0 in.",
+     "at": [
+      1092,
+      286
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     }
+    },
+    "last-leg-left": {
+     "what": "The hanging hind leg on the left. It swings.",
+     "at": [
+      908,
+      300
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -10,
+       6
+      ]
+     }
+    },
+    "last-leg-right": {
+     "what": "The hanging hind leg on the right. It swings.",
+     "at": [
+      976,
+      276
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -10,
+       6
+      ]
+     }
+    },
+    "last-blade-1": {
+     "what": "The upper flying feather, points right. dx>0 shoots it away, dx<0 with dy<0 brings it back.",
+     "at": [
+      1066,
+      376
+     ],
+     "range": {
+      "dx": [
+       -16,
+       60
+      ],
+      "dy": [
+       -20,
+       24
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 36,
+      "dx": -10,
+      "dy": -10
+     }
+    },
+    "last-blade-2": {
+     "what": "The middle flying feather, points right and down. dx>0 with dy>0 shoots it away.",
+     "at": [
+      1036,
+      398
+     ],
+     "range": {
+      "dx": [
+       -12,
+       50
+      ],
+      "dy": [
+       -20,
+       40
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 26,
+      "dy": -14
+     }
+    },
+    "last-blade-3": {
+     "what": "The lower flying feather, points down. dy>0 shoots it away.",
+     "at": [
+      1006,
+      410
+     ],
+     "range": {
+      "dx": [
+       -10,
+       20
+      ],
+      "dy": [
+       -10,
+       40
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "dy": -8
+     }
+    },
+    "last-spores": {
+     "what": "Four glowing spores beside and below it. dy<0 drifts up.",
+     "at": [
+      850,
+      410
+     ],
+     "range": {
+      "dx": [
+       -16,
+       16
+      ],
+      "dy": [
+       -34,
+       16
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-brows"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open: a call or a laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "Bobs slowly with last-all while last-cap-all beats like a jellyfish, and the legs and the three blades follow a moment later.",
+    "working": "Directs its three blades (last-blade-1, last-blade-2, last-blade-3) with last-hand-right: they fly off one after the other and come back.",
+    "needs-you": "Glides closer with last-all, opens last-cap-all, tilts last-head, and turns up last-hand-left toward the human.",
+    "startled": "last-cap-all snaps down over the face, both arms pull in, and the blades turn around it.",
+    "celebrating": "Rises with last-all, opens last-cap-all wide, throws up both arms, calls, and shoots all three blades.",
+    "sleeping": "The cap sinks over its face like a lid, the arms hang down, the blades hang still, and it bobs very slowly just above the ground."
+   },
+   "raise": {
+    "last-arm-left": {
+     "deg": 55
+    },
+    "last-hand-left": {
+     "deg": 40
+    }
+   }
+  }
+ }
+}

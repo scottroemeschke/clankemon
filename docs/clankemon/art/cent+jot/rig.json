@@ -1,0 +1,1064 @@
+{
+ "about": "A squid that's a ghostwriter: white like a bedsheet ghost, dipped in ink blue, with arms that end in pen nibs. It writes everything and never signs. It's shy, floats softly like cloth in water, and hides under its own sheet when you look.",
+ "forms": {
+  "baby": {
+   "about": "A tiny white squid that looks like a small bedsheet ghost with two fins. It floats just above the floor. One of its arms, at the left, has been in the ink, and it looks at the blue tip.",
+   "box": [
+    10,
+    120,
+    330,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The whole body with its arms, floating. dy<0 floats up, dy>0 sinks, deg<0 leans to the left.",
+     "ids": [
+      "baby-arms-far-hold",
+      "baby-arms-hold",
+      "baby-dip-hold",
+      "baby-body-hold"
+     ],
+     "at": [
+      175,
+      350
+     ],
+     "range": {
+      "dy": [
+       -14,
+       16
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 52
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the sheet.",
+     "at": [
+      175,
+      372
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.95
+     }
+    },
+    "baby-fin-left": {
+     "what": "The left fin, a corner of the sheet. deg>0 flaps it up, deg<0 lets it hang.",
+     "at": [
+      152,
+      221
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -11
+     }
+    },
+    "baby-fin-right": {
+     "what": "The right fin, a corner of the sheet. deg<0 flaps it up, deg>0 lets it hang.",
+     "at": [
+      205,
+      226
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 11
+     }
+    },
+    "baby-arms": {
+     "what": "The torn hem of short arms. sy>1 stretches down, sy<1 pulls them up, deg sways.",
+     "at": [
+      175,
+      362
+     ],
+     "range": {
+      "sy": [
+       0.8,
+       1.15
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "sy": 0.5,
+      "sx": 1.02
+     }
+    },
+    "baby-arms-far": {
+     "follows": {
+      "joint": "baby-arms",
+      "deg": -0.8,
+      "sy": 1
+     },
+     "at": [
+      175,
+      362
+     ],
+     "sleep": {
+      "sy": 0.42
+     }
+    },
+    "baby-dip": {
+     "what": "The arm with the inky tip, curled up at the left. deg>0 lifts it to its face, deg<0 lowers it.",
+     "at": [
+      122,
+      362
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": -14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left at its inky tip, dx>0 to the right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      160,
+      312
+     ],
+     "range": {
+      "dx": [
+       -3,
+       9
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them: surprised.",
+     "ids": [
+      "baby-brow-far",
+      "baby-brow-near"
+     ],
+     "at": [
+      160,
+      276
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Always 0 when stuck. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open, during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-wake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-dip": {
+     "deg": 34,
+     "dx": -14,
+     "dy": -60,
+     "sx": 1.05,
+     "sy": 1.35
+    },
+    "baby-pupils": {
+     "dx": 3,
+     "dy": -2
+    }
+   },
+   "ideas": {
+    "idle": "It floats up and down. It looks at its inky tip, turns the tip a little, looks away as if nothing had happened, and looks again.",
+    "working": "It dabs with the inky arm: down, up, down, up, and checks the tip each time.",
+    "needs-you": "It holds the inky arm high up next to its head and looks at you, shy, with a small closed mouth.",
+    "celebrating": "It sinks a little until 0.4 s, then it shoots up like a squid, the hem stretched, both fins up. mouth-open and eyes-glad are on from 0.4 s to 1.6 s without a break.",
+    "sleeping": "It has sunk to the floor like a dropped handkerchief, the arms under it, the fins hanging. Slow breath.",
+    "stuck": "It has fallen flat and stays there. Its eyes stay OPEN and dazed, eyes-closed and mouth-open are 0 all the time. Only a few arm tips twitch and the pupils wander.",
+    "talking": "The mouth opens and shuts, the fins flap a little, the body bobs."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "baby-fin-left": {
+      "deg": -10
+     },
+     "baby-fin-right": {
+      "deg": 26
+     },
+     "baby-dip": {
+      "deg": -30
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A white squid that looks like a bedsheet ghost, floating upright. Its two long arms come out at the sides, bend back at the elbow, and touch the tips of their pen nibs together in front of it, very shy.",
+   "box": [
+    300,
+    -60,
+    480,
+    520
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      535,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "The whole body with all its arms, floating. dy<0 floats up, dy>0 sinks, deg<0 leans to the left.",
+     "ids": [
+      "grown-arms-far-hold",
+      "grown-arm-left-hold",
+      "grown-arm-right-hold",
+      "grown-arms-hold",
+      "grown-body-hold",
+      "grown-front-left-hold",
+      "grown-front-right-hold"
+     ],
+     "at": [
+      535,
+      320
+     ],
+     "range": {
+      "dy": [
+       -16,
+       18
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 88
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the sheet.",
+     "at": [
+      535,
+      336
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.95
+     }
+    },
+    "grown-fin-left": {
+     "what": "The left fin, a wide corner of the sheet. deg>0 flaps it up, deg<0 lets it hang.",
+     "at": [
+      511,
+      112
+     ],
+     "range": {
+      "deg": [
+       -8,
+       11
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-fin-right": {
+     "what": "The right fin, a wide corner of the sheet. deg<0 flaps it up, deg>0 lets it hang.",
+     "at": [
+      579,
+      112
+     ],
+     "range": {
+      "deg": [
+       -11,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-arms": {
+     "what": "The torn hem of short inky arms. sy>1 stretches it down, sy<1 pulls it up.",
+     "at": [
+      535,
+      322
+     ],
+     "range": {
+      "sy": [
+       0.8,
+       1.12
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "sy": 0.38,
+      "sx": 1.05
+     }
+    },
+    "grown-arms-far": {
+     "follows": {
+      "joint": "grown-arms",
+      "deg": -1,
+      "sy": 1
+     },
+     "at": [
+      535,
+      322
+     ],
+     "sleep": {
+      "sy": 0.34
+     }
+    },
+    "grown-strip-1": {
+     "what": "One short inky arm of the hem, the first from the left. deg sways it.",
+     "at": [
+      464,
+      308
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "grown-strip-2": {
+     "what": "One short inky arm of the hem, the second. deg sways it.",
+     "at": [
+      496,
+      322
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "grown-strip-3": {
+     "what": "One short inky arm of the hem, the middle one. deg sways it.",
+     "at": [
+      532,
+      324
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "grown-strip-4": {
+     "what": "One short inky arm of the hem, the fourth. deg sways it.",
+     "at": [
+      570,
+      322
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "grown-strip-5": {
+     "what": "One short inky arm of the hem, the last, at the right. deg sways it.",
+     "at": [
+      608,
+      308
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "grown-arm-left": {
+     "what": "The left long arm, from the hem to the elbow. deg>0 lifts the elbow, deg<0 lowers it.",
+     "at": [
+      490,
+      316
+     ],
+     "range": {
+      "deg": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-front-left": {
+     "follows": {
+      "joint": "grown-arm-left",
+      "deg": 1,
+      "dx": 1,
+      "dy": 1
+     },
+     "at": [
+      490,
+      316
+     ]
+    },
+    "grown-forearm-left": {
+     "what": "The left forearm with the nib, from the elbow back to the middle. deg<0 lifts the nib, deg>0 lowers it.",
+     "at": [
+      376,
+      296
+     ],
+     "range": {
+      "deg": [
+       -10,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-nib-left": {
+     "what": "The left pen nib, at the wrist. deg<0 tips it up, deg>0 down: it writes.",
+     "at": [
+      462,
+      292
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     }
+    },
+    "grown-arm-right": {
+     "what": "The right long arm, from the hem to the elbow. deg<0 lifts the elbow, deg>0 lowers it.",
+     "at": [
+      582,
+      316
+     ],
+     "range": {
+      "deg": [
+       -10,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "grown-front-right": {
+     "follows": {
+      "joint": "grown-arm-right",
+      "deg": 1,
+      "dx": 1,
+      "dy": 1
+     },
+     "at": [
+      582,
+      316
+     ]
+    },
+    "grown-forearm-right": {
+     "what": "The right forearm with the nib, from the elbow back to the middle. deg>0 lifts the nib, deg<0 lowers it.",
+     "at": [
+      694,
+      299
+     ],
+     "range": {
+      "deg": [
+       -7,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-nib-right": {
+     "what": "The right pen nib, at the wrist. deg>0 tips it up, deg<0 down: it writes.",
+     "at": [
+      604,
+      293
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      528,
+      240
+     ],
+     "range": {
+      "dx": [
+       -9,
+       3
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "ids": [
+      "grown-brow-far",
+      "grown-brow-near"
+     ],
+     "at": [
+      530,
+      202
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Always 0 when stuck. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open, during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-wake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-forearm-left": {
+     "deg": -101,
+     "sx": 1.25
+    },
+    "grown-arm-left": {
+     "deg": 16,
+     "dx": -30,
+     "dy": -22
+    },
+    "grown-nib-left": {
+     "deg": -26
+    },
+    "grown-pupils": {
+     "dx": -3,
+     "dy": -1
+    }
+   },
+   "ideas": {
+    "idle": "It floats up and down and taps the two nibs together twice, shy. It looks at you, and quickly away.",
+    "working": "It writes with both nibs in turn, left, right, left, right, quick small strokes from the wrist, the pupils follow the nib. Between two lines it peeks at you.",
+    "needs-you": "It holds one long arm straight up next to its head like a pen held up and looks at you with a small closed mouth.",
+    "celebrating": "It sinks a little until 0.4 s, then shoots up, both long arms and both fins thrown up, the hem stretched. mouth-open and eyes-glad are on from 0.4 s to 1.6 s without a break.",
+    "sleeping": "It has sunk to the floor like a sheet that somebody dropped, the short arms under it, the nibs folded in front of it, the fins hanging. Slow breath.",
+    "stuck": "It has fallen flat and stays there. Its eyes stay OPEN and dazed, eyes-closed and mouth-open are 0 all the time. Only a few arm tips twitch and the pupils wander.",
+    "talking": "The mouth opens and shuts, one nib underlines each word, and it looks away between two sentences."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "grown-fin-left": {
+      "deg": -8
+     },
+     "grown-fin-right": {
+      "deg": 22
+     },
+     "grown-forearm-left": {
+      "deg": -70
+     },
+     "grown-forearm-right": {
+      "deg": 60
+     },
+     "grown-all": {
+      "sx": 0.86
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy squid like a phantom under a bedsheet that hangs down to the floor in thick folds, soaked with ink from below. It has pulled the edge of the sheet down over its face and holds the lower edge up with its arm tips, so that only two big eyes look out of the gap. It stands on a fan of pen nibs.",
+   "box": [
+    620,
+    -150,
+    640,
+    630
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      944,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The whole sheet with both long arms, standing on the floor. sy<1 crouches, sy>1 rises, deg<0 leans to the left.",
+     "ids": [
+      "last-arm-left-hold",
+      "last-arm-right-hold",
+      "last-body-hold"
+     ],
+     "at": [
+      944,
+      400
+     ],
+     "range": {
+      "sy": [
+       0.92,
+       1.04
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "sx": 1.03
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the heavy sheet.",
+     "at": [
+      944,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-fin-left": {
+     "what": "The left fin, a huge corner of the sheet. deg>0 flaps it up, deg<0 lets it hang.",
+     "at": [
+      856,
+      93
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "last-fin-right": {
+     "what": "The right fin, a huge corner of the sheet. deg<0 flaps it up, deg>0 lets it hang.",
+     "at": [
+      1030,
+      92
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "last-hood": {
+     "what": "The torn edge of the sheet above its eyes. dy>0 pulls it down over the eyes: it hides. dy<0 lifts it a little: it peeks.",
+     "at": [
+      940,
+      190
+     ],
+     "range": {
+      "dy": [
+       -5,
+       38
+      ]
+     },
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "last-grips": {
+     "what": "The six small arm tips that hold the lower edge of the gap. dy<0 pulls it up, dy>0 lets go a little.",
+     "at": [
+      940,
+      250
+     ],
+     "range": {
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      938,
+      212
+     ],
+     "range": {
+      "dx": [
+       -12,
+       3
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "last-arm-left": {
+     "what": "The left long arm with its pen nib on the floor. deg>0 lifts the nib off the floor, to the left.",
+     "at": [
+      836,
+      290
+     ],
+     "range": {
+      "deg": [
+       -2,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -2,
+      "sy": 1.02
+     }
+    },
+    "last-arm-right": {
+     "what": "The right long arm with its pen nib on the floor. deg<0 lifts the nib off the floor, to the right.",
+     "at": [
+      1050,
+      290
+     ],
+     "range": {
+      "deg": [
+       -16,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 2,
+      "sy": 1.02
+     }
+    },
+    "last-nib-1": {
+     "what": "One of the nibs that look out from under the hem. deg makes it scribble on the floor.",
+     "at": [
+      800,
+      394
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-nib-2": {
+     "what": "One of the nibs that look out from under the hem. deg makes it scribble on the floor.",
+     "at": [
+      1088,
+      394
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-nib-3": {
+     "what": "One of the nibs that look out from under the hem. deg makes it scribble on the floor.",
+     "at": [
+      836,
+      398
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-nib-4": {
+     "what": "One of the nibs that look out from under the hem. deg makes it scribble on the floor.",
+     "at": [
+      1052,
+      398
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-nib-5": {
+     "what": "One of the nibs that look out from under the hem. deg makes it scribble on the floor.",
+     "at": [
+      872,
+      402
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-nib-6": {
+     "what": "One of the nibs that look out from under the hem. deg makes it scribble on the floor.",
+     "at": [
+      1016,
+      402
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-nib-7": {
+     "what": "One of the nibs that look out from under the hem. deg makes it scribble on the floor.",
+     "at": [
+      944,
+      404
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Always 0 when stuck. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open, during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-wake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "the sheet falls open and you see its whole face with a big laugh, for celebrating. While talking, it opens and shuts a few times. Always 0 in idle, working, needs-you, sleeping and stuck",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-grips-in"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-left": {
+     "deg": 158,
+     "dx": -84,
+     "dy": -140
+    },
+    "last-pupils": {
+     "dx": -4,
+     "dy": -1
+    },
+    "last-hood": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It looks to one side and to the other through the gap. Then it looks at you, and at once it pulls the edge of the sheet down over its eyes (hood dy 38), waits, and lifts it again very slowly to peek.",
+    "working": "It writes with all the nibs under its hem at once, one after the other like a wave from left to right, and the two long arms sign nothing. Its eyes follow the wave.",
+    "needs-you": "It holds one long arm with its pen nib straight up next to its head. The two eyes look at you out of the gap, the hood is up.",
+    "celebrating": "It crouches until 0.4 s, then it jumps and for once the sheet falls open: you see its whole laughing face. mouth-open and eyes-glad are on from 0.4 s to 1.6 s without a break, hood at -5 all that time. Then it quickly hides again.",
+    "sleeping": "The sheet has slumped into a heap, its edge hangs over the closed eyes. Very slow, deep breath.",
+    "stuck": "It has fallen flat and stays there. Its eyes stay OPEN and dazed, eyes-closed and mouth-open are 0 all the time. Only a few arm tips twitch and the pupils wander. The hood stays at 0.",
+    "talking": "The sheet opens and shuts with each word (mouth-open), the eyes look to the side in between, one fin flaps."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "last-all": {
+      "sx": 0.75
+     },
+     "last-fin-right": {
+      "deg": 14
+     }
+    }
+   }
+  }
+ }
+}

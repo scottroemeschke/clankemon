@@ -1,0 +1,1450 @@
+{
+ "about": "A jackal carved from wood, with volcano glass on its back and a tail that is an ax. A lumberjack: hearty, strong, good-natured. Its body is hard and moves with weight. The red beard of wood shavings is the only soft part: it springs and bobs after every movement.",
+ "forms": {
+  "baby": {
+   "about": "A pup that sits on the floor, facing the viewer, a bit to the left. Ears that are too big, one with a notch. One single red shaving curls under its chin. Its tail lies on the floor at the right and ends in a lump of stone that is far too heavy for it.",
+   "box": [
+    10,
+    90,
+    330,
+    390
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The head with everything on it, sinking onto the body. dy>0 crouches. The body gets lower with it.",
+     "at": [
+      170,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ]
+     },
+     "ids": [
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 27
+     }
+    },
+    "baby-body-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0088
+      }
+     },
+     "at": [
+      180,
+      443
+     ]
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      180,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears and beard. deg<0 tips it to the left, deg>0 to the right.",
+     "at": [
+      166,
+      372
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it fall outwards (left), deg>0 pulls it up.",
+     "at": [
+      130,
+      284
+     ],
+     "range": {
+      "deg": [
+       -24,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear with the notch. deg>0 lets it fall outwards (right), deg<0 pulls it up.",
+     "at": [
+      200,
+      284
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "baby-beard": {
+     "what": "The single red shaving under its chin, springy like a coil. It bobs after every movement. sy stretches it.",
+     "at": [
+      164,
+      364
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.85,
+       1.2
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with the heavy lump of stone. deg<0 lifts the lump off the floor a bit, with great effort, then it drops with a thud.",
+     "at": [
+      212,
+      424
+     ],
+     "range": {
+      "deg": [
+       -13,
+       0
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front paw, turns at the shoulder. deg>0 lifts it to the left.",
+     "at": [
+      154,
+      398
+     ],
+     "range": {
+      "deg": [
+       -4,
+       24
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front paw, turns at the shoulder.",
+     "at": [
+      184,
+      398
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ]
+     }
+    },
+    "baby-leg-hind-far": {
+     "what": "The left hind foot, on the floor.",
+     "at": [
+      130,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-leg-hind-near": {
+     "what": "The right hind foot, on the floor.",
+     "at": [
+      216,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      151.0,
+      318.0
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3.5
+      ],
+      "dy": [
+       -3.5,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ]
+    },
+    "baby-brow-near": {
+     "what": "Brow over the near eye, a block of dark wood. dy<0 up: surprised or glad. deg>0 lowers its outer end: worried. deg<0: determined.",
+     "at": [
+      184,
+      288
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "baby-brow-far": {
+     "what": "Brow over the far eye. dy<0 up. deg<0 lowers its outer end: worried. deg>0: determined.",
+     "at": [
+      116,
+      290
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -14,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 138,
+     "dx": -36,
+     "dy": -44,
+     "sy": 2.1,
+     "sx": 1.15
+    },
+    "baby-head": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "It looks around, looks at its stone, tries to lift its tail: the lump comes up a tiny bit, trembles, and drops with a thud that makes the ears and the curl bounce.",
+    "needs-you": "It holds its left front paw high up beside its head and waves it, ears up, looking at you.",
+    "celebrating": "It ducks, then two happy hops, ears flying, with eyes-glad and mouth-open on from 0.1 s to 1.5 s. The stone thuds down last.",
+    "sleeping": "Its head has sunk onto its paws, the big ears hang to the sides. It breathes slowly, one ear twitches.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies flat, legs in the air. One foot twitches, the ears flop, the curls of the beard bob. Nothing else moves."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "baby-head": {
+      "deg": -6,
+      "dx": 6
+     },
+     "baby-ear-near": {
+      "deg": -14
+     },
+     "baby-ear-far": {
+      "deg": 28
+     },
+     "baby-tail": {
+      "deg": 104
+     },
+     "baby-arm-far": {
+      "deg": 35
+     },
+     "baby-arm-near": {
+      "deg": 12
+     },
+     "baby-leg-hind-far": {
+      "deg": 30
+     },
+     "baby-leg-hind-near": {
+      "deg": 4
+     },
+     "baby-beard": {
+      "deg": -30
+     },
+     "baby-pupils": {
+      "dx": -2,
+      "dy": 2
+     },
+     "baby-brow-near": {
+      "deg": 12
+     },
+     "baby-brow-far": {
+      "deg": -12
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A jackal on all fours, seen from the side, facing left. It carries its tail high behind it: a wooden handle with a hatchet of glass at the top, the edge to the right. A red beard of curled shavings hangs from its jaw. Hard and strong, and it moves with a swing.",
+   "box": [
+    215,
+    -20,
+    680,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      539.0,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, the legs get shorter with it. deg<0 leans forward (left).",
+     "at": [
+      539.0,
+      341.5
+     ],
+     "range": {
+      "dy": [
+       -3,
+       22
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 56
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      539.0,
+      359.5
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and beard. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      465.2,
+      260.5
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 24
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. deg<0 forward (left), deg>0 back.",
+     "at": [
+      404.0,
+      186.7
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear with the notch. deg<0 forward (left), deg>0 back.",
+     "at": [
+      452.6,
+      192.1
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "grown-beard": {
+     "what": "The beard of red shavings, springy. deg>0 swings it to the left, deg<0 to the right. sy makes it bounce. It follows every movement a bit later.",
+     "at": [
+      427.4,
+      265.9
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sy": 0.62
+     }
+    },
+    "grown-burn": {
+     "what": "The red shaving on its cheek, springy.",
+     "at": [
+      463.4,
+      202.9
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "sy": [
+       0.94,
+       1.08
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, which is its ax. deg>0 swings it to the right and down: at 105 the edge of the ax hits the floor behind it. That is how it chops: slowly up to -14, fast down to 105, a short stop with a tremble, and up again.",
+     "at": [
+      620.0,
+      289.3
+     ],
+     "range": {
+      "deg": [
+       -14,
+       105
+      ]
+     },
+     "sleep": {
+      "deg": 77
+     }
+    },
+    "grown-leg-front-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      448.1,
+      423.4
+     ]
+    },
+    "grown-leg-front-far": {
+     "what": "The far front leg, turns at the shoulder. It stands on the floor. deg>0 swings it forward (left).",
+     "at": [
+      449.0,
+      314.5
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "grown-leg-front-far-shin": {
+     "what": "The far front leg, below the elbow.",
+     "at": [
+      448.1,
+      390.1
+     ],
+     "range": {
+      "deg": [
+       -4,
+       10
+      ]
+     }
+    },
+    "grown-leg-front-far-paw-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0155
+      }
+     },
+     "at": [
+      448.1,
+      423.4
+     ]
+    },
+    "grown-leg-front-far-paw": {
+     "what": "The far front leg, the paw. deg>0 lifts the toes.",
+     "at": [
+      449.0,
+      431.5
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "grown-leg-front-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      485.9,
+      423.4
+     ]
+    },
+    "grown-leg-front-near": {
+     "what": "The near front leg, turns at the shoulder. It stands on the floor. deg>0 swings it forward (left).",
+     "at": [
+      486.8,
+      314.5
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "grown-leg-front-near-shin": {
+     "what": "The near front leg, below the elbow.",
+     "at": [
+      485.9,
+      390.1
+     ],
+     "range": {
+      "deg": [
+       -4,
+       10
+      ]
+     }
+    },
+    "grown-leg-front-near-paw-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0155
+      }
+     },
+     "at": [
+      485.9,
+      423.4
+     ]
+    },
+    "grown-leg-front-near-paw": {
+     "what": "The near front leg, the paw. deg>0 lifts the toes.",
+     "at": [
+      486.8,
+      431.5
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "grown-leg-hind-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      573.2,
+      423.4
+     ]
+    },
+    "grown-leg-hind-far": {
+     "what": "The far hind leg, turns at the hip. It stands on the floor. deg>0 swings it forward (left).",
+     "at": [
+      555.2,
+      323.5
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "grown-leg-hind-far-shin": {
+     "what": "The far hind leg, below the knee.",
+     "at": [
+      573.2,
+      377.5
+     ],
+     "range": {
+      "deg": [
+       -4,
+       10
+      ]
+     }
+    },
+    "grown-leg-hind-far-paw-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0155
+      }
+     },
+     "at": [
+      573.2,
+      423.4
+     ]
+    },
+    "grown-leg-hind-far-paw": {
+     "what": "The far hind leg, the paw. deg>0 lifts the toes.",
+     "at": [
+      573.2,
+      431.5
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "grown-leg-hind-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      614.6,
+      423.4
+     ]
+    },
+    "grown-leg-hind-near": {
+     "what": "The near hind leg, turns at the hip. It stands on the floor. deg>0 swings it forward (left).",
+     "at": [
+      596.6,
+      323.5
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "grown-leg-hind-near-shin": {
+     "what": "The near hind leg, below the knee.",
+     "at": [
+      614.6,
+      377.5
+     ],
+     "range": {
+      "deg": [
+       -4,
+       10
+      ]
+     }
+    },
+    "grown-leg-hind-near-paw-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": 0.0155
+      }
+     },
+     "at": [
+      614.6,
+      423.4
+     ]
+    },
+    "grown-leg-hind-near-paw": {
+     "what": "The near hind leg, the paw. deg>0 lifts the toes.",
+     "at": [
+      614.6,
+      431.5
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      413.9,
+      213.25
+     ],
+     "range": {
+      "dx": [
+       -2.4000000000000004,
+       2.8000000000000003
+      ],
+      "dy": [
+       -2.8000000000000003,
+       2.4000000000000004
+      ]
+     },
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ]
+    },
+    "grown-brow-near": {
+     "what": "Brow over the near eye, a block of dark wood. dy<0 up: surprised or glad. deg>0 lowers its outer end: worried. deg<0: determined.",
+     "at": [
+      436.4,
+      192.1
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-brow-far": {
+     "what": "Brow over the far eye. dy<0 up. deg<0 lowers its outer end: worried. deg>0: determined.",
+     "at": [
+      388.7,
+      194.8
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -14,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-front-far": {
+     "deg": 112,
+     "dx": -26,
+     "dy": -22,
+     "sy": 1.15
+    },
+    "grown-leg-front-far-shin": {
+     "deg": 34
+    },
+    "grown-leg-front-far-paw": {
+     "deg": -6,
+     "sx": 0.8,
+     "sy": 1.3
+    },
+    "grown-head": {
+     "deg": 5,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It stands there proudly. The ax sways a little over its back, the beard swings after it, one ear turns to a sound, a blink.",
+    "working": "It chops wood with its tail, in a steady rhythm: the ax goes up (grown-tail deg -14), swings down behind it to the floor (deg 105) with a thud that makes the beard bounce, and comes up again. It looks ahead, happy with its work.",
+    "needs-you": "It holds its far front paw high up in front of its head and waves it, brows up, ears up.",
+    "celebrating": "It ducks, then a big jump with eyes-glad and mouth-open on from 0.1 s to 1.5 s, the beard flies up, the ax swings high. It lands and squashes.",
+    "sleeping": "It lies on its belly, the head on its paws, ears hanging, the ax down on the floor behind it. The beard rises and falls with its breath.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies flat, legs in the air. One foot twitches, the ears flop, the curls of the beard bob. Nothing else moves."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-head": {
+      "deg": 16,
+      "dy": 16
+     },
+     "grown-ear-far": {
+      "deg": -78
+     },
+     "grown-ear-near": {
+      "deg": 70
+     },
+     "grown-tail": {
+      "deg": 66
+     },
+     "grown-beard": {
+      "deg": -20,
+      "sy": 0.8
+     },
+     "grown-leg-front-far": {
+      "deg": 38
+     },
+     "grown-leg-front-far-shin": {
+      "deg": 40
+     },
+     "grown-leg-front-near": {
+      "deg": 16
+     },
+     "grown-leg-front-near-shin": {
+      "deg": 62
+     },
+     "grown-leg-hind-far": {
+      "deg": -12
+     },
+     "grown-leg-hind-far-shin": {
+      "deg": -40
+     },
+     "grown-leg-hind-near": {
+      "deg": -40
+     },
+     "grown-leg-hind-near-shin": {
+      "deg": -30
+     },
+     "grown-pupils": {
+      "dy": 2
+     },
+     "grown-brow-near": {
+      "deg": 12
+     },
+     "grown-brow-far": {
+      "deg": -12
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy jackal that sits on the floor like a block, facing the viewer. Front legs like logs, a red beard of shavings down to the floor, large blades of glass on its shoulders. At the right its tail stands up like the handle of an ax and carries a double ax. Very heavy, good-natured, slow.",
+   "box": [
+    590,
+    -110,
+    700,
+    590
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      920,
+      445
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The head, going down with the shoulders. dy>0 sinks. The body and the front legs get lower with it.",
+     "at": [
+      890,
+      300
+     ],
+     "range": {
+      "dy": [
+       -4,
+       18
+      ]
+     },
+     "ids": [
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "last-body-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0041
+      }
+     },
+     "at": [
+      900,
+      443
+     ]
+    },
+    "last-body": {
+     "what": "Breathing: the body with the blades on its shoulders.",
+     "at": [
+      900,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and beard. deg<0 tips it to the left, deg>0 to the right.",
+     "at": [
+      868,
+      235
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 12
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 falls outwards (left).",
+     "at": [
+      826,
+      138
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear with the notch. deg>0 falls outwards (right).",
+     "at": [
+      906,
+      138
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "last-beard": {
+     "what": "The whole beard of red shavings, springy. deg swings it, sy makes it bounce. It follows every movement a bit later.",
+     "at": [
+      866,
+      236
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.76
+     }
+    },
+    "last-burn": {
+     "what": "The red shavings on its cheeks, springy.",
+     "at": [
+      866,
+      152
+     ],
+     "range": {
+      "dy": [
+       -3,
+       4
+      ],
+      "sy": [
+       0.94,
+       1.08
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail, which is its double ax. deg<0 leans it to the left over its own back, deg>0 swings it to the right.",
+     "at": [
+      1040,
+      424
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -11
+     }
+    },
+    "last-leg-hind": {
+     "what": "The haunch with the hind foot, on the floor.",
+     "at": [
+      1030,
+      420
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-arm-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0079
+      }
+     },
+     "at": [
+      788,
+      411
+     ]
+    },
+    "last-arm-far": {
+     "what": "The left front leg, thick as a log, turns at the shoulder. It stands on the floor. deg>0 lifts it to the left.",
+     "at": [
+      788,
+      290
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "last-arm-far-shin": {
+     "what": "The left front leg, below the elbow.",
+     "at": [
+      788,
+      390
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "last-arm-far-paw-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0112
+      }
+     },
+     "at": [
+      788,
+      411
+     ]
+    },
+    "last-arm-far-paw": {
+     "what": "The left front leg, the paw. deg>0 lifts the toes.",
+     "at": [
+      788,
+      424
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     }
+    },
+    "last-arm-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0079
+      }
+     },
+     "at": [
+      960,
+      411
+     ]
+    },
+    "last-arm-near": {
+     "what": "The right front leg, thick as a log, turns at the shoulder. It stands on the floor.",
+     "at": [
+      960,
+      290
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-arm-near-shin": {
+     "what": "The right front leg, below the elbow.",
+     "at": [
+      960,
+      390
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "last-arm-near-paw-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": 0.0112
+      }
+     },
+     "at": [
+      960,
+      411
+     ]
+    },
+    "last-arm-near-paw": {
+     "what": "The right front leg, the paw. deg>0 lifts the toes.",
+     "at": [
+      960,
+      424
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      858.5,
+      168.0
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3.5
+      ],
+      "dy": [
+       -3.5,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ]
+    },
+    "last-brow-near": {
+     "what": "Brow over the near eye, a block of dark wood. dy<0 up: surprised or glad. deg>0 lowers its outer end: worried. deg<0: determined.",
+     "at": [
+      897,
+      138
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "last-brow-far": {
+     "what": "Brow over the far eye. dy<0 up. deg<0 lowers its outer end: worried. deg>0: determined.",
+     "at": [
+      818,
+      145
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -14,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 124,
+     "dx": -6,
+     "dy": -34,
+     "sy": 1.12
+    },
+    "last-arm-far-shin": {
+     "deg": 26
+    },
+    "last-arm-far-paw": {
+     "deg": -4,
+     "sx": 0.72,
+     "sy": 1.55
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 10
+    }
+   },
+   "ideas": {
+    "idle": "It sits there like a trunk, calm and pleased. It breathes deeply, the beard moves with it, the ax leans to one side and back, an ear turns.",
+    "working": "It nods to its own rhythm while its ax swings from side to side like a heavy pendulum (last-tail from -10 to 10), and with every swing the beard bounces. One front paw taps along.",
+    "needs-you": "It holds its left front paw high up beside its head and waves it slowly, brows up, ears up.",
+    "celebrating": "It ducks, then one heavy jump with eyes-glad and mouth-open on from 0.1 s to 1.6 s. The beard flies, the ax swings, and it lands with a thud and a deep squash.",
+    "sleeping": "It has sunk into itself, chin down in its own beard, ears hanging, the ax leaning against its back. Slow, deep breaths.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies flat, legs in the air. One foot twitches, the ears flop, the curls of the beard bob. Nothing else moves."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "last-all": {
+      "sx": 0.8
+     },
+     "last-head": {
+      "deg": 8,
+      "dx": -6
+     },
+     "last-ear-far": {
+      "deg": 26
+     },
+     "last-ear-near": {
+      "deg": 60
+     },
+     "last-tail": {
+      "deg": -164
+     },
+     "last-arm-far": {
+      "deg": -6
+     },
+     "last-arm-near": {
+      "deg": -24
+     },
+     "last-arm-near-shin": {
+      "deg": -14
+     },
+     "last-leg-hind": {
+      "deg": -12
+     },
+     "last-beard": {
+      "deg": 14
+     },
+     "last-brow-near": {
+      "deg": 14
+     },
+     "last-brow-far": {
+      "deg": -14
+     }
+    }
+   }
+  }
+ }
+}

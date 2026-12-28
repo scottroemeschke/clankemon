@@ -1,0 +1,989 @@
+{
+ "about": "The Loch Ness monster as a nesting doll. Each hump is one painted wooden doll and slides into the larger one in front of it. It's camera-shy: when somebody looks, it pushes itself together. Slow and flowing, like in water.",
+ "forms": {
+  "baby": {
+   "about": "One single small doll, cut open at the top. A baby sea monster sits inside, leans its flippers on the edge and peeks out. Its tail sticks out at the back.",
+   "box": [
+    -30,
+    110,
+    380,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      155,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-shell": {
+     "what": "The doll. It breathes with sx and sy.",
+     "at": [
+      155,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.02
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head. dy>0 pulls it down into the doll until only the eyes peek over the edge, dy<0 stretches it out.",
+     "at": [
+      180,
+      350
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -10,
+       30
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -3
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks back.",
+     "at": [
+      160,
+      288
+     ],
+     "range": {
+      "dx": [
+       -11,
+       2
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     },
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ]
+    },
+    "baby-tail": {
+     "what": "The little tail. dx<0 slides it into the doll. deg wags it.",
+     "at": [
+      215,
+      425
+     ],
+     "range": {
+      "dx": [
+       -14,
+       4
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dx": -10,
+      "deg": 8
+     }
+    },
+    "baby-arm-far": {
+     "what": "The flipper on the left, leans on the edge. deg flaps it.",
+     "at": [
+      104,
+      358
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-arm-near": {
+     "what": "The flipper on the right, leans on the edge. deg flaps it. In needs-you and celebrating this is the one that goes up high next to the head and waves.",
+     "at": [
+      206,
+      342
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-fin": {
+     "what": "The fin behind the jaw. deg flaps it.",
+     "at": [
+      200,
+      284
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.8,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-tail-gap": {
+     "follows": {
+      "joint": "baby-tail",
+      "dx": -1,
+      "deg": -1
+     },
+     "at": [
+      215,
+      425
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -96,
+     "dx": 14,
+     "dy": -4,
+     "sx": 1.35,
+     "sy": 1.35
+    },
+    "baby-head": {
+     "deg": -3,
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, looks around with its pupils, sinks into its doll until only the eyes peek over the edge (baby-head dy 28), waits, and comes up again.",
+    "needs-you": "the right flipper is up high and waves, a calm face with a shut mouth, pupils at you.",
+    "talking": "mouth-open opens and shuts a few times, the head nods, the neck sways.",
+    "celebrating": "it ducks into its doll, then pops up and jumps with the doll, the right flipper up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "the head has sunk into the doll, the chin is behind the edge, eyes closed. Slow breathing.",
+    "stuck": "Lies on its back with its flippers flung out. Its eyes stay OPEN and dazed. One flipper and the tail twitch weakly."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "baby-head": {
+      "dy": -16,
+      "deg": 14
+     },
+     "baby-shell": {
+      "sx": 0.94
+     },
+     "baby-arm-far": {
+      "deg": 44
+     },
+     "baby-arm-near": {
+      "deg": 34,
+      "dx": -8
+     },
+     "baby-tail": {
+      "deg": -8,
+      "dx": -26,
+      "sy": 0.8
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits low in the ground like in water, with a long neck, and looks back over its shoulder: did anybody see that? Its humps are nesting dolls and half pushed together.",
+   "box": [
+    190,
+    -90,
+    600,
+    570
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      500,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-one": {
+     "what": "The first hump, the biggest doll. It breathes with sx and sy.",
+     "at": [
+      500,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "grown-rear": {
+     "what": "The second hump with its flipper and the tail. dx<0 slides it into the first one, like a doll into the next larger one. dx>0 pulls it out.",
+     "at": [
+      612,
+      445
+     ],
+     "range": {
+      "dx": [
+       -46,
+       14
+      ]
+     },
+     "sleep": {
+      "dx": -52
+     }
+    },
+    "grown-two-gap": {
+     "follows": {
+      "joint": "grown-rear",
+      "dx": -1
+     },
+     "at": [
+      590,
+      445
+     ]
+    },
+    "grown-tail": {
+     "what": "The tail. dx<0 slides it into the second hump. deg sways it.",
+     "at": [
+      650,
+      420
+     ],
+     "range": {
+      "dx": [
+       -26,
+       6
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dx": -20,
+      "deg": 10
+     }
+    },
+    "grown-neck": {
+     "what": "The long neck, fixed at the ground. The head goes with it. deg sways it, sy<1 pulls it in.",
+     "at": [
+      455,
+      445
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.84,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.36
+     }
+    },
+    "grown-head-ride": {
+     "follows": {
+      "joint": "grown-neck",
+      "deg": 1,
+      "dx": 1,
+      "dy": {
+       "dy": 1,
+       "sy": -295
+      }
+     },
+     "at": [
+      455,
+      445
+     ]
+    },
+    "grown-head": {
+     "what": "The head, looks to the right. deg>0 lowers the nose, deg<0 lifts it.",
+     "at": [
+      442,
+      156
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -4,
+       8
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "dy": 24,
+      "dx": -6
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, back to you, dx>0 looks right.",
+     "at": [
+      460,
+      138
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ]
+    },
+    "grown-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide.",
+     "at": [
+      460,
+      120
+     ],
+     "range": {
+      "dy": [
+       -5,
+       6
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The front flipper on the right. deg turns the flipper at the shoulder: it pats the ground.",
+     "at": [
+      476,
+      372
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-arm-far": {
+     "what": "The front flipper on the left. deg turns the flipper at the shoulder: it pats the ground. In needs-you and celebrating this is the one that goes up high next to the head and waves.",
+     "at": [
+      420,
+      366
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-leg-near": {
+     "what": "The rear flipper. deg turns the flipper at the shoulder: it pats the ground.",
+     "at": [
+      660,
+      402
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-fin": {
+     "what": "The fin behind the jaw. deg flaps it.",
+     "at": [
+      416,
+      152
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.8,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-tail-gap": {
+     "follows": {
+      "joint": "grown-tail",
+      "dx": -1,
+      "deg": -1
+     },
+     "at": [
+      650,
+      420
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 76,
+     "dx": -22,
+     "dy": -72,
+     "sx": 1.45,
+     "sy": 1.45
+    },
+    "grown-neck": {
+     "deg": 2
+    },
+    "grown-pupils": {
+     "dx": 0
+    }
+   },
+   "ideas": {
+    "idle": "it breathes. The humps slide in a little and slowly out again. The neck sways, the pupils look around, whether anybody has seen it. The end of the tail sways.",
+    "working": "it swims on the spot: the humps push into one another (dx<0) and stretch out again like an inchworm, the flippers row in turns, the head nods along.",
+    "needs-you": "the far flipper is up high and waves, a calm face with a shut mouth, pupils at you.",
+    "talking": "mouth-open opens and shuts a few times, the head nods, the neck sways.",
+    "celebrating": "first it makes itself short (humps in, neck sy down), then everything pops out to its full length and it jumps, with the flipper up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "all humps are pushed into one another, the neck is pulled in, the chin lies on the ground. Slow breathing with the first hump.",
+    "stuck": "Lies on its back with its flippers flung out. Its eyes stay OPEN and dazed. One flipper and the tail twitch weakly."
+   },
+   "fallen": {
+    "turn": 178,
+    "pose": {
+     "grown-neck": {
+      "deg": -82,
+      "sx": 0.55,
+      "dx": 50,
+      "dy": -84
+     },
+     "grown-head": {
+      "deg": -16
+     },
+     "grown-tail": {
+      "deg": 26
+     },
+     "grown-rear": {
+      "dx": 6
+     },
+     "grown-arm-near": {
+      "deg": 60
+     },
+     "grown-arm-far": {
+      "deg": 70,
+      "dx": 40
+     },
+     "grown-leg-near": {
+      "deg": 50
+     },
+     "grown-lids": {
+      "dy": -5
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge and proud: neck high, three humps pulled out to their full length. For the first time, somebody sees the whole of it. The humps are nesting dolls.",
+   "box": [
+    500,
+    -120,
+    780,
+    600
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-one": {
+     "what": "The first hump, the biggest doll. It breathes with sx and sy.",
+     "at": [
+      850,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.988,
+       1.015
+      ],
+      "sy": [
+       0.98,
+       1.025
+      ]
+     }
+    },
+    "last-rear": {
+     "what": "The second hump with its flipper. The third one and the tail go with it. dx<0 slides it into the first one, like a doll into the next larger one. dx>0 pulls it out.",
+     "at": [
+      1010,
+      445
+     ],
+     "range": {
+      "dx": [
+       -70,
+       8
+      ]
+     },
+     "sleep": {
+      "dx": -80
+     }
+    },
+    "last-two-gap": {
+     "follows": {
+      "joint": "last-rear",
+      "dx": -1
+     },
+     "at": [
+      978,
+      445
+     ]
+    },
+    "last-end": {
+     "what": "The third hump with the tail. dx<0 slides it into the second one.",
+     "at": [
+      1104,
+      445
+     ],
+     "range": {
+      "dx": [
+       -40,
+       5
+      ]
+     },
+     "sleep": {
+      "dx": -42
+     }
+    },
+    "last-three-gap": {
+     "follows": {
+      "joint": "last-end",
+      "dx": -1
+     },
+     "at": [
+      1094,
+      445
+     ]
+    },
+    "last-tail": {
+     "what": "The tail. dx<0 slides it into the third hump. deg sways it.",
+     "at": [
+      1125,
+      420
+     ],
+     "range": {
+      "dx": [
+       -22,
+       4
+      ],
+      "deg": [
+       -8,
+       7
+      ]
+     },
+     "sleep": {
+      "dx": -14,
+      "deg": 6
+     }
+    },
+    "last-neck": {
+     "what": "The long, thick neck, fixed at the ground. The head goes with it. deg sways it, sy<1 pulls it in.",
+     "at": [
+      785,
+      445
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.84,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.36
+     }
+    },
+    "last-head-ride": {
+     "follows": {
+      "joint": "last-neck",
+      "deg": 1,
+      "dx": 1,
+      "dy": {
+       "dy": 1,
+       "sy": -360
+      }
+     },
+     "at": [
+      785,
+      445
+     ]
+    },
+    "last-head": {
+     "what": "The head. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      800,
+      92
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -4,
+       8
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 30,
+      "dx": -2
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks back.",
+     "at": [
+      760,
+      68
+     ],
+     "range": {
+      "dx": [
+       -2,
+       8
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ]
+    },
+    "last-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide.",
+     "at": [
+      760,
+      50
+     ],
+     "range": {
+      "dy": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The front flipper on the right. deg turns the flipper at the shoulder: it pats the ground.",
+     "at": [
+      828,
+      350
+     ],
+     "range": {
+      "deg": [
+       -9,
+       11
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-arm-far": {
+     "what": "The front flipper on the left. deg turns the flipper at the shoulder: it pats the ground. In needs-you and celebrating this is the one that goes up high next to the head and waves.",
+     "at": [
+      742,
+      362
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-leg-near": {
+     "what": "The rear flipper. deg turns the flipper at the shoulder: it pats the ground.",
+     "at": [
+      1050,
+      390
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-fin": {
+     "what": "The fin behind the jaw. deg flaps it.",
+     "at": [
+      822,
+      88
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.8,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-tail-gap": {
+     "follows": {
+      "joint": "last-tail",
+      "dx": -1,
+      "deg": -1
+     },
+     "at": [
+      1125,
+      420
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 90,
+     "dx": -26,
+     "dy": -118,
+     "sx": 1.55,
+     "sy": 1.55
+    },
+    "last-neck": {
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "it breathes. The humps slide in a little and slowly out again. The neck sways, the pupils look around, whether anybody has seen it. The end of the tail sways.",
+    "working": "it swims on the spot: the humps push into one another (dx<0) and stretch out again like an inchworm, the flippers row in turns, the head nods along.",
+    "needs-you": "the far flipper is up high and waves, a calm face with a shut mouth, pupils at you.",
+    "talking": "mouth-open opens and shuts a few times, the head nods, the neck sways.",
+    "celebrating": "first it makes itself short (humps in, neck sy down), then everything pops out to its full length and it jumps, with the flipper up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "all humps are pushed into one another, the neck is pulled in, the chin lies on the ground. Slow breathing with the first hump.",
+    "stuck": "Lies on its back with its flippers flung out. Its eyes stay OPEN and dazed. One flipper and the tail twitch weakly."
+   },
+   "fallen": {
+    "turn": 178,
+    "pose": {
+     "last-neck": {
+      "deg": -78,
+      "sx": 0.62,
+      "dx": 70,
+      "dy": -118
+     },
+     "last-head": {
+      "deg": 12
+     },
+     "last-tail": {
+      "deg": 20
+     },
+     "last-arm-near": {
+      "deg": 56
+     },
+     "last-arm-far": {
+      "deg": 66,
+      "dx": 50
+     },
+     "last-leg-near": {
+      "deg": 50
+     },
+     "last-lids": {
+      "dy": -6
+     }
+    }
+   }
+  }
+ }
+}

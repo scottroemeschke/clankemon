@@ -1,0 +1,1276 @@
+{
+ "about": "An aye-aye, a kind of lemur with a bushy tail, one very long finger and huge ears like open umbrellas, in which rings of pixels glow. It's eager: it taps on the ground, listens to the echo with a tilted head, and is ready before you've finished your sentence. Quick, precise movements, then a moment of perfectly still listening.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground with a head half as big as the whole. One ear is open, the other one still shut. The long finger of its left hand is on the ground.",
+   "box": [
+    -10,
+    90,
+    370,
+    390
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy>0 looks down.",
+     "at": [
+      158,
+      328
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them: eager, or surprised.",
+     "at": [
+      158,
+      296
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-tail": {
+     "what": "The bushy tail on the ground at the right. deg wags it: >0 to the right, <0 to the left.",
+     "at": [
+      222,
+      428
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-hip": {
+     "what": "Body, head and ears above the paws. dy>0 crouches.",
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-ears-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "baby-body-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.011
+      }
+     },
+     "at": [
+      185,
+      444
+     ]
+    },
+    "baby-body": {
+     "what": "The body. It breathes with sx and sy.",
+     "at": [
+      185,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with both ears. deg tilts it: <0 to the left, >0 to the right. It listens with a tilt. dy>0 lowers it.",
+     "at": [
+      160,
+      376
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "baby-head",
+      "baby-ears"
+     ],
+     "sleep": {
+      "dy": 44,
+      "dx": -4,
+      "deg": -7
+     }
+    },
+    "baby-ear-far": {
+     "what": "The open ear at the left, an umbrella with lights. deg<0 lowers it, deg>0 lifts it. sx and sy together: <1 folds it a bit, >1 opens it wide.",
+     "at": [
+      118,
+      290
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.82,
+       1.1
+      ],
+      "sy": [
+       0.82,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": -26,
+      "sx": 0.74,
+      "sy": 0.74
+     }
+    },
+    "baby-ear-near": {
+     "what": "The ear that is still shut, at the right. deg>0 lowers it, deg<0 lifts it. It twitches.",
+     "at": [
+      204,
+      308
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm. dy<0 lifts it a bit.",
+     "at": [
+      134,
+      394
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-finger": {
+     "what": "The long finger of the left hand. deg>0 lifts its tip off the ground, back to 0 taps on the ground: tap, tap.",
+     "at": [
+      110,
+      424
+     ],
+     "range": {
+      "deg": [
+       0,
+       26
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm. deg>0 swings the paw to the left, dy<0 lifts it a bit.",
+     "at": [
+      190,
+      386
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "baby-hand": {
+     "what": "The paw of the right arm, at the wrist. It waves with deg.",
+     "at": [
+      184,
+      434
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-leg": {
+     "what": "The hind leg on the ground.",
+     "at": [
+      212,
+      440
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On the whole time during the jump in celebrating, and nowhere else",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -150,
+     "dx": 46,
+     "dy": -34,
+     "sy": 1.2
+    },
+    "baby-hand": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, looks around, taps twice with its finger, tilts the head, and the open ear widens. Once the shut ear twitches, as if it wanted to open too.",
+    "needs-you": "One paw is up next to its head and waves a little: Sir! The head never tilts to the right, or it hides the paw. The eyes are on you, the brows are high, the open ear is wide.",
+    "startled": "Both ears jump up, then the brows.",
+    "celebrating": "It hops with glad eyes and a laugh the whole time, one paw up, the ears spring.",
+    "sleeping": "The chin is on its paws, the eyes are shut, the open ear is folded. It breathes slowly.",
+    "stuck": "It has tipped over. Its eyes stay OPEN and dazed. The finger taps once, weakly."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "baby-tail": {
+      "deg": 9
+     },
+     "baby-ear-far": {
+      "deg": 40,
+      "sx": 0.8,
+      "sy": 0.8
+     },
+     "baby-ear-near": {
+      "deg": -60
+     },
+     "baby-arm-far": {
+      "deg": -35
+     },
+     "baby-head": {
+      "deg": 10
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits upright and attentive. Its left arm stands on the ground, with the long finger ready to tap. Its right hand lies on its knee. Both ears are wide open.",
+   "box": [
+    310,
+    -80,
+    450,
+    560
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy>0 looks down.",
+     "at": [
+      526,
+      211
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them: eager, or surprised.",
+     "at": [
+      526,
+      172
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-tail": {
+     "what": "The bushy tail on the ground at the right. deg wags it: >0 to the right, <0 to the left.",
+     "at": [
+      606,
+      420
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-hip": {
+     "what": "Body, collar, head and ears. The legs stay on the ground. dy>0 crouches, deg<0 leans to the left, forward.",
+     "at": [
+      545,
+      436
+     ],
+     "range": {
+      "dy": [
+       -4,
+       12
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-ears-hold",
+      "grown-collar-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 24,
+      "deg": -3
+     }
+    },
+    "grown-body-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0056
+      }
+     },
+     "at": [
+      545,
+      444
+     ]
+    },
+    "grown-body": {
+     "what": "The body. It breathes with sx and sy.",
+     "at": [
+      545,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with both ears. deg tilts it: <0 to the left, >0 to the right. It listens with a tilt. dy>0 lowers it.",
+     "at": [
+      530,
+      272
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "grown-head",
+      "grown-ears"
+     ],
+     "sleep": {
+      "dy": 62,
+      "dx": -14,
+      "deg": -12
+     }
+    },
+    "grown-collar": {
+     "what": "The fur of neck and chest, with one faint wave of light: the echo has reached it. sx and sy together ruffle it for a moment.",
+     "at": [
+      532,
+      240
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.08
+      ],
+      "sy": [
+       0.94,
+       1.12
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear, an umbrella with rings of light. deg<0 lowers it, deg>0 lifts it. sx and sy together: <1 folds it, >1 opens it wide.",
+     "at": [
+      478,
+      196
+     ],
+     "range": {
+      "deg": [
+       -18,
+       16
+      ],
+      "sx": [
+       0.8,
+       1.08
+      ],
+      "sy": [
+       0.8,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": -34,
+      "sx": 0.68,
+      "sy": 0.68
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear, an umbrella with rings of light. deg>0 lowers it, deg<0 lifts it. sx and sy together: <1 folds it, >1 opens it wide.",
+     "at": [
+      584,
+      192
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ],
+      "sx": [
+       0.8,
+       1.08
+      ],
+      "sy": [
+       0.8,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 38,
+      "sx": 0.68,
+      "sy": 0.68
+     }
+    },
+    "grown-arm-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0058
+      },
+      "dx": {
+       "deg": 0
+      }
+     },
+     "at": [
+      420,
+      442
+     ]
+    },
+    "grown-arm-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": {
+       "dy": 0.8
+      }
+     },
+     "at": [
+      600,
+      290
+     ]
+    },
+    "grown-arm-far": {
+     "what": "The left arm, which stands on the ground.",
+     "at": [
+      492,
+      298
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "Its lower half, from the elbow.",
+     "at": [
+      452,
+      350
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-finger": {
+     "what": "The long finger of the left hand. deg>0 lifts its tip off the ground, back to 0 taps on the ground. This is its habit: tap, tap, then it listens.",
+     "at": [
+      414,
+      420
+     ],
+     "range": {
+      "deg": [
+       0,
+       24
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm. The hand lies on the knee. deg<0 moves the elbow away from the body.",
+     "at": [
+      602,
+      294
+     ],
+     "range": {
+      "deg": [
+       -8,
+       4
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "Its lower half, from the elbow. deg>0 lifts the hand from the knee, 0 pats it.",
+     "at": [
+      630,
+      360
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The hand of the right arm, at the wrist. It waves with deg.",
+     "at": [
+      574,
+      390
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg on the ground.",
+     "at": [
+      512,
+      430
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg on the ground.",
+     "at": [
+      588,
+      430
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot. deg>0 lifts the toes, for a small tap.",
+     "at": [
+      600,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On the whole time during the jump in celebrating, and nowhere else",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -98,
+     "dx": 6,
+     "dy": -6
+    },
+    "grown-forearm-near": {
+     "deg": -162
+    },
+    "grown-hand-near": {
+     "deg": -8
+    }
+   },
+   "ideas": {
+    "idle": "Tap, tap with the long finger. Then it holds still, tilts its head, and the ears open a bit wider, one after the other. The fur on its chest swells a moment later: the echo.",
+    "working": "It taps in a steady, quick beat with the long finger. After every few taps it listens: ears wide, head tilted, eyes to the side, and the fur on its chest answers.",
+    "needs-you": "It salutes: its right hand is up at its head and waves a little. Eyes on you, brows high, ears wide. It doesn't look away.",
+    "startled": "The ears fold and spring open again, then the brows go up.",
+    "celebrating": "It jumps with glad eyes and a laugh the whole time, one hand up, ears wide open.",
+    "sleeping": "It has sunk down with its chin on its knees, the ears folded like wet umbrellas, eyes shut. Slow breath.",
+    "stuck": "It fell over. Its eyes stay OPEN and dazed. One ear still opens and folds slowly."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "grown-tail": {
+      "deg": 9
+     },
+     "grown-ear-far": {
+      "deg": -40
+     },
+     "grown-ear-near": {
+      "deg": 60,
+      "sx": 0.55,
+      "sy": 0.55
+     },
+     "grown-arm-near": {
+      "deg": -60
+     },
+     "grown-arm-far": {
+      "deg": -50
+     },
+     "grown-forearm-far": {
+      "deg": -20
+     },
+     "grown-head": {
+      "deg": 12
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant that sits like a mountain on both hands, in long, shaggy fur. Three waves of light run through it, from the ears down to the ground. Bushy cream brows. Kind, slow and heavy, but it still hears everything.",
+   "box": [
+    690,
+    -90,
+    540,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy>0 looks down.",
+     "at": [
+      922,
+      186
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them: eager, or surprised.",
+     "at": [
+      922,
+      156
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-tail": {
+     "what": "The bushy tail on the ground at the right. deg wags it: >0 to the right, <0 to the left.",
+     "at": [
+      1010,
+      430
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-hip": {
+     "what": "Its whole weight: coat, head and ears. dy>0 sinks down.",
+     "at": [
+      926,
+      440
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "ids": [
+      "last-ears-hold",
+      "last-echo-2-hold",
+      "last-echo-1-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "last-body-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0037
+      }
+     },
+     "at": [
+      926,
+      445
+     ]
+    },
+    "last-arm-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0055
+      }
+     },
+     "at": [
+      846,
+      442
+     ]
+    },
+    "last-arm-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0055
+      }
+     },
+     "at": [
+      1006,
+      442
+     ]
+    },
+    "last-echo-1": {
+     "what": "The first and brightest wave in its fur: the mane around the neck. sx and sy together: it swells when the echo passes. Always echo-1 first, then echo-2, then echo-3, each a bit later. It also breathes like that.",
+     "at": [
+      926,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.07
+      ]
+     }
+    },
+    "last-echo-2": {
+     "what": "The second wave in its fur, over the shoulders. sx and sy together.",
+     "at": [
+      926,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.06
+      ]
+     }
+    },
+    "last-echo-3": {
+     "what": "The third and faintest wave in its fur, down to the ground. sx and sy together.",
+     "at": [
+      926,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with both ears. deg tilts it: <0 to the left, >0 to the right. dy>0 lowers it.",
+     "at": [
+      924,
+      236
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "last-head",
+      "last-ears"
+     ],
+     "sleep": {
+      "dy": 54,
+      "dx": -8,
+      "deg": -9
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear, an umbrella with rings of light. deg<0 lowers it, deg>0 lifts it. sx and sy together: <1 folds it, >1 opens it wide.",
+     "at": [
+      872,
+      176
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "sx": [
+       0.82,
+       1.06
+      ],
+      "sy": [
+       0.82,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -30,
+      "sx": 0.72,
+      "sy": 0.72
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear, an umbrella with rings of light. deg>0 lowers it, deg<0 lifts it. sx and sy together: <1 folds it, >1 opens it wide.",
+     "at": [
+      984,
+      172
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "sx": [
+       0.82,
+       1.06
+      ],
+      "sy": [
+       0.82,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 34,
+      "sx": 0.72,
+      "sy": 0.72
+     }
+    },
+    "last-arm-far": {
+     "what": "The heavy left arm, which stands on the ground.",
+     "at": [
+      842,
+      280
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "last-finger-far": {
+     "what": "The long finger of the left hand. deg>0 lifts its tip off the ground, back to 0 taps on the ground, slow and heavy.",
+     "at": [
+      826,
+      404
+     ],
+     "range": {
+      "deg": [
+       0,
+       20
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The heavy right arm, which stands on the ground.",
+     "at": [
+      1012,
+      280
+     ],
+     "range": {
+      "deg": [
+       -3,
+       2
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "The hand of the right arm, at the wrist. It waves with deg.",
+     "at": [
+      1006,
+      392
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-finger-near": {
+     "what": "The long finger of the right hand. deg>0 lifts its tip off the ground, back to 0 taps.",
+     "at": [
+      984,
+      404
+     ],
+     "range": {
+      "deg": [
+       0,
+       20
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On the whole time during the jump in celebrating, and nowhere else",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": -141,
+     "dx": -4,
+     "dy": -16
+    },
+    "last-hand-near": {
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "One slow, heavy tap. Then the echo rolls through it: first the ears, then echo-1, echo-2, echo-3, each a bit later. It nods.",
+    "working": "Both long fingers tap in turns, slowly and steadily, and with each beat the echo rolls down through the three waves of its fur. The head sways along.",
+    "needs-you": "It salutes: its huge right hand is up next to its head and waves a little. Eyes on you, brows high.",
+    "startled": "The ears spring wide open, then the brows go up.",
+    "celebrating": "A heavy jump with glad eyes and a laugh the whole time, one arm up, all three waves of fur fly up one after the other.",
+    "sleeping": "It has sunk into its own fur, chin on its chest, ears folded, eyes shut. The fur rises and sinks with its breath.",
+    "stuck": "It fell over, and that took a while. Its eyes stay OPEN and dazed. One ear opens and folds slowly."
+   },
+   "fallen": {
+    "turn": -98,
+    "pose": {
+     "last-tail": {
+      "deg": -42
+     },
+     "last-ear-far": {
+      "deg": -60,
+      "sx": 0.5,
+      "sy": 0.5
+     },
+     "last-ear-near": {
+      "deg": 40
+     },
+     "last-head": {
+      "deg": -8,
+      "dx": 10
+     },
+     "last-echo-3": {
+      "sx": 0.7
+     },
+     "last-echo-2": {
+      "sx": 0.78
+     },
+     "last-echo-1": {
+      "sx": 0.9
+     },
+     "last-arm-far": {
+      "dx": 24,
+      "deg": 4
+     },
+     "last-arm-near": {
+      "deg": -22,
+      "dx": -10
+     }
+    }
+   }
+  }
+ }
+}

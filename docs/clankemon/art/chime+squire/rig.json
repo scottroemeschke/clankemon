@@ -1,0 +1,1005 @@
+{
+ "about": "A giant sloth in a nightshirt of heavy chain mail, a drowsy guard. Everything about it is slow and soft. The mail is heavy: it moves late, swings a little and settles. The gems on the hem swing like chimes.",
+ "forms": {
+  "baby": {
+   "about": "It lies on its belly and holds its head up. The shirt of mail is far too big: both empty sleeves lie flat on the floor, left and right in front, and the rest trails behind it to the right.",
+   "box": [
+    -20,
+    150,
+    390,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      446
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Head and wool collar together. dy>0 sinks to the floor, dy<0 pushes up, deg<0 leans left.",
+     "at": [
+      160,
+      420
+     ],
+     "range": {
+      "dy": [
+       -6,
+       8
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-ruff-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-body": {
+     "what": "The body under the mail, for breathing.",
+     "at": [
+      230,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg<0 tips it to the left, deg>0 to the right, dy>0 nods down.",
+     "at": [
+      156,
+      384
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 44,
+      "deg": -9
+     }
+    },
+    "baby-ruff": {
+     "what": "The wool collar, follows a breath.",
+     "at": [
+      152,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left sleeve, empty and floppy. deg>0 lifts it off the floor.",
+     "at": [
+      122,
+      392
+     ],
+     "range": {
+      "deg": [
+       -1,
+       34
+      ],
+      "sx": [
+       0.94,
+       1.05
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right sleeve, empty and floppy. deg<0 lifts it off the floor.",
+     "at": [
+      188,
+      396
+     ],
+     "range": {
+      "deg": [
+       -34,
+       1
+      ],
+      "sx": [
+       0.94,
+       1.05
+      ]
+     }
+    },
+    "baby-chimes": {
+     "what": "The gem at the end of the shirt. It swings.",
+     "at": [
+      334,
+      410
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      147,
+      318
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-lids": {
+     "what": "Both heavy upper lids. dy>0 lets them sink while it fights with sleep, dy<0 opens the eyes wide.",
+     "at": [
+      147,
+      318
+     ],
+     "range": {
+      "dy": [
+       -8,
+       4.8
+      ]
+     },
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-lids"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 62,
+     "dx": -2,
+     "dy": -2,
+     "sx": 1.08
+    },
+    "baby-head": {
+     "deg": 3
+    },
+    "baby-lids": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "Its lids sink, its head slowly nods forward, then it wakes up with a small start and looks around as if nothing had happened.",
+    "working": "It pats the floor with both empty sleeves in turn, slowly.",
+    "celebrating": "It hops on its belly and flaps both sleeves. eyes-glad and mouth-open are both on from 0.1 s to 1.4 s, during the whole jump.",
+    "sleeping": "The head lies on the floor on its sleeves, and only the breath moves.",
+    "stuck": "It lies on its back, flat, both sleeves flung out. Its eyes stay OPEN and dazed.",
+    "needs-you": "It holds the left sleeve up high next to its head, the empty end flops over, and looks at you calmly, mouth shut."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "baby-hip": {
+      "deg": -4
+     },
+     "baby-head": {
+      "deg": -36
+     },
+     "baby-arm-far": {
+      "deg": 16
+     },
+     "baby-arm-near": {
+      "deg": -8
+     },
+     "baby-lids": {
+      "dy": -9
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on two short legs and leans on the long gem claws of its left hand, like a guard on his sword: these stay planted on the ground. The other arm hangs down on the right. Thick tail on the ground behind.",
+   "box": [
+    310,
+    -60,
+    460,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, the planted claws stay on the ground.",
+     "at": [
+      545,
+      400
+     ],
+     "range": {
+      "dy": [
+       -2,
+       15
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold",
+      "grown-ruff-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "grown-body": {
+     "what": "The body in its shirt of mail, for breathing.",
+     "at": [
+      540,
+      240
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-ruff": {
+     "what": "The wool collar, follows a breath.",
+     "at": [
+      524,
+      250
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with its hair. deg<0 lets it droop to the left, deg>0 straightens it, dy>0 nods down.",
+     "at": [
+      520,
+      250
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ],
+      "dy": [
+       -4,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "dy": 30
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left sleeve above the planted claws.",
+     "at": [
+      474,
+      250
+     ],
+     "range": {
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "grown-hand-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -1,
+      "sy": {
+       "dy": -0.0064
+      }
+     },
+     "at": [
+      375,
+      446
+     ]
+    },
+    "grown-arm-near": {
+     "what": "The right arm that hangs down, with its sleeve. deg<0 swings it out to the right and up, deg>0 swings it to the left.",
+     "at": [
+      600,
+      256
+     ],
+     "range": {
+      "deg": [
+       -40,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-hand-near": {
+     "what": "The right hand with its gem claws, at the wrist.",
+     "at": [
+      674,
+      336
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left leg.",
+     "at": [
+      482,
+      376
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right leg.",
+     "at": [
+      604,
+      376
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The thick tail on the ground.",
+     "at": [
+      610,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       2
+      ]
+     }
+    },
+    "grown-chimes": {
+     "what": "The gem that hangs from the hem. It swings like a chime.",
+     "at": [
+      541,
+      392
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 66
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      482,
+      180
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-lids": {
+     "what": "Both heavy upper lids. dy>0 lets them sink while it fights with sleep, dy<0 opens the eyes wide.",
+     "at": [
+      482,
+      180
+     ],
+     "range": {
+      "dy": [
+       -8,
+       4.8
+      ]
+     },
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-lids"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -128
+    },
+    "grown-hand-near": {
+     "deg": 6
+    },
+    "grown-head": {
+     "deg": 6
+    },
+    "grown-lids": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It nods off standing: lids sink, the head droops to the left, then it catches itself and stands straight again. The gem at the hem swings a little.",
+    "working": "It taps slowly with the claws of its right hand in the air, one after the other, and nods along.",
+    "celebrating": "It jumps heavily, right arm thrown up, head straight. eyes-glad and mouth-open are both on from 0.1 s to 1.4 s, during the whole jump.",
+    "sleeping": "It sleeps standing: sunk down, the head hangs deep over the planted claws. Slow breath.",
+    "stuck": "It lies on its back or side, flat, arms flung out. Its eyes stay OPEN and dazed.",
+    "needs-you": "It holds its right arm up high next to its head and keeps it there, calm face, mouth shut, and looks at you."
+   },
+   "fallen": {
+    "turn": 84,
+    "pose": {
+     "grown-head": {
+      "deg": 14
+     },
+     "grown-arm-near": {
+      "deg": -140
+     },
+     "grown-hand-near": {
+      "deg": 10
+     },
+     "grown-arm-far": {
+      "deg": -34
+     },
+     "grown-tail": {
+      "deg": 46,
+      "dx": -48,
+      "dy": 24
+     },
+     "grown-lids": {
+      "dy": -9
+     },
+     "grown-foot-far": {
+      "deg": 12
+     },
+     "grown-foot-near": {
+      "deg": -8
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant ground sloth as heavy as a hill, sitting on its haunches and resting on the planted gem claws of both hands. Mail from the hood down to the floor. A small bearded face, very calm.",
+   "box": [
+    590,
+    -90,
+    660,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps a little. sy squashes and stretches.",
+     "at": [
+      950,
+      446
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet. dy>0 sinks down, the planted claws stay on the ground.",
+     "at": [
+      960,
+      420
+     ],
+     "range": {
+      "dy": [
+       -2,
+       16
+      ],
+      "deg": [
+       -1,
+       1
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-arm-far-hold",
+      "last-arm-near-hold",
+      "last-ruff-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "last-body": {
+     "what": "The mountain of a body, for breathing.",
+     "at": [
+      1000,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "last-ruff": {
+     "what": "The wool on its chest, follows a breath.",
+     "at": [
+      820,
+      280
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The hooded head with its beard. deg<0 lowers the chin to the left, deg>0 lifts it, dy>0 nods down.",
+     "at": [
+      850,
+      220
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -6,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 48
+     }
+    },
+    "last-beard": {
+     "what": "The long beard. It sways.",
+     "at": [
+      784,
+      204
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm, planted on its claws.",
+     "at": [
+      800,
+      206
+     ],
+     "range": {
+      "deg": [
+       -1,
+       8
+      ]
+     }
+    },
+    "last-hand-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -1,
+      "sy": {
+       "dy": -0.0068
+      }
+     },
+     "at": [
+      728,
+      446
+     ]
+    },
+    "last-hand-far": {
+     "what": "The left hand with its claws, at the wrist.",
+     "at": [
+      728,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm, planted on its claws.",
+     "at": [
+      890,
+      190
+     ],
+     "range": {
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "last-hand-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -1,
+      "sy": {
+       "dy": -0.0078
+      }
+     },
+     "at": [
+      842,
+      446
+     ]
+    },
+    "last-hand-near": {
+     "what": "The right hand with its claws, at the wrist.",
+     "at": [
+      842,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The left hind foot.",
+     "at": [
+      925,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The right hind foot.",
+     "at": [
+      1030,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail on the ground.",
+     "at": [
+      1110,
+      420
+     ],
+     "range": {
+      "deg": [
+       -3,
+       1
+      ]
+     }
+    },
+    "last-chimes": {
+     "what": "The gems that hang from the hem. They sway to the side.",
+     "at": [
+      1000,
+      380
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -1,
+       2
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      774,
+      176
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-lids": {
+     "what": "Both heavy upper lids. dy>0 lets them sink while it fights with sleep, dy<0 opens the eyes wide.",
+     "at": [
+      774,
+      176
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3.5999999999999996
+      ]
+     },
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-lids"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 122
+    },
+    "last-hand-far": {
+     "deg": 8
+    },
+    "last-head": {
+     "deg": 3
+    },
+    "last-lids": {
+     "dy": -5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes like a hill, the lids sink, the head nods slowly down and comes up again. The gems at the hem sway.",
+    "working": "It nods slowly, in thought, and the beard sways.",
+    "celebrating": "A small, very heavy hop with its left arm thrown up, and everything shakes when it lands. eyes-glad and mouth-open are both on from 0.1 s to 1.4 s, during the whole jump.",
+    "sleeping": "It has sunk down, and the hooded head rests on its hands. Slow breath, the whole back rises.",
+    "stuck": "It has toppled on its back or side and lies there flat. Its eyes stay OPEN and dazed.",
+    "needs-you": "It lifts its left arm with the long claws high up next to its hood and keeps it there, calm face, mouth shut."
+   },
+   "fallen": {
+    "turn": 118,
+    "pose": {
+     "last-head": {
+      "deg": 18
+     },
+     "last-arm-far": {
+      "deg": 138
+     },
+     "last-hand-far": {
+      "deg": 24
+     },
+     "last-arm-near": {
+      "deg": -15
+     },
+     "last-hand-near": {
+      "deg": 14
+     },
+     "last-tail": {
+      "deg": -30
+     },
+     "last-lids": {
+      "dy": -7
+     }
+    }
+   }
+  }
+ }
+}

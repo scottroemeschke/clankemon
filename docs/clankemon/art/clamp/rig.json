@@ -1,0 +1,972 @@
+{
+ "about": "A seal in front and a crab behind: a velvety chest and head on a hard shell with four pointed legs, one huge claw and one tiny claw. About 40 cm, sturdy and upright. It moves in short, exact steps and stands very still in between, while its mane of light always flows.",
+ "forms": {
+  "baby": {
+   "about": "Sits low on four stubby legs, looks to the left and at the viewer. A pearl of light balances on top of its big head. The big claw reaches out to the left, the tiny claw lies on its belly.",
+   "box": [
+    10,
+    140,
+    320,
+    320
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: tail, shell, body, claws, head. dy<0 lifts it, deg rocks it left (<0) and right.",
+     "at": [
+      175,
+      435
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-claw-big-hold",
+      "baby-claw-tiny-hold",
+      "baby-head-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "Breathing: shell and belly swell.",
+     "at": [
+      175,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head, with the pearl and the mane. deg<0 tips it to the left, deg>0 to the right.",
+     "at": [
+      165,
+      385
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": -7
+     }
+    },
+    "baby-pearl": {
+     "what": "The pearl on top of the head. dy<0 throws it up, dx rolls it.",
+     "at": [
+      136,
+      258
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     }
+    },
+    "baby-tuft": {
+     "what": "The two locks of light on top of the head, with their traces. deg waves them.",
+     "at": [
+      164,
+      274
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-claw-big": {
+     "what": "The left arm with the big claw. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      134,
+      404
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-claw-big-c-pinch": {
+     "what": "Upper finger of the big claw. deg<0 closes it, deg>0 opens it.",
+     "at": [
+      82.4,
+      395.2
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-claw-tiny": {
+     "what": "The small right arm on the belly, with the tiny claw. deg waves it a little.",
+     "at": [
+      198,
+      400
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail flippers on the right. deg<0 lifts them, deg>0 lowers them.",
+     "at": [
+      224,
+      428
+     ],
+     "range": {
+      "deg": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right.",
+     "at": [
+      132,
+      328
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy bark",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "traces-off": {
+     "what": "the faded copies behind its mane are gone",
+     "hide": [
+      "baby-trace-in",
+      "baby-trace2-in"
+     ]
+    }
+   },
+   "asleep": [
+    "traces-off"
+   ],
+   "ideas": {
+    "idle": "Keeps the pearl in balance: head tips slowly, pearl rolls the other way with dx, tuft waves.",
+    "needs-you": "pupils go to the viewer, claw-big lifts and its pinch snaps twice, head tips to the right.",
+    "celebrating": "all hops, pearl flies up with dy and lands on the head again, mouth-open, claw-big up.",
+    "sleeping": "head sinks onto the claw, body breathes slowly, tuft hangs back, eyes-closed."
+   },
+   "raise": {
+    "baby-claw-big": {
+     "deg": 60,
+     "dx": -35,
+     "dy": -10
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on four pointed legs with its chest up, and looks to the left. The big claw is held in front like a shield. The tiny claw holds a glowing pearl at its chest. Its mane of light streams to the right and leaves faded copies behind.",
+   "box": [
+    255,
+    10,
+    520,
+    455
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, dx leans to a side, deg<0 leans forward (left).",
+     "at": [
+      540,
+      385
+     ],
+     "range": {
+      "dy": [
+       -5,
+       24
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 43
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-claw-big-hold",
+      "grown-claw-tiny-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "Breathing: chest and shell swell.",
+     "at": [
+      540,
+      385
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with crest and mane. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      480,
+      225
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -5,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 79,
+      "deg": -7,
+      "dx": 4
+     }
+    },
+    "grown-mane": {
+     "what": "The mane of light. deg<0 raises it, deg>0 lets it hang. sx makes it longer.",
+     "at": [
+      485,
+      180
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "grown-trace-1": {
+     "follows": {
+      "joint": "grown-mane",
+      "deg": 1.5,
+      "sx": 1.3
+     },
+     "at": [
+      485,
+      180
+     ]
+    },
+    "grown-trace-2": {
+     "follows": {
+      "joint": "grown-mane",
+      "deg": 2.1,
+      "sx": 1.7
+     },
+     "at": [
+      485,
+      180
+     ]
+    },
+    "grown-claw-big": {
+     "what": "The whole left arm with the big claw, from the shoulder. deg>0 lifts the claw to the face, deg<0 lowers it.",
+     "at": [
+      469,
+      316
+     ],
+     "range": {
+      "deg": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-claw-big-hand": {
+     "what": "The big claw from the wrist. deg<0 tips it to the left, deg>0 to the right, in front of the chest.",
+     "at": [
+      400,
+      365
+     ],
+     "range": {
+      "deg": [
+       -20,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-claw-big-c-pinch": {
+     "what": "The right finger of the big claw. deg<0 closes it, deg>0 opens it.",
+     "at": [
+      376,
+      334.5
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-claw-tiny": {
+     "what": "The small arm with the tiny claw and the pearl. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      531,
+      310
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-pearl": {
+     "what": "The pearl in the tiny claw. dy<0 lets it hover above it. sx and sy make it bigger.",
+     "at": [
+      465,
+      287
+     ],
+     "range": {
+      "dy": [
+       -16,
+       2
+      ],
+      "sx": [
+       0.9,
+       1.2
+      ],
+      "sy": [
+       0.9,
+       1.2
+      ]
+     }
+    },
+    "grown-leg-1": {
+     "what": "The front leg on the left, from the body. deg>0 lifts it forward.",
+     "at": [
+      489,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "grown-leg-1-shin": {
+     "what": "The lower half of the front leg. deg>0 stretches the tip forward (left), deg<0 pulls it in.",
+     "at": [
+      425,
+      378
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-leg-4": {
+     "what": "The back leg on the right, from the body. deg<0 lifts it backward.",
+     "at": [
+      599,
+      355
+     ],
+     "range": {
+      "deg": [
+       -10,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail flippers. deg<0 brings them to the left, deg>0 lowers them to the right.",
+     "at": [
+      612,
+      356
+     ],
+     "range": {
+      "deg": [
+       -7,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at the human.",
+     "at": [
+      424,
+      180
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 surprised, dy>0 stern.",
+     "at": [
+      430,
+      150
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy bark",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "traces-off": {
+     "what": "the faded copies behind its mane are gone",
+     "hide": [
+      "grown-trace-1-in",
+      "grown-trace-2-in"
+     ]
+    }
+   },
+   "asleep": [
+    "traces-off"
+   ],
+   "ideas": {
+    "idle": "body breathes, mane streams and the traces lag behind it, pupils keep watch to the left and right.",
+    "working": "Checks the pearl: pearl hovers up and glows, pupils follow it, claw-big-c-pinch clicks in rhythm, leg-1-shin taps.",
+    "needs-you": "pupils go to the human, claw-tiny lifts the pearl toward them, brows rise, head comes up.",
+    "startled": "hip drops, claw-big lifts in front of the face, brows go up, mane shoots up and gets longer.",
+    "celebrating": "all jumps, claw-big snaps in the air, pearl flies up, mouth-open, tail beats.",
+    "sleeping": "hip sinks to the ground between the legs, head rests behind the claw, mane hangs, body breathes slowly."
+   },
+   "raise": {
+    "grown-claw-big": {
+     "deg": 30,
+     "dx": -15
+    },
+    "grown-claw-big-hand": {
+     "deg": -20
+    }
+   }
+  },
+  "last": {
+   "about": "Crouches on four long legs and stares at the viewer, head low. The real claw is planted on the ground at the left. The tiny claw on the right holds a pearl that projects a giant claw of light over it.",
+   "box": [
+    665,
+    -40,
+    545,
+    510
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      910,
+      447
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: shell, head, the tiny arm and the claw of light. dy>0 crouches, dx sways.",
+     "at": [
+      890,
+      380
+     ],
+     "range": {
+      "dy": [
+       -7,
+       22
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 45
+     },
+     "ids": [
+      "last-body-hold",
+      "last-claw-tiny-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "Breathing: shell and chest swell.",
+     "at": [
+      884,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with crest and mane. deg tips it, dy>0 lowers it.",
+     "at": [
+      876,
+      330
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -7,
+       12
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 20,
+      "deg": -3
+     }
+    },
+    "last-mane": {
+     "what": "The mane of light behind the head. sx and sy make it flare up.",
+     "at": [
+      876,
+      300
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.94,
+       1.1
+      ],
+      "sy": [
+       0.94,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "last-trace-1": {
+     "follows": {
+      "joint": "last-mane",
+      "deg": 1.7,
+      "sx": 1.6,
+      "sy": 1.6
+     },
+     "at": [
+      876,
+      300
+     ]
+    },
+    "last-claw-big": {
+     "what": "The real claw on the ground at the left, with its arm. deg>0 lifts it off the ground.",
+     "at": [
+      848,
+      356
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "last-claw-big-c-pinch": {
+     "what": "The right finger of the real claw. deg<0 closes it, deg>0 opens it.",
+     "at": [
+      808.6,
+      412.5
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-claw-tiny": {
+     "what": "The small arm with the tiny claw, the pearl and the claw of light. deg<0 swings the giant claw to the left, deg>0 to the right.",
+     "at": [
+      940,
+      345
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-holo-claw": {
+     "what": "The giant claw of light, from the pearl. deg<0 strikes to the left, deg>0 pulls back, sx and sy make it grow and shrink.",
+     "at": [
+      1001,
+      268
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ],
+      "sx": [
+       0.85,
+       1.05
+      ],
+      "sy": [
+       0.85,
+       1.07
+      ]
+     }
+    },
+    "last-holo-pinch": {
+     "what": "The right finger of the claw of light. deg<0 snaps shut, deg>0 opens wider.",
+     "at": [
+      1079.7,
+      180.8
+     ],
+     "range": {
+      "deg": [
+       -26,
+       6
+      ]
+     }
+    },
+    "last-holo-trace-hold": {
+     "what": "The faded copies of the claw of light. dx and dy let them lag behind.",
+     "at": [
+      1052,
+      150
+     ],
+     "range": {
+      "dx": [
+       -14,
+       10
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     }
+    },
+    "last-pearl": {
+     "what": "The pearl in the tiny claw. sx and sy let it pulse.",
+     "at": [
+      1001,
+      269
+     ],
+     "range": {
+      "sx": [
+       0.9,
+       1.25
+      ],
+      "sy": [
+       0.9,
+       1.25
+      ]
+     }
+    },
+    "last-leg-1": {
+     "what": "The outer leg on the left. deg>0 lifts it.",
+     "at": [
+      830,
+      325
+     ],
+     "range": {
+      "deg": [
+       -2,
+       7
+      ]
+     }
+    },
+    "last-leg-4": {
+     "what": "The outer leg on the right. deg<0 lifts it.",
+     "at": [
+      960,
+      325
+     ],
+     "range": {
+      "deg": [
+       -7,
+       2
+      ]
+     }
+    },
+    "last-leg-4-shin": {
+     "what": "Its lower half. deg<0 stretches the tip outward (right), deg>0 pulls it in.",
+     "at": [
+      1076,
+      300
+     ],
+     "range": {
+      "deg": [
+       -7,
+       10
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a roar with two fangs",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "claw-off": {
+     "what": "the claw of light is switched off, only the pearl is left",
+     "hide": [
+      "last-holo-switch"
+     ]
+    },
+    "calm": {
+     "what": "no fangs, and no traces behind the mane",
+     "hide": [
+      "last-fangs",
+      "last-trace-1-in"
+     ]
+    }
+   },
+   "asleep": [
+    "claw-off",
+    "calm"
+   ],
+   "ideas": {
+    "idle": "body breathes, the claw of light sways with holo-claw and its traces lag behind, head moves slowly from side to side.",
+    "working": "holo-pinch snaps in a steady rhythm, pearl pulses with it, claw-big-c-pinch answers.",
+    "needs-you": "head rises and tips, holo-claw leans over to the human and holo-pinch snaps twice.",
+    "startled": "hip drops, claw-off and on again for a blink, then holo-claw is back at full size, mane flares.",
+    "celebrating": "all jumps, holo-claw grows and snaps, mouth-open, mane flares.",
+    "sleeping": "The claw of light goes out, hip sinks between the legs, chin on the ground, body breathes slowly."
+   },
+   "raise": {
+    "last-claw-big": {
+     "deg": 150,
+     "dx": -105,
+     "dy": -50,
+     "sy": 1.3
+    },
+    "last-claw-tiny": {
+     "deg": -6,
+     "sy": 1.03
+    }
+   }
+  }
+ }
+}

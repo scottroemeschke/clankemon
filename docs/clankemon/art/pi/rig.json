@@ -1,0 +1,878 @@
+{
+ "about": "A cheeky magpie that's a pie: glossy blue-black feathers, and a belly of baked pastry with a crimped edge and blue berries in it. It hops, tilts its head with quick jerks, and always has an eye on your things. The bigger it gets, the heavier and slower.",
+ "forms": {
+  "baby": {
+   "about": "A chick: a big round black head that sticks out of a small tart case like a filling. It sits, with two feet at the sides, looks up to the left, and has tiny wings.",
+   "box": [
+    10,
+    120,
+    340,
+    355
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything except the feet. deg tilts the tart like a wobbling bowl, sy<1 sinks down.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-wing-far-hold",
+      "baby-wing-near-hold",
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-rim-hold"
+     ],
+     "at": [
+      170,
+      443
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.03
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the tart case.",
+     "at": [
+      170,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-rim": {
+     "what": "The crimped edge around its neck. It breathes and bounces a little after each move.",
+     "at": [
+      170,
+      372
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the beak, deg<0 lowers it. It tilts its head a lot, that's how it's cheeky. dy>0 sinks into the tart.",
+     "at": [
+      172,
+      376
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 15
+     }
+    },
+    "baby-tail": {
+     "what": "The stub tail, points up right. deg<0 up, deg>0 down. It twitches.",
+     "at": [
+      218,
+      392
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "baby-wing-far": {
+     "what": "The tiny left wing. deg>0 lifts it, deg<0 lets it hang. It flaps quickly.",
+     "at": [
+      112,
+      382
+     ],
+     "range": {
+      "deg": [
+       -14,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-wing-near": {
+     "what": "The tiny right wing. deg<0 lifts it, deg>0 lets it hang. It flaps quickly.",
+     "at": [
+      228,
+      380
+     ],
+     "range": {
+      "deg": [
+       -40,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left foot. Stays on the ground.",
+     "at": [
+      134,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The right foot. Stays on the ground.",
+     "at": [
+      210,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look sideways at your things, dx<0 is left, then at you.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      150,
+      285
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6.0
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -92,
+     "dx": 22,
+     "dy": -22,
+     "sx": 1.6,
+     "sy": 1.35
+    },
+    "baby-head": {
+     "deg": -4,
+     "dx": -5
+    }
+   },
+   "ideas": {
+    "idle": "It tilts its head to one side, looks at something of yours, tilts it to the other side. The stub tail twitches.",
+    "needs-you": "One tiny wing is up high next to its head and stays there.",
+    "celebrating": "A hop with both wings flapping and a big laugh, eyes-glad on during the hop. The tart wobbles when it lands.",
+    "sleeping": "Its head has sunk down into the tart, eyes shut, and goes up and down with its breath."
+   }
+  },
+  "grown": {
+   "about": "A magpie that stands wide on two sturdy legs, chest toward you, bill to the left, head tilted. Its belly is a round pie. The long tail goes up to the right, the near wing hangs at its right side.",
+   "box": [
+    285,
+    -20,
+    560,
+    495
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head, wings and tail. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-far-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-wing-near-hold"
+     ],
+     "at": [
+      520,
+      392
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 38
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body, with the round pie on its front.",
+     "at": [
+      510,
+      402
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the thick bill, looks left. deg>0 lifts the bill, deg<0 lowers it. It often tilts, quickly like a bird, and then holds still. dx<0 pecks forward.",
+     "at": [
+      482,
+      216
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ],
+      "dx": [
+       -12,
+       8
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 24
+     }
+    },
+    "grown-tail": {
+     "what": "The long tail, points up right. deg<0 flicks it up, deg>0 lowers it. It flicks up after each hop.",
+     "at": [
+      592,
+      336
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "grown-wing-near": {
+     "what": "The folded near wing at its right side, hangs down. deg<0 lifts it outward to the right, deg>0 presses it to the body.",
+     "at": [
+      576,
+      226
+     ],
+     "range": {
+      "deg": [
+       -40,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-wing-near-tip": {
+     "what": "The long feathers at the end of the near wing. deg<0 spreads them outward, deg>0 folds them.",
+     "at": [
+      606,
+      266
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, mostly behind the body. deg>0 lifts it outward to the left.",
+     "at": [
+      440,
+      234
+     ],
+     "range": {
+      "deg": [
+       -4,
+       38
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg in black feather trousers. Stays on the ground. dy<0 lifts it for a small step.",
+     "at": [
+      456,
+      366
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg in black feather trousers. Stays on the ground. dy<0 lifts it for a small step.",
+     "at": [
+      554,
+      370
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left foot. It taps a little.",
+     "at": [
+      442,
+      428
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot. It taps a little.",
+     "at": [
+      576,
+      428
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look sideways at your things, dx<0 is left, then at you.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      450,
+      146
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4.5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -128,
+     "dx": 4,
+     "dy": -4
+    },
+    "grown-wing-near-tip": {
+     "deg": -6
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It looks sideways at your things, tilts its head with a jerk, holds still, tilts it back. Once the tail flicks up.",
+    "working": "It's busy sorting: the head pecks down and forward, comes up, tilts, pecks again, the near wing sweeps along, the feet step from one to the other, and the tail flicks at each peck. It never stops.",
+    "needs-you": "It holds its near wing up high next to its head and keeps it there, looking at you.",
+    "celebrating": "It crouches, hops high with both wings flung out and the tail up, with a big laugh and eyes-glad. It lands wide, and the tail flicks.",
+    "sleeping": "It has sat down on its pie, the bill rests on the crust, and the tail has sunk. The body swells and sinks."
+   }
+  },
+  "last": {
+   "about": "A mountain of a magpie, wide and very heavy, on two short thick legs. The chest is a round woven pie crust, a thick crimped pastry collar lies around its neck, and the head with the big bill is low in front at the left. A high back, a huge wing at its right side, a short cocked tail.",
+   "box": [
+    610,
+    -140,
+    700,
+    620
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, head, wings and tail. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "last-tail-hold",
+      "last-wing-far-hold",
+      "last-body-hold",
+      "last-head-hold",
+      "last-wing-near-hold",
+      "last-collar-back-hold",
+      "last-collar-front-hold"
+     ],
+     "at": [
+      930,
+      388
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body, with the round pie on its front.",
+     "at": [
+      930,
+      396
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the thick bill, looks left. deg>0 lifts the bill, deg<0 lowers it. It often tilts, quickly like a bird, and then holds still. dx<0 pecks forward.",
+     "at": [
+      868,
+      214
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dx": [
+       -12,
+       8
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 36
+     }
+    },
+    "last-tail": {
+     "what": "The long tail, points up right. deg<0 flicks it up, deg>0 lowers it. It flicks up after each hop.",
+     "at": [
+      1078,
+      292
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-wing-near": {
+     "what": "The folded near wing at its right side, hangs down. deg<0 lifts it outward to the right, deg>0 presses it to the body.",
+     "at": [
+      1012,
+      140
+     ],
+     "range": {
+      "deg": [
+       -26,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-wing-near-tip": {
+     "what": "The long feathers at the end of the near wing. deg<0 spreads them outward, deg>0 folds them.",
+     "at": [
+      1070,
+      206
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, mostly behind the body. deg>0 lifts it outward to the left.",
+     "at": [
+      790,
+      215
+     ],
+     "range": {
+      "deg": [
+       -3,
+       22
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg in black feather trousers. Stays on the ground. dy<0 lifts it for a small step.",
+     "at": [
+      788,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right leg in black feather trousers. Stays on the ground. dy<0 lifts it for a small step.",
+     "at": [
+      1022,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The left foot. It taps a little.",
+     "at": [
+      788,
+      418
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The right foot. It taps a little.",
+     "at": [
+      1022,
+      418
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look sideways at your things, dx<0 is left, then at you.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      828,
+      126
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4.5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-collar": {
+     "what": "The thick crimped pastry collar around its neck. It puffs up with sx and sy, and bounces after each move.",
+     "ids": [
+      "last-collar-back",
+      "last-collar-front"
+     ],
+     "at": [
+      872,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.06
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -106,
+     "dx": 24,
+     "dy": 4
+    },
+    "last-wing-near-tip": {
+     "deg": -6
+    },
+    "last-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes heavily, the collar goes along. It looks sideways at your things, tilts its head slowly, and pretends that nothing happened. The tail flicks once.",
+    "working": "It rummages: the big head pecks down and forward again and again, the wing sweeps things together, it shifts its weight from one foot to the other, and the collar bounces. It never stops.",
+    "needs-you": "It holds its huge wing up high above its back and keeps it there, looking at you.",
+    "celebrating": "It crouches deeply, heaves itself off the ground, both wings out, with a big laugh and eyes-glad. It lands like a sack of flour, and the collar bounces.",
+    "sleeping": "It has sunk to the ground over its feet, the bill rests on its woven chest, and the whole mountain rises and falls slowly."
+   }
+  }
+ }
+}

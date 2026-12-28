@@ -1,0 +1,966 @@
+{
+ "about": "An elegant mix of a llama and a great white shark, upright, with a long neck, banana-shaped ears, two shark fins as arms and a shark tail. Dark gray above and white below, with colors only on the inside of its ears, fins and mouth. A purple flame burns between its ears, and its hooves glow from inside. It is slim and light, and moves like a dancer or a fencer: smooth, precise, with sudden fast kicks.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground with both hooves toward us, on a short neck. The big head looks a bit to the left. A small purple flame burns between its ears. Its arms are two short shark fins.",
+   "box": [
+    20,
+    110,
+    310,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops, deg rocks from side to side, sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.03
+     }
+    },
+    "baby-body": {
+     "what": "The round body: breathing. sy>1 breathes in.",
+     "at": [
+      170,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "baby-head-hold": {
+     "what": "The head, leaning from the bottom of the neck. deg<0 leans to the left, deg>0 to the right, dy>0 pulls the head down between the shoulders.",
+     "at": [
+      170,
+      388
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 27
+     }
+    },
+    "baby-head": {
+     "what": "Only the head, with ears and flame. deg tilts it: deg<0 to the left.",
+     "at": [
+      168,
+      366
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it hang to the left.",
+     "at": [
+      131.6,
+      286.3
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 lets it hang to the right.",
+     "at": [
+      201.2,
+      288.0
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 48
+     }
+    },
+    "baby-quiff": {
+     "what": "The small purple flame on its head. sy makes it higher or lower, deg blows it to a side.",
+     "at": [
+      162.9,
+      277.6
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.9,
+       1.12
+      ],
+      "sy": [
+       0.7,
+       1.25
+      ]
+     },
+     "sleep": {
+      "sy": 0.6,
+      "sx": 0.9
+     }
+    },
+    "baby-fin-near": {
+     "what": "The right fin, pointing to the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      194,
+      396
+     ],
+     "range": {
+      "deg": [
+       -48,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-fin-far": {
+     "what": "The left fin, with colors inside. deg>0 lifts it up to the left.",
+     "at": [
+      140,
+      396
+     ],
+     "range": {
+      "deg": [
+       -14,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-tail": {
+     "what": "The shark tail, on the ground to the right. deg<0 lifts it.",
+     "at": [
+      212,
+      424
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right hoof, seen from below. deg wiggles it.",
+     "at": [
+      203,
+      440
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth wide open, with its colorful inside",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-fin-far": {
+     "deg": 85,
+     "dx": -50,
+     "dy": -45,
+     "sx": 1.9,
+     "sy": 1.9
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, quiff flickers all the time, one ear twitches, and foot-near wiggles once.",
+    "needs-you": "head-hold leans and head tilts, both ears go up, fin-near lifts high and waves, then a pause with a tilted head.",
+    "celebrating": "all squashes, then hops twice, both fins up, quiff shoots high, mouth-open.",
+    "sleeping": "head-hold is sunk onto the body, both ears hang, quiff is tiny. Only body, and a little head-hold, breathe."
+   }
+  },
+  "grown": {
+   "about": "Stands upright on its right leg like a dancer. The other knee is lifted in front, with the hoof in the air. One fin is stretched out to the left and shows its colorful inside, the other one hangs at its side like the tail of a coat. The shark tail is up behind it. It looks to the left, a bit toward us. Hands are empty.",
+   "box": [
+    270,
+    -60,
+    530,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hoof on the ground. dy<0 jumps, deg tips it over a bit, sy squashes and stretches.",
+     "at": [
+      562,
+      445
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the standing leg, with the lifted leg. dy>0 crouches a little, deg<0 leans forward (left), deg>0 leans back.",
+     "at": [
+      552,
+      346
+     ],
+     "range": {
+      "dy": [
+       -2,
+       13
+      ],
+      "deg": [
+       -8,
+       7
+      ]
+     },
+     "ids": [
+      "grown-up-back",
+      "grown-leg-far-hold",
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-fin-near-hold"
+     ],
+     "sleep": {
+      "dy": 78,
+      "deg": -46
+     }
+    },
+    "grown-body": {
+     "what": "The torso: breathing. sy>1 breathes in.",
+     "at": [
+      550,
+      352
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The long neck with the head. deg<0 bows forward (left), deg>0 stretches back proudly.",
+     "at": [
+      524,
+      270
+     ],
+     "range": {
+      "deg": [
+       -14,
+       9
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -34,
+      "dy": 4
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and flame. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      516,
+      188
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 66,
+      "dy": 0
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 turns it down to the left.",
+     "at": [
+      488.3,
+      118.5
+     ],
+     "range": {
+      "deg": [
+       -24,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 turns it down to the right.",
+     "at": [
+      531.6,
+      125.3
+     ],
+     "range": {
+      "deg": [
+       -14,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "grown-quiff": {
+     "what": "The purple flame between its ears, in the shape of a fin. sy makes it higher, deg blows it to a side.",
+     "at": [
+      509.6,
+      120.2
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.9,
+       1.15
+      ],
+      "sy": [
+       0.75,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sy": 0.6,
+      "sx": 0.9
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx>0 looks to the right, dy>0 looks down.",
+     "at": [
+      491.7,
+      147.4
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      491.7,
+      123.6
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "grown-fin-far": {
+     "what": "The fin that is stretched out to the left, with the colorful inside. deg>0 lifts it up, deg<0 lowers it.",
+     "at": [
+      498,
+      272
+     ],
+     "range": {
+      "deg": [
+       -26,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-fin-near": {
+     "what": "The fin at its right side. deg<0 swings it out and up to the right, deg>0 swings it to the front.",
+     "at": [
+      560,
+      272
+     ],
+     "range": {
+      "deg": [
+       -60,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-leg-far": {
+     "what": "The lifted leg from the hip. deg>0 lifts the knee higher, deg<0 lowers it.",
+     "at": [
+      528,
+      340
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     }
+    },
+    "grown-shin-far": {
+     "what": "The lower part of the lifted leg, with the glowing hoof. deg>0 kicks it forward (left), deg<0 pulls it back.",
+     "at": [
+      459,
+      344
+     ],
+     "range": {
+      "deg": [
+       -22,
+       62
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The shark tail. deg<0 swings it up, deg>0 swings it down.",
+     "at": [
+      580,
+      348
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 52,
+      "dy": -6,
+      "dx": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth wide open, with its colorful inside",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs are folded under it. Only for sleeping.",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-leg-lifted",
+      "grown-leg-near"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "grown-fin-far": {
+     "deg": 30
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, neck sways a little, quiff flickers all the time, tail swings slowly, shin-far dangles.",
+    "working": "It breaks something open that we cannot see: leg-far lifts, shin-far kicks forward fast, twice, with hip leaning back and quiff shooting up at each kick. Then it leans forward and looks at it with pupils and head.",
+    "needs-you": "fin-near swings far out and up, head tilts, brows go up, pupils look to the right at the human. Then fin-far waves two smaller times, then a pause.",
+    "startled": "hip jerks back, neck back, ears down, quiff flares up, eyes wide with brows up. Then it settles.",
+    "celebrating": "hip crouches and quiff gets low, then all jumps with both fins up, shin-far kicks, mouth-open, quiff at its highest. It lands and squashes.",
+    "sleeping": "It lies on its belly on folded legs, neck and head on the ground, ears down, flame tiny. Only body, and a little hip, breathe."
+   }
+  },
+  "last": {
+   "about": "Floats just above the ground. From the waist down it has no legs, only a huge tail of purple fire that sweeps to the right and ends in a shark's tail fin. The long neck arches to the left, with the head low and forward. One wing-like fin is raised behind it like a sail and shows its colors, the other one points down to the left like a blade.",
+   "box": [
+    610,
+    -60,
+    620,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. It floats: dy moves it up and down, dx left and right, deg tips it (deg<0 dives to the left).",
+     "at": [
+      940,
+      300
+     ],
+     "range": {
+      "dx": [
+       -26,
+       20
+      ],
+      "dy": [
+       -46,
+       4
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-hip": {
+     "what": "The solid upper half, on the fire. deg<0 lunges forward (left), deg>0 rears up.",
+     "at": [
+      930,
+      346
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "ids": [
+      "last-wing-far-hold",
+      "last-body-hold",
+      "last-neck-hold",
+      "last-wing-near-hold"
+     ],
+     "sleep": {
+      "deg": -18,
+      "dy": 42
+     }
+    },
+    "last-body": {
+     "what": "The torso with the flames that climb up on it: breathing. sy>1 breathes in.",
+     "at": [
+      930,
+      346
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-flames": {
+     "what": "The flames that climb up its belly. sy>1 makes them higher.",
+     "at": [
+      930,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.85,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.85
+     }
+    },
+    "last-neck": {
+     "what": "The long arched neck with the head. deg<0 strikes forward and down (left), deg>0 pulls back up.",
+     "at": [
+      922,
+      262
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -58,
+      "dy": 20
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and flames. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      860,
+      158
+     ],
+     "range": {
+      "deg": [
+       -12,
+       13
+      ]
+     },
+     "sleep": {
+      "deg": 70
+     }
+    },
+    "last-ear-far": {
+     "what": "The rear ear. deg>0 lays it back.",
+     "at": [
+      848,
+      114
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-ear-near": {
+     "what": "The front ear, pointing back. deg<0 raises it, deg>0 lays it down.",
+     "at": [
+      860,
+      140
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-quiff": {
+     "what": "The purple fire on its head. sy makes it higher, deg blows it to a side.",
+     "at": [
+      824,
+      124
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "sy": [
+       0.75,
+       1.3
+      ]
+     },
+     "sleep": {
+      "sy": 0.6,
+      "sx": 0.92
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx>0 looks to the right, dy>0 looks down.",
+     "at": [
+      800,
+      152
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them, which looks less angry.",
+     "at": [
+      800,
+      136
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The big raised fin with the colorful inside. deg>0 folds it back to the right, deg<0 swings it forward. sx<1 closes it.",
+     "at": [
+      940,
+      262
+     ],
+     "range": {
+      "deg": [
+       -16,
+       22
+      ],
+      "sx": [
+       0.8,
+       1.08
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 52,
+      "sy": 0.8,
+      "sx": 0.72
+     }
+    },
+    "last-wing-near": {
+     "what": "The fin that points down to the left, like a blade. deg>0 swings it up to the left, deg<0 swings it down.",
+     "at": [
+      930,
+      268
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "sx": 0.72
+     }
+    },
+    "last-tail": {
+     "what": "The whole tail of fire. deg<0 lifts its end, deg>0 lowers it.",
+     "at": [
+      930,
+      336
+     ],
+     "range": {
+      "deg": [
+       -10,
+       3
+      ]
+     }
+    },
+    "last-fluke": {
+     "what": "The tail fin at the end of the fire. deg beats it from side to side, sx and sy let it flare.",
+     "at": [
+      1112,
+      328
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ],
+      "sx": [
+       0.9,
+       1.15
+      ],
+      "sy": [
+       0.9,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 28,
+      "sx": 0.85,
+      "sy": 0.85
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth wide open, with its colorful inside",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows instead of the fierce ones",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brow-hold"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-calm"
+   ],
+   "raise": {
+    "last-wing-near": {
+     "deg": 130,
+     "dx": 40,
+     "dy": 10,
+     "sx": 1.2,
+     "sy": 1.2
+    },
+    "last-wing-far": {
+     "deg": 10,
+     "sx": 1.15,
+     "sy": 1.15
+    }
+   },
+   "ideas": {
+    "idle": "all floats slowly up and down, body breathes, flames and quiff flicker all the time, fluke swings slowly.",
+    "working": "It hunts through the air: hip lunges, neck strikes forward with mouth-open and snaps shut twice, tail and fluke beat strongly, wing-far opens and closes.",
+    "needs-you": "wing-near swings up high, brows go up, head tilts with pupils to the right at the human, then two small beats of wing-near, then a pause.",
+    "startled": "neck jerks back, wing-far snaps closed, quiff and flames flare up, brows up. Then it settles.",
+    "celebrating": "all sinks and hip pulls together, then all shoots up with both wings wide, neck back, mouth-open, flames, quiff and fluke at their biggest.",
+    "sleeping": "It has sunk to the ground, neck and head lie in front of it, the wing is folded back, the fire burns low. Only body, and a little hip, breathe."
+   }
+  }
+ }
+}

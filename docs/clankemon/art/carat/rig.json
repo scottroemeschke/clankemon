@@ -1,0 +1,891 @@
+{
+ "about": "An eagle made of red and white crystal, always hungry. Its feathers are hard, clear plates, and its neck is soft white down. The baby and the grown-up stand on one leg, quick and springy. The last form is a heavy, armored giant on two legs, whose folded wings are its shields. Nothing floats around it.",
+ "forms": {
+  "baby": {
+   "about": "A round chick with a huge head. It stands on one leg and holds the other foot up in front of it, on the left. It looks a bit left, toward the viewer. A few short crystal feathers on the back of its head point back.",
+   "box": [
+    40,
+    130,
+    250,
+    335
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole chick, fixed at its one foot. dy<0 hops. deg makes it wobble on its leg. sy squashes and stretches.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the leg. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-foot-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      172,
+      418
+     ],
+     "range": {
+      "dy": [
+       -2,
+       10
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 11
+     }
+    },
+    "baby-body": {
+     "what": "The round body. Breathing.",
+     "at": [
+      168,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with its crest. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      164,
+      366
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 6
+     }
+    },
+    "baby-crest": {
+     "what": "Three crystal feathers on the back of the head, they point back to the right. deg<0 raises them, deg>0 lays them flat.",
+     "at": [
+      196,
+      276
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.9,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-wing": {
+     "what": "The stubby wing on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      196,
+      364
+     ],
+     "range": {
+      "deg": [
+       -45,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-foot": {
+     "what": "The lifted foot on the left. deg>0 raises it, deg<0 lowers it. It begs with it.",
+     "at": [
+      160,
+      404
+     ],
+     "range": {
+      "deg": [
+       -10,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-tail": {
+     "what": "Short tail on the right. deg<0 lifts it.",
+     "at": [
+      196,
+      392
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "baby-pupil",
+      "baby-pupil-far"
+     ],
+     "at": [
+      145,
+      319
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "beak wide open, like a chick that wants food",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It wobbles a little on its one leg (all), and the crest follows a moment later.",
+    "needs-you": "It begs: mouth-open, head up, foot raised and shaken twice, wing flapping, then it waits and looks at you.",
+    "celebrating": "It hops on its one foot, wing flapping, with the crest up.",
+    "sleeping": "It sits down over its foot, head low and crest flat."
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -90,
+     "dx": 45,
+     "dy": -20,
+     "sx": 1.6,
+     "sy": 1.6
+    }
+   }
+  },
+  "grown": {
+   "about": "A proud eagle that stands on one leg and holds the other claw open toward the left, as if it wants something. Head and beak face left. Four big crystal feathers on the back of its head point back to the right, and white down covers its neck. The wing sticks out to the right.",
+   "box": [
+    300,
+    -20,
+    490,
+    485
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole eagle, fixed at its one foot. dy<0 jumps. deg sways on the leg. sy squashes and stretches.",
+     "at": [
+      548,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the leg. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-claw-hold",
+      "grown-wing-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      548,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 38
+     }
+    },
+    "grown-body": {
+     "what": "The body with its white gem chest. Breathing.",
+     "at": [
+      545,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with crest and white neck down. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      522,
+      246
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 14
+     }
+    },
+    "grown-wing": {
+     "what": "The wing on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      584,
+      280
+     ],
+     "range": {
+      "deg": [
+       -38,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-tips": {
+     "what": "The long feathers of the wing. deg<0 spreads them up, deg>0 folds them down. Follows the wing a moment later.",
+     "at": [
+      600,
+      286
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-claw": {
+     "what": "The lifted leg on the left. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      490,
+      352
+     ],
+     "range": {
+      "deg": [
+       -4,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-grip": {
+     "what": "The open claw at the end of the lifted leg. deg>0 tilts it up, deg<0 down. Small sx and sy: it grabs.",
+     "at": [
+      426,
+      378
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ],
+      "sx": [
+       0.82,
+       1.08
+      ],
+      "sy": [
+       0.82,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sx": 0.9,
+      "sy": 0.9
+     }
+    },
+    "grown-tail": {
+     "what": "The tail on the right. deg<0 lifts it.",
+     "at": [
+      592,
+      352
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised.",
+     "at": [
+      490,
+      170
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "grown-pupil",
+      "grown-pupil-far"
+     ],
+     "at": [
+      485,
+      193
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-crest": {
+     "what": "Four big crystal feathers on the back of the head, they point back to the right. deg<0 raises them when it's excited, deg>0 lays them flat.",
+     "at": [
+      526,
+      190
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-down": {
+     "what": "The soft white down around the neck. Large values puff it up.",
+     "at": [
+      510,
+      250
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.96,
+       1.1
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "beak wide open, a cry",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows",
+     "show": [
+      "grown-brows-rest"
+     ],
+     "hide": [
+      "grown-brows-angry"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-calm"
+   ],
+   "ideas": {
+    "idle": "It stands still on one leg and breathes. The claw opens and closes once, the crest sways a moment later.",
+    "working": "It sharpens its claw feathers: it looks down at its open claw, turns and closes it (claw, grip), nods, and looks up again, with the crest rising each time.",
+    "needs-you": "It leans toward you, holds out its claw and grabs at the air twice (claw, grip), with its beak open: it wants something.",
+    "startled": "Crest up, down puffed up, brows up, and it nearly loses its balance (all).",
+    "celebrating": "It crouches, jumps with its wing up, crest up and beak open, and lands on its one foot.",
+    "sleeping": "It sits down over its foot with its beak on its chest and its crest flat."
+   },
+   "raise": {
+    "grown-claw": {
+     "deg": 55,
+     "dx": -45,
+     "dy": -60
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, broad eagle that stands upright on two thick legs, like a knight. It's seen from the front, turned a bit to the left. Both wings are folded down at its sides like tall shields of crystal, wider than its body. Its head is low between its shoulders, and it stares at you. It's heavy: it moves slowly and with force, and it never flies. Its feet stay on the ground.",
+   "box": [
+    606,
+    -15,
+    656,
+    480
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole eagle, fixed at its two feet. dy<0 is a small, heavy hop. sy squashes and stretches.",
+     "at": [
+      908,
+      445
+     ],
+     "range": {
+      "dy": [
+       -22,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, thighs, both wings, head. dy>0 crouches, deg<0 leans to the left. A heavy stomp is dy down fast and up slowly.",
+     "ids": [
+      "last-thighs",
+      "last-body-hold",
+      "last-collar-hold",
+      "last-wing-hold",
+      "last-wing-far-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      908,
+      415
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "last-body": {
+     "what": "The crystal chest. Breathing.",
+     "at": [
+      908,
+      344
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-collar": {
+     "what": "The soft white down around the neck. Large values puff it up.",
+     "at": [
+      910,
+      190
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.1
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head, low between the shoulders. dy>0 ducks down behind the wings, deg<0 tilts it to the left, dx<0 pushes it forward.",
+     "at": [
+      915,
+      225
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -10,
+       8
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 28
+     }
+    },
+    "last-crest": {
+     "what": "Three crystal feathers on the back of the head. deg<0 raises them, deg>0 lays them flat.",
+     "at": [
+      938,
+      150
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-wing": {
+     "what": "The near wing, on the right: shoulder plates and shield. deg<0 opens it to the right, deg>0 closes it over the body.",
+     "at": [
+      1072,
+      112
+     ],
+     "range": {
+      "deg": [
+       -13,
+       4
+      ],
+      "dy": [
+       -10,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, on the left. deg>0 opens it to the left, deg<0 closes it over the body.",
+     "at": [
+      776,
+      116
+     ],
+     "range": {
+      "deg": [
+       -4,
+       13
+      ],
+      "dy": [
+       -10,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-plate": {
+     "what": "The large, cracked shield plate of the near wing. deg<0 swings it out. sy<1 pulls it in under the shoulder.",
+     "at": [
+      1060,
+      212
+     ],
+     "range": {
+      "deg": [
+       -6,
+       4
+      ],
+      "sy": [
+       0.92,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.84
+     }
+    },
+    "last-plate-back": {
+     "what": "The outer plate of the near wing. deg<0 swings it out a moment later, like a clatter.",
+     "at": [
+      1130,
+      205
+     ],
+     "range": {
+      "deg": [
+       -6,
+       4
+      ],
+      "sy": [
+       0.92,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.86
+     }
+    },
+    "last-plate-far": {
+     "what": "The large shield plate of the far wing. deg>0 swings it out.",
+     "at": [
+      762,
+      212
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ],
+      "sy": [
+       0.92,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.84
+     }
+    },
+    "last-plate-far-back": {
+     "what": "The outer plate of the far wing. deg>0 swings it out a moment later.",
+     "at": [
+      718,
+      200
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ],
+      "sy": [
+       0.92,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.88
+     }
+    },
+    "last-brows": {
+     "what": "Both brows, hard crystal. dy<0 is surprised.",
+     "at": [
+      888,
+      145
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "last-pupil",
+      "last-pupil-far"
+     ],
+     "at": [
+      880,
+      182
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "beak wide open, a roar",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows",
+     "show": [
+      "last-brows-rest"
+     ],
+     "hide": [
+      "last-brows-angry"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-calm"
+   ],
+   "ideas": {
+    "idle": "It stands like a wall and breathes slowly (body, collar). The plates of both wings settle against each other, one after another, and its eyes look around.",
+    "working": "It forges its armor: it opens one wing, looks at its plates and claps it shut with force, then the other one, and each time the outer plate clatters a moment later and the body gives way a bit (hip).",
+    "needs-you": "It opens both wings and shows its chest, pushes its head toward you, beak open, and claps the shields shut twice. Then it stares at you and waits.",
+    "startled": "Both shields slam shut in front of its body, it ducks its head down behind its shoulders, the crest goes up, and then it peeks out.",
+    "celebrating": "It crouches, then stretches up with both wings open and roars, makes one heavy hop, and the plates clatter as it lands.",
+    "sleeping": "It settles down over its feet with its shields closed around it and its head sunk into the down, like a rock."
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -125,
+     "sx": 0.7,
+     "sy": 0.7
+    }
+   }
+  }
+ }
+}

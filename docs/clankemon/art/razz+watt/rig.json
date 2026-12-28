@@ -1,0 +1,947 @@
+{
+ "about": "A four-legged triceratops, smoke gray, with a frill of lavender knitting. Its two long horns are glowing knitting needles, and it knits its own frill. Heavy and unhurried, always absorbed in its next row. Only the wool is light, and jumps at every bit of static.",
+ "forms": {
+  "baby": {
+   "about": "Lies on its belly, chin near the ground, and looks left and up at the small crooked patch of knitting between its two short needles. The tail is on the ground to the right.",
+   "box": [
+    -30,
+    130,
+    430,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The rump, for breathing.",
+     "at": [
+      220,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with needles and patch. deg>0 lifts the nose.",
+     "at": [
+      195,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ],
+      "dy": [
+       -8,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 7,
+      "deg": -2
+     }
+    },
+    "baby-frill": {
+     "what": "The knitted frill. sx, sy>1 stands up from static, <1 goes limp. The loose end of wool moves with it.",
+     "at": [
+      150,
+      310
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.07
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "deg": 3
+     }
+    },
+    "baby-needle-far": {
+     "what": "The left horn, a knitting needle. deg>0 tilts the tip right, toward the other one.",
+     "at": [
+      118,
+      312
+     ],
+     "range": {
+      "deg": [
+       -5,
+       9
+      ]
+     }
+    },
+    "baby-needle": {
+     "what": "The right horn, a knitting needle. deg<0 tilts the tip left, toward the other one.",
+     "at": [
+      182,
+      312
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dy<0 looks up at the needles.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil"
+     ],
+     "at": [
+      136,
+      364
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -3,
+       7
+      ]
+     }
+    },
+    "baby-yarn": {
+     "what": "The end of the wool that hangs from the patch. deg swings it.",
+     "at": [
+      258,
+      300
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with a tuft of wool. deg<0 lifts it.",
+     "at": [
+      268,
+      425
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front leg, only the paw is seen. deg>0 lifts it to the left.",
+     "at": [
+      112,
+      372
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The right paw. dy<0 lifts it a bit.",
+     "at": [
+      224,
+      440
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-leg": {
+     "what": "The hind foot.",
+     "at": [
+      262,
+      425
+     ],
+     "range": {
+      "deg": [
+       -2,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 100,
+     "dx": -42,
+     "dy": -42
+    }
+   },
+   "ideas": {
+    "idle": "It counts its stitches: pupils go up to the needles and slowly from one needle to the other, back down, a blink. Body breathes. The frill lifts a little from static and settles.",
+    "needs-you": "It looks up from its knitting at you, pupils to the middle, and holds its front leg up. The frill stands up wide.",
+    "celebrating": "all jumps, the frill pops wide open from static, eyes-glad and mouth-open on during the whole jump, the tail wags.",
+    "sleeping": "The head lies low, the frill has gone limp, eyes-closed. Only the body and the frill breathe, slowly."
+   }
+  },
+  "grown": {
+   "about": "Sits on its hind legs, the front legs straight, facing left and a bit toward the viewer. The knitted frill stands up behind its head. The tail lies to the right.",
+   "box": [
+    275,
+    10,
+    495,
+    470
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body and head together. deg<0 leans left, dy>0 sinks a little.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      525,
+      440
+     ],
+     "range": {
+      "dy": [
+       -2,
+       7
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The chest, for breathing.",
+     "at": [
+      525,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.62
+     }
+    },
+    "grown-head": {
+     "what": "The head with needles and frill. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      530,
+      300
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 90,
+      "deg": -2
+     }
+    },
+    "grown-frill": {
+     "what": "The knitted frill. sx, sy>1 stands up from static, <1 goes limp.",
+     "at": [
+      520,
+      215
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.07
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.02
+     }
+    },
+    "grown-needle-far": {
+     "what": "The left horn, a knitting needle. deg>0 tilts the tip right, toward the other one.",
+     "at": [
+      470,
+      182
+     ],
+     "range": {
+      "deg": [
+       -5,
+       9
+      ]
+     }
+    },
+    "grown-needle": {
+     "what": "The right horn, a knitting needle. deg<0 tilts the tip left, toward the other one.",
+     "at": [
+      548,
+      182
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dy<0 looks up at the needles.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil"
+     ],
+     "at": [
+      485,
+      224
+     ],
+     "range": {
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -3,
+       9
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with a tuft of wool. deg<0 lifts it.",
+     "at": [
+      605,
+      415
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-front-hold": {
+     "what": "The right front leg. It stays on the ground.",
+     "at": [
+      574,
+      342
+     ],
+     "range": {
+      "deg": [
+       -3,
+       2
+      ]
+     }
+    },
+    "grown-front-upper": {
+     "what": "Upper part of the right front leg. It folds away while it sleeps.",
+     "at": [
+      570,
+      420
+     ],
+     "range": {
+      "sy": [
+       0.98,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.12
+     }
+    },
+    "grown-paw": {
+     "what": "The right front paw. deg turns it at the wrist.",
+     "at": [
+      570,
+      412
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-arm-far-hold": {
+     "what": "The left front leg from the shoulder. deg>0 lifts it to the left.",
+     "at": [
+      478,
+      335
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ]
+     }
+    },
+    "grown-arm-far-upper": {
+     "what": "Upper part of the left front leg. It folds away while it sleeps.",
+     "at": [
+      480,
+      420
+     ],
+     "range": {
+      "sy": [
+       0.98,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.2
+     }
+    },
+    "grown-paw-far": {
+     "what": "The left front paw. deg turns it at the wrist.",
+     "at": [
+      480,
+      412
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg": {
+     "what": "The right hind leg.",
+     "at": [
+      615,
+      390
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left hind leg.",
+     "at": [
+      440,
+      390
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far-hold": {
+     "deg": 132,
+     "dx": -66,
+     "dy": -24,
+     "sy": 1.12
+    },
+    "grown-paw-far": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It counts its stitches: pupils go up to the needles and slowly from one needle to the other, back down, a blink. Body breathes. The frill lifts a little from static and settles.",
+    "working": "It knits: needle and needle-far tilt toward each other and apart in a quick, even beat, three times, a short rest, again. The frill tightens a little with each stitch, pupils up.",
+    "needs-you": "It looks up from its knitting at you, pupils to the middle, and holds its front leg up. The frill stands up wide.",
+    "celebrating": "all jumps, the frill pops wide open from static, eyes-glad and mouth-open on during the whole jump, the tail wags.",
+    "sleeping": "The head lies low, the frill has gone limp, eyes-closed. Only the body and the frill breathe, slowly."
+   }
+  },
+  "last": {
+   "about": "A huge bull on four short, thick legs, facing left with its head low. A knitted coat in three layers covers its back, and only its legs and a tuft of the tail stick out. Slow and very heavy.",
+   "box": [
+    570,
+    0,
+    660,
+    480
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The body with its coat. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "last-body-hold"
+     ],
+     "at": [
+      1000,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "last-body": {
+     "what": "Body and coat, for breathing.",
+     "at": [
+      1000,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-coat-top": {
+     "what": "The upper layer of the coat. sy>1, sx>1 puffs up from static, deg sways the hem.",
+     "at": [
+      1000,
+      80
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ]
+     }
+    },
+    "last-coat-mid": {
+     "what": "The middle layer of the coat. sy>1 puffs up, deg sways the hem.",
+     "at": [
+      1000,
+      150
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-coat-low": {
+     "what": "The lowest layer of the coat. deg sways the hem.",
+     "at": [
+      1000,
+      220
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.3
+     },
+     "at": [
+      900,
+      320
+     ]
+    },
+    "last-head": {
+     "what": "The heavy head with needles and frill. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      890,
+      320
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ],
+      "dy": [
+       -10,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3,
+      "deg": -1
+     }
+    },
+    "last-frill": {
+     "what": "The knitted frill. sx, sy>1 stands up from static, <1 goes limp.",
+     "at": [
+      822,
+      260
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.07
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.02
+     }
+    },
+    "last-needle-far": {
+     "what": "The left horn, a knitting needle. deg>0 tilts the tip right, toward the other one.",
+     "at": [
+      768,
+      240
+     ],
+     "range": {
+      "deg": [
+       -5,
+       9
+      ]
+     }
+    },
+    "last-needle": {
+     "what": "The right horn, a knitting needle. deg<0 tilts the tip left, toward the other one.",
+     "at": [
+      852,
+      238
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dy<0 looks up at the needles.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil"
+     ],
+     "at": [
+      785,
+      288
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "last-tail-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.1
+     },
+     "at": [
+      1140,
+      350
+     ]
+    },
+    "last-tail": {
+     "what": "The short tail with a tuft of wool, under the hem. deg<0 swings it to the right.",
+     "at": [
+      1140,
+      360
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left front leg, far side. deg>0 lifts it to the left.",
+     "at": [
+      806,
+      335
+     ],
+     "range": {
+      "deg": [
+       -2,
+       6
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The right front leg.",
+     "at": [
+      900,
+      335
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far hind leg.",
+     "at": [
+      1008,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg": {
+     "what": "The near hind leg.",
+     "at": [
+      1098,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 128,
+     "dx": -88,
+     "dy": -40
+    }
+   },
+   "ideas": {
+    "idle": "It counts its stitches: pupils go up to the needles and slowly from one needle to the other, back down, a blink. Body breathes. The frill lifts a little from static and settles.",
+    "working": "It knits: needle and needle-far tilt toward each other and apart in a quick, even beat, three times, a short rest, again. The frill tightens a little with each stitch, pupils up.",
+    "needs-you": "It looks up from its knitting at you, pupils to the middle, and holds its front leg up. The frill stands up wide.",
+    "celebrating": "all jumps a little and lands heavily, the layers of the coat and the frill puff up from static, eyes-glad and mouth-open on during the whole jump.",
+    "sleeping": "The head lies low, the frill has gone limp, eyes-closed. Only the body and the frill breathe, slowly."
+   }
+  }
+ }
+}

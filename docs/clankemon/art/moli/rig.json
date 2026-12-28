@@ -1,0 +1,952 @@
+{
+ "about": "A mole with a bat's ears and wings, upright on two short legs, about 35 cm and 4 kg. Its wings are living geyser steam that blasts from layered vents on its back, so they swell, shrink and billow like clouds. It moves in big proud gestures, like a singer on a stage. Its long whiskers show its mood: they rise when it's happy and hang when it's sad.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom with its feet out and its mitts on its belly. It looks at the viewer, a bit to the left. A tiny pair of steam wings puffs out behind it on the right.",
+   "box": [
+    -35,
+    140,
+    390,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      150,
+      446
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-upper": {
+     "what": "Everything but the feet. deg<0 leans to the left, deg>0 to the right.",
+     "at": [
+      150.0,
+      440.0
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "baby-body": {
+     "what": "The body. It breathes with sx and sy.",
+     "at": [
+      150.0,
+      446.0
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears, whiskers and nose. deg<0 tips it to the left, dy>0 lowers it.",
+     "at": [
+      146.0,
+      382.0
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 15
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 folds it outward and down, deg>0 pulls it in.",
+     "at": [
+      106.0,
+      298.0
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 folds it outward and down, deg<0 pulls it in.",
+     "at": [
+      192.0,
+      306.0
+     ],
+     "range": {
+      "deg": [
+       -10,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "baby-whiskers-left": {
+     "what": "The two left whiskers, they show its mood. deg>0 lifts them (happy), deg<0 lets them hang (sad).",
+     "at": [
+      86.0,
+      353.0
+     ],
+     "range": {
+      "deg": [
+       -24,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-whiskers-right": {
+     "what": "The two right whiskers. deg<0 lifts them (happy), deg>0 lets them hang (sad).",
+     "at": [
+      156.0,
+      357.0
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-puff": {
+     "what": "The small wings of steam. sx and sy let them swell or shrink, deg flaps them (deg<0 is up).",
+     "at": [
+      202.0,
+      378.0
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.2
+      ],
+      "sy": [
+       0.6,
+       1.25
+      ],
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "sx": 0.5,
+      "sy": 0.5,
+      "deg": 10
+     }
+    },
+    "baby-arm-left": {
+     "what": "The left arm with its mitt, it lies on the belly. deg>0 sticks it out to the left, 130 is as far as it goes.",
+     "at": [
+      108.0,
+      392.0
+     ],
+     "range": {
+      "deg": [
+       -6,
+       130
+      ]
+     }
+    },
+    "baby-arm-right": {
+     "what": "The right arm with its mitt. deg<0 sticks it out to the right, -130 is as far as it goes.",
+     "at": [
+      184.0,
+      392.0
+     ],
+     "range": {
+      "deg": [
+       -130,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy squeal",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, puff swells and shrinks with each breath, and an ear twitches (ear-near).",
+    "needs-you": "head tips to one side, arm-left reaches out, and whiskers-left and whiskers-right lift.",
+    "celebrating": "all hops, both arms stick out, puff flaps and swells, with mouth-open.",
+    "sleeping": "head sinks onto the belly, both ears fold down, the whiskers hang, puff shrinks to a wisp, and body breathes slowly."
+   },
+   "raise": {
+    "baby-arm-left": {
+     "deg": 110,
+     "dx": -58,
+     "dy": -35,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two short legs with its chest out and its nose up, and looks to the left. One hand is held out to the left like an opera singer, the other is on its hip. Two wings of steam rise from two layered vents on its back. Its hands are empty.",
+   "box": [
+    245,
+    -25,
+    590,
+    505
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      505,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-upper": {
+     "what": "Everything above the feet. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back proudly.",
+     "at": [
+      509.6,
+      403.2
+     ],
+     "range": {
+      "dy": [
+       -2,
+       24
+      ],
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "grown-body": {
+     "what": "The body. It breathes with sx and sy.",
+     "at": [
+      505.0,
+      410.6
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, nose and whiskers. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      511.5,
+      258.1
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -21,
+      "dy": 24
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far, left ear. deg<0 turns it forward and down, deg>0 back.",
+     "at": [
+      476.1,
+      183.7
+     ],
+     "range": {
+      "deg": [
+       -18,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near, right ear. deg>0 folds it back and down, deg<0 forward.",
+     "at": [
+      522.6,
+      185.6
+     ],
+     "range": {
+      "deg": [
+       -8,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "grown-whiskers-far": {
+     "what": "The whiskers on the far side, they show its mood. deg>0 lifts them (proud, happy), deg<0 lets them hang (sad).",
+     "at": [
+      416.6,
+      226.5
+     ],
+     "range": {
+      "deg": [
+       -32,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-whiskers-near": {
+     "what": "The long whiskers on the near side. deg<0 lifts them (proud, happy), deg>0 lets them hang (sad).",
+     "at": [
+      469.6,
+      249.8
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised or asks, dy>0 is stern.",
+     "at": [
+      474.3,
+      185.6
+     ],
+     "range": {
+      "dy": [
+       -8,
+       3
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The arm that's held out to the left. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      481.7,
+      300.9
+     ],
+     "range": {
+      "deg": [
+       -26,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The forearm of the arm that's held out. deg>0 bends it up, deg<0 lowers it.",
+     "at": [
+      435.2,
+      341.8
+     ],
+     "range": {
+      "deg": [
+       -24,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "grown-hand-far": {
+     "what": "The open hand on the left. deg turns it: it waves with deg from -20 to 20.",
+     "at": [
+      383.1,
+      330.7
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The forearm in front of the belly. deg>0 lifts the hand to the chest, deg<0 lowers it.",
+     "at": [
+      581.2,
+      338.1
+     ],
+     "range": {
+      "deg": [
+       -12,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near wing of steam, out of its vent. deg flaps it (deg<0 is up), sx and sy let it swell or shrink.",
+     "at": [
+      606.3,
+      300.9
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "sx": [
+       0.75,
+       1.1
+      ],
+      "sy": [
+       0.75,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.42,
+      "sy": 0.4,
+      "deg": 30
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing of steam. deg flaps it (deg<0 is up), sx and sy let it swell or shrink.",
+     "at": [
+      587.7,
+      287.9
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ],
+      "sx": [
+       0.75,
+       1.1
+      ],
+      "sy": [
+       0.75,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sx": 0.42,
+      "sy": 0.4,
+      "deg": 30
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail with stripes. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      559.8,
+      397.6
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "sings out loud",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "brows-relaxed": {
+     "what": "the stern brows are gone, for sleeping",
+     "show": [],
+     "hide": [
+      "grown-brows-both"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-relaxed"
+   ],
+   "ideas": {
+    "idle": "body breathes, wing-near and wing-far swell slowly in turn, whiskers-near lifts a bit, tail sways.",
+    "working": "It rehearses an aria: mouth-open comes and goes, arm-far and hand-far conduct, forearm-near goes to the chest, and the wings pulse with each note.",
+    "needs-you": "head turns up, brows rise, arm-far lifts and hand-far waves at you, the whiskers lift.",
+    "startled": "all jumps, both ears shoot up, brows rise, the whiskers spread, and both wings burst out large.",
+    "celebrating": "upper leans back, arm-far goes up high, mouth-open, both wings flap and swell, and all hops.",
+    "sleeping": "upper sinks down over the feet, head hangs on the chest, ears fold, whiskers droop, both wings shrink to a wisp, and body breathes."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 30,
+     "dx": -15
+    },
+    "grown-forearm-far": {
+     "deg": 25
+    }
+   }
+  },
+  "last": {
+   "about": "Hovers just above the ground and faces the viewer, with its huge clawed hands spread low. Two enormous wings of steam blast up from the vents on its shoulders and carry it. Its hands are empty.",
+   "box": [
+    655,
+    -60,
+    585,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature with its wings, it floats. dy<0 rises, dy>0 sinks, deg tilts it.",
+     "at": [
+      940,
+      300
+     ],
+     "range": {
+      "dy": [
+       -34,
+       14
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 60
+     }
+    },
+    "last-body": {
+     "what": "The body. It breathes with sx and sy.",
+     "at": [
+      940.0,
+      379.3
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears, nose and whiskers. deg<0 tips it to the left, dy>0 lowers it.",
+     "at": [
+      938.4,
+      270.1
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 26
+     }
+    },
+    "last-ear-left": {
+     "what": "The left ear. deg<0 folds it outward and down.",
+     "at": [
+      909.7,
+      193.6
+     ],
+     "range": {
+      "deg": [
+       -24,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -46
+     }
+    },
+    "last-ear-right": {
+     "what": "The right ear. deg>0 folds it outward and down.",
+     "at": [
+      969.4,
+      193.6
+     ],
+     "range": {
+      "deg": [
+       -8,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 46
+     }
+    },
+    "last-whiskers-left": {
+     "what": "The left whiskers, they show its mood. deg>0 lifts them, deg<0 lets them hang.",
+     "at": [
+      909.7,
+      248.8
+     ],
+     "range": {
+      "deg": [
+       -26,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-whiskers-right": {
+     "what": "The right whiskers. deg<0 lifts them, deg>0 lets them hang.",
+     "at": [
+      960.4,
+      248.8
+     ],
+     "range": {
+      "deg": [
+       -16,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-wing-left": {
+     "what": "The huge left wing of steam. deg<0 lowers it outward, deg>0 raises it. sx and sy let it blast or shrink.",
+     "at": [
+      850,
+      260
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ],
+      "sx": [
+       0.8,
+       1.06
+      ],
+      "sy": [
+       0.75,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sx": 0.36,
+      "sy": 0.32,
+      "deg": -24
+     }
+    },
+    "last-wing-right": {
+     "what": "The huge right wing of steam. deg>0 lowers it outward, deg<0 raises it. sx and sy let it blast or shrink.",
+     "at": [
+      1031,
+      260
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ],
+      "sx": [
+       0.8,
+       1.06
+      ],
+      "sy": [
+       0.75,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sx": 0.36,
+      "sy": 0.32,
+      "deg": 24
+     }
+    },
+    "last-arm-left": {
+     "what": "The left arm. deg>0 lifts it outward, deg<0 brings it down to the body.",
+     "at": [
+      887.0,
+      307.5
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-forearm-left": {
+     "what": "The left forearm with its hand. deg>0 lifts it, deg<0 brings it down.",
+     "at": [
+      855.8,
+      338.7
+     ],
+     "range": {
+      "deg": [
+       -24,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -140
+     }
+    },
+    "last-hand-left": {
+     "what": "The left hand with five huge claws. deg turns it.",
+     "at": [
+      807.4,
+      359.0
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "last-arm-right": {
+     "what": "The right arm. deg<0 lifts it outward, deg>0 brings it down to the body.",
+     "at": [
+      993.0,
+      307.5
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-forearm-right": {
+     "what": "The right forearm with its hand. deg<0 lifts it, deg>0 brings it down.",
+     "at": [
+      1025.8,
+      337.2
+     ],
+     "range": {
+      "deg": [
+       -28,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 140
+     }
+    },
+    "last-hand-right": {
+     "what": "The right hand with five huge claws. deg turns it.",
+     "at": [
+      1067.9,
+      365.2
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-leg-left": {
+     "what": "The left leg, it dangles. deg>0 swings it outward to the left.",
+     "at": [
+      912.7,
+      363.7
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "last-leg-right": {
+     "what": "The right leg, it dangles. deg<0 swings it outward to the right.",
+     "at": [
+      968.1,
+      362.1
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "roars, with small fangs",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "brows-relaxed": {
+     "what": "the stern brows are gone, for sleeping",
+     "show": [],
+     "hide": [
+      "last-brow-left",
+      "last-brow-right"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-relaxed"
+   ],
+   "ideas": {
+    "idle": "all floats up and down, wing-left and wing-right beat slowly, leg-left and leg-right dangle, body breathes.",
+    "working": "It digs through the air: arm-left and arm-right scoop in turn with their forearms, while the wings pulse with each stroke.",
+    "needs-you": "head tips to the side, arm-right and forearm-right lift and hand-right beckons, the whiskers rise.",
+    "startled": "all shoots up, both wings blast out large, ears and whiskers go up, both arms spread.",
+    "celebrating": "all rises, both arms lift, mouth-open, the wings beat hard.",
+    "sleeping": "all sinks to the ground, the legs fold out, head drops on the chest, ears fold, the arms fold over the belly, and both wings shrink to a small cloud."
+   },
+   "raise": {
+    "last-arm-left": {
+     "deg": 65
+    },
+    "last-forearm-left": {
+     "deg": 5
+    }
+   }
+  }
+ }
+}

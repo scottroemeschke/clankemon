@@ -1,0 +1,1478 @@
+{
+ "about": "A dragonfly whose skin is that of a dragon fruit: smooth and hot pink, with thick, soft, green-tipped scales, and four stiff wings of cut glass. It's very bashful: it looks at you from below, looks away, and tucks its head in. The wings can buzz quickly.",
+ "forms": {
+  "baby": {
+   "about": "A round green bud on six short legs, with a big head in front. Two tiny wing buds on its back. It looks up at you.",
+   "box": [
+    10,
+    70,
+    340,
+    410
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The body with head and wings, above the feet. dy>0 ducks down, deg<0 leans to the left.",
+     "at": [
+      180,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-wing-far-hold",
+      "baby-wing-near-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 15
+     }
+    },
+    "baby-body-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.006
+      },
+      "deg": 1
+     },
+     "at": [
+      180,
+      445
+     ]
+    },
+    "baby-body": {
+     "what": "The round body. sx and sy breathe.",
+     "at": [
+      190,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head. dy>0 tucks it in, dy<0 lifts it, deg tilts it.",
+     "at": [
+      160,
+      390
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       9
+      ],
+      "dx": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 7,
+      "deg": -3
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left scale on the head, like an ear. deg<0 swings it out to the left.",
+     "at": [
+      92,
+      325
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right scale on the head, like an ear. deg>0 swings it out to the right.",
+     "at": [
+      182,
+      318
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-brow": {
+     "what": "The scale in the middle of the head. deg sways it a bit.",
+     "at": [
+      134,
+      322
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-wing-far": {
+     "what": "The far wing bud. deg flutters it.",
+     "at": [
+      196,
+      280
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "baby-wing-near": {
+     "what": "The near wing bud. deg flutters it.",
+     "at": [
+      232,
+      300
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-tail": {
+     "what": "The short pointed tail. deg wags it.",
+     "at": [
+      240,
+      400
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front leg, turned inwards.",
+     "at": [
+      112,
+      404
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front leg, turned inwards.",
+     "at": [
+      180,
+      404
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The middle leg.",
+     "at": [
+      214,
+      414
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The hind leg.",
+     "at": [
+      244,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks away to the right, dy<0 looks up at you from below, dy>0 looks down at its own feet.",
+     "at": [
+      136,
+      346
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -4.2,
+       7
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-lids": {
+     "what": "Both upper lids. dy>0 lowers them, shyly. dy<0 opens the eyes wide.",
+     "at": [
+      136,
+      346
+     ],
+     "range": {
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, on during the whole jump, from 0.1 s to 1.6 s",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -22,
+     "sx": 1.75,
+     "sy": 1.75,
+     "dy": -18
+    },
+    "baby-wing-far": {
+     "deg": -10
+    },
+    "baby-ear-near": {
+     "deg": 10
+    },
+    "baby-head": {
+     "deg": 4,
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It looks up at you, looks away to the right, ducks a little, peeks at you again. The wing buds flutter once.",
+    "needs-you": "One glass wing stands straight up and trembles a little, and it looks at you with big eyes and a calm face. The mouth is shut.",
+    "celebrating": "It crouches and hides its face for a moment, then can't hold it any longer: it jumps, and all wings spread and buzz. eyes-glad and mouth-open are on from 0.1 s to 1.6 s. Then it looks down, embarrassed.",
+    "sleeping": "It has sunk down with its chin on its front feet and breathes slowly. eyes-closed all the time.",
+    "stuck": "Its eyes stay OPEN and dazed: no keys for eyes-closed at all. It lies there as it fell and hardly moves: the pupils drift slowly, and one wing trembles now and then. ",
+    "talking": "The mouth opens and shuts a few times. It says it to its feet, then peeks up."
+   },
+   "fallen": {
+    "turn": 198,
+    "pose": {
+     "baby-wing-far": {
+      "deg": -60
+     },
+     "baby-wing-near": {
+      "deg": 50
+     },
+     "baby-ear-far": {
+      "deg": -50
+     },
+     "baby-ear-near": {
+      "deg": 30
+     },
+     "baby-brow": {
+      "deg": -14
+     },
+     "baby-head": {
+      "deg": -8,
+      "dy": 6
+     },
+     "baby-arm-far": {
+      "deg": 18
+     },
+     "baby-arm-near": {
+      "deg": -12
+     },
+     "baby-leg-near": {
+      "deg": 14
+     },
+     "baby-leg-hind": {
+      "deg": -26
+     },
+     "baby-tail": {
+      "deg": 30
+     },
+     "baby-lids": {
+      "dy": -6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It sits upright on its short thick tail, which lies on the floor to the right. It holds the tips of its two small hands together in front of its chest, like somebody shy. Two scales on its head hang out to the sides like ears. Four glass wings are folded back to the right.",
+   "box": [
+    330,
+    -110,
+    460,
+    590
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 sinks down, deg<0 leans to the left.",
+     "at": [
+      545,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "grown-head-hold",
+      "grown-wing-far-low-hold",
+      "grown-wing-far-hold",
+      "grown-wing-near-low-hold",
+      "grown-wing-near-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold"
+     ],
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "grown-body-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0062
+      },
+      "deg": 1
+     },
+     "at": [
+      545,
+      445
+     ]
+    },
+    "grown-midarm-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.6,
+      "deg": 1
+     },
+     "at": [
+      545,
+      440
+     ]
+    },
+    "grown-midarm-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.6,
+      "deg": 1
+     },
+     "at": [
+      545,
+      440
+     ]
+    },
+    "grown-body": {
+     "what": "The body. sx and sy breathe.",
+     "at": [
+      540,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. dy>0 tucks it in between the shoulders, deg<0 bows it to the left, deg>0 lifts it.",
+     "at": [
+      528,
+      262
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -6,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 18
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left scale on the head, like an ear. deg>0 perks it up, deg<0 lets it hang.",
+     "at": [
+      442,
+      190
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right scale on the head, like an ear. deg<0 perks it up, deg>0 lets it hang.",
+     "at": [
+      556,
+      172
+     ],
+     "range": {
+      "deg": [
+       -26,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "grown-cheek": {
+     "what": "The scale on the right cheek.",
+     "at": [
+      556,
+      214
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-brow": {
+     "what": "The scale in the middle of the head. deg sways it.",
+     "at": [
+      490,
+      176
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far upper glass wing. deg<0 spreads it to the left, deg>0 folds it back. It can buzz.",
+     "at": [
+      552,
+      284
+     ],
+     "range": {
+      "deg": [
+       -24,
+       20
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-wing-far-low": {
+     "what": "The far lower glass wing. deg>0 folds it back. It can buzz.",
+     "at": [
+      566,
+      300
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near upper glass wing. deg<0 spreads it up, deg>0 folds it back. It can buzz.",
+     "at": [
+      580,
+      296
+     ],
+     "range": {
+      "deg": [
+       -26,
+       20
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-wing-near-low": {
+     "what": "The near lower glass wing. deg<0 spreads it up, deg>0 lowers it. It can buzz.",
+     "at": [
+      590,
+      322
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left upper arm with the hand at the chest. dy<0 lifts the hand to the chin.",
+     "at": [
+      484,
+      292
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -8,
+       4
+      ],
+      "dx": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right upper arm with the hand at the chest. dy<0 lifts the hand to the chin.",
+     "at": [
+      570,
+      296
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "dy": [
+       -8,
+       4
+      ],
+      "dx": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-midarm-far": {
+     "what": "The left lower arm on the belly.",
+     "at": [
+      474,
+      352
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     }
+    },
+    "grown-midarm-near": {
+     "what": "The right lower arm on the belly.",
+     "at": [
+      598,
+      342
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short pointed tail on the floor. deg<0 lifts its tip.",
+     "at": [
+      600,
+      425
+     ],
+     "range": {
+      "deg": [
+       -9,
+       2
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg.",
+     "at": [
+      470,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg.",
+     "at": [
+      584,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks away to the right, dy<0 looks up at you from below, dy>0 looks down at its own feet.",
+     "at": [
+      494,
+      208
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -4.2,
+       7
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-lids": {
+     "what": "Both upper lids. dy>0 lowers them, shyly. dy<0 opens the eyes wide.",
+     "at": [
+      494,
+      208
+     ],
+     "range": {
+      "dy": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, on during the whole jump, from 0.1 s to 1.6 s",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -31,
+     "sx": 1.28,
+     "sy": 1.28
+    },
+    "grown-wing-far": {
+     "deg": 44
+    },
+    "grown-wing-far-low": {
+     "deg": 22
+    },
+    "grown-wing-near-low": {
+     "deg": 8
+    },
+    "grown-ear-near": {
+     "deg": -20
+    },
+    "grown-ear-far": {
+     "deg": 20
+    },
+    "grown-head": {
+     "dx": -6,
+     "deg": -4
+    }
+   },
+   "ideas": {
+    "idle": "It peeks at you, looks away, taps the tips of its hands together twice, ducks a little and peeks again. A wing buzzes once.",
+    "working": "It polishes away at something with its small hands: both hands move quickly against each other, the head is bowed over them and the pupils look down, the wings hum with quick small beats. Once it notices that you look, freezes for a moment, then goes on.",
+    "needs-you": "One glass wing stands straight up and trembles a little. The other wings are folded. It looks at you from below with wide eyes and a calm face. The mouth is shut.",
+    "celebrating": "It crouches and hides its face for a moment, then can't hold it any longer: it jumps, and all wings spread and buzz. eyes-glad and mouth-open are on from 0.1 s to 1.6 s. Then it looks down, embarrassed.",
+    "sleeping": "It has sunk down on its tail with its head on its chest, ears hanging, wings folded. It breathes slowly.",
+    "stuck": "Its eyes stay OPEN and dazed: no keys for eyes-closed at all. It lies there as it fell and hardly moves: the pupils drift slowly, and one wing trembles now and then. ",
+    "talking": "The mouth opens and shuts a few times, it looks away while it talks, taps its hands together, and peeks at you at the end."
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "grown-wing-far": {
+      "deg": -6
+     },
+     "grown-wing-near": {
+      "deg": -22
+     },
+     "grown-wing-far-low": {
+      "deg": -34
+     },
+     "grown-wing-near-low": {
+      "deg": -62
+     },
+     "grown-tail": {
+      "deg": -52
+     },
+     "grown-head": {
+      "deg": 14
+     },
+     "grown-ear-near": {
+      "deg": -20
+     },
+     "grown-ear-far": {
+      "deg": -34
+     },
+     "grown-arm-far": {
+      "deg": 40,
+      "dx": -3
+     },
+     "grown-arm-near": {
+      "deg": -14
+     },
+     "grown-midarm-far": {
+      "deg": 24
+     },
+     "grown-leg-far": {
+      "deg": 22
+     },
+     "grown-leg-near": {
+      "deg": -10
+     },
+     "grown-lids": {
+      "dy": -5
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy one on six legs, its body covered with thick scales, with two great horns and four huge glass wings arched up and back like a dragon's mantle. But its small face is low between its front legs, and it looks up at you shyly. Its front feet turn inwards. Slow and heavy.",
+   "box": [
+    610,
+    -130,
+    680,
+    610
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps heavily. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The weight of the body. dy>0 sinks down.",
+     "at": [
+      950,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ]
+     },
+     "ids": [
+      "last-head-hold",
+      "last-wing-far-low-hold",
+      "last-wing-far-hold",
+      "last-wing-near-low-hold",
+      "last-wing-near-hold"
+     ],
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "last-body-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      950,
+      445
+     ]
+    },
+    "last-mane-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      950,
+      445
+     ]
+    },
+    "last-leg-hind-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      950,
+      445
+     ]
+    },
+    "last-leg-mid-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      950,
+      445
+     ]
+    },
+    "last-arm-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      950,
+      445
+     ]
+    },
+    "last-arm-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      950,
+      445
+     ]
+    },
+    "last-body": {
+     "what": "The body. sx and sy breathe.",
+     "at": [
+      950,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The small head. dy>0 tucks it in, dy<0 lifts it, deg tilts it, dx>0 hides it closer to the body.",
+     "at": [
+      840,
+      350
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -14,
+       10
+      ],
+      "dx": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": -7,
+      "deg": -3
+     }
+    },
+    "last-shade": {
+     "follows": {
+      "joint": "last-head",
+      "dx": 1,
+      "dy": 1,
+      "deg": 1
+     },
+     "at": [
+      840,
+      350
+     ]
+    },
+    "last-ear-far": {
+     "what": "The left horn, a great scale. deg<0 swings it out to the left.",
+     "at": [
+      766,
+      346
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-ear-near": {
+     "what": "The right horn, a great scale. deg>0 swings it back.",
+     "at": [
+      846,
+      332
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-cheek": {
+     "what": "Two scales on the right cheek.",
+     "at": [
+      850,
+      370
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-brow": {
+     "what": "The scale in the middle of the head. deg sways it.",
+     "at": [
+      794,
+      330
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-wing-far": {
+     "what": "The far front glass wing. deg<0 spreads it to the left, deg>0 folds it back. It can buzz.",
+     "at": [
+      912,
+      248
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-wing-far-low": {
+     "what": "The far back glass wing. deg>0 folds it back.",
+     "at": [
+      976,
+      256
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-wing-near": {
+     "what": "The near front glass wing. deg<0 spreads it up, deg>0 folds it back. It can buzz.",
+     "at": [
+      958,
+      258
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-wing-near-low": {
+     "what": "The near back glass wing. deg<0 spreads it up, deg>0 lowers it.",
+     "at": [
+      1010,
+      276
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-tail": {
+     "what": "The short thick pointed tail on the floor. deg<0 lifts its tip.",
+     "at": [
+      1050,
+      420
+     ],
+     "range": {
+      "deg": [
+       -7,
+       2
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left front leg.",
+     "at": [
+      800,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right front leg.",
+     "at": [
+      904,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-mid": {
+     "what": "The middle leg.",
+     "at": [
+      1006,
+      360
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "The hind leg.",
+     "at": [
+      1068,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks away to the right, dy<0 looks up at you from below, dy>0 looks down at its own feet.",
+     "at": [
+      796,
+      350
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3.0,
+       5
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-lids": {
+     "what": "Both upper lids. dy>0 lowers them, shyly. dy<0 opens the eyes wide.",
+     "at": [
+      796,
+      350
+     ],
+     "range": {
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, on during the whole jump, from 0.1 s to 1.6 s",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -32,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "last-wing-far": {
+     "deg": 52,
+     "sx": 0.9,
+     "sy": 0.9
+    },
+    "last-wing-far-low": {
+     "deg": 20
+    },
+    "last-wing-near-low": {
+     "deg": 10
+    },
+    "last-head": {
+     "dy": -10,
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It peeks up at you, looks away to the right, tucks its head in a little, then peeks again. The great wings sway slowly, and one buzzes for a moment.",
+    "working": "It looks down at its front feet and is busy there: the head goes left and right close to the floor, the pupils look down, the horns sway, and the wings hum with quick small beats.",
+    "needs-you": "One huge glass wing stands straight up and trembles a little. The others are folded. It looks up at you with wide eyes and a calm face. The mouth is shut.",
+    "celebrating": "It crouches and hides its face for a moment, then can't hold it any longer: it jumps, and all wings spread and buzz. eyes-glad and mouth-open are on from 0.1 s to 1.6 s. Then it looks down, embarrassed.",
+    "sleeping": "It has lain down with its chin on the floor, wings folded back. It breathes slowly and deeply.",
+    "stuck": "Its eyes stay OPEN and dazed: no keys for eyes-closed at all. It lies flat on its back as it fell and hardly moves. No keys for any wing: they lie flat under it. Only the pupils drift slowly, and the tail trembles now and then.",
+    "talking": "The mouth opens and shuts a few times, it says it to its feet and peeks up in between."
+   },
+   "fallen": {
+    "turn": 174,
+    "pose": {
+     "last-wing-far": {
+      "deg": -86
+     },
+     "last-wing-near": {
+      "deg": -104
+     },
+     "last-wing-far-low": {
+      "deg": 56
+     },
+     "last-wing-near-low": {
+      "deg": 44
+     },
+     "last-ear-far": {
+      "deg": -46
+     },
+     "last-ear-near": {
+      "deg": 40
+     },
+     "last-head": {
+      "deg": -10,
+      "dy": -20
+     },
+     "last-arm-far": {
+      "deg": 16
+     },
+     "last-arm-near": {
+      "deg": -12
+     },
+     "last-leg-mid": {
+      "deg": 10
+     },
+     "last-leg-hind": {
+      "deg": -18
+     },
+     "last-tail": {
+      "deg": 28
+     },
+     "last-lids": {
+      "dy": -5
+     }
+    }
+   }
+  }
+ }
+}

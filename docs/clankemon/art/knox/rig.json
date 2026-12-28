@@ -1,0 +1,883 @@
+{
+ "about": "A honey badger under a coat of honey. Low, heavy and fearless: it takes everything calmly, and nothing hurries it. The honey is thick and sticky and follows late. In the last form it is hard and clacks.",
+ "forms": {
+  "baby": {
+   "about": "Lies flat on its belly, chin on the ground, hind leg stretched out behind. A blob of runny honey sits on its head, and one drip hangs down to its nose. It looks at the drip.",
+   "box": [
+    -10,
+    160,
+    365,
+    295
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole cub, lying flat. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round body, for breathing.",
+     "at": [
+      235,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and honey. dy<0 lifts it off the ground, deg>0 lifts the nose, deg<0 tips it forward (left).",
+     "at": [
+      190,
+      430
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "baby-honey": {
+     "what": "The blob of honey on the head with its drip. sy>1 runs down and gets longer, sy<1 pulls together. Slow and sticky, wobbles after each move.",
+     "at": [
+      142,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.02
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. Normally cross-eyed at the drip. dx<0 left, dy<0 up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      125,
+      368
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       2
+      ]
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 droops, deg>0 perks up.",
+     "at": [
+      78,
+      334
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 droops, deg<0 perks up.",
+     "at": [
+      202,
+      338
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-arm-far": {
+     "what": "The front paw on the left, half under the chin. deg>0 lifts it off the ground and forward.",
+     "at": [
+      128,
+      434
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ],
+      "dx": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The front paw on the right. dy<0 pats the ground.",
+     "at": [
+      222,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail with honey on it. deg<0 swings left, deg>0 right. Wags.",
+     "at": [
+      278,
+      396
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 74,
+     "dx": -66,
+     "dy": -84
+    },
+    "baby-head": {
+     "deg": 5,
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, honey sags slowly and pulls together again, pupils follow the drip, tail gives a lazy wag.",
+    "needs-you": "arm-far goes up next to the head and stays there with a small wave, head lifted, pupils look at the human, mouth calm.",
+    "celebrating": "all hops with mouth-open, honey wobbles, tail wags fast, both ears perk up.",
+    "sleeping": "head flat on the ground, body breathes slowly and deeply, honey swells and sinks with it."
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh, with laughing eyes. Normally the mouth is one level line",
+     "show": [
+      "baby-mouth-open",
+      "baby-eyes-happy"
+     ],
+     "hide": [
+      "baby-mouth-smile",
+      "baby-eyes-both"
+     ]
+    }
+   }
+  },
+  "grown": {
+   "about": "Marches to the left with its head lower than its shoulders. All four feet are planted. A coat of thick honey, higher than the badger itself, hangs over it in heavy lobes. The honey edge lies flat over its eyes: it is never impressed.",
+   "box": [
+    215,
+    20,
+    630,
+    440
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole badger, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, honey coat, head and tail. dy>0 crouches, deg<0 leans forward (left), dx shifts the weight.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-coat-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      570,
+      390
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "grown-body": {
+     "what": "The dark body under the coat, for breathing.",
+     "at": [
+      580,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-coat": {
+     "what": "The heavy coat of honey. sy>1 swells up, sy<1 sags. deg<0 slides forward (left). Slow and sticky, always a bit later than the body.",
+     "at": [
+      580,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.87,
+      "sx": 1.05
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and its cap of honey. deg>0 lifts the nose, deg<0 lowers it. dx<0 pushes forward.",
+     "at": [
+      480,
+      310
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 27
+     }
+    },
+    "grown-honey": {
+     "what": "The honey on the head. Its edge is the eyelid: dy>0 gets grumpier, dy<0 opens the eyes. sy>1 swells.",
+     "at": [
+      420,
+      290
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, on the left. deg<0 folds it forward.",
+     "at": [
+      370,
+      232
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear. deg>0 folds it back.",
+     "at": [
+      470,
+      244
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 at the human.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      384,
+      308
+     ],
+     "range": {
+      "dx": [
+       -3,
+       9
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The thick tail of honey, held up. deg<0 swings left, deg>0 lowers it to the right. Swings slowly, or wags.",
+     "at": [
+      692,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 34,
+      "dx": -14,
+      "dy": 4
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far front leg, under the chin. dx<0 with dy<0 takes a small step.",
+     "at": [
+      440,
+      320
+     ],
+     "range": {
+      "deg": [
+       -4,
+       9
+      ],
+      "dx": [
+       -10,
+       4
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The near front leg with the big claws. Carries the weight. dy<0 lifts it a bit, deg>0 swings it forward.",
+     "at": [
+      516,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh, with laughing eyes. Normally the mouth is one level line",
+     "show": [
+      "grown-mouth-open",
+      "grown-eyes-happy"
+     ],
+     "hide": [
+      "grown-mouth-smile",
+      "grown-eyes-both"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 128,
+     "dx": -66,
+     "dy": -70
+    },
+    "grown-hip": {
+     "deg": 3
+    },
+    "grown-head": {
+     "deg": 5,
+     "dy": -2
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, coat sags and swells a moment later, tail swings slowly, now and then an ear flicks and the pupils glance at the human.",
+    "working": "digs on in a calm rhythm: arm-far and arm take turns, hip shifts the weight, coat wobbles after every step, head nods low.",
+    "needs-you": "arm-far goes up next to the head and stays there with a small wave, head lifted, pupils look at the human, mouth stays level.",
+    "startled": "only the ears shoot up and the honey lifts off the eyes, coat wobbles, then it settles back, unimpressed.",
+    "celebrating": "all jumps with mouth-open, coat splashes up and sags, tail wags fast, head thrown back.",
+    "sleeping": "hip all the way down over the legs, chin on the ground, tail lies down, coat spreads and breathes slowly."
+   }
+  },
+  "last": {
+   "about": "A tank: low, very wide, claws dug into the ground. Its back is five huge, hard slabs of honeycomb that overlap like plates. It weighs a lot, moves little and slowly. The slabs never bend, they lift and clack.",
+   "box": [
+    600,
+    5,
+    600,
+    455
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole badger, fixed at the feet. dy<0 jumps heavily. sy squashes.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.03
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, slabs, head and tail. dy>0 crouches, deg<0 leans forward (left), dx shifts the weight.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-coat-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -2,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "last-body": {
+     "what": "The dark body under the slabs, for breathing.",
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-coat": {
+     "what": "All slabs of the back together. They rise and sink with the breath.",
+     "at": [
+      980,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.98
+     }
+    },
+    "last-slab-top": {
+     "what": "The biggest slab, over the shoulders. deg>0 lifts its front edge, dy<0 lifts it. Clacks down hard.",
+     "at": [
+      1000,
+      240
+     ],
+     "range": {
+      "deg": [
+       -2,
+       5
+      ],
+      "dy": [
+       -10,
+       2
+      ]
+     }
+    },
+    "last-slab-back": {
+     "what": "The slab behind it. deg<0 lifts its rear edge, dy<0 lifts it.",
+     "at": [
+      990,
+      270
+     ],
+     "range": {
+      "deg": [
+       -4,
+       3
+      ],
+      "dy": [
+       -10,
+       2
+      ]
+     }
+    },
+    "last-slab-rump": {
+     "what": "The slab over the rump. deg<0 lifts its rear edge, dy<0 lifts it.",
+     "at": [
+      1080,
+      290
+     ],
+     "range": {
+      "deg": [
+       -5,
+       3
+      ],
+      "dy": [
+       -9,
+       2
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The short tail with its slab. deg<0 lifts it to the right. Wags stiffly.",
+     "at": [
+      1144,
+      340
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": -26
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and the brow slab. deg>0 lifts the nose, deg<0 lowers it. dx<0 pushes forward.",
+     "at": [
+      840,
+      330
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ],
+      "dy": [
+       -8,
+       10
+      ],
+      "dx": [
+       -10,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 20
+     }
+    },
+    "last-brow": {
+     "what": "The slab on the head. Its edge is the eyelid: dy<0 lifts it off the eyes, dy>0 closes down.",
+     "at": [
+      800,
+      290
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear, on the left. deg<0 folds it forward.",
+     "at": [
+      758,
+      226
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear. deg>0 folds it back.",
+     "at": [
+      846,
+      243
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 at the human.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      774,
+      332
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg under the chin, with its claws. deg>0 swings it forward, dy<0 lifts it. Stamps.",
+     "at": [
+      784,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ],
+      "dx": [
+       -8,
+       4
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The near front leg, a pillar. dy<0 lifts it a bit.",
+     "at": [
+      900,
+      320
+     ],
+     "range": {
+      "deg": [
+       -2,
+       5
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh, with laughing eyes. Normally the mouth is one level line",
+     "show": [
+      "last-mouth-open",
+      "last-eyes-happy"
+     ],
+     "hide": [
+      "last-mouth-smile",
+      "last-eyes-both"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 124,
+     "dx": -62,
+     "dy": -88
+    },
+    "last-hip": {
+     "deg": 2
+    },
+    "last-head": {
+     "deg": 4,
+     "dy": -2
+    }
+   },
+   "ideas": {
+    "idle": "body breathes heavily, slabs rise and sink one after the other from front to back, an ear flicks, pupils glance at the human.",
+    "working": "stamps slowly: arm-far lifts and lands, and with each hit the slabs clack from slab-top to slab-back to slab-rump and tail.",
+    "needs-you": "arm-far goes up next to the head and stays there with a small wave, head lifted, pupils look at the human, mouth stays level.",
+    "startled": "all slabs lift at once and clack shut, brow lifts off the eyes for a moment, the feet do not move.",
+    "celebrating": "all makes a heavy hop with mouth-open, slabs fly up and clack down in turn, tail wags, head thrown back.",
+    "sleeping": "hip sinks down over the legs, chin on the ground, slabs lie closed and rise slowly with the breath."
+   }
+  }
+ }
+}

@@ -1,0 +1,1344 @@
+{
+ "about": "A gargoyle made of limestone whose mouth is a rain spout. It's a grump, but it gurgles when it grumbles, so nobody can take it seriously. It's heavy, and it moves like stone: slowly at first, then with all its weight.",
+ "forms": {
+  "baby": {
+   "about": "A chubby pup of a gargoyle, cut from pale stone like a cube. It crouches low on all fours with its big square head in front, and looks left and at you. Two short stone wings stick out behind. Its mouth is always a bit open, and one drop hangs from its lower lip.",
+   "box": [
+    -5,
+    140,
+    345,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the small body behind the head.",
+     "at": [
+      175,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "baby-head-hold": {
+     "what": "The big head goes up and down: dy>0 sinks onto the paws, dy<0 stretches up.",
+     "at": [
+      166,
+      389
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "baby-head": {
+     "what": "The big square head tilts. deg<0 to the left, deg>0 to the right.",
+     "at": [
+      166,
+      389
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it droop outward, deg>0 pulls it up.",
+     "at": [
+      102,
+      297
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 lets it droop outward, deg<0 pulls it up.",
+     "at": [
+      231,
+      290
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "baby-wing-far": {
+     "what": "The left stub of a wing. deg>0 flaps it up, deg<0 lowers it.",
+     "at": [
+      104,
+      393
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-wing-near": {
+     "what": "The right stub of a wing. deg<0 flaps it up, deg>0 lowers it.",
+     "at": [
+      236,
+      393
+     ],
+     "range": {
+      "deg": [
+       -26,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front paw. dy<0 lifts it a little and puts it down again, deg turns it.",
+     "at": [
+      185,
+      400
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left hind foot. It taps.",
+     "at": [
+      93,
+      440
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The right hind foot. It taps.",
+     "at": [
+      236,
+      440
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      154,
+      337
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "baby-brow": {
+     "what": "The flat ledge of stone over both eyes. dy>0 frowns more, dy<0 is surprised.",
+     "at": [
+      154,
+      316
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "baby-drop": {
+     "what": "The drop on its lower lip. sy above 1 lets it swell and hang lower, then it goes back. It trembles.",
+     "at": [
+      150,
+      392
+     ],
+     "range": {
+      "sy": [
+       0.7,
+       1.35
+      ],
+      "sx": [
+       0.8,
+       1.12
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -157,
+     "dx": 58,
+     "dy": -50,
+     "sy": 1.75
+    },
+    "baby-head": {
+     "deg": -5
+    },
+    "baby-head-hold": {
+     "dx": -6
+    }
+   },
+   "fallen": {
+    "turn": -172,
+    "pose": {
+     "baby-head": {
+      "deg": 8
+     },
+     "baby-ear-far": {
+      "deg": -22
+     },
+     "baby-ear-near": {
+      "deg": 45
+     },
+     "baby-wing-far": {
+      "deg": -45
+     },
+     "baby-leg-far": {
+      "deg": 16,
+      "dx": -6
+     },
+     "baby-leg-near": {
+      "deg": -14,
+      "dx": 8
+     },
+     "baby-arm-near": {
+      "deg": -8,
+      "dy": 6
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It sulks. The drop on its lip swells slowly and trembles, one ear twitches, the ledge over its eyes sinks once.",
+    "needs-you": "It holds its square right paw up high next to its head and waves a little. Eyes open, brow up, friendly.",
+    "celebrating": "It crouches, hops, both wing stubs flap, the brow flies up. Big laugh with mouth-open and eyes-glad during the whole jump.",
+    "sleeping": "Its head has sunk onto its paws, ears hang to the sides. The head rises and sinks slowly with the body, the drop swells with every breath, a wing twitches.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there like a tipped-over stone block, feet in the air. A foot kicks now and then, an ear drops."
+   }
+  },
+  "grown": {
+   "about": "A gray stone gargoyle, seen nearly from the side. All four feet stand close together at the right, and its neck and head are stretched far out to the left, like a pipe. A thin stream of water runs from its lower jaw, which is a gutter, down to the floor. Heavy, slow, grumpy, but it gurgles.",
+   "box": [
+    245,
+    -45,
+    570,
+    515
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      600,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, neck, head and wings. dy>0 crouches, deg<0 leans out even further to the left, deg>0 pulls back.",
+     "ids": [
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-head-hold",
+      "grown-wing-near-hold",
+      "grown-wing-far-hold",
+      "grown-moss-hold"
+     ],
+     "at": [
+      650,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      640,
+      404
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.86
+     }
+    },
+    "grown-neck": {
+     "what": "The long, stiff neck with the head. deg>0 lifts it, deg<0 lowers it.",
+     "ids": [
+      "grown-neck",
+      "grown-neck-b"
+     ],
+     "at": [
+      582,
+      250
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -44
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the snout, deg<0 lowers it.",
+     "at": [
+      470,
+      205
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 41,
+      "dy": 26
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear, points back to the right. deg<0 lifts it, deg>0 lets it droop.",
+     "at": [
+      480,
+      168
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, points up. deg<0 tips it forward, deg>0 back.",
+     "at": [
+      416,
+      124
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-stream-hold": {
+     "at": [
+      316,
+      226
+     ],
+     "follows": {
+      "joint": "grown-neck",
+      "deg": -1,
+      "sy": {
+       "deg": 0.021
+      }
+     }
+    },
+    "grown-stream-b": {
+     "at": [
+      316,
+      226
+     ],
+     "follows": {
+      "joint": "grown-head",
+      "deg": -1,
+      "sy": {
+       "deg": 0.012
+      }
+     }
+    },
+    "grown-stream": {
+     "what": "The thin stream of water that falls from its jaw to the floor. sx is how much water comes: it gurgles, thicker and thinner. deg sways it a tiny bit.",
+     "at": [
+      316,
+      226
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.7
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "grown-drip-hold": {
+     "what": "Only while it sleeps: the one drop on its lip. sy lets it swell.",
+     "at": [
+      314,
+      252
+     ],
+     "range": {
+      "sy": [
+       0.6,
+       1.3
+      ],
+      "sx": [
+       0.8,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near wing. deg<0 raises it and opens it forward, deg>0 folds it down behind. sx and sy open it.",
+     "at": [
+      604,
+      250
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ],
+      "sx": [
+       0.94,
+       1.12
+      ],
+      "sy": [
+       0.94,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 24,
+      "sy": 0.88
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing. deg<0 raises it forward, deg>0 folds it back.",
+     "at": [
+      580,
+      240
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-moss": {
+     "what": "The moss on its shoulders, soft. sy squashes it.",
+     "at": [
+      610,
+      250
+     ],
+     "range": {
+      "sy": [
+       0.94,
+       1.08
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near front leg, stands on the floor. dy<0 lifts it a little for a stomp, deg swings it.",
+     "at": [
+      556,
+      290
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-paw-near": {
+     "what": "The paw at the end of the near front leg.",
+     "at": [
+      546,
+      416
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far front leg, stands on the floor.",
+     "at": [
+      512,
+      290
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near hind leg, crouched.",
+     "at": [
+      660,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The far hind foot.",
+     "at": [
+      600,
+      410
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short stone tail on the floor at the right. deg<0 lifts its tip, deg>0 lowers it.",
+     "at": [
+      706,
+      420
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      400,
+      184
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-brow": {
+     "what": "The flat ledge of stone over both eyes. dy>0 frowns more, dy<0 is surprised.",
+     "at": [
+      405,
+      164
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open",
+      "grown-smile"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "water-off": {
+     "what": "the stream stops, and one drop hangs from its lip. Only for sleeping",
+     "show": [
+      "grown-drip"
+     ],
+     "hide": [
+      "grown-water"
+     ]
+    },
+    "legs-in": {
+     "what": "the front legs are folded. Only for sleeping",
+     "show": [
+      "grown-folded"
+     ],
+     "hide": [
+      "grown-legs-near",
+      "grown-legs-far"
+     ]
+    }
+   },
+   "asleep": [
+    "water-off",
+    "legs-in"
+   ],
+   "raise": {
+    "grown-arm-near": {
+     "deg": 184,
+     "dx": 20,
+     "dy": -78
+    },
+    "grown-paw-near": {
+     "deg": 8,
+     "sx": 0.7,
+     "sy": 1.8,
+     "dx": 4,
+     "dy": -3
+    },
+    "grown-head": {
+     "deg": 3
+    },
+    "grown-wing-near": {
+     "deg": 20
+    }
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "grown-hip": {
+      "deg": 4
+     },
+     "grown-neck": {
+      "deg": 36
+     },
+     "grown-head": {
+      "deg": 34
+     },
+     "grown-stream": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "grown-drip-hold": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "grown-wing-near": {
+      "deg": 45
+     },
+     "grown-ear-near": {
+      "deg": 20
+     },
+     "grown-arm-near": {
+      "deg": -9
+     },
+     "grown-arm-far": {
+      "deg": 14
+     },
+     "grown-paw-near": {
+      "deg": 22
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It leans out and broods. The stream gurgles, sometimes thick, sometimes thin. Once it grumbles: the brow sinks and the head goes down a little, and right then the water splutters.",
+    "working": "Everything that comes in runs through it: a wave goes from the body through the neck to the head, twice in a loop, and each time the stream gets much thicker. Eyes narrow, wings help.",
+    "needs-you": "It holds its near front paw up high, next to its head, and waves a little with it. Brow up, eyes open.",
+    "celebrating": "It crouches, jumps with both wings open, ears up, the water shoots thick. Big laugh with mouth-open and eyes-glad during the whole jump.",
+    "sleeping": "It lies on its folded front legs, chin near the floor, the wings folded. The drop on its lip swells and trembles with every breath, one ear twitches.",
+    "stuck": "Its eyes stay OPEN and dazed. It fell over like a statue, stiff, with its feet in the air, and no water runs. A paw kicks now and then, a wing drops."
+   }
+  },
+  "last": {
+   "about": "A huge, heavy block of an old gargoyle, worn round by rain. It squats on two front legs like columns, its wings folded over its back, thick green moss all down its back, moss brows and moss whiskers. Its broad head looks left, very pleased, and a big arc of water shoots from its gutter of a jaw to the floor at the left. It moves slowly and with weight.",
+   "box": [
+    552,
+    -60,
+    700,
+    535
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      980,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body with moss, wings and head. dy>0 sinks down, deg<0 leans left, deg>0 leans back.",
+     "ids": [
+      "last-body-hold",
+      "last-wing-far-hold",
+      "last-wing-near-hold",
+      "last-moss-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      1010,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -2,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 0
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the whole mountain of a body, with the moss on its back.",
+     "at": [
+      990,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "sx": 1.02
+     }
+    },
+    "last-head": {
+     "what": "The broad head. deg>0 lifts the snout, deg<0 lowers it. dy>0 sinks.",
+     "at": [
+      926,
+      254
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 96,
+      "deg": -3
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear, big and worn. deg>0 lets it droop, deg<0 lifts it.",
+     "at": [
+      943,
+      190
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear. deg<0 lets it droop, deg>0 lifts it.",
+     "at": [
+      823,
+      173
+     ],
+     "range": {
+      "deg": [
+       -24,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-stream-hold": {
+     "at": [
+      773,
+      268
+     ],
+     "follows": {
+      "joint": "last-head",
+      "deg": -1,
+      "sy": {
+       "deg": 0.018,
+       "dy": -0.0055
+      }
+     }
+    },
+    "last-stream": {
+     "what": "The big arc of water that shoots from its mouth to the floor at the left. sx makes the arc wider or shorter, sy higher or lower. It pulses.",
+     "at": [
+      773,
+      268
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.18
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "last-drip-hold": {
+     "what": "Only while it sleeps: the one drop on its lip. sy lets it swell.",
+     "at": [
+      764,
+      314
+     ],
+     "range": {
+      "sy": [
+       0.6,
+       1.3
+      ],
+      "sx": [
+       0.8,
+       1.1
+      ]
+     }
+    },
+    "last-wing-near": {
+     "what": "The near wing, folded. deg<0 raises it to the left, deg>0 lowers it. sx opens it.",
+     "at": [
+      1040,
+      320
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.95,
+       1.1
+      ],
+      "sy": [
+       0.96,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.84,
+      "deg": 4
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, folded. deg<0 tips it left, deg>0 right.",
+     "at": [
+      930,
+      250
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "last-moss": {
+     "what": "The tuft of moss on its near shoulder, soft. sy squashes it.",
+     "at": [
+      985,
+      300
+     ],
+     "range": {
+      "sy": [
+       0.93,
+       1.08
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "last-arm-near": {
+     "what": "The near front leg, a thick column on the floor. dy<0 lifts it for a stomp.",
+     "at": [
+      968,
+      320
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-paw-near": {
+     "what": "The paw of the near front leg.",
+     "at": [
+      966,
+      410
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg, a thick column on the floor. dy<0 lifts it for a stomp.",
+     "at": [
+      828,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-paw-far": {
+     "what": "The paw of the far front leg.",
+     "at": [
+      828,
+      410
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near hind leg, crouched.",
+     "at": [
+      1120,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      857,
+      204
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brow": {
+     "what": "The two brows of moss. dy<0 raises them, dy>0 lowers them.",
+     "at": [
+      866,
+      177
+     ],
+     "range": {
+      "dy": [
+       -7,
+       6
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "water-off": {
+     "what": "the arc of water stops, and one drop hangs from its lip. Only for sleeping",
+     "show": [
+      "last-drip"
+     ],
+     "hide": [
+      "last-water"
+     ]
+    },
+    "legs-in": {
+     "what": "the front legs are folded. Only for sleeping",
+     "show": [
+      "last-folded"
+     ],
+     "hide": [
+      "last-legs-near",
+      "last-legs-far"
+     ]
+    }
+   },
+   "asleep": [
+    "water-off",
+    "legs-in"
+   ],
+   "raise": {
+    "last-arm-far": {
+     "deg": 164,
+     "dx": -8,
+     "dy": -142,
+     "sy": 1.1
+    },
+    "last-paw-far": {
+     "deg": 8,
+     "sx": 0.72,
+     "sy": 1.75,
+     "dx": -2,
+     "dy": -3
+    },
+    "last-ear-far": {
+     "deg": -34
+    },
+    "last-head": {
+     "deg": 3
+    }
+   },
+   "fallen": {
+    "turn": -172,
+    "pose": {
+     "last-head": {
+      "deg": 16
+     },
+     "last-ear-near": {
+      "deg": -60
+     },
+     "last-ear-far": {
+      "deg": -24
+     },
+     "last-stream": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-drip-hold": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-wing-near": {
+      "deg": -40
+     },
+     "last-arm-far": {
+      "deg": 16,
+      "dy": 12
+     },
+     "last-arm-near": {
+      "deg": -7,
+      "dy": -6
+     },
+     "last-paw-far": {
+      "deg": 18
+     },
+     "last-paw-near": {
+      "deg": -16
+     },
+     "last-leg-near": {
+      "deg": -8
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It enjoys itself. The arc pulses slowly, the brows of moss rise and sink, one ear flicks, it breathes like a mountain.",
+    "working": "It pumps: the body sinks and swells, then the arc of water shoots out much wider, twice in a loop. The head goes back a little before each push.",
+    "needs-you": "It holds its huge far paw (arm-far) up high over its head and waves a little with it. Brows up, friendly.",
+    "celebrating": "It sinks, then the whole block jumps, wings lifted, the arc at its widest. Big laugh with mouth-open and eyes-glad during the whole jump. It lands with all its weight, and the moss wobbles.",
+    "sleeping": "It has sunk down on its folded front legs, chin on its paws, ears hanging. The back rises and sinks slowly, the head a bit later, and the drop on its lip swells with every breath.",
+    "stuck": "Its eyes stay OPEN and dazed. It has tipped over like an old statue, its thick legs in the air, and no water runs. A paw kicks now and then, an ear drops."
+   }
+  }
+ }
+}

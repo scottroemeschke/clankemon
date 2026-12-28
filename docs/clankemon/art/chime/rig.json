@@ -1,0 +1,928 @@
+{
+ "about": "A mix of a giraffe and a ram, as light as air, that floats. It has two front legs and no hind legs: its back half turns into living shadow. Its patches and its curled horns are cut gems, and the chimes on its horns ring when it moves its head. It moves like in a dream: slow, smooth, with everything that hangs following late.",
+ "forms": {
+  "baby": {
+   "about": "The baby floats just above the ground, facing left and toward the viewer. A very big head, two short front legs that dangle, and a dark shadow tail instead of hind legs, which curls up at the right. Its hands are empty.",
+   "box": [
+    30,
+    180,
+    300,
+    290
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby. It floats, so dy<0 rises and dy>0 sinks to the ground. sy squashes and stretches, deg rocks it.",
+     "at": [
+      172,
+      440
+     ],
+     "range": {
+      "dy": [
+       -45,
+       10
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the small body, without head or legs.",
+     "at": [
+      172,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears, little horns and tuft of wool. deg<0 tips the face down to the left, deg>0 tips it back. dy>0 sinks it onto the front legs.",
+     "at": [
+      168,
+      380
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -5,
+       20
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 19
+     }
+    },
+    "baby-ear": {
+     "what": "The ear on the right. deg>0 lets it droop, deg<0 perks it up.",
+     "at": [
+      218,
+      354
+     ],
+     "range": {
+      "deg": [
+       -22,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-ear-far": {
+     "what": "The ear on the left. deg<0 lets it droop, deg>0 perks it up.",
+     "at": [
+      102,
+      349
+     ],
+     "range": {
+      "deg": [
+       -26,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-leg": {
+     "what": "The nearer front leg, from the shoulder. deg>0 swings it forward and up to the left.",
+     "at": [
+      168,
+      412
+     ],
+     "range": {
+      "deg": [
+       -25,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "baby-leg-far": {
+     "what": "The other front leg, from the shoulder. deg>0 swings it forward and up to the left.",
+     "at": [
+      150,
+      408
+     ],
+     "range": {
+      "deg": [
+       -25,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-tail": {
+     "what": "The shadow tail. deg<0 raises it, deg>0 lowers it. A slow swish.",
+     "at": [
+      196,
+      414
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-tuft": {
+     "what": "The tuft of wool on the forehead. It bounces a little after the head.",
+     "at": [
+      152,
+      302
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.93,
+       1.08
+      ]
+     }
+    },
+    "baby-eye-pupil": {
+     "what": "The nearer pupil looks around. Move it together with the other one.",
+     "at": [
+      181,
+      339
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-eye-far-pupil": {
+     "what": "The other pupil. The same values as the nearer one.",
+     "at": [
+      118,
+      337
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, with lashes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy little bleat",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It bobs up and down in the air (baby-all dy), the tail swishes slowly, and one ear twitches.",
+    "needs-you": "It rises, paddles with both front legs (baby-leg, baby-leg-far), perks up its ears and bleats with an open mouth, then looks at the human with its head tilted.",
+    "celebrating": "It sinks and squashes, then shoots up with both legs high and mouth open, and bounces softly as it comes down.",
+    "sleeping": "It has sunk to the ground with its head on its front legs, ears drooping and eyes closed. Only the body breathes."
+   },
+   "raise": {
+    "baby-leg-far": {
+     "deg": 140,
+     "dx": -85,
+     "dy": -40,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   }
+  },
+  "grown": {
+   "about": "It floats, stretched out in a leap to the left, like a carousel animal, with its face turned toward the viewer. A long upright neck, two big curled gem horns with small gem chimes hanging from them, two front legs with nothing in them, and no hind legs: its back half is a long shadow tail that curls up at the right.",
+   "box": [
+    180,
+    5,
+    620,
+    485
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature. It floats, so dy<0 rises and dy>0 sinks. deg rocks it like a carousel animal: deg>0 lifts the front.",
+     "at": [
+      530,
+      420
+     ],
+     "range": {
+      "dy": [
+       -40,
+       14
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -6,
+       7
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "grown-breath": {
+     "what": "Breathing: the body and the wool collar.",
+     "ids": [
+      "grown-body",
+      "grown-ruff"
+     ],
+     "at": [
+      530,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The long neck with the head on it. deg<0 bows it forward and down to the left, deg>0 pulls it back. Turn grown-head the other way to keep the face level.",
+     "at": [
+      502,
+      332
+     ],
+     "range": {
+      "deg": [
+       -66,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -66
+     }
+    },
+    "grown-head": {
+     "what": "The head with horns, chimes and ears. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      478,
+      215
+     ],
+     "range": {
+      "deg": [
+       -14,
+       50
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 47,
+      "dy": 6
+     }
+    },
+    "grown-horn": {
+     "what": "The horn on the right with its chimes. A tiny shiver when it rings.",
+     "at": [
+      512,
+      150
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     }
+    },
+    "grown-horn-far": {
+     "what": "The horn on the left with its chimes. A tiny shiver when it rings.",
+     "at": [
+      414,
+      145
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ]
+     }
+    },
+    "grown-chime": {
+     "what": "The chimes that hang from the right horn. They swing late, after the head, and that's how it makes music.",
+     "at": [
+      575,
+      205
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-chime-far": {
+     "what": "The chimes that hang from the left horn. They swing late, after the head.",
+     "at": [
+      352,
+      180
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-ear": {
+     "what": "The ear on the right. deg>0 lets it droop, deg<0 perks it up.",
+     "at": [
+      508,
+      210
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-ear-far": {
+     "what": "The ear on the left, half hidden by the face. deg<0 lets it droop, deg>0 perks it up.",
+     "at": [
+      404,
+      205
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-leg-far": {
+     "what": "The front leg that reaches forward, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      486,
+      352
+     ],
+     "range": {
+      "deg": [
+       -28,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-leg-far-low": {
+     "what": "Its lower half with the gem hoof, from the knee. deg>0 stretches the leg out to the left, deg<0 folds it.",
+     "at": [
+      412,
+      362
+     ],
+     "range": {
+      "deg": [
+       -35,
+       62
+      ]
+     },
+     "sleep": {
+      "deg": 60
+     }
+    },
+    "grown-leg": {
+     "what": "The nearer front leg, from the shoulder, with the knee bent. deg>0 lifts the knee, deg<0 lowers it.",
+     "at": [
+      514,
+      358
+     ],
+     "range": {
+      "deg": [
+       -22,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-leg-low": {
+     "what": "Its lower half with the gem hoof, from the knee. deg>0 kicks it forward, deg<0 folds it under the body.",
+     "at": [
+      458,
+      404
+     ],
+     "range": {
+      "deg": [
+       -22,
+       70
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-tail": {
+     "what": "The shadow tail from the hips. deg<0 raises it, deg>0 lowers it.",
+     "at": [
+      596,
+      376
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The curled end of the tail. deg<0 curls it in, deg>0 opens it.",
+     "at": [
+      708,
+      346
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils look around.",
+     "ids": [
+      "grown-eye-pupil",
+      "grown-eye-far-pupil"
+     ],
+     "at": [
+      447,
+      182
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, with lashes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a clear, singing call",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It hovers (grown-all dy), the tail tip curls slowly, and the chimes swing a little after the head.",
+    "working": "It gallops in the air in place: the legs and their lower halves cycle one after the other, grown-all rocks like a carousel animal, and the chimes swing to the beat.",
+    "needs-you": "It bows with the neck, comes up again, and shakes its head so that both chimes ring, with an open mouth. Then it holds one front leg out to the human and waits.",
+    "startled": "The neck jerks back, the ears drop, both front legs fold, the tail stands up, and the chimes keep swinging.",
+    "celebrating": "It sinks, then rears up with both front legs kicking and the neck thrown back, singing with its mouth open, and the chimes fly.",
+    "sleeping": "It has sunk down, with the neck lying forward and the head low by its front legs, and the tail curled in. Only the body breathes."
+   },
+   "raise": {
+    "grown-leg-far": {
+     "deg": 75
+    },
+    "grown-leg-far-low": {
+     "deg": 0
+    }
+   }
+  },
+  "last": {
+   "about": "It hovers tall and still, on the points of two needle-thin front legs that barely touch the ground. A long neck, the head turned to the viewer and slightly bowed, and two huge spiral gem horns with three chimes under each. Behind the wool collar, its whole back is a wide mantle of shadow with glowing gems, which sweeps out to the right and up into a tall point.",
+   "box": [
+    565,
+    -45,
+    675,
+    535
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. It floats, so dy<0 rises and dy>0 sinks. It moves slowly and smoothly. More than dy 15 only for sleeping, with legs and mantle folded, because otherwise it sinks into the ground.",
+     "at": [
+      910,
+      440
+     ],
+     "range": {
+      "dy": [
+       -35,
+       92
+      ],
+      "dx": [
+       -12,
+       12
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 88
+     }
+    },
+    "last-breath": {
+     "what": "Breathing: the chest and the wool collar.",
+     "ids": [
+      "last-body",
+      "last-ruff"
+     ],
+     "at": [
+      900,
+      290
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The long neck with the head on it. deg<0 bows it forward and down to the left, deg>0 pulls it back. Turn last-head the other way to keep the face level.",
+     "at": [
+      900,
+      258
+     ],
+     "range": {
+      "deg": [
+       -60,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -58
+     }
+    },
+    "last-head": {
+     "what": "The head with the huge horns. deg>0 tilts it to the right, deg<0 to the left.",
+     "at": [
+      874,
+      120
+     ],
+     "range": {
+      "deg": [
+       -12,
+       46
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "last-horn": {
+     "what": "The horn on the right with its chimes. A tiny shiver when it rings.",
+     "at": [
+      896,
+      55
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-horn-far": {
+     "what": "The horn on the left with its chimes. A tiny shiver when it rings.",
+     "at": [
+      828,
+      55
+     ],
+     "range": {
+      "deg": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-chime": {
+     "what": "The three chimes under the right horn. They swing late, after the head.",
+     "at": [
+      950,
+      135
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-chime-far": {
+     "what": "The three chimes under the left horn. They swing late, after the head.",
+     "at": [
+      770,
+      130
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-leg-far": {
+     "what": "The front leg on the left, from the shoulder. deg>0 lifts it forward, to the left.",
+     "at": [
+      880,
+      282
+     ],
+     "range": {
+      "deg": [
+       -20,
+       42
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-leg-far-low": {
+     "what": "Its needle-thin lower half, from the knee. deg>0 stretches it out to the left.",
+     "at": [
+      822,
+      342
+     ],
+     "range": {
+      "deg": [
+       -20,
+       85
+      ]
+     },
+     "sleep": {
+      "deg": 80
+     }
+    },
+    "last-leg": {
+     "what": "The nearer front leg, from the shoulder. deg>0 lifts it forward, to the left.",
+     "at": [
+      912,
+      286
+     ],
+     "range": {
+      "deg": [
+       -12,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "last-leg-low": {
+     "what": "Its needle-thin lower half, from the knee. deg>0 lifts it to the left, deg<0 folds it back.",
+     "at": [
+      898,
+      372
+     ],
+     "range": {
+      "deg": [
+       -40,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "last-gown": {
+     "what": "The front layer of the shadow mantle. deg<0 raises it like a wing, deg>0 lowers it. sx and sy spread and fold it.",
+     "at": [
+      935,
+      270
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "sx": [
+       0.88,
+       1.06
+      ],
+      "sy": [
+       0.54,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.55,
+      "sx": 0.95
+     }
+    },
+    "last-gown-back": {
+     "what": "The red back layer of the mantle. It follows the front layer a little later, with nearly the same values.",
+     "at": [
+      935,
+      270
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "sx": [
+       0.88,
+       1.06
+      ],
+      "sy": [
+       0.54,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.55,
+      "sx": 0.95
+     }
+    },
+    "last-pupils": {
+     "what": "The bright spots in both glowing eyes. They look around.",
+     "ids": [
+      "last-pupils"
+     ],
+     "at": [
+      858,
+      96
+     ],
+     "range": {
+      "dx": [
+       -2,
+       2
+      ],
+      "dy": [
+       -1,
+       1
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, with lashes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open mouth that glows from inside",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It hovers almost still, the two layers of the mantle breathe one after the other, and the chimes swing very slowly.",
+    "working": "It conducts: last-leg-far and its lower half draw slow curves in the air, the neck sways, and the mantle waves to the same beat.",
+    "needs-you": "It bows its neck deeply toward the human, holds still, then tilts its head so that the chimes ring, and looks up.",
+    "startled": "The neck snaps back, the mantle flares wide open, and it freezes while the chimes keep swinging.",
+    "celebrating": "It folds the mantle and sinks, then rises with the mantle spread as far as it goes, the neck back, and its glowing mouth open.",
+    "sleeping": "It has sunk to the ground with its legs stretched out in front, the neck bowed low, and the mantle lying flat around it. Only the chest breathes."
+   },
+   "raise": {
+    "last-leg-far": {
+     "deg": 95
+    },
+    "last-leg-far-low": {
+     "deg": 0
+    }
+   }
+  }
+ }
+}

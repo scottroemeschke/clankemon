@@ -1,0 +1,913 @@
+{
+ "about": "A secretary bird that's dipped in ink: pale gray, long ink blue legs, a crest of quill pens behind its head. It is strict and exact. It moves in short, measured steps with a full stop after each one, in straight lines, and never sways without a reason.",
+ "forms": {
+  "baby": {
+   "about": "A round, pale chick on big feet. It stands stiffly, one foot put forward on its heel, because one toe has been in the ink. It looks left, very serious.",
+   "box": [
+    0,
+    140,
+    340,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "baby-wing-far-hold",
+      "baby-body-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      178,
+      408
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 27
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the little body.",
+     "at": [
+      178,
+      408
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big round head. deg>0 lifts the bill, deg<0 lowers it, to look at its inky toe.",
+     "at": [
+      176,
+      348
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 16
+     }
+    },
+    "baby-crest": {
+     "what": "Two short, crooked quills behind its head. deg<0 raises them: surprised. deg>0 lays them down.",
+     "at": [
+      208,
+      270
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      146,
+      313
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The small near wing, points right. deg<0 lifts it.",
+     "at": [
+      196,
+      362
+     ],
+     "range": {
+      "deg": [
+       -60,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-wing-far": {
+     "what": "The far wing, hidden behind the body.",
+     "at": [
+      150,
+      352
+     ],
+     "range": {
+      "deg": [
+       -6,
+       30
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The standing leg. dy<0 lifts the foot.",
+     "at": [
+      200,
+      388
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The leg that is put forward on its heel, with one toe that was in the ink. dy<0 lifts it, deg>0 swings it forward.",
+     "at": [
+      158,
+      388
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The foot with the blue toe, on its heel. deg>0 lifts the toes, deg<0 puts them down flat, exactly.",
+     "at": [
+      130,
+      428
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open. On during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-wake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-far": {
+     "deg": 172,
+     "dx": -46,
+     "dy": -4,
+     "sx": 1.9,
+     "sy": 1.7
+    },
+    "baby-head": {
+     "deg": 3,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It looks down at its blue toe (pupils first, then the head), wiggles the foot twice, and looks straight ahead again as if nothing had happened.",
+    "working": "It practises exact steps: near foot up, down, stop. Far foot up, down, stop. The head nods with each one, the quills bounce.",
+    "needs-you": "It holds its little wing straight up next to its head like a good pupil and waits, very serious.",
+    "celebrating": "It crouches until 0.4 seconds, one quick hop, at the top at 0.7 seconds, wing out and quills up, mouth-open and eyes-glad from 0.45 to 1.7 seconds. Then it stands stiffly again.",
+    "sleeping": "It has sat down on its feet, the head has sunk on its chest, the quills lie back. Slow breath."
+   }
+  },
+  "grown": {
+   "about": "Tall and level, looking left, on one long ink blue leg. The other foot is raised in front, flat, about to stamp. Behind the head is a crest of six quill pens, a long tail points right.",
+   "box": [
+    280,
+    -95,
+    560,
+    575
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      570,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-far-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-neck-hold"
+     ],
+     "at": [
+      560,
+      265
+     ],
+     "range": {
+      "dy": [
+       -5,
+       22
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 122
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      545,
+      280
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The long tail, points right and down. deg<0 lifts it, deg>0 lowers it. It balances.",
+     "at": [
+      630,
+      222
+     ],
+     "range": {
+      "deg": [
+       -20,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-wing": {
+     "what": "The folded near wing, points right. deg<0 lifts it off the body.",
+     "at": [
+      498,
+      205
+     ],
+     "range": {
+      "deg": [
+       -30,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, hidden behind the body.",
+     "at": [
+      482,
+      208
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The neck with the head. deg<0 leans forward, deg>0 pulls back.",
+     "at": [
+      490,
+      205
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 8
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the bill, deg<0 lowers it. It turns in short, exact jerks, then stops.",
+     "at": [
+      480,
+      155
+     ],
+     "range": {
+      "deg": [
+       -15,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 34
+     }
+    },
+    "grown-crest": {
+     "what": "The crest of quill pens. deg<0 raises it: excited, or strict. deg>0 lays it back. sy spreads it.",
+     "at": [
+      506,
+      112
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.75,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 26,
+      "sy": 0.6
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      455,
+      112
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The standing leg. It stays at 0, except in the air.",
+     "at": [
+      572,
+      240
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The raised leg. dy>0 stamps: at 46 the foot is flat on the ground, like a stamp. dy<0 lifts it higher.",
+     "at": [
+      520,
+      232
+     ],
+     "range": {
+      "dy": [
+       -22,
+       46
+      ],
+      "deg": [
+       -5,
+       14
+      ]
+     }
+    },
+    "grown-shin": {
+     "what": "Its lower part. deg>0 swings the foot forward (left), deg<0 back. At 0 it is a plumb line.",
+     "at": [
+      446,
+      290
+     ],
+     "range": {
+      "deg": [
+       -16,
+       26
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The raised foot. deg>0 lifts the toes. Flat when it stamps.",
+     "at": [
+      444,
+      376
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open. On during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-wake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "leg-folded": {
+     "what": "only for sleeping: both legs are folded under the body, only the feet look out",
+     "show": [
+      "grown-rest"
+     ],
+     "hide": [
+      "grown-leg-far-in",
+      "grown-leg-near-in"
+     ]
+    }
+   },
+   "asleep": [
+    "leg-folded"
+   ],
+   "raise": {
+    "grown-wing-far": {
+     "deg": -136,
+     "dx": -46,
+     "dy": -14,
+     "sx": 1.6,
+     "sy": 1.35
+    },
+    "grown-head": {
+     "deg": 4,
+     "dx": 6
+    },
+    "grown-neck": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It stands perfectly still on one leg. The pupils go first, then the head turns by one exact jerk and stops. Once it lifts the raised foot a little, thinks, and holds it again.",
+    "working": "It stamps, step by step: the raised foot goes up (dy -20), stops, comes down fast (dy 46) and hits the ground flat, the body and crest get a small bounce, then slowly up again. Always the same distance, always the same beat. After every second one, the head goes down and checks the result.",
+    "needs-you": "It holds its long wing straight up next to its head, like someone who asks for the word, and looks at you.",
+    "celebrating": "It crouches until 0.4 seconds, leaps, at the top at 0.7 seconds with the crest raised, wing lifted, tail up. mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands on one leg without a wobble.",
+    "sleeping": "It has sat down over its folded legs, the head has sunk between the shoulders, the crest lies back. Slow breath."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "grown-tail": {
+      "deg": 62
+     },
+     "grown-head": {
+      "deg": -8
+     },
+     "grown-crest": {
+      "deg": -34,
+      "sy": 0.8
+     },
+     "grown-leg-far": {
+      "deg": -10
+     },
+     "grown-shin": {
+      "deg": -14
+     },
+     "grown-foot-far": {
+      "deg": 18
+     },
+     "grown-wing": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "As heavy as an eagle on stilts, upright, turned a bit toward you, looking left. A chest like a shield, both wings hang down at its sides like a cloak with an ink blue hem, two thick ink legs, a full crest of quills lies back to the right.",
+   "box": [
+    620,
+    -70,
+    620,
+    550
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left, deg>0 to the right.",
+     "ids": [
+      "last-wing-far-hold",
+      "last-body-hold",
+      "last-wing-near-hold",
+      "last-neck-hold"
+     ],
+     "at": [
+      938,
+      335
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 88
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge chest.",
+     "at": [
+      935,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The left half of the cloak. deg>0 opens it to the left, deg<0 closes it.",
+     "at": [
+      846,
+      186
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -2,
+      "sy": 0.8
+     }
+    },
+    "last-wing-near": {
+     "what": "The right half of the cloak. deg<0 opens it to the right, deg>0 closes it.",
+     "at": [
+      1034,
+      196
+     ],
+     "range": {
+      "deg": [
+       -24,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3,
+      "sy": 0.8
+     }
+    },
+    "last-neck": {
+     "what": "The neck collar with the head. deg<0 leans forward, deg>0 back.",
+     "at": [
+      890,
+      205
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 8
+     }
+    },
+    "last-head": {
+     "what": "The head. deg>0 lifts the bill, deg<0 lowers it. Slow and exact.",
+     "at": [
+      885,
+      140
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": 36
+     }
+    },
+    "last-crest": {
+     "what": "The full crest of quill pens. deg<0 raises it, deg>0 lays it back. sy spreads it.",
+     "at": [
+      912,
+      90
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.8,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sy": 0.75
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      850,
+      98
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg. dy<0 lifts the foot for a heavy stamp.",
+     "at": [
+      884,
+      280
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "deg": [
+       -3,
+       6
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right leg. dy<0 lifts the foot.",
+     "at": [
+      996,
+      280
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "deg": [
+       -6,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open. On during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-wake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-far": {
+     "deg": 122,
+     "dx": -34,
+     "dy": 6,
+     "sx": 1.05,
+     "sy": 1.12
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 8
+    },
+    "last-hip": {
+     "deg": 1
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a statue and breathes. Once, the cloak opens a hand wide and closes again. The pupils look down at you, then straight ahead.",
+    "working": "It stamps slowly with one foot and then the other, always the same beat: up, stop, down hard, and body, crest and cloak bounce once. Between two stamps the head goes down, checks, and comes up.",
+    "needs-you": "It holds one great wing straight up next to its head and looks at you. It has time.",
+    "celebrating": "It crouches until 0.4 seconds, then the cloak flies open on both sides and it jumps, at the top at 0.7 seconds, the crest raised. mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands heavily and closes the cloak.",
+    "sleeping": "It has sat down over its legs like a hen, the cloak around it, the head sunk into the collar, the crest laid back. A very slow, deep breath."
+   }
+  }
+ }
+}

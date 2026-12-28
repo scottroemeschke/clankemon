@@ -1,0 +1,43 @@
+# A duck's loud quack, a long gap in which it listens and its rubber squeaks upwards, then two small low quacks as if to say "uh-huh"
+length = 0.8
+
+[[voice]]
+wave = "pulse"
+duty = 0.125
+notes = [[0, 392], [0.25, 0], [0.64, 262], [0.77, 0], [0.82, 247], [0.97, 0]]
+bend = [[0, -4], [0.2, 1], [0.6, 0], [1, -4]]
+vol = [[0, 0], [0.08, 1], [0.6, 0.8], [1, 0]]
+filter = "band"
+cut = [[0, 500], [0.1, 1500], [0.25, 500], [0.64, 400], [0.7, 900], [0.77, 400], [0.82, 400], [0.88, 750], [1, 350]]
+q = 1.2
+
+[[voice]]
+wave = "tri"
+at = [0.3, 0.58]
+pitch = [[0, 700], [0.6, 1150], [1, 1500]]
+vib = [27, 0.8]
+vol = [[0, 0], [0.2, 0.7], [0.8, 1], [1, 0]]
+gain = 0.4
+
+[[voice]]
+wave = "tri"
+line = "D3*3 -*7 G2*6"
+vol = [[0, 1], [0.6, 0.3], [1, 0]]
+gain = 0.7
+
+[[voice]]
+wave = "pulse"
+duty = 0.5
+line = "-*4 E4*5 F4*2 G4*5"
+vol = [[0, 0], [0.3, 0.7], [1, 0.2]]
+gain = 0.2
+
+[[voice]]
+wave = "noise"
+at = [0.58, 0.66]
+pitch = 6000
+filter = "band"
+cut = [[0, 2200], [1, 900]]
+q = 2
+vol = [[0, 1], [1, 0]]
+gain = 0.35

@@ -1,0 +1,960 @@
+{
+ "about": "An owl made of the scales of a pine cone. Round, heavy and woody. It is wary: the body stays still, and only its head turns and tilts. When it is startled, all scales close tight, and when it is glad or sure of itself, they open.",
+ "forms": {
+  "baby": {
+   "about": "A round green ball of closed scales, mostly face, with two huge eyes near the top. A hood of scales over the eyes, one scale sticks out on top. One stub of a wing at the right side, two feet with short toes.",
+   "box": [
+    -30,
+    85,
+    400,
+    390
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      166,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg tilts the whole ball to the side, deg<0 to the left.",
+     "at": [
+      166,
+      436
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 12,
+      "deg": -5
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the round body.",
+     "at": [
+      166,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-scales": {
+     "what": "All scales of the body, like a pine cone. sx, sy more than 1 opens them: excited or proud. Less than 1 closes them tight: wary.",
+     "at": [
+      166,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1
+     }
+    },
+    "baby-head": {
+     "what": "The face with the hood. deg tilts it to listen, like an owl: deg<0 to the left, deg>0 to the right.",
+     "at": [
+      158,
+      345
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 8
+     }
+    },
+    "baby-hood": {
+     "what": "The scales over its eyes. dy>0 pulls them down over the eyes: scared, it closes up like a cone in the rain. dy<0 raises them: surprised.",
+     "at": [
+      160,
+      290
+     ],
+     "range": {
+      "dy": [
+       -5,
+       22
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "baby-tuft": {
+     "what": "The one scale that sticks out on top. sy and deg, it wobbles later than the head.",
+     "at": [
+      162,
+      284
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.8,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "dy": 6
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. It watches everything, so they are often the first thing that moves.",
+     "at": [
+      154,
+      345
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-wing": {
+     "what": "The stub of a wing at the right side, points down. deg<0 lifts it to the right.",
+     "at": [
+      238,
+      342
+     ],
+     "range": {
+      "deg": [
+       -65,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot. dy<0 lifts it.",
+     "at": [
+      132,
+      410
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot. dy<0 lifts it.",
+     "at": [
+      200,
+      410
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-wake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -122,
+     "dx": 28,
+     "dy": -16,
+     "sx": 1.2,
+     "sy": 1.35
+    },
+    "baby-hip": {
+     "deg": -4
+    },
+    "baby-head": {
+     "deg": 6
+    },
+    "baby-hood": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It sits still, eyes wide open the whole time, with only one short blink. Only the pupils move: left, a stop, right. Then it tilts its face to listen, and the scale on top wobbles after it. Once it is startled, the hood comes down over half of its eyes, and it peeks out again.",
+    "needs-you": "It holds its stub of a wing up as high as it can and looks at you with huge eyes, the hood raised. The wing shakes a little.",
+    "celebrating": "It ducks with closed scales until 0.35 seconds, then hops: at 0.65 seconds it is at the top, all scales open, wing up. mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands, bounces, and tilts to both sides.",
+    "sleeping": "The ball leans a little to one side, eyes closed, hood low. It breathes slowly, and the scale on top goes up and down."
+   }
+  },
+  "grown": {
+   "about": "It stands with its body turned away to the left, a leaning cone of half-lifted scales, and looks back at you over its shoulder. Round head with two tall ear tufts. The near wing lies on its back and points down to the right, the tail is behind it at the lower right.",
+   "box": [
+    372,
+    -10,
+    390,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left, deg>0 to the right.",
+     "at": [
+      535,
+      392
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-wing-hold"
+     ],
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      540,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-scales": {
+     "what": "All scales of the body, like a pine cone. sx, sy more than 1 opens them: excited or proud. Less than 1 closes them tight: wary.",
+     "at": [
+      540,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The round head. An owl turns and tilts only its head: deg<0 tilts to the left, deg>0 to the right, dx shifts it, dy>0 pulls it down between the shoulders.",
+     "at": [
+      505,
+      226
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ],
+      "dx": [
+       -9,
+       9
+      ],
+      "dy": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 26,
+      "dx": 4
+     }
+    },
+    "grown-tuft-far": {
+     "what": "The left ear tuft, a long scale. deg<0 lays it out to the left: wary. deg>0 raises it.",
+     "at": [
+      448,
+      166
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-tuft-near": {
+     "what": "The right ear tuft. deg>0 lays it out to the right: wary. deg<0 raises it.",
+     "at": [
+      562,
+      178
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. It watches everything, so they are often the first thing that moves.",
+     "at": [
+      503,
+      202
+     ],
+     "range": {
+      "dx": [
+       -6,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-wing": {
+     "what": "The near wing on its back, points down to the right. deg<0 lifts it away from the body and up.",
+     "at": [
+      556,
+      266
+     ],
+     "range": {
+      "deg": [
+       -55,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-wing-tip": {
+     "what": "The last scales of the wing. deg<0 spreads them.",
+     "at": [
+      582,
+      330
+     ],
+     "range": {
+      "deg": [
+       -12,
+       4
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail at the lower right. deg<0 up, deg>0 down.",
+     "at": [
+      598,
+      378
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "dy": -10
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg. dy<0 lifts the foot.",
+     "at": [
+      510,
+      362
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg. dy<0 lifts the foot.",
+     "at": [
+      576,
+      376
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-wake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -112,
+     "dx": 34,
+     "dy": 0
+    },
+    "grown-wing-tip": {
+     "deg": -6
+    },
+    "grown-head": {
+     "deg": -8,
+     "dx": -6
+    },
+    "grown-tuft-far": {
+     "deg": 6
+    },
+    "grown-tuft-near": {
+     "deg": -2
+    },
+    "grown-hip": {
+     "deg": -2
+    }
+   },
+   "ideas": {
+    "idle": "The body doesn't move, only the head does: it tilts slowly far to the left, stops, looks, and tilts to the right. The pupils go first. One tuft twitches, and it blinks.",
+    "working": "It watches over everything: the head turns in short, exact jerks from one side to the other (dx and deg), the pupils lead, each time with a stop. At every find, both tufts shoot up and all scales open for a moment with a small rattle. The wing tip taps.",
+    "needs-you": "It holds its big wing up high next to its head, scales spread, and looks at you with a tilted head.",
+    "celebrating": "It crouches with closed scales until 0.4 seconds, then jumps: at 0.7 seconds it is at the top, wing out, all scales open, tufts up. mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands, and the scales rattle.",
+    "sleeping": "It has sat down over its feet, the head has sunk between the shoulders and hangs to one side, eyes closed, tufts laid out. The body breathes, the scales open and close very slowly."
+   }
+  },
+  "last": {
+   "about": "A mountain of an owl, seen from the front: thick wooden scales in tiers from the shoulders down to the floor. Both wings are planted on the floor like slabs, left and right. The head sits on top, turned a bit to the left. Two long scales are its brows and end as horns. Two big feet with talons in the middle.",
+   "box": [
+    600,
+    -150,
+    720,
+    635
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, only a little: it is heavy. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.03
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg puts the weight on one side: deg<0 left, deg>0 right.",
+     "at": [
+      940,
+      400
+     ],
+     "range": {
+      "dy": [
+       -5,
+       8
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-wing-far-hold",
+      "last-wing-near-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body.",
+     "at": [
+      940,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-scales": {
+     "what": "All scales of the body, like a pine cone. sx, sy more than 1 opens them: excited or proud. Less than 1 closes them tight: wary.",
+     "at": [
+      940,
+      290
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head. An owl turns and tilts only its head: deg<0 tilts to the left, deg>0 to the right, dx shifts it, dy>0 lowers it onto the chest.",
+     "at": [
+      925,
+      170
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ],
+      "dx": [
+       -12,
+       12
+      ],
+      "dy": [
+       -8,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 52,
+      "dx": -6
+     }
+    },
+    "last-brow-far": {
+     "what": "The left brow, a long scale that ends as a horn. deg>0 raises its end, deg<0 lowers it: tired or wary.",
+     "at": [
+      924,
+      142
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "last-brow-near": {
+     "what": "The right brow. deg<0 raises its end, deg>0 lowers it.",
+     "at": [
+      926,
+      142
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. It watches everything, so they are often the first thing that moves.",
+     "at": [
+      925,
+      150
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-wing-far": {
+     "what": "The left wing, planted on the floor. deg>0 lifts it to the left, away from the body: all tiers open.",
+     "at": [
+      856,
+      160
+     ],
+     "range": {
+      "deg": [
+       -2,
+       24
+      ]
+     },
+     "sleep": {
+      "dy": -10,
+      "deg": 2
+     }
+    },
+    "last-wing-tip-far": {
+     "what": "The two lowest tiers of the left wing. deg>0 fans them out.",
+     "at": [
+      790,
+      300
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ]
+     }
+    },
+    "last-wing-near": {
+     "what": "The right wing, planted on the floor. deg<0 lifts it to the right, away from the body: all tiers open.",
+     "at": [
+      1024,
+      160
+     ],
+     "range": {
+      "deg": [
+       -24,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": -10,
+      "deg": -2
+     }
+    },
+    "last-wing-tip-near": {
+     "what": "The two lowest tiers of the right wing. deg<0 fans them out.",
+     "at": [
+      1090,
+      300
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg. dy<0 lifts the foot: it stomps.",
+     "at": [
+      890,
+      350
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right leg. dy<0 lifts the foot: it stomps.",
+     "at": [
+      990,
+      350
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-wake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -104,
+     "dx": 14,
+     "dy": 26,
+     "sx": 0.84,
+     "sy": 0.84
+    },
+    "last-wing-tip-near": {
+     "deg": -6
+    },
+    "last-head": {
+     "deg": -8,
+     "dx": -10
+    },
+    "last-brow-far": {
+     "deg": 4
+    },
+    "last-brow-near": {
+     "deg": -4
+    },
+    "last-hip": {
+     "deg": -1
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a mountain, eyes wide open the whole time, with only one short blink. The head tilts slowly to one side, stops, and the pupils wander. The body breathes, and with every breath the tiers of both wings open a little and close again, one after the other.",
+    "working": "It keeps watch: the head turns in slow, exact steps from left to right (dx and deg), the pupils lead, with a stop each time. When it has found something, both brows go up, both wings open for a moment, and one foot stomps.",
+    "needs-you": "It holds one huge wing up next to its head like a gate, and looks at you calmly with a tilted head.",
+    "celebrating": "It crouches until 0.45 seconds, then opens everything at once and heaves itself up: at 0.75 seconds it is at the top, both wings lifted, brows up. mouth-open and eyes-glad from 0.5 to 1.7 seconds. It lands heavily, and all tiers rattle one after the other.",
+    "sleeping": "It has sat down, the head has sunk deep onto its chest, brows down, eyes closed. The tiers of the wings rise and sink slowly with its breath."
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "last-wing-far": {
+      "deg": 84
+     },
+     "last-wing-near": {
+      "deg": -77
+     },
+     "last-head": {
+      "deg": 20,
+      "dy": 22
+     },
+     "last-brow-far": {
+      "deg": -14
+     },
+     "last-brow-near": {
+      "deg": 10
+     },
+     "last-leg-far": {
+      "deg": 12
+     },
+     "last-leg-near": {
+      "deg": -16
+     }
+    }
+   }
+  }
+ }
+}

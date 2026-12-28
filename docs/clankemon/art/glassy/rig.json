@@ -1,0 +1,995 @@
+{
+ "about": "A salamander that stands upright on two legs: smooth burgundy skin with pink spots, a pale belly, a crest of stiff glass bristles like a soldier's helmet, and very fluffy pink wings. It breathes out glass bubbles that are strong enough to stand on. It moves with a straight back and in an even beat, heavy steps, but the wings are light and soft.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom with both feet out to the front, soles toward the viewer, and looks to the left and at the human. A small glass bubble hangs at the left corner of its mouth. One tiny fluffy wing and a short tail stick out on the right.",
+   "box": [
+    30,
+    170,
+    370,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The small body with both arms, for breathing. The head does not move along.",
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with crest, face and bubble. deg<0 tilts to the left, deg>0 to the right. dy>0 sinks down.",
+     "ids": [
+      "baby-head-all"
+     ],
+     "at": [
+      165,
+      385
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       40
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 40,
+      "deg": -5
+     }
+    },
+    "baby-crest": {
+     "what": "Three short glass bristles on top of the head. They quiver or tilt.",
+     "at": [
+      166,
+      276
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The tiny fluffy wing on the right. deg<0 lifts it, deg>0 lets it hang. Quick small flaps look cute.",
+     "at": [
+      222,
+      372
+     ],
+     "range": {
+      "deg": [
+       -28,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail on the right, with a glass tuft. deg<0 lifts the tip.",
+     "at": [
+      200,
+      426
+     ],
+     "range": {
+      "deg": [
+       -16,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot. It wiggles.",
+     "at": [
+      132,
+      444
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot. It wiggles.",
+     "at": [
+      206,
+      446
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     }
+    },
+    "baby-bubble": {
+     "what": "The glass bubble at the corner of the mouth. It grows and shrinks with the breath.",
+     "at": [
+      98,
+      366
+     ],
+     "range": {
+      "sx": [
+       0.4,
+       1.5
+      ],
+      "sy": [
+       0.4,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sx": 1.2,
+      "sy": 1.2
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks to the right.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      150,
+      334
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 is surprised or asking.",
+     "at": [
+      150,
+      296
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth wide open: a cheer, a laugh or a shout",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with baby-body, and baby-bubble grows and shrinks in the same rhythm. baby-wing gives two tiny flaps, and one foot wiggles.",
+    "needs-you": "baby-pupils look up to the right at the human, baby-brows go up, baby-head tilts far to one side, baby-wing flaps fast, and baby-bubble grows big. Then it waits.",
+    "celebrating": "It sinks down with baby-head, then hops with baby-all, mouth open, baby-wing flapping fast and both feet wiggling.",
+    "sleeping": "baby-head lies on its feet, baby-wing hangs down, and baby-bubble grows and shrinks slowly with each breath, with baby-body."
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -25,
+     "dx": 12,
+     "dy": -10,
+     "sx": 1.35,
+     "sy": 1.35
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two legs, chest out, and looks to the left. The near foot (right) stands on the ground, the far foot (left) stands on a glass bubble like a winner on a rock. The near fist is on its hip. The far arm reaches forward to the left with an open hand. Two fluffy wings point up and back to the right, and the long tail curls up on the right with a tuft of glass needles.",
+   "box": [
+    270,
+    -20,
+    560,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      520,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, wings, tail, arms and head. dy>0 crouches or sits down. deg<0 leans forward (left), deg>0 leans back. When it crouches, turn both thighs too: at dy 38, thigh-near is at deg -58 and thigh-far at deg 38.",
+     "ids": [
+      "grown-rear",
+      "grown-middle",
+      "grown-front"
+     ],
+     "at": [
+      545,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       38
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 38
+     }
+    },
+    "grown-thigh-near": {
+     "what": "The near thigh, turns around its knee. deg<0 lowers the hip end. Only together with grown-hip.",
+     "at": [
+      574,
+      388
+     ],
+     "range": {
+      "deg": [
+       -58,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -58
+     }
+    },
+    "grown-thigh-far": {
+     "what": "The far thigh, turns around its knee. deg>0 lowers the hip end. Only together with grown-hip.",
+     "at": [
+      468,
+      342
+     ],
+     "range": {
+      "deg": [
+       -3,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "grown-body": {
+     "what": "The belly and chest, for breathing.",
+     "at": [
+      535,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the crest. deg<0 lowers the nose, deg>0 lifts it proudly. dy>0 sinks onto the chest.",
+     "ids": [
+      "grown-head-all"
+     ],
+     "at": [
+      525,
+      245
+     ],
+     "range": {
+      "deg": [
+       -17,
+       10
+      ],
+      "dy": [
+       -4,
+       30
+      ],
+      "dx": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 26
+     }
+    },
+    "grown-crest": {
+     "what": "The crest of glass bristles behind the head. sy>1 and sx>1 raises it, less than 1 lays it flat.",
+     "at": [
+      510,
+      205
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.12
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ],
+      "deg": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "sx": 0.88,
+      "sy": 0.88
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near fluffy wing. deg<0 lifts it, deg>0 lowers it until it hangs over the back like a blanket.",
+     "at": [
+      560,
+      300
+     ],
+     "range": {
+      "deg": [
+       -26,
+       52
+      ]
+     },
+     "sleep": {
+      "deg": 46
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far fluffy wing, behind the head. deg<0 lifts it, deg>0 lowers it. Move it a little later than the near one.",
+     "at": [
+      545,
+      285
+     ],
+     "range": {
+      "deg": [
+       -14,
+       48
+      ]
+     },
+     "sleep": {
+      "deg": 46
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail. deg<0 lifts it, deg>0 lowers it. It has to be at deg -26 when grown-hip is at dy 38, or it goes into the ground.",
+     "at": [
+      556,
+      376
+     ],
+     "range": {
+      "deg": [
+       -32,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm from the shoulder, with the fist on the hip. deg<0 takes the elbow up and back.",
+     "at": [
+      540,
+      280
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The near forearm with the fist, turns around the elbow. deg>0 raises the fist in front of the chest, deg<0 lets it hang.",
+     "at": [
+      592,
+      316
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm from the shoulder. deg>0 raises it in front, deg<0 lowers it.",
+     "at": [
+      478,
+      284
+     ],
+     "range": {
+      "deg": [
+       -26,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The far forearm with the open hand, turns around the elbow. deg>0 raises the hand, deg<0 lowers it. Good for waving and commanding.",
+     "at": [
+      438,
+      322
+     ],
+     "range": {
+      "deg": [
+       -74,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -70
+     }
+    },
+    "grown-breath": {
+     "what": "The row of three glass bubbles in front of its mouth. Only visible with the switch bubbles. Grow them from small to big, and dx<0 lets them drift to the left.",
+     "ids": [
+      "grown-breath-size"
+     ],
+     "at": [
+      384,
+      232
+     ],
+     "range": {
+      "sx": [
+       0.2,
+       1.15
+      ],
+      "sy": [
+       0.2,
+       1.15
+      ],
+      "dx": [
+       -24,
+       0
+      ],
+      "dy": [
+       -20,
+       4
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks to the human.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      456,
+      197
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised or asking, dy>0 is grim.",
+     "ids": [
+      "grown-brow-far",
+      "grown-brow-near"
+     ],
+     "at": [
+      460,
+      178
+     ],
+     "range": {
+      "dy": [
+       -9,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth wide open: a cheer, a laugh or a shout",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "bubbles": {
+     "what": "a row of three glass bubbles comes out of its mouth",
+     "show": [
+      "grown-breath"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It stands proudly on its bubble and breathes with grown-body. grown-tail sways a little, the wings lift and settle softly, and once it looks at the human with grown-pupils.",
+    "working": "It puffs bubbles in the even beat of a train, two puffs each second: with each puff, grown-head jerks forward, the switch bubbles comes on, grown-breath grows and drifts left, and grown-forearm-far beats the time.",
+    "needs-you": "grown-pupils go to the human, grown-brows go up, and grown-forearm-far waves big, twice, while both wings lift. Then a small wave, then it waits with its head tilted.",
+    "startled": "grown-hip leans back, grown-crest and both wings shoot up, grown-brows go up. It freezes, then settles.",
+    "celebrating": "It crouches with grown-hip and both thighs, then jumps with grown-all, mouth open, wings beating, near fist up with grown-forearm-near, and lands heavily.",
+    "sleeping": "It sits on the ground, chin on its chest, wings hanging over its back like a blanket, crest laid flat. Only grown-body and a little grown-head move with the breath."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "dx": -48,
+     "dy": -22,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "grown-forearm-far": {
+     "deg": 30
+    }
+   }
+  },
+  "last": {
+   "about": "Stands wide on two strong legs, chest to the viewer, wings spread to both sides. It has two heads on long necks: on the left its own, with a calm grin, looking left. On the right a second head of clear glass, jaws open, looking right. The left arm reaches out to the left, the right arm hangs with open claws, and the tail curls up on the right.",
+   "box": [
+    640,
+    -20,
+    620,
+    500
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, wings, tail, arms and both heads. dy>0 crouches or sits down. When it crouches, turn both thighs too: at dy 40, thigh-left is at deg 52 and thigh-right at deg -52.",
+     "ids": [
+      "last-rear",
+      "last-front"
+     ],
+     "at": [
+      942,
+      394
+     ],
+     "range": {
+      "dy": [
+       -3,
+       40
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "last-thigh-left": {
+     "what": "The left thigh, turns around its knee. deg>0 lowers the hip end. Only together with last-hip.",
+     "at": [
+      869,
+      389
+     ],
+     "range": {
+      "deg": [
+       -3,
+       52
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-thigh-right": {
+     "what": "The right thigh, turns around its knee. deg<0 lowers the hip end. Only together with last-hip.",
+     "at": [
+      1016,
+      389
+     ],
+     "range": {
+      "deg": [
+       -52,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -52
+     }
+    },
+    "last-body": {
+     "what": "Belly and chest, for breathing.",
+     "at": [
+      942,
+      396
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The left neck with its own head. deg<0 leans it out to the left and down, deg>0 brings it up to the middle. Awake, stay between -35 and 6. Beyond that, the head lies on the ground.",
+     "ids": [
+      "last-neck-back",
+      "last-neck-front"
+     ],
+     "at": [
+      928,
+      266
+     ],
+     "range": {
+      "deg": [
+       -114,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -112
+     }
+    },
+    "last-head": {
+     "what": "Its own head, at the end of the left neck. deg<0 lowers the nose, deg>0 lifts it. Awake, stay between -14 and 25. When last-neck goes far down, turn it back with deg>0, so that it stays level.",
+     "ids": [
+      "last-head-all"
+     ],
+     "at": [
+      874,
+      170
+     ],
+     "range": {
+      "deg": [
+       -14,
+       110
+      ]
+     },
+     "sleep": {
+      "deg": 104
+     }
+    },
+    "last-neck-glass": {
+     "what": "The right neck with the glass head. deg>0 leans it out to the right and down, deg<0 brings it up to the middle. Awake, stay between -6 and 35. Beyond that, the head lies on the ground.",
+     "ids": [
+      "last-neck-glass-back",
+      "last-neck-glass-front"
+     ],
+     "at": [
+      961,
+      266
+     ],
+     "range": {
+      "deg": [
+       -6,
+       110
+      ]
+     },
+     "sleep": {
+      "deg": 108
+     }
+    },
+    "last-head-glass": {
+     "what": "The glass head, at the end of the right neck. deg>0 lowers the nose, deg<0 lifts it. Awake, stay between -25 and 14. When last-neck-glass goes far down, turn it back with deg<0.",
+     "at": [
+      1012,
+      170
+     ],
+     "range": {
+      "deg": [
+       -108,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -102
+     }
+    },
+    "last-jaw": {
+     "what": "The lower jaw of the glass head. deg<0 closes it, deg>0 opens it wider: a roar.",
+     "at": [
+      1010,
+      164
+     ],
+     "range": {
+      "deg": [
+       -17,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -17
+     }
+    },
+    "last-wing-left": {
+     "what": "The left wing. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      900,
+      280
+     ],
+     "range": {
+      "deg": [
+       -34,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-wing-right": {
+     "what": "The right wing. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      985,
+      280
+     ],
+     "range": {
+      "deg": [
+       -20,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "last-tail": {
+     "what": "The whole tail. deg<0 lifts it, deg>0 lowers it. It has to be at deg -26 when last-hip is at dy 40.",
+     "at": [
+      974,
+      374
+     ],
+     "range": {
+      "deg": [
+       -28,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "last-arm-left": {
+     "what": "The left arm from the shoulder, reaching out to the left. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      900,
+      275
+     ],
+     "range": {
+      "deg": [
+       -26,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-forearm-left": {
+     "what": "The left forearm with open claws, turns around the elbow. deg>0 raises the hand, deg<0 lowers it.",
+     "at": [
+      852,
+      315
+     ],
+     "range": {
+      "deg": [
+       -50,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-arm-right": {
+     "what": "The right arm from the shoulder. deg<0 raises it to the side.",
+     "at": [
+      988,
+      275
+     ],
+     "range": {
+      "deg": [
+       -24,
+       12
+      ]
+     }
+    },
+    "last-forearm-right": {
+     "what": "The right forearm with open claws, turns around the elbow. deg<0 raises the hand.",
+     "at": [
+      1038,
+      308
+     ],
+     "range": {
+      "deg": [
+       -80,
+       20
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils of its own head. dx<0 looks left, dx>0 looks to the human.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      839,
+      142
+     ],
+     "range": {
+      "dx": [
+       -3,
+       6
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, on both heads",
+     "show": [
+      "last-eyes-closed",
+      "last-eyes-glass-closed"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-glass-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "its own head shouts or laughs. The glass head has last-jaw instead",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes heavily with last-body. The two necks sway slowly, each in its own time, the wings lift a little, and last-jaw moves as if the glass head was growling.",
+    "working": "Both heads take turns in the even beat of a train: last-neck goes forward and back, then last-neck-glass, while the wings beat along and last-jaw snaps on each beat.",
+    "needs-you": "last-forearm-right raises its claw and beckons big, both necks lean toward the middle, and last-pupils look at the human. Then a smaller wave, then both heads wait.",
+    "startled": "Both necks jerk up to the middle, both wings shoot up, last-jaw opens wide. It freezes, then settles.",
+    "celebrating": "It crouches with last-hip and both thighs, then jumps with last-all, wings up, mouth-open and last-jaw wide for one double roar, arms raised, and lands heavily.",
+    "sleeping": "It sits, and both heads lie on the ground at its feet, one on each side, eyes closed, jaw shut, wings hanging. last-body and both necks move a very little with the breath."
+   },
+   "raise": {
+    "last-arm-left": {
+     "deg": 15,
+     "dx": -15,
+     "dy": -10
+    },
+    "last-forearm-left": {
+     "deg": 55
+    }
+   }
+  }
+ }
+}

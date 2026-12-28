@@ -1,0 +1,1052 @@
+{
+ "about": "Stargeant is a bird, a spotted nutcracker, that thinks it is a wooden toy soldier on guard. It has a round red chest, a tall fur hat, a big golden beak with a cream moustache, short legs in brown boots, and wings that hang down stiffly at its sides. Everything it does is stiff, correct and terribly serious, and the joke is that the eyes and the hat don't obey. It moves in short, exact jerks with stops in between, like clockwork.",
+ "forms": {
+  "baby": {
+   "about": "A small round recruit with a fur hat that is far too big. It stands on two big boots and tries hard to stand at attention, but wobbles.",
+   "box": [
+    20,
+    60,
+    300,
+    420
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it over stiffly like a wooden toy soldier.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches down over the boots, deg<0 leans forward (left).",
+     "at": [
+      170,
+      415
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "baby-arm-far-hold",
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-arm-near-hold"
+     ],
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "baby-body": {
+     "what": "The puffed-out red chest. It breathes with sx and sy.",
+     "at": [
+      168,
+      415
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with beak, moustache and fur hat. deg<0 lowers the beak, deg>0 lifts it. A quick deg down and up is a peck.",
+     "at": [
+      168,
+      376
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 12
+     }
+    },
+    "baby-hat": {
+     "what": "The tall fur hat. deg tilts it, dy<0 pops it up off the head for a moment, dy>0 slides it down over the brows.",
+     "at": [
+      174,
+      310
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -22,
+       8
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "deg": -6
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right. While on guard, only the eyes move and the head stays still.",
+     "at": [
+      174,
+      340
+     ],
+     "range": {
+      "dx": [
+       -3.5,
+       3.5
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "baby-far-pupil",
+      "baby-near-pupil"
+     ]
+    },
+    "baby-arm-far": {
+     "what": "The wing on the far side. deg>0 lifts it outward, to the left.",
+     "at": [
+      120,
+      366
+     ],
+     "range": {
+      "deg": [
+       -6,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "baby-arm-near": {
+     "what": "The wing on the near side, held down stiffly at its side. deg<0 lifts it outward, to the right.",
+     "at": [
+      214,
+      366
+     ],
+     "range": {
+      "deg": [
+       -50,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-leg-far": {
+     "what": "A short leg in a boot. It stamps with a tiny dy<0.",
+     "at": [
+      148,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "A short leg in a boot. It stamps with a tiny dy<0.",
+     "at": [
+      194,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, the beak opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -140,
+     "dx": 32,
+     "dy": -36,
+     "sy": 1.35
+    }
+   },
+   "ideas": {
+    "idle": "It stands at attention, but slowly tips to one side, and jerks itself straight. The hat slides down, and it nods it back up.",
+    "needs-you": "It holds one green wing up in a salute next to its hat, and waits, looking at you. The salute trembles a little, because it tries so hard.",
+    "celebrating": "It jumps for joy with both wings out, and the hat flies up and lands again. eyes-glad and mouth-open are both on during the whole jump, from 0.15 s to 1.7 s.",
+    "sleeping": "It has fallen asleep on duty: it sinks down over its boots, and the hat slides down over its closed eyes.",
+    "stuck": "It has tipped over like a toy soldier and lies there stiffly. Its eyes stay OPEN and dazed, never closed. Only the pupils wander a little and the chest breathes.",
+    "talking": "It reports in short, important sentences: the beak opens and shuts, the chest puffs, the hat bobs."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "baby-head": {
+      "deg": 8
+     },
+     "baby-hat": {
+      "deg": -6,
+      "dy": -12
+     },
+     "baby-arm-near": {
+      "deg": -34,
+      "sx": 0.7
+     },
+     "baby-arm-far": {
+      "deg": 20
+     },
+     "baby-leg-far": {
+      "deg": -24
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on guard, upright, chest out, both wings straight down. It looks to the left and at you.",
+   "box": [
+    290,
+    -100,
+    500,
+    590
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it over stiffly like a wooden toy soldier.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -50,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches down over the boots, deg<0 leans forward (left).",
+     "at": [
+      525,
+      395
+     ],
+     "range": {
+      "dy": [
+       -3,
+       17
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-arm-near-hold"
+     ],
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "grown-body": {
+     "what": "The puffed-out red chest. It breathes with sx and sy.",
+     "at": [
+      515,
+      395
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with beak, moustache and fur hat. deg<0 lowers the beak, deg>0 lifts it. A quick deg down and up is a peck.",
+     "at": [
+      510,
+      262
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 16
+     }
+    },
+    "grown-hat": {
+     "what": "The tall fur hat. deg tilts it, dy<0 pops it up off the head for a moment, dy>0 slides it down over the brows.",
+     "at": [
+      518,
+      190
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -22,
+       8
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     },
+     "sleep": {
+      "dy": 6,
+      "deg": -6
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right. While on guard, only the eyes move and the head stays still.",
+     "at": [
+      518,
+      220
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "grown-far-pupil",
+      "grown-near-pupil"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both cream brows. dy<0 raises them in surprise.",
+     "at": [
+      518,
+      190
+     ],
+     "range": {
+      "dy": [
+       -9,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-arm-far": {
+     "what": "The wing on the far side. deg>0 lifts it outward, to the left.",
+     "at": [
+      448,
+      272
+     ],
+     "range": {
+      "deg": [
+       -6,
+       60
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "grown-arm-near": {
+     "what": "The wing on the near side, held down stiffly at its side. deg<0 lifts it outward, to the right.",
+     "at": [
+      588,
+      272
+     ],
+     "range": {
+      "deg": [
+       -70,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The long feathers of the far wing.",
+     "at": [
+      444,
+      330
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The long feathers of the near wing. deg<0 bends them up toward the hat: with the wing lifted, that is a salute.",
+     "at": [
+      594,
+      326
+     ],
+     "range": {
+      "deg": [
+       -60,
+       10
+      ]
+     },
+     "sleep": {
+      "sy": 0.78
+     }
+    },
+    "grown-shoulder": {
+     "what": "The big pine cone scales on the near shoulder, like epaulettes. They bristle and settle again.",
+     "at": [
+      588,
+      266
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.94,
+       1.1
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "Three stiff tail feathers, like the tails of a coat.",
+     "at": [
+      572,
+      356
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "sy": 0.85
+     }
+    },
+    "grown-leg-far": {
+     "what": "A short leg in a boot. It stamps with a tiny dy<0.",
+     "at": [
+      488,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "A short leg in a boot. It stamps with a tiny dy<0.",
+     "at": [
+      545,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, the beak opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -124,
+     "dx": 14,
+     "dy": -4
+    },
+    "grown-forearm-near": {
+     "deg": -84,
+     "sy": 1.22
+    }
+   },
+   "ideas": {
+    "idle": "On guard. The body stays completely still, and only the eyes slide slowly to the left, stop, and slide to the right. Once it puffs up its chest and settles the scales on its shoulder.",
+    "working": "It cracks pine cones: three quick, hard pecks down with the head, the hat bobs a moment later, a short look up to check, and again.",
+    "needs-you": "It holds a perfect salute: the wing is up next to the hat the whole time, and only the tip trembles. The face is calm and it waits for an order.",
+    "celebrating": "It crouches, jumps high with both wings thrown out, laughs loudly, and the fur hat flies up off its head and lands again. Then it quickly stands at attention as if nothing had happened. eyes-glad and mouth-open are both on during the whole jump, from 0.15 s to 1.7 s.",
+    "sleeping": "It has fallen asleep on duty: it has sunk down over its boots, the beak rests on its chest, and the hat has slid down to the closed eyes. It breathes slowly and deeply.",
+    "stuck": "It has tipped over as stiff as a toy soldier and lies there. Its eyes stay OPEN and dazed, never closed. Only the pupils wander a little and the chest breathes.",
+    "talking": "It reports in short, important sentences: the beak opens and shuts, the chest puffs, the hat bobs."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "grown-hip": {
+      "deg": 4
+     },
+     "grown-head": {
+      "deg": 12
+     },
+     "grown-hat": {
+      "deg": -6,
+      "dy": -16
+     },
+     "grown-arm-far": {
+      "deg": 6
+     },
+     "grown-arm-near": {
+      "deg": 8,
+      "sx": 0.7
+     },
+     "grown-shoulder": {
+      "sx": 0.62
+     },
+     "grown-tail": {
+      "deg": 24
+     },
+     "grown-leg-far": {
+      "deg": -22
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, broad old general. It stands wide and heavy like a fortress, its wings with the big pine cone scales hang down to the floor like a coat. The brows droop kindly.",
+   "box": [
+    550,
+    -170,
+    790,
+    660
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it over stiffly like a wooden toy soldier.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches down over the boots, deg<0 leans forward (left).",
+     "at": [
+      930,
+      405
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-arm-far-hold",
+      "last-body-hold",
+      "last-head-hold",
+      "last-arm-near-hold"
+     ],
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "last-body": {
+     "what": "The puffed-out red chest. It breathes with sx and sy.",
+     "at": [
+      930,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with beak, moustache and fur hat. deg<0 lowers the beak, deg>0 lifts it. A quick deg down and up is a peck.",
+     "at": [
+      890,
+      262
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 22
+     }
+    },
+    "last-hat": {
+     "what": "The tall fur hat. deg tilts it, dy<0 pops it up off the head for a moment, dy>0 slides it down over the brows.",
+     "at": [
+      900,
+      176
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -22,
+       8
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "deg": -4
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right. While on guard, only the eyes move and the head stays still.",
+     "at": [
+      900,
+      206
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "last-far-pupil",
+      "last-near-pupil"
+     ]
+    },
+    "last-brows": {
+     "what": "Both cream brows. dy<0 raises them in surprise.",
+     "at": [
+      900,
+      176
+     ],
+     "range": {
+      "dy": [
+       -9,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-arm-far": {
+     "what": "The wing on the far side. deg>0 lifts it outward, to the left.",
+     "at": [
+      782,
+      240
+     ],
+     "range": {
+      "deg": [
+       -6,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "last-arm-near": {
+     "what": "The wing on the near side, held down stiffly at its side. deg<0 lifts it outward, to the right.",
+     "at": [
+      1062,
+      214
+     ],
+     "range": {
+      "deg": [
+       -60,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-forearm-far": {
+     "what": "The long feathers of the far wing.",
+     "at": [
+      756,
+      330
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     },
+     "sleep": {
+      "sy": 0.74
+     }
+    },
+    "last-forearm-near": {
+     "what": "The long feathers of the near wing. deg<0 bends them up toward the hat: with the wing lifted, that is a salute.",
+     "at": [
+      1080,
+      320
+     ],
+     "range": {
+      "deg": [
+       -60,
+       10
+      ]
+     },
+     "sleep": {
+      "sy": 0.74
+     }
+    },
+    "last-shoulder": {
+     "what": "The big pine cone scales on the near shoulder, like epaulettes. They bristle and settle again.",
+     "at": [
+      1062,
+      200
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.94,
+       1.1
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "Three stiff tail feathers, like the tails of a coat.",
+     "at": [
+      1086,
+      376
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "sy": 0.8
+     }
+    },
+    "last-leg-far": {
+     "what": "A short leg in a boot. It stamps with a tiny dy<0.",
+     "at": [
+      816,
+      392
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "A short leg in a boot. It stamps with a tiny dy<0.",
+     "at": [
+      944,
+      392
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, the beak opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": -132,
+     "dx": 0,
+     "dy": -6
+    },
+    "last-forearm-near": {
+     "deg": -66,
+     "sy": 1.15
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a mountain and breathes slowly. The eyes wander over the horizon, the brows go up once, and the scales on its shoulders open and close.",
+    "working": "It cracks pine cones without any hurry: a slow, heavy peck down with the head, a pause, the hat follows late, and the scales bristle.",
+    "needs-you": "It holds a big, calm salute: the huge wing is up next to the hat the whole time, and it waits.",
+    "celebrating": "Its whole weight goes down, then it really jumps, both wings thrown out, laughing, and the hat flies up. It lands heavily, and everything shakes. eyes-glad and mouth-open are both on during the whole jump, from 0.15 s to 1.7 s.",
+    "sleeping": "It has sunk down over its boots and sleeps, the beak on its beard and the hat down over its closed eyes. The chest rises and falls slowly.",
+    "stuck": "It has toppled over like a statue and lies there. Its eyes stay OPEN and dazed, never closed. Only the pupils wander a little and the chest breathes.",
+    "talking": "It reports in short, important sentences: the beak opens and shuts, the chest puffs, the hat bobs."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "last-body": {
+      "sx": 0.86
+     },
+     "last-head": {
+      "deg": 8,
+      "dx": 14
+     },
+     "last-hat": {
+      "deg": -4,
+      "dy": -14
+     },
+     "last-arm-far": {
+      "deg": 4,
+      "dx": 14
+     },
+     "last-arm-near": {
+      "sx": 0.42
+     },
+     "last-shoulder": {
+      "sx": 0.42
+     },
+     "last-tail": {
+      "deg": 40,
+      "sx": 0.5,
+      "sy": 0.6
+     },
+     "last-leg-far": {
+      "deg": -20
+     }
+    }
+   }
+  }
+ }
+}

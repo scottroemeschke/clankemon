@@ -1,0 +1,1318 @@
+{
+ "about": "A creature between a yak and a raccoon: about 60 cm long and heavy because of its thick coat, but it moves lightly, because it can make things float. The coat hangs down in layers and hides the legs. The neck is a stack of metal rings that bends softly. Hailstones hover around it, and it never touches them.",
+ "forms": {
+  "baby": {
+   "about": "Sits upright on two little feet, with a big head right on top of a metal collar. It looks at the viewer. Its two front paws hang in front of its belly. A hailstone hovers over its head, and its ringed tail lies to the right.",
+   "box": [
+    30,
+    60,
+    290,
+    420
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 jumps, sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body-hold": {
+     "what": "Everything above the feet, with arms and head. dy>0 crouches, deg<0 leans left.",
+     "at": [
+      165,
+      425
+     ],
+     "range": {
+      "dy": [
+       -2,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 7
+     }
+    },
+    "baby-body": {
+     "what": "The coat. sx and sy breathe.",
+     "at": [
+      163,
+      424
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears, horns and the hailstone. deg<0 tilts to the left. dy>0 sinks into the collar.",
+     "at": [
+      163,
+      356
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -3,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 38,
+      "deg": -5
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 folds it outward, deg>0 pricks it.",
+     "at": [
+      127,
+      262
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 folds it outward, deg<0 pricks it.",
+     "at": [
+      196,
+      262
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-hail": {
+     "what": "The hailstone that hovers between the horns. dy<0 rises, dx sways, deg spins it.",
+     "at": [
+      160,
+      192
+     ],
+     "range": {
+      "dx": [
+       -12,
+       12
+      ],
+      "dy": [
+       -22,
+       8
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "dx": 2
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front paw. deg>0 lifts it outward to the left.",
+     "at": [
+      135,
+      387
+     ],
+     "range": {
+      "deg": [
+       -12,
+       105
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front paw. deg<0 lifts it outward to the right.",
+     "at": [
+      190,
+      387
+     ],
+     "range": {
+      "deg": [
+       -105,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-tail": {
+     "what": "The ringed tail from its root. deg<0 lifts it toward the body, deg>0 lowers it.",
+     "at": [
+      208,
+      425
+     ],
+     "range": {
+      "deg": [
+       -12,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The upper half of the tail. deg wags it.",
+     "at": [
+      258,
+      412
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "feet-in": {
+     "what": "the feet are tucked under the coat, for sleeping",
+     "show": [],
+     "hide": [
+      "baby-feet"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (body), hail bobs and turns slowly, tail-tip wags, and now and then an ear twitches.",
+    "needs-you": "It tilts its head, lifts arm-far toward you with mouth-open, and hail hops up and down.",
+    "celebrating": "It jumps (all), both arms go up, and hail makes a full turn high above the head.",
+    "sleeping": "body-hold and head sink into the coat, the ears hang, and hail has settled on its hair. Only body breathes."
+   },
+   "asleep": [
+    "eyes-closed",
+    "feet-in"
+   ],
+   "raise": {
+    "baby-arm-far": {
+     "deg": 145,
+     "dx": -45,
+     "dy": -20,
+     "sx": 1.4,
+     "sy": 1.4
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on three legs under a long, heavy coat of three layers, with its head high on a metal neck. It looks left and at the viewer. Its left front paw is raised, and a small hailstone hovers over it. A larger one hovers between its horns.",
+   "box": [
+    225,
+    -45,
+    720,
+    525
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, sy squashes and stretches.",
+     "at": [
+      580,
+      445
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "at": [
+      580,
+      400
+     ],
+     "ids": [
+      "grown-tail-hold",
+      "grown-arm-hold",
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-mantle-hold"
+     ],
+     "range": {
+      "dy": [
+       -2,
+       12
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "grown-body": {
+     "what": "The two lower layers of the coat. sx and sy breathe.",
+     "at": [
+      580,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-mantle": {
+     "what": "The top layer of the coat, on the shoulders. sx and sy breathe with body, dy<0 lifts it a bit, like fur that stands up.",
+     "at": [
+      540,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "grown-neck": {
+     "what": "The metal neck with the head. deg<0 leans it forward and down (left), deg>0 pulls it back.",
+     "at": [
+      514,
+      332
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -81
+     }
+    },
+    "grown-neck-top": {
+     "what": "The upper half of the metal neck with the head. deg<0 bends it forward, deg>0 back.",
+     "at": [
+      498,
+      284
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, horns and the big hailstone. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      464,
+      228
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 74,
+      "dx": -17,
+      "dy": 3
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 folds it down, deg>0 pricks it.",
+     "at": [
+      404,
+      164
+     ],
+     "range": {
+      "deg": [
+       -18,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 folds it down, deg<0 pricks it.",
+     "at": [
+      494,
+      164
+     ],
+     "range": {
+      "deg": [
+       -10,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-hail": {
+     "what": "The big hailstone between the horns. dy<0 rises, dx sways, deg spins it.",
+     "at": [
+      449,
+      90
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -24,
+       10
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "grown-arm": {
+     "what": "The raised front arm from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      474,
+      376
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-forearm": {
+     "what": "Forearm and paw. deg>0 pulls them up toward the face, deg<0 stretches them out.",
+     "at": [
+      446,
+      383
+     ],
+     "range": {
+      "deg": [
+       -22,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-hand": {
+     "what": "The paw with its fingers. deg waves.",
+     "at": [
+      426,
+      370
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -15
+     }
+    },
+    "grown-pawhail-hold": {
+     "follows": {
+      "joint": "grown-arm",
+      "deg": 1
+     },
+     "at": [
+      474,
+      376
+     ]
+    },
+    "grown-pawhail": {
+     "what": "The small hailstone over the paw. dy<0 rises, dx sways, deg spins it.",
+     "at": [
+      398,
+      296
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -40,
+       6
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "dy": 6,
+      "dx": -141
+     }
+    },
+    "grown-tail": {
+     "what": "The whole ringed tail from its root. deg>0 lowers it backward (right), deg<0 raises it.",
+     "at": [
+      684,
+      350
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 56
+     }
+    },
+    "grown-tail-mid": {
+     "what": "The tail from its middle. deg swings it.",
+     "at": [
+      736,
+      318
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The end of the tail. deg curls it.",
+     "at": [
+      739,
+      233
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-leg-front": {
+     "what": "The front leg that stands. dy<0 lifts the paw into the coat, for stepping.",
+     "at": [
+      512,
+      445
+     ],
+     "range": {
+      "dy": [
+       -13,
+       0
+      ]
+     }
+    },
+    "grown-leg-hind-near": {
+     "what": "The near hind leg. dy<0 lifts the hoof, for stepping.",
+     "at": [
+      652,
+      445
+     ],
+     "range": {
+      "dy": [
+       -13,
+       0
+      ]
+     }
+    },
+    "grown-leg-hind-far": {
+     "what": "The far hind leg. dy<0 lifts the hoof, for stepping.",
+     "at": [
+      606,
+      440
+     ],
+     "range": {
+      "dy": [
+       -11,
+       0
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      435,
+      195
+     ],
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      445,
+      170
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 1
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "legs-in": {
+     "what": "the legs are tucked under the coat, for sleeping",
+     "show": [],
+     "hide": [
+      "grown-legs"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It stands proudly: body and mantle breathe, hail and pawhail bob against each other, tail-tip curls, an ear twitches.",
+    "working": "It juggles by magic: hand and forearm conduct, pawhail makes circles and turns, the pupils follow it, and hail spins.",
+    "needs-you": "neck and head lean forward, brows go up, hand waves at you, and pawhail hops higher and higher.",
+    "startled": "neck pulls back, the ears prick up, mantle bristles, and hail and pawhail shoot up and drop again.",
+    "celebrating": "It steps on the spot with leg-front, leg-hind-near and leg-hind-far, hail spins all the way round, tail swings, with mouth-open.",
+    "sleeping": "The body lies on the ground, neck is stretched out in front with the head on the ground, and the tail lies behind. Only body and mantle breathe."
+   },
+   "asleep": [
+    "eyes-closed",
+    "legs-in"
+   ],
+   "raise": {
+    "grown-arm": {
+     "deg": 35,
+     "dx": -38,
+     "dy": -25,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "grown-forearm": {
+     "deg": 1
+    },
+    "grown-hand": {
+     "deg": 1
+    }
+   }
+  },
+  "last": {
+   "about": "Floats a hand above the ground, as if it leaps: front paws stretched out, hooves behind. Its neck is a long metal arch, and it stares at the viewer over its nose. Five huge ringed tails with tips of ice stand behind it like a fan. Four hailstones hover around it.",
+   "box": [
+    575,
+    -75,
+    800,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, floating. dy<0 rises, deg<0 dives forward (left).",
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "dx": [
+       -15,
+       15
+      ],
+      "dy": [
+       -45,
+       8
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, neck, head, tails and legs together. dy>0 sinks, deg<0 leans forward.",
+     "at": [
+      970,
+      340
+     ],
+     "ids": [
+      "last-tails-hold",
+      "last-legs-hold",
+      "last-body-hold",
+      "last-neck-hold",
+      "last-mantle-hold"
+     ],
+     "range": {
+      "dy": [
+       -6,
+       8
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "last-body": {
+     "what": "The two lower layers of the coat. sx and sy breathe.",
+     "at": [
+      975,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-mantle": {
+     "what": "The top layer of the coat. sx and sy breathe with body, dy<0 lets it bristle.",
+     "at": [
+      950,
+      290
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The long metal neck with the head. deg<0 lowers it forward (left), deg>0 pulls it up and back.",
+     "at": [
+      934,
+      276
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -61
+     }
+    },
+    "last-neck-top": {
+     "what": "The front half of the metal neck with the head. deg<0 lowers it, deg>0 lifts it.",
+     "at": [
+      888,
+      212
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-head": {
+     "what": "The head with both pairs of horns and the big hailstone. deg tilts it.",
+     "at": [
+      806,
+      192
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 54
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lets it hang, deg>0 pricks it.",
+     "at": [
+      758,
+      150
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 lets it hang, deg<0 pricks it.",
+     "at": [
+      838,
+      150
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-hail": {
+     "what": "The big hailstone between the horns. dy<0 rises, deg spins it.",
+     "at": [
+      797,
+      42
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -30,
+       12
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "last-tail1": {
+     "what": "The first of the five tails, counted from the left. deg>0 turns it to the right, deg<0 to the left. Together they open and close like a fan.",
+     "at": [
+      1040,
+      332
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 66
+     }
+    },
+    "last-tail1-tip": {
+     "what": "The outer half of the first tail, with its tip of ice. deg curls it.",
+     "at": [
+      983,
+      240
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-tail2": {
+     "what": "The second of the five tails, counted from the left. deg>0 turns it to the right, deg<0 to the left. Together they open and close like a fan.",
+     "at": [
+      1040,
+      332
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-tail2-tip": {
+     "what": "The outer half of the second tail, with its tip of ice. deg curls it.",
+     "at": [
+      1036,
+      235
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 13
+     }
+    },
+    "last-tail3": {
+     "what": "The third of the five tails, counted from the left. deg>0 turns it to the right, deg<0 to the left. Together they open and close like a fan.",
+     "at": [
+      1040,
+      332
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "last-tail3-tip": {
+     "what": "The outer half of the third tail, with its tip of ice. deg curls it.",
+     "at": [
+      1073,
+      233
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-tail4": {
+     "what": "The fourth of the five tails, counted from the left. deg>0 turns it to the right, deg<0 to the left. Together they open and close like a fan.",
+     "at": [
+      1040,
+      332
+     ],
+     "range": {
+      "deg": [
+       -11,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-tail4-tip": {
+     "what": "The outer half of the fourth tail, with its tip of ice. deg curls it.",
+     "at": [
+      1094,
+      268
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-tail5": {
+     "what": "The fifth of the five tails, counted from the left. deg>0 turns it to the right, deg<0 to the left. Together they open and close like a fan.",
+     "at": [
+      1040,
+      332
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-tail5-tip": {
+     "what": "The outer half of the fifth tail, with its tip of ice. deg curls it.",
+     "at": [
+      1097,
+      338
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-leg-front-far": {
+     "what": "The upper stretched front leg. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      895,
+      325
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-leg-front-near": {
+     "what": "The lower stretched front leg. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      915,
+      350
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "Both hind legs, which hang down. deg>0 swings them forward (left), deg<0 back.",
+     "at": [
+      1020,
+      350
+     ],
+     "ids": [
+      "last-leg-hind-far",
+      "last-leg-hind-near"
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "last-stone1": {
+     "what": "A hailstone in front of the chest. dx and dy move it, deg spins it.",
+     "at": [
+      752,
+      268
+     ],
+     "range": {
+      "dx": [
+       -40,
+       20
+      ],
+      "dy": [
+       -30,
+       40
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "dx": -118,
+      "dy": 160
+     }
+    },
+    "last-stone2": {
+     "what": "A small hailstone under the body. dx and dy move it, deg spins it.",
+     "at": [
+      905,
+      411
+     ],
+     "range": {
+      "dx": [
+       -50,
+       50
+      ],
+      "dy": [
+       -6,
+       14
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "dx": -20,
+      "dy": 22
+     }
+    },
+    "last-stone3": {
+     "what": "A hailstone behind the hooves. dx and dy move it, deg spins it.",
+     "at": [
+      1132,
+      400
+     ],
+     "range": {
+      "dx": [
+       -30,
+       40
+      ],
+      "dy": [
+       -25,
+       20
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "dx": 40,
+      "dy": 30
+     }
+    },
+    "last-pupils": {
+     "what": "Both slit pupils. dx<0 looks left.",
+     "at": [
+      797,
+      182
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The angry brows. dy>0 frowns more.",
+     "at": [
+      797,
+      170
+     ],
+     "range": {
+      "dy": [
+       -4,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide roar with fangs",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "brows-calm": {
+     "what": "calm brows, for sleeping",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brows-angry"
+     ]
+    },
+    "legs-tucked": {
+     "what": "the legs are folded under the coat, for sleeping",
+     "show": [
+      "last-legs-tucked"
+     ],
+     "hide": [
+      "last-legs-out"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "all rises and sinks slowly, the five tails open and close a little one after the other, and the stones drift.",
+    "working": "stone1, stone2 and stone3 circle and spin, leg-front-far and leg-front-near conduct them, and the tail tips curl in a wave.",
+    "needs-you": "neck comes down toward you, head tilts, hail hops, and stone1 floats forward as an offer.",
+    "startled": "all jumps up, every tail snaps wide open, mantle bristles, and the stones fly apart.",
+    "celebrating": "all soars up, hail spins all the way round, the tails sweep like a fan, with mouth-open.",
+    "sleeping": "It has sunk to the ground on folded paws, neck and head lie in front, the tails are closed behind it, and the hailstones lie around it."
+   },
+   "asleep": [
+    "eyes-closed",
+    "brows-calm",
+    "legs-tucked"
+   ],
+   "raise": {
+    "last-leg-front-far": {
+     "deg": 45,
+     "dx": -35,
+     "dy": -10,
+     "sx": 1.2,
+     "sy": 1.2
+    }
+   }
+  }
+ }
+}

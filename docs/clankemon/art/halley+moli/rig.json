@@ -1,0 +1,1451 @@
+{
+ "about": "An armadillo with a shell like a comet: black, hard plates with a red and yellow edge, and pink steam like wool that comes out of the gaps between them. Shy: it wants to sneak in, and the steam gives it away. The plates are stiff and only shift, the steam is soft, swells and sways, and always streams to the back. Nothing flies away.",
+ "forms": {
+  "baby": {
+   "about": "A small black ball. It lies on its belly with its chin on the ground, and hides under a shell that is far too big. Two ears stick out at the sides, two paws at the front. One puff of steam comes out of the gap in the shell.",
+   "box": [
+    -40,
+    120,
+    410,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed on the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-shell": {
+     "what": "The front of the shell, like a hood over its forehead. dy<0 lifts it, so that it can look out. Breathing with sy.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "baby-back": {
+     "what": "The back of the shell. Breathing, a moment after the front.",
+     "at": [
+      190,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "baby-steam": {
+     "what": "The puff of steam. It swells and shrinks from its root, and sways a little. When it is startled, it puffs up at once.",
+     "at": [
+      206,
+      282
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.15
+      ],
+      "sy": [
+       0.65,
+       1.2
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "sx": 0.85,
+      "sy": 0.7,
+      "deg": 6
+     }
+    },
+    "baby-head": {
+     "what": "The head under the hood. dy<0 lifts it a little, dx>0 pulls it back into the shell.",
+     "at": [
+      140,
+      440
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "dx": [
+       -6,
+       8
+      ],
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dx": 5,
+      "deg": -2
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. It likes to look to the side, as if somebody could see it.",
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ],
+     "at": [
+      130,
+      384
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them: worried or surprised.",
+     "at": [
+      130,
+      356
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-ear": {
+     "what": "The near ear. deg>0 lets it hang to the right, deg<0 pricks it up.",
+     "at": [
+      206,
+      352
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear. deg<0 lets it hang to the left, deg>0 pricks it up.",
+     "at": [
+      88,
+      346
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "baby-arm": {
+     "what": "The near paw on the ground. dy<0 lifts it a little.",
+     "at": [
+      196,
+      440
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "dx": [
+       -5,
+       4
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far arm. It holds it up next to its head when it needs you.",
+     "at": [
+      122,
+      408
+     ],
+     "range": {
+      "deg": [
+       -3,
+       16
+      ]
+     }
+    },
+    "baby-arm-far-hand": {
+     "what": "The far paw. It waves when the arm is up.",
+     "at": [
+      66,
+      428
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail. deg<0 lifts it.",
+     "at": [
+      262,
+      432
+     ],
+     "range": {
+      "deg": [
+       -16,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 72,
+     "dx": -52,
+     "dy": -34
+    },
+    "baby-arm-far-hand": {
+     "deg": 40
+    },
+    "baby-ear-far": {
+     "deg": 34
+    }
+   },
+   "ideas": {
+    "idle": "It looks to the left, then to the right. The puff of steam grows without it noticing.",
+    "needs-you": "The far paw is up next to its head and stays there. It looks at you, mouth closed.",
+    "startled": "It pulls its head back, the ears go flat and the puff pops up big.",
+    "celebrating": "It squashes down, hops with glad eyes and a big laugh, and the steam shoots up. eyes-glad is on during the jump.",
+    "sleeping": "The head has sunk under the hood, the ears hang down, and the puff swells and shrinks slowly with each breath."
+   },
+   "fallen": {
+    "turn": 166,
+    "pose": {
+     "baby-ear": {
+      "deg": 34
+     },
+     "baby-ear-far": {
+      "deg": -30
+     },
+     "baby-arm-far": {
+      "deg": 34
+     },
+     "baby-arm-far-hand": {
+      "deg": 44
+     },
+     "baby-arm": {
+      "deg": -34,
+      "dx": 12,
+      "dy": 4
+     },
+     "baby-tail": {
+      "deg": -14
+     },
+     "baby-steam": {
+      "sx": 0.9,
+      "sy": 0.62,
+      "deg": 10
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on its hind legs, on the tips of its claws, and sneaks to the left with its hands in front of its chest. The bands of its shell go down its back, and steam streams out of the gaps between them, to the upper right. It looks at you from the corner of its eye.",
+   "box": [
+    240,
+    -50,
+    550,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), dx sneaks forward and back.",
+     "ids": [
+      "grown-belly-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-arm-hold",
+      "grown-arm-far-hold"
+     ],
+     "at": [
+      545,
+      390
+     ],
+     "range": {
+      "dy": [
+       -4,
+       24
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -6
+     }
+    },
+    "grown-body": {
+     "what": "The shell on its back. Breathing.",
+     "at": [
+      540,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "grown-belly": {
+     "what": "The belly. Breathing, together with the shell.",
+     "at": [
+      530,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "grown-shoulder": {
+     "what": "The front plate of the shell. dx<0, dy<0: the gap to the next plate opens.",
+     "at": [
+      500,
+      280
+     ],
+     "range": {
+      "dx": [
+       -4,
+       2
+      ],
+      "dy": [
+       -4,
+       2
+      ]
+     }
+    },
+    "grown-band-1": {
+     "what": "The second plate. The same.",
+     "at": [
+      530,
+      300
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-band-2": {
+     "what": "The third plate. The same.",
+     "at": [
+      560,
+      320
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-steam-1": {
+     "what": "The biggest steam, out of the first gap. It swells from its root and sways as if it streamed back.",
+     "at": [
+      560,
+      210
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.12
+      ],
+      "sy": [
+       0.86,
+       1.14
+      ],
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "sx": 0.86,
+      "sy": 0.84,
+      "deg": 8
+     }
+    },
+    "grown-steam-2": {
+     "what": "The steam out of the second gap. The same, a moment later.",
+     "at": [
+      600,
+      280
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.12
+      ],
+      "sy": [
+       0.86,
+       1.14
+      ],
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "sx": 0.88,
+      "sy": 0.88,
+      "deg": 8
+     }
+    },
+    "grown-steam-3": {
+     "what": "The steam out of the third gap. The same, another moment later.",
+     "at": [
+      610,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.12
+      ],
+      "sy": [
+       0.86,
+       1.14
+      ],
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "sx": 0.88,
+      "sy": 0.88,
+      "deg": 6
+     }
+    },
+    "grown-head": {
+     "what": "The head with the ears. deg<0 lowers the nose, deg>0 lifts it. dx<0 stretches forward.",
+     "at": [
+      478,
+      220
+     ],
+     "range": {
+      "deg": [
+       -12,
+       11
+      ],
+      "dx": [
+       -8,
+       5
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 22,
+      "dx": 4
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. It likes to look to the side, as if somebody could see it.",
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ],
+     "at": [
+      420,
+      192
+     ],
+     "range": {
+      "dx": [
+       -4.4,
+       5.5
+      ],
+      "dy": [
+       -4.4,
+       3.3000000000000003
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them: worried or surprised.",
+     "at": [
+      420,
+      160
+     ],
+     "range": {
+      "dy": [
+       -6.6000000000000005,
+       3.3000000000000003
+      ]
+     }
+    },
+    "grown-ear": {
+     "what": "The near ear. It turns to every noise. deg>0 lays it back.",
+     "at": [
+      474,
+      144
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. deg<0 lays it to the left, deg>0 pricks it up.",
+     "at": [
+      420,
+      134
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-arm": {
+     "what": "The near arm, at the shoulder. deg>0 lifts it forward.",
+     "at": [
+      508,
+      256
+     ],
+     "range": {
+      "deg": [
+       -10,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-arm-fore": {
+     "what": "The near forearm with its hand. deg>0 lifts the hand.",
+     "at": [
+      486,
+      310
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-arm-hand": {
+     "what": "The near hand with its claws. It dangles and taps.",
+     "at": [
+      444,
+      296
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm, at the shoulder. It is what it holds up when it needs you.",
+     "at": [
+      458,
+      234
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-arm-far-fore": {
+     "what": "The far forearm with its hand.",
+     "at": [
+      430,
+      290
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-arm-far-hand": {
+     "what": "The far hand with its claws. It waves when the arm is up.",
+     "at": [
+      390,
+      276
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-leg": {
+     "what": "The near leg. deg>0 swings it forward (left), dy<0 lifts it for a careful step.",
+     "at": [
+      576,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg. deg>0 swings it forward (left), dy<0 lifts it for a careful step.",
+     "at": [
+      498,
+      360
+     ],
+     "range": {
+      "deg": [
+       -4,
+       9
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The ringed tail on the ground. deg<0 lifts it.",
+     "at": [
+      606,
+      380
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ]
+     }
+    },
+    "grown-leg-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.85
+     },
+     "at": [
+      576,
+      350
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 66,
+     "dx": -64,
+     "dy": -22
+    },
+    "grown-arm-far-fore": {
+     "deg": 12
+    },
+    "grown-arm-far-hand": {
+     "deg": 82
+    }
+   },
+   "ideas": {
+    "idle": "It stands still, only its eyes go left and right. The steam streams back all the time, one gap after the other.",
+    "working": "It sneaks on the spot: a careful step with one leg, then the other, and its claws tap on the air. With each step a gap lets out some steam.",
+    "needs-you": "The far hand is up next to its head and stays there. It looks at you, mouth closed, and its brows are up.",
+    "startled": "It freezes, the ears stand up, and all three gaps puff at once.",
+    "celebrating": "It crouches, then jumps with glad eyes and a big laugh, and steam shoots out of all gaps. eyes-glad is on during the jump.",
+    "sleeping": "It has sat down on its rump, its nose on its chest, ears down, hands limp. The steam is small and swells slowly."
+   },
+   "fallen": {
+    "turn": 118,
+    "pose": {
+     "grown-head": {
+      "deg": 14
+     },
+     "grown-ear": {
+      "deg": -24
+     },
+     "grown-ear-far": {
+      "deg": -14
+     },
+     "grown-arm": {
+      "deg": -34
+     },
+     "grown-arm-fore": {
+      "deg": -24
+     },
+     "grown-arm-hand": {
+      "deg": -30
+     },
+     "grown-arm-far": {
+      "deg": 34
+     },
+     "grown-arm-far-fore": {
+      "deg": 20
+     },
+     "grown-leg": {
+      "deg": -30
+     },
+     "grown-leg-far": {
+      "deg": 20
+     },
+     "grown-tail": {
+      "deg": -44
+     },
+     "grown-steam-1": {
+      "sx": 0.74,
+      "sy": 0.6,
+      "deg": 24
+     },
+     "grown-steam-2": {
+      "sx": 0.72,
+      "sy": 0.66,
+      "deg": 16
+     },
+     "grown-steam-3": {
+      "sx": 0.72,
+      "sy": 0.7
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant armadillo of the ice age, huge and heavy, on four thick legs with big claws. The head is low at the left, in a collar of steam wool. Four plates of black shell stand wide open, and steam wells up between them and streams back to the upper right. Slow, calm and warm.",
+   "box": [
+    580,
+    -70,
+    660,
+    550
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 sinks down, dx shifts the weight.",
+     "ids": [
+      "last-belly-hold",
+      "last-body-hold",
+      "last-collar-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      945,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 58
+     }
+    },
+    "last-body": {
+     "what": "The whole shell. Breathing.",
+     "at": [
+      950,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-shoulder": {
+     "what": "The front plate. dx<0 opens the gap behind it, dy<0 lifts it.",
+     "at": [
+      860,
+      370
+     ],
+     "range": {
+      "dx": [
+       -6,
+       2
+      ],
+      "dy": [
+       -6,
+       2
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-band-2": {
+     "what": "The second plate. The same.",
+     "at": [
+      930,
+      356
+     ],
+     "range": {
+      "dx": [
+       -5,
+       3
+      ],
+      "dy": [
+       -6,
+       2
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-band-3": {
+     "what": "The third plate. The same.",
+     "at": [
+      1000,
+      346
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -5,
+       2
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-steam-2": {
+     "what": "The biggest steam, behind the front plate. It wells up from its root and sways back.",
+     "at": [
+      930,
+      220
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.08
+      ],
+      "sy": [
+       0.88,
+       1.12
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "sx": 0.94,
+      "sy": 0.84
+     }
+    },
+    "last-steam-3": {
+     "what": "The steam behind the second plate. The same, a moment later.",
+     "at": [
+      1030,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.08
+      ],
+      "sy": [
+       0.88,
+       1.12
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "sx": 0.94,
+      "sy": 0.86
+     }
+    },
+    "last-steam-4": {
+     "what": "The steam behind the third plate. The same, another moment later.",
+     "at": [
+      1090,
+      220
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.08
+      ],
+      "sy": [
+       0.88,
+       1.12
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "sx": 0.94,
+      "sy": 0.88
+     }
+    },
+    "last-collar": {
+     "what": "The collar of steam wool around its neck. It swells and breathes.",
+     "at": [
+      830,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The heavy head with the ears. deg<0 lowers the nose, deg>0 lifts it. dx<0 pushes forward.",
+     "at": [
+      850,
+      310
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dx": [
+       -10,
+       5
+      ],
+      "dy": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 4
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. It likes to look to the side, as if somebody could see it.",
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ],
+     "at": [
+      780,
+      310
+     ],
+     "range": {
+      "dx": [
+       -3.2,
+       4.0
+      ],
+      "dy": [
+       -3.2,
+       2.4000000000000004
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them: worried or surprised.",
+     "at": [
+      780,
+      288
+     ],
+     "range": {
+      "dy": [
+       -4.800000000000001,
+       2.4000000000000004
+      ]
+     }
+    },
+    "last-ear": {
+     "what": "The near ear. deg>0 lets it hang to the right, deg<0 pricks it up.",
+     "at": [
+      838,
+      264
+     ],
+     "range": {
+      "deg": [
+       -26,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear. deg<0 lets it hang to the left, deg>0 pricks it up.",
+     "at": [
+      764,
+      258
+     ],
+     "range": {
+      "deg": [
+       -18,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-arm": {
+     "what": "The near front leg. deg>0 swings it forward (left), dy<0 lifts it for a heavy step.",
+     "at": [
+      902,
+      340
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-arm-low": {
+     "what": "Its foot. deg taps with the claws.",
+     "at": [
+      902,
+      404
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg. It is what it holds up when it needs you.",
+     "at": [
+      800,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-arm-far-low": {
+     "what": "Its foot. It waves when the leg is up.",
+     "at": [
+      800,
+      400
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "The near hind leg.",
+     "at": [
+      1086,
+      340
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-leg-hind-far": {
+     "what": "The far hind leg.",
+     "at": [
+      990,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The short, thick, ringed tail. deg<0 lifts it.",
+     "at": [
+      1120,
+      380
+     ],
+     "range": {
+      "deg": [
+       -14,
+       2
+      ]
+     }
+    },
+    "last-arm-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.06
+     },
+     "at": [
+      945,
+      380
+     ]
+    },
+    "last-leg-hind-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.06
+     },
+     "at": [
+      945,
+      380
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 122,
+     "dx": -62,
+     "dy": -44
+    },
+    "last-arm-far-low": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, and the plates open and close one after the other, from front to back. Each time steam wells up.",
+    "working": "Heavy steps in place, one foot after the other. With each one a gap opens and steam rolls back.",
+    "needs-you": "The far front foot is up next to its head and stays there. A calm look at you, mouth closed.",
+    "startled": "All plates clap shut, then the steam bursts out of every gap.",
+    "celebrating": "It sinks down, then a short heavy jump with glad eyes and a big laugh, and steam shoots up from all gaps. eyes-glad is on during the jump.",
+    "sleeping": "It has sunk down, and its shell stands on the ground like a hill. The chin lies on the ground, the ears hang, and the steam breathes slowly."
+   },
+   "fallen": {
+    "turn": 170,
+    "pose": {
+     "last-head": {
+      "deg": -16
+     },
+     "last-arm": {
+      "deg": 20
+     },
+     "last-arm-low": {
+      "deg": 22
+     },
+     "last-arm-far": {
+      "deg": 46,
+      "dx": -8
+     },
+     "last-arm-far-low": {
+      "deg": 28
+     },
+     "last-leg-hind": {
+      "deg": -24
+     },
+     "last-leg-hind-far": {
+      "deg": 20
+     },
+     "last-tail": {
+      "deg": -22
+     },
+     "last-ear": {
+      "deg": 36
+     },
+     "last-steam-2": {
+      "sy": 0.74
+     },
+     "last-steam-3": {
+      "sy": 0.8
+     },
+     "last-steam-4": {
+      "sy": 0.84
+     }
+    }
+   }
+  }
+ }
+}

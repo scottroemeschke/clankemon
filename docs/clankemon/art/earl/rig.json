@@ -1,0 +1,1034 @@
+{
+ "about": "An upright mix of red panda and snow leopard, about as big as a house cat but heavier. Its ears look like the wings of a monarch butterfly, hear everything, and hum with sound. It moves in short, firm gestures with a beat, and it always looks grumpy. The ears and the ringed tail follow softly.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground with its feet out in front and its paws on its belly. It looks at the human, slightly to the left, and pouts. Its big head sits right on the round body.",
+   "box": [
+    40,
+    130,
+    270,
+    330
+   ],
+   "asleep": [
+    "hush"
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      447
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round body, for breathing.",
+     "at": [
+      169,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.94,
+      "sx": 1.04
+     }
+    },
+    "baby-head": {
+     "what": "The heavy head with ears and face. deg<0 tips it to the left, deg>0 to the right. dy>0 sinks it onto the body.",
+     "at": [
+      168,
+      376
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 17
+     }
+    },
+    "baby-ear-l": {
+     "what": "Left ear. deg<0 folds it down to the outside, deg>0 pricks it up.",
+     "at": [
+      132,
+      316
+     ],
+     "range": {
+      "deg": [
+       -28,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -38
+     }
+    },
+    "baby-ear-r": {
+     "what": "Right ear, the bigger one that already hums. deg>0 folds it down to the outside, deg<0 pricks it up.",
+     "at": [
+      204,
+      316
+     ],
+     "range": {
+      "deg": [
+       -10,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "baby-trace-r": {
+     "what": "The arc of sound behind the right ear. sx and sy together: bigger is louder.",
+     "at": [
+      204,
+      322
+     ],
+     "range": {
+      "sx": [
+       0.9,
+       1.12
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The ringed tail, on the ground at the right. deg<0 lifts it a little up, deg>0 lays it out.",
+     "at": [
+      205,
+      430
+     ],
+     "range": {
+      "deg": [
+       -9,
+       4
+      ]
+     }
+    },
+    "baby-arm-l": {
+     "what": "Left arm, paw on the belly. deg>0 swings the paw out to the left and up.",
+     "at": [
+      137,
+      388
+     ],
+     "range": {
+      "deg": [
+       -6,
+       120
+      ]
+     }
+    },
+    "baby-arm-r": {
+     "what": "Right arm, paw on the belly. deg<0 swings the paw out to the right and up.",
+     "at": [
+      197,
+      388
+     ],
+     "range": {
+      "deg": [
+       -120,
+       6
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      151,
+      330
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-i",
+      "baby-pupil-j"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy>0 is grumpier, dy<0 is surprised.",
+     "at": [
+      151,
+      308
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth wide open: a loud roar",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth"
+     ]
+    },
+    "hush": {
+     "what": "the sound traces behind the ears are gone: silence",
+     "hide": [
+      "baby-hum-r"
+     ],
+     "show": []
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with body, sways its head a little, and one ear twitches with a small beat of trace-r.",
+    "needs-you": "Swings arm-l and arm-r up, tips its head to one side, looks up with pupils and pricks both ears.",
+    "celebrating": "Hops with all, arms up, mouth-open, tail flicking, and still with angry brows.",
+    "sleeping": "The head sinks onto the belly, both ears fold down, and no more sound comes from them."
+   },
+   "raise": {
+    "baby-arm-l": {
+     "deg": 142,
+     "dx": -46,
+     "sy": 1.7
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two short dark legs and faces left, a bit toward the viewer. The left paw is held up, palm open, as if to say \"quiet!\". The right fist is on its hip. The long ringed tail curls up at the right. Nothing is in its hands.",
+   "box": [
+    300,
+    0,
+    440,
+    480
+   ],
+   "asleep": [
+    "hush"
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      518,
+      447
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "at": [
+      520,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-arm-l-hold",
+      "grown-arm-r-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-tail-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.5
+     },
+     "at": [
+      555,
+      388
+     ]
+    },
+    "grown-body": {
+     "what": "The torso, for breathing.",
+     "at": [
+      518,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.97
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and face. deg>0 lifts the nose, deg<0 lowers it. dy>0 pulls the head in.",
+     "at": [
+      515,
+      274
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 20
+     }
+    },
+    "grown-ear-l": {
+     "what": "Left ear. deg<0 folds it down to the outside, deg>0 pricks it up.",
+     "at": [
+      480,
+      200
+     ],
+     "range": {
+      "deg": [
+       -26,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -58
+     }
+    },
+    "grown-ear-r": {
+     "what": "Right ear. deg>0 folds it down to the outside, deg<0 pricks it up.",
+     "at": [
+      538,
+      200
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 56
+     }
+    },
+    "grown-trace-r": {
+     "what": "The sound traces behind both ears. sx and sy together: bigger is louder.",
+     "at": [
+      538,
+      208
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.14
+      ],
+      "sy": [
+       0.88,
+       1.14
+      ]
+     }
+    },
+    "grown-trace-l": {
+     "follows": {
+      "joint": "grown-trace-r",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      480,
+      206
+     ]
+    },
+    "grown-arm-l": {
+     "what": "Left upper arm, from the shoulder. deg>0 raises the paw, deg<0 lowers it.",
+     "at": [
+      482,
+      290
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-forearm-l": {
+     "what": "Left forearm with the open paw, from the elbow. deg>0 brings the paw toward the face, deg<0 lowers it away from the face.",
+     "at": [
+      432,
+      324
+     ],
+     "range": {
+      "deg": [
+       -48,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -66
+     }
+    },
+    "grown-arm-r": {
+     "what": "Right upper arm, from the shoulder. deg<0 lifts the elbow out, deg>0 presses it to the body.",
+     "at": [
+      546,
+      284
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-forearm-r": {
+     "what": "Right forearm with the fist on the hip, from the elbow. deg<0 takes the fist off the hip and swings it down and out to the right.",
+     "at": [
+      620,
+      324
+     ],
+     "range": {
+      "deg": [
+       -70,
+       6
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail, from its base. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      555,
+      386
+     ],
+     "range": {
+      "deg": [
+       -9,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The curled, bushy part of the tail with the tip of ice. deg>0 opens the curl to the right, deg<0 curls it to the body.",
+     "at": [
+      608,
+      400
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-foot-l": {
+     "what": "Left foot, turns at the heel. deg>0 lifts the toes: it taps the ground impatiently.",
+     "at": [
+      492,
+      442
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      495,
+      225
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -1,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-i",
+      "grown-pupil-j"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy>0 is grumpier, dy<0 is surprised.",
+     "at": [
+      495,
+      210
+     ],
+     "range": {
+      "dy": [
+       -8,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": -4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth wide open: a loud roar",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth"
+     ]
+    },
+    "hush": {
+     "what": "the sound traces behind the ears are gone: silence",
+     "hide": [
+      "grown-hum-l",
+      "grown-hum-r"
+     ],
+     "show": []
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with body, its tail-tip sways, one ear turns to a sound, and trace-r beats softly.",
+    "working": "Taps foot-l like a drummer, trace-r beats with it, and forearm-l conducts in the same rhythm.",
+    "needs-you": "Looks at the human with pupils, brows up, forearm-l pushes the paw forward twice, and both ears prick up.",
+    "startled": "Jumps with all, both ears fold down to the outside, brows up, and trace-r grows at once.",
+    "celebrating": "Leans back with hip, mouth-open, arm-l goes up, forearm-r leaves the hip, and trace-r beats large.",
+    "sleeping": "Sits down on its feet, its head sinks to its chest, both ears fold down, and the paw lies next to it."
+   },
+   "raise": {
+    "grown-arm-r": {
+     "deg": -55,
+     "dx": 10
+    },
+    "grown-forearm-r": {
+     "deg": -130,
+     "sy": 1.2
+    },
+    "grown-arm-l": {
+     "deg": 15
+    }
+   }
+  },
+  "last": {
+   "about": "Floats just above the ground, on rings of sound. It faces the viewer. Two huge ears stand up like wings and send out sound, the arms are spread low with long claws of ice, one knee is drawn up, and the tail swings to the right. Nothing is in its hands.",
+   "box": [
+    670,
+    -60,
+    560,
+    540
+   ],
+   "asleep": [
+    "hush"
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature with the rings below it, fixed at the ground. sy squashes and stretches.",
+     "at": [
+      944,
+      450
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-float": {
+     "what": "The creature without the rings: dy<0 rises, dy>0 sinks. deg banks it to one side.",
+     "at": [
+      944,
+      300
+     ],
+     "range": {
+      "dy": [
+       -36,
+       10
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 78
+     }
+    },
+    "last-body": {
+     "what": "The torso, for breathing.",
+     "at": [
+      944,
+      345
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.97
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and face. dy>0 pulls it down between the shoulders. deg tips it to one side.",
+     "at": [
+      944,
+      250
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 16
+     }
+    },
+    "last-ear-l": {
+     "what": "Left ear, as big as a wing. deg<0 beats it down, deg>0 lifts it.",
+     "at": [
+      905,
+      205
+     ],
+     "range": {
+      "deg": [
+       -24,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -52
+     }
+    },
+    "last-ear-r": {
+     "what": "Right ear, as big as a wing. deg>0 beats it down, deg<0 lifts it.",
+     "at": [
+      983,
+      205
+     ],
+     "range": {
+      "deg": [
+       -9,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-trace-r": {
+     "what": "The sound traces behind both ears. sx and sy together: bigger is louder.",
+     "at": [
+      966,
+      214
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.14
+      ],
+      "sy": [
+       0.92,
+       1.14
+      ]
+     }
+    },
+    "last-trace-l": {
+     "follows": {
+      "joint": "last-trace-r",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      922,
+      214
+     ]
+    },
+    "last-arm-l": {
+     "what": "Left arm, from the shoulder. deg>0 raises it to the side, deg<0 lowers it.",
+     "at": [
+      900,
+      258
+     ],
+     "range": {
+      "deg": [
+       -22,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-forearm-l": {
+     "what": "Left forearm with the claws, from the elbow. deg>0 swings the claws up and out, deg<0 brings them in to the body.",
+     "at": [
+      846,
+      284
+     ],
+     "range": {
+      "deg": [
+       -40,
+       60
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-arm-r": {
+     "what": "Right arm, from the shoulder. deg<0 raises it to the side, deg>0 lowers it.",
+     "at": [
+      990,
+      258
+     ],
+     "range": {
+      "deg": [
+       -38,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-forearm-r": {
+     "what": "Right forearm with the claws, from the elbow. deg<0 swings the claws up and out, deg>0 brings them in to the body.",
+     "at": [
+      1046,
+      276
+     ],
+     "range": {
+      "deg": [
+       -60,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "last-leg-l": {
+     "what": "Left leg, drawn up. deg>0 pulls the knee up to the outside, deg<0 lets it hang.",
+     "at": [
+      922,
+      330
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 48
+     }
+    },
+    "last-shin-l": {
+     "what": "Left shin with the foot, from the knee. deg<0 swings the foot under the body.",
+     "at": [
+      884,
+      366
+     ],
+     "range": {
+      "deg": [
+       -16,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 65
+     }
+    },
+    "last-leg-r": {
+     "what": "Right leg, hangs down. deg<0 pulls the knee up to the outside.",
+     "at": [
+      968,
+      330
+     ],
+     "range": {
+      "deg": [
+       -24,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -60
+     }
+    },
+    "last-shin-r": {
+     "what": "Right shin with the foot, from the knee. deg>0 swings the foot to the left, under the body.",
+     "at": [
+      996,
+      376
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "last-tail": {
+     "what": "The whole tail, from its base behind the hip. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      965,
+      332
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-tail-tip": {
+     "what": "The bushy part of the tail with the tip of ice. deg<0 curls it up, deg>0 stretches it out.",
+     "at": [
+      1034,
+      371
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-waves": {
+     "what": "The rings of sound on the ground that it floats on. sx: wider is louder.",
+     "at": [
+      944,
+      450
+     ],
+     "range": {
+      "sx": [
+       0.75,
+       1.25
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "The slits in its glowing eyes.",
+     "at": [
+      944,
+      206
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-i",
+      "last-pupil-j"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy>0 is grumpier, dy<0 is surprised.",
+     "at": [
+      944,
+      198
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": -6
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth wide open: a loud roar",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth"
+     ]
+    },
+    "hush": {
+     "what": "the sound traces behind the ears are gone: silence",
+     "hide": [
+      "last-hum-l",
+      "last-hum-r",
+      "last-hum-w"
+     ],
+     "show": []
+    }
+   },
+   "ideas": {
+    "idle": "Hovers up and down with float, ear-l and ear-r beat slowly like wings, waves widen with each beat, and the tail swings.",
+    "working": "forearm-l and forearm-r play in the air like on invisible drums, and trace-r and waves beat with them.",
+    "needs-you": "Sinks a bit with float, leans its head to one side, looks with pupils, and beckons with forearm-l.",
+    "startled": "Shoots up with float, both ears beat down hard, brows up, and waves jump wide.",
+    "celebrating": "Rises with float, arm-l and arm-r go up, mouth-open, and trace-r and waves pulse as large as they can.",
+    "sleeping": "Sits on the ground with its knees apart, the huge ears hang down around it like a blanket, and all sound is gone."
+   },
+   "raise": {
+    "last-arm-l": {
+     "deg": 22,
+     "dx": -15,
+     "sx": 1.3
+    },
+    "last-forearm-l": {
+     "deg": 65
+    },
+    "last-arm-r": {
+     "deg": -17,
+     "dx": 15,
+     "sx": 1.3
+    },
+    "last-forearm-r": {
+     "deg": -75
+    }
+   }
+  }
+ }
+}

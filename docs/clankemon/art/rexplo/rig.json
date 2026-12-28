@@ -1,0 +1,1033 @@
+{
+ "about": "A T. rex that sits like a cat, orange with blue tiger stripes. It has three tails, with thin silk between them like a fan, and small blue gas flames burn on the hem of the silk. It's about 40 cm high and 6 kg, soft and calm on its feet, with quick ears and tails.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom with both feet out in front, facing left and toward the viewer. It has a very big head. Three short tails lie behind it on the right, with a bit of silk and four tiny blue gas jets. Its tiny hands are empty.",
+   "box": [
+    10,
+    165,
+    310,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      135,
+      445
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-torso": {
+     "what": "Body, arms and head together. dy>0 sinks down, deg<0 leans left, deg>0 leans right.",
+     "ids": [
+      "baby-torso",
+      "baby-head-hold"
+     ],
+     "at": [
+      137,
+      435
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -2,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-body": {
+     "what": "The body breathes.",
+     "at": [
+      137,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with its ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      135,
+      355
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 34
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near ear, a tiny silk fan. deg>0 lies back.",
+     "at": [
+      166,
+      258
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear, a tiny silk fan.",
+     "at": [
+      103,
+      256
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      113,
+      300
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near tiny arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      160,
+      384
+     ],
+     "range": {
+      "deg": [
+       -14,
+       40
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far tiny arm, on the left. deg>0 lifts the hand.",
+     "at": [
+      104,
+      386
+     ],
+     "range": {
+      "deg": [
+       -14,
+       36
+      ]
+     }
+    },
+    "baby-tails": {
+     "what": "All three tails with their silk. deg<0 lifts them, sx and sy open the little fan.",
+     "at": [
+      168,
+      430
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ],
+      "sx": [
+       0.92,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "baby-jets": {
+     "what": "The tiny gas jets on the hem of the silk. sx and sy together: they burn higher, or shrink.",
+     "ids": [
+      "baby-jets-a",
+      "baby-jets-b"
+     ],
+     "at": [
+      171,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.12
+      ],
+      "sy": [
+       0.88,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 0.88,
+      "sy": 0.88
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy, open mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 75,
+     "dx": -45,
+     "dy": -40,
+     "sx": 1.9,
+     "sy": 1.9
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (body), its jets flicker (jets), and it tilts its big head a little (head).",
+    "needs-you": "It looks up at the human (head, pupils), stretches out both tiny arms (arm-near, arm-far) and wags its tails (tails).",
+    "celebrating": "It ducks (all, torso), hops (all), throws its arms up (arm-near, arm-far) and laughs (mouth-open).",
+    "sleeping": "It has sunk down (torso), its big head hangs on its chest (head), and only the body breathes (body)."
+   }
+  },
+  "grown": {
+   "about": "Sits upright like a cat, on its rump and folded hind legs, facing left with its head a bit toward the viewer. Its tiny arms are in front of its chest, with nothing in them. Behind its back, three tails stand up like the ribs of a fan, with silk between them, and small blue gas jets burn on the hem. The legs always stay on the ground.",
+   "box": [
+    245,
+    -10,
+    530,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      500,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-torso": {
+     "what": "Everything above the folded legs: body, arms and head. deg<0 leans forward (left), deg>0 leans back. dy>0 sinks down.",
+     "ids": [
+      "grown-torso-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      525,
+      390
+     ],
+     "range": {
+      "deg": [
+       -12,
+       6
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -50,
+      "dy": -22
+     }
+    },
+    "grown-body": {
+     "what": "The body breathes.",
+     "at": [
+      525,
+      435
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with its ears. deg>0 lifts the nose, deg<0 lowers it. dy>0 pulls it down between the shoulders.",
+     "at": [
+      468,
+      232
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 44,
+      "dx": -33,
+      "dy": 94
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear, a small silk fan. deg<0 stands up, deg>0 lies back.",
+     "at": [
+      495,
+      142
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, a small silk fan. deg<0 tips forward, deg>0 tips back.",
+     "at": [
+      447,
+      128
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks. dx<0 left, dx>0 at the viewer or right.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      430,
+      170
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The eyebrows. dy<0 surprised, dy>0 determined.",
+     "at": [
+      430,
+      138
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near tiny arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      455,
+      312
+     ],
+     "range": {
+      "deg": [
+       -22,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far tiny arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      415,
+      310
+     ],
+     "range": {
+      "deg": [
+       -20,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-fan": {
+     "what": "The whole fan of three tails and silk, behind the body. sx and sy open it wider or fold it, deg<0 swings it to the left, deg>0 to the right.",
+     "at": [
+      568,
+      418
+     ],
+     "range": {
+      "deg": [
+       -7,
+       5
+      ],
+      "sx": [
+       0.88,
+       1.07
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 0.95,
+      "sy": 0.5
+     }
+    },
+    "grown-jets-a": {
+     "what": "Every second gas jet on the hem of the silk. sx and sy together: above 1 they burn higher, below 1 they shrink behind the silk.",
+     "at": [
+      570,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.1
+      ],
+      "sy": [
+       0.88,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.88,
+      "sy": 0.88
+     }
+    },
+    "grown-jets-b": {
+     "what": "The other gas jets, in between. They flicker in turn with jets-a.",
+     "at": [
+      570,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.1
+      ],
+      "sy": [
+       0.88,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.88,
+      "sy": 0.88
+     }
+    },
+    "grown-tip1": {
+     "what": "The end of the first, highest tail. It curls left (deg<0) or right (deg>0).",
+     "at": [
+      600,
+      152
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-tip2": {
+     "what": "The end of the middle tail.",
+     "at": [
+      676,
+      231
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-tip3": {
+     "what": "The end of the lowest tail, on the right.",
+     "at": [
+      704,
+      356
+     ],
+     "range": {
+      "deg": [
+       -24,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 35,
+     "dx": -45,
+     "dy": -30,
+     "sx": 1.7,
+     "sy": 1.7
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (body), the jets flicker in turn (jets-a, jets-b), and the ends of its tails curl one after the other like a cat's (tip1, tip2, tip3).",
+    "working": "It turns its gas up and down: the fan opens and closes in a steady beat (fan), the jets burn high with it (jets-a, jets-b), and both tiny arms tap in turn (arm-near, arm-far) while it looks down at them (head, pupils).",
+    "needs-you": "It leans forward (torso), tilts its head (head), looks at the human (pupils) and waves with its tiny near arm (arm-near), then its ears twitch (ear-near, ear-far).",
+    "startled": "It jerks back (torso), its ears lie back (ear-near, ear-far), and the fan and the jets shrink at once (fan, jets-a, jets-b).",
+    "celebrating": "It ducks (torso, all), then hops (all), the fan opens wide (fan) with high jets (jets-a, jets-b), both arms go up (arm-near, arm-far), and it laughs (mouth-open).",
+    "sleeping": "It lies curled forward with its head on its paws (torso, head), the fan is folded low (fan), the jets are only small pilot lights, and only the body breathes (body)."
+   }
+  },
+  "last": {
+   "about": "Stands on two strong legs, facing left with its jaws open and a blue flame in its throat. The tiny arms are in front of its chest, with nothing in them. Its three tails stand up behind it with huge silk between them, a loose piece of silk hangs from the last one, and tall blue gas flames burn on the hem. It's heavy, and steps don't leave the ground.",
+   "box": [
+    630,
+    -55,
+    610,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet: body, arms, head and tails. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "last-torso-hold",
+      "last-head-hold",
+      "last-fan-hold"
+     ],
+     "at": [
+      1010,
+      350
+     ],
+     "range": {
+      "dy": [
+       -3,
+       22
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -14
+     }
+    },
+    "last-thigh-near": {
+     "at": [
+      1015,
+      350
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     }
+    },
+    "last-thigh-far": {
+     "at": [
+      925,
+      365
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     }
+    },
+    "last-body": {
+     "what": "The body breathes.",
+     "at": [
+      960,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with jaws and ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      892,
+      240
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "dy": 56,
+      "dx": 4
+     }
+    },
+    "last-jaw": {
+     "what": "The lower jaw. deg>0 closes the mouth, deg<0 opens it wider.",
+     "at": [
+      888,
+      262
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear, a small silk fan. deg<0 stands up, deg>0 lies back.",
+     "at": [
+      906,
+      190
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear, a small silk fan.",
+     "at": [
+      859,
+      166
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Where it looks. dx>0 is at the viewer.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      820,
+      204
+     ],
+     "range": {
+      "dx": [
+       -2,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The eyebrows. dy<0 friendly or surprised, dy>0 fierce.",
+     "at": [
+      820,
+      186
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near tiny arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      938,
+      338
+     ],
+     "range": {
+      "deg": [
+       -18,
+       28
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far tiny arm. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      885,
+      346
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     }
+    },
+    "last-fan": {
+     "what": "The huge fan of three tails and silk. sx and sy open or fold it, deg<0 swings it over the head, deg>0 back.",
+     "at": [
+      1048,
+      325
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "sx": [
+       0.9,
+       1.04
+      ],
+      "sy": [
+       0.9,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 0.98,
+      "sy": 0.5,
+      "deg": 16
+     }
+    },
+    "last-silk3": {
+     "what": "The loose piece of silk on the right. It flaps: sx and deg.",
+     "at": [
+      1130,
+      225
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ]
+     }
+    },
+    "last-jets-a": {
+     "what": "Every second tall gas flame on the hem. sx and sy together: they burn higher, or shrink behind the silk.",
+     "at": [
+      1050,
+      318
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.05
+      ],
+      "sy": [
+       0.88,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "last-jets-b": {
+     "what": "The other gas flames, in between. They flicker in turn with jets-a.",
+     "at": [
+      1050,
+      318
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.05
+      ],
+      "sy": [
+       0.88,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "last-tip1": {
+     "what": "The end of the first tail, over the head.",
+     "at": [
+      934,
+      127
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-tip2": {
+     "what": "The end of the middle tail.",
+     "at": [
+      1040,
+      87
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-tip3": {
+     "what": "The end of the last tail, on the right.",
+     "at": [
+      1148,
+      180
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "blue gas fire comes out of its jaws; the jaw has to be open (jaw deg 0 or less)",
+     "show": [
+      "last-flame-breath"
+     ],
+     "hide": []
+    },
+    "throat-dark": {
+     "what": "the fire in its throat is out, as when it sleeps",
+     "show": [],
+     "hide": [
+      "last-throat-fire"
+     ]
+    }
+   },
+   "asleep": [
+    "throat-dark"
+   ],
+   "raise": {
+    "last-fan": {
+     "deg": -20
+    },
+    "last-head": {
+     "deg": 14
+    },
+    "last-arm-far": {
+     "deg": 20,
+     "dx": -85,
+     "dy": -30,
+     "sx": 2,
+     "sy": 2
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly (body), its flames flicker in turn (jets-a, jets-b), and the loose silk flaps (silk3).",
+    "working": "It pumps its fire like bellows: the fan opens and folds in a heavy beat (fan), the flames follow (jets-a, jets-b), and it crouches a little with each beat (hip) while its jaw moves (jaw).",
+    "needs-you": "It lowers its huge head (head), looks at the human (pupils) with friendly brows (brows), closes its jaws (jaw) and waves with one tiny arm (arm-near).",
+    "startled": "It pulls back its head (head), the ears lie back (ear-near, ear-far), the jaws snap shut (jaw), and all flames shrink (jets-a, jets-b).",
+    "celebrating": "It crouches (hip), throws up its head (head), opens the fan (fan) with tall flames (jets-a, jets-b), breathes blue fire (mouth-open, jaw), and lands with its whole weight (all).",
+    "sleeping": "It lies on its belly between its feet (hip), its chin on the ground (head) with closed jaws (jaw), the fan is folded low (fan), and only the body breathes (body)."
+   }
+  }
+ }
+}

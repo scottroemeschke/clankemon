@@ -1,0 +1,862 @@
+{
+ "about": "A slender raven with wings like a cloak, coral branches on its head, and glossy pink sap that runs down its neck. It's light and moves with elegance: slow turns, a sudden quick gesture, and everything that hangs on it follows a bit later, like in the wind. Its eyes change with its mood.",
+ "forms": {
+  "baby": {
+   "about": "A chick that sits on the ground with its feet out, facing left. One little wing sticks out, the other one hides a small glowing drop of sap with a key inside.",
+   "box": [
+    20,
+    125,
+    300,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole chick, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body, only for breathing.",
+     "at": [
+      170,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg<0 lowers the beak, deg>0 lifts it. dy>0 sinks into the body.",
+     "at": [
+      172,
+      366
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dy": [
+       -5,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 15
+     }
+    },
+    "baby-crest": {
+     "what": "The little coral on the head wobbles.",
+     "at": [
+      168,
+      262
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "baby-sapdrop": {
+     "what": "The drop of sap on the coral. sy>1 stretches it, deg swings it.",
+     "at": [
+      214,
+      222
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ],
+      "sy": [
+       0.9,
+       1.5
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks. dx<0 left, dx>0 right, dy<0 up.",
+     "at": [
+      160,
+      316
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-wing-left": {
+     "what": "The wing that sticks out to the left. deg>0 raises it, deg<0 lowers it. Fast changes are flapping.",
+     "at": [
+      132,
+      388
+     ],
+     "range": {
+      "deg": [
+       -28,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -32
+     }
+    },
+    "baby-wing-right": {
+     "what": "The wing over the secret drop. deg<0 lowers it and shows the drop, deg>0 covers it more.",
+     "at": [
+      214,
+      378
+     ],
+     "range": {
+      "deg": [
+       -24,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail wags.",
+     "at": [
+      212,
+      420
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     }
+    },
+    "baby-foot-left": {
+     "what": "The left foot wiggles.",
+     "at": [
+      128,
+      443
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The right foot wiggles.",
+     "at": [
+      194,
+      443
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "beak wide open: laughing, calling or gasping",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "mood-sly": {
+     "what": "The irises turn mint green with a thin slit: sly, focused, it knows a secret.",
+     "show": [
+      "baby-mood-sly"
+     ],
+     "hide": []
+    },
+    "mood-wow": {
+     "what": "The eyes turn pink with a white star: thrilled or amazed.",
+     "show": [
+      "baby-mood-wow"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "Body breathes, pupils look around, crest wobbles, one foot wiggles, the wing-right peeks at the secret.",
+    "needs-you": "It looks up at the human with pupils dy<0, flaps its wing-left and lifts its head, mouth-open for a peep.",
+    "celebrating": "mood-wow and mouth-open: it hops, flaps wing-left, the feet wiggle, the tail wags.",
+    "sleeping": "The head has sunk into the body, the wings hang down. Slow breathing, one foot twitches."
+   },
+   "raise": {
+    "baby-wing-right": {
+     "deg": -150,
+     "dx": 35,
+     "dy": -35,
+     "sx": 1.2,
+     "sy": 1.2
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two pink legs, facing left. It holds its front wing across its chest like a cloak, and its back wing is open behind it. A glowing drop of sap with a key inside is hidden on its chest: you only see it when the front wing goes up.",
+   "box": [
+    320,
+    -15,
+    440,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-wing-back-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-collar",
+      "grown-head-hold"
+     ],
+     "at": [
+      535,
+      390
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 37
+     }
+    },
+    "grown-body": {
+     "what": "The body, only for breathing.",
+     "at": [
+      530,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with coral crest. deg<0 lowers the beak, deg>0 lifts it. dx<0 pushes it forward.",
+     "at": [
+      505,
+      240
+     ],
+     "range": {
+      "deg": [
+       -14,
+       13
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -17,
+      "dy": 14
+     }
+    },
+    "grown-crest": {
+     "what": "The coral branches on the head sway.",
+     "at": [
+      508,
+      155
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-sapdrop": {
+     "what": "The drop of sap on the coral tip. sy>1 stretches it, deg swings it.",
+     "at": [
+      592,
+      114
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ],
+      "sy": [
+       0.9,
+       1.5
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks. dx<0 left, dx>0 right, dy<0 up.",
+     "at": [
+      490,
+      184
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Brows. dy<0 raises them.",
+     "at": [
+      490,
+      150
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The front wing, the cloak. deg>0 lifts it up in front and shows the secret drop on the chest (from about 40). deg<0 pulls it close.",
+     "at": [
+      552,
+      284
+     ],
+     "range": {
+      "deg": [
+       -7,
+       56
+      ]
+     },
+     "sleep": {
+      "deg": 3,
+      "dy": -3
+     }
+    },
+    "grown-wing-back": {
+     "what": "The pink back wing. deg<0 raises it, deg>0 lowers it to the ground.",
+     "at": [
+      582,
+      282
+     ],
+     "range": {
+      "deg": [
+       -30,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 19
+     }
+    },
+    "grown-secret": {
+     "what": "The glowing drop with the key, on the chest behind the front wing. It pulses.",
+     "at": [
+      474,
+      346
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.12
+      ],
+      "sy": [
+       0.94,
+       1.12
+      ]
+     }
+    },
+    "grown-tail-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.7
+      }
+     },
+     "at": [
+      572,
+      366
+     ]
+    },
+    "grown-tail": {
+     "what": "The tail feathers. deg<0 lifts them, deg>0 lowers them.",
+     "at": [
+      572,
+      366
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "beak wide open: laughing, calling or gasping",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "mood-sly": {
+     "what": "The irises turn mint green with a thin slit: sly, focused, it knows a secret.",
+     "show": [
+      "grown-mood-sly"
+     ],
+     "hide": []
+    },
+    "mood-wow": {
+     "what": "The eyes turn pink with a white star: thrilled or amazed.",
+     "show": [
+      "grown-mood-wow"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "It stands proudly: body breathes, head turns a bit, pupils glide to the side, the wing-back sways slowly like a coat in the wind, the sapdrop stretches and swings.",
+    "working": "With mood-sly it checks its secret: the wing lifts to about 50, the head goes down to look at the glowing secret, which pulses, then the wing closes quickly and it looks around.",
+    "needs-you": "It looks at the human with pupils dx>0, tilts its head up and down, raises the brows, and opens the wing a little, as if it wants to tell a secret. mouth-open for a short caw.",
+    "startled": "mood-wow, all jumps, wing pulls close, wing-back flies up, crest shakes, brows go up.",
+    "celebrating": "mood-wow and mouth-open: it jumps, the wing swings up to 56 and the wing-back to -30, so that the secret shines, and the tail lifts.",
+    "sleeping": "It sits over its feet, wrapped in its wings, with its head down. Body breathes slowly, the sapdrop stretches slowly."
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": 150,
+     "dx": 30
+    }
+   }
+  },
+  "last": {
+   "about": "A long ribbon of a bird that floats in the air, facing left. Its body is a big S: head at the top left, wings at the chest, then a loop at the bottom, and the tail at the right. One claw holds the glowing drop of sap with the key. It moves like something light in strong wind.",
+   "box": [
+    640,
+    -75,
+    700,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. dy floats up and down, dx darts to the side, deg tilts it in the wind.",
+     "at": [
+      930,
+      300
+     ],
+     "range": {
+      "dx": [
+       -22,
+       22
+      ],
+      "dy": [
+       -22,
+       18
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 28
+     }
+    },
+    "last-torso": {
+     "what": "Everything above the loop: lower body, chest, wings, claws and head. deg<0 leans forward (left), deg>0 leans back.",
+     "at": [
+      846,
+      347
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-chest-hold": {
+     "what": "The chest with wings, claws and head. deg<0 leans forward, deg>0 leans back.",
+     "at": [
+      914,
+      254
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "last-chest": {
+     "what": "The chest, only for breathing.",
+     "at": [
+      935,
+      170
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "Neck and head. deg<0 lowers them, deg>0 lifts them.",
+     "at": [
+      908,
+      104
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -66
+     }
+    },
+    "last-head": {
+     "what": "The head. deg<0 points the beak down, deg>0 lifts it.",
+     "at": [
+      822,
+      112
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-crest": {
+     "what": "The coral branches on the head sway.",
+     "at": [
+      812,
+      92
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Where it looks. dx<0 left, dx>0 right.",
+     "at": [
+      794,
+      111
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The brow. dy<0 raises it, dy>0 frowns.",
+     "at": [
+      790,
+      95
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The long front wing. deg<0 raises it, deg>0 lowers it: one stroke is -24 to 24.",
+     "at": [
+      942,
+      168
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -56
+     }
+    },
+    "last-wing-back": {
+     "what": "The pink back wing. deg<0 raises it, deg>0 lowers it. It beats together with the front wing.",
+     "at": [
+      928,
+      132
+     ],
+     "range": {
+      "deg": [
+       -26,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-leg-front-hold": {
+     "what": "The claw that holds the glowing drop. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      926,
+      230
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -75
+     }
+    },
+    "last-secret": {
+     "what": "The glowing drop in the claw pulses.",
+     "at": [
+      846,
+      226
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.1
+      ],
+      "sy": [
+       0.94,
+       1.1
+      ]
+     }
+    },
+    "last-leg-back": {
+     "what": "The other leg trails in the wind.",
+     "at": [
+      944,
+      230
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -68
+     }
+    },
+    "last-tail-2": {
+     "what": "The tail from the bottom of the loop on. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      928,
+      398
+     ],
+     "range": {
+      "deg": [
+       -13,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-tail-3": {
+     "what": "The end of the tail. It follows tail-2 a bit later, like a wave.",
+     "at": [
+      1060,
+      358
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "last-tail-fan": {
+     "what": "The three feathers at the end of the tail, last in the wave.",
+     "at": [
+      1102,
+      323
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "beak wide open: laughing, calling or gasping",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "mood-sly": {
+     "what": "The irises turn mint green with a thin slit: sly, focused, it knows a secret.",
+     "show": [
+      "last-mood-sly"
+     ],
+     "hide": []
+    },
+    "mood-wow": {
+     "what": "The eyes turn pink with a white star: thrilled or amazed.",
+     "show": [
+      "last-mood-wow"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "It floats: all goes slowly up and down, a wave runs through tail-2, tail-3 and tail-fan, the wings beat softly, the secret pulses.",
+    "working": "mood-sly: it holds the drop up with leg-front-hold, the head bends down to it, and the tail whips in quick waves while it hovers.",
+    "needs-you": "It looks at the human with pupils dx>0, lifts the neck and holds the drop up, mouth-open for a caw.",
+    "startled": "mood-wow: it darts back with dx>0, wings up, tail lashes, crest shakes.",
+    "celebrating": "mood-wow and mouth-open: it swoops from side to side with big strokes of both wings and long waves in the tail.",
+    "sleeping": "It lies curled up on the ground on its own tail. Chest breathes, tail-fan twitches, the secret glows slowly."
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -59
+    }
+   }
+  }
+ }
+}

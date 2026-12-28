@@ -1,0 +1,1025 @@
+{
+ "about": "A grey parrot with feathers of real silver that's learning to hold its tongue. Every time it says nothing, a feather turns to gold. Light and fidgety as a baby, full to bursting when it's grown up, huge, heavy and calm in the last form.",
+ "forms": {
+  "baby": {
+   "about": "A downy silver chick on two big feet that never stops talking. Its beak is wide open. One long golden feather sticks out of its cheek on the right. The stubby wings are spread out.",
+   "box": [
+    30,
+    130,
+    290,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg leans.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-wing-left-hold",
+      "baby-wing-right-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      172,
+      434
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-body": {
+     "what": "The downy body, for breathing.",
+     "at": [
+      172,
+      434
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg<0 tips it to the left, dy>0 ducks.",
+     "at": [
+      170,
+      362
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 28
+     }
+    },
+    "baby-wing-left": {
+     "what": "The stubby wing on the left. deg>0 lifts it.",
+     "at": [
+      132,
+      378
+     ],
+     "range": {
+      "deg": [
+       -26,
+       46
+      ]
+     },
+     "sleep": {
+      "deg": -42,
+      "dy": -2
+     }
+    },
+    "baby-wing-right": {
+     "what": "The stubby wing on the right. deg<0 lifts it.",
+     "at": [
+      212,
+      376
+     ],
+     "range": {
+      "deg": [
+       -46,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 42,
+      "dy": -2
+     }
+    },
+    "baby-gold": {
+     "what": "Its only golden feather, on the cheek. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      212,
+      330
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-tail": {
+     "what": "The tiny tail at the right. deg wags.",
+     "at": [
+      210,
+      412
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-foot-left": {
+     "what": "The foot on the left. deg taps.",
+     "at": [
+      150,
+      432
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The foot on the right. deg taps.",
+     "at": [
+      200,
+      432
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-pupil-left": {
+     "what": "Where the left eye looks. dx<0 is left. Always the same as pupil-right.",
+     "at": [
+      139,
+      300
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-pupil-right": {
+     "what": "Where the right eye looks. Always the same as pupil-left.",
+     "at": [
+      190,
+      300
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      164,
+      260
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "mouth-shut": {
+     "what": "the beak shut, for once. On all the time in needs-you and stuck, and it goes on and off quickly while talking and in idle, because it chatters. Never on while mouth-open is on.",
+     "show": [
+      "baby-mouth-shut"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "raise": {
+    "baby-wing-left": {
+     "deg": 84,
+     "dx": -22,
+     "dy": -34
+    },
+    "baby-head": {
+     "deg": 7
+    },
+    "baby-brows": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It chatters to itself: the beak goes open and shut in quick bursts (mouth-shut on and off), the wings gesture. Now and then it stops for half a second and looks at its golden feather.",
+    "needs-you": "One wing is up high like at school and waves. mouth-shut is ON all the time: it's trying so hard to wait for its turn. Eyes OPEN, straight at you.",
+    "celebrating": "It jumps and squawks with joy, both wings flap. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s. mouth-shut stays off.",
+    "sleeping": "At last it's quiet. The head has sunk onto its chest, beak shut, wings down, slow breath.",
+    "stuck": "It has tipped over and is speechless: mouth-shut is ON all the time. Its eyes stay OPEN and dazed all the time, it does not blink once (eyes-closed is always 0), the pupils wander, the feet twitch.",
+    "talking": "It talks and talks: the beak goes open and shut fast (mouth-shut on and off), the head tips, the wings gesture."
+   },
+   "fallen": {
+    "turn": -86,
+    "pose": {
+     "baby-hip": {
+      "deg": -6
+     },
+     "baby-head": {
+      "deg": -30
+     },
+     "baby-wing-right": {
+      "deg": 60
+     },
+     "baby-gold": {
+      "deg": 22
+     },
+     "baby-tail": {
+      "deg": 40
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A slim silver parrot, full of words. It clamps its own beak shut with one wing, its cheeks are puffed and its eyes bulge. Gold feathers have grown around its face. The other wing is pressed to its side.",
+   "box": [
+    355,
+    -70,
+    390,
+    550
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-far-wing-hold",
+      "grown-head-hold",
+      "grown-wing-hold"
+     ],
+     "at": [
+      530,
+      392
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "grown-body": {
+     "what": "The round, blown-up body. sx and sy are its breath, and it can swell with all that it wants to say.",
+     "at": [
+      528,
+      396
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. The wing that holds the beak goes with it. deg tips it, dy>0 ducks.",
+     "at": [
+      520,
+      246
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 14
+     }
+    },
+    "grown-wing-with": {
+     "follows": {
+      "joint": "grown-head",
+      "deg": 1,
+      "dx": 1,
+      "dy": 1
+     },
+     "at": [
+      520,
+      246
+     ]
+    },
+    "grown-wing": {
+     "what": "The arm of the wing that holds its beak shut, at the shoulder on the right. deg>0 takes it off the beak and lifts it. Stays at 0 to 4 except when it needs you and when it celebrates.",
+     "at": [
+      610,
+      268
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-drape": {
+     "follows": {
+      "joint": "grown-wing",
+      "deg": -0.9
+     },
+     "at": [
+      600,
+      272
+     ]
+    },
+    "grown-hand": {
+     "what": "The long feathers that lie over the beak, at the wrist. deg<0 presses them down, deg>0 loosens them.",
+     "at": [
+      570,
+      262
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-far-wing": {
+     "what": "The other wing, pressed to its side on the left. deg>0 lifts it out.",
+     "at": [
+      468,
+      262
+     ],
+     "range": {
+      "deg": [
+       -8,
+       42
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-tail": {
+     "what": "The tail at the lower right. deg<0 lifts it, deg wags.",
+     "at": [
+      592,
+      362
+     ],
+     "range": {
+      "deg": [
+       -20,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -46
+     }
+    },
+    "grown-leg-near": {
+     "what": "The leg on the left with its foot. deg shifts a little.",
+     "at": [
+      508,
+      385
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The leg on the right with its foot. deg shifts a little.",
+     "at": [
+      552,
+      385
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-pupil-left": {
+     "what": "Where the left eye looks. dx<0 is left. Always the same as pupil-right.",
+     "at": [
+      478,
+      172
+     ],
+     "range": {
+      "dx": [
+       -4.5,
+       4.5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-pupil-right": {
+     "what": "Where the right eye looks. Always the same as pupil-left.",
+     "at": [
+      538,
+      172
+     ],
+     "range": {
+      "dx": [
+       -4.5,
+       4.5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      512,
+      130
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "it finally bursts out in a big laugh, for celebrating. While talking, the wing comes off (grown-wing deg 8) and it opens and shuts only twice, quickly. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": 84,
+     "dx": 20,
+     "dy": -8
+    },
+    "grown-hand": {
+     "deg": 30
+    },
+    "grown-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It holds it in: the body swells slowly, a tremble goes through head and hand, the eyes go left and right, then it lets air out through its nose and sinks back. The wing stays on the beak.",
+    "working": "It works in silence: nods in an even beat, taps from one foot to the other, and presses the wing tighter each time a word wants out. The tail flicks.",
+    "needs-you": "The wing comes off its beak and goes straight up, and stays there. For once it's allowed to speak, and it still keeps its beak shut. Eyes wide OPEN, looking at you. mouth-open stays off.",
+    "celebrating": "It can't hold it any longer: the wing flies up, it jumps and laughs out loud. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "It has sat down over its feet, its head has sunk, and the wing still holds its beak, just in case. Slow breath.",
+    "stuck": "It lies there, all blown out. Its eyes stay OPEN and dazed all the time, it does not blink once (eyes-closed is always 0), the pupils wander, the feet twitch.",
+    "talking": "A word slips out: the wing loosens (deg 8), the beak opens for a moment, then it claps the wing back on, eyes wide."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "grown-hip": {
+      "deg": 6
+     },
+     "grown-head": {
+      "deg": 34
+     },
+     "grown-far-wing": {
+      "deg": -60
+     },
+     "grown-tail": {
+      "deg": -60
+     },
+     "grown-wing": {
+      "deg": -3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy parrot in golden feathers, broad like an owl on a throne. Its wings hang down like a cloak to the floor. Its beak has turned to solid gold and is fused shut: it never opens. One last silver feather sticks out of its tail at the right. Very calm, a bit amused.",
+   "box": [
+    620,
+    -150,
+    590,
+    630
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      935,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body and head. dy>0 sinks down, deg leans.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      935,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "last-wing-left-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0045
+      },
+      "dx": {
+       "deg": -2.4
+      }
+     },
+     "at": [
+      822,
+      445
+     ]
+    },
+    "last-wing-right-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0045
+      },
+      "dx": {
+       "deg": -2.4
+      }
+     },
+     "at": [
+      1034,
+      445
+     ]
+    },
+    "last-body": {
+     "what": "The heavy body, for breathing.",
+     "at": [
+      935,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with its golden beak. deg tips it, dy>0 ducks.",
+     "at": [
+      922,
+      214
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 20
+     }
+    },
+    "last-wing-left": {
+     "what": "The wing on the left, like half a cloak. deg>0 lifts it out to the left.",
+     "at": [
+      826,
+      226
+     ],
+     "range": {
+      "deg": [
+       -1,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-wing-right": {
+     "what": "The wing on the right, like half a cloak. deg<0 lifts it out to the right.",
+     "at": [
+      1030,
+      224
+     ],
+     "range": {
+      "deg": [
+       -16,
+       1
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-tail": {
+     "what": "The golden tail on the floor at the right. deg<0 lifts it.",
+     "at": [
+      1064,
+      396
+     ],
+     "range": {
+      "deg": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-silver": {
+     "what": "The last silver feather, that sticks out of the tail. deg>0 lowers it to the right, deg<0 pulls it in to the left. It twitches when a word wants out.",
+     "at": [
+      1090,
+      392
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-leg-left": {
+     "what": "The thick leg on the left with its foot. deg shifts the weight.",
+     "at": [
+      876,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-right": {
+     "what": "The thick leg on the right with its foot. deg shifts the weight.",
+     "at": [
+      976,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The half-closed upper lids of its calm look. dy<0 opens the eyes wide, dy>0 shuts them further.",
+     "at": [
+      917,
+      135
+     ],
+     "range": {
+      "dy": [
+       -26,
+       8
+      ]
+     }
+    },
+    "last-pupil-left": {
+     "what": "Where the left eye looks. dx<0 is left. Always the same as pupil-right.",
+     "at": [
+      879,
+      139
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-pupil-right": {
+     "what": "Where the right eye looks. Always the same as pupil-left.",
+     "at": [
+      954,
+      139
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      918,
+      106
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy smile with the beak still shut, because it can't open any more. For celebrating. While talking, on and off once. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-left": {
+     "deg": 138,
+     "dx": -12,
+     "dy": 10
+    },
+    "last-lids": {
+     "dy": -22
+    },
+    "last-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It's as calm as a statue: a slow, deep breath. Only the silver feather twitches, once, twice. It looks over there, then back at you as if nothing had been.",
+    "working": "It works without a word: a slow nod in an even beat, both wings lift a little like a cloak in the wind, the silver feather keeps time.",
+    "needs-you": "It lifts one whole wing high beside its head and holds it there. It can't call you, so it waits, very dignified. Eyes OPEN (lids dy -22), straight at you.",
+    "celebrating": "It jumps, heavily, with both wings up and glad eyes, and not a sound. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.5 s.",
+    "sleeping": "It has sunk into its own feathers, the head on its chest. Very slow, deep breath.",
+    "stuck": "It lies there like a statue that fell over. Its eyes stay OPEN and dazed all the time, it does not blink once (eyes-closed is always 0, lids dy -26), the pupils wander, the feet twitch.",
+    "talking": "It would like to say something: brows up, a breath, the head tips, the silver feather trembles. The beak stays shut. Then it nods, as if everything had been said."
+   },
+   "fallen": {
+    "turn": -96,
+    "pose": {
+     "last-all": {
+      "sx": 0.84
+     },
+     "last-hip": {
+      "deg": -3
+     },
+     "last-head": {
+      "deg": -28
+     },
+     "last-tail": {
+      "deg": -64
+     },
+     "last-silver": {
+      "deg": -20
+     },
+     "last-wing-right": {
+      "deg": 15,
+      "sx": 0.8
+     },
+     "last-wing-left": {
+      "deg": 14
+     },
+     "last-lids": {
+      "dy": -26
+     }
+    }
+   }
+  }
+ }
+}

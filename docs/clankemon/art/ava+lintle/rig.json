@@ -1,0 +1,1289 @@
+{
+ "about": "A cotton-top tamarin, a small monkey with a wild crest of hair. Its bare green face is a cotton pod whose leaf points have split open, and its hair is the cotton that bursts out. Ivory fur, long jade gloves and socks, golden ears, a banded tail that curls up. It's pampered and vain and has only just got up: movements are slow, soft and pleased with themselves, and the cotton follows a little later, light and springy.",
+ "forms": {
+  "baby": {
+   "about": "A baby tamarin on all fours, about 12 cm. Its head is as big as its body and is a green cotton pod that's still shut, with a little cotton squeezed out at the top. Big round eyes that look up at its first hair. The tail curls up behind it.",
+   "box": [
+    -10,
+    90,
+    360,
+    390
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 hops, sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The little body behind the head. Breathing.",
+     "at": [
+      196,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big pod of a head, with ears, face and hair. deg<0 tips it left, deg>0 right. dy>0 sinks it. It's heavy for the baby and wobbles.",
+     "at": [
+      160,
+      392
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       9
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 38,
+      "deg": -6
+     }
+    },
+    "baby-hair": {
+     "what": "The puff of cotton at the top. deg sways it a bit later than the head, sy fluffs it up.",
+     "at": [
+      154,
+      268
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.86,
+       1.2
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.92
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it hang, deg>0 pricks it up.",
+     "at": [
+      92,
+      340
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 lets it hang, deg<0 pricks it up.",
+     "at": [
+      212,
+      340
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-pupils": {
+     "what": "The pupils. dx<0 looks left, dy<0 looks up at its hair.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      145,
+      342
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front leg. deg taps it.",
+     "at": [
+      124,
+      390
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front leg. deg taps it.",
+     "at": [
+      179,
+      390
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-arm-up": {
+     "what": "A second left arm, hidden behind the head. Only for holding it up in needs-you, otherwise always at 0.",
+     "at": [
+      140,
+      390
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "baby-leg-near": {
+     "what": "The hind foot.",
+     "at": [
+      236,
+      436
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The whole tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      240,
+      428
+     ],
+     "range": {
+      "deg": [
+       -12,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The curled half of the tail. deg curls it in (less than 0) or out (more than 0).",
+     "at": [
+      294,
+      391
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-up": {
+     "dx": -66,
+     "dy": -62,
+     "deg": -14
+    },
+    "baby-arm-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "baby-head": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "It rolls its eyes up to see its hair, tips its head to get a better look, nearly loses its balance, and settles again. The cotton wobbles after it. The tail curls in and out.",
+    "needs-you": "The hidden left arm is up next to the head the whole time and waves a little. It looks at you with big calm eyes. baby-arm-far stays at 0.01.",
+    "celebrating": "eyes-glad and mouth-open are on during the whole jump, from 0.3 s to 1.4 s. It hops twice, the cotton puffs up at the top of each hop, the ears flap. All four legs stay as they are: no keys at all for baby-arm-up, and baby-arm-far never gets sx or sy.",
+    "sleeping": "The heavy head has sunk to the floor, chin on its paws. Eyes closed. The body breathes slowly, the cotton swells a bit with each breath, the tail curls in.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on its side, the legs stick out. One leg twitches, the cotton droops. baby-arm-up stays at 0.01.",
+    "talking": "Small nods, the mouth opens and shuts, the ears move, the tail makes small gestures."
+   }
+  },
+  "grown": {
+   "about": "A small tamarin that sits on its behind with a round back, knees bent up in front, one hand on its far knee, and its long banded tail laid around its feet. Green leaf points stand up around its face, and a high crest of cotton comes out between them. The other hand is in its hair and pats it into shape. It looks at itself as if in a mirror at the left: one eye half shut, one brow up, a small smirk.",
+   "box": [
+    310,
+    -70,
+    450,
+    550
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      520,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the seat. deg<0 leans left, closer to the mirror, deg>0 leans back. sy under 1 sinks down.",
+     "ids": [
+      "grown-body-hold",
+      "grown-arm-far",
+      "grown-head-hold",
+      "grown-arm-near-hold",
+      "grown-hair-front-hold"
+     ],
+     "at": [
+      560,
+      440
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.96,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "deg": -2
+     }
+    },
+    "grown-body": {
+     "what": "The body. Breathing.",
+     "at": [
+      540,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-thigh-near": {
+     "at": [
+      540,
+      438
+     ],
+     "follows": {
+      "joint": "grown-body",
+      "sx": 1,
+      "sy": 1
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, face and all the hair. deg<0 tips it left, deg>0 right. dy>0 sinks it.",
+     "ids": [
+      "grown-head",
+      "grown-hair-front"
+     ],
+     "at": [
+      496,
+      284
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       6
+      ],
+      "dx": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 44,
+      "dx": -10
+     }
+    },
+    "grown-hair-top": {
+     "what": "The three tall locks. deg sways them, a bit later than the head. sy fluffs them up.",
+     "at": [
+      486,
+      194
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "deg": -3
+     }
+    },
+    "grown-hair-near": {
+     "what": "The lock at the right, where the hand is. sx plumps it up.",
+     "at": [
+      522,
+      224
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "sx": [
+       0.92,
+       1.1
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-hair-far": {
+     "what": "The lock at the left. deg<0 lets it hang.",
+     "at": [
+      452,
+      214
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 lets it hang, deg>0 pricks it up.",
+     "at": [
+      444,
+      252
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 lets it hang, deg<0 pricks it up.",
+     "at": [
+      528,
+      242
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-pupils": {
+     "what": "The pupils. dx<0 looks left into the mirror, dy<0 looks up at its hair.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      478,
+      240
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-lid-far": {
+     "what": "The lid of the half-shut eye. dy<0 opens it wide, dy>0 shuts it nearly.",
+     "at": [
+      456,
+      244
+     ],
+     "range": {
+      "dy": [
+       -20,
+       3
+      ]
+     }
+    },
+    "grown-lid-near": {
+     "what": "The lid of the open eye. dy>0 half shuts it.",
+     "at": [
+      495,
+      238
+     ],
+     "range": {
+      "dy": [
+       -5,
+       12
+      ]
+     }
+    },
+    "grown-brow": {
+     "what": "The brow over the open eye. dy<0 raises it: well? dy>0 lowers it.",
+     "at": [
+      506,
+      214
+     ],
+     "range": {
+      "dy": [
+       -4,
+       5
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm, from the shoulder. deg<0 lifts the elbow.",
+     "at": [
+      540,
+      304
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 50
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The right forearm, from the elbow. deg<0 pushes the hand into the hair, deg>0 takes it out.",
+     "at": [
+      626,
+      318
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -124
+     }
+    },
+    "grown-hand-near": {
+     "what": "The right hand. deg pats the hair with its fingers.",
+     "at": [
+      603,
+      246
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-foot-near": {
+     "what": "The front foot. deg>0 taps the toes.",
+     "at": [
+      524,
+      430
+     ],
+     "range": {
+      "deg": [
+       -1,
+       6
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail around the feet. Lies on the floor and hardly moves.",
+     "at": [
+      636,
+      400
+     ],
+     "range": {
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The curled end of the tail at the left. deg>0 lifts it and beats time, deg<0 presses it to the floor.",
+     "at": [
+      403,
+      432
+     ],
+     "range": {
+      "deg": [
+       -3,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -1
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -34,
+     "dy": -4
+    },
+    "grown-forearm-near": {
+     "deg": 80
+    },
+    "grown-hand-near": {
+     "deg": 14
+    },
+    "grown-head": {
+     "deg": -3
+    },
+    "grown-lid-far": {
+     "dy": -14
+    }
+   },
+   "ideas": {
+    "idle": "It pats its hair twice, turns its head a little to see the other side in the mirror, raises its brow: well? One slow blink. The tip of the tail lifts and drops.",
+    "working": "It does its hair in a steady rhythm: the fingers pat, the lock at the right gets plumped up each time, the head turns a little left and right, the tip of the tail beats time.",
+    "needs-you": "The right hand is up high next to its hair the whole time, and waves a little from the wrist. Both eyes are open: grown-lid-far dy is -14. The face is calm.",
+    "celebrating": "eyes-glad and mouth-open are on during the whole jump, from 0.3 s to 1.4 s. It throws its arm up and its hair back, the locks puff up at the top of the jump and bounce when it lands.",
+    "sleeping": "The hand lies on its knee, the head has sunk onto its knees. Eyes closed. The hair swells and sinks with each deep breath, one ear flicks.",
+    "stuck": "Its eyes stay OPEN and dazed: grown-lid-far dy is -18 all the time, one short blink. It lies on its round back with its feet in the air, a hand twitches, the hair is flat. No keys for the tail.",
+    "talking": "The head nods, the brow goes up at the important word, the hand leaves the hair for a small gesture and goes back to it, the mouth opens and shuts."
+   },
+   "fallen": {
+    "turn": 88,
+    "pose": {
+     "grown-head": {
+      "deg": 8,
+      "dx": 4
+     },
+     "grown-hair-far": {
+      "deg": 24,
+      "sx": 0.8
+     },
+     "grown-hair-top": {
+      "sx": 0.85,
+      "deg": 6
+     },
+     "grown-hair-near": {
+      "deg": -10,
+      "sx": 0.8
+     },
+     "grown-arm-near": {
+      "deg": -60
+     },
+     "grown-forearm-near": {
+      "deg": 72
+     },
+     "grown-hand-near": {
+      "deg": 30
+     },
+     "grown-tail": {
+      "deg": -87,
+      "dx": -34
+     },
+     "grown-tail-tip": {
+      "deg": 10
+     },
+     "grown-lid-far": {
+      "dy": -18
+     },
+     "grown-ear-far": {
+      "deg": 14
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy tamarin that lies on its belly like on a bed, elbows on the floor, its chin in both long green gloves. A landslide of cotton locks rolls from its head over its whole back, each out of its own green leaf points. The banded tail stands up behind it and curls. Sleepy, content, and very sure that it looks good.",
+   "box": [
+    620,
+    -90,
+    610,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The long body on the floor. Breathing.",
+     "at": [
+      960,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-back": {
+     "at": [
+      960,
+      446
+     ],
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     }
+    },
+    "last-leg-near": {
+     "at": [
+      960,
+      446
+     ],
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     }
+    },
+    "last-head": {
+     "what": "The head with ears, face and the big locks. deg<0 tips it left, deg>0 right. dy>0 sinks it deeper into the hands.",
+     "at": [
+      838,
+      350
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       7
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 46,
+      "deg": -3
+     }
+    },
+    "last-hair-top": {
+     "what": "The three tall locks. deg sways them later than the head. sy fluffs them up.",
+     "at": [
+      840,
+      214
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.93
+     }
+    },
+    "last-hair-near": {
+     "what": "The locks at the right that fall over the shoulder.",
+     "at": [
+      890,
+      260
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-hair-far": {
+     "what": "The locks at the left.",
+     "at": [
+      786,
+      264
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-back-lock-2": {
+     "what": "The front lock on the back. It swells and sways.",
+     "at": [
+      994,
+      284
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     }
+    },
+    "last-back-lock-1": {
+     "what": "The middle lock on the back.",
+     "at": [
+      1056,
+      302
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     }
+    },
+    "last-back-lock-0": {
+     "what": "The last lock on the back.",
+     "at": [
+      1114,
+      328
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lets it hang, deg>0 pricks it up.",
+     "at": [
+      778,
+      288
+     ],
+     "range": {
+      "deg": [
+       -15,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 lets it hang, deg<0 pricks it up.",
+     "at": [
+      892,
+      288
+     ],
+     "range": {
+      "deg": [
+       -12,
+       15
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "The pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      832,
+      284
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The upper lids. dy<0 opens the eyes wide, dy>0 shuts them nearly.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      832,
+      276
+     ],
+     "range": {
+      "dy": [
+       -20,
+       8
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left forearm, from the elbow on the floor. deg<0 takes the hand off the cheek.",
+     "at": [
+      752,
+      412
+     ],
+     "range": {
+      "deg": [
+       -9,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 84,
+      "dy": 0,
+      "dx": 4
+     }
+    },
+    "last-hand-far": {
+     "what": "The left hand. deg drums with the fingers on the cheek.",
+     "at": [
+      767,
+      356
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-arm-near": {
+     "what": "The right forearm, from the elbow on the floor. deg>0 takes the hand off the cheek.",
+     "at": [
+      928,
+      412
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -84,
+      "dy": 0,
+      "dx": -4
+     }
+    },
+    "last-hand-near": {
+     "what": "The right hand. deg drums with the fingers on the cheek.",
+     "at": [
+      907,
+      356
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-foot-near": {
+     "what": "The big hind foot. deg>0 taps the toes.",
+     "at": [
+      1060,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1,
+       7
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The whole tail. deg<0 swings it left, deg>0 right.",
+     "at": [
+      1136,
+      400
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-tail-tip": {
+     "what": "The curled half of the tail. deg curls it in (less than 0) or out (more than 0).",
+     "at": [
+      1160,
+      279
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "dx": -14,
+     "dy": -46,
+     "deg": -13,
+     "sy": 2.4,
+     "sx": 0.88
+    },
+    "last-hand-far": {
+     "sy": 0.5,
+     "sx": 1.2,
+     "deg": 4
+    },
+    "last-head": {
+     "deg": 4
+    },
+    "last-lids": {
+     "dy": -18
+    }
+   },
+   "ideas": {
+    "idle": "It drums with its fingers on its cheeks, one hand after the other, sighs so that every lock on its back rises and sinks, from the head to the tail. A slow blink. The tail curls in and out like a cat's.",
+    "working": "The locks on its back swell one after the other, from the front to the back, in a steady rhythm. The fingers tap on the cheeks, the toes tap along, the eyes follow the work.",
+    "needs-you": "The left arm is stretched up high next to its hair the whole time, the hand waves a little. The chin rests in the other hand. The lids are open (dy -18), the face is calm.",
+    "celebrating": "eyes-glad and mouth-open are on during the whole jump, from 0.3 s to 1.5 s. It bounces on its belly like on a mattress, twice, and all locks fly up and puff out, one after the other. Both hands come off the cheeks a bit. The left arm stays below the head: last-arm-far keeps sy at 1.",
+    "sleeping": "It has folded its arms on the floor and put its chin on them. Eyes closed. The locks on its back rise and sink in a slow wave, the tail curls in.",
+    "stuck": "Its eyes stay OPEN and dazed: last-lids dy is -18 all the time, one short blink. It has rolled onto its back, the arms are flung out, a hand twitches, the locks are flat. No keys for the tail.",
+    "talking": "The head nods in its hands, one hand comes off the cheek for a small gesture, the mouth opens and shuts."
+   },
+   "fallen": {
+    "turn": 168,
+    "pose": {
+     "last-head": {
+      "deg": 10
+     },
+     "last-hair-top": {
+      "sy": 0.6,
+      "sx": 1.05
+     },
+     "last-tail": {
+      "deg": 70
+     },
+     "last-tail-tip": {
+      "deg": -20
+     },
+     "last-arm-far": {
+      "deg": -62
+     },
+     "last-arm-near": {
+      "deg": 58
+     },
+     "last-hand-far": {
+      "deg": -20
+     },
+     "last-hand-near": {
+      "deg": 24
+     },
+     "last-lids": {
+      "dy": -18
+     },
+     "last-ear-near": {
+      "deg": 14
+     }
+    }
+   }
+  }
+ }
+}

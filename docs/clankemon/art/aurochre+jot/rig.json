@@ -1,0 +1,1018 @@
+{
+ "about": "An oxpecker that is a nitpicker, feathered in ochre and rust. Its bill is a pen dipped in red ink, two quills on its head curve like the horns of an ox. Strict, picky and exact: short measured moves with a stop after each one.",
+ "forms": {
+  "baby": {
+   "about": "A chick, nearly all head, on two tiny ink blue feet. It looks cross-eyed at the tip of its own bill, which has been in red ink for the first time.",
+   "box": [
+    -20,
+    130,
+    380,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 back.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-wing-far-hold"
+     ],
+     "at": [
+      170,
+      425
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the downy belly.",
+     "at": [
+      172,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with the pen bill. deg>0 lifts the bill to the left and up, deg<0 lowers it towards the chest. Small exact pecks: a quick dy>0 with deg<0 makes a tick.",
+     "at": [
+      165,
+      380
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 20,
+      "deg": -5
+     }
+    },
+    "baby-tuft-far": {
+     "what": "The far quill, curved like the horn of an ox. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      114,
+      286
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "baby-tuft-near": {
+     "what": "The near quill, curved like the horn of an ox. deg<0 raises it, deg>0 lowers it.",
+     "at": [
+      208,
+      282
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy>0 down at the tip of its bill.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      152,
+      330
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      152,
+      298
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ]
+     }
+    },
+    "baby-wing-near": {
+     "what": "The near wing on its side, at the right. deg<0 lifts it away from the body, deg>0 presses it down.",
+     "at": [
+      192,
+      378
+     ],
+     "range": {
+      "deg": [
+       -22,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-wing-far": {
+     "what": "The tiny far wing at the left. deg>0 lifts it.",
+     "at": [
+      136,
+      380
+     ],
+     "range": {
+      "deg": [
+       -14,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far leg. dy<0 lifts the foot for a small strict stamp.",
+     "at": [
+      142,
+      425
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near leg. dy<0 lifts the foot for a small strict stamp.",
+     "at": [
+      192,
+      425
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Always 0 when stuck. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open, during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-wake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "baby-wing-far": {
+     "deg": 112,
+     "dx": -46,
+     "dy": -34,
+     "sx": 1.75,
+     "sy": 1.75
+    },
+    "baby-head": {
+     "deg": 3,
+     "dx": 10
+    }
+   },
+   "ideas": {
+    "idle": "It squints at the tip of its bill, blinks, looks up at you once and squints again.",
+    "working": "Quick little pecks with the bill, like dots, then it checks its own wing.",
+    "needs-you": "It holds its tiny far wing up high next to its head and looks at you with a calm, closed bill.",
+    "celebrating": "It crouches, hops once and flaps both tiny wings. mouth-open and eyes-glad are on from 0.4 s to 1.6 s without a break.",
+    "sleeping": "It sits over its feet, the bill sunk into its down, eyes closed. Slow, deep breath.",
+    "stuck": "It has fallen flat and stays there. Its eyes stay OPEN and dazed, eyes-closed is 0 all the time. Only the feet twitch and the pupils wander.",
+    "talking": "The bill opens and shuts, the brows go up at each point."
+   }
+  },
+  "grown": {
+   "about": "It stands upright on two ink blue legs and holds one wing out in front of it like a page. The bill, a pen dipped in red, points at the feather that it's just correcting.",
+   "box": [
+    210,
+    -60,
+    580,
+    535
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      541,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-wing-far-hold",
+      "grown-wing-near-hold"
+     ],
+     "at": [
+      544,
+      376
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 62
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the downy belly.",
+     "at": [
+      544,
+      374
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short stiff tail, dipped in ink. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      616,
+      338
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-head": {
+     "what": "The head with the pen bill. deg>0 lifts the bill to the left and up, deg<0 lowers it towards the chest. Small exact pecks: a quick dy>0 with deg<0 makes a tick.",
+     "at": [
+      496,
+      235
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": -10
+     }
+    },
+    "grown-tuft-far": {
+     "what": "The far quill, curved like the horn of an ox. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      442,
+      146
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-tuft-near": {
+     "what": "The near quill, curved like the horn of an ox. deg<0 raises it, deg>0 lowers it.",
+     "at": [
+      516,
+      136
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy>0 down at the tip of its bill.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      464,
+      172
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "grown-brow-far": {
+     "what": "The far brow. dy<0 raises it: 'really?'",
+     "at": [
+      436,
+      152
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-brow-near": {
+     "what": "The near brow. dy<0 raises it: 'really?'",
+     "at": [
+      490,
+      148
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near wing on its side, at the right. deg<0 lifts it away from the body, deg>0 presses it down.",
+     "at": [
+      566,
+      250
+     ],
+     "range": {
+      "deg": [
+       -22,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, held out to the left in front of it like a page that it proofreads. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      472,
+      250
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -46,
+      "sx": 0.8,
+      "sy": 0.62
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg. dy<0 lifts the foot for a small strict stamp.",
+     "at": [
+      508,
+      350
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg. dy<0 lifts the foot for a small strict stamp.",
+     "at": [
+      580,
+      350
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Always 0 when stuck. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open, during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-wake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "grown-wing-far": {
+     "deg": 74,
+     "dx": -52,
+     "dy": -10,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "grown-head": {
+     "deg": 5,
+     "dx": 12
+    },
+    "grown-pupils": {
+     "dx": 3,
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It reads along its wing: the head moves a little from feather to feather, stops, one brow goes up, a tiny tick with the bill.",
+    "working": "It corrects: read, stop, tick, next feather, always the same strict beat. The wing moves up a little under each tick.",
+    "needs-you": "It holds the page wing straight up next to its head and looks at you calmly, one brow raised, the bill closed.",
+    "celebrating": "It crouches until 0.4 s, then jumps and throws both wings up. mouth-open and eyes-glad are on from 0.4 s to 1.6 s without a break.",
+    "sleeping": "It sits down over its feet, the page wing folded against it, the bill on its chest, eyes closed. Slow breath.",
+    "stuck": "It has fallen flat and stays there. Its eyes stay OPEN and dazed, eyes-closed is 0 all the time. Only the feet twitch and the pupils wander.",
+    "talking": "The bill opens and shuts, the head nods at every point, a brow goes up."
+   }
+  },
+  "last": {
+   "about": "A terror bird with the shoulders of an ox: a mountain of long feathers, a low head with quills like horns, a bill like a pickaxe dipped in red, two thick ink blue legs. Very heavy and slow. Every feather is corrected.",
+   "box": [
+    535,
+    -110,
+    735,
+    585
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      965,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 back.",
+     "ids": [
+      "last-tail-hold",
+      "last-wing-far-hold",
+      "last-body-hold",
+      "last-wing-near-hold",
+      "last-mane-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      965,
+      370
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 64
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the downy belly.",
+     "at": [
+      965,
+      368
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-mane": {
+     "what": "The mane of long feathers on its huge shoulders. sy>1 or deg bristles it, slowly.",
+     "at": [
+      980,
+      230
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "last-tail": {
+     "what": "The short stiff tail, dipped in ink. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1090,
+      262
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-head": {
+     "what": "The head with the pen bill. deg>0 lifts the bill to the left and up, deg<0 lowers it towards the chest. Small exact pecks: a quick dy>0 with deg<0 makes a tick.",
+     "at": [
+      860,
+      235
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": 19
+     }
+    },
+    "last-tuft-far": {
+     "what": "The far quill, curved like the horn of an ox. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      776,
+      178
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "last-tuft-near": {
+     "what": "The near quill, curved like the horn of an ox. deg<0 raises it, deg>0 lowers it.",
+     "at": [
+      852,
+      172
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy>0 down at the tip of its bill.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      795,
+      212
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-brow-far": {
+     "what": "The far brow. dy<0 raises it: 'really?'",
+     "at": [
+      762,
+      190
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-brow-near": {
+     "what": "The near brow. dy<0 raises it: 'really?'",
+     "at": [
+      826,
+      186
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-wing-near": {
+     "what": "The near wing on its side, at the right. deg<0 lifts it away from the body, deg>0 presses it down.",
+     "at": [
+      1000,
+      230
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, hangs in front of the chest at the left. deg>0 opens it to the left.",
+     "at": [
+      858,
+      200
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "sy": 0.86
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg. dy<0 lifts the foot for a small strict stamp.",
+     "at": [
+      898,
+      330
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg. dy<0 lifts the foot for a small strict stamp.",
+     "at": [
+      1030,
+      330
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Always 0 when stuck. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open, during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-wake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "last-wing-far": {
+     "deg": 134,
+     "dx": -74,
+     "dy": -34,
+     "sx": 1.15,
+     "sy": 1.3
+    },
+    "last-tuft-far": {
+     "deg": 16
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 10
+    },
+    "last-pupils": {
+     "dx": 2,
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a mountain and breathes, the mane rises and sinks. Once, a brow goes up and the pupils check you from top to bottom.",
+    "working": "Heavy slow strokes with the bill: the head goes back, stops, and comes down exactly once, and the mane shakes after it.",
+    "needs-you": "It holds the far wing high up next to its head and waits calmly, the bill closed.",
+    "celebrating": "It crouches until 0.4 s, makes one heavy jump, the far wing flies up and the mane bristles. mouth-open and eyes-glad are on from 0.4 s to 1.6 s without a break.",
+    "sleeping": "It has sat down over its feet like a hen, the bill rests on the ground, the quills laid back, eyes closed. Very slow, deep breath.",
+    "stuck": "It has fallen flat and stays there. Its eyes stay OPEN and dazed, eyes-closed is 0 all the time. Only the feet twitch and the pupils wander.",
+    "talking": "The bill opens and shuts, the brow goes up at each point, slow nods."
+   },
+   "fallen": {
+    "turn": 178,
+    "pose": {
+     "last-body": {
+      "sy": 0.76
+     },
+     "last-mane": {
+      "sy": 0.8,
+      "dy": 32
+     },
+     "last-wing-near": {
+      "dy": 18
+     },
+     "last-tail": {
+      "dy": 20,
+      "deg": 12
+     },
+     "last-head": {
+      "deg": 36,
+      "dy": 26
+     },
+     "last-tuft-near": {
+      "deg": 62
+     },
+     "last-tuft-far": {
+      "deg": -50
+     },
+     "last-wing-far": {
+      "deg": -20
+     },
+     "last-leg-far": {
+      "deg": 14
+     },
+     "last-leg-near": {
+      "deg": -14
+     },
+     "last-pupils": {
+      "dy": -3
+     }
+    }
+   }
+  }
+ }
+}

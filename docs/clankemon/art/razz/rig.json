@@ -1,0 +1,1189 @@
+{
+ "about": "A triceratops made of smoke that holds its shape. It has no legs and no weight: from the waist down, it's a curling tail of smoke, and it floats, drifts and bobs. Its horns are laser beams, and its frill pops open with the whoomp of an umbrella.",
+ "forms": {
+  "baby": {
+   "about": "The baby floats a bit above the ground, on a short smoky tail. It has a huge head with fluffy eyes, stubby arms and tiny laser horns. It looks to the left and at the viewer.",
+   "box": [
+    10,
+    105,
+    320,
+    355
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature. It floats, so it may drift. dy<0 rises, dy>0 sinks, dx<0 drifts forward (left). deg leans the whole creature, deg<0 forward.",
+     "at": [
+      170,
+      380
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -34,
+       16
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "baby-lift": {
+     "what": "Body, arms and head together, above the tail. dy>0 sinks into the tail, deg<0 leans forward (left).",
+     "at": [
+      172,
+      375
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-arms-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "baby-body": {
+     "what": "The belly. Breathing.",
+     "at": [
+      170,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with the frill. deg<0 lowers the beak, deg>0 lifts it.",
+     "at": [
+      168,
+      340
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 6
+     }
+    },
+    "baby-frill": {
+     "what": "The small smoke frill behind the head. It pops open like an umbrella: sx and sy together, quickly from 0.88 to 1.1.",
+     "at": [
+      165,
+      285
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.1
+      ],
+      "sy": [
+       0.88,
+       1.1
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sx": 0.92,
+      "sy": 0.92
+     }
+    },
+    "baby-horns": {
+     "what": "The light of the two brow horns. sx and sy together, small and fast for a flicker.",
+     "at": [
+      138,
+      216
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.1
+      ],
+      "sy": [
+       0.88,
+       1.1
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 up.",
+     "at": [
+      140,
+      280
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm in the picture. deg>0 lifts it.",
+     "at": [
+      136,
+      352
+     ],
+     "range": {
+      "deg": [
+       -25,
+       35
+      ]
+     },
+     "sleep": {
+      "deg": -15
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm in the picture. deg<0 lifts it outward.",
+     "at": [
+      193,
+      350
+     ],
+     "range": {
+      "deg": [
+       -60,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "baby-tail": {
+     "what": "The whole smoky tail. deg<0 swings the tip up.",
+     "at": [
+      182,
+      376
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     }
+    },
+    "baby-tip": {
+     "what": "The yellow end of the tail. deg<0 curls it up.",
+     "at": [
+      212,
+      396
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "bed": {
+     "what": "Only for sleeping: the tail turns into a small cloud on the ground, and it lies on it.",
+     "show": [
+      "baby-bed"
+     ],
+     "hide": [
+      "baby-tail-in"
+     ]
+    },
+    "lasers-off": {
+     "what": "The tiny laser horns go out.",
+     "show": [],
+     "hide": [
+      "baby-beams"
+     ]
+    }
+   },
+   "asleep": [
+    "eyes-closed",
+    "bed",
+    "lasers-off"
+   ],
+   "ideas": {
+    "idle": "baby-all bobs slowly up and down, baby-tip waves, and baby-pupils follow something small.",
+    "needs-you": "baby-pupils look at the viewer, baby-head tilts up, baby-arm-near waves, and baby-frill pops open once.",
+    "celebrating": "baby-all bounces high with mouth-open, baby-frill pops open and shut, and both arms go up.",
+    "sleeping": "It lies on its own little cloud, and only baby-body and baby-head move with its breath."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 80,
+     "dx": -30,
+     "dy": -5,
+     "sx": 1.35,
+     "sy": 1.3
+    }
+   }
+  },
+  "grown": {
+   "about": "It floats upright and proud, one hand on its hip. The other one holds up a spark that it whistled for. Smoke from the waist down, with a tail that curls to the left. Three laser horns, and a wide smoke frill with sparks inside.",
+   "box": [
+    290,
+    -50,
+    440,
+    510
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature. It floats, so it may drift. dy<0 rises, dy>0 sinks, dx<0 drifts forward (left). deg leans the whole creature, deg<0 forward.",
+     "at": [
+      545,
+      370
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -34,
+       16
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "grown-lift": {
+     "what": "Body, head and arms together, above the tail. dy>0 sinks into the tail, deg<0 leans forward (left).",
+     "at": [
+      548,
+      340
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold"
+     ],
+     "sleep": {
+      "dy": 84
+     }
+    },
+    "grown-body": {
+     "what": "The chest. Breathing.",
+     "at": [
+      545,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with horns and frill. deg<0 lowers the beak, deg>0 lifts it.",
+     "at": [
+      535,
+      225
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 22
+     }
+    },
+    "grown-frill": {
+     "what": "The smoke frill behind the head. It pops open like an umbrella: sx and sy together, quickly from 0.86 to 1.12.",
+     "at": [
+      520,
+      170
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.12
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sx": 0.92,
+      "sy": 0.92
+     }
+    },
+    "grown-stars": {
+     "what": "The sparks inside the frill. They wander around in it, with deg.",
+     "at": [
+      556,
+      145
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "grown-horn-far": {
+     "what": "The left brow horn, a laser beam. sx and sy together make it shorter or longer, fast and small for a flicker.",
+     "at": [
+      456,
+      96
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.15
+      ],
+      "sy": [
+       0.86,
+       1.15
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-horn-near": {
+     "what": "The right brow horn, a laser beam. Like grown-horn-far.",
+     "at": [
+      524,
+      86
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.12
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-horn-nose": {
+     "what": "The small laser horn on the nose. Like grown-horn-far.",
+     "at": [
+      415,
+      190
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.3
+      ],
+      "sy": [
+       0.86,
+       1.3
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 up.",
+     "at": [
+      488,
+      165
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 looks surprised, dy>0 determined.",
+     "at": [
+      488,
+      130
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-arm-far": {
+     "what": "The arm that holds up the spark. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      494,
+      274
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-fore-far": {
+     "what": "The forearm of that arm, with the hand. deg>0 lifts it.",
+     "at": [
+      448,
+      310
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-orb": {
+     "what": "The spark over the hand. It follows the arm, and may also hover, turn and grow.",
+     "at": [
+      364,
+      254
+     ],
+     "range": {
+      "dx": [
+       -12,
+       10
+      ],
+      "dy": [
+       -22,
+       8
+      ],
+      "deg": [
+       -45,
+       45
+      ],
+      "sx": [
+       0.7,
+       1.25
+      ],
+      "sy": [
+       0.7,
+       1.25
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The arm with the hand on the hip. deg<0 lifts the elbow outward.",
+     "at": [
+      586,
+      268
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-fore-near": {
+     "what": "The forearm of that arm, with the hand. deg<0 swings the hand down and outward, away from the hip.",
+     "at": [
+      642,
+      308
+     ],
+     "range": {
+      "deg": [
+       -50,
+       6
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail of smoke. deg>0 swings it to the left.",
+     "at": [
+      550,
+      335
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ]
+     }
+    },
+    "grown-tail2": {
+     "what": "The tail from the first bend. deg>0 lifts the end on the left.",
+     "at": [
+      560,
+      352
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ]
+     }
+    },
+    "grown-tail3": {
+     "what": "The yellow end of the tail. deg>0 curls it up.",
+     "at": [
+      524,
+      402
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "whistle": {
+     "what": "It whistles, with two yellow sound waves. Never together with mouth-open.",
+     "show": [
+      "grown-whistle"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "lasers-off": {
+     "what": "The three laser horns go out, and only their sockets glow.",
+     "show": [],
+     "hide": [
+      "grown-beam-far",
+      "grown-beam-near",
+      "grown-beam-nose"
+     ]
+    },
+    "bed": {
+     "what": "Only for sleeping: the tail turns into a cloud on the ground, and it lies on it.",
+     "show": [
+      "grown-bed"
+     ],
+     "hide": [
+      "grown-tail-in"
+     ]
+    },
+    "orb-off": {
+     "what": "The spark over the hand is gone.",
+     "show": [],
+     "hide": [
+      "grown-orb-in"
+     ]
+    }
+   },
+   "asleep": [
+    "eyes-closed",
+    "lasers-off",
+    "bed",
+    "orb-off"
+   ],
+   "ideas": {
+    "idle": "grown-all bobs, grown-tail, grown-tail2 and grown-tail3 wave one after the other, and grown-orb hovers and turns.",
+    "working": "It whistles with the switch whistle, grown-orb comes flying from dx -12 with a bounce, grown-fore-far catches it, and grown-stars wander.",
+    "needs-you": "grown-pupils look at the viewer, grown-brows go up, grown-frill pops open like an umbrella, and grown-fore-far waves the spark.",
+    "startled": "grown-all jumps up, grown-frill snaps to 1.12, grown-brows go up, and the horns flicker.",
+    "celebrating": "grown-all rises with mouth-open, the three horns pulse to their longest, grown-orb spins, and grown-arm-far goes up.",
+    "sleeping": "It lies in its own cloud with its lasers off, and only the chest and the head move with its breath."
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -50
+    },
+    "grown-fore-near": {
+     "deg": -150
+    }
+   }
+  },
+  "last": {
+   "about": "A huge smoke dragon of a triceratops, floating forward to the left with open claws. Three long laser lances, a frill that streams back in four plumes, and a thick tail that curls up on the right. A spark hovers in front of its claws.",
+   "box": [
+    640,
+    -60,
+    610,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. It floats, so it may drift. dy<0 rises, dy>0 sinks, dx<0 drifts forward (left). deg leans the whole creature, deg<0 forward.",
+     "at": [
+      960,
+      340
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -34,
+       16
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     }
+    },
+    "last-lift": {
+     "what": "Head and arms together, above the body. dy>0 crouches, deg<0 lunges forward (left).",
+     "at": [
+      950,
+      290
+     ],
+     "range": {
+      "dy": [
+       -5,
+       6
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-head-hold",
+      "last-arm-far-hold",
+      "last-arm-near-hold"
+     ],
+     "sleep": {
+      "dy": 66
+     }
+    },
+    "last-body": {
+     "what": "Body and tail. Breathing. Asleep, the head shows the breath: last-head with dy.",
+     "at": [
+      960,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with horns, frill and plumes. deg<0 lowers the beak, deg>0 lifts it.",
+     "at": [
+      915,
+      240
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 18
+     }
+    },
+    "last-frill": {
+     "what": "The round smoke frill behind the head. It pops open like an umbrella: sx and sy together, quickly from 0.88 to 1.12.",
+     "at": [
+      880,
+      190
+     ],
+     "range": {
+      "sx": [
+       0.88,
+       1.12
+      ],
+      "sy": [
+       0.88,
+       1.12
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "sx": 0.94,
+      "sy": 0.94
+     }
+    },
+    "last-plume1": {
+     "what": "The lowest smoke plume. deg>0 lowers it, deg<0 raises it. Best a bit later than the one before.",
+     "at": [
+      915,
+      215
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-plume2": {
+     "what": "The second plume from below. deg>0 lowers it, deg<0 raises it. Best a bit later than the one before.",
+     "at": [
+      918,
+      185
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 13
+     }
+    },
+    "last-plume3": {
+     "what": "The third plume from below. deg>0 lowers it, deg<0 raises it. Best a bit later than the one before.",
+     "at": [
+      905,
+      160
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 17
+     }
+    },
+    "last-plume4": {
+     "what": "The top plume. deg>0 lowers it, deg<0 raises it. Best a bit later than the one before.",
+     "at": [
+      885,
+      140
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 21
+     }
+    },
+    "last-horn-far": {
+     "what": "The left laser lance on the brow. sx and sy together make it shorter or longer, fast and small for a flicker.",
+     "at": [
+      812,
+      104
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.12
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-horn-near": {
+     "what": "The right laser lance on the brow. Like last-horn-far.",
+     "at": [
+      868,
+      88
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.12
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-horn-nose": {
+     "what": "The laser lance on the nose. Like last-horn-far.",
+     "at": [
+      763,
+      206
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.2
+      ],
+      "sy": [
+       0.86,
+       1.2
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The front arm with open claws. deg>0 lifts it.",
+     "at": [
+      882,
+      294
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-fore-far": {
+     "what": "Its forearm with the claws. deg>0 lifts them.",
+     "at": [
+      826,
+      334
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The arm close to the viewer. deg>0 pulls the claws up and forward.",
+     "at": [
+      960,
+      294
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ]
+     }
+    },
+    "last-fore-near": {
+     "what": "Its forearm with the claws. deg>0 lifts them.",
+     "at": [
+      934,
+      369
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ]
+     }
+    },
+    "last-orb": {
+     "what": "The spark in front of the claws. It hovers, turns and grows.",
+     "at": [
+      768,
+      392
+     ],
+     "range": {
+      "dx": [
+       -25,
+       15
+      ],
+      "dy": [
+       -14,
+       12
+      ],
+      "deg": [
+       -60,
+       60
+      ],
+      "sx": [
+       0.6,
+       1.5
+      ],
+      "sy": [
+       0.6,
+       1.5
+      ]
+     }
+    },
+    "last-tail2": {
+     "what": "The tail from the hip. deg<0 lifts the end on the right.",
+     "at": [
+      942,
+      292
+     ],
+     "range": {
+      "deg": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-tail3": {
+     "what": "The second half of the tail. deg<0 lifts and curls it.",
+     "at": [
+      1062,
+      368
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ]
+     }
+    },
+    "last-tail4": {
+     "what": "The yellow end of the tail. deg<0 curls it to the left.",
+     "at": [
+      1156,
+      302
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a huge roar with light in its throat",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-snarl"
+     ]
+    },
+    "mouth-calm": {
+     "what": "a closed, calm mouth. Never together with mouth-open.",
+     "show": [
+      "last-mouth-calm"
+     ],
+     "hide": [
+      "last-mouth-snarl",
+      "last-jaw"
+     ]
+    },
+    "brows-calm": {
+     "what": "The angry brows are gone.",
+     "show": [],
+     "hide": [
+      "last-brows"
+     ]
+    },
+    "lasers-off": {
+     "what": "The three laser lances go out, and only their sockets glow.",
+     "show": [],
+     "hide": [
+      "last-beam-far",
+      "last-beam-near",
+      "last-beam-nose"
+     ]
+    },
+    "bed": {
+     "what": "Only for sleeping: body and tail turn into a bank of clouds on the ground, and it lies on it.",
+     "show": [
+      "last-bed"
+     ],
+     "hide": [
+      "last-tail-in",
+      "last-arm-far-in",
+      "last-arm-near-in"
+     ]
+    },
+    "orb-off": {
+     "what": "The spark is gone.",
+     "show": [],
+     "hide": [
+      "last-orb-in"
+     ]
+    }
+   },
+   "asleep": [
+    "eyes-closed",
+    "mouth-calm",
+    "brows-calm",
+    "lasers-off",
+    "bed",
+    "orb-off"
+   ],
+   "ideas": {
+    "idle": "last-all bobs heavily, the four plumes wave one after the other like smoke in the wind, and last-tail3 and last-tail4 follow.",
+    "working": "last-orb turns and grows between the claws of last-fore-far and last-fore-near, while the three lances flicker.",
+    "needs-you": "last-head lifts, last-frill pops open like an umbrella, and last-fore-far beckons with its claws.",
+    "startled": "last-all jumps up, all plumes spread, last-frill snaps to 1.12, and the lances flicker short.",
+    "celebrating": "A roar with mouth-open, the lances shoot to their longest, last-orb spins and grows, and last-all rises.",
+    "sleeping": "Its head lies on a bank of clouds with the lasers off, the plumes hang down, and they and the head move with its breath."
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 75,
+     "dx": -45,
+     "dy": -10
+    }
+   }
+  }
+ }
+}

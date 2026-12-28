@@ -1,0 +1,886 @@
+{
+ "about": "A manatee that is a river stone: very round, very heavy, very slow. It has no legs, only two flippers and a wide paddle of a tail. It's peaceful, and nothing has ever upset it. All its movements are slow, soft and small, with long pauses, like something that drifts under water.",
+ "forms": {
+  "baby": {
+   "about": "A chipped lump of rock with a smooth snout. It lies flat on the floor on its belly, head up, looks a bit to the left. Two stubby flippers on the floor, a small paddle at the right.",
+   "box": [
+    -60,
+    130,
+    460,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches. deg rocks it a little, like a stone that isn't round yet.",
+     "at": [
+      175,
+      446
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body and head together. dy>0 sinks, deg tips it like a stone.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      180,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       4
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "baby-body": {
+     "what": "The body behind the head. It breathes with sx and sy.",
+     "at": [
+      205,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the nose, deg<0 lowers it, dy>0 sinks down.",
+     "at": [
+      170,
+      400
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -6,
+       9
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 31,
+      "deg": -7,
+      "dx": -4
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      130,
+      316
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Two soft brows. dy<0 lifts them.",
+     "at": [
+      128,
+      276
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "baby-snout": {
+     "what": "The heavy, soft snout. dy>0 lets it droop, sy squashes it a bit: chewing, a slow snuffle.",
+     "at": [
+      122,
+      365
+     ],
+     "range": {
+      "dy": [
+       -2,
+       2.5
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "baby-whiskers": {
+     "what": "Short whiskers on the snout. They tremble with deg.",
+     "at": [
+      122,
+      372
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-flipper-near": {
+     "what": "The stubby flipper at the right. deg<0 lifts its tip off the floor, a pat.",
+     "at": [
+      190,
+      420
+     ],
+     "range": {
+      "deg": [
+       -24,
+       3
+      ]
+     },
+     "sleep": {
+      "dx": 10
+     }
+    },
+    "baby-flipper-far": {
+     "what": "The stubby flipper at the left. deg>0 lifts its tip off the floor, a pat.",
+     "at": [
+      88,
+      424
+     ],
+     "range": {
+      "deg": [
+       -3,
+       24
+      ]
+     },
+     "sleep": {
+      "dx": -8
+     }
+    },
+    "baby-tail": {
+     "what": "The small paddle. deg<0 lifts it, deg>0 lowers it: it claps on the floor.",
+     "at": [
+      266,
+      414
+     ],
+     "range": {
+      "deg": [
+       -20,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, relaxed",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-keep",
+      "baby-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-flipper-near": {
+     "deg": -76,
+     "dx": 72,
+     "dy": -84,
+     "sx": 1.55,
+     "sy": 1.3
+    }
+   },
+   "ideas": {
+    "idle": "Nothing has ever upset it. It breathes very slowly, blinks slowly, the snout chews once, and the pupils drift to the side and come back. Everything is slow and soft, with long pauses.",
+    "working": "It rocks from side to side, slowly and steadily, like a stone that the water turns over, and pats the floor with a flipper.",
+    "needs-you": "One flipper is held up high next to its head and waves a little. Calm face, mouth shut, pupils look at the human.",
+    "celebrating": "Slow start: it squashes down, then one big, soft hop, flippers out, eyes-glad and mouth-open from the jump until it has landed. It lands heavily, wobbles like a stone that settles, and the paddle claps once.",
+    "sleeping": "Flat and heavy on the floor, eyes closed. The body swells and sinks slowly and clearly, the head follows a little later, the snout trembles once."
+   },
+   "fallen": {
+    "turn": 168,
+    "pose": {
+     "baby-head": {
+      "deg": 6
+     },
+     "baby-flipper-near": {
+      "deg": -62,
+      "dx": 30,
+      "dy": -6,
+      "sx": 1.2,
+      "sy": 1.2
+     },
+     "baby-flipper-far": {
+      "deg": 40,
+      "dx": -14,
+      "dy": -6,
+      "sx": 1.2,
+      "sy": 1.2
+     },
+     "baby-tail": {
+      "deg": -20
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It floats upright, a bit above the floor, flippers folded on its belly, looks to the left at the viewer. Its paddle tail sweeps out to the right and turns up. Its flank is still rough stone.",
+   "box": [
+    270,
+    -24,
+    470,
+    504
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature. It floats: dy goes slowly up and down, deg tilts it, both like something that drifts in slow water.",
+     "at": [
+      500,
+      380
+     ],
+     "range": {
+      "dy": [
+       -42,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "grown-upper": {
+     "what": "Everything but the tail. deg<0 leans forward (left), deg>0 leans back.",
+     "at": [
+      520,
+      350
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-body": {
+     "what": "The round body. It breathes with sx and sy.",
+     "at": [
+      500,
+      378
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.035
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.74,
+      "sx": 1.08
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the nose, deg<0 lowers it: a slow nod. dy>0 sinks.",
+     "at": [
+      466,
+      178
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 88,
+      "deg": -4,
+      "dx": -4
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      448,
+      118
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Two soft brows. dy<0 lifts them.",
+     "at": [
+      448,
+      98
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "grown-snout": {
+     "what": "The heavy, soft snout. dy>0 lets it droop, sy squashes it a bit: chewing, a slow snuffle.",
+     "at": [
+      440,
+      154
+     ],
+     "range": {
+      "dy": [
+       -2,
+       2.5
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-whiskers": {
+     "what": "Short whiskers on the snout. They tremble with deg.",
+     "at": [
+      440,
+      156
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-flipper-near": {
+     "what": "The right flipper, folded on its belly, from the shoulder. deg<0 pushes it down over the belly, deg>0 lifts it. Small slow turns with dx and dy: it rubs its own belly smooth.",
+     "at": [
+      533,
+      236
+     ],
+     "range": {
+      "deg": [
+       -12,
+       26
+      ],
+      "dx": [
+       -7,
+       5
+      ],
+      "dy": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 48,
+      "deg": -6,
+      "dx": 6
+     }
+    },
+    "grown-flipper-far": {
+     "what": "The left flipper, folded on its belly, from the shoulder. deg>0 opens it out to the left.",
+     "at": [
+      383,
+      236
+     ],
+     "range": {
+      "deg": [
+       -6,
+       40
+      ]
+     },
+     "sleep": {
+      "dy": 46,
+      "deg": 12,
+      "dx": -6
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, from its root under the body, with the wide paddle. deg<0 lifts it, deg>0 lowers it: a slow stroke.",
+     "at": [
+      498,
+      354
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, relaxed",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-keep",
+      "grown-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-flipper-near": {
+     "deg": 150,
+     "dx": 22,
+     "dy": -14,
+     "sx": 1.1,
+     "sy": 1.1
+    }
+   },
+   "ideas": {
+    "idle": "Nothing has ever upset it. It breathes very slowly, blinks slowly, the snout chews once, and the pupils drift to the side and come back. Everything is slow and soft, with long pauses. It floats up and down the whole time, and the paddle makes one slow stroke.",
+    "working": "It polishes itself: the near flipper rubs over its belly in slow, round, even passes (dx, dy and a bit of deg), again and again, while it floats. After some passes it looks down at the spot, and goes on.",
+    "needs-you": "One flipper is held up high next to its head and waves a little. Calm face, mouth shut, pupils look at the human. It keeps floating.",
+    "celebrating": "Slow start: it squashes down, then one big, soft hop, flippers out, eyes-glad and mouth-open from the jump until it has landed. Then it drifts down again, and the paddle claps once.",
+    "sleeping": "Flat and heavy on the floor, eyes closed. The body swells and sinks slowly and clearly, the head follows a little later, the snout trembles once."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "grown-head": {
+      "deg": 10
+     },
+     "grown-flipper-near": {
+      "deg": 14
+     },
+     "grown-flipper-far": {
+      "deg": 66
+     },
+     "grown-tail": {
+      "deg": 70
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, polished boulder of a sea cow. It lies on the floor, its low head in front at the left, two thick flippers on the floor, its wide paddle turned up at the right. Every movement is slow and has all its weight.",
+   "box": [
+    540,
+    -40,
+    750,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops, heavily. sy squashes and stretches. deg rocks the boulder a tiny bit.",
+     "at": [
+      930,
+      450
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.04
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body and head together. deg<0 leans forward (left), dy>0 sinks.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      950,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       4
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The huge body. It breathes with sx and sy.",
+     "at": [
+      930,
+      450
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.02
+     }
+    },
+    "last-head": {
+     "what": "The heavy head. deg>0 lifts the nose, deg<0 lowers it, dy>0 sinks down.",
+     "at": [
+      842,
+      326
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "dy": [
+       -6,
+       9
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 46,
+      "deg": -3
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      775,
+      246
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Two soft brows. dy<0 lifts them.",
+     "at": [
+      775,
+      223
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "last-snout": {
+     "what": "The heavy, soft snout. dy>0 lets it droop, sy squashes it a bit: chewing, a slow snuffle.",
+     "at": [
+      773,
+      307
+     ],
+     "range": {
+      "dy": [
+       -2,
+       2.5
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-whiskers": {
+     "what": "Short whiskers on the snout. They tremble with deg.",
+     "at": [
+      773,
+      318
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-flipper-near": {
+     "what": "The thick right flipper, from the shoulder. deg<0 pushes its tip down, deg>0 lifts the tip off the floor: a slow, heavy pat.",
+     "at": [
+      946,
+      364
+     ],
+     "range": {
+      "deg": [
+       -1,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-flipper-far": {
+     "what": "The thick left flipper, from the shoulder. deg>0 lifts its tip off the floor, a slow, heavy pat.",
+     "at": [
+      728,
+      364
+     ],
+     "range": {
+      "deg": [
+       -1,
+       18
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dx": -14
+     }
+    },
+    "last-tail": {
+     "what": "The wide paddle of a tail. deg<0 lifts it, deg>0 lowers it: it claps, slowly.",
+     "at": [
+      1088,
+      426
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, relaxed",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-keep",
+      "last-eyes-closed-keep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-flipper-far": {
+     "deg": 102,
+     "dx": -60,
+     "dy": -96,
+     "sx": 1.2,
+     "sy": 1.15
+    }
+   },
+   "ideas": {
+    "idle": "Nothing has ever upset it. It breathes very slowly, blinks slowly, the snout chews once, and the pupils drift to the side and come back. Everything is slow and soft, with long pauses.",
+    "working": "It rocks forward and back very slowly, like a boulder in a current, in a steady rhythm, and its near flipper strokes over the floor, back and forth, as if it was smoothing it.",
+    "needs-you": "One flipper is held up high next to its head and waves a little. Calm face, mouth shut, pupils look at the human.",
+    "celebrating": "Slow start: it squashes down, then one big, soft hop, flippers out, eyes-glad and mouth-open from the jump until it has landed. It lands heavily, wobbles like a stone that settles, and the paddle claps once.",
+    "sleeping": "Flat and heavy on the floor, eyes closed. The body swells and sinks slowly and clearly, the head follows a little later, the snout trembles once."
+   },
+   "fallen": {
+    "turn": 168,
+    "pose": {
+     "last-head": {
+      "deg": 8
+     },
+     "last-flipper-near": {
+      "deg": -30,
+      "dy": -6
+     },
+     "last-flipper-far": {
+      "deg": 36,
+      "dx": -20
+     },
+     "last-tail": {
+      "deg": -16
+     }
+    }
+   }
+  }
+ }
+}

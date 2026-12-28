@@ -1,0 +1,1323 @@
+{
+ "about": "A kraken made of layered sandstone that walks on two big hands. Three necks grow out of its body, each with a small kraken's head: one is proud, one laughs, one is sad. Heavy at the bottom and springy at the top: the hands stay planted, and the necks sway. Laughing gas seeps out of the cracks between its layers: pink, see-through and slow.",
+ "forms": {
+  "baby": {
+   "about": "It stands on two big flat hands with a round body between them, and looks a bit to the left. Two tiny heads on thin necks stick out at its sides: the left one is happy, the right one is sad.",
+   "box": [
+    -10,
+    120,
+    360,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the hands. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      443
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything except the two hands. dy>0 crouches, deg<0 leans left.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-left-hold",
+      "baby-right-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      170,
+      410
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "baby-body": {
+     "what": "The body breathes.",
+     "at": [
+      170,
+      418
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with its fins. deg<0 tips it to the left, dy>0 lets it sink.",
+     "at": [
+      170,
+      362
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -7
+     }
+    },
+    "baby-face-fin-a": {
+     "what": "The left fin on the head, flaps like an ear.",
+     "at": [
+      182,
+      246
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-face-fin-b": {
+     "what": "The right fin on the head, flaps like an ear.",
+     "at": [
+      222,
+      266
+     ],
+     "range": {
+      "deg": [
+       -10,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-face-pupils": {
+     "what": "Where the big eyes look.",
+     "at": [
+      160,
+      314
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-left": {
+     "what": "The tiny happy head on its neck. deg<0 lets it hang to the left, deg>0 lifts it.",
+     "at": [
+      140,
+      384
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -54
+     }
+    },
+    "baby-left-top": {
+     "what": "The tiny happy head itself nods.",
+     "at": [
+      72,
+      336
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "baby-right-top": {
+     "what": "The tiny sad head itself nods.",
+     "at": [
+      280,
+      336
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "baby-right": {
+     "what": "The tiny sad head on its neck. deg>0 lets it hang to the right, deg<0 lifts it.",
+     "at": [
+      200,
+      384
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "baby-tail": {
+     "what": "The small tentacles behind it wiggle.",
+     "at": [
+      170,
+      395
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "all three heads close their eyes",
+     "show": [
+      "baby-face-eyes-closed",
+      "baby-left-eyes-closed",
+      "baby-right-eyes-closed"
+     ],
+     "hide": [
+      "baby-face-eyes-open",
+      "baby-left-eyes-open",
+      "baby-right-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the big head laughs",
+     "show": [
+      "baby-face-mouth-open"
+     ],
+     "hide": [
+      "baby-face-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, left and right sway out of time, and now and then a face-fin flaps.",
+    "needs-you": "hip leans to one side, face-pupils look up, and left and right both stretch up to the human.",
+    "celebrating": "all hops from hand to hand while head giggles with mouth-open, and left and right swing around.",
+    "sleeping": "hip and head sink onto the hands, left and right hang down at the sides, and only body breathes."
+   },
+   "raise": {
+    "baby-left": {
+     "dx": -6,
+     "sy": 1.5
+    },
+    "baby-left-top": {
+     "sy": 0.7
+    },
+    "baby-right": {
+     "dx": 6,
+     "sy": 1.5
+    },
+    "baby-right-top": {
+     "sy": 0.7
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on two wide hands with bent elbows, like a gorilla without legs. Three necks grow out of the top: the big head in the middle looks at the human, the left one laughs all the time, the right one is sad. Three tentacles hang in the air behind it. See-through pink gas seeps out of a crack in the left head and rises.",
+   "box": [
+    250,
+    -20,
+    500,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hands. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      508,
+      443
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything except the arms. dy>0 does a push-up downwards, deg<0 leans left. The elbows bend by themselves.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-right-neck-hold",
+      "grown-left-neck-hold",
+      "grown-main-neck-hold",
+      "grown-body-hold",
+      "grown-right-head-hold",
+      "grown-left-head-hold",
+      "grown-main-head-hold"
+     ],
+     "at": [
+      508,
+      385
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 43
+     }
+    },
+    "grown-body": {
+     "what": "The body breathes.",
+     "at": [
+      508,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-arm-left-up": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.95
+      }
+     },
+     "at": [
+      406,
+      361
+     ]
+    },
+    "grown-arm-right-up": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -0.95
+      }
+     },
+     "at": [
+      612,
+      361
+     ]
+    },
+    "grown-arm-left": {
+     "what": "The left forearm with its hand, turns at the elbow. deg>0 lifts the hand out to the left, to wave or to shovel sand. At 0 the hand is on the ground.",
+     "at": [
+      406,
+      361
+     ],
+     "range": {
+      "deg": [
+       0,
+       55
+      ]
+     }
+    },
+    "grown-arm-right": {
+     "what": "The right forearm with its hand, turns at the elbow. deg<0 lifts the hand out to the right. At 0 the hand is on the ground.",
+     "at": [
+      612,
+      361
+     ],
+     "range": {
+      "deg": [
+       -50,
+       0
+      ]
+     }
+    },
+    "grown-main-neck": {
+     "what": "The middle neck with its head. deg<0 leans left. sy<1 pulls the head down toward the body, sy>1 stretches it up.",
+     "at": [
+      508,
+      345
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "sy": [
+       0.72,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.42,
+      "deg": -5
+     }
+    },
+    "grown-main-head-ride": {
+     "follows": {
+      "joint": "grown-main-neck",
+      "deg": 1,
+      "dy": {
+       "sy": -165
+      }
+     },
+     "at": [
+      508,
+      345
+     ]
+    },
+    "grown-main-head": {
+     "what": "The big head with fins and beard. deg<0 tips it to the left, deg>0 to the right.",
+     "at": [
+      503,
+      222
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 12
+     }
+    },
+    "grown-left-neck": {
+     "what": "The neck with the laughing head. deg<0 lets it hang to the left, deg>0 lifts it.",
+     "at": [
+      470,
+      340
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -51
+     }
+    },
+    "grown-left-head-ride": {
+     "follows": {
+      "joint": "grown-left-neck",
+      "deg": 1
+     },
+     "at": [
+      470,
+      340
+     ]
+    },
+    "grown-left-head": {
+     "what": "The laughing head. deg shakes it.",
+     "at": [
+      384,
+      282
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "grown-right-neck": {
+     "what": "The neck with the sad head. deg>0 lets it hang to the right, deg<0 lifts it.",
+     "at": [
+      545,
+      340
+     ],
+     "range": {
+      "deg": [
+       -5,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "grown-right-head-ride": {
+     "follows": {
+      "joint": "grown-right-neck",
+      "deg": 1
+     },
+     "at": [
+      545,
+      340
+     ]
+    },
+    "grown-right-head": {
+     "what": "The sad head. deg<0 lets it droop to the left.",
+     "at": [
+      606,
+      264
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -46
+     }
+    },
+    "grown-main-fin-a": {
+     "what": "The left fin on the big head, flaps like an ear.",
+     "at": [
+      511,
+      107
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-main-fin-b": {
+     "what": "The right fin on the big head, flaps like an ear.",
+     "at": [
+      549,
+      123
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-main-pupils": {
+     "what": "Where the big eyes look.",
+     "at": [
+      492,
+      173
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-tail-a": {
+     "what": "The upper right tentacle. deg<0 lifts it.",
+     "at": [
+      560,
+      344
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-tail-b": {
+     "what": "The lower right tentacle. deg<0 lifts it.",
+     "at": [
+      555,
+      366
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "grown-tail-c": {
+     "what": "The left tentacle. deg>0 lifts it.",
+     "at": [
+      465,
+      358
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-gas-a": {
+     "what": "The gas that leaves the crack in the left head and drifts left. dy<0 rises.",
+     "at": [
+      322,
+      196
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -30,
+       12
+      ],
+      "sx": [
+       0.6,
+       1.2
+      ],
+      "sy": [
+       0.6,
+       1.2
+      ]
+     },
+     "sleep": {
+      "dy": 110,
+      "dx": -6,
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "grown-gas-b": {
+     "what": "The tallest wisp of gas from the crack in the left head. dy<0 rises.",
+     "at": [
+      352,
+      140
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -30,
+       14
+      ],
+      "sx": [
+       0.6,
+       1.25
+      ],
+      "sy": [
+       0.6,
+       1.25
+      ]
+     },
+     "sleep": {
+      "dy": 110,
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "grown-gas-c": {
+     "what": "The thinnest wisp of gas from the crack in the left head. dy<0 rises.",
+     "at": [
+      318,
+      126
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -30,
+       14
+      ],
+      "sx": [
+       0.6,
+       1.4
+      ],
+      "sy": [
+       0.6,
+       1.4
+      ]
+     },
+     "sleep": {
+      "dy": 100
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "all three heads close their eyes",
+     "show": [
+      "grown-main-eyes-closed",
+      "grown-left-eyes-closed",
+      "grown-right-eyes-closed"
+     ],
+     "hide": [
+      "grown-main-eyes-open",
+      "grown-left-eyes-open",
+      "grown-right-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the big head laughs too",
+     "show": [
+      "grown-main-mouth-open"
+     ],
+     "hide": [
+      "grown-main-mouth-smile"
+     ]
+    },
+    "sad-mouth-open": {
+     "what": "the sad head sighs, or finally laughs a little",
+     "show": [
+      "grown-right-mouth-open"
+     ],
+     "hide": [
+      "grown-right-mouth-smile"
+     ]
+    },
+    "calm": {
+     "what": "the left head stops laughing",
+     "show": [
+      "grown-left-mouth-calm"
+     ],
+     "hide": [
+      "grown-left-mouth-grin"
+     ]
+    }
+   },
+   "asleep": [
+    "calm"
+   ],
+   "ideas": {
+    "idle": "body breathes, the three necks sway out of time, left-head giggles, and the gas in gas-a, gas-b and gas-c rises and sinks.",
+    "working": "It digs: hip goes down, arm-left swings out and back again and again to shovel sand, main-head and main-pupils look down at the hand.",
+    "needs-you": "main-neck stretches up, main-head tips, main-pupils look at the human, and arm-left waves.",
+    "startled": "main-neck, left-neck and right-neck all jerk up, both main-fins spread, and hip ducks.",
+    "celebrating": "all jumps, mouth-open and sad-mouth-open, the three necks swing around, and arm-left and arm-right take turns in the air.",
+    "sleeping": "hip sinks to the ground, main-head lies on the body, left-neck and right-neck lay their heads down at the sides, and body breathes slowly."
+   },
+   "raise": {
+    "grown-arm-left": {
+     "deg": 85,
+     "dx": -35
+    }
+   }
+  },
+  "last": {
+   "about": "Peach and orange heads on a pink and purple body, the same colors as the grown-up. It props itself up on two huge hands and faces the human, with a wide grin on the big head in front, which ends in a point at the top. Three flat tentacles reach out low to the sides, one left and two right, and turn into gas at their tips. Gas rises from the cracks in the stone. A laughing head and a sad head sit on long necks at its sides.",
+   "box": [
+    640,
+    -40,
+    600,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the hands. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      443
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything except the arms. dy>0 does a push-up downwards. The elbows bend by themselves.",
+     "ids": [
+      "last-sun-hold",
+      "last-fan-hold",
+      "last-left-neck-hold",
+      "last-right-neck-hold",
+      "last-body-hold",
+      "last-left-head-hold",
+      "last-right-head-hold",
+      "last-main-head-hold"
+     ],
+     "at": [
+      940,
+      380
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "last-body": {
+     "what": "The body breathes. Most of it is behind the big head.",
+     "at": [
+      940,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-arm-left-up": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.72
+      }
+     },
+     "at": [
+      803,
+      358
+     ]
+    },
+    "last-arm-right-up": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.72
+      }
+     },
+     "at": [
+      1077,
+      358
+     ]
+    },
+    "last-arm-left": {
+     "what": "The left forearm with its huge hand, turns at the elbow. deg>0 lifts the hand out to the left. At 0 it is on the ground.",
+     "at": [
+      803,
+      358
+     ],
+     "range": {
+      "deg": [
+       0,
+       40
+      ]
+     }
+    },
+    "last-arm-right": {
+     "what": "The right forearm with its huge hand, turns at the elbow. deg<0 lifts the hand out to the right. At 0 it is on the ground.",
+     "at": [
+      1077,
+      358
+     ],
+     "range": {
+      "deg": [
+       -40,
+       0
+      ]
+     }
+    },
+    "last-main-head": {
+     "what": "The big head in front. dy>0 lowers it, deg tips it.",
+     "at": [
+      940,
+      320
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "last-main-beard": {
+     "what": "The four tentacles under the chin. sy<1 pulls them in, deg swings them.",
+     "at": [
+      940,
+      350
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.85,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sy": 0.42,
+      "sx": 1.12
+     }
+    },
+    "last-main-fin-a": {
+     "what": "The big left fin. deg<0 spreads it.",
+     "at": [
+      878,
+      272
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-main-fin-b": {
+     "what": "The big right fin. deg>0 spreads it.",
+     "at": [
+      1002,
+      272
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-main-pupils": {
+     "what": "Where the big eyes look.",
+     "at": [
+      938,
+      296
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-left-neck": {
+     "what": "The long neck with the laughing head. deg<0 lets it hang to the left, deg>0 lifts it.",
+     "at": [
+      905,
+      315
+     ],
+     "range": {
+      "deg": [
+       -12,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -52
+     }
+    },
+    "last-left-head-ride": {
+     "follows": {
+      "joint": "last-left-neck",
+      "deg": 1
+     },
+     "at": [
+      905,
+      315
+     ]
+    },
+    "last-left-head": {
+     "what": "The wild laughing head. deg shakes it.",
+     "at": [
+      760,
+      232
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "last-right-neck": {
+     "what": "The long neck with the sad head. deg>0 lets it hang to the right, deg<0 lifts it.",
+     "at": [
+      975,
+      315
+     ],
+     "range": {
+      "deg": [
+       -4,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 51
+     }
+    },
+    "last-right-head-ride": {
+     "follows": {
+      "joint": "last-right-neck",
+      "deg": 1
+     },
+     "at": [
+      975,
+      315
+     ]
+    },
+    "last-right-head": {
+     "what": "The sad head. deg tips it.",
+     "at": [
+      1134,
+      214
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -38
+     }
+    },
+    "last-sun": {
+     "what": "The thin veil of gas that rises behind the big head, swells and shrinks.",
+     "at": [
+      940,
+      290
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sx": 0.75,
+      "sy": 0.6
+     }
+    },
+    "last-fan-b": {
+     "what": "The left tentacle, low and out to the side. deg<0 lowers it, deg>0 lifts it.",
+     "at": [
+      915,
+      300
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "sy": 0.6
+     }
+    },
+    "last-fan-c": {
+     "what": "The lower right tentacle. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      940,
+      300
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "sy": 0.5
+     }
+    },
+    "last-fan-d": {
+     "what": "The upper right tentacle. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      965,
+      300
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 26,
+      "sy": 0.6
+     }
+    },
+    "last-gas-a": {
+     "what": "The gas that leaves the crack in the big head. dy<0 rises.",
+     "at": [
+      976,
+      140
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -60,
+       20
+      ],
+      "sx": [
+       0.5,
+       1.4
+      ],
+      "sy": [
+       0.5,
+       1.4
+      ]
+     },
+     "sleep": {
+      "dy": 64
+     }
+    },
+    "last-gas-b": {
+     "what": "A smaller wisp of gas at the left edge of the big head. dy<0 rises.",
+     "at": [
+      908,
+      166
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -70,
+       20
+      ],
+      "sx": [
+       0.5,
+       1.5
+      ],
+      "sy": [
+       0.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "dy": 62,
+      "dx": -4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "all three heads close their eyes",
+     "show": [
+      "last-main-eyes-closed",
+      "last-left-eyes-closed",
+      "last-right-eyes-closed"
+     ],
+     "hide": [
+      "last-main-eyes-open",
+      "last-left-eyes-open",
+      "last-right-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the big head roars with laughter",
+     "show": [
+      "last-main-mouth-open"
+     ],
+     "hide": [
+      "last-main-mouth-grin",
+      "last-main-mouth-calm"
+     ]
+    },
+    "sad-mouth-open": {
+     "what": "the sad head sighs",
+     "show": [
+      "last-right-mouth-open"
+     ],
+     "hide": [
+      "last-right-mouth-smile"
+     ]
+    },
+    "calm": {
+     "what": "no teeth and no angry brows",
+     "show": [
+      "last-main-mouth-calm",
+      "last-left-mouth-calm"
+     ],
+     "hide": [
+      "last-main-mouth-grin",
+      "last-left-mouth-grin",
+      "last-main-brows-in",
+      "last-left-brows-in"
+     ]
+    }
+   },
+   "asleep": [
+    "calm"
+   ],
+   "ideas": {
+    "idle": "body breathes, fan-b, fan-c and fan-d sway slowly, left-head giggles, and gas-a and gas-b rise.",
+    "working": "It digs: hip goes down, arm-left and arm-right take turns to shovel, and main-pupils follow the hands.",
+    "needs-you": "main-head comes down and tips, main-pupils look at the human, and left-neck and right-neck lean in.",
+    "startled": "fan-b and fan-d snap out, both main-fins spread, hip ducks, and left-head and right-head jerk.",
+    "celebrating": "all jumps, main-head roars with mouth-open, the tentacles swing, and gas-a and gas-b shoot up.",
+    "sleeping": "hip sinks to the ground, the tentacles lie down behind the big head, left-neck and right-neck lay their heads over the hands, and body breathes."
+   },
+   "raise": {
+    "last-arm-left": {
+     "deg": 80,
+     "dx": -30
+    }
+   }
+  }
+ }
+}

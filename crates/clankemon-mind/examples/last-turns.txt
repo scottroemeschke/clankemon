@@ -1,0 +1,60 @@
+new-features|people keep asking to pin a chat to the top. can we have that|Pinning works now: a pin in the menu of each chat, pinned ones stay on top, and it's saved per user. I touched the list, the menu and the settings store.
+new-projects-and-prototypes|empty folder. i want a tiny thing that splits bills between flatmates, go|Set up a small web app with a page for people and one for expenses. It already works out who owes whom. Start it with npm run dev.
+web-frontends|make the filters part of the url so i can share a link|The filters are read from and written to the query string now. Back and forward work too.
+mobile-and-desktop-apps|electron window forgets its size every time|It saves size and position when it closes, and checks at the start that the screen still exists.
+command-line-tools|completions for zsh and fish for the ctl thing|Added `ctl completions zsh/fish`, made from the same definitions as the help.
+backends-and-apis|need an endpoint that gives me all orders of a customer, paged|GET /customers/:id/orders returns 50 at a time with a cursor. It answers 404 for unknown customers.
+integrations-with-other-services|sync new hubspot contacts to our crm table|A webhook receives new contacts from HubSpot, checks the signature and writes them to contacts. Old ones were loaded once.
+libraries-and-packages|can the retry thing be its own crate? others here want it|It's a crate of its own now, with four public functions, docs and an example. It's ready for cargo publish.
+automation-and-scripts|script that cleans up my downloads, by type, older than 30 days to trash|Wrote tidy.sh. It sorts by type and moves what's older than 30 days to the trash. With --dry it only shows it.
+games-and-graphics|jump feels floaty|Gravity is higher on the way down now, and letting go of the button early cuts the jump. It also accepts a jump 80 ms after the edge.
+hardware-and-embedded|licht im flur soll nur angehen wenn es dunkel ist und jemand da ist, home assistant|Die Automation prüft jetzt den Bewegungsmelder und die Helligkeit. Nach zwei Minuten ohne Bewegung geht das Licht aus.
+bugs|cart is empty after refresh but only in safari??|Safari blocked the storage in the iframe, and we swallowed the error. It falls back to a cookie now.
+incidents|postmortem for the sms thing on tuesday, blameless pls|The postmortem is written: 47 minutes, about 3,100 messages not sent, why the alert came late, and four actions.
+performance|cold start of the lambda is 4 sec|Loaded the SDK only when it's needed and bundled the code. The cold start is 900 ms now.
+refactoring-and-cleanup|get rid of all the any's in src/api|Replaced 61 uses of any with real types. Two needed unknown and a check.
+dependencies-and-upgrades|django 4.2 to 5.2, dont break the admin|It's on 5.2. Two packages needed newer versions, and the admin templates one new block. The admin works.
+porting-and-migrations|python script to rust pls, same output|Ported it to Rust. The output is the same for all 40 sample files, byte for byte.
+testing|e2e for the signup, happy path and wrong email|Added two Playwright tests: one signs up and lands on the dashboard, one sees the error for a wrong email.
+code-review|coderabbit left 9 comments, are they right|Five are right and I fixed them. Three don't matter here, and one is wrong: the list is never empty at that point.
+security|someone pushed the stripe key to the repo 2 weeks ago|The key is replaced with a new one, the old one is revoked, and it's out of the history. The logs show nobody used it.
+logins-and-permissions|support people need to see customer accounts but not change anything|Added a role support that can only read. The write routes answer 403 for it, and the buttons are hidden.
+accessibility|the modal traps nothing, tab goes behind it|The focus stays inside the modal now, starts on the first field, and goes back to the button when it closes.
+git-and-version-control|squash these into one and write a proper message|Squashed seven commits into one: "Send reminders in the time zone of the customer".
+computer-and-environment-setup|new laptop. get me the usual stuff, python node docker gh|Installed all four with Homebrew, signed in gh, and added the paths to your shell.
+builds-and-project-configuration|monorepo please, app and server in one with shared types|Set up pnpm workspaces with app, server and shared. One command builds all three in the right order.
+converting-and-processing-files|all these heic pics to jpg, max 2000px, keep the dates|Converted 186 pictures. None is wider than 2,000 pixels, and the dates are kept.
+ci-pipelines|run lint and tests parallel in the pipeline, takes forever|Split the job into lint, unit and e2e, with one shared cache. A run takes 4 minutes instead of 11.
+cloud-and-infrastructure|mail from our domain lands in spam|The SPF record had the old provider, and DKIM was missing. Both DNS records are right now, and I added DMARC.
+containers|compose file so new people can start everything with one command|Added compose.yaml with the app, Postgres and Redis. `docker compose up` starts all three, and waits for the database.
+releases-and-deployments|roll out 5.1 to 10% first|5.1 is live for 10 percent. No new errors in the first 15 minutes. The command for the rest is in the notes.
+monitoring-and-logging|logs are useless, i can't follow one request through|Every line has a request id now, also in the worker. You can filter by it.
+databases|soft delete for projects, so a deleted_at i guess|Added deleted_at with a migration, an index for those that aren't deleted, and changed the four queries.
+data-pipelines-and-scraping|product feed from the supplier comes as xml every hour, get it into our tables|An hourly job loads the feed, checks each product and updates the tables. Broken ones go to a table of their own.
+data-analysis-and-charts|plot latency by region, last 30 days|The chart is in latency.png. Sydney is at 410 ms, all others are below 180, and nothing changed over the month.
+machine-learning|is 500 labeled images enough or do i need more|I trained with 100, 200, 300, 400 and 500. The accuracy still climbs at the end, from 81 to 88 percent, so more would help.
+ai-features-and-prompts|the support bot promises refunds we don't give|Changed the system prompt: it only quotes the refund policy and hands over to a person. 25 of 25 test chats are right.
+agents-and-agent-setup|subagent that only reviews sql|Created .claude/agents/sql-reviewer.md. It only reads, and looks for missing indexes, locks and unsafe updates.
+understanding-code|por qué hay dos clases User|Una es el modelo de la base de datos, la otra es lo que recibe el navegador, sin contraseña ni notas internas. La conversión está en mappers.ts.
+understanding-code|go|Read the scheduler, as you asked: it wakes up each minute, takes what's due, and skips jobs that still run. Retries are in runner.go.|Read: scheduler.go => worked ;; Read: runner.go => worked
+research-and-learning|what do people use instead of redux these days|Mostly Zustand for small stores and TanStack Query for data from a server. For your app, the second one would replace most of it.
+architecture-and-technical-planning|multi tenant: one db each or one for all? we have 40 customers, maybe 400 next year|One for all, with a tenant id and row level security. 400 databases would make each migration slow. Move a big customer out when one asks for it.
+product|40 feature requests in this file, which ones should we do|Grouped them into seven topics. I'd do bulk edit and saved views first: they cover 19 of the 40.
+project-management|make tickets out of this plan|Created 12 tickets in Linear, in three milestones, and linked those that wait for another one.
+leading-people|interview questions for a senior backend person, not leetcode|Wrote eight questions about real situations, such as an outage and an old system, with what a good answer has in it.
+marketing|subject lines for the november newsletter|Wrote ten. The shortest is "Exports are 5x faster". I'd test that one against the question.
+business-and-finances|angebot für den kunden, 12 tage, tagessatz 950|Das Angebot steht: 12 Tage zu 950 Euro, also 11.400 Euro netto, mit Umfang, Zeitplan und 30 Tagen Gültigkeit.
+ui-and-visual-design|dark mode colors look muddy|Took the grey with a bit of blue, raised the contrast of the cards and made the accent brighter.
+technical-writing|document the webhook payloads|Added a page with all nine events, an example for each, and how to check the signature.
+writing-and-presenting|antworte dem kunden höflich dass wir das nicht bauen|Der Entwurf dankt für die Idee, sagt klar nein, nennt den Grund und schlägt den Export als Ausweg vor.
+translation-and-localization|spanish is missing in half of the app|Added the 210 missing texts to es.json, and marked eight where the English isn't clear.
+none|migrate the db|The database didn't answer, so nothing has changed. Is the VPN on?
+none|check why the emails are slow|I'll look at the queue first, and then at the mail provider. Give me a moment.
+none|was hatten wir gestern nochmal gemacht?|Gestern haben wir den Import fertig gemacht und drei Tests ergänzt. Womit möchtest du heute anfangen?
+none|weiter|Womit soll ich weitermachen? Offen sind noch die Tests und die Doku.
+none|you broke it|Sorry about that. What do you see, and on which page?
+none|add caching to the product list|Two ways would work here: in memory, or in Redis. How many servers do you run, and how old may the data be?
+none|this is taking ages lol|Sorry, it's a big repository. I'm still reading.
+none|haha nice|Glad you like it!
+none|refactor the billing module|(It stopped with an error.)
+none|cool, will test it tomorrow on the real device|Sounds good. Tell me how it goes, and I'll fix what comes up.

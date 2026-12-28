@@ -1,0 +1,820 @@
+{
+ "about": "A tortoise whose shell is a roof of clay tiles. Very heavy, slow, calm and cozy. It never hurries: it moves its head and one limb at a time, and now and then its tiles clatter or its top tile is lifted like a hat.",
+ "forms": {
+  "baby": {
+   "about": "A round hatchling that lies flat on its tummy under one big curved clay tile. Its head is in front and looks at the viewer, a bit to the left. Two front feet are at its sides, one hind foot and a pointed tail come out at the back.",
+   "box": [
+    -20,
+    130,
+    400,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops a little, it's heavy. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The small body under the tile. It breathes with sx and sy.",
+     "at": [
+      180,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-tile": {
+     "what": "The big clay tile on its back. deg tilts it, dy<0 lifts it like a hat. It slips and clatters in short, quick moves.",
+     "at": [
+      262,
+      432
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -14,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-head": {
+     "what": "The big head. dx>0 pulls it back under the tile, deg<0 tilts it to the left, dy>0 lowers it.",
+     "at": [
+      160,
+      425
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dx": [
+       -6,
+       20
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dx": 20,
+      "dy": 12,
+      "deg": -7
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      140,
+      378
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The front foot on the left. deg>0 lifts it from the ground.",
+     "at": [
+      106,
+      434
+     ],
+     "range": {
+      "deg": [
+       -3,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 0,
+      "dx": 8
+     }
+    },
+    "baby-arm-near": {
+     "what": "The front foot on the right. deg<0 lifts it from the ground.",
+     "at": [
+      196,
+      434
+     ],
+     "range": {
+      "deg": [
+       -20,
+       3
+      ]
+     }
+    },
+    "baby-hind": {
+     "what": "The hind foot at the back. deg<0 kicks a little.",
+     "at": [
+      256,
+      430
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The small pointed tail. deg wags it.",
+     "at": [
+      290,
+      408
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 62,
+     "dx": -22,
+     "dy": -52,
+     "sx": 1.15,
+     "sy": 1.15
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, head looks around slowly, and the tile slips a little and is put right again.",
+    "needs-you": "The head pushes the tile up, eyes look at the viewer.",
+    "celebrating": "all hops, the tile hops a bit later and claps down, mouth-open and eyes-glad are on during the jump.",
+    "sleeping": "The head goes back under the tile and sinks to the ground, body breathes slowly.",
+    "stuck": "It has rolled over onto its back like a real tortoise, feet in the air."
+   }
+  },
+  "grown": {
+   "about": "It lies on its belly and leans on its two folded front legs, like a neighbor who leans in the doorway. The head is halfway inside the shell, under the arch of the roof, and looks at the viewer, a bit to the left. One hind foot is at the right.",
+   "box": [
+    290,
+    40,
+    530,
+    440
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops a little, it's heavy. sy squashes and stretches.",
+     "at": [
+      556,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-lid": {
+     "what": "The whole tiled roof. dy>0 lowers it over the face like a hat, dy<0 lifts it, deg tilts it. Small, quick moves make the tiles clatter.",
+     "ids": [
+      "grown-roof-hold"
+     ],
+     "at": [
+      600,
+      380
+     ],
+     "range": {
+      "dy": [
+       -10,
+       8
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 15
+     }
+    },
+    "grown-body": {
+     "what": "The body and the roof on it, for breathing with sx and sy.",
+     "ids": [
+      "grown-body-low",
+      "grown-body-roof"
+     ],
+     "at": [
+      556,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-cap": {
+     "what": "The one big tile on top of the roof. dy<0 and deg lift it like a hat, to say hello. It falls back with a clack.",
+     "at": [
+      604,
+      176
+     ],
+     "range": {
+      "dy": [
+       -22,
+       0
+      ],
+      "deg": [
+       -4,
+       16
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. dy<0 and dx<0 stretch it out, dy>0 rests it on the arms, deg tilts it.",
+     "at": [
+      520,
+      400
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -18,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 20,
+      "deg": -5,
+      "dx": 4
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      482,
+      322
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The front leg on the left, which lies on the ground below the other one. deg<0 lifts it a little.",
+     "at": [
+      390,
+      421
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The foot of the far front leg. deg bends it, only while the leg is lifted.",
+     "at": [
+      470,
+      421
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The front leg on the right, folded over the other one. deg>0 lifts its foot a little.",
+     "at": [
+      574,
+      402
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The foot of the near front leg. deg>0 lifts it, to tap with the claws while it waits.",
+     "at": [
+      508,
+      402
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ]
+     }
+    },
+    "grown-hind": {
+     "what": "The hind foot at the right. deg>0 lifts the claws.",
+     "at": [
+      730,
+      436
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ]
+     }
+    },
+    "grown-tail-hold": {
+     "what": "The short pointed tail at the back. deg wags it.",
+     "at": [
+      738,
+      404
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": -110,
+     "dx": 4,
+     "dy": -14,
+     "sx": 1.2,
+     "sy": 1.12
+    },
+    "grown-hand-far": {
+     "deg": 14
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, hand-near taps the claws one or two times, the head looks out to the left and comes back.",
+    "working": "The head nods with the work, and hand-near taps on the other leg in a steady rhythm. The roof clatters a little.",
+    "needs-you": "The roof goes up a bit so that it sees better, and it looks at the viewer calmly.",
+    "celebrating": "all hops, the roof lands a bit later and clatters, cap flies up like a hat. The head stretches up all the way (dy -18), so that one sees the laugh above the arms. mouth-open and eyes-glad are on during the jump.",
+    "sleeping": "The head lies on the arms, the roof sinks low over it, and only the breath moves.",
+    "stuck": "It has rolled over onto its back like a real tortoise, legs in the air."
+   }
+  },
+  "last": {
+   "about": "A giant tortoise as wide as a house. It stands on four legs like pillars, seen from the front left. The head on its thick neck comes out under the front eave at the left, close to the roof. Nothing can hurry it.",
+   "box": [
+    600,
+    -30,
+    650,
+    510
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops a little, it's heavy. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, roof, head and tail. dy>0 goes down between the legs. deg leans it.",
+     "ids": [
+      "last-body-hold",
+      "last-roof-hold",
+      "last-head-hold",
+      "last-tail-hold"
+     ],
+     "at": [
+      964,
+      380
+     ],
+     "range": {
+      "dy": [
+       -5,
+       26
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 50
+     }
+    },
+    "last-body": {
+     "what": "The body and the roof on it, for breathing with sx and sy.",
+     "ids": [
+      "last-body-low",
+      "last-body-roof"
+     ],
+     "at": [
+      964,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.988,
+       1.018
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-lid": {
+     "what": "The whole tiled roof. dy>0 lowers it over the body and the head like a hat, dy<0 lifts it, deg tilts it. Small, quick moves make the tiles clatter.",
+     "at": [
+      964,
+      260
+     ],
+     "range": {
+      "dy": [
+       -8,
+       8
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "last-ridge": {
+     "what": "The row of tiles along the top. dy<0 lifts it, deg tilts it. Short, quick moves make it clatter.",
+     "at": [
+      960,
+      90
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The heavy head and neck. dx<0 stretches it out, dx>0 pulls it in under the roof, dy>0 lowers it, deg>0 lifts the beak.",
+     "at": [
+      850,
+      280
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -16,
+       22
+      ],
+      "dy": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "dx": 14,
+      "dy": 30,
+      "deg": -7
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      734,
+      278
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The two soft, thick brows. dy<0 looks surprised, dy>0 looks sleepy.",
+     "at": [
+      734,
+      252
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-leg-front-far": {
+     "what": "The front leg on the left, behind the head. deg>0 lifts it forward.",
+     "at": [
+      806,
+      326
+     ],
+     "range": {
+      "deg": [
+       -2,
+       26
+      ]
+     }
+    },
+    "last-foot-front-far": {
+     "what": "The lower part of this leg with the foot. deg bends it at the knee, only while the leg is lifted.",
+     "at": [
+      806,
+      384
+     ],
+     "range": {
+      "deg": [
+       -26,
+       10
+      ]
+     }
+    },
+    "last-leg-front-near": {
+     "what": "The big front leg in the middle. deg>0 lifts it forward a little, for a slow stamp.",
+     "at": [
+      900,
+      304
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ]
+     }
+    },
+    "last-foot-front-near": {
+     "what": "The lower part of the big front leg. deg<0 bends it back at the knee, only while the leg is lifted.",
+     "at": [
+      900,
+      372
+     ],
+     "range": {
+      "deg": [
+       -20,
+       6
+      ]
+     }
+    },
+    "last-leg-hind-near": {
+     "what": "The hind leg on the right. It stays on the ground.",
+     "at": [
+      1106,
+      310
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-hind-far": {
+     "what": "The hind leg behind. It stays on the ground.",
+     "at": [
+      1022,
+      326
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The short pointed tail. deg wags it slowly.",
+     "at": [
+      1142,
+      338
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-front-far": {
+     "deg": 112,
+     "dx": -62,
+     "dy": -46,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "last-foot-front-far": {
+     "deg": 16
+    }
+   },
+   "ideas": {
+    "idle": "body breathes very slowly, the head looks around once, and the ridge clatters softly when it breathes out.",
+    "working": "It rocks slowly from leg to leg, head nods with it, and the ridge clatters at each step.",
+    "needs-you": "brows go up, and it looks at the viewer patiently.",
+    "celebrating": "hip goes down, then all makes a small, heavy hop and lands with a squash, and the ridge flies up and lands a bit later. mouth-open and eyes-glad are on during the jump.",
+    "sleeping": "The body has sunk down between the legs, the roof nearly touches the ground, the head lies on the ground, half under the eave.",
+    "stuck": "It has rolled over onto its back like a real tortoise, all four legs in the air."
+   }
+  }
+ }
+}

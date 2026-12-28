@@ -1,0 +1,1444 @@
+{
+ "about": "A turkey whose feathers are dry autumn leaves. Round and heavy, on two sturdy feet. A show-off: it moves slowly and with great dignity, turns so that you can see all of it, and its leaves open and rustle when it is proud. It opens and folds its tail like a fan.",
+ "forms": {
+  "baby": {
+   "about": "A round brown chick on two short feet. Its body looks left, but its head is turned back to the right, where its tail of three green leaves stands. It is mostly head.",
+   "box": [
+    -20,
+    140,
+    400,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches, sx puffs it up.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg>0 leans to the right, toward the tail.",
+     "at": [
+      168,
+      425
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-wing-far-hold",
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-wing-near-hold"
+     ],
+     "sleep": {
+      "dy": 13,
+      "deg": 0
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the round body.",
+     "at": [
+      168,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The whole tail at the right. deg<0 raises it, deg>0 lowers it. It shakes it with small, fast turns to show it off.",
+     "at": [
+      216,
+      364
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "baby-tail-fold": {
+     "what": "A knob that opens and folds the fan of leaves, all of them together. It is not a rotation: deg 0 is the fan open, deg -10 is stretched as far as it goes (showing off), deg 100 is folded into a narrow bundle. A quick change from 60 to -10 looks like a fan that snaps open.",
+     "at": [
+      218,
+      364
+     ],
+     "range": {
+      "deg": [
+       -10,
+       100
+      ]
+     },
+     "sleep": {
+      "deg": 70
+     }
+    },
+    "baby-tail-leaf-low": {
+     "follows": {
+      "joint": "baby-tail-fold",
+      "deg": -0.41
+     },
+     "at": [
+      218,
+      364
+     ]
+    },
+    "baby-tail-leaf-mid": {
+     "follows": {
+      "joint": "baby-tail-fold",
+      "deg": 0.0
+     },
+     "at": [
+      218,
+      364
+     ]
+    },
+    "baby-tail-leaf-top": {
+     "follows": {
+      "joint": "baby-tail-fold",
+      "deg": 0.41
+     },
+     "at": [
+      218,
+      364
+     ]
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lowers the beak to the right, deg<0 raises it. dx, dy move it.",
+     "at": [
+      146,
+      352
+     ],
+     "range": {
+      "deg": [
+       -13,
+       12
+      ],
+      "dx": [
+       -5,
+       7
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 13,
+      "dy": 20,
+      "dx": 10
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right, dy<0 looks up.",
+     "at": [
+      150,
+      308
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-lids": {
+     "what": "Both upper lids. Normal is a little lowered: pleased with itself. dy<0 opens the eyes wide: surprised, or dazed. dy>0 lowers them: very pleased.",
+     "at": [
+      150,
+      300
+     ],
+     "range": {
+      "dy": [
+       -12,
+       6
+      ]
+     },
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ]
+    },
+    "baby-snood": {
+     "what": "The small red leaf of skin that hangs over its beak. It swings after the head.",
+     "at": [
+      156,
+      306
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-wing-near": {
+     "what": "The stub of a wing in front. deg<0 lifts it to the right and up, it flaps.",
+     "at": [
+      158,
+      374
+     ],
+     "range": {
+      "deg": [
+       -50,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "baby-wing-far": {
+     "what": "The stub of a wing at the left. deg>0 lifts it.",
+     "at": [
+      124,
+      370
+     ],
+     "range": {
+      "deg": [
+       -10,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left foot. dy<0 lifts it.",
+     "at": [
+      140,
+      420
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The right foot. dy<0 lifts it.",
+     "at": [
+      192,
+      420
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, during the jump, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-wake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the beak wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-far": {
+     "deg": 62,
+     "dx": -30,
+     "dy": -14,
+     "sx": 2.0,
+     "sy": 1.7
+    },
+    "baby-hip": {
+     "deg": 5
+    },
+    "baby-head": {
+     "deg": -6,
+     "dx": 10
+    },
+    "baby-tail-fold": {
+     "deg": -8
+    },
+    "baby-lids": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It checks its tail: the pupils go to the right, the tail folds a little and then snaps open as wide as it can, with a small shake. It looks at you for a moment, whether you saw it, and back at the tail.",
+    "needs-you": "It holds the stub of its left wing up as high as it can and looks at you with wide eyes, the tail stretched. The wing trembles a bit.",
+    "celebrating": "It ducks until 0.4 seconds with the tail folded, then hops. In the air the tail snaps open and both wings are up. eyes-glad and mouth-open from 0.45 to 1.8 seconds. It lands, bounces, and shakes the tail.",
+    "sleeping": "It has sat down on its feet, the head has sunk onto its body toward the tail, and the tail is folded. It breathes, and the leaves of the tail rise and sink a little.",
+    "stuck": "Its eyes stay OPEN and dazed: baby-lids dy -8 the whole time. It lies there, one foot kicks now and then, and one time the tail snaps half open and falls shut again.",
+    "talking": "It talks about its tail, of course: the head goes between you and the tail, and the tail shakes at the important words."
+   },
+   "fallen": {
+    "turn": -98,
+    "pose": {
+     "baby-tail-fold": {
+      "deg": 80
+     },
+     "baby-tail": {
+      "deg": -78
+     },
+     "baby-head": {
+      "deg": 12
+     },
+     "baby-wing-near": {
+      "deg": -60
+     },
+     "baby-wing-far": {
+      "deg": -8
+     },
+     "baby-leg-near": {
+      "deg": -22
+     },
+     "baby-leg-far": {
+      "deg": 16
+     },
+     "baby-lids": {
+      "dy": -9
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A turkey, seen from the front, its head turned a bit to the left. A round chest of brown leaves, feet wide apart, both wings hanging down at its sides. Behind it stands the tail: a half circle of large maple leaves.",
+   "box": [
+    305,
+    0,
+    480,
+    485
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches, sx puffs it up.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg puts the weight on one side: deg<0 left, deg>0 right. Slow turns from side to side are its strut.",
+     "at": [
+      530,
+      395
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-wing-near-hold",
+      "grown-wing-far-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 38
+     }
+    },
+    "grown-body": {
+     "what": "Breathing, and the chest: sx and sy more than 1 puff it up.",
+     "at": [
+      526,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.06
+      ],
+      "sy": [
+       0.98,
+       1.05
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole fan. deg turns it to one side, so that everybody can see it. It shivers with small, fast turns: that rustles.",
+     "at": [
+      544,
+      300
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -4,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 0,
+      "dy": 4
+     }
+    },
+    "grown-tail-fold": {
+     "what": "A knob that opens and folds the fan of leaves, all of them together. It is not a rotation: deg 0 is the fan open, deg -10 is stretched as far as it goes (showing off), deg 100 is folded into a narrow bundle. A quick change from 60 to -10 looks like a fan that snaps open.",
+     "at": [
+      544,
+      292
+     ],
+     "range": {
+      "deg": [
+       -10,
+       100
+      ]
+     },
+     "sleep": {
+      "deg": 88
+     }
+    },
+    "grown-tail-gold-1": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": 0.619
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-gold-2": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": 0.41
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-gold-3": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": 0.209
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-gold-4": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": 0.0
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-gold-5": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": -0.209
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-gold-6": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": -0.41
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-gold-7": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": -0.619
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-green-1": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": 0.518
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-green-2": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": 0.31
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-green-3": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": 0.101
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-green-4": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": -0.101
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-green-5": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": -0.31
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-tail-green-6": {
+     "follows": {
+      "joint": "grown-tail-fold",
+      "deg": -0.518
+     },
+     "at": [
+      544,
+      292
+     ]
+    },
+    "grown-neck": {
+     "what": "Neck and head together. deg<0 leans it to the left, deg>0 pulls it back. dy<0 stretches up, dy>0 pulls it in: chin on the chest.",
+     "at": [
+      510,
+      276
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": -2
+     }
+    },
+    "grown-head": {
+     "what": "The small head. deg>0 raises the beak: vain. deg<0 lowers it. A turkey nods with every step (dx).",
+     "at": [
+      500,
+      226
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dx": [
+       -9,
+       6
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": 10
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right, dy<0 looks up.",
+     "at": [
+      485,
+      176
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-lids": {
+     "what": "Both upper lids. Normal is a little lowered: pleased with itself. dy<0 opens the eyes wide: surprised, or dazed. dy>0 lowers them: very pleased.",
+     "at": [
+      485,
+      170
+     ],
+     "range": {
+      "dy": [
+       -12,
+       6
+      ]
+     },
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows, thick leaves. dy<0 raises them: look at me. dy>0 lowers them.",
+     "at": [
+      485,
+      155
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "ids": [
+      "grown-brow-far",
+      "grown-brow-near"
+     ],
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-snood": {
+     "what": "The small red leaf of skin that hangs over its beak. It swings after the head.",
+     "at": [
+      470,
+      186
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-wattle": {
+     "what": "The red leaf of skin under its chin. It swings after the head, later than the snood.",
+     "at": [
+      482,
+      226
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-wing-near": {
+     "what": "The right wing, it hangs down. deg<0 lifts it to the right.",
+     "at": [
+      588,
+      282
+     ],
+     "range": {
+      "deg": [
+       -34,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-wing-far": {
+     "what": "The left wing, it hangs down. deg>0 lifts it to the left.",
+     "at": [
+      464,
+      280
+     ],
+     "range": {
+      "deg": [
+       -3,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg. dy<0 lifts the foot, for a step.",
+     "at": [
+      488,
+      366
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg. dy<0 lifts the foot, for a step.",
+     "at": [
+      572,
+      366
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, during the jump, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-wake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the beak wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-far": {
+     "deg": 143,
+     "dx": -22,
+     "dy": 0,
+     "sx": 1.05,
+     "sy": 1.12
+    },
+    "grown-tail-fold": {
+     "deg": 62
+    },
+    "grown-tail": {
+     "deg": 10
+    },
+    "grown-hip": {
+     "deg": 2
+    },
+    "grown-neck": {
+     "deg": 6,
+     "dx": 14
+    },
+    "grown-head": {
+     "deg": 4
+    },
+    "grown-brows": {
+     "dy": -5
+    },
+    "grown-lids": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It shows itself: chest up, the weight goes slowly from one foot to the other, and the fan turns a little with it. Once, the fan shivers and opens a bit further. The lids sink: very pleased. Snood and wattle swing after.",
+    "working": "It struts on the spot: the feet lift in turn, the head nods with every step, the hip goes from side to side, and at every second step the fan folds to 45 and snaps open again.",
+    "needs-you": "The fan is half folded, so that you can see the raised wing. It looks at you with raised brows, chin up. The wing waves slowly.",
+    "celebrating": "It crouches until 0.4 seconds with the fan folded to 90. Then it jumps, and at the top the fan snaps open to -10, both wings are up and the brows too. eyes-glad and mouth-open from 0.45 to 1.8 seconds. It lands with its weight, and the fan shivers.",
+    "sleeping": "It has sat down on its feet, the fan is folded behind it, the head has sunk deep onto its chest. The chest swells slowly, and the leaves of the fan open a little with every breath.",
+    "stuck": "Its eyes stay OPEN and dazed: grown-lids dy -9 the whole time. A leg kicks now and then, a wing twitches, and one time the fan tries to open and falls shut.",
+    "talking": "It gives a speech: chest out, the head goes up and back, one wing lifts at the important words, wattle and snood shake."
+   },
+   "fallen": {
+    "turn": 94,
+    "pose": {
+     "grown-tail-fold": {
+      "deg": 90
+     },
+     "grown-tail": {
+      "deg": -8
+     },
+     "grown-head": {
+      "deg": 14
+     },
+     "grown-neck": {
+      "deg": 10
+     },
+     "grown-wing-far": {
+      "deg": 158
+     },
+     "grown-wing-near": {
+      "deg": -8
+     },
+     "grown-leg-far": {
+      "deg": 24
+     },
+     "grown-leg-near": {
+      "deg": -6
+     },
+     "grown-lids": {
+      "dy": -10
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge turkey, puffed up into one round heap of leaves, as wide as it is high. It is seen from the front, the small head on top is turned a bit to the left. A golden chest in the middle, and two large red wings at the sides that reach down to the floor. Two big, thick feet. Heavy and slow.",
+   "box": [
+    560,
+    -70,
+    750,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, only a little: it is heavy. sy squashes and stretches, sx puffs it up.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg puts the weight on one side: deg<0 left, deg>0 right.",
+     "at": [
+      940,
+      405
+     ],
+     "range": {
+      "dy": [
+       -5,
+       8
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-wing-near-hold",
+      "last-wing-far-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge chest. sx and sy more than 1 puff it up.",
+     "at": [
+      940,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-leaves-1": {
+     "what": "The lowest row of leaves on its chest. It rustles: sy opens and closes the row.",
+     "at": [
+      934,
+      310
+     ],
+     "range": {
+      "sy": [
+       0.95,
+       1.07
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leaves-2": {
+     "what": "The second row of leaves on its chest. It moves a moment later than the first.",
+     "at": [
+      934,
+      262
+     ],
+     "range": {
+      "sy": [
+       0.96,
+       1.07
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The leaves of the tail, behind the shoulders. deg turns them to one side. Small, fast turns rustle.",
+     "at": [
+      948,
+      268
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "last-tail-fold": {
+     "what": "A knob that opens and folds the fan of leaves, all of them together. It is not a rotation: deg 0 is the fan open, deg -10 is stretched as far as it goes (showing off), deg 100 is folded into a narrow bundle. A quick change from 60 to -10 looks like a fan that snaps open.",
+     "at": [
+      948,
+      268
+     ],
+     "range": {
+      "deg": [
+       -10,
+       60
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-tail-leaf-1": {
+     "follows": {
+      "joint": "last-tail-fold",
+      "deg": 0.4
+     },
+     "at": [
+      948,
+      268
+     ]
+    },
+    "last-tail-leaf-2": {
+     "follows": {
+      "joint": "last-tail-fold",
+      "deg": -0.44
+     },
+     "at": [
+      948,
+      268
+     ]
+    },
+    "last-tail-leaf-3": {
+     "follows": {
+      "joint": "last-tail-fold",
+      "deg": 0.26
+     },
+     "at": [
+      948,
+      268
+     ]
+    },
+    "last-tail-leaf-4": {
+     "follows": {
+      "joint": "last-tail-fold",
+      "deg": -0.32
+     },
+     "at": [
+      948,
+      268
+     ]
+    },
+    "last-tail-leaf-5": {
+     "follows": {
+      "joint": "last-tail-fold",
+      "deg": -0.07
+     },
+     "at": [
+      948,
+      268
+     ]
+    },
+    "last-tail-leaf-6": {
+     "follows": {
+      "joint": "last-tail-fold",
+      "deg": -0.2
+     },
+     "at": [
+      948,
+      268
+     ]
+    },
+    "last-neck": {
+     "what": "Neck and head together. dy<0 stretches up out of the leaves, dy>0 sinks into them. deg<0 leans left.",
+     "at": [
+      932,
+      196
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 64,
+      "deg": -3
+     }
+    },
+    "last-head": {
+     "what": "The small head on top. deg>0 raises the beak: very pleased with itself. deg<0 lowers it.",
+     "at": [
+      936,
+      144
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ],
+      "dx": [
+       -9,
+       8
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 10
+     }
+    },
+    "last-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right, dy<0 looks up.",
+     "at": [
+      912,
+      88
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-lids": {
+     "what": "Both upper lids. Normal is a little lowered: pleased with itself. dy<0 opens the eyes wide: surprised, or dazed. dy>0 lowers them: very pleased.",
+     "at": [
+      912,
+      80
+     ],
+     "range": {
+      "dy": [
+       -12,
+       6
+      ]
+     },
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows, thick leaves. dy<0 raises them: look at me. dy>0 lowers them.",
+     "at": [
+      912,
+      62
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "ids": [
+      "last-brow-far",
+      "last-brow-near"
+     ],
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-snood": {
+     "what": "The small red leaf of skin that hangs over its beak. It swings after the head.",
+     "at": [
+      906,
+      100
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-wattle": {
+     "what": "The red leaf of skin under its chin. It swings after the head, later than the snood.",
+     "at": [
+      920,
+      146
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-wing-near": {
+     "what": "The huge right wing, planted on the floor. deg<0 lifts it to the right, away from the body.",
+     "at": [
+      1062,
+      240
+     ],
+     "range": {
+      "deg": [
+       -26,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": -28,
+      "deg": -8
+     }
+    },
+    "last-wing-far": {
+     "what": "The huge left wing, planted on the floor. deg>0 lifts it to the left, away from the body.",
+     "at": [
+      804,
+      240
+     ],
+     "range": {
+      "deg": [
+       -2,
+       26
+      ]
+     },
+     "sleep": {
+      "dy": -28,
+      "deg": 8
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg. dy<0 lifts the foot: a heavy step.",
+     "at": [
+      878,
+      360
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right leg. dy<0 lifts the foot: a heavy step.",
+     "at": [
+      1000,
+      360
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, during the jump, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-wake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the beak wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-far": {
+     "deg": 132,
+     "dx": -6,
+     "dy": -6,
+     "sx": 0.95,
+     "sy": 0.95
+    },
+    "last-hip": {
+     "deg": 2
+    },
+    "last-neck": {
+     "deg": 4,
+     "dx": 10
+    },
+    "last-head": {
+     "deg": 5
+    },
+    "last-brows": {
+     "dy": -5
+    },
+    "last-lids": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It enjoys being looked at. The chest swells, the rows of leaves open one after the other from below to above, then the tail, and all close again. The lids sink. Once it lifts the beak and looks down at you.",
+    "working": "It rakes itself into shape: both wings lift a little and press the heap together in turn, left and right, the hip follows, the rows of leaves rustle, and the head looks down at the left wing and then checks the other side.",
+    "needs-you": "It holds one huge wing up next to its head and looks at you with raised brows. The leaves of the wing rustle.",
+    "celebrating": "It crouches until 0.45 seconds, everything pulled in. Then it heaves itself up and puffs up at once: at 0.75 seconds both wings are lifted, the tail is wide, the head is stretched up. eyes-glad and mouth-open from 0.5 to 1.8 seconds. It lands heavily, and all leaves rustle.",
+    "sleeping": "It has sat down like a heap of leaves, the head has sunk deep into them, eyes closed. The heap rises and sinks slowly, the rows of leaves a moment later.",
+    "stuck": "Its eyes stay OPEN and dazed: last-lids dy -10 the whole time. It lies on its side, one of its big feet kicks now and then, the head drops a little, and the rows of leaves settle. Both wings stay exactly as they are in the fallen pose, flat next to the head: they only tremble by 3 degrees.",
+    "talking": "It makes a grand speech: the head goes up and back, a wing lifts to the side, the brows go up at the important words, the wattle swings."
+   },
+   "fallen": {
+    "turn": 94,
+    "pose": {
+     "last-all": {
+      "sx": 0.78
+     },
+     "last-tail-fold": {
+      "deg": 50
+     },
+     "last-head": {
+      "deg": 12
+     },
+     "last-neck": {
+      "deg": 8
+     },
+     "last-wing-far": {
+      "deg": 160
+     },
+     "last-wing-near": {
+      "deg": -158
+     },
+     "last-leg-far": {
+      "deg": 14
+     },
+     "last-leg-near": {
+      "deg": -6
+     },
+     "last-lids": {
+      "dy": -11
+     }
+    }
+   }
+  }
+ }
+}

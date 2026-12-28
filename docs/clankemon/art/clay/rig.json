@@ -1,0 +1,1082 @@
+{
+ "about": "A small skunk that struts like a rooster. Its white stripe is glazed porcelain: a comb on its head, a blaze, a stripe down its back and along each tail plume. Giant ears that grow feathers and become wings. Light and proud, about 40 cm and 3 kg: quick steps, head high, chest out, and it stamps a foot when it means it.",
+ "forms": {
+  "baby": {
+   "about": "It stands on two small mint bird feet and looks at you, both paws on its belly. Its left ear is so long that it drags on the floor, the right one is folded over at the tip. A fluffy tail with a porcelain stripe stands up behind it.",
+   "box": [
+    -50,
+    60,
+    360,
+    414
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: body, head, ears, tail. dy>0 sinks down, deg<0 leans to the left.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      150,
+      433
+     ],
+     "range": {
+      "dy": [
+       -2,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 7
+     }
+    },
+    "baby-body": {
+     "what": "The belly with both paws: breathing.",
+     "at": [
+      150,
+      435
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with comb and both ears. deg<0 tilts to the left, deg>0 to the right. dy>0 sinks.",
+     "at": [
+      150,
+      383
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 14
+     }
+    },
+    "baby-ear-far": {
+     "what": "The long left ear that drags on the floor. deg>0 lifts it off the floor, outward and up. deg<0 pulls it in.",
+     "at": [
+      102,
+      303
+     ],
+     "range": {
+      "deg": [
+       -6,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear, which stands up. deg>0 lets it fall to the right, deg<0 stands it up.",
+     "at": [
+      198,
+      299
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "baby-ear-near-tip": {
+     "what": "The folded tip of the right ear. It flaps: deg<0 lifts it.",
+     "at": [
+      244,
+      253
+     ],
+     "range": {
+      "deg": [
+       -35,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left paw on its belly. deg>0 lifts it.",
+     "at": [
+      128,
+      395
+     ],
+     "range": {
+      "deg": [
+       -20,
+       30
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right paw on its belly. deg<0 lifts it.",
+     "at": [
+      170,
+      397
+     ],
+     "range": {
+      "deg": [
+       -30,
+       20
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The fluffy tail. deg>0 swings it to the right and down, deg<0 stands it up.",
+     "at": [
+      184,
+      421
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-brows": {
+     "what": "Both small brows. dy<0 raises them.",
+     "at": [
+      146,
+      295
+     ],
+     "range": {
+      "dy": [
+       -4,
+       2
+      ]
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      146,
+      339
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for a blink or for sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes laughing with joy, bent upward. Only for celebrating, during the whole jump. eyes-closed is 0 meanwhile. Always 0 when stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-wrap",
+      "baby-eyes-closed-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open in a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-cheer"
+     ],
+     "hide": [
+      "baby-mouth"
+     ]
+    }
+   },
+   "raise": {
+    "baby-ear-far": {
+     "deg": 118
+    }
+   },
+   "ideas": {
+    "idle": "It stands and breathes (body). The folded ear tip flaps now and then (ear-near-tip), the long ear twitches on the floor (ear-far, small), the tail sways.",
+    "working": "It bobs up and down quickly (hip) as if it was strutting on the spot, the head nods with each step, the long ear drags along (ear-far a little later), the tail keeps the beat.",
+    "talking": "The beak opens and shuts (mouth-open), the head tilts from side to side, the folded ear tip flaps.",
+    "needs-you": "It holds its long ear straight up in the air, as high as it can, and the tip sways a little. A calm face, it looks at you. The other ear stands up too (ear-near, ear-near-tip deg<0).",
+    "celebrating": "It crouches and jumps (all dy) with both ears flying up (ear-far to 100, ear-near-tip up), paws up, tail up. mouth-open and eyes-glad are on from 0.1 s to 1.3 s, during the whole jump.",
+    "sleeping": "It sits low with its head sunk onto its chest, both ears hanging, the tail down. Eyes closed. The body breathes slowly.",
+    "stuck": "It lies on its back. Its eyes stay OPEN and dazed (eyes-closed 0, eyes-glad 0), the pupils drift slowly. The ears lie flat, a paw twitches. No mouth-open."
+   },
+   "fallen": {
+    "turn": 105,
+    "pose": {
+     "baby-head": {
+      "deg": -14
+     },
+     "baby-ear-far": {
+      "deg": 132
+     },
+     "baby-ear-near": {
+      "deg": -50
+     },
+     "baby-tail": {
+      "deg": 125
+     },
+     "baby-arm-far": {
+      "deg": 30
+     },
+     "baby-arm-near": {
+      "deg": -30
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It struts like a rooster on two porcelain bird legs, chest out, head high, with a sly look to the left. Its left foot is lifted in mid-step. Both paws rest on its chest plate. Two giant ears stand up, and the right one has a row of feathers along its back edge. Three tail plumes arch up behind it.",
+   "box": [
+    210,
+    -70,
+    520,
+    550
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      455,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, head, arms and tail. The legs get shorter by themselves. dy>0 crouches, deg<0 leans forward (to the left), deg>0 leans back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      475,
+      329
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 66
+     }
+    },
+    "grown-leg-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0082
+      }
+     },
+     "at": [
+      495,
+      445
+     ]
+    },
+    "grown-leg-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0082
+      }
+     },
+     "at": [
+      393,
+      445
+     ]
+    },
+    "grown-leg-near": {
+     "what": "The right leg with its foot, from the hip. deg>0 swings the foot forward (to the left) and off the ground, for a step or a stamp. Small.",
+     "at": [
+      499,
+      325
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg with its foot, from the hip. deg>0 swings the foot forward and off the ground, for a step or a stamp. Small.",
+     "at": [
+      431,
+      329
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The chest with both arms: breathing. It puffs up before it crows.",
+     "at": [
+      455,
+      355
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with comb and ears. deg>0 lifts the beak, deg<0 lowers it. A rooster's nod.",
+     "at": [
+      425,
+      229
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "dy": 10
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 tips it forward, deg>0 back.",
+     "at": [
+      385,
+      139
+     ],
+     "range": {
+      "deg": [
+       -18,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -72
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear with its feathers. deg>0 lays it back, deg<0 stands it up.",
+     "at": [
+      463,
+      153
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 74
+     }
+    },
+    "grown-ear-near-tip": {
+     "what": "The feathers of the right ear. They fan out (deg>0) and close (deg<0).",
+     "at": [
+      507,
+      115
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm. deg>0 lifts the paw forward.",
+     "at": [
+      367,
+      247
+     ],
+     "range": {
+      "deg": [
+       -15,
+       40
+      ]
+     }
+    },
+    "grown-arm-far-tip": {
+     "what": "The left paw.",
+     "at": [
+      357,
+      261
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm. deg>0 lifts the paw forward and up.",
+     "at": [
+      417,
+      247
+     ],
+     "range": {
+      "deg": [
+       -15,
+       45
+      ]
+     }
+    },
+    "grown-arm-near-tip": {
+     "what": "The right paw. It waves a little.",
+     "at": [
+      393,
+      269
+     ],
+     "range": {
+      "deg": [
+       -25,
+       25
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "All three tail plumes. deg<0 raises them, deg>0 lowers them.",
+     "at": [
+      527,
+      299
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The longest plume. It follows a bit later.",
+     "at": [
+      541,
+      255
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them: an open, friendly face. 0 is its sly look.",
+     "at": [
+      399,
+      147
+     ],
+     "range": {
+      "dy": [
+       -6,
+       1
+      ]
+     },
+     "sleep": {
+      "dy": -2
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      396,
+      174
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for a blink or for sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes laughing with joy, bent upward. Only for celebrating, during the whole jump. eyes-closed is 0 meanwhile. Always 0 when stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-wrap",
+      "grown-eyes-closed-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open in a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-cheer"
+     ],
+     "hide": [
+      "grown-mouth"
+     ]
+    }
+   },
+   "raise": {
+    "grown-brows": {
+     "dy": -5
+    },
+    "grown-arm-near": {
+     "deg": 100,
+     "dx": -58,
+     "dy": -34,
+     "sx": 1.5,
+     "sy": 1.5
+    },
+    "grown-ear-near": {
+     "deg": -22
+    },
+    "grown-ear-near-tip": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It stands proudly and breathes (body). The head makes a rooster's small, quick nods now and then, an ear turns (ear-far), the tail sways slowly.",
+    "working": "It struts on the spot: the legs take turns (leg-near, leg-far up to 12 and back), the head nods forward with each step, the tail keeps the balance, the ear feathers open and close.",
+    "talking": "The beak opens and shuts (mouth-open), the head nods, the chest puffs (body).",
+    "needs-you": "It holds its right paw up in front of its face and the right ear stands straight up with its feathers fanned out. The brows are up (brows dy -5): a calm, open face, it looks at you, the paw waves a little (arm-near-tip).",
+    "celebrating": "It crouches, then jumps (all dy) and crows: head back (head deg>0), both ears and the tail up, paws up. mouth-open and eyes-glad are on from 0.1 s to 1.3 s, during the whole jump.",
+    "sleeping": "It sits down over its feet like a hen, the head tucked onto its chest, both ears laid down, the tail lowered. Eyes closed. The body breathes slowly.",
+    "stuck": "It lies on its back. Its eyes stay OPEN and dazed (eyes-closed 0, eyes-glad 0), the pupils drift slowly. A leg kicks weakly now and then. No mouth-open."
+   },
+   "fallen": {
+    "turn": 100,
+    "pose": {
+     "grown-tail": {
+      "deg": 100
+     },
+     "grown-tail-tip": {
+      "deg": 20
+     },
+     "grown-leg-near": {
+      "deg": 45
+     },
+     "grown-leg-far": {
+      "deg": 20
+     },
+     "grown-ear-near": {
+      "deg": -70
+     },
+     "grown-ear-far": {
+      "deg": 20
+     },
+     "grown-head": {
+      "deg": -12
+     },
+     "grown-arm-near": {
+      "deg": 50
+     },
+     "grown-brows": {
+      "dy": -5
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "The biggest and heaviest. It strides toward the left with its chest pushed forward and its huge left foot stamped down in front. The chest is old glazed porcelain with cracks. Its ears have become two wings with long porcelain feathers, spread wide from the sides of its head. A fan of three big tail plumes stands behind it. It glares, and its beak is half open, as if it was about to crow the end of the world.",
+   "box": [
+    620,
+    -150,
+    620,
+    644
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, head, wings and arm. The legs get shorter by themselves. dy>0 crouches, deg<0 leans forward (to the left).",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      295
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 84
+     }
+    },
+    "last-leg-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00641
+      }
+     },
+     "at": [
+      1012,
+      445
+     ]
+    },
+    "last-leg-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00641
+      }
+     },
+     "at": [
+      828,
+      445
+     ]
+    },
+    "last-leg-near": {
+     "what": "The right leg with its foot, from the hip. deg>0 swings the foot forward (to the left) and off the ground, for a step or a stamp. Small.",
+     "at": [
+      992,
+      291
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg with its foot, from the hip. deg>0 swings the foot forward and off the ground, for a step or a stamp. Small.",
+     "at": [
+      874,
+      291
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ]
+     }
+    },
+    "last-tail-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0046
+      }
+     },
+     "at": [
+      1090,
+      445
+     ]
+    },
+    "last-body": {
+     "what": "The chest: slow, deep breathing. It swells before it crows.",
+     "at": [
+      920,
+      325
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with comb and both wings. deg>0 lifts the beak to crow, deg<0 lowers it.",
+     "at": [
+      880,
+      171
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 16
+     }
+    },
+    "last-ear-far": {
+     "what": "The left wing, which is its left ear. deg>0 raises it high, deg<0 lowers it along the body.",
+     "at": [
+      809,
+      102
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -70
+     }
+    },
+    "last-ear-near": {
+     "what": "The right wing, which is its right ear. deg<0 raises it high, deg>0 lowers it along the body.",
+     "at": [
+      932,
+      102
+     ],
+     "range": {
+      "deg": [
+       -16,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 66
+     }
+    },
+    "last-ear-far-tip": {
+     "what": "The long feathers of the left wing. They follow a bit later.",
+     "at": [
+      785,
+      63
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "last-ear-near-tip": {
+     "what": "The long feathers of the right wing. They follow a bit later.",
+     "at": [
+      970,
+      63
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right paw with its claws. deg>0 lifts it.",
+     "at": [
+      962,
+      203
+     ],
+     "range": {
+      "deg": [
+       -20,
+       30
+      ]
+     }
+    },
+    "last-arm-near-tip": {
+     "what": "The right claws.",
+     "at": [
+      948,
+      247
+     ],
+     "range": {
+      "deg": [
+       -15,
+       15
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The fan of tail plumes. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1016,
+      265
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ]
+     }
+    },
+    "last-tail-tip": {
+     "what": "The highest plume.",
+     "at": [
+      1040,
+      231
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them: a calm, open face. 0 is its glare.",
+     "at": [
+      847,
+      83
+     ],
+     "range": {
+      "dy": [
+       -7,
+       1
+      ]
+     },
+     "sleep": {
+      "dy": -3
+     }
+    },
+    "last-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      847,
+      107
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for a blink or for sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes laughing with joy, bent upward. Only for celebrating, during the whole jump. eyes-closed is 0 meanwhile. Always 0 when stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-wrap",
+      "last-eyes-closed-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open in a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-cheer"
+     ],
+     "hide": [
+      "last-mouth"
+     ]
+    },
+    "mouth-shut": {
+     "what": "the beak closed. It is half open otherwise. On while it sleeps, when it needs you and when it is stuck. Not together with mouth-open",
+     "show": [
+      "last-shut"
+     ],
+     "hide": [
+      "last-mouth"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "raise": {
+    "last-ear-far": {
+     "deg": 44
+    },
+    "last-ear-far-tip": {
+     "deg": 6
+    },
+    "last-brows": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It stands heavy and breathes deeply (body). The wings rise and sink a little, slowly (ear-far, ear-near, the feathers later), the head turns a bit, the tail fan sways.",
+    "working": "It stamps on the spot, slowly and heavily: one leg, then the other (leg-far, leg-near up to 10 and down hard), and with each stamp the whole body dips (hip dy) and the wings shake (ear-far-tip, ear-near-tip). The head nods.",
+    "talking": "The beak opens wide and goes back (mouth-open), the head nods slowly, the wings move a little.",
+    "needs-you": "It holds its left wing high up, far above its head, the long feathers swaying a little. The other wing stays where it is. The beak is closed (mouth-shut 1) and the brows are up: a calm face, it looks at you.",
+    "celebrating": "It crouches, then jumps heavily (all dy) and crows to the sky: head back (head deg>0), both wings thrown up (ear-far deg>0, ear-near deg<0), chest swollen, brows up. mouth-open and eyes-glad are on from 0.1 s to 1.3 s, during the whole jump.",
+    "sleeping": "It sits down over its feet like a huge hen, and both wings fold down around its body like a coat. The head sinks onto its chest, the beak is shut. Eyes closed. Slow breathing.",
+    "stuck": "It lies on its back. Its eyes stay OPEN and dazed (eyes-closed 0, eyes-glad 0), brows up, the beak shut (mouth-shut 1), the pupils drift slowly. A foot twitches. No mouth-open. No keys for the tail."
+   },
+   "fallen": {
+    "turn": 100,
+    "pose": {
+     "last-ear-near": {
+      "deg": -95
+     },
+     "last-ear-far": {
+      "deg": 62
+     },
+     "last-tail": {
+      "deg": 100
+     },
+     "last-tail-tip": {
+      "deg": 15
+     },
+     "last-leg-near": {
+      "deg": 40
+     },
+     "last-leg-far": {
+      "deg": 25
+     },
+     "last-head": {
+      "deg": -10
+     },
+     "last-brows": {
+      "dy": -6
+     }
+    }
+   }
+  }
+ }
+}

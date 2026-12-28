@@ -1,0 +1,1029 @@
+{
+ "about": "A shiny orange salamander with burgundy rings and a head like a very wide boomerang. The boomerang is thick glass with fog in it. It's scatterbrained: it moves slowly, stops, looks somewhere else, and the fog in its head is always a moment late.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom, facing you. The wide glass head is tipped over to the left, because the only small cloud in it lies in the left end.",
+   "box": [
+    -20,
+    150,
+    370,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, arms and head together. deg leans a little to the side.",
+     "at": [
+      170,
+      440
+     ],
+     "ids": [
+      "baby-body-hold",
+      "baby-arm-a-hold",
+      "baby-arm-b-hold",
+      "baby-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -2,
+       5
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      170,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "sx": 1.05
+     }
+    },
+    "baby-tail": {
+     "what": "The little tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      200,
+      418
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-head": {
+     "what": "The wide, heavy glass head. deg<0 tips over to the left, where the cloud is, deg>0 straightens it up. dy>0 nods.",
+     "at": [
+      170,
+      385
+     ],
+     "range": {
+      "deg": [
+       -7,
+       15
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 43,
+      "deg": 9
+     }
+    },
+    "baby-fog": {
+     "what": "The small cloud in the left end of the glass. It sloshes from left to right (dx) a bit after the head moves.",
+     "at": [
+      80,
+      310
+     ],
+     "range": {
+      "dx": [
+       -5,
+       12
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They like to wander off and look somewhere else.",
+     "at": [
+      170,
+      336
+     ],
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "Both heavy upper lids. dy<0 lifts them: awake, surprised. dy>0 lowers them: it drifts off.",
+     "at": [
+      170,
+      320
+     ],
+     "ids": [
+      "baby-lid-a",
+      "baby-lid-b"
+     ],
+     "range": {
+      "dy": [
+       -6,
+       10
+      ]
+     }
+    },
+    "baby-arm-a": {
+     "what": "The left arm, its hand on the belly. deg>0 lifts it outward to the left.",
+     "at": [
+      139,
+      392
+     ],
+     "range": {
+      "deg": [
+       -10,
+       30
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 50,
+      "dx": -22,
+      "dy": 22
+     }
+    },
+    "baby-arm-b": {
+     "what": "The right arm. deg<0 lifts it outward to the right. It's what it holds up when it needs you.",
+     "at": [
+      203,
+      384
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -24,
+      "dy": 10,
+      "dx": 6
+     }
+    },
+    "baby-leg-a": {
+     "what": "The left foot. deg wiggles it.",
+     "at": [
+      136,
+      425
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-leg-b": {
+     "what": "The right foot. deg wiggles it.",
+     "at": [
+      204,
+      425
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, on during the jump when it celebrates, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-b": {
+     "deg": -172,
+     "dx": 58,
+     "dy": -122,
+     "sx": 1.7,
+     "sy": 1.6
+    },
+    "baby-head": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "Its head slowly tips over to the left, the cloud slides into the corner. It straightens up again, the cloud sloshes, and the head tips over again. The eyes wander.",
+    "working": "It nods and pats its belly with one hand, and the cloud sloshes along.",
+    "needs-you": "One small hand is up above the glass and stays there, waving a little. It looks at you with wide open lids.",
+    "celebrating": "A crouch, a jump with glad eyes and a big laugh. The cloud bounces after it.",
+    "sleeping": "Its head has sunk to the ground, wide and flat. It breathes slowly, and the cloud in the glass rises and falls."
+   },
+   "fallen": {
+    "turn": -170,
+    "pose": {
+     "baby-tail": {
+      "deg": 38
+     },
+     "baby-arm-a": {
+      "deg": 96,
+      "dx": -8
+     },
+     "baby-arm-b": {
+      "deg": -98,
+      "dx": 10
+     },
+     "baby-leg-a": {
+      "deg": -14
+     },
+     "baby-leg-b": {
+      "deg": 12
+     },
+     "baby-head": {
+      "deg": 10
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits upright and faces you, a finger on its chin: what did I want here? The very wide glass head is half full of fog at both ends. A thick ringed tail lies at the right.",
+   "box": [
+    310,
+    -75,
+    470,
+    555
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, arms and head together. deg leans to the side, dy>0 sinks a little.",
+     "at": [
+      530,
+      440
+     ],
+     "ids": [
+      "grown-body-hold",
+      "grown-arm-a-hold",
+      "grown-arm-b-hold",
+      "grown-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -2,
+       6
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      530,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.74,
+      "sx": 1.05
+     }
+    },
+    "grown-tail": {
+     "what": "The thick ringed tail, on the ground. deg<0 lifts the tip.",
+     "at": [
+      600,
+      415
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-head": {
+     "what": "The very wide head of glass. deg tips it to one side, very slowly, like something full of water. dy>0 nods.",
+     "at": [
+      530,
+      295
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 66,
+      "deg": -7
+     }
+    },
+    "grown-fog-a": {
+     "what": "The fog in the left end of the glass. It sloshes after the head: dx to the middle and back, dy up and down.",
+     "at": [
+      400,
+      200
+     ],
+     "range": {
+      "dx": [
+       -6,
+       14
+      ],
+      "dy": [
+       -8,
+       10
+      ]
+     }
+    },
+    "grown-fog-b": {
+     "what": "The fog in the right end of the glass. It sloshes after the head.",
+     "at": [
+      670,
+      200
+     ],
+     "range": {
+      "dx": [
+       -14,
+       6
+      ],
+      "dy": [
+       -8,
+       10
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They like to wander off and look somewhere else.",
+     "at": [
+      530,
+      235
+     ],
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both heavy upper lids. dy<0 lifts them: awake, surprised. dy>0 lowers them: it drifts off.",
+     "at": [
+      530,
+      220
+     ],
+     "ids": [
+      "grown-lid-a",
+      "grown-lid-b"
+     ],
+     "range": {
+      "dy": [
+       -14,
+       8
+      ]
+     }
+    },
+    "grown-arm-a": {
+     "what": "The left arm, its hand on the knee. deg>0 swings it outward to the left. It's what it holds up when it needs you.",
+     "at": [
+      474,
+      314
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 44,
+      "dx": -6,
+      "deg": 14
+     }
+    },
+    "grown-forearm-a": {
+     "what": "The left forearm. deg taps or lifts the hand.",
+     "at": [
+      441,
+      347
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-arm-b": {
+     "what": "The right upper arm. deg<0 lifts the elbow outward.",
+     "at": [
+      592,
+      314
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 62,
+      "dx": -2
+     }
+    },
+    "grown-forearm-b": {
+     "what": "The forearm with the hand on the chin. deg<0 takes the hand down and away from the chin, deg>0 toward it.",
+     "at": [
+      620,
+      362
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ]
+     }
+    },
+    "grown-hand-b": {
+     "what": "The hand with the finger on its chin. deg taps the chin with the finger, in small quick moves.",
+     "at": [
+      576,
+      332
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "grown-leg-a": {
+     "what": "The left foot. deg wiggles it.",
+     "at": [
+      462,
+      415
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-b": {
+     "what": "The right foot. deg wiggles it.",
+     "at": [
+      602,
+      415
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, on during the jump when it celebrates, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-a": {
+     "deg": 166,
+     "dx": -34,
+     "dy": -150,
+     "sx": 1.6,
+     "sy": 1.35
+    },
+    "grown-forearm-a": {
+     "deg": 10
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It taps its chin with one finger and thinks. The head tips slowly to one side, and the fog sloshes after it. For a moment the lids go up: now I know! Then they sink again.",
+    "working": "The finger taps its chin again and again, the head sways left and right, the fog sloshes in the glass, the other hand drums on the knee. It never stops.",
+    "needs-you": "One hand is up above the glass and stays there, waving a little, the other one is still on its chin. The lids are up, it looks at you.",
+    "startled": "The lids fly up, the head jerks back, the fog jumps in the glass and settles slowly.",
+    "celebrating": "It remembered! A crouch, a big jump with a laugh and glad eyes, both arms out, and the fog swirls up.",
+    "sleeping": "It has sunk down with its head on its hand. The fog in the glass rises and falls slowly."
+   },
+   "fallen": {
+    "turn": -172,
+    "pose": {
+     "grown-tail": {
+      "deg": 34
+     },
+     "grown-arm-a": {
+      "deg": 84,
+      "dx": -6
+     },
+     "grown-forearm-a": {
+      "deg": 14
+     },
+     "grown-arm-b": {
+      "deg": -70,
+      "dx": 12,
+      "dy": 8
+     },
+     "grown-forearm-b": {
+      "deg": 160
+     },
+     "grown-leg-a": {
+      "deg": -12
+     },
+     "grown-leg-b": {
+      "deg": 10
+     },
+     "grown-head": {
+      "deg": -5
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant, broad and low, that faces you: two thick front legs, a heavy body with a folded hind leg and a tail behind it at the right. The head carries an enormous boomerang of glass, full of fog. Everything it does is slow and heavy, and the fog is always a moment late.",
+   "box": [
+    560,
+    -40,
+    680,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The heavy body behind, with the hind leg. Breathing.",
+     "at": [
+      1040,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.94,
+      "sx": 1.01
+     }
+    },
+    "last-chest": {
+     "what": "The chest between the front legs. Breathing.",
+     "at": [
+      880,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "last-head": {
+     "what": "The low, wide head with the enormous glass. deg tips it slowly to one side. dy>0 sinks, dy<0 lifts it.",
+     "at": [
+      872,
+      350
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 74,
+      "deg": -3
+     }
+    },
+    "last-fog-back": {
+     "what": "The turquoise mist at the back of the glass. It drifts slowly: dx.",
+     "at": [
+      872,
+      200
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     }
+    },
+    "last-fog-mid": {
+     "what": "The rose clouds in the glass. They slosh a bit after the head.",
+     "at": [
+      872,
+      230
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -10,
+       8
+      ]
+     }
+    },
+    "last-fog-front": {
+     "what": "The white clouds at the front of the glass. They slosh a bit after the head, the other way than the rose ones.",
+     "at": [
+      872,
+      260
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -12,
+       8
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They like to wander off and look somewhere else.",
+     "at": [
+      872,
+      282
+     ],
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both heavy upper lids. dy<0 lifts them: awake, surprised. dy>0 lowers them: it drifts off.",
+     "at": [
+      872,
+      268
+     ],
+     "ids": [
+      "last-lid-a",
+      "last-lid-b"
+     ],
+     "range": {
+      "dy": [
+       -14,
+       6
+      ]
+     }
+    },
+    "last-arm-a": {
+     "what": "The left front leg, thick as a pillar. dy<0 lifts it for a heavy step. It's what it holds up when it needs you.",
+     "at": [
+      752,
+      310
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "dx": -16,
+      "dy": 0
+     }
+    },
+    "last-hand-a": {
+     "what": "The left paw. deg lifts the toes.",
+     "at": [
+      752,
+      405
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-arm-b": {
+     "what": "The right front leg. dy<0 lifts it for a heavy step.",
+     "at": [
+      996,
+      310
+     ],
+     "range": {
+      "deg": [
+       -5,
+       3
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "dx": 12
+     }
+    },
+    "last-hand-b": {
+     "what": "The right paw. deg lifts the toes.",
+     "at": [
+      996,
+      405
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail, around its hind leg on the ground. deg<0 lifts it a little.",
+     "at": [
+      1160,
+      385
+     ],
+     "range": {
+      "deg": [
+       -5,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, on during the jump when it celebrates, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-a": {
+     "deg": 176,
+     "dx": -6,
+     "dy": -176
+    },
+    "last-head": {
+     "dy": 8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, slow and deep. The enormous glass tips a tiny bit to one side, and the fog drifts after it. One lid sinks, and comes up again.",
+    "working": "It treads from one front leg to the other, heavy and steady, the head sways along, and the fog rolls from one end of the glass to the other. It never stops.",
+    "needs-you": "One huge paw is up above the glass and stays there, waving a little. The lids are up, it looks at you.",
+    "startled": "The lids fly up, the head jerks, and the fog in the glass jumps. It takes a long time to settle.",
+    "celebrating": "It crouches deeply, heaves itself off the ground with a big laugh and glad eyes, lands heavily, and the fog swirls up and settles.",
+    "sleeping": "The head lies on the ground, as wide as the whole creature. The fog rises and falls."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-tail": {
+      "deg": 24
+     },
+     "last-arm-a": {
+      "deg": 14
+     },
+     "last-arm-b": {
+      "deg": -12
+     },
+     "last-hand-a": {
+      "deg": 14
+     },
+     "last-hand-b": {
+      "deg": -14
+     }
+    }
+   }
+  }
+ }
+}

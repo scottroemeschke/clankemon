@@ -1,0 +1,24 @@
+# The headers for the website, where it's served as static assets of a Cloudflare Worker.
+# Everything in /art/h and /music has a hash of its content in its name (site/build/site.mjs puts it there),
+# and so has the film's picture in /video, so a browser may keep it for a year. Everything else is checked each time, which is what Cloudflare does by itself.
+
+# The film itself is in a bucket at video.clankemon.dev: docs/program/releasing.md says how it gets there.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' https://video.clankemon.dev; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/art/h/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/music/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/video/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/font/*
+  Cache-Control: public, max-age=604800

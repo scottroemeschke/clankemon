@@ -1,0 +1,1232 @@
+{
+ "about": "A whale from the time when whales still had legs and hooves, in the hull of blue popcorn. It holds its breath, and then it pops: popcorn bursts out of its blowhole and its back. It bursts with excitement, and never looks angry.",
+ "forms": {
+  "baby": {
+   "about": "A calf that lies flat on its belly, with all hooves stretched out, the tail with its fluke up behind. It looks to the left and at you, and holds its breath.",
+   "box": [
+    -60,
+    120,
+    530,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      200,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears and popcorn. deg>0 lifts the beak, deg<0 lowers it. dy<0 it lifts up, full of air.",
+     "at": [
+      196,
+      400
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dy": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 21,
+      "deg": -3
+     }
+    },
+    "baby-pop": {
+     "what": "The puff of popcorn on its head. sy>1 and dy<0: it swells and wants out. It trembles.",
+     "at": [
+      186,
+      280
+     ],
+     "range": {
+      "sx": [
+       0.9,
+       1.12
+      ],
+      "sy": [
+       0.85,
+       1.2
+      ],
+      "dy": [
+       -8,
+       4
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      222,
+      306
+     ],
+     "range": {
+      "deg": [
+       -28,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      100,
+      290
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with the fluke. It wags: deg.",
+     "at": [
+      276,
+      400
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "baby-fluke": {
+     "what": "Only the fluke, it flaps.",
+     "at": [
+      304,
+      284
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      138,
+      331
+     ],
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Brows. dy<0 lifts them, and it looks as if it can hardly wait.",
+     "at": [
+      138,
+      294
+     ],
+     "ids": [
+      "baby-brow-a",
+      "baby-brow-b"
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far front leg. It's what it holds up when it needs you. deg>0 swings it forward and up.",
+     "at": [
+      146,
+      390
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "baby-arm-far-hoof": {
+     "what": "Its hoof.",
+     "at": [
+      78,
+      430
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near front leg. dy<0 and deg pat the ground.",
+     "at": [
+      196,
+      404
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The near hind leg.",
+     "at": [
+      252,
+      412
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 80,
+     "dx": -74,
+     "dy": -40,
+     "sy": 1.15
+    },
+    "baby-arm-far-hoof": {
+     "deg": 62
+    }
+   },
+   "ideas": {
+    "idle": "It breathes in, the head rises, the puff on its head swells and trembles. Then it lets the air out. The tail wags.",
+    "needs-you": "The far front hoof is up next to its face and stays there. It looks at you with raised brows, mouth shut.",
+    "celebrating": "It holds its breath, the puff swells, and then it hops with glad eyes AND the mouth wide open in a big laugh (mouth-open is on during the whole jump), ears up, tail wagging.",
+    "sleeping": "Chin on the ground, ears down, the fluke lies on the floor. It breathes slowly.",
+    "startled": "A jolt, and the puff jumps up."
+   }
+  },
+  "grown": {
+   "about": "A slim whale on four legs with hooves. Its front is down on the ground, its hips and its tail are up, like a dog that wants to play. It looks to the left. Light, quick, full of energy.",
+   "box": [
+    190,
+    -40,
+    790,
+    520
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      520,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-rump": {
+     "what": "Body and tail. The front stays down. deg>0 lowers the hips, deg<0 lifts them. It wiggles before it jumps.",
+     "at": [
+      480,
+      416
+     ],
+     "ids": [
+      "grown-rump-hold"
+     ],
+     "range": {
+      "deg": [
+       -2,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 12.5
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      560,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     }
+    },
+    "grown-back": {
+     "what": "The popcorn that bursts out along its back. It swells: sy, dy.",
+     "at": [
+      560,
+      280
+     ],
+     "range": {
+      "sy": [
+       0.93,
+       1.1
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and popcorn. deg>0 lifts the beak, deg<0 lowers it. dy>0 ducks, dy<0 stretches up.",
+     "at": [
+      520,
+      310
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -10,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 80,
+      "deg": -1
+     }
+    },
+    "grown-pop": {
+     "what": "The big puff out of its blowhole. sy>1 and dy<0: it swells while it holds its breath. sy<1 when it lets go.",
+     "at": [
+      520,
+      196
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.88,
+       1.14
+      ],
+      "dy": [
+       -10,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-pop-back": {
+     "what": "The puff behind it. It follows a moment later.",
+     "at": [
+      580,
+      216
+     ],
+     "range": {
+      "sy": [
+       0.92,
+       1.12
+      ],
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      530,
+      252
+     ],
+     "range": {
+      "deg": [
+       -26,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      392,
+      210
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with the fluke, straight up. deg wags it.",
+     "at": [
+      692,
+      256
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ]
+     },
+     "sleep": {
+      "deg": 50
+     }
+    },
+    "grown-fluke": {
+     "what": "Only the fluke, it flaps.",
+     "at": [
+      727,
+      122
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      432,
+      242
+     ],
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Brows. dy<0 lifts them, and it looks as if it can hardly wait.",
+     "at": [
+      436,
+      206
+     ],
+     "ids": [
+      "grown-brow-a",
+      "grown-brow-b"
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near front leg, from the shoulder. deg and dy: small pats.",
+     "at": [
+      534,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-arm-near-low": {
+     "what": "Its forearm on the ground. deg>0 lifts the hoof and pats the ground.",
+     "at": [
+      520,
+      414
+     ],
+     "range": {
+      "deg": [
+       -1,
+       16
+      ]
+     }
+    },
+    "grown-arm-near-hoof": {
+     "what": "Its hoof.",
+     "at": [
+      434,
+      428
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far front leg, from the shoulder. It's what it holds up when it needs you.",
+     "at": [
+      450,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "grown-arm-far-low": {
+     "what": "Its forearm. deg>0 lifts the hoof and pats the ground.",
+     "at": [
+      436,
+      410
+     ],
+     "range": {
+      "deg": [
+       -1,
+       18
+      ]
+     }
+    },
+    "grown-arm-far-hoof": {
+     "what": "Its hoof.",
+     "at": [
+      350,
+      426
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near hind leg.",
+     "at": [
+      684,
+      270
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far hind leg.",
+     "at": [
+      634,
+      270
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-near-thigh": {
+     "follows": {
+      "joint": "grown-rump",
+      "dy": {
+       "deg": 3.7
+      }
+     },
+     "at": [
+      684,
+      270
+     ]
+    },
+    "grown-leg-far-thigh": {
+     "follows": {
+      "joint": "grown-rump",
+      "dy": {
+       "deg": 3.2
+      }
+     },
+     "at": [
+      634,
+      270
+     ]
+    },
+    "grown-leg-near-shin": {
+     "follows": {
+      "joint": "grown-rump",
+      "dy": {
+       "deg": -3.7
+      }
+     },
+     "at": [
+      680,
+      370
+     ]
+    },
+    "grown-leg-far-shin": {
+     "follows": {
+      "joint": "grown-rump",
+      "dy": {
+       "deg": -3.2
+      }
+     },
+     "at": [
+      630,
+      370
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 70,
+     "dx": -72,
+     "dy": -55
+    },
+    "grown-arm-far-low": {
+     "deg": 8,
+     "sx": 1.25
+    },
+    "grown-arm-far-hoof": {
+     "deg": 76
+    }
+   },
+   "ideas": {
+    "idle": "It can hardly wait: hips wiggle, the tail wags, the puff swells a little and sinks again. Now and then an ear flicks.",
+    "working": "It pats the ground with both front hooves in turn, quickly, like drumming. The puff swells with each breath, then lets go with a small hop of the hips.",
+    "needs-you": "The far front hoof is up in front of its face and stays there. It looks at you with raised brows, mouth shut, and the tail wags slowly.",
+    "startled": "A jolt: the puffs shoot up, ears up, the head ducks.",
+    "celebrating": "It ducks and holds its breath, the puff gets big, then it jumps with glad eyes and a big laugh, and all the popcorn bounces.",
+    "sleeping": "The hips have come down too. It lies flat, chin on its hooves, ears and tail down. The puff sinks and rises slowly."
+   },
+   "fallen": {
+    "turn": 149,
+    "pose": {
+     "grown-tail": {
+      "deg": 94
+     },
+     "grown-fluke": {
+      "deg": 4
+     },
+     "grown-arm-near-low": {
+      "deg": -46
+     },
+     "grown-arm-far-low": {
+      "deg": -12
+     },
+     "grown-arm-far": {
+      "deg": -14
+     },
+     "grown-leg-near": {
+      "deg": -12
+     },
+     "grown-leg-far": {
+      "deg": 16
+     },
+     "grown-ear-near": {
+      "deg": -40
+     },
+     "grown-ear-far": {
+      "deg": -34
+     },
+     "grown-head": {
+      "deg": -2
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant whale that sits upright on its hips, with a wide pleated belly, two thick front legs, and a back that has burst into popcorn. It looks to the left. Slow, very heavy, content.",
+   "box": [
+    555,
+    -60,
+    740,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps, only a little. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The body with the popcorn on its back, fixed at the ground. sy: it fills with air, or sinks. deg leans a little.",
+     "at": [
+      930,
+      441
+     ],
+     "ids": [
+      "last-body-hold"
+     ],
+     "range": {
+      "sy": [
+       0.96,
+       1.03
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "sx": 1.03
+     }
+    },
+    "last-body": {
+     "what": "Breathing.",
+     "at": [
+      930,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-pop-rear": {
+     "what": "The popcorn over its hips. dy<0 and sy>1: it swells.",
+     "at": [
+      1050,
+      340
+     ],
+     "range": {
+      "sy": [
+       0.94,
+       1.08
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "last-pop-mid": {
+     "what": "The highest popcorn on its back. dy<0 and sy>1: it swells.",
+     "at": [
+      1010,
+      230
+     ],
+     "range": {
+      "sy": [
+       0.94,
+       1.08
+      ],
+      "dy": [
+       -8,
+       4
+      ]
+     }
+    },
+    "last-pop-front": {
+     "what": "The popcorn on its shoulder.",
+     "at": [
+      980,
+      280
+     ],
+     "range": {
+      "sy": [
+       0.95,
+       1.07
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The huge head with ears and popcorn. deg>0 lifts the beak, deg<0 lowers it. dy>0 sinks onto the chest.",
+     "at": [
+      900,
+      280
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 128,
+      "dx": -6,
+      "deg": -1
+     }
+    },
+    "last-pop": {
+     "what": "The puff out of its blowhole. sy>1 and dy<0: it swells while it holds its breath.",
+     "at": [
+      930,
+      140
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.07
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ],
+      "dy": [
+       -9,
+       4
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      938,
+      194
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      784,
+      122
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "last-tail": {
+     "what": "The tail with the fluke, at the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1090,
+      410
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "last-fluke": {
+     "what": "Only the fluke, it flaps slowly.",
+     "at": [
+      1138,
+      304
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      832,
+      158
+     ],
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Brows. dy<0 lifts them, and it looks as if it can hardly wait.",
+     "at": [
+      836,
+      120
+     ],
+     "ids": [
+      "last-brow-a",
+      "last-brow-b"
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near front leg. dy<0 lifts it for a heavy pat, deg>0 swings it forward (left).",
+     "at": [
+      950,
+      336
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-arm-near-hoof": {
+     "what": "Its hoof.",
+     "at": [
+      938,
+      420
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg. It's what it holds up when it needs you.",
+     "at": [
+      790,
+      310
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-arm-far-hoof": {
+     "what": "Its hoof.",
+     "at": [
+      746,
+      420
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near hind leg, a round thigh. The hoof stays.",
+     "at": [
+      1050,
+      430
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 122,
+     "dx": -34,
+     "dy": -52,
+     "sy": 1.3
+    },
+    "last-arm-far-hoof": {
+     "deg": 44
+    }
+   },
+   "ideas": {
+    "idle": "It breathes in very deeply, the belly and all the popcorn rise, one after the other, and then it lets go. It blinks slowly.",
+    "working": "Heavy pats with the near front hoof. With each one the popcorn on its back bounces from front to back, and the fluke flaps.",
+    "needs-you": "The far front hoof is up next to its face and stays there. A friendly look at you, mouth shut.",
+    "startled": "All the popcorn jumps up. The brows too. The rest of it doesn't move.",
+    "celebrating": "It takes a huge breath, all the popcorn swells, then a short heavy jump with glad eyes and a big laugh, and everything bounces when it lands.",
+    "sleeping": "It has sunk together, chin on the ground, ears down. The popcorn rises and falls slowly."
+   },
+   "fallen": {
+    "turn": 100,
+    "pose": {
+     "last-arm-near": {
+      "deg": 30
+     },
+     "last-arm-far": {
+      "deg": 36
+     },
+     "last-ear-near": {
+      "deg": -40
+     },
+     "last-ear-far": {
+      "deg": -20
+     },
+     "last-head": {
+      "deg": -7
+     },
+     "last-tail": {
+      "deg": -20
+     }
+    }
+   }
+  }
+ }
+}

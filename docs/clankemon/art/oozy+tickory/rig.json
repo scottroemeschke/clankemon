@@ -1,0 +1,1093 @@
+{
+ "about": "An African wild dog of shiny tin with patches of wet orange paint. Its body is one solid piece. Only its tail is a spring, a flat band of tin with a wet paint brush at the tip, and it winds it up by chasing it. Overeager, wound up a bit too tight: quick, ticking, exact movements that stop at once.",
+ "forms": {
+  "baby": {
+   "about": "A round puppy of shiny tin on four short legs, nearly all head. The head is on the left and looks at you, the tail is a loose curl on the right.",
+   "box": [
+    -80,
+    120,
+    575,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole dog, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body, head and tail. dy>0 crouches.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      200,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      250,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the ears. deg>0 leans it to the right, deg<0 to the left. dy>0 sinks.",
+     "at": [
+      128,
+      400
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -8,
+       8
+      ],
+      "dx": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 14
+     }
+    },
+    "baby-ear-l": {
+     "what": "Left ear. deg<0 lets it hang to the left.",
+     "at": [
+      80,
+      300
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -38
+     }
+    },
+    "baby-ear-r": {
+     "what": "Right ear. deg>0 lets it hang to the right.",
+     "at": [
+      182,
+      302
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. At rest they look up at the tail on the right.",
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ],
+     "at": [
+      128,
+      338
+     ],
+     "range": {
+      "dx": [
+       -9,
+       2
+      ],
+      "dy": [
+       -1,
+       9
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail, a loose curl of flat tin with a wet brush at its end. deg>0 lets it sink to the right.",
+     "at": [
+      266,
+      352
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "baby-brush": {
+     "what": "The brush at the end of the tail. It flicks.",
+     "at": [
+      348,
+      268
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 56
+     }
+    },
+    "baby-leg-ff": {
+     "what": "The left front leg. dy<0 taps.",
+     "at": [
+      80,
+      374
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-leg-fn": {
+     "what": "The right front leg. dy<0 taps.",
+     "at": [
+      178,
+      404
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg-hn": {
+     "what": "The hind leg. It stays on the ground.",
+     "at": [
+      262,
+      390
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-leg-hf": {
+     "what": "The far hind leg. It stays on the ground.",
+     "at": [
+      222,
+      392
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-ff": {
+     "deg": 128,
+     "dx": -24,
+     "dy": -22,
+     "sy": 1.35
+    },
+    "baby-head": {
+     "deg": 6,
+     "dx": 10
+    },
+    "baby-pupils": {
+     "dx": -7,
+     "dy": 5
+    }
+   },
+   "ideas": {
+    "idle": "It looks at its tail with its pupils, the brush flicks, it looks away at you, and back at the tail. It blinks.",
+    "working": "It taps with both front feet, and the tail bobs.",
+    "needs-you": "It holds the left front leg up next to its head and looks at you, calm, mouth shut.",
+    "startled": "The ears shoot up, the tail curl bounces.",
+    "celebrating": "It crouches and jumps, the tail curl bounces. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "Its spring has run down: it lies there, ears hanging, tail on the ground. Slow breaths.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on its back, legs and tail limp."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "baby-head": {
+      "deg": -14,
+      "dy": -6
+     },
+     "baby-ear-l": {
+      "deg": -50
+     },
+     "baby-ear-r": {
+      "deg": 50
+     },
+     "baby-tail": {
+      "deg": 70
+     },
+     "baby-pupils": {
+      "dx": -6,
+      "dy": 5
+     },
+     "baby-leg-ff": {
+      "deg": 14
+     },
+     "baby-leg-hn": {
+      "deg": -16
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A dog of shiny tin in a play bow: chest and front legs flat on the ground on the left, rump up in the air on the right. Its body is one solid piece. Its tail stands up as a tall, half wound spring. The head is on the left and looks at you.",
+   "box": [
+    260,
+    -65,
+    645,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole dog, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Head, body and tail. The front half is already down on the ground, the rump is up. deg>0 lowers the rump, deg<0 raises it. dy>0 crouches.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      510,
+      420
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -3,
+       7
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 21,
+      "dy": 3
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      560,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the ears. deg<0 lowers the nose and leans it to the left, deg>0 lifts it. dy>0 sinks.",
+     "at": [
+      500,
+      330
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -26,
+      "dy": 36,
+      "dx": -6
+     }
+    },
+    "grown-ear-l": {
+     "what": "Left ear. deg<0 lets it hang to the left.",
+     "at": [
+      427,
+      248
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-ear-r": {
+     "what": "Right ear. deg>0 lets it hang to the right.",
+     "at": [
+      503,
+      239
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look around.",
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ],
+     "at": [
+      465,
+      276
+     ],
+     "range": {
+      "dx": [
+       -3,
+       7
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail: a tall coil of flat tin with a wet brush on top, like a spring. sy<1 presses it together, sy>1 lets it shoot up. It wags: deg>0 swings it to the right, deg<0 to the left.",
+     "at": [
+      672,
+      232
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.78,
+       1.16
+      ]
+     },
+     "sleep": {
+      "deg": 70,
+      "sy": 0.8
+     }
+    },
+    "grown-brush": {
+     "what": "The brush at the end of the tail. It flicks a moment after the tail.",
+     "at": [
+      690,
+      132
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-leg-ff": {
+     "what": "The far front leg, flat on the ground, pointing left. deg>0 lifts the paw a bit to tap.",
+     "at": [
+      505,
+      396
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-leg-fn": {
+     "what": "The near front leg, flat on the ground, pointing left. deg>0 lifts the paw a bit to tap.",
+     "at": [
+      545,
+      432
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-leg-hn": {
+     "what": "The near hind leg. It stays on the ground, dx steps from side to side.",
+     "at": [
+      672,
+      335
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "grown-leg-hf": {
+     "what": "The far hind leg. It stays on the ground.",
+     "at": [
+      628,
+      335
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs folded beside the body. Only while it sleeps, never when awake",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-stand-far",
+      "grown-stand-near"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-ff": {
+     "deg": 52,
+     "dx": -38,
+     "dy": -54,
+     "sx": 1.4,
+     "sy": 1.1
+    },
+    "grown-head": {
+     "deg": 6,
+     "dx": 12
+    },
+    "grown-pupils": {
+     "dx": 1,
+     "dy": 1
+    }
+   },
+   "ideas": {
+    "idle": "Ready to go: the tail wags in short bursts, the coil of the tail quivers, the pupils jump to the tail and back to you, an ear flicks.",
+    "working": "It winds itself up: the rump sways in a steady, ticking rhythm, the front paws tap in turn, the tail beats time, the coil of the tail is pressed together a bit more with each beat.",
+    "needs-you": "It holds one front leg up next to its head and keeps it there, and looks at you with a calm face, mouth shut. The tail wags a little.",
+    "startled": "The tail coil shoots up, ears up, then it settles.",
+    "celebrating": "It goes down, the coil of the tail is pressed together, then it lets go: a high jump, tail stretched and wagging wildly. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "Its spring has run down: the rump has sunk to the ground, the chin lies on the front legs, the ears hang, the tail lies behind it. Slow breaths.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on its back, legs up and limp, the tail flat."
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "fallen": {
+    "turn": 160,
+    "pose": {
+     "grown-hip": {
+      "deg": 20
+     },
+     "grown-head": {
+      "deg": -16
+     },
+     "grown-ear-l": {
+      "deg": -30
+     },
+     "grown-ear-r": {
+      "deg": 30
+     },
+     "grown-tail": {
+      "deg": 60
+     },
+     "grown-leg-ff": {
+      "deg": -60
+     },
+     "grown-leg-fn": {
+      "deg": -50
+     },
+     "grown-pupils": {
+      "dx": 3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy dog of shiny tin on four strong legs. It's lean and tense, with a deep chest, a narrow waist and long legs, all in one solid piece. Its tail is a thick, tightly wound spring on its rump that's about to go off. The head is on the left and looks at you, the brush on top of the coil points to the left.",
+   "box": [
+    570,
+    -130,
+    690,
+    605
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole dog, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: the barrel, the head and the tail. dy>0 crouches, the legs disappear in it. deg<0 leans forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      950,
+      420
+     ],
+     "range": {
+      "dy": [
+       -4,
+       18
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 126
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the heavy body.",
+     "at": [
+      1000,
+      120
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.015
+      ]
+     },
+     "sleep": {
+      "sy": 0.76
+     }
+    },
+    "last-head": {
+     "what": "The head with the ears. deg<0 lowers the nose, deg>0 lifts it. dy>0 sinks.",
+     "at": [
+      890,
+      220
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 46
+     }
+    },
+    "last-ear-l": {
+     "what": "Left ear. deg<0 lets it hang to the left.",
+     "at": [
+      788,
+      146
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -36
+     }
+    },
+    "last-ear-r": {
+     "what": "Right ear. deg>0 lets it hang to the right.",
+     "at": [
+      874,
+      146
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look around.",
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ],
+     "at": [
+      826,
+      182
+     ],
+     "range": {
+      "dx": [
+       -3,
+       7
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both upper lids. dy<0 opens the eyes wide, dy>0 narrows them.",
+     "ids": [
+      "last-lid-l",
+      "last-lid-r"
+     ],
+     "at": [
+      826,
+      172
+     ],
+     "range": {
+      "dy": [
+       -14,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail: four broad turns of tin, wound tight, with the brush on top. sy<1 presses it down even more, sy>1 lets it spring up. deg<0 leans it to the left.",
+     "at": [
+      1080,
+      184
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.84,
+       1.14
+      ]
+     },
+     "sleep": {
+      "sy": 0.72,
+      "deg": 8,
+      "dy": 6
+     }
+    },
+    "last-brush": {
+     "what": "The big wet brush on top of the coil. It points to the left, like a hammer that's cocked. deg<0 lowers it, deg>0 raises it.",
+     "at": [
+      1078,
+      104
+     ],
+     "range": {
+      "deg": [
+       -14,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 14
+     }
+    },
+    "last-leg-ff": {
+     "what": "The far front leg on the left. dy<0 lifts it to stamp, deg>0 swings it forward (left).",
+     "at": [
+      828,
+      270
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-leg-fn": {
+     "what": "The near front leg. dy<0 lifts it to stamp.",
+     "at": [
+      922,
+      320
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-leg-hn": {
+     "what": "The near hind leg. dy<0 lifts it to stamp.",
+     "at": [
+      1138,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-leg-hf": {
+     "what": "The far hind leg.",
+     "at": [
+      1066,
+      280
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs folded beside the body. Only while it sleeps, never when awake",
+     "show": [
+      "last-legs-folded",
+      "last-belly-folded"
+     ],
+     "hide": [
+      "last-stand-far",
+      "last-stand-near"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-ff": {
+     "deg": 118,
+     "dx": -30,
+     "dy": -20,
+     "sx": 0.86,
+     "sy": 1.24
+    },
+    "last-head": {
+     "deg": 5,
+     "dx": 14
+    },
+    "last-lids": {
+     "dy": -7
+    },
+    "last-pupils": {
+     "dx": 1,
+     "dy": 1
+    }
+   },
+   "ideas": {
+    "idle": "It stands guard. It braces itself, and the coil of the tail quivers under its own force, the brush flicks, the eyes go left and right under straight lids, an ear turns.",
+    "working": "It marches on the spot like clockwork: one leg after the other stamps in a strict rhythm, the coil is pressed down with each beat, the brush beats time.",
+    "needs-you": "It holds the far front leg up next to its head and keeps it there, calm, mouth shut, eyes on you.",
+    "startled": "Lids up, ears up, the coil shoots up a bit, then it's pressed down again.",
+    "celebrating": "It crouches deep, the coil is pressed flat, then it lets go: a heavy jump, lands with all its weight. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "Its spring has run down: it lies on its belly with its legs folded, chin on the floor, ears hanging. Very slow breaths.",
+    "stuck": "Its eyes stay OPEN and dazed, lids up. It lies on its back like a tipped toy, legs in the air."
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "last-hip": {
+      "deg": 2
+     },
+     "last-head": {
+      "deg": 24
+     },
+     "last-tail": {
+      "sy": 0.45,
+      "dx": 30
+     },
+     "last-brush": {
+      "deg": 100,
+      "dx": 20
+     },
+     "last-ear-l": {
+      "deg": -20
+     },
+     "last-ear-r": {
+      "deg": 75
+     },
+     "last-lids": {
+      "dy": -14
+     },
+     "last-pupils": {
+      "dx": 3
+     },
+     "last-leg-ff": {
+      "deg": 14
+     },
+     "last-leg-fn": {
+      "deg": -7
+     },
+     "last-leg-hn": {
+      "deg": 9
+     }
+    }
+   }
+  }
+ }
+}

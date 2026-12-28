@@ -1,0 +1,40 @@
+[package]
+name = "clankemon-mind"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clankemon-events.workspace = true
+clankemon-turns.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+ureq = { version = "3.6", features = ["json"] }
+clankemon-core.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+getrandom = "0.4"
+security-framework = "3"
+
+# The keyring of Linux. GPUI has the same one, with the same parts.
+[target.'cfg(target_os = "linux")'.dependencies]
+async-io = "2"
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+getrandom = "0.4"
+oo7 = { version = "0.7.3", default-features = false, features = ["async-std", "native_crypto"] }
+
+# The encryption for a Mac, so that every system tests it.
+[dev-dependencies]
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+getrandom = "0.4"
+
+[lints]
+workspace = true

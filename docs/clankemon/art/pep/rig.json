@@ -1,0 +1,1023 @@
+{
+ "about": "A dragon that's a chili pepper: glossy waxy skin, a green stem with leaves for a crest, small green wings. Hot-headed: its cheeks puff, its eyes water, and a moment later it's over.",
+ "forms": {
+  "baby": {
+   "about": "A small, plump green pepper on four stub feet. The head is most of it. It holds its breath, because it's angry about something small: cheeks full, mouth a tight wavy line, wet eyes. A stubby wing is pressed to its side, and its tail with the red tip points up at the back. It looks at the viewer.",
+   "box": [
+    -75,
+    165,
+    410,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round body behind the head, for breathing.",
+     "at": [
+      190,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the stem. sx>1 with sy<1 puffs up both cheeks: it holds its breath. deg tilts it, dy<0 lifts it, dy>0 sinks to the floor.",
+     "ids": [
+      "baby-head-hold"
+     ],
+     "at": [
+      136,
+      420
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       8
+      ],
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 21,
+      "deg": -3,
+      "sy": 0.96
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      130,
+      344
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-crest": {
+     "what": "The stem with its small leaves on top of the head. deg wags it, dy<0 pops it up a little, like the lid of a pot.",
+     "at": [
+      136,
+      274
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       1
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "baby-wing": {
+     "what": "The stubby wing at the right. deg<0 folds it in, deg>0 opens it. Small, quick beats that lead nowhere.",
+     "at": [
+      202,
+      372
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ],
+      "sy": [
+       0.95,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail at the right with the red tip. deg wags it.",
+     "at": [
+      208,
+      412
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-arm-far": {
+     "what": "The front leg at the left. deg>0 lifts the foot forward a little.",
+     "at": [
+      94,
+      394
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     }
+    },
+    "baby-paw-far": {
+     "what": "The foot of that leg. deg>0 lifts the toes.",
+     "at": [
+      94,
+      428
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The front foot in the middle. deg>0 taps with the toes.",
+     "at": [
+      182,
+      428
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ]
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The hind foot at the right.",
+     "at": [
+      236,
+      428
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": -152,
+    "pose": {
+     "baby-head": {
+      "deg": 10
+     },
+     "baby-crest": {
+      "deg": -14
+     },
+     "baby-tail": {
+      "deg": -34
+     },
+     "baby-arm-far": {
+      "deg": 18,
+      "dy": -6
+     },
+     "baby-arm": {
+      "deg": -8
+     },
+     "baby-leg-hind": {
+      "deg": -20
+     },
+     "baby-wing": {
+      "deg": 30
+     }
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 146,
+     "dx": -42,
+     "dy": -78,
+     "sx": 1.15,
+     "sy": 1.6
+    },
+    "baby-head": {
+     "deg": 3,
+     "dx": 3
+    }
+   },
+   "ideas": {
+    "idle": "It holds its breath: the head swells (sx up, sy down) for two seconds, trembles a tiny bit, the stem pops up, and then it lets go and sinks, as if nothing had been. The tail wags.",
+    "working": "It stamps with its front foot in a quick rhythm, the head nods along, the wing buzzes, and the stem wobbles.",
+    "needs-you": "It looks up at the viewer with wet eyes, cheeks a bit puffed.",
+    "celebrating": "It hops and laughs: mouth-open and eyes-glad are BOTH on from the start of the jump until it has landed. In between, the wing beats fast, the stem flies up and lands late.",
+    "sleeping": "Flat like a cushion, chin on the floor. Slow breath in the head and body, the stem tips to the side.",
+    "stuck": "It has rolled over like a pepper that fell from the table, feet in the air."
+   }
+  },
+  "grown": {
+   "about": "A glossy dragon on four thick legs, with its front low and its rump high, like a dog that wants to play or a sneeze that's coming. Its tail stands up at the right like the tip of a chili. A yellow glow sits in its full cheek and throat. It looks to the left with wet, cross eyes. Its small wings are folded.",
+   "box": [
+    120,
+    -40,
+    735,
+    505
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      496,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 sinks at the back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      436,
+      390
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 18,
+      "deg": 15
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      516,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the crest. deg>0 lifts the nose, deg<0 lowers it. sx>1 with sy<1 puffs up the cheeks.",
+     "at": [
+      446,
+      340
+     ],
+     "range": {
+      "deg": [
+       -9,
+       13
+      ],
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -12,
+       8
+      ],
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": -17,
+      "dy": 20,
+      "dx": -6
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      366,
+      284
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-crest": {
+     "what": "The green stem with its two long leaves, like horns. deg wags it, dy<0 pops it up a little.",
+     "at": [
+      420,
+      232
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -6,
+       1
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-wing": {
+     "what": "The near wing, folded. deg>0 opens it to the right, deg<0 folds it in.",
+     "at": [
+      512,
+      318
+     ],
+     "range": {
+      "deg": [
+       -6,
+       22
+      ],
+      "sy": [
+       0.95,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "sy": 0.92
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, folded. Moves with the near one.",
+     "at": [
+      518,
+      262
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-tail": {
+     "what": "The thick tail that stands up at the right. deg>0 lowers it to the right, deg<0 swings it to the left.",
+     "at": [
+      620,
+      262
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 60
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The pointed tip of the tail. deg bends it.",
+     "at": [
+      669,
+      150
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far front leg at the left. deg>0 lifts the foot forward a little.",
+     "at": [
+      380,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "grown-paw-far": {
+     "what": "The foot of the far front leg. deg>0 lifts the toes.",
+     "at": [
+      362,
+      424
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The near front leg. deg>0 moves the foot forward a little.",
+     "at": [
+      484,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ]
+     }
+    },
+    "grown-paw": {
+     "what": "The foot of the near front leg. deg>0 taps with the toes.",
+     "at": [
+      472,
+      426
+     ],
+     "range": {
+      "deg": [
+       -2,
+       11
+      ]
+     }
+    },
+    "grown-leg": {
+     "what": "The near hind leg.",
+     "at": [
+      610,
+      280
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far hind leg.",
+     "at": [
+      586,
+      290
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut"
+     ]
+    },
+    "legs-in": {
+     "what": "folded legs, only while it sleeps",
+     "show": [
+      "grown-rest",
+      "grown-rest-back"
+     ],
+     "hide": [
+      "grown-stand-1",
+      "grown-stand-2",
+      "grown-stand-3",
+      "grown-stand-4"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-in"
+   ],
+   "raise": {
+    "grown-arm-far": {
+     "deg": 134,
+     "dx": -88,
+     "dy": -74,
+     "sy": 1.3,
+     "sx": 1.05
+    },
+    "grown-paw-far": {
+     "deg": 16
+    },
+    "grown-head": {
+     "deg": 5,
+     "dx": 4
+    }
+   },
+   "ideas": {
+    "idle": "The anger builds: the cheeks puff, the body crouches, the tail stiffens and its tip trembles, the leaves go up. Then all of it falls back at once, it blinks, and looks around as if nothing had happened.",
+    "working": "It scratches with the near front foot in a fast rhythm, head low and nodding, the tail swings, the wings twitch.",
+    "needs-you": "The head comes up, it looks at the viewer, cheeks full.",
+    "celebrating": "It bounces with its rump and tail high, laughs with mouth-open and eyes-glad during the jump, and both wings beat.",
+    "sleeping": "Lies on its folded legs, chin on the floor, tail down behind it. Slow breath, now and then a cheek puffs.",
+    "stuck": "It has fallen over on its back, all four legs up."
+   }
+  },
+  "last": {
+   "about": "A big, heavy, shiny red dragon that sits on its haunches. The body is a mountain with deep folds, like a habanero. The whole chest glows yellow. Thick front legs stand wide, small wings are folded, and the tail curls up at the right. It looks to the viewer's left, cross and wet-eyed, holding its breath. It moves slowly, and the folds follow late.",
+   "box": [
+    528,
+    -65,
+    722,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      920,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The mountain of a body with the glowing chest, for breathing: sy>1 swells.",
+     "at": [
+      920,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.02
+     }
+    },
+    "last-head": {
+     "what": "The heavy head with the crest. deg>0 lifts the nose, deg<0 lowers it. sx>1 with sy<1 puffs up the cheeks.",
+     "ids": [
+      "last-head-hold"
+     ],
+     "at": [
+      820,
+      220
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       14
+      ],
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 136,
+      "deg": -3,
+      "dx": -4
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      766,
+      150
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-crest": {
+     "what": "The green stem with its two leaves like horns. deg wags it, dy<0 pops it up a little.",
+     "at": [
+      782,
+      100
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       1
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-wing": {
+     "what": "The near wing, small and folded. deg>0 opens it to the right, deg<0 folds it in.",
+     "at": [
+      960,
+      262
+     ],
+     "range": {
+      "deg": [
+       -5,
+       18
+      ],
+      "dy": [
+       -3,
+       6
+      ],
+      "sy": [
+       0.95,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "dy": 18,
+      "sy": 0.94
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing behind the back.",
+     "at": [
+      904,
+      134
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail that curls up at the right. deg sways it.",
+     "at": [
+      1080,
+      412
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-tail-tip": {
+     "what": "The pointed tip of the tail. deg bends it.",
+     "at": [
+      1192,
+      364
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg at the left. deg>0 lifts the foot forward a little.",
+     "at": [
+      752,
+      322
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ]
+     }
+    },
+    "last-paw-far": {
+     "what": "The foot of the far front leg. deg>0 lifts the toes.",
+     "at": [
+      728,
+      424
+     ],
+     "range": {
+      "deg": [
+       -4,
+       12
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The near front leg, a pillar.",
+     "at": [
+      900,
+      280
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-paw": {
+     "what": "The foot of the near front leg. deg>0 taps with the toes.",
+     "at": [
+      930,
+      424
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ]
+     }
+    },
+    "last-leg": {
+     "what": "The near haunch with its foot.",
+     "at": [
+      1040,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing, only for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": -172,
+    "pose": {
+     "last-head": {
+      "deg": 10,
+      "dy": -6
+     },
+     "last-wing": {
+      "deg": -5
+     },
+     "last-wing-far": {
+      "deg": -30
+     },
+     "last-tail": {
+      "deg": -60
+     },
+     "last-arm-far": {
+      "deg": 16
+     },
+     "last-paw-far": {
+      "deg": 14
+     },
+     "last-arm": {
+      "deg": 4
+     },
+     "last-paw": {
+      "deg": 8
+     },
+     "last-leg": {
+      "deg": -6
+     }
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 128,
+     "dx": -30,
+     "dy": -104,
+     "sy": 1.4,
+     "sx": 1.05
+    },
+    "last-paw-far": {
+     "deg": 14
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "Like a volcano that thinks about it: the chest swells, the cheeks puff, the leaves go up, the tail tip trembles. Then a long breath out, and it sinks back. Long pauses.",
+    "working": "It stamps slowly and heavily with the near front foot, the body shakes a bit later, the head nods.",
+    "needs-you": "It looks at the viewer, chest swollen, patient for once.",
+    "celebrating": "One heavy hop with squash and stretch, mouth-open and eyes-glad during the jump, wings beat like a chick's.",
+    "sleeping": "The head lies on the front feet, the mountain rises and sinks very slowly.",
+    "stuck": "It has tipped over onto its side or its back, legs up."
+   }
+  }
+ }
+}

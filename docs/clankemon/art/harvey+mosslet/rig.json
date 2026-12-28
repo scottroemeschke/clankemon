@@ -1,0 +1,1223 @@
+{
+ "about": "A Therizinosaurus made of moss that dries into hay. It has the longest claws there are, like scythes, and is extremely careful with them. It's soft, heavy and slow, and does everything thoroughly. The moss is springy, the straw rustles and swings after each move.",
+ "forms": {
+  "baby": {
+   "about": "It crouches, facing left, mostly head. Its little hands end in claws that are too long for it, and they lie in front of it on the ground.",
+   "box": [
+    -30,
+    100,
+    410,
+    380
+   ],
+   "joints": {
+    "baby-all": {
+     "at": [
+      190,
+      445
+     ],
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-pupils": {
+     "at": [
+      118,
+      318
+     ],
+     "what": "Both pupils. They look where it works: dx<0 is left, dy>0 is down, at its own claws.",
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-tuft": {
+     "at": [
+      147,
+      258
+     ],
+     "what": "One blade of grass and one straw on top of its head. They bob after each move.",
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-hip": {
+     "at": [
+      200,
+      425
+     ],
+     "what": "Everything above the feet. dy>0 crouches, deg<0 leans forward (left).",
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-arm-far-hold",
+      "baby-body-hold",
+      "baby-arm-near-hold",
+      "baby-head-hold"
+     ]
+    },
+    "baby-body": {
+     "at": [
+      200,
+      435
+     ],
+     "what": "The round body of moss. It breathes with sx and sy.",
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "at": [
+      180,
+      370
+     ],
+     "what": "The big head. deg>0 lifts the beak, deg<0 lowers it.",
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 9
+     }
+    },
+    "baby-tail": {
+     "at": [
+      236,
+      396
+     ],
+     "what": "A short tail of grass and one first straw. deg wags it.",
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-arm-near-level": {
+     "at": [
+      204,
+      400
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 0.9
+      }
+     }
+    },
+    "baby-arm-far-level": {
+     "at": [
+      144,
+      394
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 0.9
+      }
+     }
+    },
+    "baby-arm-near": {
+     "at": [
+      204,
+      400
+     ],
+     "what": "The near arm with three scythes that are still far too long. deg>0 lifts the claws forward and up.",
+     "range": {
+      "deg": [
+       -3,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-arm-far": {
+     "at": [
+      144,
+      394
+     ],
+     "what": "The far arm with its scythes. deg>0 lifts the claws.",
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-leg-near": {
+     "at": [
+      222,
+      428
+     ],
+     "what": "The near foot, flat on the ground.",
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "at": [
+      156,
+      428
+     ],
+     "what": "The far foot, flat on the ground.",
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-a",
+      "baby-eyes-b"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": 124,
+     "dx": 30,
+     "dy": -44
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and looks at one of its own claws, then lifts it a little, very carefully, and puts it down again. Once it trips over its own claws a little.",
+    "working": "It mows: the near claws go down and to the left in one calm, short swing, and back, again and again, always the same way. The hay rustles after each swing, and it checks the cut with a small nod.",
+    "needs-you": "One hand with its scythes stays high up next to its head until you answer. The fingers wave a little. Eyes open, a calm face, the mouth shut.",
+    "celebrating": "It hops twice and swings its claws, very careful not to cut anything. eyes-glad and mouth-open are on from 0.1 s to 1.3 s.",
+    "sleeping": "It has laid itself down in its own hay, chin on its claws. Slow, deep breaths. Now and then a straw twitches.",
+    "stuck": "It lies on its back with all scythes in the air and looks up, dazed. Its eyes stay OPEN and dazed. The mouth stays shut. A hand moves a little, and falls back."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "baby-tuft": {
+      "deg": -16
+     },
+     "baby-head": {
+      "deg": 36
+     },
+     "baby-tail": {
+      "deg": 75
+     },
+     "baby-arm-near": {
+      "deg": 40
+     },
+     "baby-arm-far": {
+      "deg": -10
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands upright on two short legs, facing left, with a long neck. Both arms are held out in front, with claws like scythes. A long coat of hay lies on its back and flank, close to the body.",
+   "box": [
+    260,
+    -60,
+    500,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "at": [
+      545,
+      445
+     ],
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-pupils": {
+     "at": [
+      410,
+      136
+     ],
+     "what": "Both pupils. They look where it works: dx<0 is left, dy>0 is down, at its own claws.",
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-tuft": {
+     "at": [
+      442,
+      96
+     ],
+     "what": "One blade of grass and one straw on top of its head. They bob after each move.",
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-hip": {
+     "at": [
+      545,
+      405
+     ],
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     },
+     "ids": [
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-coat-a-hold",
+      "grown-neck-hold",
+      "grown-arm-near-hold"
+     ]
+    },
+    "grown-tail-hold": {
+     "at": [
+      600,
+      445
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.008
+      }
+     }
+    },
+    "grown-tail": {
+     "at": [
+      600,
+      355
+     ],
+     "what": "The plaited tail of straw. deg<0 lifts its tip.",
+     "range": {
+      "deg": [
+       -10,
+       1
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-tail-tip": {
+     "at": [
+      690,
+      426
+     ],
+     "what": "The loose straws at the tip of the tail.",
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     }
+    },
+    "grown-body": {
+     "at": [
+      550,
+      408
+     ],
+     "what": "The round belly of moss and the coat of hay. It breathes with sx and sy.",
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-coat-c": {
+     "at": [
+      580,
+      300
+     ],
+     "what": "The lowest strands of its long coat of hay. They sway very little, close to the body.",
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "grown-coat-b": {
+     "at": [
+      575,
+      260
+     ],
+     "what": "The middle strands of its coat of hay. They sway very little.",
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "grown-coat-a": {
+     "at": [
+      560,
+      230
+     ],
+     "what": "The upper strands of its coat, where moss turns into hay. They sway very little.",
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "grown-neck": {
+     "at": [
+      548,
+      262
+     ],
+     "what": "The long neck with the head. deg<0 bends it forward and down, deg>0 pulls it back.",
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "grown-head": {
+     "at": [
+      462,
+      172
+     ],
+     "what": "The head. deg>0 lifts the beak, deg<0 lowers it.",
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-arm-near-level": {
+     "at": [
+      545,
+      300
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.42
+      }
+     }
+    },
+    "grown-arm-near": {
+     "at": [
+      540,
+      304
+     ],
+     "what": "The near arm with its three scythes. deg>0 lifts it forward and up, deg<0 mows down.",
+     "range": {
+      "deg": [
+       -4,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-hand-near": {
+     "at": [
+      458,
+      340
+     ],
+     "what": "The near hand with its scythes. deg>0 lifts the claws.",
+     "range": {
+      "deg": [
+       -4,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-arm-far": {
+     "at": [
+      490,
+      276
+     ],
+     "what": "The far arm with its three scythes. deg>0 lifts it, deg<0 lowers it.",
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-hand-far": {
+     "at": [
+      436,
+      280
+     ],
+     "what": "The far hand with its scythes.",
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     }
+    },
+    "grown-brow-near": {
+     "at": [
+      420,
+      120
+     ],
+     "what": "The near eyebrow of hay. dy<0 raises it, deg<0 lifts its outer end.",
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -14,
+       8
+      ]
+     }
+    },
+    "grown-brow-far": {
+     "at": [
+      404,
+      118
+     ],
+     "what": "The far eyebrow of hay. dy<0 raises it.",
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -8,
+       12
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "at": [
+      578,
+      385
+     ],
+     "what": "The near leg, flat on the ground.",
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "at": [
+      504,
+      390
+     ],
+     "what": "The far leg, flat on the ground.",
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-a",
+      "grown-eyes-b"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": 112
+    },
+    "grown-hand-near": {
+     "deg": 10
+    },
+    "grown-neck": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and looks at one of its own claws, then lifts it a little, very carefully, and puts it down again. Its eyebrows move while it thinks about the cut.",
+    "working": "It mows: the near claws go down and to the left in one calm, short swing, and back, again and again, always the same way. The hay rustles after each swing, and it checks the cut with a small nod.",
+    "needs-you": "One hand with its scythes stays high up next to its head until you answer. The fingers wave a little. Eyes open, a calm face, the mouth shut.",
+    "celebrating": "It hops twice and laughs. The scythes are NEVER in front of its face: arm-near and hand-near stay at deg 6 or less all the time. Only arm-far swings, up to deg 20, and the neck and the coat of hay bounce. eyes-glad and mouth-open are on from 0.1 s to 1.3 s.",
+    "sleeping": "It has laid itself down in its own hay, chin on its claws. Slow, deep breaths. Now and then a straw twitches.",
+    "stuck": "It lies on its back with all scythes in the air and looks up, dazed. Its eyes stay OPEN and dazed. The mouth stays shut. A hand moves a little, and falls back."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "grown-tuft": {
+      "deg": 16
+     },
+     "grown-neck": {
+      "deg": -38
+     },
+     "grown-head": {
+      "deg": -38
+     },
+     "grown-arm-near": {
+      "deg": -30
+     },
+     "grown-arm-far": {
+      "deg": 20
+     },
+     "grown-leg-near": {
+      "deg": 35
+     },
+     "grown-tail": {
+      "deg": -75
+     },
+     "grown-tail-tip": {
+      "deg": -16
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge and heavy, with a high round back full of long hay, facing left. It leans on both hands, with giant scythes flat on the ground in front of it. Back, neck and tail are one line, and its face is small and gentle.",
+   "box": [
+    640,
+    -70,
+    590,
+    550
+   ],
+   "joints": {
+    "last-all": {
+     "at": [
+      960,
+      445
+     ],
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-pupils": {
+     "at": [
+      760,
+      190
+     ],
+     "what": "Both pupils. They look where it works: dx<0 is left, dy>0 is down, at its own claws.",
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-tuft": {
+     "at": [
+      797,
+      150
+     ],
+     "what": "One blade of grass and one straw on top of its head. They bob after each move.",
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-hip": {
+     "at": [
+      980,
+      425
+     ],
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     },
+     "ids": [
+      "last-arm-far-hold",
+      "last-body-hold",
+      "last-neck-hold",
+      "last-arm-near-hold",
+      "last-stack-hold",
+      "last-forearm-near-hold"
+     ]
+    },
+    "last-tail-hold": {
+     "at": [
+      1060,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.008
+      }
+     }
+    },
+    "last-tail": {
+     "at": [
+      1100,
+      385
+     ],
+     "what": "The short, thick plait of straw on the ground.",
+     "range": {
+      "deg": [
+       -4,
+       1
+      ]
+     }
+    },
+    "last-body": {
+     "at": [
+      980,
+      435
+     ],
+     "what": "The heavy body with the lower rows of hay. It breathes with sx and sy.",
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-coat-d": {
+     "at": [
+      1020,
+      250
+     ],
+     "what": "The lowest long strands of hay on its flank. They sway very little.",
+     "range": {
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "last-coat-c": {
+     "at": [
+      1010,
+      190
+     ],
+     "what": "The middle strands of hay on its flank. They sway very little.",
+     "range": {
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "last-stack": {
+     "at": [
+      980,
+      435
+     ],
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     }
+    },
+    "last-arm-near": {
+     "at": [
+      980,
+      435
+     ],
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     }
+    },
+    "last-coat-b": {
+     "at": [
+      990,
+      130
+     ],
+     "what": "The upper strands of hay on its hump. They sway very little.",
+     "range": {
+      "deg": [
+       -1.2,
+       1.2
+      ]
+     }
+    },
+    "last-coat-a": {
+     "at": [
+      970,
+      105
+     ],
+     "what": "The strands at the top of its hump, where moss turns into hay. They sway very little.",
+     "range": {
+      "deg": [
+       -1.2,
+       1.2
+      ]
+     }
+    },
+    "last-peak": {
+     "at": [
+      990,
+      96
+     ],
+     "what": "Three single straws on top of its hump.",
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-neck": {
+     "at": [
+      930,
+      220
+     ],
+     "what": "The thick neck with the head. deg<0 bends it down, deg>0 lifts it.",
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-head": {
+     "at": [
+      828,
+      216
+     ],
+     "what": "The head. deg>0 lifts the beak, deg<0 lowers it.",
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-forearm-near-level": {
+     "at": [
+      968,
+      350
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.27
+      }
+     }
+    },
+    "last-forearm-near": {
+     "at": [
+      968,
+      350
+     ],
+     "what": "The huge near forearm with its three scythes on the ground. deg>0 lifts it, dx mows from right to left.",
+     "range": {
+      "deg": [
+       -1,
+       24
+      ],
+      "dx": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "last-hand-near": {
+     "at": [
+      868,
+      370
+     ],
+     "what": "The near hand with its scythes. deg>0 lifts the claws.",
+     "range": {
+      "deg": [
+       -1,
+       16
+      ]
+     }
+    },
+    "last-arm-far-level": {
+     "at": [
+      862,
+      310
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.36
+      }
+     }
+    },
+    "last-arm-far": {
+     "at": [
+      862,
+      310
+     ],
+     "what": "The far arm with its scythes on the ground. deg>0 lifts it.",
+     "range": {
+      "deg": [
+       -1,
+       18
+      ],
+      "dx": [
+       -10,
+       8
+      ]
+     }
+    },
+    "last-hand-far": {
+     "at": [
+      800,
+      362
+     ],
+     "what": "The far hand with its scythes.",
+     "range": {
+      "deg": [
+       -1,
+       14
+      ]
+     }
+    },
+    "last-brow-near": {
+     "at": [
+      770,
+      172
+     ],
+     "what": "The near eyebrow of hay. dy<0 raises it, deg<0 lifts its outer end.",
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -14,
+       8
+      ]
+     }
+    },
+    "last-brow-far": {
+     "at": [
+      754,
+      168
+     ],
+     "what": "The far eyebrow of hay. dy<0 raises it.",
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -8,
+       12
+      ]
+     }
+    },
+    "last-leg-near": {
+     "at": [
+      1012,
+      400
+     ],
+     "what": "The near leg, flat on the ground.",
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-far": {
+     "at": [
+      890,
+      410
+     ],
+     "what": "The far foot, flat on the ground.",
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-a",
+      "last-eyes-b"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-forearm-near": {
+     "deg": 78,
+     "dx": -36,
+     "dy": -24
+    },
+    "last-hand-near": {
+     "deg": 6
+    },
+    "last-neck": {
+     "deg": -4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and looks at one of its own claws, then lifts it a little, very carefully, and puts it down again. The hay on its back rustles.",
+    "working": "It mows: the near claws go down and to the left in one calm, short swing, and back, again and again, always the same way. The hay rustles after each swing, and it checks the cut with a small nod.",
+    "needs-you": "One hand with its scythes stays high up next to its head until you answer. The fingers wave a little. Eyes open, a calm face, the mouth shut.",
+    "celebrating": "It hops twice and laughs. The scythes are NEVER in front of its face: forearm-near and hand-near stay at deg 5 or less all the time, and the neck never goes below deg 0, it lifts the head to deg 8. The rows of hay and the peak bounce and rustle. eyes-glad and mouth-open are on from 0.1 s to 1.3 s.",
+    "sleeping": "It has laid itself down in its own hay, chin on its claws. Slow, deep breaths. Now and then a straw twitches.",
+    "stuck": "It lies on its back with all scythes in the air and looks up, dazed. Its eyes stay OPEN and dazed. The mouth stays shut. A hand moves a little, and falls back."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "last-body": {
+      "sy": 0.62
+     },
+     "last-neck": {
+      "dy": 85,
+      "deg": 10
+     },
+     "last-head": {
+      "deg": 4
+     },
+     "last-forearm-near": {
+      "dy": 30,
+      "deg": -35
+     },
+     "last-hand-near": {
+      "deg": -10
+     },
+     "last-arm-far": {
+      "dy": 30,
+      "deg": -30
+     },
+     "last-tail": {
+      "deg": -20
+     }
+    }
+   }
+  }
+ }
+}

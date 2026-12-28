@@ -1,0 +1,1072 @@
+{
+ "about": "A cow whose patches are the continents. Placid and very slow: it chews, looks into the distance, and does one thing at a time.",
+ "forms": {
+  "baby": {
+   "about": "A round cream calf that has flopped down on the ground, legs out to the left. Big head on the left, one big green patch on its side. It looks to the left and a bit toward you. It lies all the time.",
+   "box": [
+    -24,
+    150,
+    382,
+    326
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the round body with the patch.",
+     "at": [
+      210,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears. deg<0 lowers the muzzle to the left, deg>0 lifts it. dy>0 lets it sink.",
+     "at": [
+      130,
+      372
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 56,
+      "deg": -5,
+      "dx": -4
+     }
+    },
+    "baby-jaw": {
+     "what": "The lower jaw under the muzzle. It chews: dx goes slowly to the left and to the right, dy>0 opens it a little, like a cow that grinds grass.",
+     "at": [
+      104,
+      366
+     ],
+     "range": {
+      "dx": [
+       -8,
+       4
+      ],
+      "dy": [
+       -1,
+       3
+      ]
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      72,
+      298
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      162,
+      298
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. Normal: looks past you into the distance. dx looks left and right.",
+     "at": [
+      104,
+      314
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-leg-ff": {
+     "what": "The far front leg, stretched out to the left on the ground. deg>0 lifts the hoof off the ground. It's what it holds up when it needs you.",
+     "at": [
+      132,
+      406
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "baby-hoof-ff": {
+     "what": "Its hoof. deg>0 bends it up. This is the part that waves when the leg is up.",
+     "at": [
+      62,
+      432
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     }
+    },
+    "baby-leg-fn": {
+     "what": "The near front leg, stretched out to the left on the ground. deg>0 lifts the hoof.",
+     "at": [
+      164,
+      412
+     ],
+     "range": {
+      "deg": [
+       -1,
+       9
+      ]
+     }
+    },
+    "baby-leg-hn": {
+     "what": "The near hind leg, on the ground. dx slides it a little, deg>0 lifts the hoof.",
+     "at": [
+      254,
+      414
+     ],
+     "range": {
+      "deg": [
+       -1,
+       6
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail with a green tip, on the right. deg<0 swings it up and out, deg>0 in.",
+     "at": [
+      284,
+      380
+     ],
+     "range": {
+      "deg": [
+       -50,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-wrap",
+      "baby-eyes-closed-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails, and not for chewing",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-ff": {
+     "deg": 66,
+     "dx": -46,
+     "dy": -70,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "baby-hoof-ff": {
+     "deg": 12
+    },
+    "baby-head": {
+     "deg": 3,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It chews very slowly, the jaw goes from side to side, and it looks into the distance. An ear flicks once, the tail flops.",
+    "needs-you": "One front leg is up next to its head and stays there, the hoof waves a little. It looks at you calmly, mouth closed.",
+    "celebrating": "A clumsy hop on its bottom, ears and tail fly up, legs lift, eyes-glad and mouth-open are on during the hop.",
+    "sleeping": "The head lies on its front legs, the ears hang, the round body rises and sinks.",
+    "talking": "The head nods slowly, one ear lifts."
+   }
+  },
+  "grown": {
+   "about": "A big, deep cream cow, side-on, on four short stout legs. The body goes to the right, the head is on the left and turned a bit toward you. Very heavy and very calm: it moves slowly, and only one thing at a time.",
+   "box": [
+    190,
+    22,
+    690,
+    458
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, neck, head and tail. dy>0 crouches, deg<0 puts the weight forward (left).",
+     "at": [
+      570,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 48
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the barrel with the map.",
+     "at": [
+      570,
+      396
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-land-sa": {
+     "what": "The left one of the two big continents on its side. It drifts very, very slowly. dx<0 away from the other one.",
+     "at": [
+      515,
+      280
+     ],
+     "range": {
+      "dx": [
+       -6,
+       2
+      ],
+      "dy": [
+       -3,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-land-af": {
+     "what": "The right one of the two big continents. It drifts very, very slowly. dx>0 away from the other one.",
+     "at": [
+      604,
+      298
+     ],
+     "range": {
+      "dx": [
+       -2,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The neck. It follows the head a little. sy stretches it up, below 1 makes it sink.",
+     "at": [
+      440,
+      358
+     ],
+     "range": {
+      "sy": [
+       0.97,
+       1.03
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.5
+     }
+    },
+    "grown-head": {
+     "what": "The head with horns and ears. deg<0 lowers the muzzle to the left, deg>0 lifts it. dy>0 looks down.",
+     "at": [
+      410,
+      236
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 98,
+      "deg": -4
+     }
+    },
+    "grown-jaw": {
+     "what": "The lower jaw under the muzzle. It chews: dx goes slowly to the left and to the right, dy>0 opens it a little, like a cow that grinds grass.",
+     "at": [
+      372,
+      290
+     ],
+     "range": {
+      "dx": [
+       -22,
+       3
+      ],
+      "dy": [
+       -1,
+       4
+      ]
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      332,
+      166
+     ],
+     "range": {
+      "deg": [
+       -26,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      446,
+      170
+     ],
+     "range": {
+      "deg": [
+       -22,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. Normal: looks past you into the distance. dx looks left and right.",
+     "at": [
+      376,
+      194
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-leg-ff": {
+     "what": "The far front leg from the shoulder or hip. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it. It's what it holds up when it needs you.",
+     "at": [
+      452,
+      316
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-shin-ff": {
+     "what": "Its lower leg with the hoof, from the knee. deg bends it. This is the part that waves when the leg is up.",
+     "at": [
+      446,
+      390
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-fn": {
+     "what": "The near front leg from the shoulder or hip. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      500,
+      336
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-shin-fn": {
+     "what": "Its lower leg with the hoof, from the knee. deg bends it.",
+     "at": [
+      494,
+      392
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-hf": {
+     "what": "The far hind leg from the shoulder or hip. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      628,
+      336
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-shin-hf": {
+     "what": "Its lower leg with the hoof, from the knee. deg bends it.",
+     "at": [
+      622,
+      390
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-hn": {
+     "what": "The near hind leg from the shoulder or hip. deg>0 swings the hoof to the left, deg<0 to the right. dy<0 lifts it.",
+     "at": [
+      674,
+      320
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-shin-hn": {
+     "what": "Its lower leg with the hoof, from the knee. deg bends it.",
+     "at": [
+      668,
+      392
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, hangs down on the right. deg<0 swings it out to the right, deg>0 in.",
+     "at": [
+      708,
+      192
+     ],
+     "range": {
+      "deg": [
+       -32,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The green tuft at its end. deg<0 to the right.",
+     "at": [
+      734,
+      308
+     ],
+     "range": {
+      "deg": [
+       -35,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-wrap",
+      "grown-eyes-closed-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails, and not for chewing",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs folded under the body. Only while it sleeps, never when awake",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-stand-ff",
+      "grown-stand-fn",
+      "grown-stand-hf",
+      "grown-stand-hn"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "grown-leg-ff": {
+     "deg": 112,
+     "dx": -100,
+     "dy": -46
+    },
+    "grown-shin-ff": {
+     "deg": 44
+    },
+    "grown-head": {
+     "deg": 3,
+     "dx": 10
+    }
+   },
+   "ideas": {
+    "idle": "It chews: the jaw goes slowly to one side and back, again and again. It looks into the distance, one ear flicks, the tail swings once.",
+    "working": "It chews on a plan: the jaw grinds in a steady rhythm, the two continents on its side drift apart and back, the tail swings from side to side and it shifts its weight from one hoof to the other.",
+    "needs-you": "One front leg is up high next to its head and stays there. The hoof waves a little. It looks at the human, calm, mouth closed.",
+    "startled": "It stops chewing, ears up, and looks. That's all.",
+    "celebrating": "A heavy jump with all four hooves, ears and tail fly up, eyes-glad and mouth-open are on during the jump. It lands with all its weight.",
+    "sleeping": "It has lain down like a cow in a meadow, legs folded, chin on the ground, and breathes slowly.",
+    "talking": "The head nods slowly, an ear and the tail go along."
+   }
+  },
+  "last": {
+   "about": "A huge bull that has lain down for good, like a mountain. Its barrel is a globe with continents, with a mountain range on top. The broad horned head is in front of it on the left. One foreleg is stretched out to the left. Enormously heavy: slow, small movements. It lies all the time.",
+   "box": [
+    590,
+    -50,
+    650,
+    526
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps with everything. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the globe with the mountains.",
+     "at": [
+      960,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-ridge": {
+     "what": "The mountains on its spine. They rise and sink very slowly: sy above 1 makes them grow.",
+     "at": [
+      990,
+      170
+     ],
+     "range": {
+      "sy": [
+       0.96,
+       1.09
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The broad head with horns and ears. deg<0 lowers the muzzle to the left, deg>0 lifts it. dy>0 lets it sink.",
+     "at": [
+      830,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 88,
+      "deg": -4,
+      "dx": -4
+     }
+    },
+    "last-jaw": {
+     "what": "The lower jaw under the muzzle. It chews: dx goes slowly to the left and to the right, dy>0 opens it a little, like a cow that grinds grass.",
+     "at": [
+      804,
+      310
+     ],
+     "range": {
+      "dx": [
+       -24,
+       2
+      ],
+      "dy": [
+       -1,
+       4
+      ]
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      744,
+      214
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      880,
+      214
+     ],
+     "range": {
+      "deg": [
+       -18,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-tuft": {
+     "what": "The mossy hair on its forehead. It bounces softly.",
+     "at": [
+      812,
+      200
+     ],
+     "range": {
+      "sy": [
+       0.95,
+       1.06
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. Normal: looks past you into the distance. dx looks left and right.",
+     "at": [
+      804,
+      233
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-leg-ff": {
+     "what": "The far foreleg, stretched out to the left on the ground. deg>0 lifts the hoof off the ground. It's what it holds up when it needs you.",
+     "at": [
+      788,
+      398
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "last-hoof-ff": {
+     "what": "Its hoof. deg>0 bends it up. This is the part that waves when the leg is up.",
+     "at": [
+      712,
+      430
+     ],
+     "range": {
+      "deg": [
+       -10,
+       22
+      ]
+     }
+    },
+    "last-leg-fn": {
+     "what": "The near foreleg, on the ground. deg>0 lifts the hoof a little and lets it drop with a thud.",
+     "at": [
+      868,
+      388
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ]
+     }
+    },
+    "last-hoof-fn": {
+     "what": "Its hoof. deg>0 bends it up.",
+     "at": [
+      774,
+      428
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     }
+    },
+    "last-leg-hn": {
+     "what": "The near hind leg, on the ground. deg>0 lifts the hoof a little.",
+     "at": [
+      1088,
+      394
+     ],
+     "range": {
+      "deg": [
+       -1,
+       4
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail on the right, its green tuft lies on the ground. deg<0 lifts the tuft up to the right and lets it drop.",
+     "at": [
+      1130,
+      386
+     ],
+     "range": {
+      "deg": [
+       -34,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-wrap",
+      "last-eyes-closed-wrap"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails, and not for chewing",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-ff": {
+     "deg": 66,
+     "dx": -52,
+     "dy": -116,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "last-hoof-ff": {
+     "deg": 14
+    },
+    "last-head": {
+     "deg": 4,
+     "dx": 16
+    }
+   },
+   "ideas": {
+    "idle": "It chews: the jaw goes very slowly from side to side. The globe breathes, an ear flicks, the tuft of the tail lifts and drops.",
+    "working": "It moves mountains: the ridge rises slowly and settles, while the jaw grinds in a steady rhythm. The near hoof taps the ground, and the tail thumps.",
+    "needs-you": "The far foreleg is up high next to its head and stays there. The hoof waves a little. It looks at the human, calm, mouth closed.",
+    "startled": "It stops chewing, the ears go up, and it looks. That's all.",
+    "celebrating": "The whole mountain hops once, ears, tail and hooves fly up, eyes-glad and mouth-open are on during the jump. It comes down with a thud and the ridge shakes.",
+    "sleeping": "The chin lies on the ground, the ears hang, and the globe rises and sinks very slowly like a hill that breathes.",
+    "talking": "The head nods slowly, an ear goes along."
+   },
+   "fallen": {
+    "turn": 194,
+    "pose": {
+     "last-head": {
+      "deg": -14,
+      "dy": -4
+     },
+     "last-leg-ff": {
+      "deg": -42,
+      "dx": 10,
+      "dy": -14
+     },
+     "last-leg-fn": {
+      "deg": -14
+     },
+     "last-hoof-fn": {
+      "deg": 14
+     },
+     "last-leg-hn": {
+      "deg": -34,
+      "dy": -16
+     },
+     "last-tail": {
+      "deg": -70
+     },
+     "last-ear-far": {
+      "deg": 40
+     },
+     "last-ear-near": {
+      "deg": -20
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,838 @@
+{
+ "about": "A dipper, a round little bird that bobs its knees all day. It is also a roller coaster: red rails run from its forehead down its back, and its wings are a trestle of white beams with stars. It is giddy: it's afraid of the drop, and can't wait for it.",
+ "forms": {
+  "baby": {
+   "about": "A ball of a chick that squats on two short feet and looks up. Its short track ends in a star at its tail.",
+   "box": [
+    -20,
+    120,
+    370,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps, sy<1 squashes.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 bobs down into its knees, which this bird does all the time. deg<0 leans forward, to the left.",
+     "ids": [
+      "baby-body-hold",
+      "baby-arm-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      180,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-body": {
+     "what": "The round body. sx and sy breathe.",
+     "at": [
+      185,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sx": 1.02,
+      "sy": 0.99
+     }
+    },
+    "baby-head": {
+     "what": "The big head, with the front of the track on it. deg<0 lowers the beak, deg>0 lifts it. The track is joined at the neck, so only small turns.",
+     "at": [
+      238,
+      345
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 toward the human, dy<0 up.",
+     "at": [
+      154,
+      342
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 is excited, dy>0 calm.",
+     "at": [
+      154,
+      342
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-wing": {
+     "what": "The folded wing, a trestle of white beams with stars. deg<0 lifts it away to the right and up.",
+     "at": [
+      226,
+      374
+     ],
+     "range": {
+      "deg": [
+       -22,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near leg and foot. deg only a little.",
+     "at": [
+      206,
+      425
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far leg and foot. deg only a little.",
+     "at": [
+      140,
+      425
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The far wing. It's hidden behind the body, and only comes out when it's raised.",
+     "at": [
+      124,
+      384
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-open-hold",
+      "baby-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": -97,
+     "dx": -14,
+     "dy": -8,
+     "sx": 1.15,
+     "sy": 1.15
+    },
+    "baby-head": {
+     "deg": 3
+    }
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "baby-hip": {
+      "deg": -6
+     },
+     "baby-head": {
+      "deg": -12
+     },
+     "baby-wing": {
+      "deg": -60
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It bobs in its knees twice, quickly, stops, and looks up at how high it all is. A blink.",
+    "needs-you": "It holds its little far wing (arm) up high and looks at you.",
+    "celebrating": "It squats down deep, hops up, lands, squashes, and hops once more. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "It has sunk down on its feet, the head has dropped forward. It breathes slowly.",
+    "stuck": "It lies on its back. A foot twitches. Its eyes stay OPEN and dazed, eyes-closed only for one or two short blinks. mouth-open stays off."
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two red legs, its tail straight up. The track goes down its back into a dip and up the tail.",
+   "box": [
+    262,
+    -20,
+    518,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps, sy<1 squashes.",
+     "at": [
+      532,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 bobs down into its knees, which this bird does all the time. deg<0 leans forward, to the left.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-arm-hold",
+      "grown-wing-hold",
+      "grown-head-hold",
+      "grown-spine-hold"
+     ],
+     "at": [
+      534,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 31
+     }
+    },
+    "grown-body": {
+     "what": "The round body. sx and sy breathe.",
+     "at": [
+      530,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sx": 1.02,
+      "sy": 0.99
+     }
+    },
+    "grown-head": {
+     "what": "The big head, with the front of the track on it. deg<0 lowers the beak, deg>0 lifts it. The track is joined at the neck, so only small turns.",
+     "at": [
+      561,
+      238
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 toward the human, dy<0 up.",
+     "at": [
+      460,
+      204
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is excited, dy>0 calm.",
+     "at": [
+      460,
+      204
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-wing": {
+     "what": "The folded wing, a trestle of white beams with stars. deg<0 lifts it away to the right and up.",
+     "at": [
+      526,
+      280
+     ],
+     "range": {
+      "deg": [
+       -24,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg and foot. deg only a little.",
+     "at": [
+      566,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg and foot. deg only a little.",
+     "at": [
+      500,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-spine": {
+     "follows": {
+      "joint": "grown-body",
+      "sx": {
+       "sx": 1
+      },
+      "sy": {
+       "sy": 1
+      }
+     },
+     "at": [
+      530,
+      412
+     ]
+    },
+    "grown-tail": {
+     "what": "The tail with the end of the track and a star. deg<0 bends it forward over the back, deg>0 lets it down. The track is joined at its root, so only small turns.",
+     "at": [
+      618,
+      274
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "grown-arm": {
+     "what": "The far wing. It's hidden behind the body, and only comes out when it's raised.",
+     "at": [
+      432,
+      296
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-open-hold",
+      "grown-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": -153,
+     "dx": -14,
+     "dy": -10
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "grown-hip": {
+      "deg": 5
+     },
+     "grown-wing": {
+      "deg": 20
+     },
+     "grown-tail": {
+      "deg": -14
+     },
+     "grown-head": {
+      "deg": 4
+     }
+    }
+   },
+   "ideas": {
+    "idle": "The typical bob of a dipper: two or three quick, soft knee bends, then it holds still for long and looks. The tail swings after.",
+    "working": "It works like a coaster train: it dips deep into its knees, comes up with speed, leans forward and back, again and again, and the wing beats along. The pupils follow the ride.",
+    "needs-you": "It holds its far wing (arm) up high next to its head and looks at you calmly.",
+    "celebrating": "It crouches slowly like before the drop, holds for a moment, then shoots up with the far wing (arm) thrown up high, and lands with a deep bounce and one more hop. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "It sits over its feet, the head has sunk forward, eyes closed. The body rises and sinks slowly.",
+    "stuck": "It lies on its side. The tail sinks slowly, a foot twitches. Its eyes stay OPEN and dazed, eyes-closed only for one or two short blinks. mouth-open stays off."
+   }
+  },
+  "last": {
+   "about": "A huge bird, wide and heavy, head low at the left. Its back is a coaster hill, and its folded wing reaches almost to the floor as a trestle.",
+   "box": [
+    560,
+    -60,
+    660,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps, sy<1 squashes.",
+     "at": [
+      920,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 bobs down into its knees, which this bird does all the time. deg<0 leans forward, to the left.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-arm-hold",
+      "last-wing-hold",
+      "last-head-hold",
+      "last-spine-hold"
+     ],
+     "at": [
+      930,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "last-body": {
+     "what": "The round body. sx and sy breathe.",
+     "at": [
+      930,
+      424
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sx": 1.02,
+      "sy": 0.99
+     }
+    },
+    "last-head": {
+     "what": "The big head, with the front of the track on it. deg<0 lowers the beak, deg>0 lifts it. The track is joined at the neck, so only small turns.",
+     "at": [
+      846,
+      204
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 toward the human, dy<0 up.",
+     "at": [
+      755,
+      306
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 is excited, dy>0 calm.",
+     "at": [
+      755,
+      306
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-wing": {
+     "what": "The folded wing, a trestle of white beams with stars. deg<0 lifts it away to the right and up.",
+     "at": [
+      884,
+      236
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "deg": 1
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg and foot. deg only a little.",
+     "at": [
+      1010,
+      425
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg and foot. deg only a little.",
+     "at": [
+      820,
+      425
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-spine": {
+     "follows": {
+      "joint": "last-body",
+      "sx": {
+       "sx": 1
+      },
+      "sy": {
+       "sy": 1
+      }
+     },
+     "at": [
+      930,
+      424
+     ]
+    },
+    "last-tail": {
+     "what": "The tail with the end of the track and a star. deg<0 bends it forward over the back, deg>0 lets it down. The track is joined at its root, so only small turns.",
+     "at": [
+      1112,
+      278
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-arm": {
+     "what": "The far wing. It's hidden behind the body, and only comes out when it's raised.",
+     "at": [
+      772,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-open-hold",
+      "last-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm": {
+     "deg": -104,
+     "dx": -14,
+     "dy": -10
+    },
+    "last-head": {
+     "deg": 4
+    }
+   },
+   "fallen": {
+    "turn": 208,
+    "pose": {
+     "last-hip": {
+      "sy": 0.68
+     },
+     "last-tail": {
+      "deg": 10
+     },
+     "last-leg-near": {
+      "deg": 14
+     },
+     "last-leg-far": {
+      "deg": -14
+     }
+    }
+   },
+   "ideas": {
+    "idle": "Slow and heavy: a deep breath, then two heavy, happy bobs in the knees. The tail swings after. It looks at you as if to ask: again?",
+    "working": "The ride goes over its back: the weight rolls forward, the head goes down, then the hip, then the tail follows like a wave, and back again. The wing lifts and settles with each round.",
+    "needs-you": "It holds its huge far wing (arm) up high like a tower and looks at you calmly.",
+    "celebrating": "It leans back like at the top of the hill, waits, and then throws itself up with all its weight. The far wing (arm) flies up. It lands, squashes, and bounces on. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.4 s.",
+    "sleeping": "The big body has sunk down on its feet, head low, eyes closed. It rises and sinks deeply.",
+    "stuck": "It lies on its side like a tipped ride. The tail twitches and sinks. Its eyes stay OPEN and dazed, eyes-closed only for one or two short blinks. mouth-open stays off."
+   }
+  }
+ }
+}

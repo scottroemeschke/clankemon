@@ -1,0 +1,1148 @@
+{
+ "about": "A black whale on eight legs that is full of air, with feathers that are blown up like balloons and see-through. Compact and bouncy like rubber as a baby and grown-up. The last form is a huge heavy hulk that stands wide on two giant front arms and six legs, with an enormous blown-up throat.",
+ "forms": {
+  "baby": {
+   "about": "Stands on eight very short legs and looks to the left, a bit toward the viewer. The big round head hangs over the front legs. It holds its breath, so both cheeks are blown up.",
+   "box": [
+    0,
+    110,
+    390,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 hops, sy squashes and stretches, deg rocks it.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches over its feet, deg<0 leans forward (left).",
+     "ids": [
+      "baby-wing-far-hold",
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-wing-near-hold",
+      "baby-head-hold",
+      "baby-legs-tucked-hold"
+     ],
+     "at": [
+      190,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "baby-body": {
+     "what": "The body behind the head. Breathes.",
+     "at": [
+      200,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big round head with fin, eyes and mouth. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      186,
+      356
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 2
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks further left.",
+     "at": [
+      120,
+      334
+     ],
+     "range": {
+      "dx": [
+       -2,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail behind it. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      234,
+      378
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "baby-fluke": {
+     "what": "The two flukes at the end of the tail. They wag.",
+     "at": [
+      288,
+      356
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-wing-near": {
+     "what": "The near wing with three air-filled feathers. deg<0 raises it, deg>0 lets it hang.",
+     "at": [
+      208,
+      328
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "baby-wing-far": {
+     "what": "The far wing behind the head. deg<0 turns it to the left, deg>0 to the right.",
+     "at": [
+      190,
+      298
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-cheek-near": {
+     "what": "The big blown-up near cheek. sx and sy together: fuller or emptier with air.",
+     "at": [
+      184,
+      384
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.08
+      ],
+      "sy": [
+       0.84,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.9,
+      "sy": 0.88
+     }
+    },
+    "baby-cheek-far": {
+     "what": "The blown-up far cheek. sx and sy together: fuller or emptier with air, always like cheek-near.",
+     "at": [
+      74,
+      383
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.08
+      ],
+      "sy": [
+       0.84,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.9,
+      "sy": 0.88
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth, singing or laughing",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "lying": {
+     "what": "the legs are folded under the body, only for lying",
+     "show": [
+      "baby-legs-tucked"
+     ],
+     "hide": [
+      "baby-legs-near",
+      "baby-legs-far"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It holds its breath: cheek-near and cheek-far slowly fill and empty with body, and tail and fluke wag a little.",
+    "needs-you": "The head lifts and tilts, pupils look at the human, both cheeks blow up as far as they can, and wing-near flutters.",
+    "celebrating": "all hops on eight feet, both wings flap, and mouth-open lets the air out and laughs.",
+    "sleeping": "hip lowers it over its feet, the head sinks, the cheeks are soft, and the wings hang down."
+   },
+   "asleep": [
+    "lying"
+   ],
+   "raise": {
+    "baby-head": {
+     "deg": 10
+    },
+    "baby-wing-near": {
+     "deg": -55,
+     "dy": -25,
+     "sx": 1.3,
+     "sy": 1.3
+    },
+    "baby-wing-far": {
+     "deg": -20,
+     "dy": -30,
+     "dx": -10,
+     "sx": 1.3,
+     "sy": 1.3
+    },
+    "baby-tail": {
+     "deg": -35
+    },
+    "baby-fluke": {
+     "deg": -20
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands proudly on six legs with the two front ones raised, like a runner before the start. It looks left. The much too big wings of blown-up feathers are up.",
+   "box": [
+    250,
+    -70,
+    620,
+    550
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the six standing legs. dy>0 crouches like a runner, deg<0 leans forward (left).",
+     "ids": [
+      "grown-wing-far-hold",
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-leg-far-1-hold",
+      "grown-leg-near-1-hold",
+      "grown-wing-near-hold",
+      "grown-head-hold",
+      "grown-legs-tucked-hold"
+     ],
+     "at": [
+      570,
+      350
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 80
+     }
+    },
+    "grown-body": {
+     "what": "The body. Breathes.",
+     "at": [
+      560,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with fin, eyes and mouth. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      464,
+      250
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 66,
+      "dx": -8
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks further left.",
+     "at": [
+      392,
+      206
+     ],
+     "range": {
+      "dx": [
+       -2,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      650,
+      312
+     ],
+     "range": {
+      "deg": [
+       -18,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-fluke": {
+     "what": "The two flukes at the end of the tail. They wag.",
+     "at": [
+      727,
+      268
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-wing-near": {
+     "what": "The big near wing, turned at the shoulder. deg<0 raises it, deg>0 lowers it.",
+     "at": [
+      520,
+      262
+     ],
+     "range": {
+      "deg": [
+       -18,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 35
+     }
+    },
+    "grown-wing-near-fan": {
+     "what": "The big air-filled feathers of the near wing. deg<0 closes them against the wing's bone, deg>0 fans them down. sx and sy together: fuller or emptier with air.",
+     "at": [
+      564,
+      188
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.94,
+       1.07
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing behind the head. deg<0 turns it to the left, deg>0 to the right.",
+     "at": [
+      486,
+      236
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 25,
+      "dy": 52
+     }
+    },
+    "grown-leg-near-1": {
+     "what": "The raised near front leg. deg>0 lifts it higher, deg<0 lowers it.",
+     "at": [
+      446,
+      326
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     }
+    },
+    "grown-shin-near-1": {
+     "what": "The lower half of the raised near front leg. deg>0 stretches the foot forward (left), deg<0 pulls it back.",
+     "at": [
+      388,
+      356
+     ],
+     "range": {
+      "deg": [
+       -18,
+       26
+      ]
+     }
+    },
+    "grown-leg-far-1": {
+     "what": "The raised far front leg. deg>0 lifts it higher, deg<0 lowers it.",
+     "at": [
+      430,
+      318
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "grown-leg-near-2": {
+     "what": "The near second leg on the ground. dy<0 lifts the foot for a step or a tap, deg>0 swings the foot forward (left).",
+     "at": [
+      480,
+      332
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "grown-leg-near-3": {
+     "what": "The near third leg on the ground. dy<0 lifts the foot for a step or a tap, deg>0 swings the foot forward (left).",
+     "at": [
+      560,
+      332
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "grown-leg-near-4": {
+     "what": "The near back leg on the ground. dy<0 lifts the foot for a step or a tap, deg>0 swings the foot forward (left).",
+     "at": [
+      630,
+      322
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "grown-thigh-near-2": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      480,
+      332
+     ]
+    },
+    "grown-thigh-near-3": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      560,
+      332
+     ]
+    },
+    "grown-thigh-near-4": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      630,
+      322
+     ]
+    },
+    "grown-thigh-far-2": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      512,
+      336
+     ]
+    },
+    "grown-thigh-far-3": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      592,
+      336
+     ]
+    },
+    "grown-thigh-far-4": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      654,
+      326
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth, singing or laughing",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "lying": {
+     "what": "the legs are folded under the body, only for lying",
+     "show": [
+      "grown-legs-tucked"
+     ],
+     "hide": [
+      "grown-legs-far",
+      "grown-legs-near",
+      "grown-raised-far",
+      "grown-raised-near"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with body, wing-near-fan fills with air and empties a little in the same rhythm, the fluke wags and wing-near sways.",
+    "working": "Runs on the spot: leg-near-2, leg-near-3 and leg-near-4 tap one after the other, leg-near-1 and shin-near-1 paddle, and wing-near bounces with it.",
+    "needs-you": "The head lifts, pupils look at the human, leg-near-1 waves and wing-near-fan blows up.",
+    "startled": "all jumps, both wings go up and wing-near-fan spreads and blows up.",
+    "celebrating": "all jumps, the wings flap wide, leg-near-1 and leg-far-1 kick, and mouth-open laughs.",
+    "sleeping": "hip lowers it onto its folded legs, the head lies on the ground, and the wings cover its back."
+   },
+   "asleep": [
+    "lying"
+   ],
+   "raise": {
+    "grown-leg-near-1": {
+     "deg": 55
+    },
+    "grown-shin-near-1": {
+     "deg": 45
+    }
+   }
+  },
+  "last": {
+   "about": "A hulk as heavy as a tank. It stands wide on eight legs, the two front ones are giant arms with fists on the ground. It looks left, a bit toward the viewer, with its head high. The blown-up throat fills the whole front.",
+   "box": [
+    522,
+    -60,
+    800,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole heavy creature, fixed at the ground. dy<0 is a short heavy jump. sy squashes and stretches.",
+     "at": [
+      940,
+      446
+     ],
+     "range": {
+      "dy": [
+       -22,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs and the two giant arms: body, throat, head, feathers and tail. dy>0 sinks down with all its weight, dy<0 rises.",
+     "ids": [
+      "last-tail-hold",
+      "last-pads-far-hold",
+      "last-body-hold",
+      "last-throat-hold",
+      "last-pads-near-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      949,
+      361
+     ],
+     "range": {
+      "dy": [
+       -6,
+       18
+      ]
+     },
+     "sleep": {
+      "dy": 68
+     }
+    },
+    "last-body": {
+     "what": "The body. Breathes slowly.",
+     "at": [
+      984,
+      361
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-throat": {
+     "what": "The enormous blown-up throat, see-through and glowing. sx and sy together: it blows up or lets air out. It's the most important part.",
+     "at": [
+      870,
+      180
+     ],
+     "range": {
+      "sx": [
+       0.93,
+       1.08
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sx": 1.02,
+      "sy": 0.8
+     }
+    },
+    "last-head": {
+     "what": "The head with the fin, high over the throat. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      889,
+      174
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": -3
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks further left.",
+     "at": [
+      853,
+      147
+     ],
+     "range": {
+      "dx": [
+       -2,
+       3
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail behind it. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1125,
+      294
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-fluke": {
+     "what": "The two flukes at the end of the tail. They beat slowly.",
+     "at": [
+      1194,
+      200
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-pads-near": {
+     "what": "The thick air-filled feathers on the near shoulder, its armor. deg<0 raises them, deg>0 lays them down. sx and sy together: fuller with air.",
+     "at": [
+      993,
+      188
+     ],
+     "range": {
+      "deg": [
+       -14,
+       9
+      ],
+      "sx": [
+       0.95,
+       1.08
+      ],
+      "sy": [
+       0.95,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-pads-far": {
+     "what": "The thick air-filled feathers on the far shoulder. deg>0 raises them, deg<0 lays them down. sx and sy together: fuller with air.",
+     "at": [
+      796,
+      198
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ],
+      "sx": [
+       0.95,
+       1.08
+      ],
+      "sy": [
+       0.95,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-arm-near": {
+     "what": "The giant near arm that stands on the ground. deg<0 lifts it out to the right side, deg>0 swings the fist forward (left). dy<0 lifts the fist for a stomp.",
+     "at": [
+      1023,
+      210
+     ],
+     "range": {
+      "deg": [
+       -26,
+       12
+      ],
+      "dy": [
+       -16,
+       0
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The near forearm with the fist. deg>0 bends it in front of the throat (left), deg<0 out to the right.",
+     "at": [
+      1012,
+      302
+     ],
+     "range": {
+      "deg": [
+       -14,
+       30
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The giant far arm that stands on the ground. deg>0 lifts it out to the left side, deg<0 brings it to the middle. dy<0 lifts the fist for a stomp.",
+     "at": [
+      764,
+      210
+     ],
+     "range": {
+      "deg": [
+       -8,
+       26
+      ],
+      "dy": [
+       -16,
+       0
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The far forearm with the fist. deg>0 lifts the fist out to the left, deg<0 bends it to the middle.",
+     "at": [
+      729,
+      298
+     ],
+     "range": {
+      "deg": [
+       -16,
+       22
+      ]
+     }
+    },
+    "last-leg-near-2": {
+     "what": "The near second leg. It stands. dy<0 lifts the foot a little for a heavy step.",
+     "at": [
+      937,
+      338
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-leg-near-3": {
+     "what": "The near third leg. It stands. dy<0 lifts the foot a little for a heavy step.",
+     "at": [
+      1081,
+      298
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-leg-near-4": {
+     "what": "The near back leg. It stands. dy<0 lifts the foot a little for a heavy step.",
+     "at": [
+      1160,
+      279
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-upper-near": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      1023,
+      210
+     ]
+    },
+    "last-upper-far": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      764,
+      210
+     ]
+    },
+    "last-thigh-near-2": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      937,
+      338
+     ]
+    },
+    "last-thigh-near-3": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      1081,
+      298
+     ]
+    },
+    "last-thigh-near-4": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      1160,
+      279
+     ]
+    },
+    "last-thigh-far-2": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      842,
+      342
+     ]
+    },
+    "last-thigh-far-3": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      891,
+      342
+     ]
+    },
+    "last-thigh-far-4": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      1121,
+      322
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide open mouth, roaring or laughing",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "lying": {
+     "what": "the arms are folded in front of it and the legs are under the body, only for lying",
+     "show": [
+      "last-tucked"
+     ],
+     "hide": [
+      "last-arms-near",
+      "last-arms-far",
+      "last-legs-near",
+      "last-legs-far"
+     ]
+    },
+    "brows-calm": {
+     "what": "no brows, only for sleeping",
+     "show": [],
+     "hide": [
+      "last-brows"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "Breathes slow and deep: throat blows up and sinks back, body and head rise with it, pads-near and pads-far fill a little later, and the fluke sways.",
+    "working": "It pumps itself up: throat blows up in strong slow strokes, hip sinks before each stroke, and arm-near and arm-far stomp one after the other.",
+    "needs-you": "The head lifts, pupils look at the human, throat blows up as far as it can, and arm-near lifts out to the side with forearm-near, like a wave.",
+    "startled": "hip sinks low, throat and both pads blow up at once like airbags, and the head pulls back.",
+    "celebrating": "It rises, both arms lift out wide to the sides, throat blows up, both pads rise, mouth-open roars, and it lands with a heavy stomp.",
+    "sleeping": "hip sinks to the ground, the throat is soft and lies there like a cushion, the head rests on it, and it breathes slowly."
+   },
+   "asleep": [
+    "lying",
+    "brows-calm"
+   ],
+   "raise": {
+    "last-arm-far": {
+     "deg": 125
+    }
+   }
+  }
+ }
+}

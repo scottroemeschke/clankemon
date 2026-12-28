@@ -1,0 +1,1404 @@
+{
+ "about": "A pig that is a china piggy bank: smooth, round, heavy and hollow-sounding, white with cobalt blue. It saves up glowing mushrooms, which grow out of the slot in its back. It's stingy and suspicious: it keeps checking its savings from the corner of its eye, presses its mouth shut and counts. Small, careful steps, as it could break. The mushrooms are springy: they nod a moment later than the body.",
+ "forms": {
+  "baby": {
+   "about": "A ball of a piglet that sits on its bottom, front legs straight, and looks to the left at the viewer. Its big head covers most of it. One little mushroom sticks in the slot in its back.",
+   "box": [
+    -45,
+    150,
+    400,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole pig, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, and the legs shorten by themselves.",
+     "at": [
+      196,
+      444
+     ],
+     "range": {
+      "dy": [
+       -3,
+       4
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-lip-hold",
+      "baby-caps-hold",
+      "baby-tail-hold",
+      "baby-haunch-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {}
+    },
+    "baby-body": {
+     "what": "Breathing: the round china body, with the slot.",
+     "at": [
+      196,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     },
+     "ids": [
+      "baby-body",
+      "baby-lip"
+     ]
+    },
+    "baby-head": {
+     "what": "The big head with ears. deg>0 lifts the snout, deg<0 lowers it, dy>0 lowers the head, dx>0 pulls it back.",
+     "at": [
+      140,
+      390
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 44,
+      "deg": -4
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear, on the left. deg>0 lifts it, deg<0 lets it droop.",
+     "at": [
+      92,
+      272
+     ],
+     "range": {
+      "deg": [
+       -16,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near ear, a soft flap on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      184,
+      268
+     ],
+     "range": {
+      "deg": [
+       -34,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. Normal: it looks at the human. dx>0 looks back at its slot, dy<0 looks up.",
+     "at": [
+      124,
+      315
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ]
+    },
+    "baby-brows": {
+     "what": "The worried brows. dy<0 lifts them.",
+     "at": [
+      124,
+      280
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The thin curly tail, like the handle of a cup. deg wiggles it.",
+     "at": [
+      264,
+      410
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The end of the curl. It flicks.",
+     "at": [
+      284,
+      375
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "baby-caps": {
+     "what": "The only mushroom it has saved so far. It stands in the slot in its back and nods, a bit later than the body. deg<0 leans to the head.",
+     "at": [
+      246,
+      328
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "baby-haunch": {
+     "what": "The thigh it sits on. Breathes along a little.",
+     "at": [
+      236,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The far front leg from the shoulder. deg>0 swings it forward (left) and up. It's what it holds up when it needs you.",
+     "at": [
+      122,
+      392
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "dx": [
+       -10,
+       0
+      ],
+      "deg": [
+       -6,
+       18
+      ]
+     }
+    },
+    "baby-arm-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left. This part waves when the leg is up.",
+     "at": [
+      122,
+      414
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "baby-arm-thigh": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 1
+     },
+     "at": [
+      122,
+      414
+     ]
+    },
+    "baby-front": {
+     "what": "The near front leg. dy<0 lifts the trotter off the ground, deg>0 swings it forward (left).",
+     "at": [
+      160,
+      392
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -6,
+       14
+      ]
+     }
+    },
+    "baby-front-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left.",
+     "at": [
+      160,
+      414
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "baby-front-thigh": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 1
+     },
+     "at": [
+      160,
+      414
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, together with the laugh",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "shade-off": {
+     "what": "only for sleeping: the shadow of the head on the body is gone",
+     "show": [],
+     "hide": [
+      "baby-shade"
+     ]
+    }
+   },
+   "asleep": [
+    "shade-off"
+   ],
+   "raise": {
+    "baby-arm": {
+     "deg": 138,
+     "dx": -74,
+     "dy": -62,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "baby-arm-shin": {
+     "deg": 10
+    },
+    "baby-ear-far": {
+     "deg": 48
+    }
+   },
+   "ideas": {
+    "idle": "It looks back at its slot with its eyes: still there. The little mushroom nods, one ear twitches, the curly tail wiggles.",
+    "needs-you": "One front leg is up next to its head and stays there, and the trotter waves a little. Brows up, eyes on the human, mouth shut.",
+    "celebrating": "Its mushroom has grown a bit: a happy hop on its bottom, both ears fly up, the mushroom bounces, laughing with bent eyes (`eyes-glad`) and a big mouth.",
+    "sleeping": "The head lies on the ground in front of it, ears droop. It breathes slowly and the mushroom sinks and rises."
+   },
+   "fallen": {
+    "turn": 172,
+    "pose": {
+     "baby-head": {
+      "deg": 6,
+      "dy": 4
+     },
+     "baby-arm": {
+      "deg": -30
+     },
+     "baby-front": {
+      "deg": 26
+     },
+     "baby-ear-far": {
+      "deg": 14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A fat barrel of a pig on the tips of four small trotters, body to the left. Three glowing mushrooms no longer fit into the slot in its back. It looks back at them from the corner of its eye.",
+   "box": [
+    258,
+    5,
+    536,
+    460
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole pig, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      590,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, and the legs shorten by themselves.",
+     "at": [
+      590,
+      392
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-lip-hold",
+      "grown-caps-hold",
+      "grown-tail-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the round china body, with the slot.",
+     "at": [
+      590,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     },
+     "ids": [
+      "grown-body",
+      "grown-lip"
+     ]
+    },
+    "grown-head": {
+     "what": "The big head with ears. deg>0 lifts the snout, deg<0 lowers it, dy>0 lowers the head, dx>0 pulls it back.",
+     "at": [
+      500,
+      270
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 58,
+      "deg": -3
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, on the left. deg>0 lifts it, deg<0 lets it droop.",
+     "at": [
+      426,
+      194
+     ],
+     "range": {
+      "deg": [
+       -16,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear, a soft flap on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      474,
+      190
+     ],
+     "range": {
+      "deg": [
+       -34,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. Normal: they look back at its mushrooms, to the right. dx<0 looks at the human, or down at its work.",
+     "at": [
+      442,
+      232
+     ],
+     "range": {
+      "dx": [
+       -11,
+       2
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ]
+    },
+    "grown-brows": {
+     "what": "The worried brows. dy<0 lifts them.",
+     "at": [
+      442,
+      205
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The thin curly tail, like the handle of a cup. deg wiggles it.",
+     "at": [
+      706,
+      262
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The end of the curl. It flicks.",
+     "at": [
+      738,
+      222
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "grown-cap-big": {
+     "what": "The big mushroom in the slot. It nods on its short stalk. deg<0 leans to the head. sy stretches when it grows.",
+     "at": [
+      620,
+      196
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "grown-cap-left": {
+     "what": "The small mushroom on the left. Nods by itself.",
+     "at": [
+      560,
+      196
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "grown-cap-right": {
+     "what": "The small mushroom on the right. Nods by itself.",
+     "at": [
+      668,
+      196
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The far front leg from the shoulder. deg>0 swings it forward (left) and up. It's what it holds up when it needs you.",
+     "at": [
+      500,
+      310
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "dx": [
+       -10,
+       0
+      ],
+      "deg": [
+       -6,
+       18
+      ]
+     }
+    },
+    "grown-arm-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left. This part waves when the leg is up.",
+     "at": [
+      494,
+      378
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-arm-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      494,
+      378
+     ]
+    },
+    "grown-front": {
+     "what": "The near front leg. dy<0 lifts the trotter off the ground, deg>0 swings it forward (left).",
+     "at": [
+      540,
+      290
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -6,
+       14
+      ]
+     }
+    },
+    "grown-front-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left.",
+     "at": [
+      538,
+      378
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-front-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      538,
+      378
+     ]
+    },
+    "grown-hind": {
+     "what": "The near hind leg.",
+     "at": [
+      672,
+      280
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-hind-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left.",
+     "at": [
+      678,
+      376
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-hind-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      678,
+      376
+     ]
+    },
+    "grown-hind-far": {
+     "what": "The far hind leg.",
+     "at": [
+      632,
+      310
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-hind-far-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left.",
+     "at": [
+      632,
+      378
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-hind-far-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      632,
+      378
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, together with the laugh",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "shade-off": {
+     "what": "only for sleeping: the shadow of the head on the body is gone",
+     "show": [],
+     "hide": [
+      "grown-shade"
+     ]
+    }
+   },
+   "asleep": [
+    "shade-off"
+   ],
+   "raise": {
+    "grown-arm": {
+     "deg": 124,
+     "dx": -112,
+     "dy": -34
+    },
+    "grown-arm-shin": {
+     "deg": 26
+    },
+    "grown-ear-far": {
+     "deg": 52
+    }
+   },
+   "ideas": {
+    "idle": "It checks: eyes to the human, then quickly back to its mushrooms. The body swells slowly, the caps nod one after the other, an ear flicks.",
+    "working": "It counts its savings: the head nods in small, even steps, one for each mushroom, and each time one cap bounces in answer, left, middle, right. Then it taps a front trotter once: correct. And again from the start.",
+    "needs-you": "One front leg is up high next to its head and stays there, the trotter waves a little. It looks at the human, brows up, mouth shut.",
+    "celebrating": "Interest! It crouches, jumps, all caps spring up and stretch, ears fly, it laughs with bent eyes (`eyes-glad`) and a big mouth, and lands softly.",
+    "sleeping": "It lies on its belly, chin on the ground, ears down, and guards its mushrooms even so. Slow, deep breaths, the caps rise and sink."
+   }
+  },
+  "last": {
+   "about": "A giant, very heavy hog on short, thick legs, head low, body to the left. Its china back has burst open from neck to rump, the edges are gold, and three huge glowing mushrooms lie on it like armor. It moves little and slowly.",
+   "box": [
+    596,
+    -45,
+    630,
+    505
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole pig, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, and the legs shorten by themselves.",
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-flesh-hold",
+      "last-caps-hold",
+      "last-body-hold",
+      "last-tail-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the round china body, with the slot.",
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     },
+     "ids": [
+      "last-body",
+      "last-flesh"
+     ]
+    },
+    "last-head": {
+     "what": "The big head with ears. deg>0 lifts the snout, deg<0 lowers it, dy>0 lowers the head, dx>0 pulls it back.",
+     "at": [
+      870,
+      320
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -10,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": -6,
+      "deg": -3
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear, on the left. deg>0 lifts it, deg<0 lets it droop.",
+     "at": [
+      784,
+      226
+     ],
+     "range": {
+      "deg": [
+       -16,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear, a soft flap on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      846,
+      232
+     ],
+     "range": {
+      "deg": [
+       -34,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. Normal: they look back at its mushrooms, to the right. dx<0 looks at the human.",
+     "at": [
+      796,
+      288
+     ],
+     "range": {
+      "dx": [
+       -8,
+       3
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ]
+    },
+    "last-brows": {
+     "what": "The worried brows. dy<0 lifts them.",
+     "at": [
+      798,
+      260
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thin curly tail, like the handle of a cup. deg wiggles it.",
+     "at": [
+      1146,
+      336
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-tail-tip": {
+     "what": "The end of the curl. It flicks.",
+     "at": [
+      1168,
+      304
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "last-cap-front": {
+     "what": "The biggest mushroom, over the shoulders. Heavy, it nods slowly. deg<0 leans to the head.",
+     "at": [
+      920,
+      214
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-cap-mid": {
+     "what": "The second mushroom, behind it. Nods a bit later.",
+     "at": [
+      1044,
+      250
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-cap-back": {
+     "what": "The third mushroom, over its rump. Nods last.",
+     "at": [
+      1116,
+      290
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.08
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The far front leg from the shoulder. deg>0 swings it forward (left) and up. It's what it holds up when it needs you.",
+     "at": [
+      842,
+      330
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "dx": [
+       -10,
+       0
+      ],
+      "deg": [
+       -6,
+       18
+      ]
+     }
+    },
+    "last-arm-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left. This part waves when the leg is up.",
+     "at": [
+      838,
+      380
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "last-arm-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      838,
+      380
+     ]
+    },
+    "last-front": {
+     "what": "The near front leg. dy<0 lifts the trotter off the ground, deg>0 swings it forward (left).",
+     "at": [
+      922,
+      310
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -6,
+       14
+      ]
+     }
+    },
+    "last-front-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left.",
+     "at": [
+      924,
+      380
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "last-front-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      924,
+      380
+     ]
+    },
+    "last-hind": {
+     "what": "The near hind leg.",
+     "at": [
+      1107,
+      320
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-hind-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left.",
+     "at": [
+      1110,
+      380
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "last-hind-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      1110,
+      380
+     ]
+    },
+    "last-hind-far": {
+     "what": "The far hind leg.",
+     "at": [
+      1040,
+      330
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-hind-far-shin": {
+     "what": "Its lower leg with the trotter, from the knee. deg>0 bends it to the left.",
+     "at": [
+      1040,
+      382
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "last-hind-far-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      1040,
+      382
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, together with the laugh",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "shade-off": {
+     "what": "only for sleeping: the shadow of the head on the body is gone",
+     "show": [],
+     "hide": [
+      "last-shade"
+     ]
+    }
+   },
+   "asleep": [
+    "shade-off"
+   ],
+   "raise": {
+    "last-arm": {
+     "deg": 140,
+     "dx": -128,
+     "dy": -50
+    },
+    "last-arm-shin": {
+     "deg": 12
+    }
+   },
+   "ideas": {
+    "idle": "A deep breath lifts the three caps one after the other. The eyes go to the human and back to its savings. One long ear swings.",
+    "working": "It roots: the snout pushes along the ground in slow, even strokes, down and up, and each push runs through the body to the caps, front, middle, back. Now and then a quick look back: all there.",
+    "needs-you": "One thick front leg is up high next to its head and stays there, the trotter waves a little. It looks at the human, brows up, mouth shut.",
+    "celebrating": "A deep crouch, then a heavy little jump. The caps bounce and stretch one after the other, the ears fly, it laughs with bent eyes (`eyes-glad`) and a big mouth, and lands with a squash.",
+    "sleeping": "It lies on its belly like a hill, chin on the ground, ears spread out. Very slow breaths, and the caps rise and sink."
+   }
+  }
+ }
+}

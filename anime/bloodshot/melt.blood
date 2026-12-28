@@ -1,0 +1,213 @@
+/// Melt. Lets Bloodshot's own material solver loose on the letters of the ending.
+/// `melt <melt|sand|jelly> <in> <out> <frames>` reads points as five floats each (x and y in metres, y up from the
+/// surface of the pool, the second at which it lets go, and its first speed), and writes x and y of every point for
+/// every picture. One pixel is a millimetre. Points that leave the box are not possible: its walls are closed.
+namespace bloodshot.melt
+
+priv const DX: f32 = 0.007
+priv const LEFT: f32 = 0.10
+priv const RED: bloodshot.V3 = bloodshot.V3 { x: 1.0, y: 0.1, z: 0.1 }
+
+priv fn config(gravity: f32, below: f32) -> bloodshot.MpmConfig {
+    // The solver keeps two cells at each wall for itself.
+    bloodshot.MpmConfig {
+        origin: bloodshot.v3(-LEFT, -below - 1.5 * DX, 0.0)
+        nx: 270, ny: 130, nz: 8, dx: DX
+        gravity: bloodshot.v3(0.0, -gravity, 0.0)
+        boundary_pad: 2, max_substeps: 400, boundary_friction: 0.35
+    }
+}
+
+/// Before a spot lets go it stays where it is. After that it's thin like warm syrup, or loose like sand.
+priv fn material(kind: str) -> bloodshot.MpmMaterial {
+    if kind == "sand" {
+        return .Sand { youngs_pa: 20000.0, poisson: 0.2, density: 1600.0, friction_angle_rad: 0.42, cohesion_pa: 0.0, tint: RED }
+    }
+    if kind == "jelly" { return .Elastic { youngs_pa: 14000.0, poisson: 0.36, density: 1000.0, tint: RED } }
+    .Mud {
+        youngs_pa: 7000.0, poisson: 0.40, density: 1000.0
+        yield_stress_pa: 3.0, consistency: 22.0, flow_index: 1.0, cohesion_pa: 40.0, tint: RED
+    }
+}
+
+/// A new box with two smooth panes, so that the thin layer of points can't escape into the depth.
+priv fn box(cfg: bloodshot.MpmConfig) -> bloodshot.MpmWorld {
+    let world = bloodshot.MpmWorld.new(cfg)
+    let _ = world.push_collider(bloodshot.MpmCollider { shape: .Plane { normal: bloodshot.v3(0.0, 0.0, 1.0), offset: 3.5 * DX }, friction: 0.0 })
+    let _ = world.push_collider(bloodshot.MpmCollider { shape: .Plane { normal: bloodshot.v3(0.0, 0.0, -1.0), offset: -4.5 * DX }, friction: 0.0 })
+    world
+}
+
+/// Four short steps for each picture. Before a spot lets go it goes back to its place after each of them. The solver
+/// can't hold a point, so the box starts anew. Wax sticks to the glass, so it runs instead of falling.
+priv const PARTS: u64 = 4
+
+/// Drain: the sand lies on a floor at the surface of the pool. Then three slits open in its middle and it runs out.
+priv const OPEN: f32 = 1.5
+priv const SLIT: f32 = 0.042
+priv const APART: f32 = 0.12
+priv const THICK: f32 = 0.021
+priv const DEEP: f32 = 0.42
+
+priv fn room(t: f32) -> bloodshot.MpmWorld {
+    let open = t >= OPEN
+    let pull = if open { 3.6 + 13.4 * std.num.clamp<f32>((t - OPEN) / 0.3, 0.0, 1.0) } else { 3.6f32 }
+    let world = box(bloodshot.MpmConfig { origin: bloodshot.v3(-LEFT, -DEEP, 0.0), ..config(pull, 0.0) })
+    let edge = -LEFT
+    let slits: u64 = if open { 3 } else { 0 }
+    for i in 0..slits + 1 {
+        let end = if i < slits { 0.84 + APART * (i.to_f32() - 1.0) - SLIT * 0.5 } else { 1.80 - LEFT }
+        let _ = world.push_collider(bloodshot.MpmCollider {
+            shape: .Box { half: bloodshot.v3((end - edge) * 0.5, THICK * 0.5, 0.1) }
+            pos: bloodshot.v3((end + edge) * 0.5, -THICK * 0.5, 4.0 * DX), friction: if open { 0.03 } else { 0.35 }
+        })
+        edge = end + SLIT
+    }
+    world
+}
+
+/// Which slit a grain runs to: the nearest one, but from far away all three get the same share.
+priv fn slit(i: u64, x: f32) -> f32 {
+    let off = x - 0.84
+    if off.abs() > APART * 1.6 { return 0.84 + APART * ((i % 3).to_f32() - 1.0) }
+    0.84 + APART * std.num.clamp<f32>((off / APART).round(), -1.0, 1.0)
+}
+
+priv fn drain(data: [u8], n: u64, to: str, frames: u64) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let home: Vec<bloodshot.MpmParticle> = []
+    let ids: Vec<u64> = []
+    let world = room(0.0)
+    for i in 0..n {
+        let p = bloodshot.MpmParticle {
+            pos: bloodshot.v3(number(data, i * 5), number(data, i * 5 + 1), 4.0 * DX)
+            vol0: DX * DX * DX / 4.0, material: material("sand")
+        }
+        world.push_particle(p.clone())
+        home.push(p)
+        ids.push(i)
+    }
+    if world.particles().len() != n { std.sys.Stdio.eprintln("drain: only ${world.particles().len()} of $n points fit") }
+    let out = std.bytes.Bytes.with_capacity(n * 8 * frames + 8)
+    out.push_u32_le(n.to_u32())
+    out.push_u32_le(frames.to_u32())
+    for f in 0..frames {
+        // A grain that has left the screen is at minus nine metres.
+        let at: Vec<bloodshot.V3> = []
+        for _ in 0..n { at.push(bloodshot.v3(0.0, -9.0, 0.0)) }
+        for k in 0..ids.len() { at[ids[k]] = world.particles()[k].pos }
+        for p in at { out.push_u32_le(std.f32.to_bits(p.x)); out.push_u32_le(std.f32.to_bits(p.y)) }
+        for part in 0..PARTS {
+            let _ = world.step(1.0 / (24.0 * PARTS.to_f32()))
+            let t = (f * PARTS + part + 1).to_f32() / (24.0 * PARTS.to_f32())
+            let next = room(t)
+            let left: Vec<u64> = []
+            for k in 0..ids.len() {
+                let i = ids[k]
+                let p = if t < number(data, i * 5 + 2) { home[i].clone() } else { world.particles()[k].clone() }
+                if p.pos.y < 0.03 - DEEP { continue }
+                p.pos.x = std.num.clamp<f32>(p.pos.x, 0.012 - LEFT, 1.77 - LEFT)
+                p.pos.z = 4.0 * DX
+                let goal = slit(i, p.pos.x)
+                let way = goal - p.pos.x
+                if t >= OPEN && p.pos.y > 0.0 {
+                    // The floor sucks: grains slide to their slit.
+                    let want = std.num.clamp<f32>(way * 5.0, -1.5, 1.5)
+                    p.vel.x = p.vel.x + (want - p.vel.x) * 0.16
+                }
+                if p.pos.y < 0.0004 && p.pos.y > 0.0 - THICK {
+                    let near = 0.84 + APART * std.num.clamp<f32>(((p.pos.x - 0.84) / APART).round(), -1.0, 1.0)
+                    let side = p.pos.x - near
+                    if t < OPEN || side.abs() > SLIT * 0.5 + 0.003 { p.pos.y = 0.0004 }
+                    else { p.pos.x = near + std.num.clamp<f32>(side, 0.001 - SLIT * 0.5, SLIT * 0.5 - 0.001) }
+                }
+                let had = next.particles().len()
+                next.push_particle(p)
+                if next.particles().len() > had { left.push(i) }
+            }
+            world = move next
+            ids = move left
+        }
+        if f % 6 == 0 { std.sys.Stdio.eprintln("drain picture $f: ${ids.len()} grains") }
+    }
+    std.sys.Fs.write(to, std.bytes.Bytes.into_vec(move out))?
+}
+
+priv fn number(data: [u8], i: u64) -> f32 { std.f32.from_bits(std.bytes.load_u32_le(data, i * 4)) }
+
+priv fn work(kind: str, from: str, to: str, frames: u64) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let data = std.sys.Fs.read(from)?
+    let n = data.len() / 20
+    if kind == "drain" { return drain(data.view_of(), n, to, frames)? }
+    let gravity = if kind == "jelly" { 6.5f32 } else if kind == "sand" { 3.6f32 } else { 3.0f32 }
+    let below = if kind == "melt" { 0.16f32 } else if kind == "sand" { 0.03f32 } else { 0.0f32 }
+    let cfg = config(gravity, below)
+    let world = box(cfg)
+    if kind == "jelly" {
+        // The edges of the screen are walls, so no letter leaves the picture.
+        let _ = world.push_collider(bloodshot.MpmCollider { shape: .Plane { normal: bloodshot.v3(1.0, 0.0, 0.0), offset: 0.03 - LEFT }, friction: 0.0 })
+        let _ = world.push_collider(bloodshot.MpmCollider { shape: .Plane { normal: bloodshot.v3(-1.0, 0.0, 0.0), offset: LEFT - 1.65 }, friction: 0.0 })
+    }
+    let free: Vec<f32> = []
+    let home: Vec<bloodshot.MpmParticle> = []
+    for i in 0..n {
+        let k = i * 5
+        let p = bloodshot.MpmParticle {
+            pos: bloodshot.v3(number(data.view_of(), k), number(data.view_of(), k + 1), 4.0 * DX)
+            vel: bloodshot.v3(number(data.view_of(), k + 3), number(data.view_of(), k + 4), 0.0)
+            vol0: DX * DX * DX / 4.0, material: material(kind)
+        }
+        let before = world.particles().len()
+        world.push_particle(p)
+        if world.particles().len() > before {
+            free.push(number(data.view_of(), k + 2))
+            home.push(world.particles()[before].clone())
+        }
+    }
+    let kept = free.len()
+    std.sys.Stdio.eprintln("$kind: $kept of $n points")
+    let out = std.bytes.Bytes.with_capacity(kept * 8 * frames + 8)
+    out.push_u32_le(kept.to_u32())
+    out.push_u32_le(frames.to_u32())
+    for f in 0..frames {
+        for p in world.particles() {
+            out.push_u32_le(std.f32.to_bits(p.pos.x))
+            out.push_u32_le(std.f32.to_bits(p.pos.y))
+        }
+        let steps: u32 = 0
+        for part in 0..PARTS {
+            let s = world.step(1.0 / (24.0 * PARTS.to_f32()))
+            steps = steps + s.substeps
+            if kind == "jelly" { continue }
+            let t = (f * PARTS + part + 1).to_f32() / (24.0 * PARTS.to_f32())
+            let next = box(cfg)
+            for i in 0..kept {
+                let p = if t < free[i] { home[i].clone() } else { world.particles()[i].clone() }
+                if kind == "melt" { p.vel = p.vel.mul(0.82 * std.num.clamp<f32>((t - free[i]) / 0.25, 0.0, 1.0)) }
+                p.pos.y = std.num.max<f32>(p.pos.y, 0.0004 - below)
+                p.pos.x = std.num.clamp<f32>(p.pos.x, 0.012 - LEFT, 1.77 - LEFT)
+                p.pos.z = 4.0 * DX
+                next.push_particle(p)
+            }
+            if next.particles().len() == kept { world = move next }
+            else { std.sys.Stdio.eprintln("$kind picture $f: ${kept - next.particles().len()} points would be lost") }
+        }
+        if f % 12 == 0 { std.sys.Stdio.eprintln("$kind picture $f: $steps steps") }
+    }
+    std.sys.Fs.write(to, std.bytes.Bytes.into_vec(move out))?
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.SystemFs, std.sys.SystemEnv, std.sys.SystemStdio } {
+        let args = std.os.args()
+        if args.len() < 4 {
+            std.sys.Stdio.eprintln("melt <melt|sand|jelly> <in> <out> <frames>")
+            return 2u8
+        }
+        let at = args.len() - 4
+        let frames = try { std.num.parse_u64(args[at + 3])? } catch { _ => 60u64 }
+        try { work(args[at], args[at + 1], args[at + 2], frames)? } catch {
+            _ => { std.sys.Stdio.eprintln("melt: cannot read or write"); return 1u8 }
+        }
+        0u8
+    }
+}

@@ -1,0 +1,1269 @@
+{
+ "about": "A Nodosaurus that sleepwalks. Its skin is heavy and gray, and the armor plates on its back are desert dunes of loose sand with sharp crests. It's half asleep all the time and goes on anyway: slow, swaying, its head keeps nodding down and jerking up again. The sand always follows a bit late.",
+ "forms": {
+  "baby": {
+   "about": "A baby that has fallen asleep the way babies do: chin on the floor, its behind in the air, facing left. Two small heaps of sand, one on its head and one on its back. Its eyelids are heavy.",
+   "box": [
+    -10,
+    130,
+    370,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      185,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Its raised behind with the heap of sand and the tail. dy>0 sinks, deg>0 sways back (right), deg<0 forward.",
+     "at": [
+      230,
+      430
+     ],
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "baby-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      215,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-dune": {
+     "what": "The heap of loose sand on its back. It slides a bit late after each move: deg, and sy<1 sags.",
+     "at": [
+      218,
+      290
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.86,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sy": 0.92
+     }
+    },
+    "baby-tail": {
+     "what": "The short pointed tail that stands up. deg swings it.",
+     "at": [
+      268,
+      305
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "baby-head": {
+     "what": "The big head, chin on the floor. deg>0 lifts the nose, deg<0 lets it nod down. dy<0 lifts it off the floor.",
+     "at": [
+      172,
+      405
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ],
+      "dy": [
+       -14,
+       2
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -2,
+      "dy": 2
+     }
+    },
+    "baby-cap": {
+     "what": "The small heap of sand on its head. Follows late.",
+     "at": [
+      142,
+      308
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.84,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.92
+     }
+    },
+    "baby-arm": {
+     "what": "The near arm, flat on the floor under its cheek. deg>0 lifts the hand a little.",
+     "at": [
+      186,
+      415
+     ],
+     "range": {
+      "deg": [
+       -1,
+       8
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far arm, flat on the floor in front of it. deg>0 lifts the hand.",
+     "at": [
+      132,
+      412
+     ],
+     "range": {
+      "deg": [
+       -1,
+       14
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     }
+    },
+    "baby-leg": {
+     "at": [
+      245,
+      445
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.009
+      }
+     }
+    },
+    "baby-leg-far": {
+     "at": [
+      200,
+      445
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.009
+      }
+     }
+    },
+    "baby-lids": {
+     "what": "Both eyelids, always heavy. dy<0 opens the eyes, dy>0 lets them fall nearly shut.",
+     "at": [
+      120,
+      358
+     ],
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 left, dx>0 right, dy<0 up.",
+     "at": [
+      120,
+      360
+     ],
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open. Only then",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 98,
+     "dx": -38,
+     "dy": -32,
+     "sx": 1.45,
+     "sy": 1.1
+    },
+    "baby-head": {
+     "deg": 4,
+     "dx": 10
+    },
+    "baby-lids": {
+     "dy": -5
+    }
+   },
+   "ideas": {
+    "idle": "Its eyelids sink, sink, and it catches itself just before it's asleep. Its behind sways a little, the heap of sand slides and comes back late, the tail twitches once.",
+    "needs-you": "It holds one hand up next to its head and looks at you with a calm, sleepy face, eyes open, mouth shut. The hand waves a little.",
+    "celebrating": "It wakes up for a moment: it hops with its behind in the air and a big laugh, the tail wags, and both heaps of sand bounce up and land late. eyes-glad and mouth-open are on from 0.1 s to 1.3 s.",
+    "sleeping": "Fast asleep, its behind still in the air. Slow, deep breaths, the heap of sand rises and sinks, the tail twitches once.",
+    "stuck": "It has tipped over onto its back. Its eyes stay OPEN and dazed, lids at dy -7 all the time. The mouth stays shut. One leg kicks slowly and gives up."
+   },
+   "fallen": {
+    "turn": 203,
+    "pose": {
+     "baby-hip": {
+      "deg": 0
+     },
+     "baby-body": {
+      "sy": 0.86
+     },
+     "baby-dune": {
+      "sy": 0.5,
+      "sx": 1.15
+     },
+     "baby-cap": {
+      "sy": 0.5
+     },
+     "baby-head": {
+      "deg": -20,
+      "dy": -14
+     },
+     "baby-tail": {
+      "deg": 70
+     },
+     "baby-lids": {
+      "dy": -7
+     },
+     "baby-arm-far": {
+      "deg": -24
+     },
+     "baby-arm": {
+      "deg": 26
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It walks in its sleep: upright on two thick legs, facing left, both arms stretched straight out in front, hands hanging down limp. Dunes run down its back and tail. One eye is nearly shut, the other half open.",
+   "box": [
+    290,
+    -70,
+    520,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole sleepwalker, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 sinks, deg<0 leans forward (left), deg>0 leans back. It sways.",
+     "at": [
+      570,
+      410
+     ],
+     "ids": [
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-arm-near-hold"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "deg": -3
+     }
+    },
+    "grown-body": {
+     "what": "The body with the dunes, for breathing.",
+     "at": [
+      560,
+      415
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-dune-a": {
+     "what": "The top dune, behind its neck. The sand follows late: deg.",
+     "at": [
+      562,
+      193
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-dune-b": {
+     "what": "The largest dune, in the middle of its back. The sand follows late: deg.",
+     "at": [
+      602,
+      241
+     ],
+     "range": {
+      "deg": [
+       -3.5,
+       3.5
+      ]
+     }
+    },
+    "grown-dune-c": {
+     "what": "The lowest dune on its back. The sand follows late: deg.",
+     "at": [
+      636,
+      308
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-tail-hold": {
+     "at": [
+      610,
+      445
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.006
+      }
+     }
+    },
+    "grown-tail": {
+     "what": "The heavy tail with two dunes, on the ground. deg<0 lifts the tip.",
+     "at": [
+      606,
+      385
+     ],
+     "range": {
+      "deg": [
+       -9,
+       1
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg<0 nods down as if it fell asleep, deg>0 jerks up again.",
+     "at": [
+      506,
+      190
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -24,
+      "dy": 14,
+      "dx": 4
+     }
+    },
+    "grown-cap": {
+     "what": "The small dune on its head. Follows late.",
+     "at": [
+      500,
+      104
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.88,
+       1.1
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm, stretched out in front. deg>0 lifts it, deg<0 lets it sink.",
+     "at": [
+      496,
+      238
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -46
+     }
+    },
+    "grown-forearm-far": {
+     "what": "Its forearm. deg>0 lifts it.",
+     "at": [
+      424,
+      238
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-hand-far": {
+     "what": "The limp far hand. It dangles: deg.",
+     "at": [
+      372,
+      234
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 50
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm, stretched out in front. deg>0 lifts it, deg<0 lets it sink.",
+     "at": [
+      546,
+      264
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -44
+     }
+    },
+    "grown-forearm-near": {
+     "what": "Its forearm. deg>0 lifts it.",
+     "at": [
+      462,
+      264
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-hand-near": {
+     "what": "The limp near hand. It dangles: deg.",
+     "at": [
+      410,
+      260
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 56
+     }
+    },
+    "grown-leg-far": {
+     "at": [
+      490,
+      445
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.008
+      }
+     }
+    },
+    "grown-leg-far-in": {
+     "what": "The far leg. deg>0 lifts its toes a little, for a step on the spot.",
+     "at": [
+      505,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-leg-hold": {
+     "at": [
+      580,
+      445
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.008
+      }
+     }
+    },
+    "grown-leg": {
+     "what": "The near leg. dy<0 lifts it a little, for a step on the spot.",
+     "at": [
+      585,
+      440
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both eyelids, always heavy. dy<0 opens the eyes, dy>0 lets them fall nearly shut.",
+     "at": [
+      446,
+      136
+     ],
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 left, dx>0 right, dy<0 up.",
+     "at": [
+      446,
+      138
+     ],
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open. Only then",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": 94,
+     "dx": 14,
+     "dy": -26
+    },
+    "grown-forearm-near": {
+     "deg": 14
+    },
+    "grown-hand-near": {
+     "deg": 64
+    },
+    "grown-head": {
+     "deg": 3
+    },
+    "grown-lids": {
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It sways slowly with its arms out. Its eyelids sink, its head nods down, and with a small jerk it comes up again. The hands dangle, the dunes follow late.",
+    "working": "It sleepwalks on the spot, very regular: left foot, right foot, the body sways from side to side, both outstretched arms bob up and down against each other, the limp hands dangle and the dunes follow late. Eyes stay as they are, it works in its sleep.",
+    "needs-you": "One arm stays high up beside its head until you answer, and the hand waves a little. It looks at you with a calm, sleepy face, eyes open, mouth shut. The other arm stays stretched out.",
+    "celebrating": "It wakes up for a moment: two hops with a big laugh, both arms swing up a little and down, the dunes bounce and land late. eyes-glad and mouth-open are on from 0.1 s to 1.3 s.",
+    "sleeping": "It has sat down where it was, its arms have sunk to the floor, its chin is on its chest. Slow, deep breaths, now and then a hand twitches.",
+    "stuck": "It walked into something and lies on its back. Its eyes stay OPEN and dazed, lids at dy -7 all the time. The mouth stays shut. The arms still point straight up, and one hand dangles."
+   },
+   "fallen": {
+    "turn": 88,
+    "pose": {
+     "grown-hip": {
+      "deg": 0
+     },
+     "grown-tail": {
+      "deg": 68,
+      "dx": -24
+     },
+     "grown-dune-a": {
+      "sx": 0.6
+     },
+     "grown-dune-b": {
+      "sx": 0.5
+     },
+     "grown-dune-c": {
+      "sx": 0.55
+     },
+     "grown-head": {
+      "deg": 10
+     },
+     "grown-lids": {
+      "dy": -7
+     },
+     "grown-arm-far": {
+      "deg": 8
+     },
+     "grown-arm-near": {
+      "deg": -8
+     },
+     "grown-hand-near": {
+      "deg": -14
+     },
+     "grown-leg": {
+      "deg": -14
+     },
+     "grown-leg-far-in": {
+      "deg": 16
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge and heavy, on four thick legs, facing left with its head low. A whole desert of large dunes lies on its back. It walks in its sleep, and its eyes are nearly shut.",
+   "box": [
+    640,
+    -90,
+    585,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 sinks, deg sways, dx shifts its weight.",
+     "at": [
+      980,
+      410
+     ],
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "last-body": {
+     "what": "The heavy body with all its dunes, for breathing.",
+     "at": [
+      985,
+      405
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-dunes-far": {
+     "what": "The two dunes in the back. The sand wanders and follows late: dx, deg.",
+     "at": [
+      985,
+      215
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "last-dunes-near": {
+     "what": "The two dunes in front. The sand wanders and follows late: dx, deg.",
+     "at": [
+      1000,
+      290
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "last-tail-hold": {
+     "at": [
+      1090,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.005
+      }
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail with a dune on it. deg swings it a little.",
+     "at": [
+      1092,
+      325
+     ],
+     "range": {
+      "deg": [
+       -7,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-head": {
+     "what": "The low, heavy head. deg<0 nods down as if it fell asleep, deg>0 comes up again.",
+     "at": [
+      868,
+      300
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 50,
+      "deg": -3
+     }
+    },
+    "last-cap": {
+     "what": "The dune on its head. Follows late.",
+     "at": [
+      828,
+      240
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.9,
+       1.08
+      ]
+     }
+    },
+    "last-arm-hold": {
+     "at": [
+      905,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      },
+      "dx": {
+       "dx": 0.3
+      }
+     }
+    },
+    "last-arm-up": {
+     "what": "A hidden arm behind the near front leg. Only for raising. Always 0 otherwise.",
+     "at": [
+      908,
+      345
+     ],
+     "range": {
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The near front leg, from the shoulder. deg>0 swings it forward (left), dy<0 lifts it for a step.",
+     "at": [
+      908,
+      345
+     ],
+     "range": {
+      "deg": [
+       -2,
+       5
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-arm-far": {
+     "at": [
+      830,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      },
+      "dx": {
+       "dx": 0.3
+      }
+     }
+    },
+    "last-arm-far-in": {
+     "what": "The far front leg. dy<0 lifts it for a step.",
+     "at": [
+      830,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-leg-hold": {
+     "at": [
+      1064,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      },
+      "dx": {
+       "dx": 0.3
+      }
+     }
+    },
+    "last-leg": {
+     "what": "The near hind leg. dy<0 lifts it for a step.",
+     "at": [
+      1064,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-leg-far": {
+     "at": [
+      982,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      },
+      "dx": {
+       "dx": 0.3
+      }
+     }
+    },
+    "last-leg-far-in": {
+     "what": "The far hind leg. dy<0 lifts it for a step.",
+     "at": [
+      982,
+      365
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both eyelids, always heavy. dy<0 opens the eyes, dy>0 lets them fall nearly shut.",
+     "at": [
+      768,
+      277
+     ],
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 left, dx>0 right, dy<0 up.",
+     "at": [
+      768,
+      279
+     ],
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open. Only then",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "last-head": {
+     "deg": 3
+    },
+    "last-lids": {
+     "dy": -6
+    },
+    "last-arm-up": {
+     "deg": 170,
+     "dx": 20,
+     "dy": -44,
+     "sy": 1.65,
+     "sx": 1.2
+    }
+   },
+   "ideas": {
+    "idle": "It sways slowly from one side to the other. Its head sinks and sinks, and comes up again with a small jerk. The dunes wander a little and follow late.",
+    "working": "It sleepwalks on the spot, slow and very regular: near front leg with far hind leg, then the other two. Its body sways, its head nods with every step, and the dunes wander back and follow late.",
+    "needs-you": "One front leg stays high up beside its head until you answer, and it waves a little. It looks at you with a calm, sleepy face, eyes open, mouth shut.",
+    "celebrating": "It wakes up for a moment: two heavy hops with a big laugh, its head goes up, the dunes bounce and land late. All legs stay on, arm and arm-up have no keys at all. eyes-glad and mouth-open are on from 0.1 s to 1.3 s.",
+    "sleeping": "It has lain down, chin on the floor, and looks like a piece of desert. Slow, deep breaths, all dunes rise and sink.",
+    "stuck": "It has rolled over onto its back, all four legs in the air. Its eyes stay OPEN and dazed the whole time: no blinking, eyes-closed is never on, lids at dy -7 all the time. The mouth stays shut. One leg moves slowly and falls back."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-dunes-far": {
+      "sy": 0.45
+     },
+     "last-dunes-near": {
+      "sy": 0.7
+     },
+     "last-head": {
+      "deg": -20,
+      "dy": -22
+     },
+     "last-cap": {
+      "sy": 0.5
+     },
+     "last-tail": {
+      "deg": -46
+     },
+     "last-lids": {
+      "dy": -7
+     },
+     "last-arm": {
+      "deg": 8
+     },
+     "last-arm-far-in": {
+      "deg": 16
+     },
+     "last-leg": {
+      "deg": -10
+     },
+     "last-leg-far-in": {
+      "deg": -4
+     }
+    }
+   }
+  }
+ }
+}

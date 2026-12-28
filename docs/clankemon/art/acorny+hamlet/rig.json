@@ -1,0 +1,1056 @@
+{
+ "about": "A kakapo, the heavy green parrot that can't fly, but it has forgotten that. Its feathers are oak leaves, and its body is a soft sack of plum corduroy, a bean bag with a seam across, on two big feet. It's fearless and always sure that it's flying, or about to. It moves like a bean bag: it squashes softly, wobbles, and settles down again.",
+ "forms": {
+  "baby": {
+   "about": "It lies on its belly on the ground, with its head at the left, its face toward you, and both wings stretched out: it's sure that it's flying. Behind the head is the slack little sack of its body, with two small feet under it. There's a sprout of two leaves on its head.",
+   "box": [
+    -80,
+    80,
+    540,
+    400
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      185,
+      446
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything together, tilts like a small plane. deg<0 leans left, deg>0 leans right.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-wing-right-hold",
+      "baby-wing-left-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      190,
+      446
+     ],
+     "range": {
+      "deg": [
+       -4,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The slack sack of its body: breathing.",
+     "at": [
+      210,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.92
+     }
+    },
+    "baby-head": {
+     "what": "The head. deg>0 turns it to the right, deg<0 to the left. dy<0 lifts it off the ground.",
+     "at": [
+      150,
+      436
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -16,
+       1
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 3
+     }
+    },
+    "baby-crest": {
+     "what": "The two leaves on its head. deg sways them.",
+     "at": [
+      146,
+      286
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-wing-left": {
+     "what": "The wing at the left. deg>0 lifts it, deg<0 lowers it. Both wings together flap.",
+     "at": [
+      92,
+      392
+     ],
+     "range": {
+      "deg": [
+       -8,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dx": 16
+     }
+    },
+    "baby-wing-right": {
+     "what": "The wing at the right, over its back. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      204,
+      372
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 34,
+      "dy": 8
+     }
+    },
+    "baby-tail": {
+     "what": "The two tail leaves. deg<0 lifts them.",
+     "at": [
+      332,
+      372
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-foot-near": {
+     "what": "The near foot. deg paddles a little.",
+     "at": [
+      262,
+      430
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The far foot. deg paddles a little.",
+     "at": [
+      366,
+      430
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      140,
+      352
+     ],
+     "range": {
+      "dx": [
+       -5,
+       7
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them, surprised. dy>0 lowers them.",
+     "at": [
+      140,
+      320
+     ],
+     "range": {
+      "dy": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating: the beak opens wide and the corners go up. While talking, it opens and shuts a few times. Never when something fails.",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-open-hold",
+      "baby-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-left": {
+     "deg": 92,
+     "dx": -44,
+     "dy": -72
+    },
+    "baby-head": {
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, and now and then flaps both wings a few times and tilts to one side like a small plane in a curve. It blinks.",
+    "needs-you": "It holds its left wing up high next to its head, waves with it, and looks at you with big eyes. mouth-open and eyes-glad are off.",
+    "celebrating": "It flaps fast with both wings and really leaves the ground for a moment, then lands softly on its sack. eyes-glad and mouth-open are on during the whole celebration, from 0.1 s to 1.4 s.",
+    "sleeping": "Its head sinks, the wings go limp, and the sack breathes slowly.",
+    "stuck": "It fell like a sack and lies there. Its eyes stay OPEN and dazed, the pupils wander slowly, one wing twitches now and then. mouth-open and eyes-glad are never on.",
+    "talking": "Its beak opens and shuts a few times, the head nods, the crest sways."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "baby-hip": {
+      "deg": -3
+     },
+     "baby-head": {
+      "deg": 24,
+      "dy": 10
+     },
+     "baby-crest": {
+      "deg": 70
+     },
+     "baby-wing-left": {
+      "deg": 40
+     },
+     "baby-wing-right": {
+      "deg": -30
+     },
+     "baby-tail": {
+      "deg": -30
+     },
+     "baby-foot-near": {
+      "deg": -14
+     },
+     "baby-foot-far": {
+      "deg": 16
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It's about to take off: seen from the side, facing left, it leans forward up on its toes, holds both wings back like a ski jumper, and looks up to the left. Its body is a soft, heavy sack that sags down behind.",
+   "box": [
+    285,
+    -90,
+    520,
+    565
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the toes. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      446
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches to take off, dy<0 stretches. deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-wing-far-hold",
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-wing-near-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      540,
+      420
+     ],
+     "range": {
+      "dy": [
+       -7,
+       13
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 15,
+      "deg": 3
+     }
+    },
+    "grown-body": {
+     "what": "The sack: breathing, and it wobbles.",
+     "at": [
+      546,
+      424
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.9
+     }
+    },
+    "grown-down": {
+     "follows": {
+      "joint": "grown-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      546,
+      424
+     ]
+    },
+    "grown-head": {
+     "what": "The head. deg<0 lowers the beak, deg>0 lifts it. dy>0 lowers it.",
+     "at": [
+      470,
+      236
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 40,
+      "dx": 4
+     }
+    },
+    "grown-crest": {
+     "what": "The three leaves on its head. deg sways them, sy stretches them.",
+     "at": [
+      460,
+      94
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near wing, held back. deg<0 lifts it, deg>0 lowers it. Both wings together flap.",
+     "at": [
+      550,
+      258
+     ],
+     "range": {
+      "deg": [
+       -34,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 30,
+      "dy": 20,
+      "dx": -6
+     }
+    },
+    "grown-tip-near": {
+     "what": "The long feathers of the near wing. deg<0 lifts them, deg>0 lowers them.",
+     "at": [
+      624,
+      228
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, held back. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      500,
+      232
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 44,
+      "dy": 24
+     }
+    },
+    "grown-tip-far": {
+     "what": "The long feathers of the far wing. deg<0 lifts them, deg>0 lowers them.",
+     "at": [
+      528,
+      176
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail leaves, low at the right. deg<0 lifts them.",
+     "at": [
+      668,
+      376
+     ],
+     "range": {
+      "deg": [
+       -22,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-foot-near": {
+     "what": "The near leg, up on its toes. deg moves it a tiny bit.",
+     "at": [
+      490,
+      370
+     ],
+     "range": {
+      "deg": [
+       -3,
+       2
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The far leg, up on its toes. deg moves it a tiny bit.",
+     "at": [
+      606,
+      370
+     ],
+     "range": {
+      "deg": [
+       -3,
+       2
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      420,
+      156
+     ],
+     "range": {
+      "dx": [
+       -5,
+       7
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them, surprised. dy>0 lowers them.",
+     "at": [
+      430,
+      120
+     ],
+     "range": {
+      "dy": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating: the beak opens wide and the corners go up. While talking, it opens and shuts a few times. Never when something fails.",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-open-hold",
+      "grown-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -66,
+     "dx": 14,
+     "dy": -14
+    },
+    "grown-tip-near": {
+     "deg": -10
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, bounces softly on its toes, gives its wings a hopeful little flap, looks up, and blinks.",
+    "working": "It practices the start: it crouches, stretches up on its toes, flaps in a steady rhythm, leans forward, crouches again. It never leaves the ground, and doesn't notice.",
+    "needs-you": "It holds its near wing straight up next to its head and waves with the tip. It looks at you. mouth-open and eyes-glad are off.",
+    "celebrating": "It crouches, flaps wildly, jumps up, hangs in the air for a moment, and lands like a sack: flat and wide, with a wobble. eyes-glad and mouth-open are on during the whole celebration, from 0.1 s to 1.4 s.",
+    "sleeping": "The sack sinks to the floor, the wings hang down, the head lies on its chest.",
+    "stuck": "It fell like a sack and lies there. Its eyes stay OPEN and dazed, the pupils wander slowly, one wing twitches now and then. mouth-open and eyes-glad are never on.",
+    "talking": "Its beak opens and shuts a few times, the head nods, one wing explains something."
+   },
+   "fallen": {
+    "turn": 135,
+    "pose": {
+     "grown-hip": {
+      "deg": 0
+     },
+     "grown-wing-near": {
+      "deg": 66
+     },
+     "grown-tip-near": {
+      "deg": 10
+     },
+     "grown-wing-far": {
+      "deg": 60
+     },
+     "grown-head": {
+      "deg": 4,
+      "dx": 10,
+      "dy": -6
+     },
+     "grown-crest": {
+      "deg": 75,
+      "sy": 0.8
+     },
+     "grown-foot-near": {
+      "deg": 16
+     },
+     "grown-foot-far": {
+      "deg": -16
+     },
+     "grown-tail": {
+      "deg": 70
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "It has landed for good: it has sunk crooked and deep into its own huge plum sack, which bulges up around it at both sides. One wing hangs over the left edge, the other one lies on the right bulge, one foot is in the air with its sole toward you. Its lids are half shut, and it's blissful.",
+   "box": [
+    590,
+    -110,
+    720,
+    585
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops, heavily. sy squashes and stretches.",
+     "at": [
+      945,
+      446
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The bird in its sack: chest, wings and head. dy>0 sinks deeper, dy<0 rises, deg<0 leans left, deg>0 leans right.",
+     "ids": [
+      "last-down-hold",
+      "last-wing-right-hold",
+      "last-wing-left-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      935,
+      350
+     ],
+     "range": {
+      "dy": [
+       -8,
+       12
+      ],
+      "deg": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": 3
+     }
+    },
+    "last-body": {
+     "what": "The huge sack: breathing, slow and deep. sx makes it wider.",
+     "at": [
+      945,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.015,
+      "sy": 0.96
+     }
+    },
+    "last-rim": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      945,
+      444
+     ]
+    },
+    "last-bulge": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      945,
+      444
+     ]
+    },
+    "last-wing-left": {
+     "what": "The wing that hangs over the left edge. deg>0 lifts it to the side, deg<0 swings it in.",
+     "at": [
+      840,
+      264
+     ],
+     "range": {
+      "deg": [
+       -4,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "last-tip-left": {
+     "what": "Its long hanging feathers. They sway, deg>0 to the left.",
+     "at": [
+      764,
+      276
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "last-wing-right": {
+     "what": "The wing that lies on the right bulge. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1004,
+      250
+     ],
+     "range": {
+      "deg": [
+       -40,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "last-tip-right": {
+     "what": "Its long feathers. deg<0 lifts them, deg>0 lowers them.",
+     "at": [
+      1070,
+      222
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head. deg<0 tilts it left, deg>0 right. dy>0 sinks it into the down.",
+     "at": [
+      915,
+      250
+     ],
+     "range": {
+      "deg": [
+       -12,
+       6
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 9,
+      "dy": 26
+     }
+    },
+    "last-crest": {
+     "what": "The leaves on its head. deg sways them.",
+     "at": [
+      916,
+      102
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-lids": {
+     "what": "The heavy upper lids. dy<0 opens its eyes wide, dy>0 lowers them.",
+     "at": [
+      906,
+      166
+     ],
+     "range": {
+      "dy": [
+       -13,
+       6
+      ]
+     }
+    },
+    "last-foot-left": {
+     "what": "The left foot on the ground. deg lifts the toes a tiny bit.",
+     "at": [
+      884,
+      448
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ]
+     }
+    },
+    "last-foot-right": {
+     "what": "The foot in the air. deg wiggles it, dy moves it up and down.",
+     "at": [
+      1092,
+      400
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -9,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": 10
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      908,
+      176
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them, surprised. dy>0 lowers them.",
+     "at": [
+      908,
+      136
+     ],
+     "range": {
+      "dy": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating: the beak opens wide and the corners go up. While talking, it opens and shuts a few times. Never when something fails.",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-open-hold",
+      "last-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-right": {
+     "deg": -58,
+     "dx": 36,
+     "dy": -14
+    },
+    "last-tip-right": {
+     "deg": -8
+    },
+    "last-lids": {
+     "dy": -13
+    },
+    "last-head": {
+     "deg": -8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deeply, the sack settles, the raised foot wiggles in delight, the hanging feathers sway, it blinks slowly.",
+    "working": "It beats time with its raised foot, looks around calmly, rises a little, and sinks deeper into its sack.",
+    "needs-you": "It holds its right wing high up next to its head and waves slowly. The lids are up (last-lids dy -13), so its eyes are wide open. mouth-open and eyes-glad are off.",
+    "celebrating": "Its wing goes up, it hops off the ground once with sack and all, lands with its whole weight, and the sack squashes wide and wobbles. The foot kicks. eyes-glad and mouth-open are on during the whole celebration, from 0.1 s to 1.4 s.",
+    "sleeping": "It sinks deeper into its own sack, with its head on its shoulder.",
+    "stuck": "It fell like a sack and lies there. Its eyes stay OPEN and dazed, the pupils wander slowly, one wing twitches now and then. mouth-open and eyes-glad are never on. The lids stay up (last-lids dy -13).",
+    "talking": "Its beak opens and shuts a few times, the head nods calmly, the foot wiggles."
+   },
+   "fallen": {
+    "turn": 0,
+    "pose": {
+     "last-body": {
+      "sy": 0.74,
+      "sx": 1.03
+     },
+     "last-hip": {
+      "deg": 62,
+      "dy": 44,
+      "dx": 20
+     },
+     "last-head": {
+      "deg": 24
+     },
+     "last-crest": {
+      "deg": 40
+     },
+     "last-wing-left": {
+      "deg": -60
+     },
+     "last-wing-right": {
+      "deg": -78
+     },
+     "last-lids": {
+      "dy": -13
+     },
+     "last-foot-left": {
+      "deg": 20,
+      "dy": -6
+     },
+     "last-foot-right": {
+      "deg": -30,
+      "dx": -90,
+      "dy": 10
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,917 @@
+{
+ "about": "A sleepy pufferfish that's a pillow: a quilted purple cushion on four short legs, with a long nightcap that ends in two fins, a small acid green horn and a tassel for a tail. When other pufferfish get scared, they puff up. This one puffs up when it yawns, and gets softer and sleepier. It's soft and heavy, and everything it does is slow.",
+ "forms": {
+  "baby": {
+   "about": "A small flat cushion that lies on its belly, with a big head and a nightcap that's far too big. It looks to the left with heavy lids.",
+   "box": [
+    -70,
+    100,
+    400,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      160,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.08
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The flat cushion of a body, for breathing. It swells a lot when it yawns.",
+     "at": [
+      160,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.14
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the cap and the horn. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      112,
+      396
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 20
+     }
+    },
+    "baby-cap": {
+     "what": "The nightcap, far too big. deg>0 lets it slip back, deg<0 forward.",
+     "at": [
+      152,
+      284
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ]
+     }
+    },
+    "baby-cap-tip": {
+     "what": "The two fins at the end of the cap, which hang down. They dangle.",
+     "at": [
+      224,
+      340
+     ],
+     "range": {
+      "deg": [
+       -25,
+       25
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "Both heavy upper eyelids. They normally cover half of the eyes. dy<0 opens the eyes wide, dy>0 lets them droop until they're nearly shut.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      90,
+      345
+     ],
+     "range": {
+      "dy": [
+       -9,
+       6.3
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 to the human, dy<0 up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      90,
+      345
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tassel of a tail at the back corner. It flicks.",
+     "at": [
+      254,
+      386
+     ],
+     "range": {
+      "deg": [
+       -30,
+       30
+      ]
+     }
+    },
+    "baby-paw": {
+     "what": "The near front paw. deg>0 pats forward.",
+     "at": [
+      121,
+      408
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "baby-paw-far": {
+     "what": "The far front paw. deg>0 reaches forward (left).",
+     "at": [
+      71,
+      404
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes. On during the whole jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut"
+     ]
+    },
+    "yawn": {
+     "what": "a huge, round yawn that lasts 1.2 to 1.6 seconds. While it's on, eyes-closed is on too, the body swells (sx and sy up) and the head tips back. Only in idle and working, never with mouth-open",
+     "show": [
+      "baby-mouth-yawn"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-paw-far": {
+     "deg": 160,
+     "dx": -34,
+     "dy": -92,
+     "sy": 1.35
+    }
+   },
+   "ideas": {
+    "idle": "breathes slowly, the lids droop further and further, then it catches itself and they come back up. Once it yawns: yawn and eyes-closed on for 1.3 s, the body swells with sy, then it sinks back. The cap-tip dangles.",
+    "needs-you": "the far paw stays up high next to its head, and waves a little. The lids go up (dy<0) so the eyes are open, pupils at the human, calm closed mouth.",
+    "celebrating": "a small surprised hop with mouth-open and eyes-glad on from 0.3 s to 1.4 s. The cap flies up behind it (cap deg>0) and lands a moment after it does, and the tail flicks.",
+    "sleeping": "its head has sunk onto its paws. The body rises and sinks deeply, the cap-tip twitches, the tail curls.",
+    "stuck": "lies on its back with its paws in the air. Its eyes stay OPEN and dazed, the lids up. A paw twitches.",
+    "talking": "mouth-open opens and shuts, the head nods slowly, the tail flicks at the important words."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "baby-head": {
+      "deg": -66,
+      "dy": 14
+     },
+     "baby-lids": {
+      "dy": -9
+     },
+     "baby-cap": {
+      "deg": 16,
+      "sx": 0.8
+     },
+     "baby-cap-tip": {
+      "deg": -30
+     },
+     "baby-paw": {
+      "deg": 28
+     },
+     "baby-paw-far": {
+      "deg": -30
+     },
+     "baby-tail": {
+      "deg": 40
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A quilted ball on four short legs, puffed up in the middle of a yawn. Its mouth is a small o. The nightcap hangs down behind its head.",
+   "box": [
+    230,
+    -90,
+    540,
+    560
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      510,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head and tail. dy>0 sinks down onto the legs, deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      510,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 31
+     }
+    },
+    "grown-body": {
+     "what": "The round quilted body, for breathing. It puffs up a lot when it yawns: sx and sy at 1.1.",
+     "at": [
+      510,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.11
+      ],
+      "sy": [
+       0.97,
+       1.11
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the cap and the horn. deg>0 lifts the nose (it tips back to yawn), deg<0 lowers it.",
+     "at": [
+      420,
+      240
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 16
+     }
+    },
+    "grown-cap": {
+     "what": "The nightcap. deg>0 lets it slip back, deg<0 forward.",
+     "at": [
+      470,
+      100
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ]
+     }
+    },
+    "grown-cap-tip": {
+     "what": "The two fins at the end of the cap, which hang down behind the head. They dangle.",
+     "at": [
+      548,
+      178
+     ],
+     "range": {
+      "deg": [
+       -25,
+       25
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both heavy upper eyelids. They normally cover half of the eyes. dy<0 opens the eyes wide, dy>0 lets them droop until they're nearly shut.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      370,
+      215
+     ],
+     "range": {
+      "dy": [
+       -9,
+       6.3
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 to the human, dy<0 up.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      370,
+      215
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      618,
+      318
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-tail-end": {
+     "what": "The tassel at the end of the tail. It flicks.",
+     "at": [
+      672,
+      296
+     ],
+     "range": {
+      "deg": [
+       -30,
+       30
+      ]
+     }
+    },
+    "grown-leg-front": {
+     "what": "The near front leg, short and soft. dy<0 with deg>0 lifts it for a slow step.",
+     "at": [
+      424,
+      380
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-leg-front-far": {
+     "what": "The far front leg. dy<0 with deg>0 lifts it for a slow step.",
+     "at": [
+      468,
+      372
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-paw-far": {
+     "what": "The foot of the far front leg. It waves.",
+     "at": [
+      468,
+      400
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "grown-leg-hind": {
+     "what": "The near hind leg.",
+     "at": [
+      566,
+      385
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-leg-hind-far": {
+     "what": "The far hind leg.",
+     "at": [
+      608,
+      380
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "long": [
+      "working"
+     ],
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes. On during the whole jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut"
+     ]
+    },
+    "yawn": {
+     "what": "a huge, round yawn that lasts 1.2 to 1.6 seconds. While it's on, eyes-closed is on too, the body swells (sx and sy up) and the head tips back. Only in idle and working, never with mouth-open",
+     "show": [
+      "grown-mouth-yawn"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-front-far": {
+     "deg": 145,
+     "dx": -112,
+     "dy": -112,
+     "sy": 1.9
+    }
+   },
+   "ideas": {
+    "idle": "breathes slowly. The lids droop, and then comes a big yawn: yawn and eyes-closed on for 1.4 s, the head tips back (deg>0), the body puffs up to sx and sy 1.1, then it lets the air out and settles, a bit rounder than before. The cap-tip dangles.",
+    "working": "it fluffs itself up like a pillow: slow steps in place with the front legs, one after the other, as if it kneaded its bed. The body puffs up a little with each step, the head nods along, the tail-end flicks, and once it yawns with yawn and eyes-closed on for 1.2 s.",
+    "needs-you": "the far front leg stays up high next to its head, and its foot waves a little. The lids go up (dy<0) so the eyes are open, pupils at the human, calm small mouth.",
+    "celebrating": "it puffs up (body sx, sy 1.1), then jumps like a bouncing cushion with mouth-open and eyes-glad on from 0.4 s to 1.5 s. The cap and its tip fly up and land a moment after it does. It lands soft and squashes.",
+    "sleeping": "has sunk onto its belly, its head low. The body swells and sinks deeply, the cap-tip twitches, the tail-end curls.",
+    "stuck": "lies on its back with its legs in the air. Its eyes stay OPEN and dazed, the lids up. A leg kicks now and then.",
+    "talking": "mouth-open opens and shuts, the head nods slowly, the tail flicks at the important words."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-head": {
+      "deg": -58,
+      "dy": 16
+     },
+     "grown-lids": {
+      "dy": -9
+     },
+     "grown-cap": {
+      "deg": 26
+     },
+     "grown-cap-tip": {
+      "deg": -70
+     },
+     "grown-body": {
+      "sy": 0.9,
+      "sx": 1.06
+     },
+     "grown-leg-front": {
+      "deg": 24
+     },
+     "grown-leg-front-far": {
+      "deg": -16
+     },
+     "grown-leg-hind": {
+      "deg": 14
+     },
+     "grown-leg-hind-far": {
+      "deg": -26
+     },
+     "grown-tail": {
+      "deg": 40
+     },
+     "grown-tail-end": {
+      "deg": 50
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge quilted bed of a creature that lies like a sphinx, with its head up and both front paws stretched out in front of it. Completely unbothered. The nightcap lies along its back.",
+   "box": [
+    560,
+    -110,
+    700,
+    580
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps heavily. sy squashes and stretches.",
+     "at": [
+      955,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The huge quilted body, lying on the ground. For breathing. It swells when it yawns.",
+     "at": [
+      955,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 0.97
+     }
+    },
+    "last-head": {
+     "what": "The head with the cap and the horn. deg>0 lifts the nose (it tips back to yawn), deg<0 lowers it. Slow.",
+     "at": [
+      836,
+      270
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ],
+      "dy": [
+       -5,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 92
+     }
+    },
+    "last-cap": {
+     "what": "The long nightcap that lies along its back. deg<0 lifts it off the back a little.",
+     "at": [
+      860,
+      100
+     ],
+     "range": {
+      "deg": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-cap-tip": {
+     "what": "The two fins at the end of the cap, on its back. They flap slowly.",
+     "at": [
+      1092,
+      190
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both heavy upper eyelids. They normally cover half of the eyes. dy<0 opens the eyes wide, dy>0 lets them droop until they're nearly shut.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      780,
+      195
+     ],
+     "range": {
+      "dy": [
+       -10,
+       7.0
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 to the human, dy<0 up.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      780,
+      195
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The short tail on the ground behind it.",
+     "at": [
+      1130,
+      388
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     }
+    },
+    "last-tail-end": {
+     "what": "The tassel at the end of the tail. It flicks.",
+     "at": [
+      1179,
+      388
+     ],
+     "range": {
+      "deg": [
+       -30,
+       30
+      ]
+     }
+    },
+    "last-paw-near": {
+     "what": "The near front paw, a big soft pillow stretched out on the ground. deg>0 lifts its front end from the elbow.",
+     "at": [
+      866,
+      424
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "last-paw-far": {
+     "what": "The far front paw, stretched out on the ground. deg>0 lifts its front end from the elbow.",
+     "at": [
+      820,
+      420
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes. On during the whole jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut"
+     ]
+    },
+    "yawn": {
+     "what": "a huge, round yawn that lasts 1.2 to 1.6 seconds. While it's on, eyes-closed is on too, the body swells (sx and sy up) and the head tips back. Only in idle and working, never with mouth-open",
+     "show": [
+      "last-mouth-yawn"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-paw-near": {
+     "deg": 62,
+     "dx": -92,
+     "sx": 1.35
+    }
+   },
+   "ideas": {
+    "idle": "breathes very slowly. Nothing bothers it. The lids droop until the eyes are nearly shut, then one long yawn: yawn and eyes-closed on for 1.6 s, the head tips back, the body swells. Afterwards the cap-tip flaps once and the tail-end flicks.",
+    "working": "it kneads its bed: the two front paws lift and press down in turn, slowly (deg up to 14 and back), the head nods along a moment later, the body swells a little with each press, and the cap-tip flaps.",
+    "needs-you": "the near front paw stays up high next to its head, without waving much. The lids go up (dy<0) so the eyes are open, pupils at the human, calm mouth.",
+    "celebrating": "nothing for 0.3 s, then one heavy jump of the whole bed with mouth-open and eyes-glad on from 0.4 s to 1.5 s. The cap-tip flies up. It lands, squashes wide (sy 0.93), and settles.",
+    "sleeping": "its head lies behind its front paws. The body rises and sinks deeply and slowly, the cap-tip twitches, the tail-end curls.",
+    "stuck": "lies on its back like a mattress that's been tipped over, paws in the air. Its eyes stay OPEN and dazed, the lids up. A paw twitches.",
+    "talking": "mouth-open opens and shuts, the head nods slowly, the paws press down at the important words."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-head": {
+      "deg": -66,
+      "dy": 26
+     },
+     "last-lids": {
+      "dy": -10
+     },
+     "last-cap": {
+      "deg": 24,
+      "sx": 0.45
+     },
+     "last-cap-tip": {
+      "deg": -30
+     },
+     "last-body": {
+      "sy": 0.9
+     },
+     "last-paw-near": {
+      "deg": -30
+     },
+     "last-paw-far": {
+      "deg": -14
+     },
+     "last-tail": {
+      "deg": -40
+     },
+     "last-tail-end": {
+      "deg": -40
+     }
+    }
+   }
+  }
+ }
+}

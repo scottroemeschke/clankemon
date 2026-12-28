@@ -1,0 +1,1249 @@
+{
+ "about": "A gray heron made of morning mist. Tall, light and nearly silent. It moves little: long stillness, then one quick, exact move. The mist on it never stops drifting, slowly and always to the right.",
+ "forms": {
+  "baby": {
+   "about": "A ball of pale down in three-quarter view to the left, up to its chin in haze. Big yellow eyes, a bill that's too big, and a tuft on its head that drifts to the right. Two short legs are hidden in the haze.",
+   "box": [
+    20,
+    120,
+    320,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ]
+     }
+    },
+    "baby-body-hold": {
+     "what": "The whole ball above the legs. dy>0 sinks into the haze, dy<0 peeks out higher, deg<0 leans to the left.",
+     "at": [
+      178,
+      430
+     ],
+     "range": {
+      "dy": [
+       -8,
+       5
+      ],
+      "deg": [
+       -4,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 9,
+      "deg": 2
+     }
+    },
+    "baby-body": {
+     "what": "The ball, for breathing.",
+     "at": [
+      178,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.03
+     }
+    },
+    "baby-face": {
+     "what": "Eyes, brows and bill together. dx, dy: it turns to look. Small moves.",
+     "at": [
+      165,
+      350
+     ],
+     "range": {
+      "dx": [
+       -6,
+       8
+      ],
+      "dy": [
+       -6,
+       3
+      ],
+      "deg": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 3,
+      "deg": 0
+     }
+    },
+    "baby-bill": {
+     "what": "The big bill. deg<0 lowers its tip.",
+     "at": [
+      174,
+      370
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them, surprised.",
+     "at": [
+      165,
+      300
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. A quick, exact look, then still again.",
+     "at": [
+      163,
+      326
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-tuft": {
+     "what": "The tuft of mist on its head. It drifts slowly: deg and sx.",
+     "at": [
+      182,
+      268
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "sx": [
+       0.93,
+       1.08
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sy": 0.85
+     }
+    },
+    "baby-wing": {
+     "what": "The small wing at its side, made of mist. deg<0 lifts it.",
+     "at": [
+      216,
+      362
+     ],
+     "range": {
+      "deg": [
+       -24,
+       8
+      ],
+      "sx": [
+       0.95,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-leg-left": {
+     "what": "The left leg, hidden in the haze.",
+     "at": [
+      150,
+      405
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-leg-right": {
+     "what": "The right leg, hidden in the haze.",
+     "at": [
+      196,
+      405
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-haze": {
+     "what": "The haze in front of it. It drifts slowly to and fro, dx.",
+     "at": [
+      175,
+      452
+     ],
+     "range": {
+      "dx": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.88,
+       1.18
+      ]
+     },
+     "sleep": {
+      "sy": 1.05
+     }
+    },
+    "baby-haze-back": {
+     "what": "The haze behind it. It drifts against the one in front.",
+     "at": [
+      178,
+      452
+     ],
+     "range": {
+      "dx": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.9,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 1.15
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, calm",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating. On during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -72,
+     "dx": 26,
+     "dy": -24,
+     "sx": 1.45,
+     "sy": 1.15
+    }
+   },
+   "ideas": {
+    "idle": "It stands still and watches, only the haze and the tuft drift. Now and then a quick look to the side.",
+    "working": "It watches something small, with the pupils and the face following it.",
+    "needs-you": "The wing stays up beside its head. It looks at you, brows up.",
+    "celebrating": "It pops out of the haze, bill wide open, glad eyes.",
+    "sleeping": "It has sunk into the haze, bill down. It breathes slowly.",
+    "stuck": "It has fallen over and the haze is gone, so you see its little feet. Its eyes stay OPEN and dazed."
+   },
+   "fallen": {
+    "turn": 104,
+    "pose": {
+     "baby-haze": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "baby-haze-back": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "baby-tuft": {
+      "deg": -24,
+      "sy": 0.9
+     },
+     "baby-wing": {
+      "deg": 46
+     },
+     "baby-leg-left": {
+      "deg": -14,
+      "dy": -6
+     },
+     "baby-leg-right": {
+      "deg": 12,
+      "dy": 4
+     },
+     "baby-brows": {
+      "dy": -6
+     },
+     "baby-bill": {
+      "deg": 14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A slim heron in three-quarter view to the left, on one leg in a low bank of fog. The other foot is tucked up into its belly. The neck is pulled in. Wing, breast plumes and brow plume run out into mist, to the right.",
+   "box": [
+    258,
+    -20,
+    520,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      543,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the leg. dy>0 crouches, deg<0 leans forward (left).",
+     "at": [
+      543,
+      360
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 70
+     }
+    },
+    "grown-body": {
+     "what": "Body and wing, for breathing.",
+     "at": [
+      545,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The neck, folded into an S. sy>1 stretches it up a little. Only small moves.",
+     "at": [
+      500,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.02
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with bill and plume. deg<0 lowers the bill, deg>0 lifts it. dx<0 pushes it forward: that's how a heron strikes.",
+     "at": [
+      520,
+      178
+     ],
+     "range": {
+      "deg": [
+       -14,
+       9
+      ],
+      "dx": [
+       -14,
+       5
+      ],
+      "dy": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -24,
+      "dy": 16,
+      "dx": 4
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them, surprised.",
+     "at": [
+      500,
+      125
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. A quick, exact look, then still again.",
+     "at": [
+      476,
+      143
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-plume": {
+     "what": "The long dark plume at the back of its head. It drifts like smoke: slow deg.",
+     "at": [
+      530,
+      122
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-plumes": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0056
+      }
+     },
+     "at": [
+      476,
+      270
+     ]
+    },
+    "grown-wing": {
+     "what": "The wing: three banks of mist. deg<0 lifts it.",
+     "at": [
+      526,
+      240
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ],
+      "sx": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-foot-tucked": {
+     "what": "The foot that it holds up into its belly. dy>0 shows more of it, the toes stretch.",
+     "at": [
+      560,
+      336
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": -22
+     }
+    },
+    "grown-leg": {
+     "what": "The one leg that it stands on.",
+     "at": [
+      543,
+      345
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot": {
+     "what": "The foot on the floor, in the fog.",
+     "at": [
+      543,
+      432
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-fog": {
+     "what": "The fog in front of its foot. It drifts slowly, dx.",
+     "at": [
+      543,
+      452
+     ],
+     "range": {
+      "dx": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.9,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 1.35
+     }
+    },
+    "grown-fog-back": {
+     "what": "The fog behind its foot. It drifts against the one in front.",
+     "at": [
+      550,
+      452
+     ],
+     "range": {
+      "dx": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.9,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 1.2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, calm",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating. On during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -108,
+     "dx": 46,
+     "dy": -6,
+     "sx": 1.15
+    }
+   },
+   "ideas": {
+    "idle": "It stands on one leg without moving at all, for a long while. Only fog, plume and wing tips drift. Then one quick look.",
+    "working": "It watches. The pupils follow something, the head creeps forward very slowly, and then one quick strike with the bill, and back.",
+    "needs-you": "The wing stays up next to its head. The face is calm, it looks at you.",
+    "celebrating": "It jumps out of the fog with the wing up, bill wide open, glad eyes.",
+    "sleeping": "It has let itself down into the fog, over its leg. The bill lies on its breast.",
+    "stuck": "It has tipped over, the fog is gone, the leg sticks out. Its eyes stay OPEN and dazed."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "grown-fog": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "grown-fog-back": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "grown-head": {
+      "deg": 60,
+      "dx": -4,
+      "dy": 4
+     },
+     "grown-wing": {
+      "deg": 34
+     },
+     "grown-leg": {
+      "deg": -10
+     },
+     "grown-foot-tucked": {
+      "dy": 12
+     },
+     "grown-brows": {
+      "dy": -5
+     },
+     "grown-plume": {
+      "deg": 22
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant, hunched heron in three-quarter view to the left. Its shoulders are higher than its head. Fog rolls off its back down to the floor in five ridges. It stands on two thick legs, with a long breast of white plumes. Very heavy and very calm.",
+   "box": [
+    620,
+    -190,
+    620,
+    660
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 sinks down, deg<0 leans forward (left). The fog follows by itself.",
+     "at": [
+      900,
+      370
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold",
+      "last-back-hold",
+      "last-wing-hold"
+     ],
+     "sleep": {
+      "dy": 66
+     }
+    },
+    "last-body": {
+     "what": "Body and shoulders, for breathing.",
+     "at": [
+      930,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The breast. Breathes with the body.",
+     "at": [
+      870,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.025
+      ],
+      "sy": [
+       0.99,
+       1.015
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the heavy bill. deg<0 lowers the bill, deg>0 lifts it. dx<0 pushes it forward.",
+     "at": [
+      890,
+      180
+     ],
+     "range": {
+      "deg": [
+       -11,
+       12
+      ],
+      "dx": [
+       -12,
+       5
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -17,
+      "dy": 24
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them, surprised.",
+     "at": [
+      870,
+      120
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. A quick, exact look, then still again.",
+     "at": [
+      834,
+      152
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-plume": {
+     "what": "The long dark plume at the back of its head. It drifts like smoke: slow deg.",
+     "at": [
+      900,
+      120
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-plumes": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      866,
+      240
+     ]
+    },
+    "last-far-plumes": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      850,
+      250
+     ]
+    },
+    "last-banner": {
+     "what": "The mist that blows off its shoulders, to the right. Slow deg and sx.",
+     "at": [
+      1015,
+      75
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "sx": [
+       0.9,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, hidden behind the body. It only comes out when it needs you, and in the jump for joy.",
+     "at": [
+      935,
+      200
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "sx": 0.62,
+      "sy": 0.7
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg.",
+     "at": [
+      812,
+      330
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg.",
+     "at": [
+      902,
+      330
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The far foot. deg>0 lifts the toes a bit.",
+     "at": [
+      812,
+      436
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The near foot. deg>0 lifts the toes a bit.",
+     "at": [
+      902,
+      436
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ]
+     }
+    },
+    "last-hold-1": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.95
+     },
+     "at": [
+      1040,
+      440
+     ]
+    },
+    "last-hold-2": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.72
+     },
+     "at": [
+      1040,
+      440
+     ]
+    },
+    "last-hold-3": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.48
+     },
+     "at": [
+      1040,
+      440
+     ]
+    },
+    "last-hold-4": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.2
+     },
+     "at": [
+      1040,
+      440
+     ]
+    },
+    "last-fog-1": {
+     "what": "Ridge 1 of the fog that rolls off its back, 1 is the highest. Each one drifts to and fro on its own, slowly: dx, and sy swells it.",
+     "at": [
+      1040,
+      250
+     ],
+     "range": {
+      "dx": [
+       -7,
+       9
+      ],
+      "sy": [
+       0.96,
+       1.06
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-fog-2": {
+     "what": "Ridge 2 of the fog that rolls off its back, 1 is the highest. Each one drifts to and fro on its own, slowly: dx, and sy swells it.",
+     "at": [
+      1050,
+      330
+     ],
+     "range": {
+      "dx": [
+       -7,
+       9
+      ],
+      "sy": [
+       0.96,
+       1.06
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-fog-3": {
+     "what": "Ridge 3 of the fog that rolls off its back, 1 is the highest. Each one drifts to and fro on its own, slowly: dx, and sy swells it.",
+     "at": [
+      1050,
+      400
+     ],
+     "range": {
+      "dx": [
+       -7,
+       9
+      ],
+      "sy": [
+       0.96,
+       1.06
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-fog-4": {
+     "what": "Ridge 4 of the fog that rolls off its back, 1 is the highest. Each one drifts to and fro on its own, slowly: dx, and sy swells it.",
+     "at": [
+      1055,
+      448
+     ],
+     "range": {
+      "dx": [
+       -7,
+       9
+      ],
+      "sy": [
+       0.96,
+       1.06
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-fog-5": {
+     "what": "Ridge 5 of the fog that rolls off its back, 1 is the highest. Each one drifts to and fro on its own, slowly: dx, and sy swells it.",
+     "at": [
+      1050,
+      452
+     ],
+     "range": {
+      "dx": [
+       -7,
+       9
+      ],
+      "sy": [
+       0.96,
+       1.06
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, calm",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with the bill wide open, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating. On during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-far": {
+     "deg": -118,
+     "dx": -20,
+     "dy": -70
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a mountain. Only the fog rolls, one ridge after the other, from the top down. Once, the pupils go somewhere and come back.",
+    "working": "It watches, the head goes slowly from one side to the other, then it lowers the bill and looks closely.",
+    "needs-you": "The far wing stands up high behind its head. The face stays calm, it looks at you.",
+    "celebrating": "A heavy jump. The bill is wide open and the eyes are glad from the takeoff until it has landed, also at the highest point. Wing up, all the fog swells.",
+    "sleeping": "It has sat down over its feet, bill on its breast. The fog breathes with it.",
+    "stuck": "It has tipped over onto its back like a hill, the feet stick out. Its eyes stay OPEN and dazed."
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "last-fog-5": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-fog-4": {
+      "sx": 0.7,
+      "dx": -50
+     },
+     "last-fog-3": {
+      "sx": 0.66,
+      "dx": -54
+     },
+     "last-fog-2": {
+      "sx": 0.68,
+      "dx": -46
+     },
+     "last-fog-1": {
+      "sx": 0.74,
+      "dx": -34
+     },
+     "last-body": {
+      "sx": 0.86
+     },
+     "last-head": {
+      "deg": 54,
+      "dy": 6
+     },
+     "last-banner": {
+      "deg": -62,
+      "sx": 0.7
+     },
+     "last-brows": {
+      "dy": -5
+     },
+     "last-leg-far": {
+      "deg": -6
+     },
+     "last-leg-near": {
+      "deg": 6
+     },
+     "last-plume": {
+      "deg": 18
+     },
+     "last-wing-far": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  }
+ }
+}

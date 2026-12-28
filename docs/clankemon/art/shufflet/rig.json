@@ -1,0 +1,1272 @@
+{
+ "about": "A sly early bird of green felt with a long snout with teeth and three claws on each wing. Its flight feathers are stiff playing cards. It moves little and smoothly, like a card player: small glances, quick fingers, a calm face. It never shows what it has, until it has won.",
+ "forms": {
+  "baby": {
+   "about": "A round chick, half of it head, that stands on two small bird feet and hugs one playing card to its chest. The card is its wing. It looks sideways to the left and grins with four teeth.",
+   "box": [
+    10,
+    140,
+    330,
+    320
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole chick, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. deg<0 leans to the left, dy>0 sinks down.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-arm-far-hold",
+      "baby-head-hold",
+      "baby-wing-hold"
+     ],
+     "at": [
+      170,
+      425
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 7
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg tilts it, dy>0 lowers it.",
+     "at": [
+      170,
+      372
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -8,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": -7
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look sideways (left) at the others. dx>0 looks back at its own cards, dy<0 at the human.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      158,
+      308
+     ],
+     "range": {
+      "dx": [
+       -4,
+       7
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The flat upper lids. dy>0 narrows the eyes, dy<0 opens them wide.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      158,
+      308
+     ],
+     "range": {
+      "dy": [
+       -10,
+       7
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "The brows. dy<0 lifts them.",
+     "at": [
+      158,
+      270
+     ],
+     "range": {
+      "dy": [
+       -8,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The wing with the one card, at its shoulder. It keeps the card flat on its chest. dy<0 lifts it to hide its mouth, deg>0 tips it away from its chest and shows it for a moment.",
+     "at": [
+      232,
+      378
+     ],
+     "range": {
+      "deg": [
+       -5,
+       14
+      ],
+      "dy": [
+       -26,
+       5
+      ],
+      "dx": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 4,
+      "deg": -3
+     }
+    },
+    "baby-arm-far": {
+     "what": "The other little hand, that presses on the card.",
+     "at": [
+      110,
+      368
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-tail": {
+     "what": "The pointed stub of a tail. deg<0 lifts it.",
+     "at": [
+      212,
+      412
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far foot.",
+     "at": [
+      128,
+      410
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near foot.",
+     "at": [
+      212,
+      410
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with an open mouth, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump in celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-live"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": -94,
+    "pose": {
+     "baby-head": {
+      "deg": 9
+     },
+     "baby-arm-far": {
+      "deg": 8
+     },
+     "baby-tail": {
+      "deg": -60
+     },
+     "baby-wing": {
+      "deg": -22,
+      "dx": 10,
+      "dy": 6
+     },
+     "baby-lids": {
+      "dy": -10
+     }
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": 112,
+     "dx": 48,
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It looks left, then right, checks its card by tipping it a tiny bit, and presses it flat again. Narrow eyes.",
+    "needs-you": "It holds its one card up high next to its head and keeps it there. The card waves a little. It looks at the human, brows lifted, mouth closed.",
+    "talking": "It leans over and mutters out of the side of its mouth, the card pressed to its chest.",
+    "celebrating": "Two hops, a big laugh with eyes-glad, tail up. The card flies up from its chest and comes back.",
+    "sleeping": "It has sunk down over its feet, head low, and still hugs the card.",
+    "stuck": "Flat on its back on the floor, feet up, the card next to it. Its eyes stay OPEN and dazed, lids up."
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two thick bird legs, body and snout to the left. It holds both wings up in front of its face, each one a fan of five red card backs, and peeks over the top. A tail with cards on both sides sticks out to the right.",
+   "box": [
+    265,
+    -65,
+    540,
+    535
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), as if it peeks into somebody's hand.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      570,
+      350
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 56
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      565,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. dy>0 ducks it down behind the cards until only the eyes peek over, dy<0 stretches up. deg<0 lowers the snout.",
+     "at": [
+      575,
+      212
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -10,
+       18
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -12
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look sideways (left) at the others. dx>0 looks back at its own cards, dy<0 at the human.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      515,
+      152
+     ],
+     "range": {
+      "dx": [
+       -4,
+       7
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The flat upper lids. dy>0 narrows the eyes, dy<0 opens them wide.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      515,
+      152
+     ],
+     "range": {
+      "dy": [
+       -10,
+       7
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The brows. dy<0 lifts them.",
+     "at": [
+      515,
+      128
+     ],
+     "range": {
+      "dy": [
+       -8,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far wing with its fan, at the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      505,
+      238
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ],
+      "dy": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dx": 6
+     }
+    },
+    "grown-fan-far": {
+     "what": "The far hand with its five cards. deg tilts the fan. Waves when it's up.",
+     "at": [
+      432,
+      334
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-card-far-0": {
+     "what": "Opens and closes the far fan: deg>0 pushes its cards together, deg<0 spreads them.",
+     "at": [
+      426,
+      326
+     ],
+     "range": {
+      "deg": [
+       -10,
+       32
+      ]
+     }
+    },
+    "grown-card-far-1": {
+     "follows": {
+      "joint": "grown-card-far-0",
+      "deg": 0.5
+     },
+     "at": [
+      426,
+      326
+     ]
+    },
+    "grown-card-far-3": {
+     "follows": {
+      "joint": "grown-card-far-0",
+      "deg": -0.5
+     },
+     "at": [
+      426,
+      326
+     ]
+    },
+    "grown-card-far-4": {
+     "follows": {
+      "joint": "grown-card-far-0",
+      "deg": -1.0
+     },
+     "at": [
+      426,
+      326
+     ]
+    },
+    "grown-arm-near": {
+     "what": "The near wing with its fan, at the shoulder. deg<0 lowers the cards and shows the whole face, deg>0 lifts them in front of it.",
+     "at": [
+      606,
+      250
+     ],
+     "range": {
+      "deg": [
+       -26,
+       9
+      ],
+      "dy": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-fan-near": {
+     "what": "The near hand with its five cards. deg tilts the fan.",
+     "at": [
+      516,
+      332
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-card-near-0": {
+     "what": "Opens and closes the near fan: deg>0 pushes its cards together, deg<0 spreads them.",
+     "at": [
+      516,
+      330
+     ],
+     "range": {
+      "deg": [
+       -8,
+       34
+      ]
+     }
+    },
+    "grown-card-near-1": {
+     "follows": {
+      "joint": "grown-card-near-0",
+      "deg": 0.5
+     },
+     "at": [
+      516,
+      330
+     ]
+    },
+    "grown-card-near-3": {
+     "follows": {
+      "joint": "grown-card-near-0",
+      "deg": -0.5
+     },
+     "at": [
+      516,
+      330
+     ]
+    },
+    "grown-card-near-4": {
+     "follows": {
+      "joint": "grown-card-near-0",
+      "deg": -1.0
+     },
+     "at": [
+      516,
+      330
+     ]
+    },
+    "grown-tail": {
+     "what": "The long tail with red cards on both sides. deg<0 lifts it.",
+     "at": [
+      600,
+      325
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-tail-up": {
+     "what": "The upper tail cards. deg<0 opens them.",
+     "ids": [
+      "grown-tailcard-0",
+      "grown-tailcard-1",
+      "grown-tailcard-2"
+     ],
+     "at": [
+      625,
+      340
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ]
+     }
+    },
+    "grown-tail-down": {
+     "what": "The lower tail cards. deg>0 opens them.",
+     "ids": [
+      "grown-tailcard-3",
+      "grown-tailcard-4"
+     ],
+     "at": [
+      625,
+      360
+     ],
+     "range": {
+      "deg": [
+       -9,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -32
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg, at the hip. It stands on the ground, so hardly move it.",
+     "at": [
+      515,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-thigh-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.72
+     },
+     "at": [
+      515,
+      340
+     ]
+    },
+    "grown-foot-far": {
+     "what": "The far foot, at the ankle.",
+     "at": [
+      506,
+      425
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg, at the hip. It stands on the ground, so hardly move it.",
+     "at": [
+      596,
+      335
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-thigh-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.72
+     },
+     "at": [
+      596,
+      335
+     ]
+    },
+    "grown-foot-near": {
+     "what": "The near foot, at the ankle.",
+     "at": [
+      594,
+      425
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with an open mouth, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-jaw-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump in celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-live"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 104,
+     "dx": -34,
+     "dy": -6
+    },
+    "grown-fan-far": {
+     "deg": -96
+    }
+   },
+   "ideas": {
+    "idle": "It peeks over its cards, looks left and right with narrow eyes, ducks a little, and pushes one fan together and open again.",
+    "working": "It sorts its hand: one fan closes and opens, then the other, its eyes go from card to card, a small nod.",
+    "needs-you": "One fan is up high beside and above its head and stays there, and it waves a little. It looks at the human, brows lifted, mouth closed.",
+    "talking": "It leans over the top of its cards and talks behind them. The near fan stays in front of its mouth, mostly.",
+    "celebrating": "It drops its poker face: both fans go down and wide open, it jumps, a big laugh with eyes-glad, tail up.",
+    "sleeping": "It has sat down over its feet, snout on its cards. It still doesn't show them.",
+    "stuck": "Flat on its back on the floor, wings flung out. Its eyes stay OPEN and dazed, lids up."
+   }
+  },
+  "last": {
+   "about": "A huge, deep-chested bird that stands on two thick legs and bows a little to the left, head low. All its cards lie open in one long row: over the far wing, over the near wing, and down the tail to its tip.",
+   "box": [
+    620,
+    -60,
+    620,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      890,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. deg<0 bows deeper to the left, dy>0 crouches.",
+     "ids": [
+      "last-tail-hold",
+      "last-wing-far-hold",
+      "last-body-hold",
+      "last-wing-near-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      930,
+      350
+     ],
+     "range": {
+      "dy": [
+       -3,
+       20
+      ],
+      "deg": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 52
+     }
+    },
+    "last-body": {
+     "what": "Breathing. Slow and deep.",
+     "at": [
+      900,
+      355
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The heavy head. deg<0 and dy>0 bows it, deg>0 lifts the snout.",
+     "at": [
+      868,
+      225
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -10,
+       18
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 76,
+      "deg": -4
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look sideways (left) at the others. dx>0 looks back at its own cards, dy<0 at the human.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      784,
+      208
+     ],
+     "range": {
+      "dx": [
+       -4,
+       7
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The flat upper lids. dy>0 narrows the eyes, dy<0 opens them wide.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      784,
+      208
+     ],
+     "range": {
+      "dy": [
+       -10,
+       7
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The brows. dy<0 lifts them.",
+     "at": [
+      790,
+      178
+     ],
+     "range": {
+      "dy": [
+       -8,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-wing-near": {
+     "what": "The near wing with its six cards, at the shoulder. deg<0 swings it up, deg>0 lets it sink back (right).",
+     "at": [
+      905,
+      225
+     ],
+     "range": {
+      "deg": [
+       -14,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 13,
+      "dy": 4
+     }
+    },
+    "last-card-near-5": {
+     "what": "The row of cards on the near wing: deg<0 pushes them together from behind, deg>0 spreads them.",
+     "at": [
+      935,
+      245
+     ],
+     "range": {
+      "deg": [
+       -26,
+       7
+      ]
+     }
+    },
+    "last-card-near-1": {
+     "follows": {
+      "joint": "last-card-near-5",
+      "deg": 0.2
+     },
+     "at": [
+      935,
+      245
+     ]
+    },
+    "last-card-near-2": {
+     "follows": {
+      "joint": "last-card-near-5",
+      "deg": 0.4
+     },
+     "at": [
+      935,
+      245
+     ]
+    },
+    "last-card-near-3": {
+     "follows": {
+      "joint": "last-card-near-5",
+      "deg": 0.6
+     },
+     "at": [
+      935,
+      245
+     ]
+    },
+    "last-card-near-4": {
+     "follows": {
+      "joint": "last-card-near-5",
+      "deg": 0.8
+     },
+     "at": [
+      935,
+      245
+     ]
+    },
+    "last-hand-near": {
+     "what": "The three claws at the bend of the near wing. They drum.",
+     "at": [
+      1004,
+      254
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing behind the head with its four cards. deg<0 opens it forward (left), deg>0 folds it back.",
+     "at": [
+      890,
+      215
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 34,
+      "dy": 16
+     }
+    },
+    "last-card-far-0": {
+     "what": "The row of cards on the far wing: deg>0 pushes them together, deg<0 spreads them.",
+     "at": [
+      890,
+      235
+     ],
+     "range": {
+      "deg": [
+       -6,
+       22
+      ]
+     }
+    },
+    "last-card-far-1": {
+     "follows": {
+      "joint": "last-card-far-0",
+      "deg": 0.667
+     },
+     "at": [
+      890,
+      235
+     ]
+    },
+    "last-card-far-2": {
+     "follows": {
+      "joint": "last-card-far-0",
+      "deg": 0.333
+     },
+     "at": [
+      890,
+      235
+     ]
+    },
+    "last-tail": {
+     "what": "The heavy tail that lies on the ground with the last cards of the row. deg<0 lifts it.",
+     "at": [
+      985,
+      345
+     ],
+     "range": {
+      "deg": [
+       -9,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -38,
+      "deg": 2
+     }
+    },
+    "last-tail-cards": {
+     "what": "The cards along the tail. deg<0 raises them.",
+     "ids": [
+      "last-tailcard-0",
+      "last-tailcard-1",
+      "last-tailcard-2",
+      "last-tailcard-3"
+     ],
+     "at": [
+      1010,
+      330
+     ],
+     "range": {
+      "deg": [
+       -7,
+       4
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg, at the hip. It stands on the ground, so hardly move it.",
+     "at": [
+      815,
+      315
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-thigh-far": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.75
+     },
+     "at": [
+      815,
+      315
+     ]
+    },
+    "last-foot-far": {
+     "what": "The far foot, at the ankle.",
+     "at": [
+      810,
+      425
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg, at the hip. It stands on the ground, so hardly move it.",
+     "at": [
+      965,
+      315
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-thigh-near": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.75
+     },
+     "at": [
+      965,
+      315
+     ]
+    },
+    "last-foot-near": {
+     "what": "The near foot, at the ankle.",
+     "at": [
+      964,
+      425
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with an open mouth, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-jaw-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump in celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-live"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "last-head": {
+      "deg": -30
+     },
+     "last-wing-near": {
+      "deg": -20,
+      "sy": 0.55
+     },
+     "last-wing-far": {
+      "sy": 0.5
+     },
+     "last-tail": {
+      "deg": -60
+     },
+     "last-hip": {
+      "dy": 40
+     },
+     "last-lids": {
+      "dy": -10
+     }
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -60,
+     "dy": -26,
+     "dx": 22
+    },
+    "last-hand-near": {
+     "deg": -20
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, and a wave goes through the row of cards. It looks at you from the side, as if it knew your card.",
+    "working": "It deals: the cards on the near wing slide together and spread again, one wing after the other, its claws drum.",
+    "needs-you": "It has swung its near wing with all its cards up over its head and keeps it there. The claws wave. It looks at the human, brows lifted, mouth closed.",
+    "talking": "Slow and sure, with small nods. The row of cards opens a bit with every sentence.",
+    "celebrating": "A deep bow, then up: a heavy hop, both wings wide open, a big laugh with eyes-glad.",
+    "sleeping": "It has sunk down on its legs, chin on the floor, and the cards lean back.",
+    "stuck": "It lies on its side or back on the floor, cards everywhere. Its eyes stay OPEN and dazed, lids up."
+   }
+  }
+ }
+}

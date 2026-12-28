@@ -1,0 +1,778 @@
+{
+ "about": "A kiwi bird that's a kiwi fruit: brown, round and fuzzy outside, glossy green inside. It's shy: it bows its head, looks at you from the side and turns its toes in. Its bill is long and thin, and it pokes the ground with it.",
+ "forms": {
+  "baby": {
+   "about": "A round, fuzzy ball on two big feet. It has no neck: the face sits on the ball, and the tip of its long, thin bill touches the ground at the left, like a third leg. A tiny wing is hidden behind the ball, and nobody sees it until it's raised.",
+   "box": [
+    -10,
+    85,
+    350,
+    380
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The whole ball with face, bill and wing, above the feet. dy>0 crouches, deg<0 tips forward (left), deg>0 leans back.",
+     "ids": [
+      "baby-wing-hold",
+      "baby-body-hold",
+      "baby-head"
+     ],
+     "at": [
+      175,
+      410
+     ],
+     "range": {
+      "dy": [
+       -5,
+       16
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "deg": [
+       -5,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 32,
+      "deg": 0
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the fuzzy ball.",
+     "at": [
+      175,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-face": {
+     "what": "Eyes and brows on the ball. dx, dy: it turns its face a little. dy>0 looks down, shy.",
+     "at": [
+      150,
+      340
+     ],
+     "range": {
+      "dx": [
+       -6,
+       7
+      ],
+      "dy": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-bill": {
+     "what": "The long, thin bill, points down left to the ground. deg>0 lifts the tip up to the left, deg<0 pulls it under. dy taps on the ground.",
+     "at": [
+      128,
+      370
+     ],
+     "range": {
+      "deg": [
+       -8,
+       40
+      ],
+      "dy": [
+       -8,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 32,
+      "dy": 4
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks shyly to the side at you.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      150,
+      340
+     ],
+     "range": {
+      "dx": [
+       -4,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "The worried brows. dy<0 raises them.",
+     "at": [
+      150,
+      312
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The tiny wing, hidden behind the ball. It comes out above the back only with deg -140 and dy -35 together, and then it flutters with small deg. Leave it at 0 otherwise.",
+     "at": [
+      200,
+      300
+     ],
+     "range": {
+      "deg": [
+       -145,
+       0
+      ],
+      "dy": [
+       -38,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left foot. dy<0 lifts it for a tiny step.",
+     "at": [
+      146,
+      410
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The right foot. dy<0 lifts it for a tiny step.",
+     "at": [
+      206,
+      410
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     }
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -142,
+     "dx": 22,
+     "dy": -40,
+     "sx": 1.45,
+     "sy": 1.5
+    },
+    "baby-hip": {
+     "deg": 6,
+     "dy": -4
+    },
+    "baby-bill": {
+     "deg": 14
+    }
+   },
+   "ideas": {
+    "idle": "It leans on its bill and breathes. It looks at you from the side, and quickly down again. Now and then it pokes the ground twice.",
+    "working": "It pokes the ground with its bill, quickly and without a break, tap tap tap, with tiny steps in between, and the whole fuzzy ball bobs along.",
+    "needs-you": "A tiny wing that you never knew it had pops out behind its back and stays up high. It looks at you, calm and shy.",
+    "startled": "The ball jumps back a bit, bill up, brows up, then it ducks low. The bill stays shut.",
+    "celebrating": "It ducks, hops, the tiny wing comes out and flutters. Big laugh with mouth-open and eyes-glad during the jump.",
+    "sleeping": "It has sunk down over its feet, a warm ball of fuzz, with the bill flat on the ground."
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. Off when it works, is startled or fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   }
+  },
+  "grown": {
+   "about": "A pear-shaped, fuzzy kiwi bird, all bottom, with its head bowed. The bill is long and thin and hangs down left. Its chest and belly have a bib of big green scales, like kiwi flesh with black seeds. The small wing at its right side is fuzzy, with green scales at its edge. Two short, strong legs with big feet.",
+   "box": [
+    310,
+    -40,
+    420,
+    515
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      555,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches and hides, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      560,
+      385
+     ],
+     "range": {
+      "dy": [
+       -5,
+       24
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 57
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the pear with the green chest. It fluffs up with sx and sy.",
+     "at": [
+      555,
+      382
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The bowed head with the long bill. deg>0 lifts the bill to the left, deg<0 tucks it to the chest. dy>0 bows deeper.",
+     "at": [
+      505,
+      175
+     ],
+     "range": {
+      "deg": [
+       -7,
+       22
+      ],
+      "dy": [
+       -7,
+       12
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4,
+      "dy": 44,
+      "dx": -4
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks shyly to the side at you.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      448,
+      166
+     ],
+     "range": {
+      "dx": [
+       -4,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The worried brows. dy<0 raises them.",
+     "at": [
+      448,
+      138
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The small, fuzzy wing with green scales at its edge hangs down at its side. deg<0 lifts it away from the body, to the right.",
+     "at": [
+      600,
+      230
+     ],
+     "range": {
+      "deg": [
+       -60,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg. dy<0 lifts the foot for a step.",
+     "at": [
+      514,
+      385
+     ],
+     "range": {
+      "dy": [
+       -16,
+       0
+      ],
+      "dx": [
+       -9,
+       9
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg. dy<0 lifts the foot for a step.",
+     "at": [
+      604,
+      385
+     ],
+     "range": {
+      "dy": [
+       -16,
+       0
+      ],
+      "dx": [
+       -9,
+       9
+      ]
+     }
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -152,
+     "dx": -6,
+     "dy": -14,
+     "sx": 1.15,
+     "sy": 1.45
+    },
+    "grown-hip": {
+     "deg": 2,
+     "dy": -4
+    },
+    "grown-head": {
+     "deg": 8,
+     "dy": -5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, head bowed, and looks at you from the side. Then it lifts its head a little, finds that too brave, and bows again. The chest fluffs up slowly.",
+    "working": "It tiptoes on the spot and pokes with its long bill, left and deeper, again and again, as a kiwi searches for worms. The feet step in turns and the wing bobs.",
+    "needs-you": "It holds its small wing up high above its back, green edge out, and looks at you calmly.",
+    "startled": "The head goes up, the brows go up, it freezes, then it crouches low and hides behind its bill. The bill stays shut.",
+    "celebrating": "It crouches, jumps, the wing flaps wide, the head goes up. Big laugh with mouth-open and eyes-glad during the jump. Then it bows, embarrassed.",
+    "sleeping": "It has sat down over its feet like a warm pear. The head is low on its chest, the bill lies toward the ground, and it breathes slowly."
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. Off when it works, is startled or fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   }
+  },
+  "last": {
+   "about": "A giant moa, a mountain of brown fuzz on two legs like tree trunks. Big green scales with black seeds cover its throat, its whole front and its sides, and hang over its legs like trousers. On top a thick neck with a shy, bowed head, a few feathers at the back of it, and a curved bill. At its side a big fuzzy wing with green scales at its edge. Heavy and slow, and gentle.",
+   "box": [
+    655,
+    -155,
+    600,
+    630
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole bird, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      985,
+      445
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet. dy>0 crouches, dx shifts the weight, deg<0 leans forward (left).",
+     "ids": [
+      "last-body-hold",
+      "last-fruit-hold",
+      "last-neck-hold",
+      "last-head-hold",
+      "last-wing-hold"
+     ],
+     "at": [
+      1000,
+      360
+     ],
+     "range": {
+      "dy": [
+       -4,
+       18
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 52
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body with its green scales.",
+     "ids": [
+      "last-body",
+      "last-fruit"
+     ],
+     "at": [
+      1000,
+      356
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The thick neck with the head. deg<0 bends it forward and down (left), deg>0 pulls it back. dy>0 pulls the head in, shy.",
+     "ids": [
+      "last-neck",
+      "last-head-turn"
+     ],
+     "at": [
+      880,
+      190
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -5,
+       22
+      ]
+     },
+     "sleep": {
+      "dy": 66,
+      "deg": -2
+     }
+    },
+    "last-head": {
+     "what": "The head with the curved bill. deg>0 lifts the bill to the left, deg<0 bows it.",
+     "at": [
+      815,
+      85
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ],
+      "dy": [
+       -4,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 10
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks shyly to the side at you.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      780,
+      63
+     ],
+     "range": {
+      "dx": [
+       -4,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The worried brows. dy<0 raises them.",
+     "at": [
+      780,
+      35
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The big, fuzzy wing with green scales at its edge hangs down at its side. deg<0 lifts it away from the body, to the right.",
+     "at": [
+      1022,
+      172
+     ],
+     "range": {
+      "deg": [
+       -42,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg, a tree trunk. dy<0 lifts the foot for a heavy step.",
+     "at": [
+      934,
+      390
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right leg, a tree trunk. dy<0 lifts the foot for a heavy step.",
+     "at": [
+      1082,
+      390
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     }
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -128,
+     "dx": -4,
+     "dy": -26,
+     "sx": 1.12,
+     "sy": 1.12
+    },
+    "last-hip": {
+     "deg": 1,
+     "dy": -3
+    },
+    "last-neck": {
+     "dy": -4
+    },
+    "last-head": {
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "The mountain breathes. The head looks at you from the side, then the neck pulls it in a bit, shy, and comes out again. The weight shifts slowly.",
+    "working": "Heavy steps on the spot, one foot after the other, and with each step the neck reaches forward and down and the bill pecks, steadily, without a break. The wing swings along.",
+    "needs-you": "It holds its big wing up high above its back, taller than its head, and looks at you calmly and kindly.",
+    "startled": "The neck shoots up, brows up, it freezes, then the head is pulled in low, as if a mountain could hide. The bill stays shut.",
+    "celebrating": "It crouches deeply, heaves its huge body off the ground, the wing flaps, the head goes up. Big laugh with mouth-open and eyes-glad during the jump. It lands heavily and wobbles.",
+    "sleeping": "The mountain has sat down over its feet, the neck is pulled in, and the head rests on the edge of its green chest."
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. Off when it works, is startled or fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   }
+  }
+ }
+}

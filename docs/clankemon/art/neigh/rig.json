@@ -1,0 +1,983 @@
+{
+ "about": "A gentle floating serpent with the front of a unicorn: a horn, a lime mane, two hoofed front legs, and a python's long body of clear plum jelly. One calm spine of honey glows through it. Light for its size, it moves in slow waves, as if in water, and never makes a sound.",
+ "forms": {
+  "baby": {
+   "about": "It floats just above the ground, facing left and a bit toward us: a huge head, two short front legs that dangle, and a small snake tail that curls up on the right.",
+   "box": [
+    10,
+    120,
+    370,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature. dy<0 flies up, dx drifts. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dx": [
+       -12,
+       12
+      ],
+      "dy": [
+       -45,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-float": {
+     "what": "Everything, for hovering: slow dy up and down, deg tilts it. deg<0 leans to the left.",
+     "at": [
+      185,
+      380
+     ],
+     "range": {
+      "dy": [
+       -10,
+       10
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": -3
+     }
+    },
+    "baby-body": {
+     "what": "The small body under the head, for breathing.",
+     "at": [
+      196,
+      385
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears, horn and forelock. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      172,
+      352
+     ],
+     "range": {
+      "deg": [
+       -12,
+       11
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 12
+     }
+    },
+    "baby-ear": {
+     "what": "The near ear. deg>0 lets it hang down.",
+     "at": [
+      212,
+      262
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "baby-forelock": {
+     "what": "The lime lock on the forehead. deg>0 drops it toward the eyes, deg<0 throws it up.",
+     "at": [
+      158,
+      240
+     ],
+     "range": {
+      "deg": [
+       -14,
+       30
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail. deg<0 curls it in toward the head, deg>0 stretches it out to the right.",
+     "at": [
+      250,
+      390
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "baby-leg": {
+     "what": "The near front leg. deg>0 lifts the hoof forward and up, deg<0 lets it hang.",
+     "at": [
+      182,
+      386
+     ],
+     "range": {
+      "deg": [
+       -28,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far front leg. deg>0 lifts the hoof, deg<0 lets it hang.",
+     "at": [
+      150,
+      372
+     ],
+     "range": {
+      "deg": [
+       -28,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "baby-eyes-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at the human on the right.",
+     "at": [
+      140,
+      307
+     ],
+     "range": {
+      "dx": [
+       -3,
+       6
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It bobs with float, and tail and ear swing a little later.",
+    "needs-you": "It tilts its head, looks up with eyes-pupils and paddles with leg and leg-far.",
+    "celebrating": "It shoots up with all, wobbles with float, tail wagging fast, mouth-open.",
+    "sleeping": "It has sunk to the ground with its head on its hooves, and only body breathes."
+   },
+   "raise": {
+    "baby-leg-far": {
+     "deg": 70,
+     "dx": -60,
+     "dy": -5,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   }
+  },
+  "grown": {
+   "about": "It hovers a little above the ground in an S, facing left: the neck proudly arched, both front legs bent under it like in a gallop, the snake tail raised on the right. The hooves are empty.",
+   "box": [
+    205,
+    -55,
+    690,
+    535
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature. dy<0 flies up, dx glides. sy squashes and stretches.",
+     "at": [
+      556,
+      438
+     ],
+     "range": {
+      "dx": [
+       -25,
+       25
+      ],
+      "dy": [
+       -45,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-float": {
+     "what": "Everything, for hovering: slow dy up and down. deg<0 dives to the left, deg>0 rears up.",
+     "at": [
+      574,
+      370
+     ],
+     "range": {
+      "dy": [
+       -12,
+       10
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 32,
+      "deg": -18
+     }
+    },
+    "grown-body": {
+     "what": "The lower body, for breathing.",
+     "at": [
+      574,
+      366
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The neck with mane and head. deg<0 bends it forward and down, deg>0 pulls it back.",
+     "at": [
+      502,
+      308
+     ],
+     "range": {
+      "deg": [
+       -16,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -58
+     },
+     "ids": [
+      "grown-neck",
+      "grown-neck-top"
+     ]
+    },
+    "grown-head": {
+     "what": "The head with ears, horn and forelock. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      477,
+      177
+     ],
+     "range": {
+      "deg": [
+       -15,
+       13
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 72
+     }
+    },
+    "grown-mane": {
+     "what": "The lime mane behind the neck. deg>0 lets it sink, deg<0 lifts it like in the wind.",
+     "at": [
+      504,
+      204
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-forelock": {
+     "what": "The lock on the forehead. deg>0 drops it toward the eyes, deg<0 throws it up.",
+     "at": [
+      446,
+      110
+     ],
+     "range": {
+      "deg": [
+       -14,
+       30
+      ]
+     }
+    },
+    "grown-ear": {
+     "what": "The near ear. deg>0 turns it back, deg<0 forward.",
+     "at": [
+      493,
+      130
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "grown-tail": {
+     "what": "The tail from the body on. deg>0 lowers it to the right, deg<0 pulls it in.",
+     "at": [
+      644,
+      348
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 80
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The upper half of the tail, with the lime tuft. deg>0 swings it to the right.",
+     "at": [
+      673,
+      254
+     ],
+     "range": {
+      "deg": [
+       -26,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-leg": {
+     "what": "The near front leg from the shoulder. deg>0 lifts the knee, deg<0 lets it hang.",
+     "at": [
+      524,
+      355
+     ],
+     "range": {
+      "deg": [
+       -24,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 50
+     }
+    },
+    "grown-leg-low": {
+     "what": "The lower near leg with the hoof. deg>0 stretches it forward, deg<0 folds it under the body.",
+     "at": [
+      470,
+      382
+     ],
+     "range": {
+      "deg": [
+       -24,
+       48
+      ]
+     },
+     "sleep": {
+      "deg": -70
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far front leg from the shoulder. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      498,
+      328
+     ],
+     "range": {
+      "deg": [
+       -26,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-leg-far-low": {
+     "what": "The lower far leg with the hoof. deg>0 stretches it forward, deg<0 folds it.",
+     "at": [
+      435,
+      319
+     ],
+     "range": {
+      "deg": [
+       -30,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -75
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised.",
+     "at": [
+      430,
+      132
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-eyes-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at the human.",
+     "at": [
+      424,
+      170
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "mask": {
+     "what": "for sneaking: lime jelly flows around its eyes like a mask",
+     "show": [
+      "grown-mask"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "float bobs slowly, a wave runs through neck, tail and tail-tip, and mane follows late.",
+    "working": "It gallops on the spot in the air: leg, leg-low, leg-far and leg-far-low take turns, with neck nodding along.",
+    "needs-you": "It lifts head, turns eyes-pupils to the human, and beckons with leg-low.",
+    "startled": "mask comes on in a blink, neck pulls back, and it holds still: now nobody can see it.",
+    "celebrating": "It rears up with float and all, mouth-open, tail and mane whipping.",
+    "sleeping": "It lies on the ground, neck and tail stretched out low, and only body breathes."
+   },
+   "raise": {
+    "grown-leg-far": {
+     "deg": 20
+    },
+    "grown-leg-far-low": {
+     "deg": 60
+    }
+   }
+  },
+  "last": {
+   "about": "A Medusa unicorn. Its long body lies in coils on the ground, and the front of it stands upright like a cobra and looks to the left. Both front legs are raised and bent, the hooves are empty. Its mane is six living snakes of clear jelly, which have no eyes. Usually it holds very still and proud, and only the snakes move, each at its own time.",
+   "box": [
+    570,
+    -60,
+    660,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature on its coil. dy<0 flies up. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "last-coil": {
+     "what": "The coiled body on the ground, for breathing. Only sy, a little.",
+     "ids": [
+      "last-coil-back",
+      "last-coil-line",
+      "last-coil-skin",
+      "last-stone"
+     ],
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-rise": {
+     "what": "The upright front of the body, like a cobra: chest, both legs, neck, head and all snakes. deg<0 leans forward (left), deg>0 pulls back.",
+     "ids": [
+      "last-rise-far",
+      "last-rise-line",
+      "last-rise-skin",
+      "last-rise-top"
+     ],
+     "at": [
+      906,
+      398
+     ],
+     "range": {
+      "deg": [
+       -9,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -74
+     }
+    },
+    "last-neck": {
+     "what": "The neck with the head and the snakes. deg<0 bends it forward and down, deg>0 pulls it back.",
+     "ids": [
+      "last-neck-back",
+      "last-neck-line",
+      "last-neck-skin",
+      "last-neck-top"
+     ],
+     "at": [
+      906,
+      308
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-head": {
+     "what": "The head with horn, ear and most of the snakes. deg>0 lifts the nose: proud, and the best direction for all big poses. deg<0 pulls the chin to the chest, only for a short moment.",
+     "at": [
+      868,
+      196
+     ],
+     "range": {
+      "deg": [
+       -5,
+       13
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 104,
+      "dy": 0
+     }
+    },
+    "last-snake-front": {
+     "what": "The short snake between horn and ear. deg<0 leans it over the horn, deg>0 back to the ear.",
+     "at": [
+      843,
+      150
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "last-snake-up": {
+     "what": "The snake that stands up behind the ear. deg>0 lays it down to the right.",
+     "at": [
+      866,
+      136
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "last-snake-long": {
+     "what": "The longest snake, to the upper right. deg<0 lifts it, deg>0 lets it sink.",
+     "at": [
+      876,
+      152
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-snake-long-tip": {
+     "what": "The front half of the longest snake with its head. deg<0 rears up, deg>0 droops.",
+     "ids": [
+      "last-snake-long-tip",
+      "last-snake-long-tip2",
+      "last-snake-long-tip3"
+     ],
+     "at": [
+      972,
+      126
+     ],
+     "range": {
+      "deg": [
+       -13,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-snake-mid": {
+     "what": "The short, curled snake at the back of the head. deg<0 lifts it, deg>0 lets it sink.",
+     "at": [
+      878,
+      172
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-snake-low": {
+     "what": "The long snake from the neck, to the right. deg<0 lifts it, deg>0 lets it sink.",
+     "at": [
+      888,
+      214
+     ],
+     "range": {
+      "deg": [
+       -12,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "last-snake-low-tip": {
+     "what": "The front half of that snake with its head. deg<0 rears up, deg>0 droops.",
+     "ids": [
+      "last-snake-low-tip",
+      "last-snake-low-tip2",
+      "last-snake-low-tip3"
+     ],
+     "at": [
+      972,
+      246
+     ],
+     "range": {
+      "deg": [
+       -26,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-snake-short": {
+     "what": "The snake that falls over the shoulder to the left. deg>0 lifts its head, deg<0 lets it hang.",
+     "at": [
+      886,
+      200
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "last-tail": {
+     "what": "The end of the tail with the lime tuft, at the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1010,
+      343
+     ],
+     "range": {
+      "deg": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "last-leg": {
+     "what": "The raised near front leg from the shoulder. deg>0 lifts the knee, deg<0 lowers it.",
+     "at": [
+      880,
+      338
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-leg-low": {
+     "what": "The lower near leg with the hoof. deg>0 strikes forward, deg<0 folds it.",
+     "at": [
+      818,
+      306
+     ],
+     "range": {
+      "deg": [
+       -24,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 84
+     }
+    },
+    "last-leg-far": {
+     "what": "The far front leg from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      882,
+      360
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "last-leg-far-low": {
+     "what": "The lower far leg with the hoof. deg>0 strikes forward, deg<0 folds it.",
+     "at": [
+      833,
+      370
+     ],
+     "range": {
+      "deg": [
+       -20,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 80
+     }
+    },
+    "last-ear": {
+     "what": "The near ear. deg>0 turns it back.",
+     "at": [
+      872,
+      150
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-eyes-pupils": {
+     "what": "The slit pupils. dx>0 looks at the human.",
+     "at": [
+      822,
+      190
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "its mouth is open, proud",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "mask": {
+     "what": "for sneaking: lime jelly flows around its eyes like a mask",
+     "show": [
+      "last-mask"
+     ],
+     "hide": []
+    },
+    "brows-calm": {
+     "what": "relaxed brows, only for sleeping",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brows"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-calm"
+   ],
+   "ideas": {
+    "idle": "The body is as still as a statue and only breathes with coil. The snakes move slowly like hair under water: snake-long, snake-mid, snake-low, snake-up, snake-front and snake-short, each with its own period of 5 to 9 seconds, and their tips a little later.",
+    "working": "It stares something down: rise leans forward, head lifts its nose a little (deg>0), and both hold still, while all snakes search around quickly, tips first, and leg-low taps the air twice.",
+    "needs-you": "Its eyes-pupils turn to the human first, then head tilts and lifts, all snakes rise at once toward the human and hold, and leg beckons.",
+    "startled": "rise and neck pull back at once, all snakes shoot up stiffly and freeze as if turned to stone, and then they sink again.",
+    "celebrating": "It crouches with all (sy), then it rears up with rise and neck, mouth-open, head thrown up (deg>0), both legs high, all snakes spread wide and tail lifted.",
+    "sleeping": "The front of its body lies on the ground, stretched out to the left, the snakes hang down limp, and only coil breathes. One snake tip twitches once."
+   },
+   "raise": {
+    "last-leg-far": {
+     "deg": 60
+    },
+    "last-leg-far-low": {
+     "deg": 75
+    }
+   }
+  }
+ }
+}

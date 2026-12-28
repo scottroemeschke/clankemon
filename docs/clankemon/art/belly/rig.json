@@ -1,0 +1,965 @@
+{
+ "about": "A chunky hippo with the dark and pale markings of an orca. It's wet and slick, about 60 cm long and very heavy. Its tusks are liquid metal that runs down in heavy drops and stays on its skin. It moves slowly: it draws back, holds, and then snaps forward with all its weight.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom, with the soles of its feet toward the viewer. Its big head looks at the viewer, a bit to the left. Its two little teeth shine like liquid metal and drip.",
+   "box": [
+    0,
+    130,
+    350,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      162,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-body-hold": {
+     "what": "The body. It breathes with sx and sy.",
+     "at": [
+      164,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears. dy>0 sinks onto the tummy, deg>0 tilts it to the right.",
+     "at": [
+      157,
+      372
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 32,
+      "deg": -7
+     }
+    },
+    "baby-ear-far": {
+     "what": "deg turns the ear like a hippo's: quick flicks. This is the left one in the picture.",
+     "at": [
+      98,
+      264
+     ],
+     "range": {
+      "deg": [
+       -22,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "baby-ear-near": {
+     "what": "deg turns the ear like a hippo's: quick flicks. This is the right one in the picture.",
+     "at": [
+      212,
+      264
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      148,
+      312
+     ],
+     "range": {
+      "dx": [
+       -5,
+       4
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail with a small tuft. deg wags it.",
+     "at": [
+      208,
+      430
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot in the picture. deg wiggles it.",
+     "at": [
+      100,
+      440
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot in the picture. deg wiggles it.",
+     "at": [
+      206,
+      440
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-drip-far": {
+     "what": "The metal drop at the left tooth. sy>1 lets it run further down, slowly, sy<1 pulls it back up.",
+     "at": [
+      101,
+      385
+     ],
+     "range": {
+      "sy": [
+       0.7,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "baby-drip-near": {
+     "what": "The metal drop at the right tooth. sy>1 lets it run further down, slowly, sy<1 pulls it back up.",
+     "at": [
+      170,
+      386
+     ],
+     "range": {
+      "sy": [
+       0.7,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far arm, turns at the shoulder. deg>0 lifts it at the outer side of the head.",
+     "at": [
+      112.0,
+      392.0
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big open mouth, for shouting and laughing",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile",
+      "baby-tusks-show"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body-hold, flicks one ear at a time, and drip-near slowly runs down and is pulled back up.",
+    "needs-you": "pupils look up, head tilts, and foot-near taps impatiently until mouth-open grumbles.",
+    "celebrating": "all hops, tail wags, and mouth-open laughs.",
+    "sleeping": "head sinks onto the feet, body-hold breathes slowly, and drip-near runs down a little."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 150,
+     "dx": -52,
+     "dy": -50,
+     "sx": 1.5,
+     "sy": 1.5
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits like a cat: front legs straight, bottom on the ground, its short tail behind it. It looks at the viewer, a bit to the left, very unimpressed. Its two big tusks are liquid metal that runs down over its lips, and a thick layer of it is poured over its back, like glaze on a cake.",
+   "box": [
+    235,
+    15,
+    545,
+    465
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      522,
+      445
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back like a drawn bow.",
+     "ids": [
+      "grown-body-hold",
+      "grown-coat-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      602,
+      435
+     ],
+     "range": {
+      "dy": [
+       -2,
+       10
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 2,
+      "deg": -17
+     }
+    },
+    "grown-body": {
+     "what": "The body. It breathes with sx and sy.",
+     "at": [
+      562,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The heavy head with ears and tusks. deg>0 lifts the nose, deg<0 lowers it. dx>0 pulls it back, dx<0 pushes it forward.",
+     "at": [
+      502,
+      260
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dx": [
+       -12,
+       8
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 32,
+      "dx": 8,
+      "deg": 12
+     }
+    },
+    "grown-ear-far": {
+     "what": "deg turns the ear like a hippo's: quick flicks. This is the left one in the picture.",
+     "at": [
+      418,
+      136
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-ear-near": {
+     "what": "deg turns the ear like a hippo's: quick flicks. This is the right one in the picture.",
+     "at": [
+      510,
+      138
+     ],
+     "range": {
+      "deg": [
+       -18,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      432,
+      182
+     ],
+     "range": {
+      "dx": [
+       -7,
+       8
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The heavy lids over both eyes. dy>0 looks grumpier, dy<0 is surprised.",
+     "at": [
+      437,
+      165
+     ],
+     "range": {
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The front leg on the left. deg>0 lifts it forward, to push or slap something. Normally it stands on the ground.",
+     "at": [
+      417,
+      342
+     ],
+     "range": {
+      "deg": [
+       -3,
+       58
+      ]
+     }
+    },
+    "grown-paw": {
+     "what": "The paw at the lifted front leg. deg>0 bends it forward. Only use it while arm is lifted.",
+     "at": [
+      417,
+      394
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     }
+    },
+    "grown-arm-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      417,
+      342
+     ]
+    },
+    "grown-paw-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -1
+     },
+     "at": [
+      417,
+      394
+     ]
+    },
+    "grown-leg-near-up": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      492,
+      342
+     ]
+    },
+    "grown-coat": {
+     "what": "The thick layer of liquid metal on its back. sy>1 lets its drips run further down over the leg, slowly. It breathes along with the body.",
+     "at": [
+      580,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.97,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 1.02
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail with a small tuft. deg<0 lifts it, deg>0 lowers it. It wags and slaps.",
+     "at": [
+      652,
+      424
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-drip-far": {
+     "what": "The metal that runs from the left tusk. sy>1 lets it run further down, slowly, sy<1 pulls it back up.",
+     "at": [
+      324,
+      326
+     ],
+     "range": {
+      "sy": [
+       0.7,
+       1.25
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "grown-drip-near": {
+     "what": "The metal that runs from the right tusk. sy>1 lets it run further down, slowly, sy<1 pulls it back up.",
+     "at": [
+      457,
+      330
+     ],
+     "range": {
+      "sy": [
+       0.7,
+       1.3
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide open mouth, for a bellow or a big laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile",
+      "grown-tusks"
+     ]
+    },
+    "lying": {
+     "what": "the front legs lie on the ground, for sleeping only",
+     "show": [
+      "grown-legs-down"
+     ],
+     "hide": [
+      "grown-legs-up",
+      "grown-arm-show"
+     ]
+    }
+   },
+   "asleep": [
+    "lying"
+   ],
+   "ideas": {
+    "idle": "body and coat breathe, drip-near slowly runs down and is pulled back up, one ear flicks, and tail taps slowly like the tail of an annoyed cat.",
+    "working": "It pushes something heavy: head pulls back with dx, then shoves forward and down with dx and deg, again and again, arm lifts and stamps, drip-near and drip-far stretch with each shove, and pupils look down.",
+    "needs-you": "pupils look at the human, arm lifts and pushes something invisible off the table, and tail slaps.",
+    "startled": "head pulls back with dx, brows go up, both drips shoot down with sy, and both ears turn.",
+    "celebrating": "hip leans back and holds, then all jumps, mouth-open laughs, tail wags, and coat wobbles with sy.",
+    "sleeping": "It lies on its front legs, head on the ground, and body and coat breathe slowly."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 105,
+     "dx": -60,
+     "dy": -40
+    },
+    "grown-paw": {
+     "deg": 20
+    }
+   }
+  },
+  "last": {
+   "about": "A hulking giant, seen from the front, looking a bit to the left. It leans on two huge front legs like a gorilla, with enormous shoulders. Its head hangs low between them, with a massive lower jaw and two giant tusks of liquid metal. Liquid metal is poured over its neck and shoulders like armor and still flows at the edges. Its small hind feet are in the middle.",
+   "box": [
+    645,
+    -45,
+    610,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      948,
+      447
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet: body, shoulders and head. dy>0 crouches, dy<0 rises, deg<0 leans to the left, deg>0 to the right.",
+     "ids": [
+      "last-body-hold",
+      "last-coat-hold",
+      "last-shoulder-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      948,
+      420
+     ],
+     "range": {
+      "dy": [
+       -6,
+       20
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "last-body": {
+     "what": "The chest and belly. It breathes with sx and sy.",
+     "at": [
+      948,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-coat": {
+     "what": "The liquid metal over its neck and back. sy breathes and swells it up.",
+     "at": [
+      948,
+      230
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.96,
+       1.07
+      ]
+     }
+    },
+    "last-shoulder": {
+     "what": "The huge right shoulder in the picture, with its plate of metal. dy<0 shrugs it up, deg rolls it.",
+     "at": [
+      1120,
+      190
+     ],
+     "range": {
+      "dy": [
+       -14,
+       8
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "last-shoulder-far": {
+     "what": "The huge left shoulder in the picture, with its plate of metal. dy<0 shrugs it up, deg rolls it.",
+     "at": [
+      768,
+      190
+     ],
+     "range": {
+      "dy": [
+       -14,
+       8
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.97,
+       1.06
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The heavy head with jaw and tusks. deg>0 tilts it to the right, deg<0 to the left. dy>0 lowers it, dx sways it sideways.",
+     "at": [
+      930,
+      230
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -12,
+       12
+      ],
+      "dy": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 12
+     }
+    },
+    "last-jaw": {
+     "what": "The massive lower jaw with both tusks. dx grinds it sideways, as if it chews, dy>0 drops it a little.",
+     "at": [
+      922,
+      303
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -2,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 1
+     }
+    },
+    "last-ear-far": {
+     "what": "deg turns the ear like a hippo's: quick flicks. This is the left one in the picture.",
+     "at": [
+      901,
+      159
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "last-ear": {
+     "what": "deg turns the ear like a hippo's: quick flicks. This is the right one in the picture.",
+     "at": [
+      1010,
+      159
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      936,
+      191
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The heavy brows. dy>0 looks angrier, dy<0 is surprised.",
+     "at": [
+      940,
+      187
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-drip-far": {
+     "what": "The metal that runs from the left tusk over the jaw. sy>1 lets it run further down, slowly, sy<1 pulls it back up.",
+     "at": [
+      818,
+      319
+     ],
+     "range": {
+      "sy": [
+       0.65,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "last-drip-near": {
+     "what": "The metal that runs from the right tusk over the jaw. sy>1 lets it run further down, slowly, sy<1 pulls it back up.",
+     "at": [
+      1024,
+      323
+     ],
+     "range": {
+      "sy": [
+       0.65,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "last-arm-near-low": {
+     "what": "The right front foot in the picture. dy<0 lifts it, to stomp with it. Lift hip and shoulder a bit too.",
+     "at": [
+      1120,
+      447
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ]
+     }
+    },
+    "last-arm-far-low": {
+     "what": "The left front foot in the picture. dy<0 lifts it, to stomp with it. Lift hip and shoulder-far a bit too.",
+     "at": [
+      755,
+      447
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ]
+     }
+    },
+    "last-arm-near-up": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      1120,
+      360
+     ]
+    },
+    "last-arm-far-up": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      755,
+      360
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide open mouth, for a roar or a big laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-jaw-show"
+     ]
+    },
+    "lying": {
+     "what": "the front legs lie on the ground, for sleeping only",
+     "show": [
+      "last-legs-down"
+     ],
+     "hide": [
+      "last-arms",
+      "last-hind"
+     ]
+    }
+   },
+   "asleep": [
+    "lying"
+   ],
+   "ideas": {
+    "idle": "body and coat breathe, the two shoulders roll slowly one after the other, jaw grinds once, and one ear flicks.",
+    "working": "It stomps heavily from one front foot to the other with arm-near-low and arm-far-low, hip leans to the other side each time, shoulders roll, jaw grinds, and the drips swing down.",
+    "needs-you": "pupils look at the human, arm-near-low stomps twice, then head tilts and jaw drops, and it waits.",
+    "startled": "head pulls up, both shoulders jerk up with dy, brows go up, both ears turn, and it settles heavily.",
+    "celebrating": "hip crouches deep, then all jumps a little, mouth-open roars with head up and both shoulders up, and it lands with its whole weight, coat wobbles.",
+    "sleeping": "It lies on its front legs with its huge jaw on the ground, and body, coat and shoulders breathe slowly."
+   },
+   "raise": {
+    "last-arm-far-low": {
+     "deg": 100,
+     "dy": -150,
+     "dx": -95
+    }
+   }
+  }
+ }
+}

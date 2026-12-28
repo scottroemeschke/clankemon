@@ -1,0 +1,57 @@
+# The menu and the tray
+
+**A right click on your clankemon opens its menu.** The icon next to the clock has a shorter one, for when it's hidden.
+
+## The menu
+
+**It looks like our own window:** dark, with icons, and each session has a colored dot. You can use it with the mouse, or with the arrow keys, Enter and Escape. If you chose high contrast in Windows, or if it can't open, you get the plain menu of Windows with the same lines.
+
+| Line | What it does | Status |
+|---|---|---|
+| **One line for each session,** such as *checkout-api needs you* | Brings the window of that session to the front. With two in the same project, it adds the start of your first message | Works. If it can't find the window, it says "I can't find that window." |
+| **Its page** | Opens [its page](creature-page.md) in the window | Works |
+| **Change** | Opens [the chooser](window.md#the-chooser), to take another clankemon | Works |
+| **On your desktop** | *The egg, while one is maturing*, or always your clankemon | Works |
+| **Appearance** | Baby, Grown up or Last form. What it hasn't reached is greyed out | Works |
+| **Size** | Small, Normal, Large or Very large | Works |
+| **Background** | None, Light or Dark | Works |
+| **Quiet for an hour,** or **Quiet until tomorrow** | [A break from it](#quiet-for-a-while). While it's quiet, there's one line instead: *Quiet until 15:40. End it* | Works. We tried it on Windows |
+| **Always on top** | On at first | Works |
+| **Hide in screenshots and screen sharing** | Off at first. When it's on, only you see it | Works |
+| **Mute all sounds** | Has a check mark while nothing makes a sound. [The settings](talking.md#what-you-can-turn-off) also have music and chirps on their own | Works |
+| **Start with Windows** | On or off | Works |
+| **Open Clankemon** | Opens [the window](window.md) | Works |
+| **Show or hide** | Hides it, or shows it again | Works |
+| **Quit** | Ends the program | Works |
+
+**What you choose here is also in [the settings](window.md#settings).** Only *Appearance* is on [its page](creature-page.md).
+
+## The icon next to the clock
+
+- **It's the head of the clankemon on your desktop,** also while you see an egg. Another clankemon, another form, rare colors or a hat change it.
+- **While an agent needs you,** there's an orange dot in its corner.
+- **It's sharp at every size.** It's drawn for exactly the pixels that your taskbar has for it. A thin pale line around it makes a dark one visible on a dark taskbar.
+- **Long horns are cut off,** so that you can still see the face.
+- **If a head can't be drawn,** it's the icon of the program: two eyes in an egg.
+- **When you point at it,** it says "Clankemon", or how many agents need you.
+- **A click opens a menu** with *Open Clankemon*, *Show or hide*, *Quiet for an hour*, *Quiet until tomorrow*, *Mute all sounds* and *Quit*. That's still the plain one of Windows.
+
+## Quiet for a while
+
+**You choose an hour, or until 6 in the morning.** Then it ends by itself, or you end it in the same menu. **"Do not disturb" in Windows does the same,** for as long as it's on. [On a Mac](mac.md#what-a-mac-cant-do) and [on Linux](linux.md#what-linux-cant-do), nobody can ask for that.
+
+| While it's quiet | |
+|---|---|
+| **Sounds** | None comes by itself, no chirp and no music |
+| **Bubbles** | None. They don't come later either, because *Home* shows what's new |
+| **Hatching, growing up, dreams, lights out** | They wait until it's over |
+| **An agent needs you** | It raises its hand, with the "!" and the orange dot in the tray. There's no bubble and no sound |
+
+- **One kind of bubble still comes:** when [your clankemon can't be saved](saving.md#when-it-cant-save), or [are from a copy](saving.md#when-it-had-to-take-a-copy). It has no sound.
+- **What you click on still works:** *Hear it* plays, and *Hatch it now* hatches the egg, without a sound or a bubble. If it can't find the window of a session, it says so.
+- **It goes on after a restart.**
+- **After midnight, *until tomorrow* is the same morning.** After 5, it's the next one, because nobody wants a break of a few minutes.
+
+## What isn't there
+
+- **A shortcut on the keyboard.**

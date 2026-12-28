@@ -1,0 +1,67 @@
+[
+  {
+    "message": "started",
+    "once": "f3a91c0755e84f0b9d2c61aa07b3e4d1",
+    "version": "1.0.0",
+    "build": "download",
+    "system": "windows-11",
+    "connected": true,
+    "ai": "openrouter"
+  },
+  {
+    "message": "first-egg",
+    "once": "0b7de2a49c1f4386a5d0f81e6c92b374",
+    "version": "1.0.0",
+    "build": "source",
+    "system": "macos-26"
+  },
+  {
+    "message": "week",
+    "once": "c81d4e2ef0a94b6e8a7f3d5b1c60e29a",
+    "version": "1.0.0",
+    "build": "source",
+    "system": "linux-gnome",
+    "started_in": "2026-W52",
+    "agents": [
+      "claude-code",
+      "codex"
+    ],
+    "eggs": "3-5",
+    "ended_badly": 0,
+    "ai": "off"
+  },
+  {
+    "message": "crash",
+    "once": "5d9e07c3b24a4f17920b6e8fa1c3d765",
+    "version": "1.0.0",
+    "build": "source",
+    "system": "macos-26",
+    "place": "crates/clankemon/src/game.rs:308",
+    "part": "main",
+    "reason": "called `Option::unwrap()` on a `None` value",
+    "frames": []
+  },
+  {
+    "message": "crash",
+    "once": "9a4c1be87f3d4e6095b2d07c6fe81a32",
+    "version": "1.0.0",
+    "build": "download",
+    "system": "windows-11",
+    "place": "gpui-0.3.0/src/window.rs:1204",
+    "part": "main",
+    "reason": "index out of bounds: the len is 3 but the index is 7",
+    "frames": [
+      {
+        "function": "clankemon::home::collection::Home::rows::{{closure}}",
+        "place": "crates/clankemon/src/home/collection.rs:212"
+      },
+      {
+        "function": "<clankemon::home::Home as gpui::element::Render>::render"
+      },
+      {
+        "function": "gpui::window::Window::draw",
+        "place": "gpui-0.3.0/src/window.rs:2210"
+      }
+    ]
+  }
+]

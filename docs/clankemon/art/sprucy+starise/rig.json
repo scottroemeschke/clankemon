@@ -1,0 +1,1202 @@
+{
+ "about": "A star-nosed mole that's a Christmas tree: its body is made of spruce boughs that all lie towards the tail, its nose is a star with soft rays, and it digs with huge orange hands. It's festive and can't wait.",
+ "forms": {
+  "baby": {
+   "about": "A round baby mole that lies on its belly like a green ball. Its small pink star hangs crooked on its nose, and it has just discovered it: it squints at it.",
+   "box": [
+    0,
+    140,
+    350,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "at": [
+      170,
+      445
+     ],
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-head-hold": {
+     "at": [
+      200,
+      400
+     ],
+     "what": "The whole head with the body behind it. dy>0 sinks onto the ground, dy<0 looks out higher.",
+     "range": {
+      "dy": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 15
+     }
+    },
+    "baby-head": {
+     "at": [
+      185,
+      400
+     ],
+     "what": "The head with star and shoots. deg>0 lifts the nose, deg<0 lowers it.",
+     "range": {
+      "deg": [
+       -7,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "baby-body": {
+     "at": [
+      215,
+      443
+     ],
+     "what": "The round rump, for breathing.",
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "baby-sprigs": {
+     "at": [
+      214,
+      385
+     ],
+     "what": "Two small shoots on its rump. deg<0 lifts them.",
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "baby-tail": {
+     "at": [
+      246,
+      430
+     ],
+     "what": "The tail, a short root. deg<0 lifts it.",
+     "range": {
+      "deg": [
+       -14,
+       2
+      ]
+     }
+    },
+    "baby-leg": {
+     "at": [
+      244,
+      420
+     ],
+     "what": "The hind foot, flat on the ground.",
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "at": [
+      160,
+      404
+     ],
+     "what": "The right digging hand. deg<0 lifts it.",
+     "range": {
+      "deg": [
+       -16,
+       3
+      ],
+      "dx": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "at": [
+      124,
+      404
+     ],
+     "what": "The left digging hand. deg>0 lifts it.",
+     "range": {
+      "deg": [
+       -3,
+       22
+      ],
+      "dx": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-star": {
+     "at": [
+      86,
+      360
+     ],
+     "what": "The star at the tip of its nose. It feels, smells and touches with it: sx and sy open and close it, deg turns it a little.",
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.88,
+       1.1
+      ],
+      "sy": [
+       0.88,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.86,
+      "sy": 0.86,
+      "deg": -6
+     }
+    },
+    "baby-star-long": {
+     "at": [
+      86,
+      360
+     ],
+     "what": "The longer rays of the star, soft fingers around the nose. They feel around, and tremble quickly when it's excited.",
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "baby-star-short": {
+     "at": [
+      86,
+      360
+     ],
+     "what": "The shorter rays between them. They feel around too, best against the longer ones.",
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "baby-pupil-far": {
+     "at": [
+      139,
+      319
+     ],
+     "what": "The left pupil. dx<0 looks left, dy<0 looks up.",
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-pupil-near": {
+     "at": [
+      197,
+      327
+     ],
+     "follows": {
+      "joint": "baby-pupil-far",
+      "dx": 1,
+      "dy": 1
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, for celebrating. Always 0 when stuck and when it sleeps",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-any",
+      "baby-eyes-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": -174,
+    "pose": {
+     "baby-head-hold": {
+      "deg": 24
+     },
+     "baby-arm-far": {
+      "deg": 48,
+      "dx": 14,
+      "dy": -34
+     },
+     "baby-arm-near": {
+      "deg": -20
+     },
+     "baby-leg": {
+      "deg": 12
+     },
+     "baby-star": {
+      "deg": 14,
+      "sy": 0.92
+     }
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 84,
+     "dx": 15,
+     "dy": -100
+    }
+   },
+   "ideas": {
+    "idle": "It squints at its own star, the rays feel around softly (star-long and star-short turn against each other), it looks at you in surprise, and squints at it again. The shoots on its rump twitch.",
+    "needs-you": "arm-far is up next to its head the whole time and waves a little. A calm, friendly face with a closed mouth, and its pupils look at you.",
+    "celebrating": "body squashes, then all jumps. eyes-glad and mouth-open are on during the whole jump, from 0.4 s to 1.7 s. The star opens wide in the air, both hands fly out.",
+    "sleeping": "The head lies on the ground between its hands, and the star has closed. The star opens and shuts a little with each breath, and a hand twitches.",
+    "stuck": "Its eyes stay OPEN and dazed. It rolled over like a ball. The star droops, a hand twitches twice. No keys for the tail.",
+    "talking": "The star opens with each important word, and arm-far taps on the ground."
+   }
+  },
+  "grown": {
+   "about": "A mole that stands up very straight, because it's a Christmas tree: three rows of heavy spruce boughs, and the star on the tip of its nose at the very top. It holds its big digging hands together on its belly and can hardly wait.",
+   "box": [
+    320,
+    -40,
+    440,
+    520
+   ],
+   "joints": {
+    "grown-all": {
+     "at": [
+      545.0,
+      445.0
+     ],
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "at": [
+      547.7,
+      404.5
+     ],
+     "what": "Everything above the lowest boughs. dy>0 crouches, deg<0 leans forward (left).",
+     "range": {
+      "dy": [
+       -4,
+       24
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-upper-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 32,
+      "deg": -3
+     }
+    },
+    "grown-skirt-hold": {
+     "at": [
+      545.0,
+      440.5
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     }
+    },
+    "grown-skirt": {
+     "at": [
+      545.0,
+      341.5
+     ],
+     "what": "The lowest and widest boughs. deg sways them.",
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.05
+     }
+    },
+    "grown-body": {
+     "at": [
+      547.7,
+      341.5
+     ],
+     "what": "The body with the two upper rows of boughs, for breathing.",
+     "range": {
+      "sx": [
+       0.98,
+       1.035
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-tier2": {
+     "at": [
+      547.7,
+      260.5
+     ],
+     "what": "The middle row of boughs. deg sways it, sx spreads it.",
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.07
+      ]
+     }
+    },
+    "grown-tier1": {
+     "at": [
+      554.9,
+      220.0
+     ],
+     "what": "The upper row of boughs, over the shoulders. deg sways it, sx spreads it.",
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.07
+      ]
+     }
+    },
+    "grown-head": {
+     "at": [
+      558.5,
+      256.9
+     ],
+     "what": "The head with the star on its nose. deg>0 lifts the nose to the sky, deg<0 lowers it.",
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -7,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -24,
+      "dy": 16
+     }
+    },
+    "grown-arm-near": {
+     "at": [
+      626.9,
+      283.9
+     ],
+     "what": "The right digging hand, held on its belly. deg<0 swings it out to the right and up, deg>0 moves it to the middle.",
+     "range": {
+      "deg": [
+       -24,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-arm-far": {
+     "at": [
+      473.9,
+      287.5
+     ],
+     "what": "The left digging hand, held on its belly. deg>0 swings it out to the left and up, deg<0 moves it to the middle.",
+     "range": {
+      "deg": [
+       -8,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-leg-near": {
+     "at": [
+      590.9,
+      409.0
+     ],
+     "what": "The right foot, on the ground.",
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "at": [
+      499.1,
+      409.0
+     ],
+     "what": "The left foot, on the ground.",
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-tail": {
+     "at": [
+      594.5,
+      426.1
+     ],
+     "what": "The tail, a root of brown bark on the ground. deg<0 lifts it.",
+     "range": {
+      "deg": [
+       -12,
+       1
+      ]
+     }
+    },
+    "grown-star": {
+     "at": [
+      428.9,
+      154.3
+     ],
+     "what": "The star at the tip of its nose. It feels, smells and touches with it: sx and sy open and close it, deg turns it a little.",
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.88,
+       1.1
+      ],
+      "sy": [
+       0.88,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.86,
+      "sy": 0.86,
+      "deg": -6
+     }
+    },
+    "grown-star-long": {
+     "at": [
+      428.9,
+      154.3
+     ],
+     "what": "The longer rays of the star, soft fingers around the nose. They feel around, and tremble quickly when it's excited.",
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-star-short": {
+     "at": [
+      428.9,
+      154.3
+     ],
+     "what": "The shorter rays between them. They feel around too, best against the longer ones.",
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-pupil-far": {
+     "at": [
+      504.5,
+      182.2
+     ],
+     "what": "The left pupil. dx<0 looks left, dy<0 looks up.",
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-pupil-near": {
+     "at": [
+      549.5,
+      209.2
+     ],
+     "follows": {
+      "joint": "grown-pupil-far",
+      "dx": 1,
+      "dy": 1
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, for celebrating. Always 0 when stuck and when it sleeps",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-any",
+      "grown-eyes-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": 94,
+    "pose": {
+     "grown-tail": {
+      "deg": 52
+     },
+     "grown-head": {
+      "deg": 14,
+      "dy": -4
+     },
+     "grown-arm-near": {
+      "deg": -70
+     },
+     "grown-arm-far": {
+      "deg": 95
+     },
+     "grown-skirt": {
+      "sx": 0.88
+     },
+     "grown-tier2": {
+      "sx": 0.9
+     },
+     "grown-star": {
+      "deg": 12,
+      "sx": 0.92
+     },
+     "grown-leg-near": {
+      "deg": 14
+     },
+     "grown-leg-far": {
+      "deg": -12
+     }
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -186,
+     "dx": 14,
+     "dy": -6
+    }
+   },
+   "ideas": {
+    "idle": "It stands as straight as a tree and waits. Its claws tap against each other, the rays of its nose feel around softly (star-long and star-short turn against each other), it looks up at its star, and looks at you: has anybody noticed? The rows of boughs sway one after the other.",
+    "working": "It digs in the air like a mole in the ground: arm-near and arm-far shovel outwards in turns, quickly, the rays tremble and search (star-long and star-short quickly against each other), the boughs shake along, the hip goes down a bit each time.",
+    "needs-you": "arm-near is held up next to its head the whole time and waves a little. A calm, friendly face with a closed mouth.",
+    "celebrating": "It crouches, the boughs close, then all jumps. mouth-open is 1 from 0.4 s to 1.7 s without a break, and so is eyes-glad: it laughs out loud during the whole jump. In the air all boughs spread, the star opens wide, both arms fly up and out.",
+    "sleeping": "It has sunk down into its boughs, the nose hangs down, the star has closed. The boughs rise and sink with its breath, one row after the other. The star opens a bit now and then.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there like a felled tree. The star droops, a foot twitches twice, the boughs tremble. No keys for the tail.",
+    "talking": "The star opens with the important words, and one hand after the other leaves the belly and explains."
+   }
+  },
+  "last": {
+   "about": "A huge old mole on giant digging claws. It got so heavy that the Christmas tree has tipped over: the golden star at the front, the boughs spread out behind. It weighs a lot, moves slowly, and is content.",
+   "box": [
+    600,
+    -140,
+    620,
+    620
+   ],
+   "joints": {
+    "last-all": {
+     "at": [
+      941.2,
+      445.0
+     ],
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. Heavy.",
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "at": [
+      969.9,
+      440.2
+     ],
+     "what": "The head, and the front of the body. dy>0 sinks down.",
+     "range": {
+      "dy": [
+       -5,
+       22
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "ids": [
+      "last-head-hold",
+      "last-arm-wave-hold"
+     ],
+     "sleep": {
+      "dy": 52
+     }
+    },
+    "last-rump-hold": {
+     "at": [
+      1027.2,
+      445.0
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0042
+      }
+     }
+    },
+    "last-mid-hold": {
+     "at": [
+      989.0,
+      445.0
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0042
+      }
+     }
+    },
+    "last-mane-hold": {
+     "at": [
+      950.8,
+      445.0
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0042
+      }
+     }
+    },
+    "last-arm-far-hold": {
+     "at": [
+      828.6,
+      445.0
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0042
+      }
+     }
+    },
+    "last-arm-near-hold": {
+     "at": [
+      941.2,
+      445.0
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0042
+      }
+     }
+    },
+    "last-body": {
+     "at": [
+      1008.1,
+      402.0
+     ],
+     "what": "The back with the hindmost and longest boughs, for breathing.",
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-tier3": {
+     "at": [
+      1008.1,
+      306.5
+     ],
+     "what": "The hindmost row of boughs. deg<0 lifts it, deg>0 lowers it.",
+     "range": {
+      "deg": [
+       -3,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 1.5
+     }
+    },
+    "last-tier2": {
+     "at": [
+      960.4,
+      287.4
+     ],
+     "what": "The middle row of boughs. deg<0 lifts it, deg>0 lowers it.",
+     "range": {
+      "deg": [
+       -4,
+       3
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-tier1": {
+     "at": [
+      903.0,
+      277.9
+     ],
+     "what": "The first row of boughs, behind the head. deg<0 lifts it, deg>0 lowers it.",
+     "range": {
+      "deg": [
+       -5,
+       3
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-head": {
+     "at": [
+      917.4,
+      306.5
+     ],
+     "what": "The heavy head with the big golden star on its nose. deg>0 lifts the nose, deg<0 lowers it.",
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 8
+     }
+    },
+    "last-beard": {
+     "at": [
+      912.6,
+      339.9
+     ],
+     "what": "Three small boughs that hang from its cheek. deg sways them.",
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.38
+     }
+    },
+    "last-arm-near": {
+     "at": [
+      945.1,
+      306.5
+     ],
+     "what": "The right front leg with giant claws, planted on the ground. deg>0 pushes the claws forward (left).",
+     "range": {
+      "deg": [
+       -2,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-arm-far": {
+     "at": [
+      836.2,
+      316.1
+     ],
+     "what": "The left front leg with giant claws, planted on the ground. deg>0 pushes the claws forward (left).",
+     "range": {
+      "deg": [
+       -2,
+       5
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-arm-wave": {
+     "at": [
+      841.9,
+      402.0
+     ],
+     "what": "Always 0, except when it holds up a hand: a paw that is hidden behind its head.",
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -1,
+       0
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "last-leg-back": {
+     "at": [
+      1075.0,
+      402.0
+     ],
+     "what": "The hind foot, on the ground.",
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-tail": {
+     "at": [
+      1094.0,
+      425.9
+     ],
+     "what": "The tail, a root of brown bark on the ground. deg<0 lifts it.",
+     "range": {
+      "deg": [
+       -7,
+       1
+      ]
+     }
+    },
+    "last-lid-far": {
+     "at": [
+      849.6,
+      239.7
+     ],
+     "what": "The heavy upper lids. dy<0 opens the eyes wide, dy>0 makes it look sleepy.",
+     "range": {
+      "dy": [
+       -12,
+       4
+      ]
+     }
+    },
+    "last-lid-near": {
+     "at": [
+      912.6,
+      264.5
+     ],
+     "follows": {
+      "joint": "last-lid-far",
+      "dy": 1.1
+     }
+    },
+    "last-star": {
+     "at": [
+      741.2,
+      243.3
+     ],
+     "what": "The star at the tip of its nose. It feels, smells and touches with it: sx and sy open and close it, deg turns it a little.",
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.88,
+       1.1
+      ],
+      "sy": [
+       0.88,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.86,
+      "sy": 0.86,
+      "deg": -6
+     }
+    },
+    "last-star-long": {
+     "at": [
+      741.2,
+      243.3
+     ],
+     "what": "The longer rays of the star, soft fingers around the nose. They feel around, and tremble quickly when it's excited.",
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-star-short": {
+     "at": [
+      741.2,
+      243.3
+     ],
+     "what": "The shorter rays between them. They feel around too, best against the longer ones.",
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "last-pupil-far": {
+     "at": [
+      851.5,
+      246.4
+     ],
+     "what": "The left pupil. dx<0 looks left, dy<0 looks up.",
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-pupil-near": {
+     "at": [
+      918.3,
+      270.2
+     ],
+     "follows": {
+      "joint": "last-pupil-far",
+      "dx": 1,
+      "dy": 1
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, for celebrating. Always 0 when stuck and when it sleeps",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-any",
+      "last-eyes-shut"
+     ]
+    }
+   },
+   "fallen": {
+    "turn": -170,
+    "pose": {
+     "last-arm-wave": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-arm-near": {
+      "deg": 52
+     },
+     "last-arm-far": {
+      "deg": 20
+     },
+     "last-lid-far": {
+      "dy": -12
+     },
+     "last-tier1": {
+      "sy": 0.88
+     },
+     "last-tier2": {
+      "sy": 0.84
+     },
+     "last-tier3": {
+      "sy": 0.84
+     },
+     "last-head": {
+      "deg": 6
+     },
+     "last-tail": {
+      "deg": -24
+     },
+     "last-star": {
+      "deg": 10,
+      "sy": 0.9
+     }
+    }
+   },
+   "raise": {
+    "last-arm-wave": {
+     "dy": -164,
+     "deg": 3
+    },
+    "last-arm-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and deeply. The rows of boughs lift and settle one after the other, from the head to the tail. A slow blink, and the rays of the star feel around slowly (star-long and star-short turn against each other), as if it smelled something.",
+    "working": "It digs calmly and with huge strength: arm-near and arm-far push forward and pull back in turns, the hip rocks along, the pupils look down, the rays search the ground (star-long and star-short quickly against each other), and the boughs shake.",
+    "needs-you": "arm-wave is up above its head the whole time, and waves a little. A calm, friendly face with a closed mouth. The lids are open.",
+    "celebrating": "It crouches, then all jumps. eyes-glad and mouth-open are on during the whole jump, from 0.4 s to 1.7 s. In the air all boughs lift and the star opens wide. It lands so heavily that the boughs shake after it.",
+    "sleeping": "Its chin has sunk onto its claws, the star has closed. The boughs move with its slow, deep breath, one row after the other, and the star twitches.",
+    "stuck": "Its eyes stay OPEN and dazed, and lid-far stays at -12. It lies there like a Christmas tree in January. The star droops, the boughs tremble, a leg twitches twice. No keys for the tail and for arm-wave.",
+    "talking": "The star opens with the important words, the head nods heavily, and arm-near taps with its claws."
+   }
+  }
+ }
+}

@@ -1,0 +1,1517 @@
+{
+ "about": "A hermit crab whose shell is a sandcastle. Nervous and house-proud: it moves in quick, small starts, then holds still, ducks under its shell at every noise, and looks up to check its walls. The sand is heavy and packed, it settles a bit after every move and never bends.",
+ "forms": {
+  "baby": {
+   "about": "A tiny crab that crouches under one crooked bucket heap of sand. Two big eyes peek out below its edge, a small claw on each side.",
+   "box": [
+    -50,
+    130,
+    440,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole crab, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body, head, arms and shell. dy>0 crouches, and the legs bend by themselves. deg<0 leans left.",
+     "ids": [
+      "baby-shell-hold",
+      "baby-head-hold",
+      "baby-arm-far-hold",
+      "baby-arm-near-hold",
+      "baby-eyes-hold"
+     ],
+     "at": [
+      170,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "baby-shell": {
+     "what": "The shell, the crooked heap of sand. dy>0 drops it over the crab, which is how it hides. deg tips it, deg<0 to the left. sy is for breathing. Heavy, settles late.",
+     "at": [
+      172,
+      380
+     ],
+     "range": {
+      "dy": [
+       -5,
+       22
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "baby-head": {
+     "what": "The face under the heap, with the mouth. For breathing.",
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-eyes": {
+     "what": "Both eyes together, in front of the edge of the heap. dy>0 ducks, dy<0 peeks.",
+     "at": [
+      170,
+      390
+     ],
+     "range": {
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "baby-eye-far": {
+     "what": "The left eye on its short stalk. deg<0 leans left, deg>0 right. dy>0 pulls it in, dy<0 stretches it up.",
+     "at": [
+      140,
+      386
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 5
+     }
+    },
+    "baby-eye-near": {
+     "what": "The right eye on its short stalk. deg<0 leans left, deg>0 right. dy>0 pulls it in, dy<0 stretches it up.",
+     "at": [
+      200,
+      386
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 6,
+      "dy": 5
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 left, dy<0 up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      170.0,
+      352
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The big left arm with its claw, at the shoulder. deg>0 raises it.",
+     "at": [
+      122,
+      420
+     ],
+     "range": {
+      "deg": [
+       -5,
+       16
+      ],
+      "dy": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-hand-far": {
+     "what": "The left claw at the wrist. deg<0 tips it left, deg>0 right.",
+     "at": [
+      84,
+      440
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-hand-far-finger": {
+     "what": "The moving finger of the left claw. deg>0 opens, deg<0 snaps shut.",
+     "at": [
+      76.8,
+      395.5
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm with its claw, at the shoulder. deg<0 raises it.",
+     "at": [
+      226,
+      418
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ],
+      "dy": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-hand-near": {
+     "what": "The right claw at the wrist. deg<0 tips it left, deg>0 right.",
+     "at": [
+      262,
+      436
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-hand-near-finger": {
+     "what": "The moving finger of the right claw. deg<0 opens, deg>0 snaps shut.",
+     "at": [
+      266.1,
+      403.8
+     ],
+     "range": {
+      "deg": [
+       -14,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "baby-leg-1": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 1.186
+      }
+     },
+     "at": [
+      112,
+      410
+     ],
+     "sleep": {
+      "dy": 8,
+      "deg": 9.5
+     }
+    },
+    "baby-shin-1": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": -0.923
+      }
+     },
+     "at": [
+      66,
+      404
+     ],
+     "sleep": {
+      "deg": -7.1
+     }
+    },
+    "baby-leg-4": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -1.129
+      }
+     },
+     "at": [
+      228,
+      410
+     ],
+     "sleep": {
+      "dy": 8,
+      "deg": -9.0
+     }
+    },
+    "baby-shin-4": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 0.879
+      }
+     },
+     "at": [
+      276,
+      404
+     ],
+     "sleep": {
+      "deg": 6.8
+     }
+    },
+    "baby-leg-2": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 2.575
+      }
+     },
+     "at": [
+      134,
+      418
+     ],
+     "sleep": {
+      "dy": 8,
+      "deg": 20.5
+     }
+    },
+    "baby-shin-2": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": -2.47
+      }
+     },
+     "at": [
+      112,
+      420
+     ],
+     "sleep": {
+      "deg": -18.8
+     }
+    },
+    "baby-leg-3": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -2.57
+      }
+     },
+     "at": [
+      208,
+      418
+     ],
+     "sleep": {
+      "dy": 8,
+      "deg": -20.4
+     }
+    },
+    "baby-shin-3": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 2.467
+      }
+     },
+     "at": [
+      230,
+      420
+     ],
+     "sleep": {
+      "deg": 18.8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eye-far-closed",
+      "baby-eye-near-closed"
+     ],
+     "hide": [
+      "baby-eye-far-open",
+      "baby-eye-near-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eye-far-glad",
+      "baby-eye-near-glad"
+     ],
+     "hide": [
+      "baby-eye-far-awake",
+      "baby-eye-far-asleep",
+      "baby-eye-near-awake",
+      "baby-eye-near-asleep"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 42,
+     "dx": -24,
+     "dy": -58
+    },
+    "baby-hand-far": {
+     "deg": -34
+    }
+   },
+   "ideas": {
+    "idle": "Breathes. Suddenly it starts: the shell drops a bit, head and eyes duck, it holds still. Then one eye peeks out, then the other, and the pupils go up to check the walls.",
+    "working": "Busy with its house: the claws snap and pat in turns, the pupils follow them, the shell rocks a little with each pat.",
+    "needs-you": "The big claw stays high up, opens and closes slowly. Calm face, the pupils look at you.",
+    "celebrating": "Jumps with mouth-open and eyes-glad on during the whole jump, both claws snap in the air, the shell lands a bit later than the crab.",
+    "sleeping": "The shell sits on the ground, the claws lie in front, everything breathes slowly."
+   }
+  },
+  "grown": {
+   "about": "Stands on four legs and carries a round tower with a notched top. The big left claw stands in front like a door, the small right one pats the wall, and its eyes look back up at the tower.",
+   "box": [
+    215,
+    15,
+    590,
+    450
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole crab, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head, arms and shell. dy>0 crouches, and the legs bend by themselves. deg<0 leans left.",
+     "ids": [
+      "grown-shell-hold",
+      "grown-head-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold",
+      "grown-body-hold"
+     ],
+     "at": [
+      566,
+      380
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "grown-shell": {
+     "what": "The shell, the tower of sand. dy>0 drops it over the crab, which is how it hides. deg tips it, deg<0 to the left. sy is for breathing. Heavy, settles late.",
+     "at": [
+      568,
+      350
+     ],
+     "range": {
+      "dy": [
+       -5,
+       12
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "grown-body": {
+     "what": "The low body under the shell, for breathing.",
+     "at": [
+      566,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head in the gate, with eyes, feelers and mouth. dy>0 ducks, dy<0 peeks out. deg tips it. sx and sy below 1 pull it back into the shell.",
+     "at": [
+      490,
+      370
+     ],
+     "range": {
+      "dy": [
+       -7,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.93,
+       1.03
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 2,
+      "sy": 0.95
+     }
+    },
+    "grown-eye-far": {
+     "what": "The left eye on its short stalk. deg<0 leans left, deg>0 right. dy>0 pulls it in, dy<0 stretches it up.",
+     "at": [
+      460,
+      308
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 5
+     }
+    },
+    "grown-eye-near": {
+     "what": "The right eye on its short stalk. deg<0 leans left, deg>0 right. dy>0 pulls it in, dy<0 stretches it up.",
+     "at": [
+      510,
+      308
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 6,
+      "dy": 5
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 left, dy<0 up. Normally they look back up at the tower.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      485.0,
+      274
+     ],
+     "range": {
+      "dx": [
+       -11,
+       3
+      ],
+      "dy": [
+       -2,
+       11
+      ]
+     }
+    },
+    "grown-feeler-far": {
+     "what": "The thin left feeler. Trembles when it's nervous. deg turns it.",
+     "at": [
+      462,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-feeler-near": {
+     "what": "The thin right feeler. Trembles when it's nervous. deg turns it.",
+     "at": [
+      506,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-arm-far": {
+     "what": "The big left arm with its claw, at the shoulder. deg>0 raises it.",
+     "at": [
+      456,
+      366
+     ],
+     "range": {
+      "deg": [
+       -5,
+       16
+      ],
+      "dy": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-hand-far": {
+     "what": "The left claw at the wrist. deg<0 tips it left, deg>0 right.",
+     "at": [
+      376,
+      388
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -78
+     }
+    },
+    "grown-hand-far-finger": {
+     "what": "The moving finger of the left claw. deg>0 opens, deg<0 snaps shut.",
+     "at": [
+      379.6,
+      314.1
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm with its claw, at the shoulder. deg<0 raises it. The small claw pats the wall of its tower.",
+     "at": [
+      634,
+      352
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ],
+      "dy": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-hand-near": {
+     "what": "The right claw at the wrist. deg<0 tips it left, deg>0 right.",
+     "at": [
+      704,
+      276
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-hand-near-finger": {
+     "what": "The moving finger of the right claw. deg<0 opens, deg>0 snaps shut.",
+     "at": [
+      671.1,
+      245.1
+     ],
+     "range": {
+      "deg": [
+       -14,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-leg-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 1.157
+      }
+     },
+     "at": [
+      486,
+      362
+     ],
+     "sleep": {
+      "dy": 46,
+      "deg": 49.5
+     }
+    },
+    "grown-shin-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -1.422
+      }
+     },
+     "at": [
+      436,
+      384
+     ],
+     "sleep": {
+      "deg": -48.8
+     }
+    },
+    "grown-leg-mid": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 2.588
+      }
+     },
+     "at": [
+      556,
+      372
+     ],
+     "sleep": {
+      "dy": 46,
+      "deg": 151.9
+     }
+    },
+    "grown-shin-mid": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -2.765
+      }
+     },
+     "at": [
+      536,
+      384
+     ],
+     "sleep": {
+      "deg": -117.5
+     }
+    },
+    "grown-leg-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -1.278
+      }
+     },
+     "at": [
+      596,
+      366
+     ],
+     "sleep": {
+      "dy": 46,
+      "deg": -62.4
+     }
+    },
+    "grown-shin-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 1.316
+      }
+     },
+     "at": [
+      640,
+      376
+     ],
+     "sleep": {
+      "deg": 49.9
+     }
+    },
+    "grown-leg-back": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.866
+      }
+     },
+     "at": [
+      640,
+      346
+     ],
+     "sleep": {
+      "dy": 46,
+      "deg": -39.1
+     }
+    },
+    "grown-shin-back": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.886
+      }
+     },
+     "at": [
+      706,
+      356
+     ],
+     "sleep": {
+      "deg": 33.4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eye-far-closed",
+      "grown-eye-near-closed"
+     ],
+     "hide": [
+      "grown-eye-far-open",
+      "grown-eye-near-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eye-far-glad",
+      "grown-eye-near-glad"
+     ],
+     "hide": [
+      "grown-eye-far-awake",
+      "grown-eye-far-asleep",
+      "grown-eye-near-awake",
+      "grown-eye-near-asleep"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 44,
+     "dx": -12,
+     "dy": -30
+    },
+    "grown-hand-far": {
+     "deg": -40
+    }
+   },
+   "ideas": {
+    "idle": "Breathes. Suddenly it starts: the shell drops a bit, head and eyes duck, it holds still. Then one eye peeks out, then the other, and the pupils go up to check the walls.",
+    "working": "Busy with its house: the claws snap and pat in turns, the pupils follow them, the shell rocks a little with each pat.",
+    "needs-you": "The big claw stays high up, opens and closes slowly. Calm face, the pupils look at you.",
+    "celebrating": "Jumps with mouth-open and eyes-glad on during the whole jump, both claws snap in the air, the shell lands a bit later than the crab.",
+    "sleeping": "The shell sits on the ground, the claws lie in front, everything breathes slowly."
+   }
+  },
+  "last": {
+   "about": "A broad crab, standing wide under a thick castle wall with a keep in the middle. Its face looks out of the arched gate, and the two huge raised claws stand left and right of it like gate towers.",
+   "box": [
+    590,
+    -60,
+    730,
+    525
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole crab, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      946,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, head, arms and shell. dy>0 crouches, and the legs bend by themselves. deg<0 leans left.",
+     "ids": [
+      "last-shell-hold",
+      "last-head-hold",
+      "last-arm-far-hold",
+      "last-arm-near-hold",
+      "last-body-hold"
+     ],
+     "at": [
+      946,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "last-shell": {
+     "what": "The shell, the whole sandcastle. dy>0 drops it over the crab, which is how it hides. deg tips it, deg<0 to the left. sy is for breathing. Heavy, settles late.",
+     "at": [
+      948,
+      350
+     ],
+     "range": {
+      "dy": [
+       -5,
+       10
+      ],
+      "deg": [
+       -2,
+       2
+      ],
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "last-body": {
+     "what": "The low body under the shell, for breathing.",
+     "at": [
+      946,
+      385
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head in the gate, with eyes, feelers and mouth. dy>0 ducks, dy<0 peeks out. deg tips it. sx and sy below 1 pull it back into the shell.",
+     "at": [
+      942,
+      380
+     ],
+     "range": {
+      "dy": [
+       -7,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.93,
+       1.03
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     },
+     "sleep": {
+      "dy": 2,
+      "sy": 0.95
+     }
+    },
+    "last-eye-far": {
+     "what": "The left eye on its short stalk. deg<0 leans left, deg>0 right. dy>0 pulls it in, dy<0 stretches it up.",
+     "at": [
+      914,
+      308
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 5
+     }
+    },
+    "last-eye-near": {
+     "what": "The right eye on its short stalk. deg<0 leans left, deg>0 right. dy>0 pulls it in, dy<0 stretches it up.",
+     "at": [
+      970,
+      308
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 6,
+      "dy": 5
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 left, dy<0 up.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      942.0,
+      274
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     }
+    },
+    "last-feeler-far": {
+     "what": "The thin left feeler. Trembles when it's nervous. deg turns it.",
+     "at": [
+      916,
+      286
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "last-feeler-near": {
+     "what": "The thin right feeler. Trembles when it's nervous. deg turns it.",
+     "at": [
+      968,
+      286
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-keep": {
+     "what": "The keep, the inner tower of the castle. Settles late when the shell moves.",
+     "at": [
+      966,
+      170
+     ],
+     "range": {
+      "dy": [
+       -4,
+       5
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The big left arm with its claw, at the shoulder. deg>0 raises it.",
+     "at": [
+      878,
+      366
+     ],
+     "range": {
+      "deg": [
+       -5,
+       16
+      ],
+      "dy": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-hand-far": {
+     "what": "The left claw at the wrist. deg<0 tips it left, deg>0 right.",
+     "at": [
+      782,
+      342
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -56
+     }
+    },
+    "last-hand-far-finger": {
+     "what": "The moving finger of the left claw. deg>0 opens, deg<0 snaps shut.",
+     "at": [
+      783.4,
+      244.5
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm with its claw, at the shoulder. deg<0 raises it.",
+     "at": [
+      1008,
+      364
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ],
+      "dy": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "last-hand-near": {
+     "what": "The right claw at the wrist. deg<0 tips it left, deg>0 right.",
+     "at": [
+      1124,
+      336
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "last-hand-near-finger": {
+     "what": "The moving finger of the right claw. deg<0 opens, deg>0 snaps shut.",
+     "at": [
+      1122.8,
+      253.0
+     ],
+     "range": {
+      "deg": [
+       -14,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-leg-1": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.719
+      }
+     },
+     "at": [
+      840,
+      350
+     ],
+     "sleep": {
+      "dy": 42,
+      "deg": 29.9
+     }
+    },
+    "last-shin-1": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.645
+      }
+     },
+     "at": [
+      762,
+      346
+     ],
+     "sleep": {
+      "deg": -22.4
+     }
+    },
+    "last-leg-4": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.735
+      }
+     },
+     "at": [
+      1050,
+      350
+     ],
+     "sleep": {
+      "dy": 42,
+      "deg": -30.5
+     }
+    },
+    "last-shin-4": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.66
+      }
+     },
+     "at": [
+      1126,
+      346
+     ],
+     "sleep": {
+      "deg": 22.8
+     }
+    },
+    "last-leg-2": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.857
+      }
+     },
+     "at": [
+      884,
+      366
+     ],
+     "sleep": {
+      "dy": 42,
+      "deg": 36.3
+     }
+    },
+    "last-shin-2": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.752
+      }
+     },
+     "at": [
+      818,
+      362
+     ],
+     "sleep": {
+      "deg": -25.3
+     }
+    },
+    "last-leg-3": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.939
+      }
+     },
+     "at": [
+      1006,
+      366
+     ],
+     "sleep": {
+      "dy": 42,
+      "deg": -39.7
+     }
+    },
+    "last-shin-3": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.824
+      }
+     },
+     "at": [
+      1066,
+      362
+     ],
+     "sleep": {
+      "deg": 27.8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eye-far-closed",
+      "last-eye-near-closed"
+     ],
+     "hide": [
+      "last-eye-far-open",
+      "last-eye-near-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "last-eye-far-glad",
+      "last-eye-near-glad"
+     ],
+     "hide": [
+      "last-eye-far-awake",
+      "last-eye-far-asleep",
+      "last-eye-near-awake",
+      "last-eye-near-asleep"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 34,
+     "dx": -16,
+     "dy": -26
+    },
+    "last-hand-far": {
+     "deg": -36
+    }
+   },
+   "ideas": {
+    "idle": "Breathes. Suddenly it starts: the shell drops a bit, head and eyes duck, it holds still. Then one eye peeks out, then the other, and the pupils go up to check the walls.",
+    "working": "Busy with its house: the claws snap and pat in turns, the pupils follow them, the shell rocks a little with each pat.",
+    "needs-you": "The big claw stays high up, opens and closes slowly. Calm face, the pupils look at you.",
+    "celebrating": "Jumps with mouth-open and eyes-glad on during the whole jump, both claws snap in the air, the shell lands a bit later than the crab.",
+    "sleeping": "The shell sits on the ground, the claws lie in front, everything breathes slowly."
+   }
+  }
+ }
+}

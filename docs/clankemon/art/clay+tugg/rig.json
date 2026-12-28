@@ -1,0 +1,1200 @@
+{
+ "about": "A sturdy horned dinosaur, brown, with a neck frill of china that keeps breaking. A magnet in it pulls the pieces back, and gold fills the cracks. Clumsy and cheerful, it never minds. The china is stiff: plates turn and rattle, and pieces jump off a little and snap back. They never bend.",
+ "forms": {
+  "baby": {
+   "about": "Stands on four short legs, body to the right, big round head at the left. A china saucer sits crooked behind its head. One chip is missing at the rim.",
+   "box": [
+    10,
+    130,
+    340,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, tail and head together, the feet stay. dy>0 crouches.",
+     "ids": [
+      "baby-hip-tail",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      190,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 11
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      195,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail. deg>0 swings it down to the right, deg<0 up.",
+     "at": [
+      218,
+      392
+     ],
+     "range": {
+      "deg": [
+       -14,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "baby-head": {
+     "what": "The heavy head with the saucer. deg<0 tilts to the left, deg>0 to the right. dy>0 nods.",
+     "at": [
+      170,
+      392
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 27,
+      "deg": -5
+     }
+    },
+    "baby-plate": {
+     "what": "The china saucer on its neck. It slips and wobbles: deg.",
+     "at": [
+      190,
+      350
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-shard-top": {
+     "what": "The loose upper piece of the saucer. dy<0: it jumps off a little and shows the gold below. It always snaps back.",
+     "ids": [
+      "baby-plate-shard-2"
+     ],
+     "at": [
+      200,
+      290
+     ],
+     "range": {
+      "dy": [
+       -11,
+       0
+      ],
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ],
+     "at": [
+      150,
+      342
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Brows. dy<0 lifts them.",
+     "at": [
+      150,
+      308
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The near front leg. deg>0 swings it forward (left), dy<0 lifts it.",
+     "at": [
+      168,
+      404
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far front leg. deg>0 lifts it forward (left). It's what it holds up when it needs you.",
+     "ids": [
+      "baby-leg-far"
+     ],
+     "at": [
+      130,
+      402
+     ],
+     "range": {
+      "deg": [
+       -4,
+       24
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The near hind leg.",
+     "at": [
+      226,
+      404
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg-far-hind": {
+     "what": "The far hind leg.",
+     "at": [
+      204,
+      400
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 128,
+     "dx": -44,
+     "dy": -62
+    }
+   },
+   "ideas": {
+    "idle": "The heavy head sinks to one side, the saucer slips, it catches it. It looks around.",
+    "working": "It taps the ground with a front foot and nods. The loose piece of the saucer clatters each time.",
+    "needs-you": "The far front foot is up next to its head and stays there, waving a little. It looks at you.",
+    "celebrating": "A crouch, a jump with glad eyes and a big laugh. The piece of the saucer jumps off and snaps back when it lands.",
+    "sleeping": "Lies flat on its belly, chin on the ground, and breathes slowly."
+   },
+   "fallen": {
+    "turn": -100,
+    "pose": {
+     "baby-tail": {
+      "deg": 20
+     },
+     "baby-arm": {
+      "deg": -24
+     },
+     "baby-arm-far": {
+      "deg": 28
+     },
+     "baby-leg-hind": {
+      "deg": -16
+     },
+     "baby-leg-far-hind": {
+      "deg": 10
+     },
+     "baby-head": {
+      "deg": 6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A play bow: elbows and forearms on the ground at the left, rump high at the right, tail up. The head is low, in front of a big china plate that is mended with gold.",
+   "box": [
+    240,
+    40,
+    590,
+    440
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body and tail, turning at the chest. deg>0 lowers the rump, deg<0 lifts it. dx rocks from side to side: it wiggles its rump before it charges.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold"
+     ],
+     "at": [
+      500,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 20,
+      "dx": -45,
+      "dy": 6
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      560,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail. deg>0 swings it to the right and down, deg<0 to the left. It wags.",
+     "at": [
+      668,
+      262
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "grown-neck": {
+     "what": "Head and plate together. dy>0 lowers, dx<0 pushes forward: it butts. deg<0 dips the nose.",
+     "ids": [
+      "grown-plate-turn",
+      "grown-head-hold"
+     ],
+     "at": [
+      470,
+      340
+     ],
+     "range": {
+      "dx": [
+       -12,
+       6
+      ],
+      "dy": [
+       -14,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "grown-head": {
+     "what": "Only the face with the horns. deg<0 tilts to the left, deg>0 to the right. dy>0 nods.",
+     "at": [
+      445,
+      340
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 10,
+      "deg": 6
+     }
+    },
+    "grown-plate": {
+     "what": "The china plate. deg rattles it.",
+     "at": [
+      475,
+      300
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-shard-top": {
+     "what": "The upper piece of the plate. dy<0: it jumps off a little and shows the gold below. It always snaps back.",
+     "ids": [
+      "grown-plate-shard-1"
+     ],
+     "at": [
+      470,
+      180
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-shard-right": {
+     "what": "The right pieces of the plate, the same: dx>0 off, 0 back.",
+     "ids": [
+      "grown-plate-shard-2",
+      "grown-plate-shard-3"
+     ],
+     "at": [
+      570,
+      230
+     ],
+     "range": {
+      "dx": [
+       0,
+       11
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-shard-left": {
+     "what": "The upper left piece, the same: dx<0 off, 0 back.",
+     "ids": [
+      "grown-plate-shard-7"
+     ],
+     "at": [
+      390,
+      200
+     ],
+     "range": {
+      "dx": [
+       -9,
+       0
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ],
+     "at": [
+      437,
+      296
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Brows. dy<0 lifts them.",
+     "at": [
+      437,
+      264
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The far front leg from the shoulder. deg>0 lifts the paw forward (left). It's what it holds up when it needs you.",
+     "at": [
+      404,
+      384
+     ],
+     "range": {
+      "deg": [
+       -2,
+       16
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-forearm": {
+     "what": "Its forearm with the paw. deg>0 lifts the paw: it pats the ground.",
+     "at": [
+      414,
+      428
+     ],
+     "range": {
+      "deg": [
+       -2,
+       24
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near front leg from the shoulder.",
+     "at": [
+      532,
+      384
+     ],
+     "range": {
+      "deg": [
+       -2,
+       6
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "Its forearm with the paw. deg>0 lifts the paw: it pats the ground.",
+     "at": [
+      538,
+      430
+     ],
+     "range": {
+      "deg": [
+       -1,
+       16
+      ]
+     }
+    },
+    "grown-leg-hind": {
+     "follows": {
+      "joint": "grown-hip",
+      "dx": 0.9,
+      "dy": {
+       "deg": 3
+      }
+     },
+     "at": [
+      664,
+      300
+     ],
+     "sleep": {
+      "dx": 0,
+      "dy": 42
+     }
+    },
+    "grown-shin-hind": {
+     "what": "The near shin. Nearly still.",
+     "at": [
+      678,
+      384
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far-hind": {
+     "what": "The far hind leg.",
+     "at": [
+      604,
+      320
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 84,
+     "dx": -60,
+     "dy": -78
+    },
+    "grown-forearm": {
+     "deg": 24
+    }
+   },
+   "ideas": {
+    "idle": "It wags its tail, wiggles its rump and looks at you: come on, hit me. The plate rattles softly.",
+    "working": "It pats the ground with one paw, then the other, and butts forward with its head. With each butt the pieces of the plate jump apart a little and snap back.",
+    "needs-you": "The far front paw is up high next to its head and stays there, waving a little. Calm face, mouth closed.",
+    "startled": "It ducks, and all pieces of the plate jump off at once. Then they snap back, one after the other, and it looks up as if nothing had happened.",
+    "celebrating": "The rump goes down, then a jump. Glad eyes, a big laugh, the pieces fly apart and click back when it lands.",
+    "sleeping": "The rump has come down, the head lies on its front legs. It breathes slowly."
+   },
+   "fallen": {
+    "turn": 168,
+    "pose": {
+     "grown-tail": {
+      "deg": 30
+     },
+     "grown-arm": {
+      "deg": 30
+     },
+     "grown-forearm": {
+      "deg": 34
+     },
+     "grown-arm-near": {
+      "deg": -8
+     },
+     "grown-forearm-near": {
+      "deg": 26
+     },
+     "grown-head": {
+      "deg": 10
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge and heavy, on four pillars. The head is low at the left. Three big china plates, mended with gold, overlap from the neck over the back to the rump. Slow and calm.",
+   "box": [
+    600,
+    -30,
+    620,
+    505
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 sinks down, dx shifts the weight.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-rump-hold",
+      "last-back-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      950,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 27
+     }
+    },
+    "last-body": {
+     "what": "Breathing.",
+     "at": [
+      950,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The short thick tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1092,
+      336
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-rump": {
+     "what": "The plate over the rump. deg and dy: it lifts with each breath, and rattles.",
+     "at": [
+      1040,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ],
+      "dy": [
+       -6,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "deg": 3
+     }
+    },
+    "last-back": {
+     "what": "The biggest plate, over the shoulders. It lifts with each breath, and rattles.",
+     "at": [
+      950,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -7,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "last-head": {
+     "what": "The head with the front plate and the horns. deg<0 dips, deg>0 lifts. dx<0 pushes forward, slowly.",
+     "at": [
+      850,
+      350
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "dx": [
+       -10,
+       5
+      ],
+      "dy": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -1
+     }
+    },
+    "last-frill": {
+     "what": "The front plate alone. deg rattles it.",
+     "at": [
+      850,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -4,
+       2
+      ]
+     }
+    },
+    "last-shard-front": {
+     "what": "The upper piece of the front plate. dy<0: it jumps off a little and shows the gold below. It always snaps back.",
+     "ids": [
+      "last-frill-shard-1"
+     ],
+     "at": [
+      850,
+      150
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-shard-back": {
+     "what": "The two upper pieces of the biggest plate, the same: dy<0 off, 0 back.",
+     "ids": [
+      "last-back-shard-1",
+      "last-back-shard-2"
+     ],
+     "at": [
+      970,
+      90
+     ],
+     "range": {
+      "dy": [
+       -13,
+       0
+      ],
+      "dx": [
+       0,
+       6
+      ]
+     }
+    },
+    "last-shard-rump": {
+     "what": "The upper right pieces over the rump, the same: dx>0 off, 0 back.",
+     "ids": [
+      "last-rump-shard-1",
+      "last-rump-shard-2"
+     ],
+     "at": [
+      1100,
+      210
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ],
+      "dx": [
+       0,
+       9
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ],
+     "at": [
+      815,
+      300
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Brows. dy<0 lifts them.",
+     "at": [
+      815,
+      272
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The near front leg. deg>0 swings it forward (left), dy<0 lifts it for a heavy step.",
+     "at": [
+      918,
+      340
+     ],
+     "range": {
+      "deg": [
+       -4,
+       9
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg. deg>0 swings it forward (left). It's what it holds up when it needs you.",
+     "at": [
+      812,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-arm-far-low": {
+     "what": "Its lower part with the foot. It waves when the leg is up.",
+     "at": [
+      812,
+      392
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "The near hind leg.",
+     "at": [
+      1080,
+      340
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-leg-far-hind": {
+     "what": "The far hind leg.",
+     "at": [
+      1022,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-arm-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.9
+     },
+     "at": [
+      950,
+      380
+     ]
+    },
+    "last-arm-far-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.9
+     },
+     "at": [
+      950,
+      380
+     ]
+    },
+    "last-leg-hind-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.9
+     },
+     "at": [
+      950,
+      380
+     ]
+    },
+    "last-leg-far-hind-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.9
+     },
+     "at": [
+      950,
+      380
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 112,
+     "dx": -98,
+     "dy": -40
+    },
+    "last-arm-far-low": {
+     "deg": 32
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, and the three plates lift and sink one after the other, from front to back. It blinks slowly.",
+    "working": "Heavy steps in place: one foot, then another. With each one the plates rattle, and a piece jumps and snaps back.",
+    "needs-you": "The far front foot is up next to its head and stays there. A calm look at you, mouth closed.",
+    "startled": "A piece jumps off each plate. It doesn't move, only the brows go up. Then they snap back, one after the other.",
+    "celebrating": "It sinks down, then a short heavy jump with glad eyes and a big laugh. All pieces fly apart and click back when it lands.",
+    "sleeping": "It has sunk down onto its belly, chin on the ground, under its plates like under a roof. It breathes slowly."
+   },
+   "fallen": {
+    "turn": -98,
+    "pose": {
+     "last-arm": {
+      "deg": -14
+     },
+     "last-arm-far": {
+      "deg": 16
+     },
+     "last-arm-far-low": {
+      "deg": 16
+     },
+     "last-leg-hind": {
+      "deg": -14
+     },
+     "last-leg-far-hind": {
+      "deg": 8
+     },
+     "last-tail": {
+      "deg": -14
+     },
+     "last-head": {
+      "deg": 4
+     }
+    }
+   }
+  }
+ }
+}

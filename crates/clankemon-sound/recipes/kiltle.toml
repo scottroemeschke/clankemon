@@ -1,0 +1,44 @@
+# A cuttlefish as a bagpipe: a jet of water fills the bag, the drone groans up, the first note comes out crooked, it stops everything to tug at its hem twice, tut-tut, and then the note is perfectly straight
+length = 0.8
+
+[[voice]]
+wave = "pulse"
+duty = 0.125
+at = [0.58, 0.96]
+pitch = 466
+vol = [[0, 0], [0.05, 1], [0.93, 1], [1, 0]]
+
+[[voice]]
+wave = "pulse"
+duty = 0.125
+at = [0.2, 0.42]
+pitch = [[0, 415], [0.25, 523], [0.5, 392], [0.75, 494], [1, 349]]
+vol = [[0, 0], [0.1, 1], [0.8, 0.8], [1, 0]]
+gain = 0.8
+
+[[voice]]
+wave = "pulse"
+duty = 0.25
+at = [0.04, 0.96]
+pitch = [[0, 65], [0.2, 117], [1, 117]]
+vol = [[0, 0], [0.15, 1], [0.37, 0.8], [0.41, 0], [0.58, 0], [0.62, 0.8], [0.95, 0.8], [1, 0]]
+gain = 0.5
+
+[[voice]]
+wave = "noise"
+notes = [[0, 0], [0.44, 7000], [0.5, 9000], [0.56, 0]]
+filter = "band"
+cut = 1800
+q = 2
+vol = [[0, 0.5], [0.4, 1], [1, 0]]
+gain = 1
+
+[[voice]]
+wave = "noise"
+at = [0, 0.18]
+pitch = 6000
+filter = "band"
+cut = [[0, 400], [1, 1500]]
+q = 1.5
+vol = [[0, 0], [0.4, 1], [1, 0]]
+gain = 0.8

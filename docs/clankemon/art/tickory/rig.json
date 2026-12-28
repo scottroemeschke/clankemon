@@ -1,0 +1,1166 @@
+{
+ "about": "A mouse that is a wind-up toy of thin stamped tin. Its tail of brass wire is the key. Dutiful and very literal: it moves stiffly and evenly, in small clicks like clockwork, looks straight ahead, and stops when its spring has run down.",
+ "forms": {
+  "baby": {
+   "about": "Seen from the front. It took two steps, and then its spring ran down: it stands low on two splayed front legs, a round body behind the big head, and a loose loop of brass wire for a tail on the right.",
+   "box": [
+    -60,
+    120,
+    440,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body and head, everything above the legs. dy>0 sinks down on its legs, dy<0 stretches them.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-paw-up-hold"
+     ],
+     "at": [
+      180,
+      425
+     ],
+     "range": {
+      "dy": [
+       -5,
+       10
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 15
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the round body.",
+     "at": [
+      185,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head, seen from the front, with ears. deg tilts it to the side, dy nods. It moves in small, stiff clicks.",
+     "at": [
+      135,
+      400
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       7
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 5
+     }
+    },
+    "baby-ear-l": {
+     "what": "The left ear, a flat disc of tin. deg<0 lets it hang to the outside, deg>0 lifts it.",
+     "at": [
+      84,
+      312
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-ear-r": {
+     "what": "The right ear, a flat disc of tin. deg>0 lets it hang to the outside, deg<0 lifts it.",
+     "at": [
+      182,
+      308
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx>0 looks to its tail on the right.",
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ],
+     "at": [
+      131,
+      344
+     ],
+     "range": {
+      "dx": [
+       -8,
+       3
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    },
+    "baby-leg-l": {
+     "what": "The front leg on the left, a short stiff stub. deg>0 swings it to the left.",
+     "at": [
+      104,
+      384
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-foot-l": {
+     "what": "The foot of the left front leg.",
+     "at": [
+      80,
+      428
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "baby-leg-r": {
+     "what": "The front leg in the middle, a short stiff stub. deg<0 swings it to the right.",
+     "at": [
+      172,
+      388
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The hind leg on the right. deg<0 swings it to the right.",
+     "at": [
+      222,
+      396
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-tail": {
+     "what": "The tail of brass wire that lies on the floor in one loose loop. It springs a little: sx, sy. deg<0 lifts its end.",
+     "at": [
+      240,
+      380
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ],
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sy": 0.96,
+      "sx": 1.06
+     }
+    },
+    "baby-paw-up": {
+     "what": "A front leg behind the head, only for holding up. You do not see it otherwise, so leave it alone.",
+     "at": [
+      112,
+      360
+     ],
+     "range": {
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump in celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-paw-up": {
+     "deg": -24,
+     "dx": -76,
+     "dy": -34,
+     "sy": 1.15
+    },
+    "baby-leg-l": {
+     "deg": -30,
+     "dx": 50,
+     "dy": -30,
+     "sy": 0.4,
+     "sx": 0.6
+    },
+    "baby-head": {
+     "deg": 5,
+     "dx": 5
+    },
+    "baby-hip": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It has run down: it stands still, breathes, blinks, and tilts its head by one small, stiff click to look at its loose tail.",
+    "needs-you": "It holds one front foot up high next to its head and looks at you with wide open eyes.",
+    "celebrating": "Two quick stiff hops with laughing eyes and an open mouth. The loop of its tail springs along.",
+    "sleeping": "It has run down completely: sunk flat on the floor, ears hanging, eyes closed.",
+    "stuck": "Its eyes stay OPEN and dazed. It fell over like a toy, legs in the air.",
+    "talking": "Small stiff nods while the mouth opens and shuts."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "baby-ear-l": {
+      "deg": -18
+     },
+     "baby-ear-r": {
+      "deg": 18
+     },
+     "baby-tail": {
+      "deg": -75
+     },
+     "baby-leg-l": {
+      "deg": 12
+     },
+     "baby-leg-hind": {
+      "deg": -14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on four stiff legs in the middle of a trot to the left, head up, eyes straight ahead. Its tail stands upright at its rump and is bent into a key with two loops.",
+   "box": [
+    150,
+    -30,
+    714,
+    510
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 hops with stiff legs. sy squashes and stretches.",
+     "at": [
+      490,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, head and tail, everything above the legs. dy>0 crouches. deg>0 lifts the front (left), deg<0 leans forward.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-tail-hold",
+      "grown-paw-up-hold"
+     ],
+     "at": [
+      508,
+      396
+     ],
+     "range": {
+      "dy": [
+       -5,
+       20
+      ],
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 52
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the egg-shaped body.",
+     "at": [
+      499,
+      391
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears. It looks left. deg>0 lifts the nose, deg<0 lowers it. It moves in small, stiff clicks.",
+     "at": [
+      445,
+      283
+     ],
+     "range": {
+      "deg": [
+       -11,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 8
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear, a flat disc of tin. deg>0 lays it back.",
+     "at": [
+      425,
+      203
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. deg<0 lays it to the front, deg>0 back.",
+     "at": [
+      360,
+      176
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. It looks straight ahead to the left.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      346,
+      229
+     ],
+     "range": {
+      "dx": [
+       -3,
+       9
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail of thick brass wire, fixed at the rump. It stands upright. deg>0 leans it back (right).",
+     "at": [
+      594,
+      318
+     ],
+     "range": {
+      "deg": [
+       -7,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 66
+     }
+    },
+    "grown-key": {
+     "what": "The two loops of the wind-up key on top of the tail. sx is how you see it turn: from 1 over 0.1 to -1 is half a turn, and back over 0.1 to 1. It turns slowly and evenly while it works.",
+     "at": [
+      654,
+      180
+     ],
+     "range": {
+      "sx": [
+       -1,
+       1
+      ]
+     },
+     "sleep": {
+      "sx": 0.75
+     }
+    },
+    "grown-leg-hind-near-hold": {
+     "at": [
+      566,
+      338
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     }
+    },
+    "grown-leg-hind-near": {
+     "what": "The near hind leg, stiff, turns at the hip. deg>0 swings it forward (left), deg<0 back.",
+     "at": [
+      566,
+      338
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ]
+     }
+    },
+    "grown-shin-hind-near": {
+     "at": [
+      566,
+      338
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0093
+      }
+     }
+    },
+    "grown-leg-hind-far-hold": {
+     "at": [
+      524,
+      350
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     }
+    },
+    "grown-leg-hind-far": {
+     "what": "The far hind leg, stiff, turns at the hip. deg>0 swings it forward (left), deg<0 back.",
+     "at": [
+      524,
+      350
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ]
+     }
+    },
+    "grown-shin-hind-far": {
+     "at": [
+      524,
+      350
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0106
+      }
+     }
+    },
+    "grown-leg-front-far-hold": {
+     "at": [
+      440,
+      350
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     }
+    },
+    "grown-leg-front-far": {
+     "what": "The far front leg, stiff, turns at the hip. deg>0 swings it forward (left), deg<0 back.",
+     "at": [
+      440,
+      350
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ]
+     }
+    },
+    "grown-shin-front-far": {
+     "at": [
+      440,
+      350
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0106
+      }
+     }
+    },
+    "grown-leg-front-near-hold": {
+     "at": [
+      407,
+      349
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     }
+    },
+    "grown-leg-front-near": {
+     "what": "The near front leg, stiff, turns at the hip. deg>0 swings it forward (left), deg<0 back.",
+     "at": [
+      407,
+      349
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ]
+     }
+    },
+    "grown-shin-front-near": {
+     "at": [
+      407,
+      349
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0104
+      }
+     }
+    },
+    "grown-foot-front-far": {
+     "what": "The foot of the far front leg.",
+     "at": [
+      454,
+      421
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "grown-foot-front-near": {
+     "what": "The foot of the near front leg.",
+     "at": [
+      371,
+      421
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "grown-paw-up": {
+     "what": "A front leg behind the head, only for holding up. You do not see it otherwise, so leave it alone.",
+     "at": [
+      391,
+      300
+     ],
+     "range": {
+      "deg": [
+       -1,
+       1
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump in celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-paw-up": {
+     "deg": -24,
+     "dx": -124,
+     "dy": -40,
+     "sy": 1.1
+    },
+    "grown-leg-front-far": {
+     "dy": -60,
+     "sy": 0.4,
+     "sx": 0.6
+    },
+    "grown-head": {
+     "deg": 3,
+     "dx": 4
+    },
+    "grown-hip": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It stands at attention, breathes, blinks. Its key turns by a small notch now and then.",
+    "working": "It trots on the spot: diagonal legs swing in turns, stiff and even like clockwork, the body bobs in time, and the key turns slowly and steadily.",
+    "needs-you": "It holds its far front foot up next to its head and waits, wide awake.",
+    "celebrating": "Stiff hops with laughing eyes and an open mouth, while the key whirls.",
+    "sleeping": "It has run down: it lies flat on its belly, the head sunk, the key has tipped over to the floor behind it.",
+    "stuck": "Its eyes stay OPEN and dazed. It fell over like a toy, all four legs stiff in the air.",
+    "talking": "Small stiff nods while the mouth opens and shuts."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-hip": {
+      "deg": -4
+     },
+     "grown-tail": {
+      "deg": 10
+     },
+     "grown-leg-hind-near": {
+      "deg": -12
+     },
+     "grown-leg-hind-far": {
+      "deg": 14
+     },
+     "grown-leg-front-far": {
+      "deg": -14
+     },
+     "grown-leg-front-near": {
+      "deg": 12
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Stands upright and heavy, at attention, arms down, chin up, looks left. Behind its hip on the right sits its tail, a tight spiral of brass.",
+   "box": [
+    590,
+    -100,
+    690,
+    580
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      936,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, head and arms, everything above the legs. dy>0 sinks down. deg<0 leans forward (left).",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold",
+      "last-arm-far-hold",
+      "last-arm-near-hold"
+     ],
+     "at": [
+      936,
+      406
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the barrel chest.",
+     "at": [
+      936,
+      402
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears. It looks left. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      912,
+      213
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 20
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear, a flat disc of tin. deg>0 lays it back.",
+     "at": [
+      934,
+      126
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear. deg<0 lays it to the front, deg>0 back.",
+     "at": [
+      849,
+      113
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. It looks straight ahead to the left.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      844,
+      146
+     ],
+     "range": {
+      "dx": [
+       -2,
+       7
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm, on the left, hangs down. deg>0 swings it out to the left and up.",
+     "at": [
+      776,
+      230
+     ],
+     "range": {
+      "deg": [
+       -6,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-forearm-far": {
+     "what": "The far forearm. deg>0 bends it to the left and up.",
+     "at": [
+      751,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 0,
+      "sy": 0.8
+     }
+    },
+    "last-hand-far": {
+     "what": "The far hand.",
+     "at": [
+      741,
+      346
+     ],
+     "range": {
+      "deg": [
+       -15,
+       15
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near arm in front of the body, hangs down. deg>0 swings it forward (left), deg<0 back.",
+     "at": [
+      1039,
+      247
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-forearm-near": {
+     "what": "The near forearm. deg>0 bends it forward (left), over the chest.",
+     "at": [
+      1052,
+      301
+     ],
+     "range": {
+      "deg": [
+       -10,
+       50
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-hand-near": {
+     "what": "The near hand.",
+     "at": [
+      1033,
+      355
+     ],
+     "range": {
+      "deg": [
+       -15,
+       15
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far foot with its short leg. It hardly moves.",
+     "at": [
+      850,
+      375
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near foot with its short leg. It hardly moves.",
+     "at": [
+      1004,
+      375
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thick brass tail, wound into a tight clock spring behind its hip. It quivers: very small and quick deg, sx and sy. When it lets go, it gets wider: sx and sy 1.05.",
+     "at": [
+      1043,
+      402
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.97
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump in celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 128,
+     "dx": -16,
+     "dy": -6
+    },
+    "last-forearm-far": {
+     "deg": 12
+    },
+    "last-hand-far": {
+     "deg": 0
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 10
+    }
+   },
+   "ideas": {
+    "idle": "It stands at attention and breathes slowly. Its wound-up tail quivers a little now and then, ready to go.",
+    "working": "It marches on the spot from the waist up: the arms swing in turns, stiff and even, the body sways with them, and the spring ticks tighter in small steps.",
+    "needs-you": "It holds its far hand up high next to its head, like somebody who reports for duty.",
+    "celebrating": "A heavy jump with laughing eyes and an open mouth. The spring in its tail bounces.",
+    "sleeping": "It has sat down on its feet, the chin on its chest, one hand on its belly, and the spring is loose.",
+    "stuck": "Its eyes stay OPEN and dazed. It fell over like a toy, arms stiff.",
+    "talking": "Small stiff nods while the mouth opens and shuts."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "last-tail": {
+      "deg": 92,
+      "dx": -26,
+      "dy": 22,
+      "sx": 0.9,
+      "sy": 0.9
+     },
+     "last-head": {
+      "deg": 4
+     },
+     "last-arm-near": {
+      "deg": 24
+     },
+     "last-forearm-near": {
+      "deg": 14
+     },
+     "last-arm-far": {
+      "deg": 12
+     },
+     "last-forearm-far": {
+      "deg": -16
+     },
+     "last-leg-near": {
+      "deg": -14
+     },
+     "last-leg-far": {
+      "deg": 10
+     }
+    }
+   }
+  }
+ }
+}

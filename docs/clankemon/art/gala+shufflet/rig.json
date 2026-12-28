@@ -1,0 +1,882 @@
+{
+ "about": "A barn owl with a heart-shaped face that blushes, and with playing cards for wing feathers. It's smitten, thinks that it's sly, and can't bluff. Soft and light on its feet as a baby and grown up, very heavy in the last form.",
+ "forms": {
+  "baby": {
+   "about": "A round downy chick on two big feet, with a heart-shaped face that's half of it. One single playing card has grown behind its back, and it's very proud and very nervous. It looks at you.",
+   "box": [
+    40,
+    130,
+    300,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg leans.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-wing-left-hold",
+      "baby-wing-right-hold"
+     ],
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "baby-body": {
+     "what": "The downy body, for breathing.",
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg tips it to the side, dy>0 ducks.",
+     "at": [
+      168,
+      384
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4,
+      "dy": 30
+     }
+    },
+    "baby-wing-left": {
+     "what": "The stubby wing on the left. deg>0 lifts it out to the left.",
+     "at": [
+      130,
+      368
+     ],
+     "range": {
+      "deg": [
+       -6,
+       70
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-wing-right": {
+     "what": "The stubby wing on the right. deg<0 lifts it out to the right.",
+     "at": [
+      212,
+      370
+     ],
+     "range": {
+      "deg": [
+       -70,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-card": {
+     "what": "Its only card, a long feather behind its back on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      212,
+      392
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "baby-foot-left": {
+     "what": "The foot on the left. deg taps.",
+     "at": [
+      140,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The foot on the right. deg taps.",
+     "at": [
+      200,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      168,
+      322
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6.4
+      ],
+      "dy": [
+       -2.4,
+       2.4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      168,
+      322
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-card": {
+     "deg": -26,
+     "dx": 14,
+     "dy": -52
+    },
+    "baby-wing-right": {
+     "deg": -125,
+     "dx": 6
+    },
+    "baby-head": {
+     "deg": -6
+    },
+    "baby-brows": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes fast and looks at its card from the corner of its eye, then quickly at you. The card twitches. Did anybody see it?",
+    "needs-you": "It holds up its only card high beside its head and keeps it there. Eyes OPEN, calm mouth. The card waves a little.",
+    "celebrating": "It jumps, both wings and the card up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.5 s.",
+    "sleeping": "Its head is too heavy and has sunk onto its own feet. Slow, deep breath, eyes closed.",
+    "stuck": "It has tipped over. Its eyes stay OPEN and dazed, the pupils wander, the feet twitch a little. No keys for the card.",
+    "talking": "The mouth opens and shuts a few times, the head tips from side to side."
+   }
+  },
+  "grown": {
+   "about": "A slim barn owl on long, knock-kneed, downy legs, with a heart-shaped face that blushes. Its long wing feathers are playing cards. It hides an open fan of them behind its back on the right, and is sure that its face shows nothing.",
+   "box": [
+    290,
+    -100,
+    470,
+    580
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      505,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg leans.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-hold",
+      "grown-body-hold",
+      "grown-far-wing-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      505,
+      340
+     ],
+     "range": {
+      "dy": [
+       -4,
+       24
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 62
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      504,
+      345
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg<0 tips it to the left, deg>0 sets it straight and further. dy>0 ducks.",
+     "at": [
+      500,
+      235
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "dy": 24
+     }
+    },
+    "grown-turn": {
+     "what": "The same head, turned around its own middle, as owls can: 0 is normal, 165 is upside down, and then its heart-shaped face is a spade. Only while working. It takes 0.4 s to turn, stays there a moment, and turns back the same way. 0 in everything else.",
+     "at": [
+      494,
+      168
+     ],
+     "range": {
+      "deg": [
+       0,
+       165
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The wing on the right with the fan of cards, hidden behind its back. deg<0 lifts the fan, deg>0 hides it better.",
+     "at": [
+      562,
+      236
+     ],
+     "range": {
+      "deg": [
+       -24,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-far-wing": {
+     "what": "The folded wing on the left with three cards. deg>0 lifts it out to the left.",
+     "at": [
+      450,
+      232
+     ],
+     "range": {
+      "deg": [
+       -6,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "dy": -10
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail behind the legs. deg wags.",
+     "at": [
+      540,
+      318
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -50
+     }
+    },
+    "grown-leg-left": {
+     "what": "The leg on the left with its foot. deg taps a little.",
+     "at": [
+      476,
+      335
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-right": {
+     "what": "The leg on the right with its foot. deg taps a little.",
+     "at": [
+      530,
+      335
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The half-closed upper lids of its poker face. dy<0 opens the eyes wide, dy>0 shuts them further.",
+     "at": [
+      494,
+      168
+     ],
+     "range": {
+      "dy": [
+       -18,
+       5
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      494,
+      168
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6.4
+      ],
+      "dy": [
+       -2.4,
+       2.4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      494,
+      168
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -74,
+     "dx": 20,
+     "dy": -14
+    },
+    "grown-lids": {
+     "dy": -14
+    },
+    "grown-pupils": {
+     "dx": 6
+    },
+    "grown-brows": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It keeps a straight face. Only the pupils give it away: they go to the cards behind its back and quickly away again. The fan twitches.",
+    "working": "It plays: the fan moves in an even beat, the head nods along. Once in the loop the head turns upside down (turn 165), stays for a second, and turns back.",
+    "needs-you": "The whole fan of cards goes up high beside its head and stays there. Its eyes are wide OPEN (lids dy -14) and look straight at you. eyes-glad and mouth-open stay off.",
+    "celebrating": "The poker face is over: the fan flies up, it jumps and laughs. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.5 s.",
+    "sleeping": "It has sat down over its feet, the head has sunk between its shoulders, and the fan hangs open. Eyes closed, slow breath.",
+    "stuck": "It lies there with its cards flung out. Its eyes stay OPEN and dazed (lids dy -18), the pupils wander, the feet twitch. No keys for the head's turn.",
+    "talking": "The mouth opens and shuts, one brow goes up, and it looks away once."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "grown-wing": {
+      "deg": 75
+     },
+     "grown-far-wing": {
+      "deg": -6
+     },
+     "grown-lids": {
+      "dy": -18
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy barn owl that sits deep on two thick legs. It has laid all its cards on the table: the open wing on the left shows a royal flush of hearts, the one on the right the red backs. Its face is as red as can be, and it's happy.",
+   "box": [
+    570,
+    -130,
+    700,
+    610
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      942,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body and head. dy>0 sinks down, deg leans.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      942,
+      370
+     ],
+     "range": {
+      "dy": [
+       -4,
+       18
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "last-wing-left-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.004
+      },
+      "dx": {
+       "deg": -2
+      }
+     },
+     "at": [
+      848,
+      445
+     ]
+    },
+    "last-wing-right-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.004
+      },
+      "dx": {
+       "deg": -2
+      }
+     },
+     "at": [
+      1036,
+      445
+     ]
+    },
+    "last-body": {
+     "what": "The heavy body, for breathing.",
+     "at": [
+      942,
+      372
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big head, low between the shoulders. deg tips it, dy>0 ducks.",
+     "at": [
+      940,
+      250
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 26
+     }
+    },
+    "last-turn": {
+     "what": "The same head, turned around its own middle, as owls can: 0 is normal, 165 is upside down, and then its heart-shaped face is a spade. Only while working. It takes 0.4 s to turn, stays there a moment, and turns back the same way. 0 in everything else.",
+     "at": [
+      938,
+      166
+     ],
+     "range": {
+      "deg": [
+       0,
+       165
+      ]
+     }
+    },
+    "last-wing-left": {
+     "what": "The wing on the left with the royal flush, spread on the floor. deg>0 lifts it out to the left.",
+     "at": [
+      856,
+      206
+     ],
+     "range": {
+      "deg": [
+       -2,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "last-wing-right": {
+     "what": "The wing on the right with the card backs, spread on the floor. deg<0 lifts it out to the right.",
+     "at": [
+      1028,
+      206
+     ],
+     "range": {
+      "deg": [
+       -20,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-tail": {
+     "what": "The tail between the legs, hardly seen. deg wags.",
+     "at": [
+      950,
+      362
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sy": 0.55
+     }
+    },
+    "last-leg-left": {
+     "what": "The thick leg on the left with its foot. deg shifts the weight.",
+     "at": [
+      888,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-right": {
+     "what": "The thick leg on the right with its foot. deg shifts the weight.",
+     "at": [
+      1000,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The upper lids, out of sight. dy>0 lowers them for a content look.",
+     "at": [
+      938,
+      166
+     ],
+     "range": {
+      "dy": [
+       0,
+       14
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      938,
+      166
+     ],
+     "range": {
+      "dx": [
+       -5,
+       8.0
+      ],
+      "dy": [
+       -3.0,
+       3.0
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      938,
+      166
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-left": {
+     "deg": 86,
+     "dx": 14,
+     "dy": 14
+    },
+    "last-pupils": {
+     "dx": 3
+    },
+    "last-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deep and slow, beams at you, and strokes the floor with its cards: one wing lifts a little, then the other. The lids sink and open again.",
+    "working": "It deals: the two wings lift and drop in turn, in an even beat. Once in the loop the head turns upside down (turn 165), stays for a second, and turns back.",
+    "needs-you": "The wing with the royal flush goes up high beside its head and stays there. Eyes OPEN, straight at you, calm mouth.",
+    "celebrating": "All in: both wings fly up, it jumps heavily and laughs. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.6 s.",
+    "sleeping": "It has sunk down over its feet between its open cards, the head on its chest. Eyes closed, very slow breath.",
+    "stuck": "It lies there like after a lost game, cards flung out. Its eyes stay OPEN and dazed, the pupils wander, the feet twitch. No keys for the head's turn.",
+    "talking": "The mouth opens and shuts, the head tips a little, the left wing shows its cards."
+   }
+  }
+ }
+}

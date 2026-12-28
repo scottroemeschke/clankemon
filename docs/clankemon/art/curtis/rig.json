@@ -1,0 +1,1152 @@
+{
+ "about": "A frilled lizard whose frill is a red velvet stage curtain with a gold edge. It has stage fright: a big entrance in a flash, and then it wants to be somewhere else. It stands on its hind legs. The baby is quick and shy, the last form is huge and moves slowly.",
+ "forms": {
+  "baby": {
+   "about": "A small sand-colored lizard that crouches behind two closed red curtains, which hang from two bones at its head like in a puppet theater. Only its nose, one eye and the fingers that hold the curtains show. It looks left, and it is shy. Two feet and a tail on the ground stick out.",
+   "box": [
+    20,
+    120,
+    330,
+    355
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: body, head, curtains. dy>0 crouches lower, deg leans left (<0) or right (>0).",
+     "at": [
+      170,
+      436
+     ],
+     "range": {
+      "dy": [
+       -4,
+       7
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-arm-hold",
+      "baby-curtain-left-hold",
+      "baby-snout-hold",
+      "baby-curtain-right-hold",
+      "baby-rods-hold",
+      "baby-hands-hold"
+     ],
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the little body behind the curtains.",
+     "at": [
+      172,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The face behind the curtains, with the nose that pokes out. dx<0 peeks out further, dx>0 pulls the nose back in. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      180,
+      350
+     ],
+     "range": {
+      "dx": [
+       -8,
+       10
+      ],
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "baby-head",
+      "baby-snout"
+     ],
+     "sleep": {
+      "deg": -7,
+      "dy": 5
+     }
+    },
+    "baby-curtain-left": {
+     "what": "The left curtain, with the fingers that hold it. sx below 1 opens it to the left and shows the whole face, sx above 1 closes it. deg swings it a little.",
+     "at": [
+      76,
+      276
+     ],
+     "range": {
+      "sx": [
+       0.45,
+       1.12
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "sx": 1.3
+     }
+    },
+    "baby-curtain-right": {
+     "what": "The right curtain, with the fingers that hold it. sx below 1 opens it to the right and shows the whole face, sx above 1 closes it. deg swings it a little.",
+     "at": [
+      262,
+      276
+     ],
+     "range": {
+      "sx": [
+       0.45,
+       1.12
+      ],
+      "deg": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "sx": 1.32
+     }
+    },
+    "baby-hand-left": {
+     "follows": {
+      "joint": "baby-curtain-left",
+      "dx": {
+       "sx": 76,
+       "deg": -1.8
+      }
+     },
+     "at": [
+      155,
+      384
+     ]
+    },
+    "baby-hand-right": {
+     "follows": {
+      "joint": "baby-curtain-right",
+      "dx": {
+       "sx": -64,
+       "deg": -1.9
+      }
+     },
+     "at": [
+      196,
+      392
+     ]
+    },
+    "baby-fingers-right": {
+     "what": "The fingers on the right curtain. sy presses them together a bit.",
+     "at": [
+      204,
+      396
+     ],
+     "range": {
+      "sy": [
+       0.92,
+       1
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "One small arm that is hidden behind the right curtain. Leave it at rest, except when it needs you: then it is up above the curtain, and deg waves it.",
+     "at": [
+      228,
+      352
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail on the ground, on the right. deg<0 lifts it a bit.",
+     "at": [
+      204,
+      410
+     ],
+     "range": {
+      "deg": [
+       -9,
+       2
+      ]
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The thin end of the tail, which points up. deg<0 curls it in to the left, deg>0 lets it fall to the right.",
+     "at": [
+      266,
+      426
+     ],
+     "range": {
+      "deg": [
+       -22,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "at": [
+      150,
+      322
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      150,
+      290
+     ],
+     "range": {
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot. deg>0 taps the toes up.",
+     "at": [
+      160,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot. deg>0 taps the toes up.",
+     "at": [
+      220,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating, or a short moment while it talks. Off when it works, waits or is startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": -168,
+     "dy": -62,
+     "dx": 18,
+     "sx": 1.15,
+     "sy": 1.35
+    },
+    "baby-fingers-right": {
+     "sx": 0,
+     "sy": 0
+    },
+    "baby-head": {
+     "dx": -5,
+     "deg": 4
+    },
+    "baby-curtain-left": {
+     "sx": 0.72
+    }
+   },
+   "ideas": {
+    "idle": "It hides and peeks. Its eye looks to the left and to the right, once it closes both curtains for a second and opens them a gap again, and the tip of the tail twitches.",
+    "needs-you": "It holds its small hand up high above the curtain, and opens the left curtain a bit to look at you. Only the hand waves.",
+    "celebrating": "It crouches behind closed curtains until 0.35 seconds, then it throws both curtains open in a flash (sx 0.45 on both) and hops: top at 0.65, on the ground at 0.95, squash. The whole laughing face shows, with mouth-open and eyes-glad from 0.45 to 1.8. Then it gets shy again and closes the curtains at 2.2.",
+    "sleeping": "The curtains are shut, only the nose sticks out. The curtains swell and sink with each breath, the nose goes up and down, the tail tip curls."
+   }
+  },
+  "grown": {
+   "about": "A nervous sand-colored frilled lizard that stands upright on two thick hind legs. Its frill is a red velvet stage curtain that hangs half open from two bones on both sides of its head. It wrings its small hands in front of its chest, looks to the left with worried brows, and its mouth is a bit open, because it forgot its line. A long tail lies on the ground on the right.",
+   "box": [
+    312,
+    40,
+    482,
+    436
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left, deg>0 to the right.",
+     "at": [
+      540,
+      380
+     ],
+     "range": {
+      "dy": [
+       -4,
+       22
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-frill-hold",
+      "grown-head-hold",
+      "grown-arms-hold"
+     ],
+     "sleep": {
+      "dy": 51
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      540,
+      384
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.05
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head, with the bones of the frill. deg>0 lifts the nose, deg<0 lowers it. dy>0 pulls the head in between the shoulders.",
+     "at": [
+      535,
+      225
+     ],
+     "range": {
+      "deg": [
+       -13,
+       11
+      ],
+      "dx": [
+       -6,
+       8
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 35
+     }
+    },
+    "grown-frill": {
+     "follows": {
+      "joint": "grown-head",
+      "deg": 1,
+      "dx": 1,
+      "dy": 1
+     },
+     "at": [
+      535,
+      225
+     ]
+    },
+    "grown-curtain-far": {
+     "what": "The left half of the curtain with its bone. deg>0 lifts it up and out in a flash, deg<0 lets it hang closer. sx above 1 opens it wider, sx below 1 closes it.",
+     "at": [
+      512,
+      200
+     ],
+     "range": {
+      "deg": [
+       -5,
+       24
+      ],
+      "sx": [
+       0.72,
+       1.18
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "sx": 0.92
+     }
+    },
+    "grown-curtain-near": {
+     "what": "The right half of the curtain with its bone. deg<0 lifts it up and out in a flash, deg>0 lets it hang closer. sx above 1 opens it wider, sx below 1 closes it.",
+     "at": [
+      542,
+      200
+     ],
+     "range": {
+      "deg": [
+       -24,
+       5
+      ],
+      "sx": [
+       0.72,
+       1.18
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 5,
+      "sx": 0.92
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left upper arm. deg>0 lifts the elbow out to the left.",
+     "at": [
+      484,
+      290
+     ],
+     "range": {
+      "deg": [
+       -8,
+       60
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The left forearm with the hand in front of the chest. Small turns wring the hands. deg<0 lifts the hand to the chin, deg>0 lowers it.",
+     "at": [
+      468,
+      334
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right upper arm. deg<0 lifts the elbow out to the right.",
+     "at": [
+      582,
+      290
+     ],
+     "range": {
+      "deg": [
+       -60,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The right forearm with the hand in front of the chest. Small turns wring the hands. deg>0 lifts the hand to the chin, deg<0 lowers it.",
+     "at": [
+      600,
+      334
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-thigh-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.66,
+      "deg": {
+       "dy": 0.6
+      }
+     },
+     "at": [
+      508,
+      335
+     ]
+    },
+    "grown-thigh-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.66,
+      "deg": {
+       "dy": -0.6
+      }
+     },
+     "at": [
+      568,
+      335
+     ]
+    },
+    "grown-foot-far": {
+     "what": "The left foot. deg>0 taps the toes up.",
+     "at": [
+      505,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot, which points to the exit. deg<0 taps the toes up.",
+     "at": [
+      571,
+      443
+     ],
+     "range": {
+      "deg": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail on the ground on the right. deg<0 lifts it.",
+     "at": [
+      585,
+      380
+     ],
+     "range": {
+      "deg": [
+       -10,
+       1
+      ]
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The thin end of the tail, which points up. deg<0 curls it to the left, deg>0 lets it fall to the right.",
+     "at": [
+      694,
+      427
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right. It often looks to the exit on the right.",
+     "at": [
+      505,
+      170
+     ],
+     "range": {
+      "dx": [
+       -8,
+       2
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both worried brows. dy<0 raises them.",
+     "at": [
+      505,
+      145
+     ],
+     "range": {
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating, or a short moment while it talks. Off when it works, waits or is startled",
+     "show": [
+      "grown-mouth-open",
+      "grown-jaw-open"
+     ],
+     "hide": [
+      "grown-mouth-smile",
+      "grown-jaw-still"
+     ]
+    },
+    "mouth-shut": {
+     "what": "the mouth closed. On the whole time while it waits with its hand up. Never together with mouth-open",
+     "show": [
+      "grown-mouth-shut"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "raise": {
+    "grown-arm-near": {
+     "deg": -118,
+     "dx": 30,
+     "dy": -30,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "grown-forearm-near": {
+     "deg": -150
+    },
+    "grown-curtain-near": {
+     "sx": 0.76,
+     "deg": 4
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "Stage fright. It wrings its hands, looks at the exit on the right and back, swallows with a small nod, and one foot taps.",
+    "working": "It practices its line: the head nods from side to side as if it counts words, one hand and then the other makes small gestures, and the curtain swings a little with it.",
+    "needs-you": "It holds one arm up high, with the mouth closed (mouth-shut), like somebody who wants to be called on but is afraid of it.",
+    "celebrating": "It crouches with the curtain nearly closed (sx 0.72) until 0.35, then the curtain flies wide open in a flash (deg 24 and -24, sx 1.18) with a jump: top at 0.65, landing at 0.95 with a squash. Big laugh with mouth-open and eyes-glad from 0.45 to 1.8, arms flung out.",
+    "sleeping": "It sits low over its bent legs, the head has sunk to the chest, the mouth is closed. The curtain swells with each breath."
+   }
+  },
+  "last": {
+   "about": "A huge, heavy frilled lizard that stands wide on two pillar legs and takes its bow. One hand lies on its chest, the other arm is stretched out to the left and down. Its curtain frill is wide open, in deep heavy velvet folds that lie on its shoulders, with a gold fringe. It looks left, moved and a bit shy. A thick tail lies on the right.",
+   "box": [
+    566,
+    -24,
+    704,
+    502
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      942,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans to the left into a bow, deg>0 to the right.",
+     "at": [
+      942,
+      380
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -7,
+       5
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-arms-hold",
+      "last-frill-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the big body.",
+     "at": [
+      942,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head, with the bones of the frill. deg<0 bows, deg>0 lifts the nose. dy>0 sinks between the shoulders.",
+     "at": [
+      930,
+      180
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -6,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 32
+     }
+    },
+    "last-frill": {
+     "follows": {
+      "joint": "last-head",
+      "deg": 0.6,
+      "dx": 1,
+      "dy": 0.8
+     },
+     "at": [
+      930,
+      180
+     ]
+    },
+    "last-curtain-far": {
+     "what": "The left half of the heavy curtain with its bone. deg>0 lifts it up and out, sx above 1 opens it wider, sx below 1 closes it. It swings slowly.",
+     "at": [
+      900,
+      185
+     ],
+     "range": {
+      "deg": [
+       -4,
+       15
+      ],
+      "sx": [
+       0.8,
+       1.08
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-curtain-near": {
+     "what": "The right half of the heavy curtain with its bone. deg<0 lifts it up and out, sx above 1 opens it wider, sx below 1 closes it. It swings slowly.",
+     "at": [
+      950,
+      185
+     ],
+     "range": {
+      "deg": [
+       -15,
+       4
+      ],
+      "sx": [
+       0.8,
+       1.08
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm, stretched out for the bow. deg>0 lifts it up at the side, deg<0 lowers it.",
+     "at": [
+      782,
+      286
+     ],
+     "range": {
+      "deg": [
+       -22,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-forearm-far": {
+     "what": "The left forearm with the open hand. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      730,
+      338
+     ],
+     "range": {
+      "deg": [
+       -24,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-arm-near": {
+     "what": "The right upper arm. deg<0 moves the elbow out to the right.",
+     "at": [
+      1098,
+      286
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The right forearm, with the hand on the chest. deg>0 lifts the hand to the throat, deg<0 lowers it to the belly.",
+     "at": [
+      1092,
+      350
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-thigh-far": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.85,
+      "deg": {
+       "dy": 0.3
+      }
+     },
+     "at": [
+      858,
+      300
+     ]
+    },
+    "last-thigh-near": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.85,
+      "deg": {
+       "dy": -0.3
+      }
+     },
+     "at": [
+      1026,
+      300
+     ]
+    },
+    "last-foot-far": {
+     "what": "The left foot. deg>0 taps the toes up.",
+     "at": [
+      868,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       6
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The right foot. deg<0 taps the toes up.",
+     "at": [
+      1018,
+      443
+     ],
+     "range": {
+      "deg": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail on the ground on the right. deg<0 lifts it.",
+     "at": [
+      1085,
+      375
+     ],
+     "range": {
+      "deg": [
+       -8,
+       1
+      ]
+     }
+    },
+    "last-tail-tip": {
+     "what": "The end of the tail, which points up. deg<0 curls it to the left, deg>0 lets it fall to the right.",
+     "at": [
+      1152,
+      410
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right.",
+     "at": [
+      898,
+      110
+     ],
+     "range": {
+      "dx": [
+       -3,
+       6
+      ],
+      "dy": [
+       -4,
+       2
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      898,
+      85
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating, or a short moment while it talks. Off when it works, waits or is startled",
+     "show": [
+      "last-mouth-open",
+      "last-jaw-open"
+     ],
+     "hide": [
+      "last-mouth-smile",
+      "last-jaw-still"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 92,
+     "dx": -58,
+     "dy": -22,
+     "sx": 1.12,
+     "sy": 1.12
+    },
+    "last-forearm-far": {
+     "deg": 22
+    },
+    "last-curtain-far": {
+     "sx": 0.8,
+     "deg": -3
+    },
+    "last-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deeply, pats its chest once, bows its head a little and comes back, and the heavy curtain follows late.",
+    "working": "It recites with big, slow gestures: the left arm sweeps up and down, the head goes along, the body leans from side to side, and the curtain swings behind.",
+    "needs-you": "It holds its left arm up high next to the curtain, the other hand stays on its chest.",
+    "celebrating": "It draws the curtain in and crouches until 0.4, then the curtain flies open and it jumps heavily: top at 0.7, landing at 1.0 with a big squash. Laugh with mouth-open and eyes-glad from 0.5 to 1.8. At the end it takes a small bow.",
+    "sleeping": "It has sat down over its feet, the head has sunk low between the curtains. Belly and curtain swell with each breath."
+   }
+  }
+ }
+}

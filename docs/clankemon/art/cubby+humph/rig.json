@@ -1,0 +1,1084 @@
+{
+ "about": "A stork with one single leg, which is a brick chimney with a fire in it. The leg is rigid and as heavy as a house, and never bends. Everything above it is feathers: the long neck, the wings and the bill move calmly and with great certainty. It has put its foot down.",
+ "forms": {
+  "baby": {
+   "about": "A ball of down on one single brick with three toes, facing left and a bit to the viewer. Its two small wings stick out for balance.",
+   "box": [
+    10,
+    90,
+    330,
+    380
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      174,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the leg. deg wobbles for balance, dy>0 sinks down over the brick.",
+     "at": [
+      174,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     },
+     "ids": [
+      "baby-top-back",
+      "baby-top"
+     ]
+    },
+    "baby-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      174,
+      388
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      172,
+      336
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 12
+     }
+    },
+    "baby-crest": {
+     "what": "The tuft on the head.",
+     "at": [
+      180,
+      240
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.8,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "sy": 0.75
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      152,
+      262
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dx>0 to the human.",
+     "at": [
+      160,
+      286
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ]
+    },
+    "baby-wing-near": {
+     "what": "The small wing on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      208,
+      354
+     ],
+     "range": {
+      "deg": [
+       -35,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": 28,
+      "dx": -10
+     }
+    },
+    "baby-wing-far": {
+     "what": "The small wing on the left. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      140,
+      354
+     ],
+     "range": {
+      "deg": [
+       -25,
+       35
+      ]
+     },
+     "sleep": {
+      "deg": -28,
+      "dx": 10
+     }
+    },
+    "baby-gills": {
+     "what": "The glow under its down. sx, sy: it gets wider and narrower.",
+     "at": [
+      174,
+      384
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.85,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sx": 0.9,
+      "sy": 0.8
+     }
+    },
+    "baby-leg": {
+     "what": "Its only leg, one brick high, with the foot. It practically never moves.",
+     "at": [
+      174,
+      385
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-toe-mid": {
+     "what": "The middle toe. sy>1 lifts its top: it taps.",
+     "at": [
+      174,
+      447
+     ],
+     "range": {
+      "sy": [
+       0.9,
+       1.3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "The bill wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times, like a stork that claps its bill. Never when something fails.",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -62,
+     "dx": 30,
+     "dy": -22,
+     "sx": 1.35,
+     "sy": 1.35
+    },
+    "baby-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes and blinks. The brows stay level. Now and then one toe taps on the ground, once, and the glow under its feathers gets a bit wider and narrower, like embers.",
+    "working": "It taps with the middle toe, again and again, like somebody who's waiting, while the bill looks down at the work and then up to the human. The leg never moves.",
+    "needs-you": "One wing goes straight up next to the head and waves a little at its tip. The face stays calm, the brows go up a bit, and both pupils look to the human. The foot stays flat.",
+    "celebrating": "Like a real stork that claps its bill: it squashes, jumps with its one foot, throws its head far back (head deg up) and claps the bill with mouth-open on and off quickly at the end. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s. The wings open, the glow gets wide, and it lands flat on its foot.",
+    "sleeping": "It sleeps like a real stork, standing on its one leg: the body has sunk down over the leg, the bill lies on its breast, the glow is small, and it breathes slowly.",
+    "stuck": "It has tipped over like a chimney and lies there with its foot in the air. Its eyes stay OPEN and dazed. One toe twitches.",
+    "talking": "The bill opens and shuts with mouth-open, and the head nods with each word, very sure of itself."
+   }
+  },
+  "grown": {
+   "about": "Stands on its one leg, facing left, with the long bill pointing down at you. Under its body a ring of feathers glows like the gills of a mushroom.",
+   "box": [
+    230,
+    -90,
+    590,
+    570
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole stork, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      546,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the leg. dy>0 sinks down over the leg, deg<0 leans forward (left).",
+     "at": [
+      546,
+      285
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 26
+     },
+     "ids": [
+      "grown-top-back",
+      "grown-top"
+     ]
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      546,
+      280
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The folded wing on its side. deg<0 lifts it a bit.",
+     "at": [
+      530,
+      215
+     ],
+     "range": {
+      "deg": [
+       -12,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-wing-far": {
+     "what": "Hidden behind the body. It only comes out when it is raised.",
+     "at": [
+      516,
+      232
+     ],
+     "range": {
+      "deg": [
+       -6,
+       4
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail feathers.",
+     "at": [
+      640,
+      256
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-neck": {
+     "what": "The neck with the head. deg>0 leans back (right), deg<0 stretches forward.",
+     "at": [
+      474,
+      250
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5,
+      "dy": 8
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the bill, up to thrown back. deg<0 lowers it.",
+     "at": [
+      436,
+      138
+     ],
+     "range": {
+      "deg": [
+       -22,
+       38
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -34,
+      "dy": 14,
+      "dx": 6
+     }
+    },
+    "grown-crest": {
+     "what": "The tuft on its head.",
+     "at": [
+      438,
+      80
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "sy": [
+       0.8,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sy": 0.75
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      410,
+      86
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dx>0 to the human.",
+     "at": [
+      412,
+      104
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ]
+    },
+    "grown-gills": {
+     "what": "The feathers under its body, lit by the fire. sx, sy: they open and close.",
+     "at": [
+      546,
+      296
+     ],
+     "range": {
+      "sx": [
+       0.93,
+       1.08
+      ],
+      "sy": [
+       0.8,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sx": 0.93,
+      "sy": 0.75
+     }
+    },
+    "grown-leg": {
+     "what": "Its only leg, a brick chimney, with the foot. It practically never moves.",
+     "at": [
+      546,
+      300
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-toe-mid": {
+     "what": "The middle toe. sy>1 lifts its top: it taps.",
+     "at": [
+      546,
+      447
+     ],
+     "range": {
+      "sy": [
+       0.9,
+       1.35
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-toe-front": {
+     "what": "The toe on the left. deg>0 lifts its tip.",
+     "at": [
+      520,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "grown-toe-back": {
+     "what": "The toe on the right. deg<0 lifts its tip.",
+     "at": [
+      574,
+      443
+     ],
+     "range": {
+      "deg": [
+       -14,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "The bill wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times, like a stork that claps its bill. Never when something fails.",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-far": {
+     "deg": -72,
+     "dx": 30,
+     "dy": -22,
+     "sx": 1.6,
+     "sy": 1.35
+    },
+    "grown-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes and blinks. The brows stay level. Now and then one toe taps on the ground, once, and the glow under its feathers gets a bit wider and narrower, like embers.",
+    "working": "It taps with the middle toe, again and again, like somebody who's waiting, while the bill looks down at the work and then up to the human. The leg never moves.",
+    "needs-you": "One wing goes straight up next to the head and waves a little at its tip. The face stays calm, the brows go up a bit, and both pupils look to the human. The foot stays flat.",
+    "celebrating": "Like a real stork that claps its bill: it squashes, jumps with its one foot, throws its head far back (head deg up) and claps the bill with mouth-open on and off quickly at the end. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s. The wings open, the glow gets wide, and it lands flat on its foot.",
+    "sleeping": "It sleeps like a real stork, standing on its one leg: the body has sunk down over the leg, the bill lies on its breast, the glow is small, and it breathes slowly.",
+    "stuck": "It has tipped over like a chimney and lies there with its foot in the air. Its eyes stay OPEN and dazed. One toe twitches.",
+    "talking": "The bill opens and shuts with mouth-open, and the head nods with each word, very sure of itself."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-hip": {
+      "dy": 22
+     },
+     "grown-neck": {
+      "deg": -78,
+      "dy": -20
+     },
+     "grown-head": {
+      "deg": 62
+     },
+     "grown-crest": {
+      "deg": 40
+     },
+     "grown-tail": {
+      "deg": -20
+     },
+     "grown-wing": {
+      "deg": -10
+     },
+     "grown-toe-front": {
+      "deg": 10
+     },
+     "grown-brows": {
+      "dy": -4
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant, hunched stork on a chimney as wide as a house. Two storeys of feathers hang over it, with fire between them. The heavy bill rests on its beard.",
+   "box": [
+    660,
+    -130,
+    580,
+    610
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the leg. dy>0 sinks down over the chimney, deg<0 leans forward (left).",
+     "at": [
+      950,
+      285
+     ],
+     "range": {
+      "dy": [
+       -4,
+       18
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     },
+     "ids": [
+      "last-top-back",
+      "last-top"
+     ]
+    },
+    "last-body": {
+     "what": "The upper storey: shoulders and back, for breathing.",
+     "at": [
+      950,
+      180
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The upper feathers on its shoulder. deg<0 ruffles them.",
+     "at": [
+      940,
+      90
+     ],
+     "range": {
+      "deg": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-wing-far": {
+     "what": "Hidden behind the back. It only comes out when it is raised.",
+     "at": [
+      900,
+      116
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-skirt": {
+     "what": "The lower storey: the long black feathers. sy>1 lets them hang lower, sx>1 opens them.",
+     "at": [
+      950,
+      190
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 1.04
+     }
+    },
+    "last-tail": {
+     "what": "The tail feathers.",
+     "at": [
+      1096,
+      220
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-head-hold": {
+     "what": "Beard and head together. deg>0 leans back, dy>0 sinks.",
+     "at": [
+      880,
+      170
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "last-head": {
+     "what": "The head. deg>0 lifts the heavy bill, up to thrown back. deg<0 lowers it.",
+     "at": [
+      858,
+      150
+     ],
+     "range": {
+      "deg": [
+       -10,
+       30
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 8
+     }
+    },
+    "last-crest": {
+     "what": "The tuft on its head.",
+     "at": [
+      866,
+      92
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "sy": [
+       0.8,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.75
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      832,
+      104
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dx>0 to the human.",
+     "at": [
+      832,
+      126
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ]
+    },
+    "last-glow": {
+     "what": "The fire between the two storeys. sx, sy: it gets brighter and wider.",
+     "at": [
+      952,
+      182
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.75,
+       1.25
+      ]
+     },
+     "sleep": {
+      "sy": 0.7
+     }
+    },
+    "last-gills": {
+     "what": "The feathers under its body, lit by the fire. sx, sy: they open and close.",
+     "at": [
+      952,
+      270
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.04
+      ],
+      "sy": [
+       0.82,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sx": 0.95,
+      "sy": 0.8
+     }
+    },
+    "last-leg": {
+     "what": "Its only leg, a whole smokestack, with the foot. It practically never moves.",
+     "at": [
+      950,
+      300
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-toe-mid": {
+     "what": "The middle toe. sy>1 lifts its top: it taps, and the desk shakes.",
+     "at": [
+      950,
+      447
+     ],
+     "range": {
+      "sy": [
+       0.92,
+       1.25
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-toe-front": {
+     "what": "The toe on the left. deg>0 lifts its tip.",
+     "at": [
+      880,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    },
+    "last-toe-back": {
+     "what": "The toe on the right. deg<0 lifts its tip.",
+     "at": [
+      1020,
+      443
+     ],
+     "range": {
+      "deg": [
+       -10,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "The bill wide open: a big laugh, for celebrating. While talking, it opens and shuts a few times, like a stork that claps its bill. Never when something fails.",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-far": {
+     "deg": -78,
+     "dx": 40,
+     "dy": -22,
+     "sx": 1.15,
+     "sy": 1.15
+    },
+    "last-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes and blinks. The brows stay level. Now and then one toe taps on the ground, once, and the glow under its feathers gets a bit wider and narrower, like embers.",
+    "working": "It taps with the middle toe, again and again, like somebody who's waiting, while the bill looks down at the work and then up to the human. The leg never moves.",
+    "needs-you": "One wing goes straight up next to the head and waves a little at its tip. The face stays calm, the brows go up a bit, and both pupils look to the human. The foot stays flat.",
+    "celebrating": "Like a real stork that claps its bill: it squashes, jumps with its one foot, throws its head far back (head deg up) and claps the bill with mouth-open on and off quickly at the end. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s. The wings open, the glow gets wide, and it lands flat on its foot.",
+    "sleeping": "It sleeps like a real stork, standing on its one leg: the body has sunk down over the leg, the bill lies on its breast, the glow is small, and it breathes slowly.",
+    "stuck": "It has tipped over like a chimney and lies there with its foot in the air. Its eyes stay OPEN and dazed. One toe twitches.",
+    "talking": "The bill opens and shuts with mouth-open, and the head nods with each word, very sure of itself."
+   },
+   "fallen": {
+    "turn": 174,
+    "pose": {
+     "last-hip": {
+      "dy": 44
+     },
+     "last-tail": {
+      "deg": 20
+     },
+     "last-head-hold": {
+      "deg": -24
+     },
+     "last-head": {
+      "deg": 6
+     },
+     "last-crest": {
+      "deg": 30
+     },
+     "last-brows": {
+      "dy": -5
+     },
+     "last-toe-front": {
+      "deg": 8
+     }
+    }
+   }
+  }
+ }
+}

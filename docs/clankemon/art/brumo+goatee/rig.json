@@ -1,0 +1,1243 @@
+{
+ "about": "A gelada, a shaggy highland monkey, with violet face and hands, short blue fur, a gum-pink chest, and a giant mane of blue and pink bubble gum gelato: heavy, cold, creamy folds that swing slowly and a bit late. It is too cool for everything: it moves little, slowly, and never in a hurry.",
+ "forms": {
+  "baby": {
+   "about": "Lies on its belly with the big head toward you, both fists on the ground in front. One scoop of gelato, far too big, sits crooked on its head and slides. The rump and tail are behind it, on the right.",
+   "box": [
+    -10,
+    125,
+    380,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body behind the head, with the chest. It breathes.",
+     "at": [
+      215,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "baby-head-hold": {
+     "what": "The big head with the scoop on it. deg tilts it, dy>0 lets it sink to the ground.",
+     "at": [
+      155,
+      392
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": -7
+     }
+    },
+    "baby-scoop": {
+     "what": "The scoop of gelato on its head. deg<0 slides it down to the left, deg>0 to the right, dy<0 makes it hop. sx and sy wobble like cream.",
+     "at": [
+      150,
+      318
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dy": [
+       -14,
+       3
+      ],
+      "dx": [
+       -4,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 4,
+      "sy": 0.94
+     }
+    },
+    "baby-ears": {
+     "what": "Both ears. dy wiggles them a little.",
+     "at": [
+      155,
+      340
+     ],
+     "range": {
+      "dy": [
+       -2,
+       2
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ],
+     "at": [
+      150,
+      342
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "Both upper lids. dy<0 opens its eyes wide, dy>0 makes it look cooler.",
+     "ids": [
+      "baby-lid-l",
+      "baby-lid-r"
+     ],
+     "at": [
+      150,
+      342
+     ],
+     "range": {
+      "dy": [
+       -9,
+       10
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The arm on the left, with its fist on the ground. deg>0 swings it out to the left, dy<0 taps the fist.",
+     "at": [
+      116,
+      390
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "dx": -8
+     }
+    },
+    "baby-arm-near": {
+     "what": "The arm on the right, with its fist. deg<0 swings it out to the right, dy<0 taps the fist.",
+     "at": [
+      192,
+      390
+     ],
+     "range": {
+      "deg": [
+       -12,
+       4
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dx": 8
+     }
+    },
+    "baby-foot": {
+     "what": "The hind leg with its foot, at the hip. deg kicks a little.",
+     "at": [
+      262,
+      420
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail on the ground. deg<0 lifts its tip.",
+     "at": [
+      266,
+      426
+     ],
+     "range": {
+      "deg": [
+       -26,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh that shows its pink gums, for celebrating, always together with eyes-glad. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes squeezed shut in joy, like two arches. Only for celebrating, together with mouth-open, on during the whole jump. Never while it sleeps or needs you",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 146,
+     "dx": -26,
+     "dy": -40,
+     "sy": 1.5
+    },
+    "baby-head-hold": {
+     "deg": 3,
+     "dx": 2
+    }
+   },
+   "ideas": {
+    "idle": "Breathes, looks around coolly, and the scoop slides down over one eye, until a small jerk of the head puts it back.",
+    "working": "Its body rocks slowly to a beat that only it can hear, the mane bounces a bit late, the pupils look down to the left at the work. Never in a hurry.",
+    "needs-you": "One fist goes up high beside its head and stays there, and only the hand waves a little. The face stays calm and cool, mouth shut, eyes on you.",
+    "celebrating": "Squash, then a hop with a big laugh and glad eyes. The scoop flies off its head a bit and lands again, one fist goes up.",
+    "talking": "The mouth opens and shuts a few times, the head nods a little, the lids stay low.",
+    "sleeping": "Out cold: eyes closed, the head is down on the ground or on its folded arms, the mane sinks with it. Only slow, deep breathing.",
+    "stuck": "Flat on its back like a scoop that fell out of the cone. Its eyes stay OPEN and dazed, the lids are up. A foot kicks now and then, the mane flops."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "baby-scoop": {
+      "deg": 166,
+      "dx": -122,
+      "dy": -20,
+      "sy": 0.9
+     },
+     "baby-head-hold": {
+      "deg": 5,
+      "dy": 2
+     },
+     "baby-lids": {
+      "dy": -16
+     },
+     "baby-arm-far": {
+      "deg": 40
+     },
+     "baby-arm-near": {
+      "deg": -36
+     },
+     "baby-foot": {
+      "deg": -24
+     },
+     "baby-tail": {
+      "deg": -10
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits on its bottom, seen from the front left, and leans on both fists in front of it. The mane is piled over its head and flows down its back like a cape to the ground.",
+   "box": [
+    235,
+    -40,
+    600,
+    520
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, mane and head. The arms follow. dy>0 sinks a bit, deg<0 leans forward (left).",
+     "ids": [
+      "grown-body-hold",
+      "grown-mane-low-hold",
+      "grown-mane-mid-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      590,
+      435
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The body with the pink chest. It breathes.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.72,
+      "sx": 1.03
+     }
+    },
+    "grown-head": {
+     "what": "The head with the top of the mane. deg<0 lowers the nose, deg>0 lifts it. dy>0 sinks.",
+     "at": [
+      490,
+      270
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 126,
+      "deg": -5,
+      "dx": 6
+     }
+    },
+    "grown-crest": {
+     "what": "The two folds of gelato on top of its head. deg<0 falls forward (left), deg>0 swings back. It always swings a bit late.",
+     "at": [
+      480,
+      180
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 3,
+      "sy": 0.86
+     }
+    },
+    "grown-mane-left": {
+     "what": "The fold on the left of its face. deg swings it.",
+     "at": [
+      445,
+      165
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ]
+     }
+    },
+    "grown-mane-mid": {
+     "what": "The middle of the mane: a scoop and two folds. deg>0 swings toward the left, dy bounces.",
+     "at": [
+      560,
+      220
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 60,
+      "deg": 4
+     }
+    },
+    "grown-mane-low": {
+     "what": "The lowest folds of the mane, down to the ground. deg swings them.",
+     "at": [
+      610,
+      290
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.96,
+       1.02
+      ]
+     },
+     "sleep": {
+      "sy": 0.72,
+      "dy": 42
+     }
+    },
+    "grown-brow": {
+     "what": "Its brow. dy<0 lifts it.",
+     "at": [
+      455,
+      185
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ],
+     "at": [
+      445,
+      212
+     ],
+     "range": {
+      "dx": [
+       -5,
+       7
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both upper lids. dy<0 opens its eyes, dy>0 nearly shuts them.",
+     "ids": [
+      "grown-lid-l",
+      "grown-lid-r"
+     ],
+     "at": [
+      445,
+      212
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ]
+     }
+    },
+    "grown-arm-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": 1,
+      "sy": {
+       "dy": -0.0056
+      }
+     },
+     "at": [
+      396,
+      445
+     ]
+    },
+    "grown-arm-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": 1,
+      "sy": {
+       "dy": -0.0056
+      }
+     },
+     "at": [
+      511,
+      445
+     ]
+    },
+    "grown-arm-far": {
+     "what": "The arm on the left, from the shoulder. deg>0 swings it out to the left and lifts it.",
+     "at": [
+      448,
+      278
+     ],
+     "range": {
+      "deg": [
+       -3,
+       30
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "Its forearm with the fist, from the elbow. deg>0 lifts the fist outward.",
+     "at": [
+      410,
+      352
+     ],
+     "range": {
+      "deg": [
+       -4,
+       30
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The arm on the right that it leans on, from the shoulder. deg>0 swings it to the left.",
+     "at": [
+      542,
+      280
+     ],
+     "range": {
+      "deg": [
+       -2,
+       16
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "Its forearm with the fist, from the elbow.",
+     "at": [
+      530,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       24
+      ]
+     }
+    },
+    "grown-leg": {
+     "what": "The hind leg.",
+     "at": [
+      640,
+      410
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-foot": {
+     "what": "The foot with pink toes, fixed at the heel. deg>0 lifts the toes: it taps along.",
+     "at": [
+      632,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail on the ground. deg<0 lifts its tip.",
+     "at": [
+      680,
+      432
+     ],
+     "range": {
+      "deg": [
+       -20,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh that shows its pink gums, for celebrating, always together with eyes-glad. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes squeezed shut in joy, like two arches. Only for celebrating, together with mouth-open, on during the whole jump. Never while it sleeps or needs you",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "arms-folded": {
+     "what": "Arms folded on the ground under its chin. Only for sleeping.",
+     "show": [
+      "grown-folded"
+     ],
+     "hide": [
+      "grown-arm-far-in",
+      "grown-arm-near-in"
+     ]
+    }
+   },
+   "asleep": [
+    "arms-folded"
+   ],
+   "raise": {
+    "grown-arm-far": {
+     "deg": 132,
+     "dx": -44,
+     "dy": -24
+    },
+    "grown-forearm-far": {
+     "deg": 30
+    },
+    "grown-head": {
+     "deg": 3,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "Breathes, taps its toes to a beat, looks to the side, and now and then a small nod makes the crest swing.",
+    "working": "Its body rocks slowly to a beat that only it can hear, the mane bounces a bit late, the pupils look down to the left at the work. Never in a hurry.",
+    "needs-you": "One fist goes up high beside its head and stays there, and only the hand waves a little. The face stays calm and cool, mouth shut, eyes on you.",
+    "celebrating": "A slow squash, then a heavy jump with a big laugh and glad eyes, a fist in the air, and the whole mane bounces a bit late.",
+    "talking": "The mouth opens and shuts a few times, the head nods a little, the lids stay low.",
+    "sleeping": "Out cold: eyes closed, the head is down on the ground or on its folded arms, the mane sinks with it. Only slow, deep breathing.",
+    "stuck": "Flat on its back like a scoop that fell out of the cone. Its eyes stay OPEN and dazed, the lids are up. A foot kicks now and then, the mane flops."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "grown-mane-mid": {
+      "sx": 0.6,
+      "deg": -4
+     },
+     "grown-mane-low": {
+      "sx": 0.5,
+      "deg": 8
+     },
+     "grown-head": {
+      "deg": 10
+     },
+     "grown-crest": {
+      "deg": 6
+     },
+     "grown-arm-far": {
+      "deg": 30
+     },
+     "grown-forearm-far": {
+      "deg": -26
+     },
+     "grown-arm-near": {
+      "deg": 14
+     },
+     "grown-forearm-near": {
+      "deg": -20
+     },
+     "grown-foot": {
+      "deg": 14
+     },
+     "grown-tail": {
+      "deg": -84,
+      "dx": -14
+     },
+     "grown-lids": {
+      "dy": -14
+     },
+     "grown-brow": {
+      "dy": -5
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant that sits on the ground and faces you. The arm on the left props its fist on the ground, the arm on the right lies on its raised knee, and the hand just hangs there. Its mane is a mountain: a crest, two giant scoops for shoulders, and folds down to the ground.",
+   "box": [
+    620,
+    -130,
+    600,
+    610
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      935,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, mane and head. The arms follow. dy>0 sinks, deg leans a little to a side.",
+     "ids": [
+      "last-body-hold",
+      "last-mane-low-hold",
+      "last-mane-mid-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      935,
+      435
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The huge body with the pink chest. It breathes.",
+     "at": [
+      935,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "sx": 1.02
+     }
+    },
+    "last-head": {
+     "what": "The head with the top of the mane. deg tilts it to a side, dy>0 sinks.",
+     "at": [
+      937,
+      262
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 134,
+      "deg": -4,
+      "dx": 10
+     }
+    },
+    "last-crest": {
+     "what": "The two giant folds on top of its head. deg<0 falls to the left, deg>0 to the right. They always swing a bit late.",
+     "at": [
+      945,
+      160
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "sy": 0.88
+     }
+    },
+    "last-mane-mid": {
+     "what": "Its shoulders: two giant scoops of gelato and the folds under them. dy bounces, sx and sy wobble like cream.",
+     "at": [
+      935,
+      300
+     ],
+     "range": {
+      "dy": [
+       -7,
+       6
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 58
+     }
+    },
+    "last-mane-low": {
+     "what": "The lowest folds of the mane, down to the ground.",
+     "at": [
+      935,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.84
+     }
+    },
+    "last-brow": {
+     "what": "Its brow. dy<0 lifts it.",
+     "at": [
+      937,
+      170
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ],
+     "at": [
+      937,
+      197
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Both upper lids. dy<0 opens its eyes, dy>0 nearly shuts them.",
+     "ids": [
+      "last-lid-l",
+      "last-lid-r"
+     ],
+     "at": [
+      937,
+      197
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ]
+     }
+    },
+    "last-arm-left-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": 1,
+      "sy": {
+       "dy": -0.0055
+      }
+     },
+     "at": [
+      806,
+      445
+     ]
+    },
+    "last-arm-right-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.6
+     },
+     "at": [
+      1040,
+      365
+     ]
+    },
+    "last-arm-left": {
+     "what": "The arm on the left that props it up, from the shoulder. deg>0 swings it out to the left and lifts it.",
+     "at": [
+      850,
+      262
+     ],
+     "range": {
+      "deg": [
+       -2,
+       26
+      ]
+     }
+    },
+    "last-forearm-left": {
+     "what": "Its forearm with the giant fist, from the elbow. deg>0 lifts the fist outward.",
+     "at": [
+      808,
+      345
+     ],
+     "range": {
+      "deg": [
+       -3,
+       28
+      ]
+     }
+    },
+    "last-arm-right": {
+     "what": "The arm on the right that lies on its knee, from the shoulder.",
+     "at": [
+      1040,
+      265
+     ],
+     "range": {
+      "deg": [
+       -3,
+       2
+      ]
+     }
+    },
+    "last-forearm-right": {
+     "what": "Its forearm with the hand, from the elbow. deg>0 lifts the hand off the knee.",
+     "at": [
+      1096,
+      354
+     ],
+     "range": {
+      "deg": [
+       -1,
+       14
+      ]
+     }
+    },
+    "last-hand-right": {
+     "what": "The hand that hangs from the knee. deg swings it, lazily.",
+     "at": [
+      1018,
+      352
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     }
+    },
+    "last-leg-left": {
+     "what": "The leg on the left.",
+     "at": [
+      920,
+      410
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot-left": {
+     "what": "Its foot, fixed at the heel. deg>0 lifts the toes: it taps along.",
+     "at": [
+      940,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    },
+    "last-leg-right": {
+     "what": "The leg on the right with the raised knee.",
+     "at": [
+      1060,
+      415
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot-right": {
+     "what": "Its foot, fixed at the heel. deg>0 lifts the toes: it taps along.",
+     "at": [
+      1076,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh that shows its pink gums, for celebrating, always together with eyes-glad. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes squeezed shut in joy, like two arches. Only for celebrating, together with mouth-open, on during the whole jump. Never while it sleeps or needs you",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "arms-folded": {
+     "what": "Arms folded on the ground under its chin. Only for sleeping.",
+     "show": [
+      "last-folded"
+     ],
+     "hide": [
+      "last-arm-left-in",
+      "last-arm-right-in"
+     ]
+    }
+   },
+   "asleep": [
+    "arms-folded"
+   ],
+   "raise": {
+    "last-arm-left": {
+     "deg": 132,
+     "dx": -22,
+     "dy": -14
+    },
+    "last-forearm-left": {
+     "deg": 26
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "Breathes like a mountain, the hanging hand swings, the toes tap to a beat, and it slowly looks from one side to the other.",
+    "working": "Its body rocks slowly to a beat that only it can hear, the mane bounces a bit late, the pupils look down to the left at the work. Never in a hurry.",
+    "needs-you": "One fist goes up high beside its head and stays there, and only the hand waves a little. The face stays calm and cool, mouth shut, eyes on you.",
+    "celebrating": "A slow squash, then a short, heavy jump with a big laugh and glad eyes, a giant fist in the air, and the scoops and crest bounce a bit late.",
+    "talking": "The mouth opens and shuts a few times, the head nods a little, the lids stay low.",
+    "sleeping": "Out cold: eyes closed, the head is down on the ground or on its folded arms, the mane sinks with it. Only slow, deep breathing.",
+    "stuck": "Flat on its back like a scoop that fell out of the cone. Its eyes stay OPEN and dazed, the lids are up. A foot kicks now and then, the mane flops."
+   },
+   "fallen": {
+    "turn": 94,
+    "pose": {
+     "last-mane-mid": {
+      "sx": 0.7
+     },
+     "last-mane-low": {
+      "sx": 0.62
+     },
+     "last-head": {
+      "deg": 8
+     },
+     "last-crest": {
+      "deg": -8
+     },
+     "last-arm-left": {
+      "deg": 30
+     },
+     "last-forearm-left": {
+      "deg": -40
+     },
+     "last-forearm-right": {
+      "deg": 6
+     },
+     "last-lids": {
+      "dy": -14
+     },
+     "last-brow": {
+      "dy": -5
+     },
+     "last-foot-left": {
+      "deg": 8
+     }
+    }
+   }
+  }
+ }
+}

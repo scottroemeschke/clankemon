@@ -1,0 +1,1008 @@
+{
+ "about": "A jellyfish that dances on two legs. She is a living lantern: her bell glows, and its frills lick like flames. Soft, light and springy: tentacles trail and lag, the head bobs to a beat.",
+ "forms": {
+  "baby": {
+   "about": "A wobbly baby jellyfish standing on two stubby legs, one foot lifted to the left. A big bell for a head with huge eyes, and its rim glows like embers. It looks left, toward the human.",
+   "box": [
+    40,
+    190,
+    270,
+    270
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches. deg rocks it.",
+     "at": [
+      172,
+      440
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 sits down, deg leans.",
+     "at": [
+      170,
+      420
+     ],
+     "ids": [
+      "baby-head-hold",
+      "baby-body-hold",
+      "baby-arm-hold"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 18
+     }
+    },
+    "baby-tail": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     },
+     "at": [
+      205,
+      440
+     ]
+    },
+    "baby-body": {
+     "what": "The small body, for breathing.",
+     "at": [
+      170,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The big bell with the face. deg<0 tips it to the left and down, dy>0 lets it sink.",
+     "at": [
+      170,
+      372
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 8
+     }
+    },
+    "baby-arm": {
+     "what": "The curled tentacle in front, on the left. deg>0 raises it and waves, deg<0 lowers it.",
+     "at": [
+      132,
+      368
+     ],
+     "range": {
+      "deg": [
+       -18,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-leg-far": {
+     "what": "The lifted left foot. deg<0 sets it down, deg>0 kicks it higher.",
+     "at": [
+      160,
+      414
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-leg-near": {
+     "what": "The standing right leg, only a small tap.",
+     "at": [
+      180,
+      416
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-glow": {
+     "what": "The warm glow at the rim of the bell. sy>1 makes it rise, sy<1 lets it die down.",
+     "at": [
+      168,
+      398
+     ],
+     "range": {
+      "sy": [
+       0.7,
+       1.35
+      ]
+     },
+     "sleep": {
+      "sy": 0.7
+     }
+    },
+    "baby-pupil-left": {
+     "what": "The left pupil. dx<0 looks left.",
+     "at": [
+      129,
+      336
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-pupil-right": {
+     "follows": {
+      "joint": "baby-pupil-left",
+      "dx": 1,
+      "dy": 1
+     },
+     "at": [
+      176,
+      338
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      160,
+      305
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "baby-ground": {
+     "what": "The shadow on the ground. Leave it alone.",
+     "at": [
+      172,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.03
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-any"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "baby-body breathes, baby-glow rises and sinks, baby-leg-far taps, a blink.",
+    "needs-you": "baby-arm is held up next to the head the whole time, and its tip waves a little. A calm, friendly face, closed mouth.",
+    "celebrating": "baby-all hops, baby-arm and baby-leg-far swing up, baby-glow rises. eyes-glad and mouth-open are on during the whole jump, from 0.4 s to 1.6 s.",
+    "sleeping": "It sits down, the bell sinks and tips, the arm droops, the glow is low.",
+    "stuck": "Its eyes stay OPEN and dazed. The glow flickers."
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": 40,
+     "dx": -30,
+     "dy": -30,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "baby-hip": {
+      "deg": 7
+     },
+     "baby-head": {
+      "deg": 20
+     },
+     "baby-arm": {
+      "deg": 75
+     },
+     "baby-leg-near": {
+      "deg": -75
+     },
+     "baby-ground": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A show-off jellyfish in the middle of a kick: it stands on its right leg, the other one is stretched out to the left. The frills of its bell are long flames that blow to the right. It looks left.",
+   "box": [
+    262,
+    20,
+    482,
+    440
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the standing leg. dy>0 crouches, deg<0 leans left.",
+     "at": [
+      542,
+      322
+     ],
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-kick-hold",
+      "grown-arm-hold",
+      "grown-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 66
+     }
+    },
+    "grown-leg-standing": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0092
+      },
+      "sx": {
+       "dy": 0.0035
+      }
+     },
+     "at": [
+      566,
+      432
+     ]
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      536,
+      335
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "grown-head": {
+     "what": "The bell with the face. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      540,
+      240
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -6,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 12
+     }
+    },
+    "grown-leg-kick": {
+     "what": "The raised left leg. deg>0 kicks higher, deg<0 lowers it.",
+     "at": [
+      524,
+      320
+     ],
+     "range": {
+      "deg": [
+       -10,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 21,
+      "sy": 0.85
+     }
+    },
+    "grown-foot-kick": {
+     "what": "The toes of the raised leg. Wiggle or point them.",
+     "at": [
+      438,
+      384
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-arm": {
+     "what": "The curled front tentacle. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      502,
+      224
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-tail-upper": {
+     "what": "The two upper tentacles behind. deg<0 lifts them, deg>0 lets them hang.",
+     "at": [
+      548,
+      226
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-tail-lower": {
+     "what": "The lowest tentacle behind.",
+     "at": [
+      540,
+      232
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-mane": {
+     "what": "The long flame frills behind the bell. deg<0 blows them up, deg>0 lets them sink. sx makes them flare.",
+     "at": [
+      508,
+      190
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ],
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 5,
+      "sx": 0.95
+     }
+    },
+    "grown-pupil-left": {
+     "what": "The left pupil. dx<0 looks left.",
+     "at": [
+      440,
+      198
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-pupil-right": {
+     "follows": {
+      "joint": "grown-pupil-left",
+      "dx": 1,
+      "dy": 1
+     },
+     "at": [
+      498,
+      200
+     ]
+    },
+    "grown-brows": {
+     "what": "Brows. dy<0 raises them.",
+     "at": [
+      480,
+      165
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "grown-ground": {
+     "what": "The shadow on the ground. Leave it alone.",
+     "at": [
+      560,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.03
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-any"
+     ]
+    },
+    "light-on": {
+     "what": "light meets the front tentacle and comes out in colors, only while it works",
+     "show": [
+      "grown-light"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "grown-body breathes, grown-mane licks slowly, grown-leg-kick bobs to a beat, a blink.",
+    "working": "It dances: grown-leg-kick kicks to the beat, grown-mane flares. light-on is on, and grown-arm plays with the light.",
+    "needs-you": "grown-arm is held up next to the head the whole time, and its tip waves a little. A calm, friendly face, closed mouth.",
+    "celebrating": "grown-hip crouches, grown-all jumps, grown-leg-kick kicks high, grown-mane flares. eyes-glad and mouth-open are on during the whole jump, from 0.4 s to 1.6 s.",
+    "sleeping": "It sinks onto its folded leg, the head nods, the mane sinks.",
+    "stuck": "Its eyes stay OPEN and dazed. The mane flickers."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 62,
+     "dx": -34,
+     "dy": -14,
+     "sx": 1.35,
+     "sy": 1.35
+    }
+   },
+   "fallen": {
+    "turn": 82,
+    "pose": {
+     "grown-hip": {
+      "deg": 0
+     },
+     "grown-head": {
+      "deg": 6
+     },
+     "grown-mane": {
+      "deg": 6,
+      "sx": 0.5,
+      "sy": 0.8
+     },
+     "grown-tail-upper": {
+      "deg": 48
+     },
+     "grown-tail-lower": {
+      "deg": 35
+     },
+     "grown-arm": {
+      "deg": -50
+     },
+     "grown-leg-kick": {
+      "deg": 25
+     },
+     "grown-foot-kick": {
+      "deg": 20
+     },
+     "grown-ground": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A tall jellyfish queen on two long legs. The frills of her bell have become a huge blazing mane that sweeps up and to the right. Two front tentacles hang to the left, long ones trail to the ground on the right.",
+   "box": [
+    655,
+    -85,
+    575,
+    550
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 rises or jumps. Heavy and slow.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans left.",
+     "at": [
+      942,
+      285
+     ],
+     "ids": [
+      "last-body-hold",
+      "last-arms-hold",
+      "last-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       26
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 80
+     }
+    },
+    "last-leg-back": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0083
+      },
+      "sx": {
+       "dy": 0.0025
+      }
+     },
+     "at": [
+      1000,
+      403
+     ]
+    },
+    "last-leg-front": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0083
+      },
+      "sx": {
+       "dy": 0.0025
+      }
+     },
+     "at": [
+      886,
+      404
+     ]
+    },
+    "last-tail": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0038
+      }
+     },
+     "at": [
+      1020,
+      440
+     ]
+    },
+    "last-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      938,
+      305
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "last-head": {
+     "what": "The bell with face and mane. deg<0 lowers the face, deg>0 lifts it.",
+     "at": [
+      940,
+      225
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 14
+     }
+    },
+    "last-mane": {
+     "what": "The blazing mane. deg<0 blows it up, deg>0 lets it sink. sx and sy make it flare.",
+     "at": [
+      936,
+      140
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.95,
+       1.07
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 5,
+      "sx": 0.95,
+      "sy": 0.95
+     }
+    },
+    "last-arm-front": {
+     "what": "The front left tentacle. deg>0 raises it outward, deg<0 pulls it in.",
+     "at": [
+      848,
+      180
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "sy": 0.82
+     }
+    },
+    "last-arm-back": {
+     "what": "The second front tentacle.",
+     "at": [
+      886,
+      184
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sy": 0.8
+     }
+    },
+    "last-pupil-left": {
+     "what": "The left pupil. dx<0 looks left.",
+     "at": [
+      868,
+      142
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-pupil-right": {
+     "follows": {
+      "joint": "last-pupil-left",
+      "dx": 1,
+      "dy": 1
+     },
+     "at": [
+      936,
+      142
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      914,
+      106
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "last-ground": {
+     "what": "The shadow on the ground. Leave it alone.",
+     "at": [
+      955,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.03
+      ]
+     }
+    },
+    "last-tail-swing": {
+     "what": "The long tentacles that trail behind. deg swings them a little.",
+     "at": [
+      1010,
+      195
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-any"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "last-body breathes, last-mane licks slowly, the arms sway, a slow blink.",
+    "working": "She conducts: both front tentacles beat time, one after the other, and last-mane blazes up with them.",
+    "needs-you": "last-arm-front is held up next to the head the whole time, and its tip waves a little. A calm, friendly face, closed mouth.",
+    "celebrating": "last-hip crouches, last-all rises, both arms fly up, last-mane blazes. eyes-glad and mouth-open are on during the whole jump, from 0.4 s to 1.6 s.",
+    "sleeping": "She folds down onto her legs, the head bows, the arms hang curled, the mane is low.",
+    "stuck": "Her eyes stay OPEN and dazed. The mane flickers."
+   },
+   "raise": {
+    "last-arm-front": {
+     "deg": 122,
+     "dx": -6,
+     "dy": -22
+    }
+   },
+   "fallen": {
+    "turn": 86,
+    "pose": {
+     "last-head": {
+      "deg": -6
+     },
+     "last-mane": {
+      "deg": 6,
+      "sx": 0.55,
+      "sy": 0.8
+     },
+     "last-tail-swing": {
+      "deg": 30
+     },
+     "last-arm-front": {
+      "deg": -40
+     },
+     "last-arm-back": {
+      "deg": 40
+     },
+     "last-ground": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  }
+ }
+}

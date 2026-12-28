@@ -1,0 +1,1169 @@
+{
+ "about": "A naked mole-rat that grows a jacket of potato skin, because it's so embarrassed that it has nothing on. Soft, wrinkled, heavy, with two big teeth. It's bashful, moves carefully and in small steps, looks away and back again. The bigger it gets, the calmer it is.",
+ "forms": {
+  "baby": {
+   "about": "It lies on its belly, as flat as it can, chin over its paws, looking left. Naked and pink, with one scrap of skin on its back.",
+   "box": [
+    -14,
+    120,
+    370,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body. It breathes with sx and sy. sy<1 presses itself flat to the floor, and the head goes down with it.",
+     "at": [
+      190,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 1.03
+     }
+    },
+    "baby-head-ride": {
+     "follows": {
+      "joint": "baby-body",
+      "dy": {
+       "sy": -110
+      }
+     },
+     "at": [
+      130,
+      410
+     ]
+    },
+    "baby-head": {
+     "what": "The whole head. deg>0 lifts the nose, deg<0 lowers it. dy>0 hides it behind its paws.",
+     "at": [
+      180,
+      390
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 9
+     }
+    },
+    "baby-ear": {
+     "what": "Its small round ear. It twitches.",
+     "at": [
+      196,
+      316
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-tuft": {
+     "what": "A tuft of pale shoots on its head, its only hair. It bounces after every move.",
+     "at": [
+      140,
+      268
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.85,
+       1.18
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.9
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail behind it. It wags a little: deg<0 lifts it.",
+     "at": [
+      268,
+      418
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-paw-near": {
+     "what": "The near front paw, flat on the floor. It taps, or shuffles.",
+     "at": [
+      150,
+      438
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-paw-far": {
+     "what": "The far front paw, flat on the floor. It taps, or shuffles.",
+     "at": [
+      84,
+      438
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ],
+      "sx": [
+       1,
+       1.01
+      ],
+      "sy": [
+       1,
+       1.01
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "A small arm that's hidden behind the head. It only comes out when it asks for you or celebrates. Leave it at 0 everywhere else.",
+     "at": [
+      124,
+      400
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dx": [
+       -1,
+       1
+      ],
+      "dy": [
+       -1,
+       1
+      ]
+     }
+    },
+    "baby-hand-far": {
+     "what": "The hand of the hidden arm, at the wrist. It waves.",
+     "at": [
+      122,
+      338
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near hind foot. It taps a little.",
+     "at": [
+      244,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dx": [
+       -5,
+       6
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      116,
+      342
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open. Never when stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with a blue tongue, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": -22,
+     "dx": -44,
+     "dy": -86
+    },
+    "baby-paw-far": {
+     "sx": 0.01,
+     "sy": 0.01,
+     "dx": 60
+    },
+    "baby-head": {
+     "deg": 4,
+     "dx": 6
+    },
+    "baby-hand-far": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It peeks to the left, presses itself flat because it feels watched, looks up at you, and dares to lift its head again. The tail tip trembles.",
+    "working": "Its front paws dig in tiny, quick steps, its head bobs along, and it looks at what it's doing.",
+    "needs-you": "One small arm comes up behind its head and stays there, waving a little. It looks at you with big, OPEN eyes, mouth shut. It blinks once, very briefly: eyes-closed is 1 at 2.2 s and 0 again at 2.33 s, and stays 0 until the end.",
+    "celebrating": "It hops up and down, one arm up, eyes-glad and mouth-open on during the whole jump (from 0.1 s to 1.3 s), and its tuft bounces.",
+    "sleeping": "Flat on its belly, chin on its paws, eyes-closed all the time. Slow, deep breaths.",
+    "stuck": "It has rolled over. Its eyes stay OPEN and dazed, the mouth is shut. Its feet twitch. baby-arm-far stays at 0. No eyes-glad, no eyes-closed."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "baby-head": {
+      "deg": -18,
+      "dy": -14
+     },
+     "baby-ear": {
+      "deg": -14
+     },
+     "baby-tuft": {
+      "deg": -14,
+      "sy": 0.5
+     },
+     "baby-tail": {
+      "deg": -60
+     },
+     "baby-body": {
+      "sy": 0.92
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It sits upright, looking left, with one arm in a sleeve that's far too long, and pulls the jacket closed over its belly with its other, bare hand.",
+   "box": [
+    256,
+    -70,
+    440,
+    560
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      496,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet. deg<0 leans forward (left), deg>0 leans back. dx shifts its weight.",
+     "ids": [
+      "grown-body-hold",
+      "grown-upper-hold"
+     ],
+     "at": [
+      506,
+      436
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "Body and jacket. It breathes with sx and sy. sy<1 makes it duck, and head and arms go down with it.",
+     "at": [
+      506,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.84,
+      "sx": 1.05
+     }
+    },
+    "grown-head-ride": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -195
+      }
+     },
+     "at": [
+      486,
+      250
+     ]
+    },
+    "grown-arm-far-ride": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -150
+      }
+     },
+     "at": [
+      426,
+      290
+     ]
+    },
+    "grown-arm-near-ride": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -150
+      }
+     },
+     "at": [
+      576,
+      260
+     ]
+    },
+    "grown-head": {
+     "what": "The whole head. deg>0 lifts the nose, deg<0 lowers it. dy>0 pulls it in between its shoulders.",
+     "at": [
+      506,
+      240
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 30
+     }
+    },
+    "grown-ear": {
+     "what": "Its small round ear. It twitches.",
+     "at": [
+      550,
+      172
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them, worried or hopeful.",
+     "at": [
+      448,
+      148
+     ],
+     "range": {
+      "dy": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "grown-tuft": {
+     "what": "A tuft of pale shoots on its head, its only hair. It bounces after every move.",
+     "at": [
+      480,
+      106
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.85,
+       1.18
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.9
+     }
+    },
+    "grown-arm-far": {
+     "what": "The bare arm, at the shoulder. deg>0 swings it forward (left).",
+     "at": [
+      428,
+      284
+     ],
+     "range": {
+      "deg": [
+       -3,
+       16
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The forearm of the bare arm, at the elbow. deg<0 lifts the hand, deg>0 lowers it. A small dx tugs the jacket closed.",
+     "at": [
+      404,
+      350
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ],
+      "dx": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The bare hand, at the wrist. It pulls at the jacket, or waves when the arm is up.",
+     "at": [
+      458,
+      356
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The arm in the long sleeve, at the shoulder. It dangles: deg>0 swings it to the front (left).",
+     "at": [
+      582,
+      262
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The fingers that only just peek out of the sleeve. dy<0 pulls them in.",
+     "at": [
+      556,
+      392
+     ],
+     "range": {
+      "dy": [
+       -12,
+       3
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far foot. It taps.",
+     "at": [
+      436,
+      436
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near foot. It taps.",
+     "at": [
+      542,
+      436
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail on the floor behind it. deg<0 lifts it.",
+     "at": [
+      590,
+      420
+     ],
+     "range": {
+      "deg": [
+       -14,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      444,
+      188
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open. Never when stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with a blue tongue, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 102,
+     "dx": -6,
+     "dy": -12
+    },
+    "grown-forearm-far": {
+     "deg": 160,
+     "sx": 1.12
+    },
+    "grown-hand-far": {
+     "deg": 6
+    },
+    "grown-head": {
+     "deg": 4,
+     "dx": 18
+    },
+    "grown-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It tugs its jacket closed, looks away to the left, looks back at you, and wriggles the fingers in the long sleeve.",
+    "working": "It nods along, tapping with one foot, tugs at the jacket in a steady beat, and the long sleeve swings.",
+    "needs-you": "The bare arm stays up next to its head the whole time and the hand waves a little. A hopeful look, mouth shut.",
+    "celebrating": "It forgets all about the jacket and throws its bare arm up: from 0.45 s to 1.0 s, grown-arm-far is at deg 102 and grown-forearm-far at deg 160 at the same time, so that the hand is high in the air and never sticks out sideways. It jumps once, eyes-glad and mouth-open on during the whole jump (from 0.1 s to 1.3 s), the sleeve flies. Then it remembers and pulls the jacket closed.",
+    "sleeping": "It has sunk into its jacket, head low, eyes-closed all the time, tuft hanging. Slow, deep breaths.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, the mouth is shut, a foot twitches. No eyes-glad, no eyes-closed."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "grown-hip": {
+      "deg": 4
+     },
+     "grown-head": {
+      "deg": 20
+     },
+     "grown-ear": {
+      "deg": 45
+     },
+     "grown-leg-far": {
+      "deg": -45
+     },
+     "grown-tail": {
+      "deg": -75
+     },
+     "grown-arm-near": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge and calm. It sits like the boss of the house, leaning on two thick sleeves, in a dinner jacket with a wide cream collar. It looks to the left with half-closed eyes.",
+   "box": [
+    596,
+    -130,
+    704,
+    620
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      920,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body and head, over the planted hands. deg<0 leans forward (left). dx shifts its weight.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      920,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1.2,
+       1.2
+      ],
+      "dx": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-body": {
+     "what": "Body and jacket. It breathes with sx and sy. sy<1 lets it sink, and head and sleeves go down with it.",
+     "at": [
+      920,
+      441
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "sx": 1.01
+     }
+    },
+    "last-head-ride": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -240
+      }
+     },
+     "at": [
+      830,
+      300
+     ]
+    },
+    "last-sleeve-far": {
+     "follows": {
+      "joint": "last-body",
+      "sy": 1
+     },
+     "at": [
+      716,
+      441
+     ]
+    },
+    "last-sleeve-near": {
+     "follows": {
+      "joint": "last-body",
+      "sy": 1
+     },
+     "at": [
+      1000,
+      441
+     ]
+    },
+    "last-head": {
+     "what": "The whole head. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      870,
+      260
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 46
+     }
+    },
+    "last-ear": {
+     "what": "Its small round ear. It twitches.",
+     "at": [
+      926,
+      190
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-lids": {
+     "what": "Its half-closed upper lids. dy<0 opens the eyes wide, dy>0 shuts them more.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      790,
+      200
+     ],
+     "range": {
+      "dy": [
+       -14,
+       5
+      ]
+     }
+    },
+    "last-tuft": {
+     "what": "A tuft of pale shoots on its head, its only hair. It bounces after every move.",
+     "at": [
+      832,
+      124
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.85,
+       1.18
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.9
+     }
+    },
+    "last-tuft-b": {
+     "what": "A tuft of pale shoots on its rump. It bounces after every move.",
+     "at": [
+      1130,
+      234
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.85,
+       1.18
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.9
+     }
+    },
+    "last-tuft-c": {
+     "what": "A tuft of pale shoots on its shoulder, like an epaulette. It bounces after every move.",
+     "at": [
+      1030,
+      166
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sy": [
+       0.85,
+       1.18
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sy": 0.9
+     }
+    },
+    "last-arm-near": {
+     "what": "The near arm in its thick sleeve, planted on the floor, at the shoulder. It only leaves the floor when it asks for you or celebrates.",
+     "at": [
+      1024,
+      226
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-paw-near": {
+     "what": "The near hand. Its fingers drum: dy<0 lifts it a little.",
+     "at": [
+      996,
+      410
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm in its thick sleeve, planted on the floor, at the shoulder.",
+     "at": [
+      706,
+      226
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-paw-far": {
+     "what": "The far hand. Its fingers drum: dy<0 lifts it a little.",
+     "at": [
+      716,
+      410
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near hind foot, under the tails of the jacket. It taps.",
+     "at": [
+      1106,
+      436
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      804,
+      206
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open. Never when stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with a blue tongue, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": -190,
+     "sy": 0.95,
+     "sx": 0.8
+    },
+    "last-paw-near": {
+     "sy": 1.4
+    },
+    "last-tuft-c": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "last-lids": {
+     "dy": -11
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": -8
+    }
+   },
+   "ideas": {
+    "idle": "It looks slowly from one side to the other, drums once with the fingers of one hand, and lifts its chin, very pleased with its jacket.",
+    "working": "It drums with its fingers in a steady beat, hand after hand, and nods with it.",
+    "needs-you": "The big near arm stays up in the air next to its head and sways a little. The lids are open (last-lids dy -11), it looks at you, mouth shut.",
+    "celebrating": "It heaves itself up once, one arm in the air, eyes-glad and mouth-open on during the whole jump (from 0.1 s to 1.3 s), and lands so heavily that all three tufts bounce.",
+    "sleeping": "It has sunk down with its chin on its hands, eyes-closed all the time. Very slow, deep breaths.",
+    "stuck": "It has toppled over. The lids are wide open (last-lids dy -14), the eyes stay OPEN and dazed, the mouth is shut. A hand twitches. eyes-glad and eyes-closed are never used."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "last-lids": {
+      "dy": -14
+     },
+     "last-head": {
+      "deg": -40
+     },
+     "last-tuft": {
+      "deg": -14
+     },
+     "last-arm-near": {
+      "deg": -75
+     },
+     "last-arm-far": {
+      "deg": 75
+     },
+     "last-paw-far": {
+      "deg": 75
+     },
+     "last-paw-near": {
+      "deg": -75
+     }
+    }
+   }
+  }
+ }
+}

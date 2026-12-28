@@ -1,0 +1,1028 @@
+{
+ "about": "A camel on one single leg, about as big as a dog, with a much too big tail that carries a glowing mushroom cap. It balances, sways and spins on its foot like a top until the cap lifts it into the air. The body is firm and heavy, the neck and the tail are long and springy.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its round bottom, facing left, with its only foot stretched out toward the viewer. A short tail stands up behind it and carries a little glowing mushroom cap.",
+   "box": [
+    -10,
+    110,
+    370,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Head, body and tail together, without the foot. deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      185,
+      436
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "baby-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      185,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "sx": 1.04
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and tuft. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks onto the chest.",
+     "at": [
+      150,
+      346
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 27,
+      "dx": -2
+     }
+    },
+    "baby-ear": {
+     "what": "The near ear, on the right. deg<0 pricks it up, deg>0 lets it hang.",
+     "at": [
+      178,
+      276
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear, on the left. deg>0 pricks it up, deg<0 lets it hang.",
+     "at": [
+      114,
+      248
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks further to the left, dx>0 looks toward the human.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      122,
+      284
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-foot": {
+     "what": "Its only foot, with the sole to the viewer. deg wiggles it, dy<0 lifts it.",
+     "at": [
+      125,
+      442
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with the mushroom on it. deg>0 sways right, deg<0 sways left toward the head.",
+     "at": [
+      225,
+      412
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 13
+     }
+    },
+    "baby-cap": {
+     "what": "The mushroom cap at the tip. deg tilts it, sx and sy make it pump like a jellyfish.",
+     "at": [
+      263,
+      306
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.88,
+       1.1
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "sx": 0.92
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes and blinks, wiggles its foot once, and the cap nods on the tail.",
+    "needs-you": "Both pupils turn to the human, the head lifts, the foot waves with a big movement, then smaller ones, and the ears prick up.",
+    "celebrating": "It squashes, hops with an open mouth, the cap pumps, and it lands with ears and tail swinging after it.",
+    "sleeping": "The head rests on its chest and over the foot, the ears hang, the cap leans to the side, and the body breathes slowly."
+   },
+   "raise": {
+    "baby-foot": {
+     "deg": 40,
+     "dx": -60,
+     "dy": -75
+    },
+    "baby-head": {
+     "deg": 8
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on its single leg, facing left, neck up in a proud curve. The huge tail rises on the right in an S and holds a glowing mushroom cap over its back, like a rotor. No arms.",
+   "box": [
+    120,
+    -60,
+    680,
+    560
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the foot. dy<0 jumps or takes off. deg sways on the one foot. sy squashes and stretches.",
+     "at": [
+      516,
+      445
+     ],
+     "range": {
+      "dy": [
+       -55,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ]
+     }
+    },
+    "grown-spin": {
+     "what": "A pirouette on the one leg: sx from 1 to -1 and back to 1 is one full turn. Only while it spins (0.25 to 0.5 seconds for a turn, several in a row). Never stop between 1 and -1, and keep it at 1 the rest of the time.",
+     "at": [
+      515.6,
+      445.0
+     ],
+     "range": {
+      "sx": [
+       -1,
+       1
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the shin: body, thigh, neck, tail. dy>0 crouches, the thigh slides down over the shin. deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-thigh",
+      "grown-body-hold",
+      "grown-neck-hold"
+     ],
+     "at": [
+      514.7,
+      372.8
+     ],
+     "range": {
+      "dy": [
+       -5,
+       28
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 86
+     }
+    },
+    "grown-body": {
+     "what": "The body with the hump, for breathing.",
+     "at": [
+      515.6,
+      342.0
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The whole neck with the head, from the chest. deg<0 lowers it forward and down, deg>0 pulls it back up.",
+     "at": [
+      464.6,
+      291.0
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -60
+     }
+    },
+    "grown-neck-2": {
+     "what": "The upper half of the neck with the head. deg<0 bends it forward, deg>0 bends it back toward the hump.",
+     "at": [
+      400.8,
+      269.0
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      413.5,
+      195.9
+     ],
+     "range": {
+      "deg": [
+       -18,
+       16
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 95
+     }
+    },
+    "grown-ear": {
+     "what": "The near ear, on the right. deg<0 pricks it up, deg>0 lets it hang.",
+     "at": [
+      439.9,
+      157.2
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, on the left. deg<0 lets it hang, deg>0 pricks it up.",
+     "at": [
+      395.0,
+      144.9
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks further to the left, dx>0 looks toward the human.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      388,
+      167
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail with the cap, from the rump. deg<0 swings the cap left over the back, deg>0 swings it away to the right.",
+     "at": [
+      582.5,
+      299.8
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-tail-2": {
+     "what": "The upper half of the tail with the cap. deg<0 leans it left over the back, deg>0 leans it right.",
+     "at": [
+      665.2,
+      259.3
+     ],
+     "range": {
+      "deg": [
+       -9,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -5
+     }
+    },
+    "grown-cap": {
+     "what": "The big glowing mushroom cap. deg tilts it. sx and sy make it pump like a jellyfish: sx down with sy up closes it, sx up with sy down opens it wide.",
+     "at": [
+      603.6,
+      141.4
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.86,
+       1.08
+      ],
+      "sy": [
+       0.84,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "sx": 0.93,
+      "sy": 1.05
+     }
+    },
+    "grown-embers": {
+     "what": "Glowing spores in the air under the cap. dy>0 sinks, dy<0 rises.",
+     "at": [
+      603.6,
+      201.2
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -14,
+       24
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "whirl": {
+     "what": "bright streaks around the foot, only while it spins",
+     "show": [
+      "grown-whirl"
+     ],
+     "hide": []
+    },
+    "leg-folded": {
+     "what": "the leg folded under the body, only for sleeping",
+     "show": [
+      "grown-leg-folded"
+     ],
+     "hide": [
+      "grown-thigh-in",
+      "grown-shin-in"
+     ]
+    },
+    "embers-out": {
+     "what": "the spores under the cap are gone",
+     "show": [],
+     "hide": [
+      "grown-embers-in"
+     ]
+    },
+    "brows-gone": {
+     "what": "no raised brow, for sleeping",
+     "show": [],
+     "hide": [
+      "grown-brows"
+     ]
+    },
+    "bristles-flat": {
+     "what": "the bristles under the neck lie flat, only for sleeping",
+     "show": [],
+     "hide": [
+      "grown-bristles-1",
+      "grown-bristles-2"
+     ]
+    }
+   },
+   "asleep": [
+    "leg-folded",
+    "embers-out",
+    "brows-gone",
+    "bristles-flat"
+   ],
+   "ideas": {
+    "idle": "It breathes, blinks, sways a little on its foot, the cap slowly pumps, and one ear twitches.",
+    "working": "It spins: grown-spin turns several times in a row with whirl on and the cap opened wide, grown-all lifts off a little, then it lands, crouches with the hip, looks around with the head, and starts again.",
+    "needs-you": "The neck stretches up, the pupils turn to the human, and the tail tips the cap toward the left and back like a hat, big first, then smaller. Ears pricked up.",
+    "startled": "The neck jerks back, the hip drops, the cap snaps shut (sx .86, sy 1.12), ears hang, then it settles.",
+    "celebrating": "It crouches, spins two or three times with whirl on while it lifts off, mouth open, and lands heavily with the cap pumping after it.",
+    "sleeping": "It has sunk onto its folded leg like a resting camel, neck and head lie on the ground to the left, the cap stands over it like a tent, and only the body breathes."
+   },
+   "raise": {
+    "grown-neck": {
+     "deg": 12
+    },
+    "grown-neck-2": {
+     "deg": 12
+    },
+    "grown-head": {
+     "deg": -20
+    },
+    "grown-cap": {
+     "deg": -20,
+     "dy": -15
+    }
+   }
+  },
+  "last": {
+   "about": "Hovers over the ground on the tip of its single leg like a spinning top, with bright rings around the foot. Two long necks curve out and up, one head looks left with bared teeth, the other looks right. The tail rises behind the body in the middle and carries a gigantic mushroom cap with a second one on top. No arms.",
+   "box": [
+    590,
+    -70,
+    700,
+    560
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. dy moves it up and down in the air. deg tilts it like a spinning top.",
+     "at": [
+      940,
+      435
+     ],
+     "range": {
+      "dy": [
+       -40,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ]
+     }
+    },
+    "last-spin": {
+     "what": "A turn around itself: sx from 1 to -1 and back to 1 is one full turn, and the heads change sides. Only while it spins (0.3 to 0.6 seconds for a turn). Never stop between 1 and -1, and keep it at 1 the rest of the time.",
+     "at": [
+      940.0,
+      435.0
+     ],
+     "range": {
+      "sx": [
+       -1,
+       1
+      ]
+     }
+    },
+    "last-float": {
+     "what": "Everything, as a slow hover. dy>0 sinks.",
+     "at": [
+      940.0,
+      312.2
+     ],
+     "range": {
+      "dy": [
+       -10,
+       10
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 64
+     }
+    },
+    "last-body": {
+     "what": "The body with its skirt of bristles, for breathing.",
+     "at": [
+      940.0,
+      312.2
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-core": {
+     "what": "The glowing spiral on the chest. Pulses.",
+     "at": [
+      940.0,
+      317.8
+     ],
+     "range": {
+      "sx": [
+       0.9,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.92,
+      "sy": 0.92
+     }
+    },
+    "last-neck-l": {
+     "what": "The left neck with its head. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      914.0,
+      304.8
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -36
+     }
+    },
+    "last-neck2-l": {
+     "what": "The upper half of the left neck. deg<0 bends the head out to the left, deg>0 bends it in.",
+     "at": [
+      817.7,
+      299.2
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -74
+     }
+    },
+    "last-head-l": {
+     "what": "The left head, the fierce one. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      830.3,
+      234.1
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 106
+     }
+    },
+    "last-neck-r": {
+     "what": "The right neck with its head. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      966.0,
+      304.8
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-neck2-r": {
+     "what": "The upper half of the right neck. deg>0 bends the head out to the right, deg<0 bends it in.",
+     "at": [
+      1063.2,
+      292.7
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 72
+     }
+    },
+    "last-head-r": {
+     "what": "The right head, the calm one. deg<0 lifts the nose, deg>0 lowers it.",
+     "at": [
+      1050.7,
+      224.8
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -106
+     }
+    },
+    "last-leg": {
+     "what": "The pointed leg under the body. deg swings it.",
+     "at": [
+      940.0,
+      349.4
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-whirl": {
+     "what": "The rings around the foot. sx and sy make them pulse, quick while it spins.",
+     "ids": [
+      "last-whirl",
+      "last-whirl-back"
+     ],
+     "at": [
+      940.0,
+      405.2
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.25
+      ],
+      "sy": [
+       0.7,
+       1.4
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The stalk with the giant cap, behind the body. deg sways it, sy stretches it.",
+     "at": [
+      944.6,
+      312.2
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.86
+     }
+    },
+    "last-cap": {
+     "what": "The giant double cap. deg tilts it, sx and sy make it pump like a jellyfish.",
+     "at": [
+      940.0,
+      109.5
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.9,
+       1.05
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-cap-top": {
+     "what": "The small cap on top. dy<0 lifts it off, deg tilts it.",
+     "at": [
+      940.0,
+      68.5
+     ],
+     "range": {
+      "dy": [
+       -16,
+       0
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "last-embers": {
+     "what": "Glowing spores in the air. dy>0 sinks, dy<0 rises.",
+     "at": [
+      940.0,
+      256.4
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -18,
+       18
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, both heads",
+     "show": [
+      "last-eyes-closed-l",
+      "last-eyes-closed-r"
+     ],
+     "hide": [
+      "last-eyes-open-l",
+      "last-eyes-open-r"
+     ]
+    },
+    "mouth-open": {
+     "what": "both heads roar",
+     "show": [
+      "last-mouth-open-l",
+      "last-mouth-open-r"
+     ],
+     "hide": [
+      "last-mouth-l",
+      "last-mouth-r"
+     ]
+    },
+    "mouth-calm": {
+     "what": "closed mouths without teeth, for sleeping",
+     "show": [
+      "last-mouth-calm-l",
+      "last-mouth-calm-r"
+     ],
+     "hide": [
+      "last-mouth-l",
+      "last-mouth-r"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows instead of angry ones",
+     "show": [
+      "last-brows-calm-l",
+      "last-brows-calm-r"
+     ],
+     "hide": [
+      "last-brows-l",
+      "last-brows-r"
+     ]
+    },
+    "landed": {
+     "what": "leg, rings and spores are gone, only for sleeping",
+     "show": [],
+     "hide": [
+      "last-leg-in",
+      "last-whirl-in",
+      "last-whirl-back-in",
+      "last-embers-in"
+     ]
+    },
+    "bristles-flat": {
+     "what": "the bristles under the neck lie flat, only for sleeping",
+     "show": [],
+     "hide": [
+      "last-bristles-1l",
+      "last-bristles-2l",
+      "last-bristles-1r",
+      "last-bristles-2r"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-calm",
+    "brows-calm",
+    "landed",
+    "bristles-flat"
+   ],
+   "ideas": {
+    "idle": "It hovers slowly up and down, the rings pulse, the giant cap pumps like a jellyfish, and the two heads move at different times.",
+    "working": "It spins: last-spin turns several times in a row with quick rings and a pulsing core, then hovers for a moment while both heads look around.",
+    "needs-you": "The left neck bends far out and lifts its head, the right one follows, brows-calm is on, and the cap tips like a hat, big first, then smaller.",
+    "startled": "Both necks jerk up and in, the cap snaps up, the small cap lifts off for a moment, then all settle.",
+    "celebrating": "It sinks, then shoots up spinning with both mouths open, the small cap jumps, and it comes to rest swaying like a top.",
+    "sleeping": "It has landed on its belly, both heads lie on the ground to the left and right, the giant cap covers it like a roof, and only the body breathes."
+   },
+   "raise": {
+    "last-cap": {
+     "deg": -15,
+     "dy": -35
+    },
+    "last-neck2-l": {
+     "deg": 25
+    },
+    "last-head-l": {
+     "deg": -20
+    },
+    "last-neck2-r": {
+     "deg": -25
+    },
+    "last-head-r": {
+     "deg": 20
+    }
+   }
+  }
+ }
+}

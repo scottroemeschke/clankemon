@@ -1,0 +1,1340 @@
+{
+ "about": "A hamster that is a corduroy bean bag. Its cheek pouches are stuffed sacks. It is soft, heavy and cozy: it never moves fast, everything sinks, spreads and wobbles after it, and after each effort it sinks down with a sigh. It sits with its bottom flat on the floor and both feet in front.",
+ "forms": {
+  "baby": {
+   "about": "A small, half-empty sack that sits and slumps to the right, with its slack end on the floor. Its head is tilted to the left, one ear is folded over, and both hands are at its mouth, nibbling.",
+   "box": [
+    -15,
+    120,
+    375,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed on the floor. dy<0 jumps. sy squashes and stretches it like a full sack.",
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything except the feet. deg<0 leans to the left, deg>0 to the right. The bottom stays on the floor.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-tail-hold",
+      "baby-arms-hold"
+     ],
+     "at": [
+      175,
+      445
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The sack. It breathes with sx and sy. sy<1 together with sx>1 lets it sink down with a sigh: head and arms sink with it.",
+     "at": [
+      175,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "sx": 1.08
+     }
+    },
+    "baby-head-sink": {
+     "follows": {
+      "joint": "baby-body",
+      "dy": {
+       "sy": -80
+      }
+     },
+     "at": [
+      175,
+      366
+     ]
+    },
+    "baby-tail-sink": {
+     "follows": {
+      "joint": "baby-body",
+      "dy": {
+       "sy": -22
+      }
+     },
+     "at": [
+      175,
+      424
+     ]
+    },
+    "baby-arms-sink": {
+     "follows": {
+      "joint": "baby-body",
+      "dy": {
+       "sy": -44
+      }
+     },
+     "at": [
+      175,
+      402
+     ]
+    },
+    "baby-head": {
+     "what": "The head with ears and cheeks. deg<0 tips it to the left, deg>0 to the right. dy>0 sinks it into the soft body.",
+     "at": [
+      142,
+      366
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 20,
+      "deg": -6
+     }
+    },
+    "baby-cheek-far": {
+     "what": "The left cheek pouch. sx and sy above 1 stuff it fuller, below 1 let it go slack. It bounces after every move.",
+     "at": [
+      126,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "sy": [
+       0.93,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 1.05
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. It twitches.",
+     "at": [
+      78,
+      282
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm, with its hand at the mouth. Small quick turns nibble.",
+     "at": [
+      98,
+      402
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 4
+     }
+    },
+    "baby-paw-far": {
+     "what": "The left hand at the wrist, with its small fingers. It pats and pushes.",
+     "at": [
+      116,
+      386
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot. It taps with its toes a little.",
+     "at": [
+      116,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "baby-cheek-near": {
+     "what": "The right cheek pouch. sx and sy above 1 stuff it fuller, below 1 let it go slack. It bounces after every move.",
+     "at": [
+      152,
+      326
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "sy": [
+       0.93,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 1.05
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. It twitches.",
+     "at": [
+      194,
+      264
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm, with its hand at the mouth. Small quick turns nibble.",
+     "at": [
+      190,
+      402
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dy": 4
+     }
+    },
+    "baby-paw-near": {
+     "what": "The right hand at the wrist, with its small fingers. It pats and pushes.",
+     "at": [
+      168,
+      388
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot. It taps with its toes a little.",
+     "at": [
+      166,
+      443
+     ],
+     "range": {
+      "deg": [
+       -9,
+       0
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The small cloth loop at the back that is its tail. It wags a bit.",
+     "at": [
+      282,
+      424
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      136,
+      294
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      136,
+      264
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": 58,
+     "dx": 22,
+     "dy": -20,
+     "sx": 1.5,
+     "sy": 1.5
+    },
+    "baby-head": {
+     "deg": -4
+    }
+   },
+   "ideas": {
+    "idle": "It nibbles: both hands make small quick moves at the mouth, the cheeks go in and out by turns, then it stops, looks up, and sinks a little to the right.",
+    "needs-you": "It holds one small hand up next to its head and looks at you, cheeks still.",
+    "celebrating": "It squashes down, hops like a soft bag with mouth-open and eyes-glad during the jump, lands flat and wide, and its cheeks bounce twice.",
+    "sleeping": "It has sunk into a flat little heap, its head on top. The cheeks and the body swell and sink slowly."
+   },
+   "fallen": {
+    "turn": 128,
+    "pose": {
+     "baby-head": {
+      "deg": 14
+     },
+     "baby-arm-far": {
+      "deg": -45
+     },
+     "baby-arm-near": {
+      "deg": 45
+     },
+     "baby-foot-far": {
+      "deg": 32
+     },
+     "baby-foot-near": {
+      "deg": -32
+     },
+     "baby-ear-far": {
+      "deg": -14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It sits upright with its feet in front, facing you. Two cheek pouches are wider than its body. The right hand pushes something into the right cheek, the left hand lies on its belly.",
+   "box": [
+    320,
+    20,
+    425,
+    460
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed on the floor. dy<0 jumps. sy squashes and stretches it like a full sack.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.89,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything except the feet. deg<0 leans to the left, deg>0 to the right. The bottom stays on the floor.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-tail-hold",
+      "grown-arm-far-hold",
+      "grown-arm-near-hold"
+     ],
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The sack. It breathes with sx and sy. sy<1 together with sx>1 lets it sink down with a sigh: head and arms sink with it.",
+     "at": [
+      530,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.76,
+      "sx": 1.09
+     }
+    },
+    "grown-head-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -150
+      }
+     },
+     "at": [
+      530,
+      296
+     ]
+    },
+    "grown-tail-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -42
+      }
+     },
+     "at": [
+      530,
+      404
+     ]
+    },
+    "grown-arm-far-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -124
+      }
+     },
+     "at": [
+      530,
+      322
+     ]
+    },
+    "grown-arm-near-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -96
+      }
+     },
+     "at": [
+      530,
+      350
+     ]
+    },
+    "grown-head": {
+     "what": "The head with ears and cheeks. deg<0 tips it to the left, deg>0 to the right. dy>0 sinks it into the soft body.",
+     "at": [
+      530,
+      296
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": -5
+     }
+    },
+    "grown-cheek-far": {
+     "what": "The left cheek pouch. sx and sy above 1 stuff it fuller, below 1 let it go slack. It bounces after every move.",
+     "at": [
+      516,
+      222
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "sy": [
+       0.93,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 1.05
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. It twitches.",
+     "at": [
+      448,
+      172
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm. Its hand lies on the belly and pats it. deg<0 lifts the hand toward the face.",
+     "at": [
+      444,
+      322
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-paw-far": {
+     "what": "The left hand at the wrist, with its small fingers. It pats and pushes.",
+     "at": [
+      498,
+      360
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left foot. It taps with its toes a little.",
+     "at": [
+      462,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "grown-cheek-near": {
+     "what": "The right cheek pouch. sx and sy above 1 stuff it fuller, below 1 let it go slack. It bounces after every move.",
+     "at": [
+      546,
+      222
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "sy": [
+       0.93,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 1.05
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. It twitches.",
+     "at": [
+      612,
+      176
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm. Its hand pushes against the right cheek from below. deg<0 pushes to the left into the cheek, dy<0 pushes up.",
+     "at": [
+      622,
+      350
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 12
+     }
+    },
+    "grown-paw-near": {
+     "what": "The right hand at the wrist, with its small fingers. It pats and pushes.",
+     "at": [
+      628,
+      312
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot. It taps with its toes a little.",
+     "at": [
+      596,
+      443
+     ],
+     "range": {
+      "deg": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The small cloth loop at the back that is its tail. It wags a bit.",
+     "at": [
+      652,
+      404
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      530,
+      182
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      530,
+      152
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": 20,
+     "dx": 22,
+     "dy": -24,
+     "sx": 1.15,
+     "sy": 1.85
+    },
+    "grown-paw-near": {
+     "sx": 1.15,
+     "sy": 0.72
+    },
+    "grown-head": {
+     "deg": -5
+    }
+   },
+   "ideas": {
+    "idle": "It pushes one more bit into its right cheek: the hand pushes up twice, the cheek swells, then it pats its belly and sinks down with a sigh.",
+    "working": "It stuffs busily: right hand up into the cheek in a steady beat, the two cheeks swell by turns, the eyes go left and right for more. At the end both cheeks are full, and it settles.",
+    "needs-you": "It holds its right hand high up next to its head, cheeks full, and looks at you calmly.",
+    "celebrating": "It squashes down, hops heavily with mouth-open and eyes-glad during the jump, lands wide, and the cheeks bounce up and down twice.",
+    "sleeping": "It has sunk down into itself, its head deep between the shoulders, resting on its own cheeks. Slow, deep breaths."
+   },
+   "fallen": {
+    "turn": 95,
+    "pose": {
+     "grown-body": {
+      "sx": 0.93,
+      "sy": 1.03
+     },
+     "grown-head": {
+      "deg": 13
+     },
+     "grown-arm-far": {
+      "deg": 75,
+      "dx": 6
+     },
+     "grown-arm-near": {
+      "deg": 50
+     },
+     "grown-foot-far": {
+      "deg": 45,
+      "dx": 10
+     },
+     "grown-foot-near": {
+      "deg": -40,
+      "dx": -8
+     },
+     "grown-ear-near": {
+      "deg": 30
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge bean bag of a hamster that has sunk into itself. A small, content face sits in the hollow on top. Two short arms and two feet barely reach out of the heap. The backrest is behind it on the right. It hardly moves, but when it does, the whole mass wobbles.",
+   "box": [
+    620,
+    -40,
+    620,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed on the floor. dy<0 jumps. sy squashes and stretches it like a full sack.",
+     "at": [
+      942,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything except the feet. deg<0 leans to the left, deg>0 to the right. The bottom stays on the floor.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold",
+      "last-tail-hold",
+      "last-arm-far-hold",
+      "last-arm-near-hold"
+     ],
+     "at": [
+      942,
+      445
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The sack. It breathes with sx and sy. sy<1 together with sx>1 lets it sink down with a sigh: head and arms sink with it.",
+     "at": [
+      942,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.06
+      ],
+      "sy": [
+       0.94,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.84,
+      "sx": 1.05
+     }
+    },
+    "last-head-sink": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -206
+      }
+     },
+     "at": [
+      942,
+      240
+     ]
+    },
+    "last-tail-sink": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -124
+      }
+     },
+     "at": [
+      942,
+      322
+     ]
+    },
+    "last-arm-far-sink": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -158
+      }
+     },
+     "at": [
+      942,
+      288
+     ]
+    },
+    "last-arm-near-sink": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -156
+      }
+     },
+     "at": [
+      942,
+      290
+     ]
+    },
+    "last-head": {
+     "what": "The head with ears and cheeks. deg<0 tips it to the left, deg>0 to the right. dy>0 sinks it into the soft body.",
+     "at": [
+      886,
+      240
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 32,
+      "deg": -5
+     }
+    },
+    "last-cheek-far": {
+     "what": "The left cheek pouch. sx and sy above 1 stuff it fuller, below 1 let it go slack. It bounces after every move.",
+     "at": [
+      872,
+      162
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "sy": [
+       0.93,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 1.05
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. It twitches.",
+     "at": [
+      816,
+      118
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm, which sticks out to the left. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      792,
+      288
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "last-paw-far": {
+     "what": "The left hand at the wrist, with its small fingers. It pats and pushes.",
+     "at": [
+      738,
+      286
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-foot-far": {
+     "what": "The left foot. It taps with its toes a little.",
+     "at": [
+      790,
+      443
+     ],
+     "range": {
+      "deg": [
+       0,
+       9
+      ]
+     }
+    },
+    "last-cheek-near": {
+     "what": "The right cheek pouch. sx and sy above 1 stuff it fuller, below 1 let it go slack. It bounces after every move.",
+     "at": [
+      900,
+      160
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.12
+      ],
+      "sy": [
+       0.93,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 1.05
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. It twitches.",
+     "at": [
+      952,
+      112
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm, whose hand rests on the edge of the belly. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      1024,
+      290
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-paw-near": {
+     "what": "The right hand at the wrist, with its small fingers. It pats and pushes.",
+     "at": [
+      972,
+      297
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-foot-near": {
+     "what": "The right foot. It taps with its toes a little.",
+     "at": [
+      1014,
+      443
+     ],
+     "range": {
+      "deg": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The small cloth loop at the back that is its tail. It wags a bit.",
+     "at": [
+      1150,
+      322
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      884,
+      128
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      884,
+      98
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the jump of the celebration, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 66,
+     "dx": -26,
+     "dy": -46,
+     "sx": 1.45,
+     "sy": 1.35
+    },
+    "last-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, pats its belly once with the right hand, shifts its weight, and the whole heap sinks a bit deeper with a sigh. The cheeks wobble after it.",
+    "working": "It sorts what it has: the head turns slowly left and right, the cheeks shift by turns, both hands pat the heap in a slow, steady beat.",
+    "needs-you": "It holds its left hand high up next to its head and looks at you with a content face.",
+    "celebrating": "The whole heap squashes down, gives one low heavy hop with mouth-open and eyes-glad during it, lands very wide, and wobbles twice. Both arms go up.",
+    "sleeping": "The heap has spread out, the head has sunk into the hollow. Very slow, very deep breaths."
+   },
+   "fallen": {
+    "turn": 97,
+    "pose": {
+     "last-body": {
+      "sx": 0.8,
+      "sy": 1.08
+     },
+     "last-head": {
+      "deg": 12,
+      "dx": 14
+     },
+     "last-arm-far": {
+      "deg": 55,
+      "dx": 30
+     },
+     "last-arm-near": {
+      "deg": 50,
+      "dx": -14
+     },
+     "last-foot-far": {
+      "deg": 40,
+      "dx": 40
+     },
+     "last-foot-near": {
+      "deg": -35,
+      "dx": -22
+     },
+     "last-tail": {
+      "dx": -44
+     },
+     "last-ear-near": {
+      "deg": 25
+     }
+    }
+   }
+  }
+ }
+}

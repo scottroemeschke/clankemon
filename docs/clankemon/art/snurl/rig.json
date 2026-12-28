@@ -1,0 +1,1009 @@
+{
+ "about": "A dreamy snail whose shell is a rolled-up fern frond. It is soft, slow and unhurried, and looks at one thing for a very long time. No legs, no arms: it has a flat foot, two curled feelers on its head that it can push out and pull in, and the fern on its back.",
+ "forms": {
+  "baby": {
+   "about": "A tiny snail. It lies on the ground with its chin down, the round head to the left and a tight fuzzy fern curl on its back. It has no legs, only a flat foot with a wavy hem.",
+   "box": [
+    -20,
+    118,
+    390,
+    342
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole snail, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      173.0,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing: the low body behind the head.",
+     "at": [
+      201.5,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "baby-curl": {
+     "what": "The fern curl on its back. deg<0 leans it forward to the left, deg>0 back. sx and sy: it swells when the snail breathes.",
+     "at": [
+      228.1,
+      402
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 5,
+      "sy": 0.95
+     }
+    },
+    "baby-head": {
+     "what": "The big round head with feelers, chin on the ground. dy<0 lifts it. deg<0 tilts to the left, deg>0 lifts the face to the right.",
+     "at": [
+      106.5,
+      436
+     ],
+     "range": {
+      "dy": [
+       -16,
+       2
+      ],
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 3,
+      "dx": 4
+     }
+    },
+    "baby-feeler-far": {
+     "what": "The left feeler on top of the head, with a curled tip. dy<0 pushes it out of the head and makes it longer, dy>0 pulls it in, as snails do. deg<0 leans it to the left.",
+     "at": [
+      68.5,
+      300
+     ],
+     "range": {
+      "dy": [
+       -24,
+       20
+      ],
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": -14
+     }
+    },
+    "baby-feeler-far-curl": {
+     "what": "The curled tip of the left feeler. deg>0 rolls it open upward, deg<0 rolls it in.",
+     "at": [
+      63.8,
+      266
+     ],
+     "range": {
+      "deg": [
+       -24,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-feeler-near": {
+     "what": "The right feeler, a mirror image. dy<0 makes it longer, dy>0 pulls it in. deg>0 leans it to the right.",
+     "at": [
+      142.6,
+      296
+     ],
+     "range": {
+      "dy": [
+       -24,
+       20
+      ],
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": 14
+     }
+    },
+    "baby-feeler-near-curl": {
+     "what": "The curled tip of the right feeler. deg<0 rolls it open upward, deg>0 rolls it in.",
+     "at": [
+      147.3,
+      262
+     ],
+     "range": {
+      "deg": [
+       -30,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look at one spot far away for a long time. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ],
+     "at": [
+      106.5,
+      364
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "Heavy green upper lids. dy<0 opens the eyes wide, dy>0 makes it dreamy and almost asleep.",
+     "ids": [
+      "baby-lid-a",
+      "baby-lid-b"
+     ],
+     "at": [
+      106.5,
+      354
+     ],
+     "range": {
+      "dy": [
+       -9,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "A big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails.",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "Laughing, bent eyes. On during the jump when it celebrates. Never while it sleeps or talks.",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-feeler-far": {
+     "dy": -52,
+     "deg": -6,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "baby-feeler-far-curl": {
+     "deg": 30
+    }
+   },
+   "fallen": {
+    "turn": 174,
+    "pose": {
+     "baby-curl": {
+      "sy": 0.8,
+      "deg": 4
+     },
+     "baby-head": {
+      "deg": -8,
+      "dy": -4,
+      "sy": 0.86,
+      "sx": 1.05
+     },
+     "baby-feeler-far": {
+      "deg": -62,
+      "dy": -2
+     },
+     "baby-feeler-near": {
+      "deg": 35,
+      "dy": -4
+     },
+     "baby-lids": {
+      "dy": -8
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It gazes at one spot with its chin on the ground. One feeler slowly comes out a bit longer and goes back in. The curl breathes.",
+    "needs-you": "The left feeler is pushed far out and stands up high above its head. Its curled tip waves a little. It looks at the human, eyes a bit wider, mouth closed.",
+    "celebrating": "It squashes, hops up with its whole foot, both feelers shoot out long, a big laugh with eyes-glad, then it plops down.",
+    "sleeping": "The feelers are pulled in, the head has sunk to the ground, and the curl on its back rises and falls slowly.",
+    "stuck": "It lies on its curl with the flat foot in the air. Its eyes stay OPEN and dazed. The feelers hang limp and twitch."
+   }
+  },
+  "grown": {
+   "about": "A snail that stands up on a long flat foot, neck stretched up at the left with a round head on top. On its back it carries an open fern crozier high up, with small leaflets along the outer edge. It has no legs or arms.",
+   "box": [
+    285,
+    50,
+    490,
+    410
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole snail, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      532.0,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the long low body.",
+     "at": [
+      575.0,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "grown-frond": {
+     "what": "The whole fern on its back, from the root. deg<0 leans it forward to the left, deg>0 back. sy>1 stretches it up.",
+     "at": [
+      639.9,
+      408
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -2,
+      "sy": 0.85,
+      "sx": 1.03
+     }
+    },
+    "grown-coil": {
+     "what": "The rolled upper part of the fern. deg>0 opens it upward, deg<0 lets it nod down to the left.",
+     "at": [
+      656.2,
+      205
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "grown-head": {
+     "what": "The head with its feelers, on the neck. dy>0 lowers it and the neck gets shorter by itself, dy<0 stretches the neck up. deg tilts it.",
+     "at": [
+      408.8,
+      306
+     ],
+     "range": {
+      "dy": [
+       -14,
+       46
+      ],
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 117,
+      "deg": -4,
+      "dx": -4
+     }
+    },
+    "grown-neck": {
+     "follows": {
+      "joint": "grown-head",
+      "sy": {
+       "dy": -0.0047
+      }
+     },
+     "at": [
+      412.6,
+      446
+     ]
+    },
+    "grown-feeler-far": {
+     "what": "The left feeler on top of the head, with a curled tip. dy<0 pushes it out of the head and makes it longer, dy>0 pulls it in, as snails do. deg<0 leans it to the left.",
+     "at": [
+      372.5,
+      206
+     ],
+     "range": {
+      "dy": [
+       -24,
+       20
+      ],
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": -14
+     }
+    },
+    "grown-feeler-far-curl": {
+     "what": "The curled tip of the left feeler. deg>0 rolls it open upward, deg<0 rolls it in.",
+     "at": [
+      361.1,
+      150
+     ],
+     "range": {
+      "deg": [
+       -24,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-feeler-near": {
+     "what": "The right feeler, a mirror image. dy<0 makes it longer, dy>0 pulls it in. deg>0 leans it to the right.",
+     "at": [
+      447.0,
+      202
+     ],
+     "range": {
+      "dy": [
+       -24,
+       20
+      ],
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": 14
+     }
+    },
+    "grown-feeler-near-curl": {
+     "what": "The curled tip of the right feeler. deg<0 rolls it open upward, deg>0 rolls it in.",
+     "at": [
+      458.5,
+      146
+     ],
+     "range": {
+      "deg": [
+       -30,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look at one spot far away for a long time. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ],
+     "at": [
+      403.1,
+      246
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Heavy green upper lids. dy<0 opens the eyes wide, dy>0 makes it dreamy and almost asleep.",
+     "ids": [
+      "grown-lid-a",
+      "grown-lid-b"
+     ],
+     "at": [
+      403.1,
+      236
+     ],
+     "range": {
+      "dy": [
+       -9,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "A big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails.",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "Laughing, bent eyes. On during the jump when it celebrates. Never while it sleeps or talks.",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-feeler-far": {
+     "dy": -62,
+     "deg": -4,
+     "sx": 1.2,
+     "sy": 1.2
+    },
+    "grown-feeler-far-curl": {
+     "deg": 30
+    },
+    "grown-head": {
+     "dy": 14
+    }
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-frond": {
+      "sy": 0.6,
+      "sx": 1.08
+     },
+     "grown-coil": {
+      "deg": -6
+     },
+     "grown-head": {
+      "dy": 84,
+      "deg": -14
+     },
+     "grown-feeler-far": {
+      "deg": -50,
+      "dy": -16
+     },
+     "grown-feeler-near": {
+      "deg": 40
+     },
+     "grown-lids": {
+      "dy": -8
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It looks at one spot for the whole time. The fern on its back slowly opens a tiny bit and closes again. One feeler gets longer and shorter.",
+    "working": "It stretches its neck up and down slowly and the feelers feel the air one after the other, in turns: one goes out while the other goes in. The eyes follow, and the coil rolls open and shut.",
+    "needs-you": "The left feeler is pushed far out and stands high above its head. Its curled tip waves a little. It looks at the human, mouth closed.",
+    "celebrating": "It ducks its neck, then hops up with its whole foot, both feelers shoot out, the fern swings back, a big laugh with eyes-glad.",
+    "sleeping": "The neck is pulled in, the chin lies on the ground, the feelers are pulled in, and the fern has sunk down on its back. It breathes slowly and the coil nods.",
+    "stuck": "It lies upside down on its fern with the flat foot in the air. Its eyes stay OPEN and dazed. The feelers hang limp and twitch."
+   }
+  },
+  "last": {
+   "about": "A huge heavy snail that lies on its wide foot. The broad head with bushy rusty brows is low at the left. A thick fern frond grows from its rump and arches over its whole back like a palm, with long leaflets that hang down. The tip of the frond is still curled and hangs over its head. No legs or arms.",
+   "box": [
+    625,
+    -105,
+    605,
+    565
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole snail, fixed at the ground. dy<0 hops, heavily. sy squashes and stretches.",
+     "at": [
+      933.7,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the body under the frond.",
+     "at": [
+      942.8,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.015
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     }
+    },
+    "last-chest": {
+     "what": "Breathing: the thick neck under the chin.",
+     "at": [
+      793.4,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "last-frond": {
+     "what": "The whole frond with all leaflets, from its root at the rump. deg>0 leans it back, deg<0 forward. sy: it rises and sinks with each breath.",
+     "at": [
+      1123.8,
+      410
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ],
+      "sx": [
+       0.985,
+       1.015
+      ],
+      "sy": [
+       0.96,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "last-tip": {
+     "what": "The front half of the frond with the curled tip. deg>0 lifts it up and it opens, deg<0 lets it hang lower over the head.",
+     "at": [
+      1029.6,
+      100
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "last-leaf-1": {
+     "what": "A leaflet that hangs at the back. It sways.",
+     "at": [
+      1120.1,
+      300
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-leaf-2": {
+     "what": "A long leaflet that hangs down. It sways.",
+     "at": [
+      1098.4,
+      220
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-leaf-3": {
+     "what": "A long leaflet that hangs down in the middle. It sways.",
+     "at": [
+      1055.0,
+      150
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-leaf-4": {
+     "what": "A long leaflet of the front half. It sways.",
+     "at": [
+      998.9,
+      108
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-leaf-5": {
+     "what": "A leaflet behind the head. It sways.",
+     "at": [
+      940.9,
+      88
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     }
+    },
+    "last-leaf-6": {
+     "what": "The small leaflet next to the curled tip. It sways.",
+     "at": [
+      888.5,
+      86
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The broad, heavy head with feelers. dy>0 lowers the chin to the ground, dy<0 lifts it. deg tilts it.",
+     "at": [
+      807.0,
+      400
+     ],
+     "range": {
+      "dy": [
+       -12,
+       20
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 36,
+      "deg": -3
+     }
+    },
+    "last-feeler-far": {
+     "what": "The left feeler on top of the head, with a curled tip. dy<0 pushes it out of the head and makes it longer, dy>0 pulls it in, as snails do. deg<0 leans it to the left.",
+     "at": [
+      738.2,
+      268
+     ],
+     "range": {
+      "dy": [
+       -24,
+       20
+      ],
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": -14
+     }
+    },
+    "last-feeler-far-curl": {
+     "what": "The curled tip of the left feeler. deg>0 rolls it open upward, deg<0 rolls it in.",
+     "at": [
+      723.7,
+      216
+     ],
+     "range": {
+      "deg": [
+       -24,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-feeler-near": {
+     "what": "The right feeler, a mirror image. dy<0 makes it longer, dy>0 pulls it in. deg>0 leans it to the right.",
+     "at": [
+      836.0,
+      264
+     ],
+     "range": {
+      "dy": [
+       -24,
+       20
+      ],
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": 14
+     }
+    },
+    "last-feeler-near-curl": {
+     "what": "The curled tip of the right feeler. deg<0 rolls it open upward, deg>0 rolls it in.",
+     "at": [
+      848.6,
+      214
+     ],
+     "range": {
+      "deg": [
+       -30,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look at one spot far away for a long time. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ],
+     "at": [
+      785.3,
+      320
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "Heavy green upper lids. dy<0 opens the eyes wide, dy>0 makes it dreamy and almost asleep.",
+     "ids": [
+      "last-lid-a",
+      "last-lid-b"
+     ],
+     "at": [
+      785.3,
+      310
+     ],
+     "range": {
+      "dy": [
+       -9,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "A big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails.",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "Laughing, bent eyes. On during the jump when it celebrates. Never while it sleeps or talks.",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-tip": {
+     "deg": 34
+    },
+    "last-feeler-far": {
+     "dy": -58,
+     "deg": -10,
+     "sx": 1.15,
+     "sy": 1.15
+    },
+    "last-feeler-far-curl": {
+     "deg": 30
+    }
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-frond": {
+      "sy": 0.66,
+      "sx": 1.0
+     },
+     "last-tip": {
+      "deg": 4
+     },
+     "last-head": {
+      "dy": 14,
+      "deg": -10
+     },
+     "last-feeler-far": {
+      "deg": -45,
+      "dy": -14
+     },
+     "last-feeler-near": {
+      "deg": 20
+     },
+     "last-lids": {
+      "dy": -8
+     }
+    }
+   },
+   "ideas": {
+    "idle": "It rests under its frond and looks at one spot. The leaflets sway one after the other, as in a light wind, and the curled tip nods.",
+    "working": "The curled tip rolls up and down slowly over its head, leaflets rustle in a wave from the back to the front, the head nods along and the feelers feel the air in turns.",
+    "needs-you": "The front of the frond is lifted high, and the left feeler stands up long. Both stay up. The curled tip waves a little. It looks at the human, mouth closed.",
+    "celebrating": "It sinks down, then its heavy body bounces up, the front of the frond flies up, all leaflets swing out, a big laugh with eyes-glad, then it lands with its weight and the leaflets settle.",
+    "sleeping": "The chin lies on the ground, the feelers are pulled in, the tip of the frond hangs low over the head like a blanket, and everything rises and sinks slowly.",
+    "stuck": "It lies upside down on its frond with the wide foot in the air. Its eyes stay OPEN and dazed. Leaflets and feelers hang limp and twitch."
+   }
+  }
+ }
+}

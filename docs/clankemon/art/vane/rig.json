@@ -1,0 +1,980 @@
+{
+ "about": "A rooster made of bent copper sheets. It's stern, bossy and always on time: chest out, chin up, and it moves in short, exact steps with a stop after each one, like clockwork. Thin sheets such as comb and tail tremble a little after each stop.",
+ "forms": {
+  "baby": {
+   "about": "A chick as round as a kettle, of shiny new copper, on two small feet. It looks left, with its beak wide open for its first crow, but only a peep comes out. Light and wobbly.",
+   "box": [
+    20,
+    150,
+    360,
+    320
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole chick, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The round body with everything on it: face, comb, wings and tail. Only the feet stay. dy>0 sits down, deg>0 leans back to crow, deg<0 leans forward (left), like a wobbling kettle.",
+     "ids": [
+      "baby-body-hold"
+     ],
+     "at": [
+      170,
+      436
+     ],
+     "range": {
+      "dy": [
+       -5,
+       5
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 9,
+      "deg": -5
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the round body, with everything on it.",
+     "at": [
+      170,
+      434
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The face on the ball: eyes and beak. It slides over the ball: dx<0 looks further left, dy<0 looks up, dy>0 looks down.",
+     "at": [
+      150,
+      340
+     ],
+     "range": {
+      "dx": [
+       -6,
+       8
+      ],
+      "dy": [
+       -8,
+       6
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "dx": -2
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      148,
+      330
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-comb": {
+     "what": "The red comb on top, thin sheet metal. It trembles: small, quick deg.",
+     "at": [
+      172,
+      282
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sy": [
+       0.85,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "sy": 0.92
+     }
+    },
+    "baby-tail": {
+     "what": "Two short tail feathers behind it, pointing up right. deg<0 up, deg>0 down.",
+     "at": [
+      232,
+      335
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-wing-near": {
+     "what": "The stub of a wing on the right side. deg<0 lifts it out to the right and up, deg>0 presses it to the body. It flaps quickly.",
+     "at": [
+      224,
+      360
+     ],
+     "range": {
+      "deg": [
+       -60,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-wing-near-tip": {
+     "what": "The feathers of that wing. deg<0 bends them up, deg>0 down.",
+     "at": [
+      226,
+      366
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     }
+    },
+    "baby-wing-far": {
+     "what": "The stub of a wing on the left side. deg>0 lifts it out to the left and up.",
+     "at": [
+      110,
+      370
+     ],
+     "range": {
+      "deg": [
+       -6,
+       50
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left foot, flat on the ground. dy<0 lifts it: it stamps.",
+     "at": [
+      134,
+      438
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The right foot, flat on the ground. dy<0 lifts it: it stamps.",
+     "at": [
+      208,
+      438
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-peep",
+      "baby-mouth-shut-hold"
+     ]
+    },
+    "mouth-shut": {
+     "what": "the beak closed. Normally it is open for its little crow. On while it is quiet, waits or listens, and off when it peeps",
+     "show": [
+      "baby-mouth-shut"
+     ],
+     "hide": [
+      "baby-mouth-peep"
+     ]
+    }
+   },
+   "asleep": [
+    "mouth-shut"
+   ],
+   "raise": {
+    "baby-wing-near": {
+     "deg": -158,
+     "sx": 1.15,
+     "sy": 1.5,
+     "dx": 26,
+     "dy": -14
+    },
+    "baby-wing-near-tip": {
+     "deg": 6
+    },
+    "baby-hip": {
+     "deg": -3
+    },
+    "baby-wing-far": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It takes a breath, leans back and peeps: comb and tail tremble. Then it closes its beak (mouth-shut), waits, and looks if anybody got up.",
+    "needs-you": "It holds its little wing straight up next to its comb and looks at you. The beak is closed: mouth-shut is on the whole time.",
+    "celebrating": "It squashes flat, then hops up with both wings spread, a big laugh with mouth-open and eyes-glad from 0.45 to 1.7 seconds, lands and wobbles like a kettle.",
+    "sleeping": "The ball sits on its feet and leans forward a bit, the beak is closed. It breathes deeply. Now and then a wing flicks and the comb trembles."
+   }
+  },
+  "grown": {
+   "about": "A rooster in profile, looks left, as stiff as the sign on a roof. Big chest, high head, two strong legs apart, a tall tail of sickle feathers at the right. Medium weight.",
+   "box": [
+    325,
+    10,
+    450,
+    470
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole rooster, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      525,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, wing, tail, neck and head, as stiff as a sign. deg>0 rears back with the chest out, deg<0 bows forward (left). dy>0 crouches.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-neck-hold"
+     ],
+     "at": [
+      526,
+      372
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 55,
+      "deg": -2
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      526,
+      374
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The big sickle tail behind it, thin metal sheets that spring. deg<0 up and forward, deg>0 down.",
+     "at": [
+      602,
+      280
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "grown-wing": {
+     "what": "The folded wing on its side, points right. deg<0 lifts it up.",
+     "at": [
+      483,
+      294
+     ],
+     "range": {
+      "deg": [
+       -45,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-wing-tip": {
+     "what": "The long feathers of the wing. deg<0 bends them up, deg>0 down.",
+     "at": [
+      512,
+      298
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-neck": {
+     "what": "The neck with its collar of metal feathers and the head. deg<0 bends it forward and down (left), deg>0 throws it back to crow. dy>0 pulls it in.",
+     "at": [
+      468,
+      296
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 22
+     }
+    },
+    "grown-head": {
+     "what": "The head with beak, comb and wattle, looks left. deg>0 lifts the beak, deg<0 lowers it. dx<0 pushes it forward, like a rooster that walks.",
+     "at": [
+      458,
+      218
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ],
+      "dx": [
+       -9,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 12
+     }
+    },
+    "grown-comb": {
+     "what": "The red comb, thin sheet metal. It trembles: small, quick deg.",
+     "at": [
+      460,
+      184
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ]
+     }
+    },
+    "grown-pupil-near": {
+     "what": "The pupil. dx looks left and right a little.",
+     "at": [
+      440,
+      195
+     ],
+     "range": {
+      "dx": [
+       -2,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-brow": {
+     "what": "The straight lid over the eye. dy<0 raises it: surprised. dy>0 lowers it: stricter.",
+     "at": [
+      440,
+      184
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The front leg, at the left, stands on the ground. dy<0 lifts the foot: it stamps. deg>0 swings it forward (left).",
+     "at": [
+      461,
+      370
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "grown-thigh-near": {
+     "at": [
+      461,
+      397
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     }
+    },
+    "grown-leg-far": {
+     "what": "The back leg, at the right, stands on the ground. dy<0 lifts the foot: it stamps. deg>0 swings it forward (left).",
+     "at": [
+      552,
+      370
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "grown-thigh-far": {
+     "at": [
+      552,
+      397
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -92,
+     "dx": 46,
+     "dy": -34,
+     "sx": 1.12,
+     "sy": 1.12
+    },
+    "grown-wing-tip": {
+     "deg": -4
+    },
+    "grown-hip": {
+     "deg": 2
+    },
+    "grown-tail": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It stands stiffly with its chest out. The head turns in small, exact jerks: beak up, stop, beak down, stop. The comb trembles after each stop, the tail springs.",
+    "working": "It marches on the spot like a guard: left foot, right foot, always the same beat. With each step the head jerks forward and back, the tail springs and the wing taps against its side. It never stops.",
+    "needs-you": "It holds one wing straight up above its back, higher than its comb, and looks at you calmly, chin up.",
+    "celebrating": "It bows deeply, then jumps, throws the head back to crow and the wing up, with mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands, everything rattles, and it stands to attention again.",
+    "sleeping": "It has sat down over its feet, the beak rests on its chest. It breathes deeply, the tail sinks and rises, the comb trembles."
+   }
+  },
+  "last": {
+   "about": "A mountain of an old rooster, turned a bit toward you, looks left. Its feathers lie over each other like an old green copper roof, and its huge chest is polished copper. Two thick, short legs. It is very heavy and slow, and quite sure that it is right.",
+   "box": [
+    690,
+    -75,
+    560,
+    555
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole huge rooster, fixed at the feet. dy<0 jumps, never high. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, chest, wing, tail, neck and head. dy>0 crouches, deg>0 rears back with the chest out, deg<0 leans forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-wing-hold",
+      "last-neck-hold"
+     ],
+     "at": [
+      930,
+      378
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 50
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the mighty chest and the back.",
+     "at": [
+      930,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The heavy tail behind it, falls down to the right like a roof. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1040,
+      226
+     ],
+     "range": {
+      "deg": [
+       -10,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-wing": {
+     "what": "The big folded wing on its side, hangs down to the right. deg<0 lifts it out to the right and up.",
+     "at": [
+      966,
+      226
+     ],
+     "range": {
+      "deg": [
+       -40,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-wing-tip": {
+     "what": "The long feathers of the wing. deg<0 bends them up, deg>0 down.",
+     "at": [
+      980,
+      240
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The cape of roof feathers around the neck, with the head on it. deg<0 bends it forward (left), deg>0 back. dy>0 pulls the head in, dy<0 stretches it up. sx and sy above 1 bristle the feathers.",
+     "at": [
+      880,
+      240
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       8
+      ],
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": -4
+     }
+    },
+    "last-head": {
+     "what": "The head with beak, comb and wattles, looks left. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      868,
+      184
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dx": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 16
+     }
+    },
+    "last-comb": {
+     "what": "The big red comb, thin sheet metal. It trembles: small, quick deg.",
+     "at": [
+      872,
+      118
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "sy": [
+       0.93,
+       1.08
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      858,
+      132
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-brow": {
+     "what": "The two straight lids. dy<0 raises them: surprised. dy>0 lowers them: stricter.",
+     "at": [
+      858,
+      120
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg, thick and short, stands on the ground. dy<0 lifts the foot: it stamps.",
+     "at": [
+      846,
+      380
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-thigh-far": {
+     "at": [
+      846,
+      396
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     }
+    },
+    "last-leg-near": {
+     "what": "The right leg, thick and short, stands on the ground. dy<0 lifts the foot: it stamps.",
+     "at": [
+      984,
+      380
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-thigh-near": {
+     "at": [
+      984,
+      396
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -124,
+     "dx": 34,
+     "dy": -62,
+     "sx": 1.12,
+     "sy": 1.2
+    },
+    "last-wing-tip": {
+     "deg": -4
+    },
+    "last-hip": {
+     "deg": 1
+    },
+    "last-tail": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, and the chest swells. Once it lifts its beak and looks around to see if everybody is at work. The feathers of the cape bristle and settle.",
+    "working": "It conducts the day: one heavy foot stamps the beat, then the other, the head nods with each beat, the wing lifts and claps down against its side. It never stops.",
+    "needs-you": "It holds its big wing up high above its back, next to its comb, and looks at you calmly.",
+    "celebrating": "It crouches deeply, heaves itself off the ground, the wing flies up, the cape bristles, with mouth-open and eyes-glad from 0.45 to 1.7 seconds. It lands like a bell, and everything trembles.",
+    "sleeping": "It has sunk to the ground over its feet, a green hill. The beak lies on its chest. The chest swells deeply, the cape rises and falls a bit later, the tail sinks."
+   }
+  }
+ }
+}

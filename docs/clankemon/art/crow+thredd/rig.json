@@ -1,0 +1,1191 @@
+{
+ "about": "A Dimetrodon with lavender skin and a sail on its back that's a pink thundercloud between spines of forked lightning. Slow to warm up: it's heavy, sleepy and unhurried in the morning, and the more it has been in the sun, the livelier it gets. It moves like a big, lazy lizard, and then lightning runs through its sail.",
+ "forms": {
+  "baby": {
+   "about": "It lies flat on its belly with its chin on the floor, half asleep, and looks at you from under heavy lids. Three little spines on its back hold one puff of cloud.",
+   "box": [
+    -45,
+    165,
+    430,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, flat on the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.08
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, puff and head together. dy<0 pushes it up a little from the floor, deg>0 lifts the head end, deg<0 presses it down.",
+     "ids": [
+      "baby-sail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      280,
+      440
+     ],
+     "range": {
+      "dy": [
+       -7,
+       1
+      ],
+      "deg": [
+       -1,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 1
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      240,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head, chin on the floor. dy<0 lifts it, deg>0 turns the nose up, deg<0 down. It's heavy, so it sinks back slowly.",
+     "at": [
+      196,
+      410
+     ],
+     "range": {
+      "dy": [
+       -16,
+       1
+      ],
+      "deg": [
+       -3,
+       12
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -2,
+      "dy": 1
+     }
+    },
+    "baby-sail": {
+     "what": "The puff of cloud with the little spines, on the back. sx and sy puff it up and let it shrink, deg sways it, dy<0 lets it hop.",
+     "at": [
+      246,
+      352
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.9,
+       1.12
+      ],
+      "sy": [
+       0.86,
+       1.14
+      ],
+      "dy": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.88,
+      "sx": 1.05,
+      "deg": 4
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail at the right, tip up. deg<0 raises it, deg>0 lowers it. It wags.",
+     "at": [
+      276,
+      425
+     ],
+     "range": {
+      "deg": [
+       -18,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-arm-far": {
+     "what": "The front leg at the left, behind the head. deg>0 swings it forward (left) and up.",
+     "at": [
+      98,
+      376
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The toes of the front leg at the left. deg>0 lifts them.",
+     "at": [
+      56,
+      432
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The short front leg at the right, beside the head. deg>0 swings it forward (left).",
+     "at": [
+      232,
+      408
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The short hind leg. deg<0 kicks it back (right), deg>0 forward.",
+     "at": [
+      288,
+      415
+     ],
+     "range": {
+      "deg": [
+       -12,
+       6
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      118,
+      374
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide: awake or startled. dy>0 closes them further: sleepy.",
+     "at": [
+      118,
+      360
+     ],
+     "range": {
+      "dy": [
+       -19,
+       9
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "The brows. dy<0 raises them.",
+     "at": [
+      120,
+      335
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 116,
+     "dx": -34,
+     "dy": 2
+    },
+    "baby-foot-far": {
+     "deg": -14
+    },
+    "baby-head": {
+     "dy": -8,
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "It lies there and breathes, slowly and deeply. The lids sink, nearly shut, and come up again. The puff on its back rises and falls a little later than the body.",
+    "needs-you": "Chin nearly on the floor, but one front leg is held up high beside its head, and it blinks slowly. The hand tips a little.",
+    "startled": "The lids fly open, the head comes up with a jerk, the puff bursts up, then everything sinks back to the floor.",
+    "celebrating": "It pushes itself up, and hops on its belly like a pancake, with eyes-glad and mouth-open from 0.45 to 1.7 seconds. The puff hops a little later than the body, and the tail wags fast. Then it goes flat again, exhausted.",
+    "sleeping": "Flat on the floor, eyes closed, deep slow breaths. The puff swells and shrinks.",
+    "stuck": "Its eyes stay OPEN and dazed. It has rolled onto its back, the short legs hang in the air."
+   },
+   "fallen": {
+    "turn": 172,
+    "pose": {
+     "baby-sail": {
+      "sy": 0.5,
+      "sx": 1.1,
+      "dy": 6
+     },
+     "baby-head": {
+      "deg": 14,
+      "dy": -4
+     },
+     "baby-arm-far": {
+      "deg": -10
+     },
+     "baby-foot-far": {
+      "deg": 20
+     },
+     "baby-arm-near": {
+      "deg": -8,
+      "dy": 14
+     },
+     "baby-leg-near": {
+      "deg": -12,
+      "dy": 10
+     },
+     "baby-tail": {
+      "deg": -25
+     },
+     "baby-lids": {
+      "dy": -14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It has pushed up its chest on straight front legs, but its rump still sits on the floor. It holds its face to the left into the sun, with half-closed, content eyes. The tail lies on the ground at the right.",
+   "box": [
+    225,
+    10,
+    590,
+    460
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Chest, sail and head together, turning at the rump. deg<0 lets the chest sink (left and down), deg>0 pushes it up. dy>0 sinks.",
+     "ids": [
+      "grown-sail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      640,
+      415
+     ],
+     "range": {
+      "deg": [
+       -5,
+       4
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": -9
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      600,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-sail": {
+     "what": "The big sail of cloud and lightning on its back. sx and sy swell it (it's warming up) and let it shrink. deg>0 leans it back (right), deg<0 forward.",
+     "at": [
+      570,
+      325
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.92,
+       1.09
+      ]
+     },
+     "sleep": {
+      "sy": 0.9,
+      "sx": 0.97,
+      "deg": 5
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the nose into the sun, deg<0 lowers it. dy>0 sinks it.",
+     "at": [
+      478,
+      270
+     ],
+     "range": {
+      "deg": [
+       -13,
+       12
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "dy": 46,
+      "dx": 14
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, lies on the ground to the right, tip up. deg<0 raises it, deg>0 lowers it.",
+     "at": [
+      660,
+      425
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right front leg, from the shoulder. deg>0 swings the foot forward (left), deg<0 back. dy<0 lifts it.",
+     "at": [
+      488,
+      338
+     ],
+     "range": {
+      "deg": [
+       -9,
+       16
+      ],
+      "dy": [
+       -14,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 62,
+      "dy": 56,
+      "dx": 8
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The lower front leg, from the elbow. deg>0 bends the foot forward (left) and up.",
+     "at": [
+      483,
+      384
+     ],
+     "range": {
+      "deg": [
+       -9,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-foot-near": {
+     "what": "The foot. deg>0 lifts the toes, deg<0 puts them down.",
+     "at": [
+      475,
+      418
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -76
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left front leg, from the shoulder. deg>0 swings the foot forward (left), deg<0 back. dy<0 lifts it.",
+     "at": [
+      446,
+      336
+     ],
+     "range": {
+      "deg": [
+       -9,
+       16
+      ],
+      "dy": [
+       -14,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 52,
+      "dy": 60
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The lower front leg, from the elbow. deg>0 bends the foot forward (left) and up.",
+     "at": [
+      430,
+      384
+     ],
+     "range": {
+      "deg": [
+       -9,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-foot-far": {
+     "what": "The foot. deg>0 lifts the toes, deg<0 puts them down.",
+     "at": [
+      420,
+      418
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -72
+     }
+    },
+    "grown-leg-near": {
+     "what": "The folded hind leg, big thigh. deg>0 lifts the foot a little.",
+     "at": [
+      620,
+      410
+     ],
+     "range": {
+      "deg": [
+       -2,
+       5
+      ]
+     }
+    },
+    "grown-legfoot-near": {
+     "what": "The hind foot, taps. deg>0 lifts the toes.",
+     "at": [
+      596,
+      440
+     ],
+     "range": {
+      "deg": [
+       -3,
+       15
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      413,
+      226
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide: awake or startled. dy>0 closes them further: sleepy.",
+     "at": [
+      413,
+      214
+     ],
+     "range": {
+      "dy": [
+       -15,
+       9
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The brows. dy<0 raises them.",
+     "at": [
+      415,
+      192
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "flash": {
+     "what": "lightning: the light inside the cloud gets much brighter. On for 0.1 to 0.2 seconds, twice in a row, like real lightning. Never while it sleeps",
+     "show": [
+      "grown-flash"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 112,
+     "dx": -74,
+     "dy": -42,
+     "sy": 1.25
+    },
+    "grown-forearm-far": {
+     "deg": 30
+    },
+    "grown-foot-far": {
+     "deg": -50
+    },
+    "grown-head": {
+     "dx": 20,
+     "deg": -4
+    },
+    "grown-hip": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It sits there and warms itself. The nose goes up slowly into the sun, the eyes close with pleasure, and the sail swells. Once a flash runs through it, twice in a row, and it doesn't even notice.",
+    "working": "It does push-ups, like a real lizard: the chest goes down and up in a steady rhythm, the head nods along, and with every one the sail swells and flashes. The tail taps the beat. It never stops.",
+    "needs-you": "One front leg is held up high beside its head, and it looks at you from under heavy lids. The hand tips, and the sail flashes once.",
+    "startled": "The lids fly open, the head jerks back, the sail puffs up and flashes twice. Then it sinks back slowly.",
+    "celebrating": "It sinks down, then the whole heavy creature hops, and the sail flares up and flashes twice. eyes-glad and mouth-open from 0.45 to 1.7 seconds. It lands with a big squash, and the tail slaps the ground.",
+    "sleeping": "The chest has sunk to the floor, the chin lies on the front feet, the eyes are closed. The sail rises and falls with its breath like a cloud that drifts.",
+    "stuck": "Its eyes stay OPEN and dazed. It has tipped over onto its side, all legs away from it."
+   },
+   "fallen": {
+    "turn": 146,
+    "pose": {
+     "grown-sail": {
+      "sy": 0.55,
+      "sx": 0.7,
+      "deg": 4
+     },
+     "grown-head": {
+      "deg": 38,
+      "dy": 6
+     },
+     "grown-arm-near": {
+      "deg": -14
+     },
+     "grown-arm-far": {
+      "deg": 14
+     },
+     "grown-forearm-near": {
+      "deg": 26
+     },
+     "grown-forearm-far": {
+      "deg": 24
+     },
+     "grown-leg-near": {
+      "deg": -6
+     },
+     "grown-tail": {
+      "deg": -40
+     },
+     "grown-lids": {
+      "dy": -13
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "It stands on all four thick legs, wide awake at last. Its big head hangs low in front of its chest and looks left. The cloud has spilled over its shoulders and head, and six spines of lightning rise out of it. Very heavy: every step shakes the floor.",
+   "box": [
+    555,
+    -45,
+    680,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, sail, cloud and head. dy>0 crouches, deg<0 leans forward (left), deg>0 rears back.",
+     "ids": [
+      "last-sail-hold",
+      "last-body-hold",
+      "last-mantle-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      1000,
+      390
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      980,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-sail": {
+     "what": "The huge sail behind the shoulders, cloud and lightning. sx and sy swell it. deg<0 leans it forward (left) over the head, deg>0 back.",
+     "at": [
+      970,
+      260
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.93,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "deg": 3
+     }
+    },
+    "last-head": {
+     "what": "The big head, low in front of the chest. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks it.",
+     "at": [
+      896,
+      325
+     ],
+     "range": {
+      "deg": [
+       -5,
+       13
+      ],
+      "dy": [
+       -14,
+       7
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": -17,
+      "deg": -1
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail, hangs down to the ground at the right. deg<0 lifts it to the right, deg>0 presses it down.",
+     "at": [
+      1100,
+      340
+     ],
+     "range": {
+      "deg": [
+       -12,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-mantle": {
+     "what": "The cloud that has spilled over the shoulders. sx, sy breathe and swell, dy bounces a little after each step.",
+     "at": [
+      985,
+      280
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.95,
+       1.06
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right, nearer front leg, from the shoulder. deg>0 swings the foot forward (left), deg<0 back. dy<0 lifts it.",
+     "at": [
+      912,
+      322
+     ],
+     "range": {
+      "deg": [
+       -9,
+       16
+      ],
+      "dy": [
+       -14,
+       2
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The lower front leg, from the elbow. deg>0 bends the foot forward (left) and up.",
+     "at": [
+      902,
+      384
+     ],
+     "range": {
+      "deg": [
+       -9,
+       20
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The foot. deg>0 lifts the toes, deg<0 puts them down.",
+     "at": [
+      888,
+      418
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left front leg, from the shoulder. deg>0 swings the foot forward (left), deg<0 back. dy<0 lifts it.",
+     "at": [
+      820,
+      336
+     ],
+     "range": {
+      "deg": [
+       -9,
+       16
+      ],
+      "dy": [
+       -14,
+       2
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The lower front leg, from the elbow. deg>0 bends the foot forward (left) and up.",
+     "at": [
+      800,
+      384
+     ],
+     "range": {
+      "deg": [
+       -9,
+       20
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The foot. deg>0 lifts the toes, deg<0 puts them down.",
+     "at": [
+      786,
+      418
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near hind leg, big thigh. deg>0 swings the foot forward, deg<0 back.",
+     "at": [
+      1092,
+      345
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-legfoot-near": {
+     "what": "The near hind foot. deg>0 lifts the toes.",
+     "at": [
+      1100,
+      436
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far hind leg, mostly hidden.",
+     "at": [
+      1006,
+      360
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      808,
+      303
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide: awake or startled. dy>0 closes them further: sleepy.",
+     "at": [
+      808,
+      290
+     ],
+     "range": {
+      "dy": [
+       -3,
+       17
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The brows. dy<0 raises them.",
+     "at": [
+      808,
+      270
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "flash": {
+     "what": "lightning: the light inside the cloud gets much brighter. On for 0.1 to 0.2 seconds, twice in a row, like real lightning. Never while it sleeps",
+     "show": [
+      "last-flash"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 118,
+     "dx": -112,
+     "dy": -46,
+     "sy": 1.2
+    },
+    "last-forearm-far": {
+     "deg": 32
+    },
+    "last-foot-far": {
+     "deg": -50
+    },
+    "last-head": {
+     "dx": 14,
+     "deg": 1
+    },
+    "last-hip": {
+     "deg": 2
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a rock, wide awake. Deep breaths move the cloud, the sail swells a little later, the eyes look around with interest, and twice lightning runs through the sail.",
+    "working": "It stomps on the spot, left front foot, right front foot, heavily and in a steady rhythm. The body rocks, the cloud bounces a little later, and the sail flashes with every second stomp. The head stays low and eager. It never stops.",
+    "needs-you": "One giant front foot is held up beside its head, and it looks at you with wide, bright eyes. The foot tips, and the sail flashes once.",
+    "startled": "The head jerks up, the whole cloud puffs up, and the sail flashes twice. Then it settles.",
+    "celebrating": "It crouches deeply, the sail leans back, then it jumps with all its weight and the sail swells and flashes twice: thunder. eyes-glad and mouth-open from 0.45 to 1.7 seconds. It lands with a big squash, the cloud and the tail bounce after it.",
+    "sleeping": "The belly has sunk to the floor between the legs, the chin lies on the front feet, the eyes are closed. The cloud rises and falls slowly.",
+    "stuck": "Its eyes stay OPEN and dazed. It has tipped over onto its side, the thick legs point away."
+   },
+   "fallen": {
+    "turn": 178,
+    "pose": {
+     "last-sail": {
+      "sy": 0.36,
+      "sx": 1.04
+     },
+     "last-mantle": {
+      "sy": 0.8
+     },
+     "last-head": {
+      "deg": 24,
+      "dy": -20
+     },
+     "last-arm-near": {
+      "deg": -12
+     },
+     "last-arm-far": {
+      "deg": 22,
+      "dy": -10
+     },
+     "last-forearm-near": {
+      "deg": -16
+     },
+     "last-forearm-far": {
+      "deg": 24
+     },
+     "last-leg-near": {
+      "deg": -12
+     },
+     "last-leg-far": {
+      "deg": 14
+     },
+     "last-tail": {
+      "deg": -40
+     }
+    }
+   }
+  }
+ }
+}

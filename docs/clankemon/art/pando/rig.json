@@ -1,0 +1,974 @@
+{
+ "about": "A heavy, black and pale panda that stands upright and has the long tail of a python, with rusty plates and one bright green line along it. Moss grows on its head and shoulders, and its claws are roots that grow, shrink and bloom with its mood. It moves with weight and balance, like somebody on a surfboard: slow swings from the hips, and the tail follows late.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom with its feet out in front and its paws on its belly, and looks at the viewer, a bit to the left. A short tail with a leaf on the tip stands up at the right. Its head is as big as the rest.",
+   "box": [
+    20,
+    180,
+    280,
+    280
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      148,
+      448
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: belly, paws, tail and head. dy>0 sinks down, deg<0 leans left, deg>0 leans right.",
+     "ids": [
+      "baby-hip-back",
+      "baby-hip-front"
+     ],
+     "at": [
+      148,
+      440
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 3,
+      "deg": -3
+     }
+    },
+    "baby-body": {
+     "what": "Only the belly. For breathing.",
+     "at": [
+      148,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and sprout. deg<0 tips it to the left, deg>0 to the right. dy>0 lowers it.",
+     "at": [
+      146,
+      384
+     ],
+     "range": {
+      "deg": [
+       -13,
+       12
+      ],
+      "dy": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 15
+     }
+    },
+    "baby-ear-left": {
+     "what": "The ear at the left. deg turns it.",
+     "at": [
+      96,
+      308
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-ear-right": {
+     "what": "The ear at the right. deg turns it.",
+     "at": [
+      196,
+      306
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-sprig": {
+     "what": "The leaf on top of the head. It swings after the head.",
+     "at": [
+      148,
+      276
+     ],
+     "range": {
+      "deg": [
+       -28,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail with the leaf. deg>0 swings it out to the right, deg<0 toward the head.",
+     "at": [
+      183,
+      424
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-arm-left": {
+     "what": "The paw at the left. deg>0 spreads it out to the left, and at 135 the paw is up next to the cheek.",
+     "at": [
+      116,
+      398
+     ],
+     "range": {
+      "deg": [
+       -8,
+       135
+      ]
+     }
+    },
+    "baby-arm-right": {
+     "what": "The paw at the right. deg<0 spreads it out to the right, and at -135 the paw is up next to the cheek.",
+     "at": [
+      180,
+      398
+     ],
+     "range": {
+      "deg": [
+       -135,
+       8
+      ]
+     }
+    },
+    "baby-foot-left": {
+     "what": "The foot at the left. It wiggles.",
+     "at": [
+      100,
+      444
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-foot-right": {
+     "what": "The foot at the right. It wiggles.",
+     "at": [
+      192,
+      444
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide open, happy mouth with two little fangs and a forked tongue",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It sways a little from side to side with hip, as if it was sitting on a board, and sprig and tail swing after it.",
+    "needs-you": "It throws both paws up with arm-left and arm-right, tips its head and holds it there, then waves with one paw.",
+    "celebrating": "It ducks with all, hops up with both paws in the air and mouth-open, and lands with a squash, and sprig and tail swing on.",
+    "sleeping": "It nods off sitting, with its big head sunk on its paws. body breathes slowly, and foot-right twitches once."
+   },
+   "raise": {
+    "baby-arm-left": {
+     "deg": 150,
+     "dx": -35,
+     "dy": -10
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on two thick legs and looks at the viewer, a bit to the left. The arm at the left is raised with an open paw, the arm at the right hangs down. The python tail starts at the right behind its hip, runs over the ground and rises up like an S, as high as its head.",
+   "box": [
+    205,
+    0,
+    660,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it on its feet, as on a board.",
+     "at": [
+      490,
+      445
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet except the tail: thighs, body, arms and head. dy>0 crouches, and at 40 it sits. deg<0 leans left, deg>0 leans right.",
+     "ids": [
+      "grown-hip-front"
+     ],
+     "at": [
+      490,
+      405
+     ],
+     "range": {
+      "dy": [
+       -3,
+       40
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "grown-body": {
+     "what": "The chest with the moss. For breathing.",
+     "at": [
+      486,
+      383
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and sprout. deg<0 tips it to the left, deg>0 to the right. dy>0 lowers it.",
+     "at": [
+      462,
+      265
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ],
+      "dy": [
+       -6,
+       20
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": 19,
+      "dx": -4
+     }
+    },
+    "grown-ear-left": {
+     "what": "The ear at the left. deg turns it.",
+     "at": [
+      402,
+      175
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-ear-right": {
+     "what": "The ear at the right. deg turns it.",
+     "at": [
+      510,
+      169
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-sprig": {
+     "what": "The two leaves on top of the head. They swing after the head.",
+     "at": [
+      462,
+      145
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-arm-left": {
+     "what": "The raised arm at the left, from the shoulder. deg<0 lowers it, deg>0 lifts it higher.",
+     "at": [
+      434,
+      303
+     ],
+     "range": {
+      "deg": [
+       -62,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -50
+     }
+    },
+    "grown-forearm-left": {
+     "what": "The same arm from the elbow, with paw and claws. deg>0 bends it toward the head, deg<0 stretches it out to the left. Quick changes wave.",
+     "at": [
+      362,
+      331
+     ],
+     "range": {
+      "deg": [
+       -50,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-claws-left": {
+     "what": "The root claws of the raised paw. sx and sy together: small when calm or shy, big when excited.",
+     "at": [
+      328,
+      272
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.3
+      ],
+      "sy": [
+       0.6,
+       1.3
+      ]
+     },
+     "sleep": {
+      "sx": 0.7,
+      "sy": 0.7
+     }
+    },
+    "grown-arm-right": {
+     "what": "The hanging arm at the right, from the shoulder. deg<0 swings it out to the right and up, deg>0 toward the belly.",
+     "at": [
+      554,
+      297
+     ],
+     "range": {
+      "deg": [
+       -70,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-forearm-right": {
+     "what": "The same arm from the elbow. deg<0 bends it up to the right, deg>0 toward the belly.",
+     "at": [
+      600,
+      331
+     ],
+     "range": {
+      "deg": [
+       -60,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-claws-right": {
+     "what": "The root claws of the hanging paw. sx and sy together: small when calm, big when excited.",
+     "at": [
+      612,
+      361
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.3
+      ],
+      "sy": [
+       0.6,
+       1.3
+      ]
+     },
+     "sleep": {
+      "sx": 0.7,
+      "sy": 0.7
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail from the hip. deg>0 lowers it, deg<0 lifts it.",
+     "at": [
+      518,
+      383
+     ],
+     "range": {
+      "deg": [
+       -9,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "grown-tail-mid": {
+     "what": "The tail from the bend at the ground upward. deg>0 lets it fall to the right, deg<0 leans it toward the back.",
+     "at": [
+      674,
+      361
+     ],
+     "range": {
+      "deg": [
+       -8,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The tip of the tail with its three small roots. deg>0 curls it to the right and down.",
+     "at": [
+      644,
+      238
+     ],
+     "range": {
+      "deg": [
+       -35,
+       80
+      ]
+     },
+     "sleep": {
+      "deg": 60
+     }
+    },
+    "grown-leg-left": {
+     "what": "The foot at the left. dy<0 lifts it a little, for a step.",
+     "at": [
+      436,
+      445
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-leg-right": {
+     "what": "The foot at the right. dy<0 lifts it a little, for a step.",
+     "at": [
+      544,
+      445
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide open, happy mouth with two little fangs and a forked tongue",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "claws-bloom": {
+     "what": "white flowers open on the tips of all claws. That is its happy mood. Off is normal, with plain sharp claws",
+     "show": [
+      "grown-bloom-left",
+      "grown-bloom-right"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It stands there like on a calm wave: hip swings slowly from side to side, tail-mid and tail-tip follow late, and claws-left stretch and shrink once.",
+    "working": "It surfs on the spot: hip stays crouched at about 18 and shifts left and right, all tips against it, arm-right is out to the side for balance, and tail-mid and tail-tip steer in big swings.",
+    "needs-you": "It leans to the viewer with head, lifts arm-left and waves with forearm-left, with claws-left big. Then it waits with its head tipped, and claws-bloom is on for a while.",
+    "startled": "claws-left and claws-right shoot out to full size, head and hip jerk back to the right, the tail-tip stands straight, then everything shrinks back.",
+    "celebrating": "It crouches deep with hip, jumps with all, both arms go up, mouth-open, and claws-bloom opens in the air. It lands with a squash, and the tail swings on.",
+    "sleeping": "It has sat down with its head on its chest and the tip of its tail hanging down. body breathes slowly, and tail-tip twitches once."
+   },
+   "raise": {
+    "grown-arm-right": {
+     "deg": -70
+    },
+    "grown-forearm-right": {
+     "deg": -60
+    }
+   }
+  },
+  "last": {
+   "about": "Its tail has grown into a giant wave: it lies on the ground as a board, rises at the right and curls over its head, with roots at the crest like fingers of foam. The panda rides on it, wide and low on two bent legs, faces left, one arm stretched forward and the other up behind it. One half of its face is white, the other black, and its eyes only glow.",
+   "box": [
+    640,
+    -70,
+    620,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The panda and its wave together, fixed at the ground. dy<0 lifts off. deg<0 tips forward (left), deg>0 rears up.",
+     "at": [
+      934,
+      440
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "deg": [
+       -3,
+       4
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The panda without its feet: thighs, body, arms and head. dy>0 crouches low on the board, deg<0 leans forward (left).",
+     "ids": [
+      "last-hip-back",
+      "last-hip-front"
+     ],
+     "at": [
+      929,
+      377
+     ],
+     "range": {
+      "dy": [
+       -5,
+       24
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 24
+     }
+    },
+    "last-body": {
+     "what": "The chest with the moss. For breathing.",
+     "at": [
+      912,
+      364
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head. deg<0 lowers the face to the left, deg>0 lifts it. dy>0 lowers it.",
+     "at": [
+      876,
+      274
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ],
+      "dy": [
+       -5,
+       24
+      ],
+      "dx": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 24,
+      "dx": -6
+     }
+    },
+    "last-ear-left": {
+     "what": "The ear at the left.",
+     "at": [
+      808,
+      202
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-ear-right": {
+     "what": "The ear at the right.",
+     "at": [
+      894,
+      198
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-arm-left": {
+     "what": "The arm that reaches forward to the left, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      866,
+      296
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-forearm-left": {
+     "what": "The same arm from the elbow, with the big claws. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      810,
+      328
+     ],
+     "range": {
+      "deg": [
+       -24,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-claws-left": {
+     "what": "The huge root claws in front. sx and sy together: they grow when it is wild, and shrink when it is calm.",
+     "at": [
+      768,
+      312
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.25
+      ],
+      "sy": [
+       0.6,
+       1.25
+      ]
+     },
+     "sleep": {
+      "sx": 0.65,
+      "sy": 0.65
+     }
+    },
+    "last-arm-right": {
+     "what": "The arm that is up behind it, from the shoulder. deg>0 lowers it to the right, deg<0 lifts it toward the head.",
+     "at": [
+      946,
+      292
+     ],
+     "range": {
+      "deg": [
+       -14,
+       55
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-forearm-right": {
+     "what": "The same arm from the elbow. deg>0 lowers it to the right, deg<0 lifts it toward the head.",
+     "at": [
+      1010,
+      282
+     ],
+     "range": {
+      "deg": [
+       -25,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-claws-right": {
+     "what": "The root claws of the arm behind it. sx and sy together: big is wild, small is calm.",
+     "at": [
+      1020,
+      238
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.2
+      ],
+      "sy": [
+       0.6,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sx": 0.65,
+      "sy": 0.65
+     }
+    },
+    "last-wave-top": {
+     "what": "The upper half of the wave with the crest, from the right side. deg<0 brings it down over the panda, deg>0 opens it up.",
+     "at": [
+      1129,
+      257
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -13
+     }
+    },
+    "last-crest": {
+     "what": "The last part of the wave with its tip, that breaks to the left. deg<0 curls it down, deg>0 lifts it.",
+     "at": [
+      1045,
+      78
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-crest-roots": {
+     "what": "The roots at the crest. sx and sy together: they grow and shrink like foam.",
+     "at": [
+      884,
+      64
+     ],
+     "range": {
+      "sx": [
+       0.9,
+       1.1
+      ],
+      "sy": [
+       0.8,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.85
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the jaw wide open, a roar with fangs and a forked tongue",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "claws-bloom": {
+     "what": "white flowers open on the tips of all claws. That is its happy mood. Off is normal, with plain sharp claws",
+     "show": [
+      "last-bloom-left",
+      "last-bloom-right"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It rides its own wave: wave-top and crest rise and fall slowly one after the other, hip balances against it, and crest-roots spread and shrink.",
+    "working": "A fast ride: hip crouches and shifts to and fro, wave-top and crest roll in quick waves, arm-right balances and forearm-left cuts through the air.",
+    "needs-you": "It rears up with all, lifts arm-left and forearm-left with claws-left big and points at the human, then crest curls down and up again like a beckoning finger. claws-bloom is on in the pause.",
+    "startled": "wave-top and crest snap open, all claws shoot out, hip and head jerk back, then the wave sinks back.",
+    "celebrating": "It crouches while the wave curls down, then all lifts off, wave-top opens wide, both arms go up, it roars with mouth-open, and claws-bloom opens. It lands heavily.",
+    "sleeping": "The wave has sunk over it like a roof, and it lies crouched on its board. body breathes slowly, and crest rises and sinks a little with it."
+   },
+   "raise": {
+    "last-arm-left": {
+     "deg": 15,
+     "dx": -10,
+     "dy": -5
+    },
+    "last-forearm-left": {
+     "deg": 50
+    }
+   }
+  }
+ }
+}

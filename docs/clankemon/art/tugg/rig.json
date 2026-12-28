@@ -1,0 +1,1270 @@
+{
+ "about": "A sturdy gray triceratops with a narwhal's twisted steel horn, a golden sail as its frill and a whale fin as its tail. Its brow horns are a magnet: nuts stick to it, and over the years steel settles on its hide as armor. Big and heavy, about 45 cm and 9 kg: it moves with weight, slowly, and lands hard.",
+ "forms": {
+  "baby": {
+   "about": "A chubby baby that sits with the soles of its feet toward us, looking a bit to the left. A nut is stuck on its little nose horn.",
+   "box": [
+    50,
+    200,
+    250,
+    265
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, sitting, fixed at the ground. dy<0 hops. sy squashes and stretches. deg rocks it.",
+     "at": [
+      152,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round belly, for breathing.",
+     "at": [
+      170,
+      448
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 0.92
+     }
+    },
+    "baby-head": {
+     "what": "The big head with its frill, horns and face. deg<0 tilts it to the left, dy>0 lets it sink.",
+     "at": [
+      170,
+      384
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       22
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 36,
+      "deg": -12
+     }
+    },
+    "baby-frill": {
+     "what": "The small golden frill behind the head. deg turns it, sx>1 spreads it, sx<1 folds it.",
+     "at": [
+      186,
+      326
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "sx": [
+       0.8,
+       1.12
+      ],
+      "sy": [
+       0.85,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 12,
+      "sx": 0.86
+     }
+    },
+    "baby-nut": {
+     "what": "The nut stuck on its little nose horn. dy<0 lets it rise on the horn, deg wobbles it.",
+     "at": [
+      127,
+      318
+     ],
+     "range": {
+      "dy": [
+       -7,
+       6
+      ],
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "dy": 5,
+      "deg": 8
+     },
+     "ids": [
+      "baby-nut-back",
+      "baby-nut-front"
+     ]
+    },
+    "baby-look": {
+     "what": "Both pupils: where it looks.",
+     "at": [
+      136,
+      332
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-left-pupil",
+      "baby-right-pupil"
+     ]
+    },
+    "baby-tail": {
+     "what": "The whale-fin tail. deg<0 lifts it, deg>0 lays it down.",
+     "at": [
+      228,
+      430
+     ],
+     "range": {
+      "deg": [
+       -18,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-arm-left": {
+     "what": "The left front leg, a short arm while it sits. deg>0 lifts the paw out to the left.",
+     "at": [
+      140,
+      392
+     ],
+     "range": {
+      "deg": [
+       -4,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-arm-right": {
+     "what": "The right front leg. deg<0 swings the paw left, deg>0 lifts it out to the right.",
+     "at": [
+      181,
+      392
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-leg-left": {
+     "what": "The left hind foot, sole to the front. deg<0 and deg>0 wiggle it.",
+     "at": [
+      124,
+      428
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "baby-leg-right": {
+     "what": "The right hind foot. deg wiggles it.",
+     "at": [
+      196,
+      432
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth wide open: it squeaks or laughs",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (baby-body), the head tilts a little (baby-head), and the nut wobbles (baby-nut).",
+    "needs-you": "It lifts one paw and waves (baby-arm-left), tilts its head (baby-head), spreads its frill (baby-frill) and squeaks with an open mouth.",
+    "celebrating": "It squashes, then hops (baby-all), both paws up, tail wagging, nut jumping up the horn (baby-nut), mouth open.",
+    "sleeping": "Its head sinks onto its paws (baby-head), the frill folds, eyes closed, and the belly breathes slowly (baby-body).",
+    "stuck": "It lies on its back or side, feet in the air. Its eyes stay OPEN and dazed, the mouth shut. The nut wobbles, the tail twitches once."
+   },
+   "raise": {
+    "baby-arm-left": {
+     "deg": 142,
+     "dx": -46,
+     "dy": -44,
+     "sx": 1.15,
+     "sy": 1.25
+    }
+   }
+  },
+  "grown": {
+   "about": "It walks on four sturdy legs like a small, heavy triceratops and looks to the left, one front leg lifted in a step, wind in its sail. A nut is screwed onto its long nose horn, a bigger one is caught between the tips of its two brow horns, and the first two steel plates have settled on its shoulder.",
+   "box": [
+    212,
+    -20,
+    520,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      516,
+      446
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the hind legs. deg>0 rears up on the hind legs, with both front legs in the air. dy>0 crouches.",
+     "ids": [
+      "grown-front-a",
+      "grown-front-b",
+      "grown-front-c",
+      "grown-tail-hold"
+     ],
+     "at": [
+      640,
+      372
+     ],
+     "range": {
+      "dy": [
+       -2,
+       10
+      ],
+      "deg": [
+       -2,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 39
+     }
+    },
+    "grown-front-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -1
+     },
+     "ids": [
+      "grown-leg-front-hold",
+      "grown-leg-front-far-hold"
+     ],
+     "at": [
+      505,
+      345
+     ]
+    },
+    "grown-leg-back": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00885
+      },
+      "sx": {
+       "dy": 0.0018
+      }
+     },
+     "at": [
+      640,
+      446
+     ]
+    },
+    "grown-leg-back-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "sx": 0
+     },
+     "at": [
+      590,
+      366
+     ],
+     "sleep": {
+      "dx": -10,
+      "dy": 31,
+      "deg": 74
+     }
+    },
+    "grown-body": {
+     "what": "The heavy round body, for breathing.",
+     "ids": [
+      "grown-body-breath"
+     ],
+     "at": [
+      560,
+      404
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.012,
+      "sy": 1.055
+     }
+    },
+    "grown-leg-front": {
+     "what": "The near front leg, which stands on the ground. deg>0 lifts it to the left. Stamps and digs.",
+     "at": [
+      512,
+      330
+     ],
+     "range": {
+      "deg": [
+       -4,
+       24
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {
+      "dx": 6,
+      "dy": 38,
+      "deg": 76
+     }
+    },
+    "grown-leg-front-far": {
+     "what": "The far front leg, lifted in the drawing as if it was taking a step. deg>0 lifts it forward and up, deg<0 puts it down.",
+     "at": [
+      486,
+      366
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ]
+     },
+     "sleep": {
+      "dx": -4,
+      "dy": 15,
+      "deg": 4
+     }
+    },
+    "grown-paw": {
+     "what": "The lower part of the lifted front leg, with its foot. deg>0 swings the foot forward and up, deg<0 lets it hang.",
+     "at": [
+      412,
+      388
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The big, heavy head with horns and frill. deg>0 lifts the nose, deg<0 lowers it. dy>0 lets it sink.",
+     "ids": [
+      "grown-neck"
+     ],
+     "at": [
+      505,
+      318
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dy": [
+       -5,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dx": -4,
+      "dy": 16,
+      "deg": -7.5
+     }
+    },
+    "grown-frill": {
+     "what": "The golden sail behind its head. deg<0 opens it up toward the front, deg>0 lays it back. sy<1 folds it flat.",
+     "at": [
+      484,
+      288
+     ],
+     "range": {
+      "deg": [
+       -7,
+       14
+      ],
+      "sy": [
+       0.8,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 34,
+      "sy": 0.68
+     }
+    },
+    "grown-frill-fan": {
+     "what": "The spines of the sail. deg>0 opens the fan wider, deg<0 closes it.",
+     "ids": [
+      "grown-spine-1",
+      "grown-spine-2",
+      "grown-spine-3",
+      "grown-spine-4",
+      "grown-spine-5"
+     ],
+     "at": [
+      484,
+      288
+     ],
+     "range": {
+      "deg": [
+       -4,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -4.8
+     }
+    },
+    "grown-ring": {
+     "what": "The heavy nut that sits on its long nose horn. dy>0 slides it down along the horn, dy<0 up.",
+     "ids": [
+      "grown-ring-back",
+      "grown-ring-front"
+     ],
+     "at": [
+      351,
+      223
+     ],
+     "range": {
+      "dy": [
+       -14,
+       30
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "grown-nut": {
+     "what": "The nut caught between the tips of its brow horns. It rattles: deg tilts it, dy<0 lets it hop up a little before the horns pull it back.",
+     "at": [
+      447,
+      158
+     ],
+     "range": {
+      "dy": [
+       -12,
+       2
+      ],
+      "deg": [
+       -18,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with its whale fin, on the right. deg>0 lowers it backward, deg<0 raises it.",
+     "ids": [
+      "grown-tail-lift"
+     ],
+     "at": [
+      650,
+      366
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "dx": -24,
+      "dy": 5,
+      "deg": 34
+     }
+    },
+    "grown-fluke": {
+     "what": "The whale fin at the end of the tail. It follows a bit later.",
+     "at": [
+      691,
+      264
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "grown-near-pupil",
+      "grown-near-spark",
+      "grown-far-pupil",
+      "grown-far-spark"
+     ],
+     "at": [
+      445,
+      282
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both heavy brows. dy<0 raises them, dy>0 makes it look grim.",
+     "ids": [
+      "grown-near-brow",
+      "grown-far-brow"
+     ],
+     "at": [
+      445,
+      268
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for a blink or for sleeping",
+     "show": [
+      "grown-near-shut",
+      "grown-far-shut"
+     ],
+     "hide": []
+    },
+    "eyes-glad": {
+     "what": "eyes laughing with joy, bent upward. Only for celebrating, during the jump, and eyes-closed has to be off (0) meanwhile",
+     "show": [
+      "grown-near-glad",
+      "grown-far-glad"
+     ],
+     "hide": []
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh",
+     "show": [
+      "grown-cheer"
+     ],
+     "hide": [
+      "grown-smile"
+     ]
+    },
+    "mouth-oh": {
+     "what": "a small round mouth: startled. Not together with mouth-open",
+     "show": [
+      "grown-oh"
+     ],
+     "hide": [
+      "grown-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-hip": {
+     "deg": 10
+    },
+    "grown-leg-front-far": {
+     "deg": 46,
+     "dx": -70,
+     "dy": -10
+    },
+    "grown-paw": {
+     "deg": 40
+    }
+   },
+   "ideas": {
+    "idle": "It stands there heavily and breathes (body), the sail opens and closes a little (frill, frill-fan), the nut between its horns rattles now and then (nut), the lifted foot swings a bit (paw), and the fin sways (tail, fluke).",
+    "working": "It works with magnetism: it lowers and lifts its head slowly (head), the nut on its nose horn slides up and down (ring), the nut between its horns hops and is pulled back (nut), and the lifted front leg beats time (leg-front-far, paw).",
+    "needs-you": "It rears up a little and holds the far front leg high next to its chin, the foot waving a bit (paw). The sail is open, the face calm, the mouth shut.",
+    "startled": "It jerks back (hip, head) with a small round mouth (mouth-oh), the sail snaps open (frill, frill-fan), the nut between its horns jumps (nut).",
+    "celebrating": "It crouches, then jumps heavily (all) and rears up (hip) with both front legs in the air (leg-front, leg-front-far), the nut on its horn flies up (ring), the sail wide open. mouth-open and eyes-glad are on during the whole jump. It lands with its whole weight.",
+    "sleeping": "It lies on its belly, the legs folded forward, the head sunk low, the sail folded flat. The body breathes slowly.",
+    "stuck": "It lies on its back, legs up. Its eyes stay OPEN and dazed, the mouth small and round (mouth-oh). The nut between its horns trembles, the fin twitches once."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-frill": {
+      "sy": 0.3,
+      "deg": 82
+     },
+     "grown-head": {
+      "deg": -70
+     },
+     "grown-leg-front": {
+      "deg": 30
+     },
+     "grown-leg-front-far": {
+      "deg": -25
+     },
+     "grown-leg-back": {
+      "deg": -25
+     },
+     "grown-tail": {
+      "deg": 50
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A locomotive of an animal, seen from the front: head low, about to charge. The head is a wedge with a hooked beak and heavy brows. Both brow horns bend toward each other and are a horseshoe magnet that clamps a heavy nut over its head. The golden sail stands wide open in two halves on both sides of the head, like a rising sun. Behind it are huge armored shoulders, and a back with three overlapping hoops of steel, like an armadillo. It hardly moves, and when it does, the floor shakes.",
+   "box": [
+    580,
+    -120,
+    680,
+    600
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, very heavily and not high. sy squashes and stretches.",
+     "at": [
+      930,
+      446
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the hind legs. deg>0 rears up on the hind legs, with both front legs in the air. dy>0 crouches.",
+     "ids": [
+      "last-hip-a",
+      "last-tail-hold",
+      "last-body-hold",
+      "last-hip-b"
+     ],
+     "at": [
+      1136,
+      400
+     ],
+     "range": {
+      "dy": [
+       -2,
+       12
+      ],
+      "deg": [
+       -2,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "last-front-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -1,
+      "sy": {
+       "dy": -0.008
+      }
+     },
+     "ids": [
+      "last-leg-front-hold",
+      "last-leg-front-far-hold"
+     ],
+     "at": [
+      1000,
+      446
+     ]
+    },
+    "last-leg-back-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.008
+      }
+     },
+     "at": [
+      1146,
+      446
+     ]
+    },
+    "last-leg-back-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.008
+      }
+     },
+     "at": [
+      1028,
+      440
+     ]
+    },
+    "last-leg-back": {
+     "what": "The near hind leg, a pillar. It stays on the ground.",
+     "at": [
+      1150,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-back-far": {
+     "what": "The far hind leg. It stays on the ground.",
+     "at": [
+      1030,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-front": {
+     "what": "The near front leg with its armored shoulder, a pillar on the right of the head. deg>0 lifts it forward, to the left, dy<0 lifts it. Stamps.",
+     "at": [
+      1026,
+      300
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-leg-front-far": {
+     "what": "The other front leg, on the left of the head, with its own steel plate. deg>0 lifts it forward, to the left, dy<0 lifts it. Stamps.",
+     "at": [
+      772,
+      320
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The huge body, for breathing.",
+     "at": [
+      1020,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.01,
+      "sy": 1.03
+     }
+    },
+    "last-head": {
+     "what": "The big, heavy head with its horns and the sail. deg tilts it to one side, dy>0 lowers it for the charge.",
+     "at": [
+      900,
+      330
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": -40,
+      "deg": -3
+     },
+     "ids": [
+      "last-frill-wrap",
+      "last-head-main"
+     ]
+    },
+    "last-polenut": {
+     "what": "The heavy nut clamped between the gold ends of its brow horns. deg rattles it, dy<0 lets it hop up before the magnet snaps it back.",
+     "at": [
+      879,
+      66
+     ],
+     "range": {
+      "dy": [
+       -14,
+       2
+      ],
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-nut": {
+     "what": "The nut screwed onto its nose horn. deg wobbles it.",
+     "ids": [
+      "last-nut-back",
+      "last-nut-front"
+     ],
+     "at": [
+      848,
+      252
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail with its whale fin, on the right. deg>0 lowers it backward, deg<0 raises it.",
+     "at": [
+      1130,
+      190
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 44,
+      "dx": -58,
+      "dy": 44
+     }
+    },
+    "last-fluke": {
+     "what": "The whale fin at the end of the tail. It follows a bit later.",
+     "at": [
+      1150,
+      116
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-look": {
+     "what": "Both pupils: where it looks. dx>0 looks at the human.",
+     "ids": [
+      "last-near-pupil",
+      "last-far-pupil"
+     ],
+     "at": [
+      872,
+      306
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-frill-left": {
+     "what": "The left half of the golden sail. deg<0 lowers it outward, deg>0 raises it toward the middle. sx<1 folds it.",
+     "at": [
+      848,
+      262
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ],
+      "sx": [
+       0.9,
+       1.04
+      ],
+      "sy": [
+       0.9,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": -26,
+      "sx": 0.86,
+      "sy": 0.72
+     }
+    },
+    "last-frill-right": {
+     "what": "The right half of the golden sail. deg>0 lowers it outward, deg<0 raises it toward the middle. sx<1 folds it.",
+     "at": [
+      906,
+      260
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "sx": [
+       0.9,
+       1.04
+      ],
+      "sy": [
+       0.9,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": 26,
+      "sx": 0.84,
+      "sy": 0.72
+     }
+    },
+    "last-horn-far": {
+     "what": "The far brow horn, one arm of the magnet. deg>0 presses it inward against the nut.",
+     "at": [
+      838,
+      250
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-horn-near": {
+     "what": "The near brow horn, the other arm of the magnet. deg<0 presses it inward against the nut.",
+     "at": [
+      920,
+      246
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "A front leg that's hidden behind the head. Only for needs-you: there it's held up next to the head. In every other movement it stays at 0.",
+     "at": [
+      868,
+      372
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "last-brow-near": {
+     "what": "The heavy brow on the right. deg>0 lifts its inner end, and it looks friendly. deg<0 makes it grimmer. dy<0 lifts it.",
+     "at": [
+      964,
+      276
+     ],
+     "range": {
+      "deg": [
+       -3,
+       16
+      ],
+      "dy": [
+       -5,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     },
+     "ids": [
+      "last-near-brow"
+     ]
+    },
+    "last-brow-far": {
+     "what": "The heavy brow on the left. deg<0 lifts its inner end, and it looks friendly. deg>0 makes it grimmer. dy<0 lifts it.",
+     "at": [
+      792,
+      281
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ],
+      "dy": [
+       -5,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     },
+     "ids": [
+      "last-far-brow"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for a blink or for sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "eyes laughing with joy, bent upward. Only for celebrating, during the jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-o",
+      "last-eyes-c",
+      "last-brows-on"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-hip": {
+     "deg": 3
+    },
+    "last-arm": {
+     "deg": -38,
+     "dx": -52,
+     "dy": -42,
+     "sx": 1.12,
+     "sy": 1.32
+    },
+    "last-leg-front-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "last-brow-near": {
+     "deg": 16,
+     "dy": -4
+    },
+    "last-brow-far": {
+     "deg": -16,
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a locomotive and breathes slowly (body). The two halves of the sail open and close a little (frill-left, frill-right), the nut between its horns rattles now and then and is snapped back (polenut), the fin sways (tail, fluke), and it glances at the human (look). arm stays at 0.",
+    "working": "It pulls with its magnet: the head goes down slowly and comes up (head dy), both horns press inward (horn-far, horn-near), the nut between them hops and is snapped back hard (polenut), the nut on the nose horn wobbles (nut), and the near front leg stamps the beat (leg-front). brow-near and brow-far low. The eyes stay open, with only one short blink. arm stays at 0.",
+    "needs-you": "It holds one front leg up high next to its head, sole to the front, and waves it slightly (arm). Its other front leg on that side is gone (leg-front-far stays as it is in the pose). The brows are up and friendly (brow-near, brow-far), the eyes look at the human (look), the face is calm and the mouth shut.",
+    "startled": "Both halves of the sail snap open (frill-left, frill-right), the nut between the horns jumps (polenut), the brows fly up (brow-near, brow-far), it jerks down a little (hip). The feet don't move. arm stays at 0.",
+    "celebrating": "It crouches (hip), then makes one very heavy, low jump (all) and rears up (hip deg), the front legs kick (leg-front, leg-front-far). The nut between the horns flies up and is snapped back, the sail is wide open, the fin wags. mouth-open and eyes-glad are on during the whole jump, from 0.3 s to 1.4 s. It lands with its whole weight and squashes. arm stays at 0.",
+    "sleeping": "It sinks down onto its belly (hip), the chin on the ground, both halves of the sail drooping to the sides, eyes closed. The body breathes very slowly. arm stays at 0.",
+    "stuck": "It lies on its back like a toppled engine, legs up. Its eyes stay OPEN and dazed, brows up (brow-near, brow-far). The nut between the horns trembles, the fin twitches once. No keys for arm at all."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-frill-left": {
+      "sx": 0.5,
+      "sy": 0.35
+     },
+     "last-frill-right": {
+      "sx": 0.45,
+      "sy": 0.35
+     },
+     "last-leg-front": {
+      "deg": 14
+     },
+     "last-leg-front-far": {
+      "deg": -12
+     },
+     "last-leg-back": {
+      "deg": -14
+     },
+     "last-tail": {
+      "deg": 60
+     },
+     "last-brow-near": {
+      "deg": 14,
+      "dy": -4
+     },
+     "last-brow-far": {
+      "deg": -14,
+      "dy": -4
+     },
+     "last-arm": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-head": {
+      "deg": -80,
+      "dy": -86,
+      "dx": -34
+     }
+    }
+   }
+  }
+ }
+}

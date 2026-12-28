@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Publishes the server for counts, then the website, to Cloudflare. Only the maintainer runs this, by hand.
+#   server/publish.sh --check   build both, and publish nothing. It needs no account
+#   server/publish.sh           publish both. Only from a tag such as v1.2.0, and never a prerelease
+set -euo pipefail
+cd "$(dirname "$0")"
+export CF_SEND_TELEMETRY=false
+say() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::notice::$1"; else echo "$1"; fi; }
+# Not `pnpm cf`, which always runs in this folder, also for the website.
+cf="$PWD/node_modules/.bin/cf"
+
+if [ "${1:-}" = --check ]; then
+  "$cf" deploy --dry-run --no-provision
+  cd website && "$cf" deploy ../../site --dry-run
+  exit
+fi
+
+tag=$(git describe --exact-match --tags --match 'v*' 2> /dev/null) || { echo "Only a version is published, and this commit has no tag such as v1.2.0." >&2; exit 1; }
+grep -qxF "version = \"${tag#v}\"" ../Cargo.toml || { echo "Cargo.toml has another version than $tag." >&2; exit 1; }
+git merge-base --is-ancestor "$tag^{commit}" refs/remotes/origin/main || { echo "$tag isn't on main at GitHub." >&2; exit 1; }
+[ -z "$(git status --porcelain)" ] || { echo "There are changes that aren't in $tag." >&2; exit 1; }
+case $tag in *-*) say "$tag is a prerelease, so nothing goes to Cloudflare."; exit ;; esac
+
+# The server first, because the website links to its numbers.
+database=$(node database.ts)
+if [ "$database" = 00000000-0000-4000-8000-000000000000 ]; then
+  say "The server for counts has no database yet, so it isn't published. See docs/program/releasing.md."
+else
+  "$cf" d1 migrations apply "$database"
+  "$cf" deploy --no-provision --tag "$tag"
+fi
+cd website && "$cf" deploy ../../site --tag "$tag"

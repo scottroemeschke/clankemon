@@ -1,0 +1,1028 @@
+{
+ "about": "A harvest mouse that's plaited from straw. It's light for its size, a bit stiff, and it rustles. It's fiddly: it tugs at a strand, looks at it, and tugs again. It's never done.",
+ "forms": {
+  "baby": {
+   "about": "A ball of a few loose green blades with a mouse's face, crouching on four short feet. It looks left. It's light, wobbly and restless.",
+   "box": [
+    -20,
+    130,
+    440,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170.0,
+      444.4
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: ball, head, arms, tail. dy>0 crouches, deg<0 leans forward (left), deg>0 rears up.",
+     "at": [
+      192.0,
+      422.4
+     ],
+     "range": {
+      "dy": [
+       -4,
+       9
+      ],
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-arm-far-hold",
+      "baby-arm-near-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 10,
+      "deg": -1
+     }
+    },
+    "baby-body": {
+     "what": "The messy ball of loose blades. It breathes, and it rustles with small quick sx and sy.",
+     "at": [
+      198.6,
+      422.4
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      181.0,
+      369.6
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 6
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear. deg<0 lays it back flat, deg>0 pricks it.",
+     "at": [
+      110.6,
+      310.2
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near ear. deg>0 lets it hang, deg<0 pricks it.",
+     "at": [
+      194.2,
+      323.4
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-tuft": {
+     "what": "Two loose blades on its forehead. They bob after each move.",
+     "at": [
+      150.2,
+      299.2
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-tail": {
+     "what": "The thin tail, a single blade. It feels around for something to hold on to, and finds nothing.",
+     "at": [
+      260.2,
+      393.8
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 38,
+      "dx": -4,
+      "dy": -4
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far front paw, left. deg>0 lifts it forward.",
+     "at": [
+      115.0,
+      402.6
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near front paw. deg>0 lifts it forward. It pats at the loose ball.",
+     "at": [
+      178.8,
+      400.4
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They follow what it fiddles with.",
+     "at": [
+      119.4,
+      354.2
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 118,
+     "dx": -24,
+     "dy": -46,
+     "sx": 1.15,
+     "sy": 1.75
+    },
+    "baby-hip": {
+     "deg": 4
+    },
+    "baby-head": {
+     "deg": -5,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, its tail feels around for something to hold on to, and it looks back at its ball for a moment. Once it shakes itself, and all blades rustle.",
+    "needs-you": "It holds its little front paw up in front of its face and keeps it there, calm, ears pricked.",
+    "celebrating": "Two small hops with the tail up, laughing with bent eyes.",
+    "sleeping": "It has sunk down on its feet, head low, ears hanging, tail down. The ball breathes slowly."
+   }
+  },
+  "grown": {
+   "about": "A mouse woven from straw. It sits up on its long hind feet and looks down to the left, at its own side. One hand presses on the weave, the other pulls a loose green strand tight. The tail stands up on the right.",
+   "box": [
+    270,
+    50,
+    540,
+    430
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      532.9,
+      444.9
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet: body, head and arms. sy<1 crouches, deg<0 leans forward (left), deg>0 leans back to look at its work.",
+     "at": [
+      542.2,
+      440.2
+     ],
+     "range": {
+      "sy": [
+       0.94,
+       1.03
+      ],
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "ids": [
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-leg-near-hold",
+      "grown-arm-near-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "sy": 0.85,
+      "sx": 1.05,
+      "deg": -3
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the woven body.",
+     "at": [
+      542.2,
+      440.2
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears. deg>0 lifts the nose, deg<0 lowers it to look at its side.",
+     "at": [
+      538.5,
+      250.5
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ],
+      "dx": [
+       -6,
+       8
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -24,
+      "dy": 40,
+      "dx": 2
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. deg<0 lays it back flat, deg>0 pricks it.",
+     "at": [
+      464.1,
+      159.3
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear. deg>0 lets it hang, deg<0 pricks it.",
+     "at": [
+      557.1,
+      166.8
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-tuft": {
+     "what": "Two loose straws on its head. They bob after each move.",
+     "at": [
+      512.4,
+      142.6
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm, stretched out to the left. Its hand pulls at a loose green strand that comes out of its own side. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      484.5,
+      302.6
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The far forearm with the hand and the green strand. A small quick dx to the left and slowly back is the tug.",
+     "at": [
+      434.3,
+      313.7
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dx": [
+       -9,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "dx": 4
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm. Its hand presses on the weave. deg>0 moves the elbow to the left.",
+     "at": [
+      590.6,
+      295.1
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The near forearm. deg>0 lifts the hand, deg<0 lowers it. It pats and presses the weave.",
+     "at": [
+      579.4,
+      352.8
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-hand-near": {
+     "what": "The near hand. It pats.",
+     "at": [
+      516.2,
+      370.5
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near hind leg, a woven thigh with a long foot. Stays still.",
+     "at": [
+      609.2,
+      377.0
+     ],
+     "range": {
+      "deg": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far hind leg. Stays still.",
+     "at": [
+      484.5,
+      395.6
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The plaited tail, the part on the ground. deg>0 lets it sink, deg<0 lifts it.",
+     "at": [
+      605.4,
+      416.0
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "dy": 0
+     }
+    },
+    "grown-tail-mid": {
+     "what": "The middle of the tail. It curls and sways.",
+     "at": [
+      702.2,
+      378.8
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The end of the tail, with its frayed tips.",
+     "at": [
+      653.8,
+      295.1
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They watch the strand, then look up.",
+     "at": [
+      471.5,
+      204.0
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -158,
+     "dx": 10,
+     "dy": -8
+    },
+    "grown-forearm-near": {
+     "deg": -72
+    },
+    "grown-hand-near": {
+     "deg": -10
+    },
+    "grown-hip": {
+     "deg": 2
+    },
+    "grown-head": {
+     "deg": -3,
+     "dx": -10
+    }
+   },
+   "ideas": {
+    "idle": "It tugs at the strand, tilts its head, leans back to look at it, isn't happy, and tugs again.",
+    "working": "Quick small tugs with the far hand, the near hand pats the weave flat, and the head goes along. It never stops.",
+    "needs-you": "It holds its near hand up high next to its ear and keeps it there, calm, looking at you.",
+    "celebrating": "A jump with the hand up and bent, laughing eyes. The tail swings.",
+    "sleeping": "It has slumped down, chin on its chest, arms loose, tail on the floor. It breathes slowly."
+   }
+  },
+  "last": {
+   "about": "A haystack of a mouse, very heavy, leaning on two arms like thick ropes. It looks left from under a deep thatch, at one green strand that still hangs wrong between its eyes. A thick plait runs over its back to the tail.",
+   "box": [
+    640,
+    -10,
+    610,
+    490
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. It's very heavy: dy<0 is a small, slow jump. sy squashes and stretches.",
+     "at": [
+      952.0,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The huge body with the head. dy>0 sinks down between the arms, deg<0 leans forward (left).",
+     "at": [
+      1024.0,
+      404.5
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -2,
+       3
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the haystack. Slow and deep.",
+     "at": [
+      970.0,
+      404.5
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big low head with ears, whiskers and thatch. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      907.0,
+      296.5
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ],
+      "dx": [
+       -6,
+       8
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -2,
+      "dy": 10
+     }
+    },
+    "last-fringe": {
+     "what": "The thatch over its eyes. It bobs a little after each move.",
+     "at": [
+      880.0,
+      188.5
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 6
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear. deg<0 lays it back flat, deg>0 pricks it.",
+     "at": [
+      795.4,
+      235.3
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear. deg>0 lets it hang, deg<0 pricks it.",
+     "at": [
+      921.4,
+      244.3
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "last-whiskers-far": {
+     "what": "The far whiskers, like ears of grain. They twitch when it thinks.",
+     "at": [
+      766.6,
+      350.5
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-whiskers-near": {
+     "what": "The near whisker, like an ear of grain.",
+     "at": [
+      813.4,
+      361.3
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm, a thick plait. deg>0 lifts it forward.",
+     "at": [
+      822.4,
+      319.9
+     ],
+     "range": {
+      "deg": [
+       -5,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-forearm-far": {
+     "what": "The far forearm with its hand.",
+     "at": [
+      800.8,
+      379.3
+     ],
+     "range": {
+      "deg": [
+       -5,
+       10
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The far hand. Pats the floor.",
+     "at": [
+      795.4,
+      415.3
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near arm, a thick plait like a pillar. deg>0 lifts it forward.",
+     "at": [
+      1009.6,
+      224.5
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-forearm-near": {
+     "what": "The near forearm with its hand and a green tie. deg>0 lifts the hand a bit. It shoves and pats, and tests if the tie holds.",
+     "at": [
+      1004.2,
+      341.5
+     ],
+     "range": {
+      "deg": [
+       -5,
+       9
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near hind leg, a woven thigh with a long foot. Stays still.",
+     "at": [
+      1096.0,
+      368.5
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The thick plaited tail, the part on the ground.",
+     "at": [
+      1117.6,
+      359.5
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-tail-tip": {
+     "what": "The end of the tail, a tied broom of straw. It sweeps.",
+     "at": [
+      1186.0,
+      384.7
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They squint at the green strand that hangs between the eyes, then look up.",
+     "at": [
+      817.0,
+      312.7
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump when it celebrates",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 146,
+     "dx": -40,
+     "dy": -136
+    },
+    "last-forearm-far": {
+     "deg": 10
+    },
+    "last-hip": {
+     "deg": 2
+    },
+    "last-head": {
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deeply, squints at the green strand, twitches a whisker, and shoves its arm a bit to the side and back.",
+    "working": "It pats and shoves with the near hand, tilts its head to check, and does it again. Heavy, but busy.",
+    "needs-you": "It holds its far hand up high next to its ear and keeps it there, calm.",
+    "celebrating": "One heavy jump with the hand up and bent, laughing eyes. The thatch and the whiskers bounce.",
+    "sleeping": "It has sunk down on the floor like a heap of hay, head low, ears hanging. It breathes very slowly."
+   }
+  }
+ }
+}

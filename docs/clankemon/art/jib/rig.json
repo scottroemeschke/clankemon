@@ -1,0 +1,981 @@
+{
+ "about": "A crane that is built like a crane: a white bird whose neck and legs are painted steel lattice, red and white, with hinge plates for knees. It is careful and slow. It lifts one foot, thinks, and sets it down exactly.",
+ "forms": {
+  "baby": {
+   "about": "A round chick of white down on two short legs of red steel lattice. It is new and wobbly: the knees shake. The head is as big as the body, with a small steel-gray bill that points left, and tips back to look up. A stub of a wing on the right side.",
+   "box": [
+    45,
+    118,
+    290,
+    362
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole chick, fixed at its feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      178,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body, wing, head. dy>0 crouches, and the lattice knees bend by themselves. dx and deg wobble it on its thin legs.",
+     "ids": [
+      "baby-body-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      178,
+      372
+     ],
+     "range": {
+      "dy": [
+       -1,
+       11
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 53
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the small round body.",
+     "at": [
+      178,
+      368
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big fluffy head with the bill. deg>0 tips it back, so that it looks up at everything. deg<0 lowers the bill to the left.",
+     "at": [
+      176,
+      318
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 9
+     }
+    },
+    "baby-wing": {
+     "what": "The stub of a wing, points right. deg<0 lifts it, deg>0 lowers it. It flaps quickly.",
+     "at": [
+      210,
+      328
+     ],
+     "range": {
+      "deg": [
+       -45,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-leg-near": {
+     "what": "The left leg, from the hip, with the foot. dy<0 lifts the foot a bit, for a small step. deg only turns while it is in the air.",
+     "at": [
+      146,
+      352
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The right leg, from the hip, with the foot. dy<0 lifts the foot a bit, for a small step. deg only turns while it is in the air.",
+     "at": [
+      205,
+      352
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      155,
+      262
+     ],
+     "range": {
+      "dx": [
+       -3,
+       6
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     }
+    },
+    "baby-low-near": {
+     "at": [
+      138,
+      428
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 1.683
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-up-near": {
+     "at": [
+      155,
+      394
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": -3.019
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-low-far": {
+     "at": [
+      218,
+      428
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": -1.947
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-up-far": {
+     "at": [
+      202,
+      394
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 3.441
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    }
+   },
+   "switches": {
+    "legs-folded": {
+     "what": "the legs lie folded under the body. Only while it sleeps",
+     "show": [
+      "baby-legs-folded"
+     ],
+     "hide": [
+      "baby-lattice-far",
+      "baby-lattice-near"
+     ]
+    },
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-open-hold",
+      "baby-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. The bill is wide open. It stays off when something fails, and when it works or asks",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "baby-wing": {
+     "deg": -78,
+     "dx": 28,
+     "dy": -32,
+     "sx": 1.6,
+     "sy": 1.4
+    },
+    "baby-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It stands there, a bit wobbly, and looks up: the head tips back slowly, the pupils follow something high above, then the knees give in a little and it catches itself.",
+    "needs-you": "It holds its stub of a wing up high next to its head and looks at you with big eyes.",
+    "celebrating": "It crouches on its springy knees, hops up with the wing up and the legs spread, a big laugh with eyes-glad and mouth-open in the air. Then it lands, the knees wobble, and it stands.",
+    "sleeping": "The legs are folded away and it sits on the ground like a ball of down, the head sunk forward, eyes closed. It breathes deeply, the wing twitches."
+   }
+  },
+  "grown": {
+   "about": "A tall white crane that looks left. It stands on one long leg of red and white steel lattice. The other leg is lifted in front, bent at the knee, and its foot hangs still over the ground. The neck is a lattice mast with a hinge in the middle, the head has a red crown and a long, straight, steel-gray bill. One folded wing with black tips. It is light and very careful: it thinks before it puts a foot down.",
+   "box": [
+    300,
+    -62,
+    440,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at its one standing foot. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      543.4,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -44,
+       0
+      ],
+      "deg": [
+       -2,
+       2
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the standing leg, also the lifted leg. dy>0 crouches, and the standing knee bends by itself. deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-ruff-hold",
+      "grown-leg-near-hold",
+      "grown-wing-hold"
+     ],
+     "at": [
+      543.4,
+      256.0
+     ],
+     "range": {
+      "dy": [
+       -1,
+       26
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 150
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the egg-shaped body.",
+     "ids": [
+      "grown-body",
+      "grown-ruff"
+     ],
+     "at": [
+      538.0,
+      260.5
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short white tail under the wing, on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      590.2,
+      224.5
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The lower half of the lattice neck, with everything on it. deg<0 swings the mast forward (left) and down, deg>0 back up.",
+     "at": [
+      493.9,
+      195.7
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -34,
+      "dy": 16
+     }
+    },
+    "grown-neck-up": {
+     "what": "The upper half of the lattice neck with the head, turns at the hinge plate. deg<0 bends forward, deg>0 back.",
+     "at": [
+      464.2,
+      139.9
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 92
+     }
+    },
+    "grown-head": {
+     "what": "The head with the long bill. deg<0 lowers the bill to look at the lifted foot, deg>0 lifts it.",
+     "at": [
+      451.6,
+      75.1
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -74
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      431.8,
+      69.7
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The folded wing with the black tips, points right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      529.0,
+      197.5
+     ],
+     "range": {
+      "deg": [
+       -32,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-leg-far": {
+     "what": "The standing leg, from the hip, with the foot. It only turns while the creature is in the air. Otherwise it stays at 0.",
+     "at": [
+      543.4,
+      260.5
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The lifted leg from the hip, points left. deg>0 lifts its knee higher, deg<0 lowers it.",
+     "at": [
+      516.4,
+      267.7
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 27
+     }
+    },
+    "grown-shin-leg": {
+     "what": "Its lower half with the foot, hangs down from the knee. deg>0 swings the foot forward (left), deg<0 pulls it back under the body.",
+     "ids": [
+      "grown-leg-near-low"
+     ],
+     "at": [
+      430.0,
+      300.1
+     ],
+     "range": {
+      "deg": [
+       -26,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -100
+     }
+    },
+    "grown-foot-near": {
+     "what": "The hanging foot with three steel toes. deg>0 lifts the toes, deg<0 lets them droop.",
+     "at": [
+      448.0,
+      373.9
+     ],
+     "range": {
+      "deg": [
+       -22,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 74
+     }
+    },
+    "grown-low-far": {
+     "at": [
+      543.4,
+      426.1
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 1.055
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-up-far": {
+     "at": [
+      557.8,
+      346.9
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -2.013
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    }
+   },
+   "switches": {
+    "legs-folded": {
+     "what": "the legs lie folded under the body. Only while it sleeps",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-lattice-far"
+     ]
+    },
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-open-hold",
+      "grown-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. The bill is wide open. It stays off when something fails, and when it works or asks",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "grown-wing": {
+     "deg": -84,
+     "dy": -14,
+     "dx": 10
+    },
+    "grown-head": {
+     "deg": 4
+    },
+    "grown-neck": {
+     "deg": -7
+    }
+   },
+   "ideas": {
+    "idle": "It stands on one leg and thinks: the lifted foot lowers a little, stops, the head bends and the pupils look down at it, the foot goes back up. Slow and exact.",
+    "working": "It lifts things over, as a crane does: the mast swings forward and down with neck, neck-up and head, stops exactly, comes up again and swings back, again and again. The lifted foot steps forward and back in time, the wing balances. Busy, but every stop is exact.",
+    "needs-you": "It holds its wing up high next to its head, with the black tips spread, and looks at you. The lifted foot waits.",
+    "celebrating": "It crouches on its one leg, then leaps up with the wing thrown up, the lifted leg stretched forward and the neck straight up. A big laugh with eyes-glad and mouth-open in the air. Cranes really dance like that. Then it lands on one leg and is careful again.",
+    "sleeping": "It sits on its folded legs, the neck is folded together like a parked crane, the head rests against its body, eyes closed. The body rises and sinks, the head follows later, the wing tips twitch."
+   }
+  },
+  "last": {
+   "about": "A tower of a crane: a huge white body high up on two wide towers of red and white steel lattice. The neck is a thick lattice arm that reaches out level to the left, and the head hangs at its end and looks down at what it is about to set down. The wing with black tips is the counterweight at the back. Very heavy, very calm. It moves its head as if it carried an egg.",
+   "box": [
+    530,
+    -120,
+    712,
+    590
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps a little. sy squashes and stretches.",
+     "at": [
+      1021.3,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The heavy body with neck and wing. dy>0 sinks, and the knees of both towers bend by themselves. dx shifts the weight, deg<0 tips forward (left), deg>0 back.",
+     "ids": [
+      "last-body-hold",
+      "last-neck-hold",
+      "last-ruff-hold",
+      "last-wing-hold"
+     ],
+     "at": [
+      1021.3,
+      220.6
+     ],
+     "range": {
+      "dy": [
+       -1,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 154
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body.",
+     "ids": [
+      "last-body",
+      "last-ruff"
+     ],
+     "at": [
+      1024.8,
+      247.0
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The white tail under the wing, on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1086.4,
+      167.8
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The lattice arm: the thick half of the neck, reaches out to the left. deg<0 lowers its end, deg>0 lifts it. dy moves it up and down.",
+     "at": [
+      926.2,
+      123.8
+     ],
+     "range": {
+      "deg": [
+       -12,
+       11
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -32
+     }
+    },
+    "last-neck-up": {
+     "what": "The outer half of the lattice arm with the head. deg<0 lowers it, deg>0 lifts it.",
+     "at": [
+      804.8,
+      100.9
+     ],
+     "range": {
+      "deg": [
+       -13,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-head": {
+     "what": "The head at the end of the arm, hangs down like a hook. deg<0 lowers the bill, deg>0 lifts it.",
+     "at": [
+      695.7,
+      95.6
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 54
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      678.1,
+      95.6
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The huge folded wing with black tips, the counterweight at the back. Points right and down. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      996.6,
+      113.2
+     ],
+     "range": {
+      "deg": [
+       -26,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-leg-near": {
+     "what": "The left tower, from the hip, with its foot. dy<0 lifts the foot for a slow step. deg only turns while it is in the air.",
+     "at": [
+      977.3,
+      220.6
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The right tower, from the hip, with its foot. dy<0 lifts the foot for a slow step. deg only turns while it is in the air.",
+     "at": [
+      1065.3,
+      220.6
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-low-near": {
+     "at": [
+      926.2,
+      405.4
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 1.323
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-up-near": {
+     "at": [
+      957.9,
+      317.4
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -2.404
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-low-far": {
+     "at": [
+      1121.6,
+      405.4
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -1.347
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-up-far": {
+     "at": [
+      1088.2,
+      317.4
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 2.434
+      }
+     },
+     "sleep": {
+      "deg": 0
+     }
+    }
+   },
+   "switches": {
+    "legs-folded": {
+     "what": "the legs lie folded under the body. Only while it sleeps",
+     "show": [
+      "last-legs-folded"
+     ],
+     "hide": [
+      "last-lattice-far",
+      "last-lattice-near"
+     ]
+    },
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-open-hold",
+      "last-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating. The bill is wide open. It stays off when something fails, and when it works or asks",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "last-wing": {
+     "deg": -78,
+     "dy": -10,
+     "dx": 14
+    },
+    "last-head": {
+     "deg": 8
+    },
+    "last-neck": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a tower. The arm sinks a little, stops, comes back up, and the head swings after it. The pupils look down, then at you.",
+    "working": "It works like a tower crane: the arm goes down with neck, neck-up and head, stops exactly, lifts, the weight shifts with the hip, and it goes down again a bit further along, again and again. The wing goes the other way each time, as the counterweight. The towers make small slow steps.",
+    "needs-you": "It holds its huge wing up high, black tips spread, and looks at you calmly.",
+    "celebrating": "It sinks into its knees, then the whole tower leaps up, the arm flies up and the wing is thrown high. A big laugh with eyes-glad and mouth-open in the air. It lands with all its weight, the knees give in, the arm swings and comes to rest.",
+    "sleeping": "The body lies on its folded towers, the arm is parked: it has sunk down and the head lies on the ground, eyes closed. The body rises and sinks deeply, head and wing follow later."
+   }
+  }
+ }
+}

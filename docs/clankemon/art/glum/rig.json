@@ -1,0 +1,778 @@
+{
+ "about": "A grumpy manta ray that sits wrapped in its own huge wings, which are a thick, heavy quilted blanket. It has a very wide flat head with an eye at each end, a wide mouth, and two head fins that curl like scoops beside the mouth. Soft, heavy and slow, it wants to be left alone. It has no legs.",
+ "forms": {
+  "baby": {
+   "about": "A small, tight swaddle that sits on the ground and faces the viewer. The wide head looks out, and one short wing has come loose on the right.",
+   "box": [
+    -20,
+    130,
+    370,
+    336
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      133,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-upper": {
+     "what": "Everything above the ground: blanket and head. deg<0 leans left, deg>0 leans right.",
+     "at": [
+      133,
+      445
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The blanket with the pale chest in it. Breathing: it swells with sx and sy. sy<1 sinks down.",
+     "ids": [
+      "baby-back",
+      "baby-front-hold"
+     ],
+     "at": [
+      133,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.9
+     }
+    },
+    "baby-wrap": {
+     "what": "The blanket edge around the chest. dy<0 pulls it up, dy>0 lets it slip. deg tilts it.",
+     "ids": [
+      "baby-front"
+     ],
+     "at": [
+      133,
+      385
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The very wide, flat head with an eye at each end. deg>0 tilts to the right, deg<0 to the left. dy>0 lowers it onto the chest, dy<0 lifts it.",
+     "ids": [
+      "baby-head-hold"
+     ],
+     "at": [
+      133,
+      330
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       14
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "deg": -5
+     }
+    },
+    "baby-horn-l": {
+     "what": "The left head fin, a scoop that hangs in front beside the mouth. deg>0 swings it open to the outside, deg<0 curls it in front of the mouth.",
+     "at": [
+      74,
+      282
+     ],
+     "range": {
+      "deg": [
+       -12,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-horn-r": {
+     "what": "The right head fin, a scoop that hangs in front beside the mouth. deg<0 swings it open to the outside, deg>0 curls it in front of the mouth.",
+     "at": [
+      192,
+      282
+     ],
+     "range": {
+      "deg": [
+       -38,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-fin": {
+     "what": "The free wing on the right, its hand. At 0 it hangs down over the ground. deg<0 swings it out to the side and up: -41 is out to the right, -82 is high up next to the head.",
+     "at": [
+      182,
+      350
+     ],
+     "range": {
+      "deg": [
+       -88,
+       3
+      ]
+     }
+    },
+    "baby-fin-tip": {
+     "what": "The outer half of the free wing. It bends and waves.",
+     "at": [
+      254,
+      361
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks.",
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ],
+     "at": [
+      133,
+      330
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The heavy eyelids. dy<0 opens the eyes wide, dy>0 lowers the lids until it looks even grumpier.",
+     "ids": [
+      "baby-lid-l",
+      "baby-lid-r"
+     ],
+     "at": [
+      133,
+      330
+     ],
+     "range": {
+      "dy": [
+       -10,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-fin": {
+     "deg": -82
+    },
+    "baby-fin-tip": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "It sighs: body swells and sinks, the head sinks onto the blanket, and one head fin twitches.",
+    "needs-you": "The free wing comes up and stays high. fin-tip waves a little. The head lifts a bit (dy<0), lids open, pupils look at the human. The mouth stays closed.",
+    "celebrating": "It squashes with all, then jumps, throws the free wing high up (fin close to the most negative value), lids wide open, mouth-open laughs, both head fins fly open to the outside. Then everything drops back into the blanket.",
+    "sleeping": "Its head has sunk down onto the blanket and the head fins are curled in. Only body breathes slowly, and head follows."
+   }
+  },
+  "grown": {
+   "about": "It sits hunched and faces the viewer. One long wing is wrapped around its chest and flung over the shoulder, with the tip far out to the upper left. The other wing hangs down on the right, with the copper lining outside.",
+   "box": [
+    105,
+    -20,
+    765,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      489,
+      440
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "grown-upper": {
+     "what": "Everything above the ground: blanket and head. deg<0 leans left, deg>0 leans right.",
+     "at": [
+      489,
+      440
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The blanket with the pale chest in it. Breathing: it swells with sx and sy. sy<1 sinks down.",
+     "ids": [
+      "grown-back",
+      "grown-front-hold"
+     ],
+     "at": [
+      489,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.86
+     }
+    },
+    "grown-wrap": {
+     "what": "The blanket edge around the chest. dy<0 pulls it up, dy>0 lets it slip. deg tilts it.",
+     "ids": [
+      "grown-front"
+     ],
+     "at": [
+      489,
+      380
+     ],
+     "range": {
+      "dy": [
+       -12,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The very wide, flat head with an eye at each end. deg>0 tilts to the right, deg<0 to the left. dy>0 lowers it onto the chest, dy<0 lifts it.",
+     "ids": [
+      "grown-head-hold"
+     ],
+     "at": [
+      489,
+      240
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       14
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 70,
+      "deg": -5
+     }
+    },
+    "grown-horn-l": {
+     "what": "The left head fin, a scoop that hangs in front beside the mouth. deg>0 swings it open to the outside, deg<0 curls it in front of the mouth.",
+     "at": [
+      413,
+      181
+     ],
+     "range": {
+      "deg": [
+       -12,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-horn-r": {
+     "what": "The right head fin, a scoop that hangs in front beside the mouth. deg<0 swings it open to the outside, deg>0 curls it in front of the mouth.",
+     "at": [
+      565,
+      181
+     ],
+     "range": {
+      "deg": [
+       -38,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-fin": {
+     "what": "The free wing on the right, its hand. At 0 it hangs down over the ground. deg<0 swings it out to the side and up: -59 is out to the right, -118 is high up next to the head.",
+     "at": [
+      571,
+      250
+     ],
+     "range": {
+      "deg": [
+       -124,
+       3
+      ]
+     }
+    },
+    "grown-fin-tip": {
+     "what": "The outer half of the free wing. It bends and waves.",
+     "at": [
+      646,
+      355
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks.",
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ],
+     "at": [
+      489,
+      240
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The heavy eyelids. dy<0 opens the eyes wide, dy>0 lowers the lids until it looks even grumpier.",
+     "ids": [
+      "grown-lid-l",
+      "grown-lid-r"
+     ],
+     "at": [
+      489,
+      240
+     ],
+     "range": {
+      "dy": [
+       -10,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-fin": {
+     "deg": -118
+    },
+    "grown-fin-tip": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, looks to one side and back with pupils, and wrap pulls the blanket up once.",
+    "working": "It rocks: upper leans left and right in a steady beat, the head fins open and curl in turns, as if they shovel something into the mouth, pupils go from left to right like reading, and the free wing fans out to -45 and back like a hand that sorts papers.",
+    "startled": "The head shoots up (dy<0), lids wide open, head fins snap open, then it hides: wrap goes up and the head goes down.",
+    "needs-you": "The free wing comes up and stays high. fin-tip waves a little. The head lifts a bit (dy<0), lids open, pupils look at the human. The mouth stays closed.",
+    "celebrating": "It squashes with all, then jumps, throws the free wing high up (fin close to the most negative value), lids wide open, mouth-open laughs, both head fins fly open to the outside. Then everything drops back into the blanket.",
+    "sleeping": "Its head has sunk down onto the blanket and the head fins are curled in. Only body breathes slowly, and head follows."
+   }
+  },
+  "last": {
+   "about": "A huge, heavy manta that has slumped over the ground, much wider than high. Both wings are spread over the ground like a big cape, with the tips far out. The cape is open in front and shows the pale chest.",
+   "box": [
+    490,
+    -30,
+    830,
+    500
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      903,
+      446
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "last-upper": {
+     "what": "Everything above the ground: blanket and head. deg<0 leans left, deg>0 leans right.",
+     "at": [
+      903,
+      446
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The blanket with the pale chest in it. Breathing: it swells with sx and sy. sy<1 sinks down.",
+     "ids": [
+      "last-back",
+      "last-front-hold"
+     ],
+     "at": [
+      903,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.88
+     }
+    },
+    "last-wrap": {
+     "what": "The blanket edge around the chest. dy<0 pulls it up, dy>0 lets it slip. deg tilts it.",
+     "ids": [
+      "last-front"
+     ],
+     "at": [
+      903,
+      386
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The very wide, flat head with an eye at each end. deg>0 tilts to the right, deg<0 to the left. dy>0 lowers it onto the chest, dy<0 lifts it.",
+     "ids": [
+      "last-head-hold"
+     ],
+     "at": [
+      903,
+      290
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       14
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 104,
+      "deg": -3
+     }
+    },
+    "last-horn-l": {
+     "what": "The left head fin, a scoop that hangs in front beside the mouth. deg>0 swings it open to the outside, deg<0 curls it in front of the mouth.",
+     "at": [
+      822,
+      226
+     ],
+     "range": {
+      "deg": [
+       -12,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-horn-r": {
+     "what": "The right head fin, a scoop that hangs in front beside the mouth. deg<0 swings it open to the outside, deg>0 curls it in front of the mouth.",
+     "at": [
+      984,
+      226
+     ],
+     "range": {
+      "deg": [
+       -38,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-fin": {
+     "what": "The free wing on the right, its hand. At 0 it hangs down over the ground. deg<0 swings it out to the side and up: -52 is out to the right, -104 is high up next to the head.",
+     "at": [
+      1006,
+      262
+     ],
+     "range": {
+      "deg": [
+       -110,
+       3
+      ]
+     }
+    },
+    "last-fin-tip": {
+     "what": "The outer half of the free wing. It bends and waves.",
+     "at": [
+      1112,
+      393
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Where it looks.",
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ],
+     "at": [
+      903,
+      290
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The heavy eyelids. dy<0 opens the eyes wide, dy>0 lowers the lids until it looks even grumpier.",
+     "ids": [
+      "last-lid-l",
+      "last-lid-r"
+     ],
+     "at": [
+      903,
+      290
+     ],
+     "range": {
+      "dy": [
+       -10,
+       5
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The left wing, spread over the ground. deg>0 lifts its tip off the ground, to flap.",
+     "at": [
+      800,
+      262
+     ],
+     "range": {
+      "deg": [
+       0,
+       60
+      ]
+     }
+    },
+    "last-wing-tip": {
+     "follows": {
+      "joint": "last-wing",
+      "deg": {
+       "deg": 0.2
+      }
+     },
+     "at": [
+      694,
+      393
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-fin": {
+     "deg": -104
+    },
+    "last-fin-tip": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly and heavily. It looks to one side with pupils, and one head fin twitches.",
+    "working": "It grumbles: upper leans left and right with weight, the head fins open and curl in turns, as if they shovel something into the mouth, pupils read from left to right, and wing and fin lift and pat the ground in turns.",
+    "startled": "The head jerks up, lids wide open, head fins snap open, both wings lift off the ground, then the head goes down.",
+    "needs-you": "The free wing comes up and stays high. fin-tip waves a little. The head lifts a bit (dy<0), lids open, pupils look at the human. The mouth stays closed.",
+    "celebrating": "It squashes with all, then jumps, throws the free wing high up (fin close to the most negative value), lids wide open, mouth-open laughs, both head fins fly open to the outside. Then everything drops back into the blanket. The left wing flies up too (wing to 60), at the same time.",
+    "sleeping": "Its head has sunk down onto the blanket and the head fins are curled in. Only body breathes slowly, and head follows."
+   }
+  }
+ }
+}

@@ -1,0 +1,1046 @@
+{
+ "about": "A Silkie rooster, a ball of down as soft as a stuffed toy, with a crest full of static electricity. It only wants a hug, but gives everybody a shock. It walks by shuffling: both fluffy slippers slide flat over the floor. It's light and squashy, and all the fluff trembles a moment after it moves.",
+ "forms": {
+  "baby": {
+   "about": "A round chick on two slippers that are too big, seen from the front. It stretches both stubby wings up and out: carry me. A pompom of turquoise fluff hangs into its face, and a single strand stands up from it.",
+   "box": [
+    -50,
+    80,
+    440,
+    400
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches, softly like a pillow.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -44,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body, wings, tail and head. deg<0 leans to the left, to be hugged, deg>0 leans back. dy>0 sits down over the feet.",
+     "at": [
+      172,
+      425
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       10
+      ]
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-wing-far-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the soft, round body.",
+     "at": [
+      172,
+      428
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with bill and crest. deg>0 tips it back and lifts the bill, deg<0 lowers the bill.",
+     "at": [
+      170,
+      374
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      166,
+      325
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them: hopeful, or surprised.",
+     "at": [
+      166,
+      300
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The right stub of a wing. deg<0 lifts it up next to the head, deg>0 lets it hang.",
+     "at": [
+      212,
+      364
+     ],
+     "range": {
+      "deg": [
+       -40,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "baby-wing-far": {
+     "what": "The left stub of a wing. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      130,
+      364
+     ],
+     "range": {
+      "deg": [
+       -45,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -58
+     }
+    },
+    "baby-tail": {
+     "what": "The tail. It wags and trembles.",
+     "at": [
+      222,
+      392
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near leg with its fluffy slipper, at the right. dx shuffles it over the floor without lifting it, dy<0 lifts it.",
+     "at": [
+      226,
+      404
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The near slipper. deg<0 lifts the heel, deg>0 lifts the toes.",
+     "at": [
+      228,
+      416
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far leg with its fluffy slipper, at the left. dx shuffles it over the floor without lifting it, dy<0 lifts it.",
+     "at": [
+      144,
+      404
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The far slipper. deg<0 lifts the heel, deg>0 lifts the toes.",
+     "at": [
+      136,
+      416
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -52,
+     "dx": 27,
+     "dy": -26,
+     "sx": 1.2,
+     "sy": 1.3
+    },
+    "baby-head": {
+     "deg": -6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, opens and shuts both stubs a little (carry me), rocks from one slipper to the other, looks up. The single strand trembles.",
+    "needs-you": "It holds one stub up high next to its head and looks at you.",
+    "celebrating": "It hops with both stubs thrown up, big laugh with mouth-open and eyes-glad on from 0.3 s to 1.6 s, during the whole jump, lands softly and squashes.",
+    "sleeping": "It has sat down over its slippers, the head has sunk onto the body, the stubs hang.",
+    "stuck": "It has tipped over like a toy. Its eyes stay OPEN and dazed, the feet stick out, its crest trembles a little."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "baby-head": {
+      "deg": 6,
+      "dx": 4
+     },
+     "baby-wing": {
+      "deg": -20
+     },
+     "baby-wing-far": {
+      "deg": -40
+     },
+     "baby-leg-near": {
+      "deg": -10
+     },
+     "baby-leg-far": {
+      "deg": 12
+     },
+     "baby-tail": {
+      "deg": -20
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A slim Silkie, bent forward, on its way to the left with both wings stretched out in front for a hug. The crest stands on end, and a spark jumps from the crest to its bill. Tail up at the right.",
+   "box": [
+    240,
+    -70,
+    520,
+    550
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches, softly like a pillow.",
+     "at": [
+      532.8,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, wings, tail and head. deg<0 leans to the left, to be hugged, deg>0 leans back. dy>0 sits down over the feet.",
+     "at": [
+      532.8,
+      362.6
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -4,
+       16
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-far-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-wing-hold"
+     ],
+     "sleep": {
+      "dy": 40,
+      "deg": 2
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the soft, round body.",
+     "at": [
+      536.0,
+      369.0
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with bill and crest. deg>0 tips it back and lifts the bill, deg<0 lowers the bill.",
+     "at": [
+      468.8,
+      242.6
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 22,
+      "dx": 6
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      432.0,
+      183.4
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them: hopeful, or surprised.",
+     "at": [
+      433.6,
+      157.8
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The near wing, stretched out to the left in front of the body. deg>0 lifts it for a hug, deg<0 lets it sink.",
+     "at": [
+      563.2,
+      282.6
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -13
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, stretched out to the left. deg>0 lifts it, deg<0 lets it sink.",
+     "at": [
+      449.6,
+      279.4
+     ],
+     "range": {
+      "deg": [
+       -28,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -50
+     }
+    },
+    "grown-tail": {
+     "what": "The tail. It wags and trembles.",
+     "at": [
+      606.4,
+      277.8
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg with its fluffy slipper, at the right. dx shuffles it over the floor without lifting it, dy<0 lifts it.",
+     "at": [
+      608.0,
+      341.8
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The near slipper. deg<0 lifts the heel, deg>0 lifts the toes.",
+     "at": [
+      612.8,
+      409.0
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg with its fluffy slipper, at the left. dx shuffles it over the floor without lifting it, dy<0 lifts it.",
+     "at": [
+      460.8,
+      341.8
+     ],
+     "range": {
+      "dx": [
+       -14,
+       14
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The far slipper. deg<0 lifts the heel, deg>0 lifts the toes.",
+     "at": [
+      459.2,
+      409.0
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "arc-off": {
+     "what": "the spark between its crest and its bill goes out. Off and on again for a very short moment makes it crackle. Stays on while it sleeps",
+     "show": [],
+     "hide": [
+      "grown-arc"
+     ]
+    }
+   },
+   "asleep": [
+    "arc-off"
+   ],
+   "raise": {
+    "grown-wing": {
+     "deg": 122,
+     "sx": 1.1,
+     "sy": 1.1,
+     "dx": 2,
+     "dy": -30
+    },
+    "grown-head": {
+     "deg": -3,
+     "dx": -4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, leans over to you with both wings a bit further out, looks up. Now and then the static crackles, and it winces.",
+    "working": "It shuffles on the spot, always: one slipper slides forward while the other slides back (dx), both stay flat on the floor, the body rocks along, the wings pump, the crest trembles more and more.",
+    "needs-you": "It holds one wing up high next to its head and looks at you with raised brows.",
+    "celebrating": "It crouches, jumps up with both wings lifted, big laugh with mouth-open and eyes-glad on from 0.3 s to 1.6 s, during the whole jump, lands softly and squashes. The tail shakes.",
+    "sleeping": "It has sat down over its slippers like a hen on a nest, the bill on its chest, the wings hang.",
+    "stuck": "It has tipped over like a toy. Its eyes stay OPEN and dazed, the feet stick out, its crest trembles a little."
+   },
+   "fallen": {
+    "turn": 172,
+    "pose": {
+     "grown-hip": {
+      "deg": -2,
+      "dy": 6
+     },
+     "grown-head": {
+      "deg": -66,
+      "dy": 6,
+      "dx": 14
+     },
+     "grown-wing": {
+      "deg": 62,
+      "dy": -14
+     },
+     "grown-wing-far": {
+      "deg": 20
+     },
+     "grown-leg-near": {
+      "deg": -18,
+      "dy": -6
+     },
+     "grown-leg-far": {
+      "deg": 14,
+      "dy": -6
+     },
+     "grown-tail": {
+      "deg": 26,
+      "sy": 0.8
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge Silkie, as wide as a door, on two giant slippers. It stands with both wings open for a hug, hands up, and all the fluff on its body stands straight out, and its crest straight up. A spark jumps from the crest to its bill. It moves slowly and heavily, and rocks.",
+   "box": [
+    620,
+    -110,
+    640,
+    590
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches, softly like a pillow.",
+     "at": [
+      951.6,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, wings, tail and head. deg<0 leans to the left, to be hugged, deg>0 leans back. dy>0 sits down over the feet.",
+     "at": [
+      948.1,
+      372.0
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       14
+      ],
+      "dx": [
+       -7,
+       7
+      ]
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-wing-far-hold",
+      "last-body-hold",
+      "last-head-hold",
+      "last-wing-hold"
+     ],
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the soft, round body.",
+     "at": [
+      944.6,
+      375.5
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with bill and crest. deg>0 tips it back and lifts the bill, deg<0 lowers the bill.",
+     "at": [
+      900.6,
+      241.7
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 24
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They look around.",
+     "at": [
+      886.5,
+      174.8
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them: hopeful, or surprised.",
+     "at": [
+      886.5,
+      148.4
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The near wing at the right, bent, with the hand up. deg<0 lifts it, deg>0 lets it sink. Together with the far one it closes and opens: a hug.",
+     "at": [
+      1009.7,
+      254.0
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing at the left, bent, with the hand up. deg>0 lifts it, deg<0 lets it sink.",
+     "at": [
+      865.4,
+      254.0
+     ],
+     "range": {
+      "deg": [
+       -26,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "last-tail": {
+     "what": "The tail. It wags and trembles.",
+     "at": [
+      1027.3,
+      245.2
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg with its fluffy slipper, at the right. dx shuffles it over the floor without lifting it, dy<0 lifts it.",
+     "at": [
+      1055.5,
+      324.4
+     ],
+     "range": {
+      "dx": [
+       -9,
+       9
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The near slipper. deg<0 lifts the heel, deg>0 lifts the toes.",
+     "at": [
+      1059.0,
+      398.4
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg with its fluffy slipper, at the left. dx shuffles it over the floor without lifting it, dy<0 lifts it.",
+     "at": [
+      854.8,
+      324.4
+     ],
+     "range": {
+      "dx": [
+       -9,
+       9
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The far slipper. deg<0 lifts the heel, deg>0 lifts the toes.",
+     "at": [
+      854.8,
+      398.4
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The lower lids, pushed up in a blissful smile. dy>0 lowers them: it is wide awake, or worried.",
+     "at": [
+      886.5,
+      188.9
+     ],
+     "range": {
+      "dy": [
+       0,
+       6
+      ],
+      "sy": [
+       0.6,
+       1.15
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "arc-off": {
+     "what": "the spark between its crest and its bill goes out. Off and on again for a very short moment makes it crackle. Stays on while it sleeps",
+     "show": [],
+     "hide": [
+      "last-arc"
+     ]
+    }
+   },
+   "asleep": [
+    "arc-off"
+   ],
+   "raise": {
+    "last-wing": {
+     "deg": -74,
+     "dx": 34,
+     "dy": -58,
+     "sx": 1.15,
+     "sy": 1.1
+    },
+    "last-head": {
+     "deg": -3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deeply, opens its wings a bit wider and rocks from one slipper to the other. The fluff trembles, the static crackles.",
+    "working": "It shuffles heavily on the spot, always: the slippers slide against each other (dx), the body rocks from side to side, the wings pump, the tail and the crest tremble.",
+    "needs-you": "It holds one wing up high next to its head and looks at you.",
+    "celebrating": "It crouches, jumps heavily with both wings lifted, big laugh with mouth-open and eyes-glad on from 0.3 s to 1.6 s, during the whole jump, lands and squashes, and all the fluff shakes.",
+    "sleeping": "It has sat down over its slippers, the bill has sunk onto its breast, the wings hang down.",
+    "stuck": "It has tipped over like a toy. Its eyes stay OPEN and dazed, the feet stick out, its crest trembles a little."
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "last-all": {
+      "sy": 0.88
+     },
+     "last-hip": {
+      "dy": 22
+     },
+     "last-head": {
+      "deg": -58,
+      "dy": 40,
+      "dx": 10
+     },
+     "last-lids": {
+      "sy": 0.01,
+      "dy": 20
+     },
+     "last-wing": {
+      "deg": 30
+     },
+     "last-wing-far": {
+      "deg": -20
+     },
+     "last-leg-near": {
+      "deg": -8
+     },
+     "last-leg-far": {
+      "deg": 10
+     },
+     "last-tail": {
+      "deg": 30,
+      "sx": 0.7,
+      "sy": 0.6,
+      "dy": 36
+     }
+    }
+   }
+  }
+ }
+}

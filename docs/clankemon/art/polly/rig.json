@@ -1,0 +1,978 @@
+{
+ "about": "A velvety purple parrot with big ears that glow like an equalizer, and one wing that dissolves into pixels. About 40 cm tall and light. It moves like a bird: quick turns of the head, bouncing to a beat, and soft wings.",
+ "forms": {
+  "baby": {
+   "about": "A chubby baby parrot with big ears. It sits on its bottom, with its round feet in front of it.",
+   "box": [
+    30,
+    190,
+    290,
+    290
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, sitting, fixed at the ground. dy<0 hops. sy squashes and stretches. deg rocks it.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.9,
+       1.07
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round belly, for breathing.",
+     "at": [
+      168,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears, crest and face. deg<0 tilts it to the left, dy>0 lets it sink between the shoulders.",
+     "at": [
+      168,
+      366
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       26
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "deg": -9
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it droop, deg>0 perks it up.",
+     "at": [
+      120,
+      316
+     ],
+     "range": {
+      "deg": [
+       -38,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 lets it droop, deg<0 perks it up.",
+     "at": [
+      212,
+      316
+     ],
+     "range": {
+      "deg": [
+       -16,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "baby-crest": {
+     "what": "The curl of feathers on the head. deg turns it, sy<1 flattens it.",
+     "at": [
+      160,
+      288
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "sy": [
+       0.7,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.75,
+      "deg": 8
+     }
+    },
+    "baby-wing-near": {
+     "what": "The right wing with its loose pixels. deg<0 lifts it to flap, deg>0 presses it to the body.",
+     "at": [
+      204,
+      388
+     ],
+     "range": {
+      "deg": [
+       -55,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-wing-far": {
+     "what": "The left wing. deg>0 lifts it to flap.",
+     "at": [
+      136,
+      384
+     ],
+     "range": {
+      "deg": [
+       -6,
+       50
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail behind it. deg<0 lifts it.",
+     "at": [
+      204,
+      430
+     ],
+     "range": {
+      "deg": [
+       -22,
+       6
+      ]
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "baby-far-pupil",
+      "baby-near-pupil"
+     ],
+     "at": [
+      150,
+      340
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open: it squawks or laughs",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (baby-body), its head tilts a little (baby-head), and one ear twitches (baby-ear-near).",
+    "needs-you": "It flaps with both wings (baby-wing-near, baby-wing-far), perks up its ears, tilts its head far to one side and looks up (baby-look), with the beak open.",
+    "celebrating": "It squashes, then hops (baby-all), flaps fast with both wings, ears up, beak open.",
+    "sleeping": "Its head sinks onto its belly (baby-head), the ears droop over it, the eyes are closed, and it breathes slowly (baby-body)."
+   },
+   "raise": {
+    "baby-wing-far": {
+     "deg": 120,
+     "dx": -35,
+     "dy": -5
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands proudly on two legs and looks left at the viewer. The left wing is held out like a hand, with a glowing pixel star floating above it. The right wing is spread out behind it.",
+   "box": [
+    290,
+    20,
+    470,
+    460
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      509,
+      445
+     ],
+     "range": {
+      "dy": [
+       -44,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head, wings, tail and the pixel star. dy>0 crouches until the belly covers the feet, deg<0 leans forward (left).",
+     "at": [
+      509,
+      405
+     ],
+     "range": {
+      "dy": [
+       -3,
+       34
+      ],
+      "deg": [
+       -9,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 33
+     }
+    },
+    "grown-body": {
+     "what": "The chest and belly, for breathing.",
+     "at": [
+      509,
+      401
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, crest, face and beak. deg<0 lowers the beak, deg>0 lifts it, dy>0 pulls the head down onto the chest.",
+     "at": [
+      496,
+      268
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ],
+      "dy": [
+       -6,
+       36
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -15
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 lowers it, deg>0 perks it up.",
+     "at": [
+      449,
+      216
+     ],
+     "range": {
+      "deg": [
+       -42,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -36
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 lays it back, deg<0 perks it up. It beats time to the sounds in it.",
+     "at": [
+      528,
+      216
+     ],
+     "range": {
+      "deg": [
+       -12,
+       44
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "grown-crest": {
+     "what": "The three crest feathers. sy>1 raises them in excitement, sy<1 flattens them, deg turns them.",
+     "at": [
+      484,
+      201
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ],
+      "sy": [
+       0.65,
+       1.14
+      ]
+     },
+     "sleep": {
+      "sy": 0.7,
+      "deg": 10
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them, dy>0 makes it look grim.",
+     "at": [
+      493,
+      211
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": -5
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils: where it looks. dx>0 and dy<0 looks at the human.",
+     "ids": [
+      "grown-far-pupil",
+      "grown-near-pupil"
+     ],
+     "at": [
+      488,
+      227
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The long tail behind it. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      539,
+      384
+     ],
+     "range": {
+      "deg": [
+       -24,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left wing, used as an arm, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      476,
+      316
+     ],
+     "range": {
+      "deg": [
+       -40,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-hand-far": {
+     "what": "The hand of the left wing, with three feather fingers, under the pixel star. deg>0 bends it up and inward, deg<0 stretches it out.",
+     "at": [
+      423,
+      339
+     ],
+     "range": {
+      "deg": [
+       -28,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-spark": {
+     "what": "The glowing star of pixels that floats above the hand. It moves freely: dx, dy to fly around, deg to spin a little, sx and sy to pulse.",
+     "at": [
+      377,
+      247
+     ],
+     "range": {
+      "dx": [
+       -24,
+       40
+      ],
+      "dy": [
+       -50,
+       95
+      ],
+      "deg": [
+       -45,
+       45
+      ],
+      "sx": [
+       0.4,
+       1.3
+      ],
+      "sy": [
+       0.4,
+       1.3
+      ]
+     },
+     "sleep": {
+      "dy": 84,
+      "dx": 20,
+      "sx": 0.55,
+      "sy": 0.55
+     }
+    },
+    "grown-wing": {
+     "what": "The right wing from the shoulder, with pixel feathers. deg<0 lifts it, deg>0 folds it down along the body.",
+     "at": [
+      533,
+      303
+     ],
+     "range": {
+      "deg": [
+       -42,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-wing-tip": {
+     "what": "Only the pixel feathers at the end of the right wing. deg<0 fans them up, deg>0 lowers them, sx<1 pulls them in.",
+     "at": [
+      569,
+      305
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.75,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.85
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right leg below the knee, with its foot. dy<0 lifts it, deg>0 lifts the toes, to tap the beat.",
+     "at": [
+      539,
+      422
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       0,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open: it squawks or laughs",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (grown-body), the star bobs and pulses (grown-spark), and one ear twitches (grown-ear-near).",
+    "working": "It polishes the star: grown-arm-far and grown-hand-far rub quickly back and forth under it, grown-spark pulses and turns, grown-look follows it, and grown-foot-near taps the beat with grown-ear-near.",
+    "needs-you": "It lifts the right wing high and waves with it (grown-wing, grown-wing-tip), raises crest and brows, looks at the human (grown-look), and squawks once with an open beak.",
+    "startled": "The crest shoots up (grown-crest), the ears go flat, the body jerks back (grown-hip) and the star jumps away (grown-spark).",
+    "celebrating": "It crouches (grown-hip), jumps (grown-all) with both wings up, beak open, and the star flies up and grows (grown-spark).",
+    "sleeping": "It sits on its feet like a bird (grown-hip), beak on its chest (grown-head), ears and crest flat, wing folded, the little star in its hand. Only grown-body breathes."
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -40
+    },
+    "grown-wing-tip": {
+     "deg": -25
+    },
+    "grown-arm-far": {
+     "deg": 20,
+     "dx": -10,
+     "dy": -10
+    }
+   }
+  },
+  "last": {
+   "about": "It stands low and wide on two strong legs, head thrust forward to the left. The right wing towers above it and ends in five long blades of glowing pixels. It is heavy, but the wing is quick.",
+   "box": [
+    620,
+    -80,
+    680,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      900,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches until the belly lies on the feet, deg<0 leans forward (left), deg>0 rears up.",
+     "at": [
+      930,
+      395
+     ],
+     "range": {
+      "dy": [
+       -3,
+       36
+      ],
+      "deg": [
+       -5,
+       7
+      ],
+      "dx": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "last-body": {
+     "what": "The long body, for breathing.",
+     "at": [
+      910,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 1.01
+     }
+    },
+    "last-head": {
+     "what": "The big head with ears, crest and beak. deg<0 lowers the beak, deg>0 lifts it, dx<0 thrusts it forward.",
+     "at": [
+      862,
+      290
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "dy": [
+       -8,
+       34
+      ],
+      "dx": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": -6
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lowers it, deg>0 perks it up.",
+     "at": [
+      790,
+      224
+     ],
+     "range": {
+      "deg": [
+       -40,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear, laid back. deg<0 perks it up, deg>0 lowers it.",
+     "at": [
+      876,
+      250
+     ],
+     "range": {
+      "deg": [
+       -30,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "last-crest": {
+     "what": "The three big crest feathers. sy>1 raises them, sy<1 flattens them, deg>0 lays them back.",
+     "at": [
+      834,
+      218
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ],
+      "sy": [
+       0.65,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.68,
+      "deg": 12
+     }
+    },
+    "last-pupil": {
+     "what": "The glow in the eye: where it looks.",
+     "at": [
+      838,
+      250
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The heavy brow. dy<0 raises it.",
+     "at": [
+      836,
+      226
+     ],
+     "range": {
+      "dy": [
+       -9,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": -9
+     }
+    },
+    "last-wing": {
+     "what": "The huge right wing from the shoulder, raised high. deg<0 swings it forward over the head, deg>0 lowers it backward.",
+     "at": [
+      944,
+      300
+     ],
+     "range": {
+      "deg": [
+       -22,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 35
+     }
+    },
+    "last-wing-tip": {
+     "what": "The outer half of the huge wing with its five pixel blades, from the wrist. deg<0 cracks it forward, deg>0 folds it back.",
+     "at": [
+      968,
+      206
+     ],
+     "range": {
+      "deg": [
+       -24,
+       22
+      ],
+      "sx": [
+       0.85,
+       1.08
+      ],
+      "sy": [
+       0.85,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "sx": 0.86,
+      "sy": 0.86
+     }
+    },
+    "last-blade-1": {
+     "what": "Pixel feather 1 of 5, counted from the top. deg<0 turns it up, deg>0 folds it down.",
+     "at": [
+      984,
+      146
+     ],
+     "range": {
+      "deg": [
+       -10,
+       64
+      ]
+     },
+     "sleep": {
+      "deg": 60
+     }
+    },
+    "last-blade-2": {
+     "what": "Pixel feather 2 of 5, counted from the top. deg<0 turns it up, deg>0 folds it down.",
+     "at": [
+      1000,
+      140
+     ],
+     "range": {
+      "deg": [
+       -10,
+       46
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "last-blade-3": {
+     "what": "Pixel feather 3 of 5, counted from the top. deg<0 turns it up, deg>0 folds it down.",
+     "at": [
+      1008,
+      158
+     ],
+     "range": {
+      "deg": [
+       -10,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-blade-4": {
+     "what": "Pixel feather 4 of 5, counted from the top. deg<0 turns it up, deg>0 folds it down.",
+     "at": [
+      1006,
+      172
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-blade-5": {
+     "what": "Pixel feather 5 of 5, counted from the top. deg<0 turns it up, deg>0 folds it down.",
+     "at": [
+      994,
+      190
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-arm-far": {
+     "what": "The left wing, held low in front like a cape. deg>0 lifts it, deg<0 lowers it toward the body.",
+     "at": [
+      822,
+      312
+     ],
+     "range": {
+      "deg": [
+       -18,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-tail": {
+     "what": "The long tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      980,
+      372
+     ],
+     "range": {
+      "deg": [
+       -22,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -19
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open: it squawks or laughs",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (last-body), the blades sway one after the other (last-blade-1 to last-blade-5), and one ear twitches.",
+    "working": "It sharpens and polishes its blades on the air: last-wing-tip swings back and forth in quick beats, the blades follow one by one, and last-pupil follows them.",
+    "needs-you": "It rears up (last-hip), lifts the head and squawks with an open beak, and waves with the huge wing (last-wing, last-wing-tip).",
+    "startled": "It jerks back (last-hip, last-head), crest up, and the blades spread at once.",
+    "celebrating": "It crouches, jumps heavily (last-all), throws the wing forward over its head (last-wing), fans out all blades, beak open.",
+    "sleeping": "It lies on its feet (last-hip), head down on the ground (last-head), the wing lowered behind it with closed blades, crest and ears flat."
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -35
+    },
+    "last-arm-far": {
+     "deg": 50,
+     "dx": -20,
+     "dy": -10
+    }
+   }
+  }
+ }
+}

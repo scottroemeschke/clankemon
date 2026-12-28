@@ -1,0 +1,39 @@
+# Not a clankemon: it uses everything that the recipes may use and don't, so that both synthesizers agree on that too.
+length = 0.5
+seed = 7
+levels = 0
+echo = [0.1, 0.4]
+
+[[voice]]
+wave = "metal"
+pitch = [[0, 9000], [0.5, "A5"], [1, 3000]]
+glide = false
+
+[[voice]]
+wave = "pulse"
+duty = [[0, 0.1], [0.5, 0.4]]
+notes = [[0, "Eb3"], [0.3, 0], [0.4, "C#5"]]
+bend = -2
+arp = [0, 12, -5]
+only = "grown"
+
+[[voice]]
+wave = "saw"
+line = "G2 -*2 A4*3"
+vib = [6, 0.5]
+only = "last"
+
+[[voice]]
+wave = "noise"
+filter = "band"
+cut = [[0, 500], [1, 6900]]
+grain = [70, 9]
+gain = 0.6
+
+[baby]
+voices = 0.3
+pitch = 5
+
+[holo]
+fifth = 0.4
+noise = 1.3

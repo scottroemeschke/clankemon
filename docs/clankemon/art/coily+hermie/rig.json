@@ -1,0 +1,1212 @@
+{
+ "about": "A guard alpaca whose fleece is a sandcastle and whose wool pops like popcorn. Always on high alert: it stands stiff and still, then an ear flicks, the eyes dart, it ducks into its own castle, and a piece of wool pops. False alarm. Slowly it comes up again. The fleece is heavy and packed, it doesn't bend, the popcorn is light.",
+ "forms": {
+  "baby": {
+   "about": "Lies like a loaf, legs tucked in, two front feet stick out under its chin. Its head is one crooked bucket of wool, one ear up, one ear flopped over. It looks to the left.",
+   "box": [
+    -10,
+    95,
+    360,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 hops with stiff legs. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches: the walls sink down over the legs. deg<0 leans left.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-tail-hold"
+     ],
+     "at": [
+      180,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-body": {
+     "what": "The castle walls, which are its fleece. For breathing.",
+     "at": [
+      190,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head, the top of the tower, with ears and popcorn. deg<0 tilts left, deg>0 right. dy>0 ducks.",
+     "at": [
+      150,
+      408
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       12
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 18,
+      "deg": -3
+     }
+    },
+    "baby-face": {
+     "what": "The face in its window. dx looks out to the left (<0) or right (>0), dy>0 down.",
+     "at": [
+      148,
+      370
+     ],
+     "range": {
+      "dx": [
+       -2,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang. It flicks when it hears something.",
+     "at": [
+      98,
+      300
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      212,
+      296
+     ],
+     "range": {
+      "deg": [
+       -34,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-tuft": {
+     "what": "The popcorn on top of the head. With each false alarm it pops: a quick sx and sy up to the end of the range, then slowly back.",
+     "at": [
+      156,
+      256
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.16
+      ],
+      "sy": [
+       0.86,
+       1.3
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy<0 up. Always on the lookout, so they dart.",
+     "at": [
+      145,
+      354
+     ],
+     "range": {
+      "dx": [
+       -3,
+       9
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them: startled. dy>0 lowers them: suspicious.",
+     "at": [
+      148,
+      328
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "A small tail of popcorn. Wiggles, or pops.",
+     "at": [
+      266,
+      346
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.9,
+       1.15
+      ],
+      "sy": [
+       0.9,
+       1.15
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The left front foot, sticks out from under the chin. deg>0 swings it left and up. dy<0 lifts it a bit.",
+     "at": [
+      120,
+      366
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The right front foot, sticks out from under the chin. deg<0 swings it right. dy<0 lifts it a bit.",
+     "at": [
+      172,
+      366
+     ],
+     "range": {
+      "deg": [
+       -8,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-asleep"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-near": {
+     "deg": 140,
+     "dx": -10,
+     "dy": -46,
+     "sy": 1.65
+    },
+    "baby-ear-far": {
+     "deg": 18
+    },
+    "baby-head": {
+     "deg": 3,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "It keeps watch: breathes, the eyes go slowly from one side to the other. Suddenly an ear flicks, brows up, it ducks a bit, the tuft pops. Nothing there. It comes up again.",
+    "working": "Patrol on the spot: it stamps with its front feet in turns, stiff like a guard, the head looks left, then right, the tuft bounces with each step.",
+    "needs-you": "It holds its left front foot up next to its head: halt, who goes there? It stays up and waves a little. Calm face, eyes on you, ears up.",
+    "celebrating": "Stiff hops with all legs, eyes-glad and mouth-open are on during the whole jump (on from 0.1 s to 1.5 s), the popcorn pops big at the top of each hop.",
+    "sleeping": "Everything has sunk: the walls down over the legs, the head low, the ears hang. It breathes slowly, the popcorn rises and falls a little.",
+    "stuck": "It has fallen over and lies there. The eyes stay OPEN and dazed, the pupils drift. An ear twitches.",
+    "talking": "Whispers a report: mouth-open opens and shuts a few times, small nods, the eyes check both sides in between."
+   },
+   "fallen": {
+    "turn": -94,
+    "pose": {
+     "baby-head": {
+      "deg": -4
+     },
+     "baby-body": {
+      "sx": 0.66
+     },
+     "baby-tail": {
+      "dx": -34
+     },
+     "baby-ear-near": {
+      "deg": -60
+     },
+     "baby-ear-far": {
+      "deg": 30
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands at attention on four stiff legs, the long neck straight up, both ears up. It looks out of the corner of its eyes to the right.",
+   "box": [
+    300,
+    -30,
+    470,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 hops with stiff legs. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches: the walls sink down over the legs. deg<0 leans left.",
+     "ids": [
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-head-hold",
+      "grown-tail-hold"
+     ],
+     "at": [
+      560,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "grown-body": {
+     "what": "The castle walls, which are its fleece. For breathing.",
+     "at": [
+      560,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-tower": {
+     "ids": [
+      "grown-head-lift"
+     ],
+     "what": "The neck with the head, a tower that stands behind the front wall. dy>0 ducks: the tower slides down into the castle, quickly when it's startled. dy<0 stretches up to look out. deg<0 leans left.",
+     "at": [
+      498,
+      378
+     ],
+     "range": {
+      "dy": [
+       -6,
+       34
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 58
+     }
+    },
+    "grown-neck": {
+     "follows": {
+      "joint": "grown-tower",
+      "deg": 1,
+      "sy": {
+       "dy": -0.005319148936170213
+      }
+     },
+     "at": [
+      498,
+      378
+     ]
+    },
+    "grown-head": {
+     "what": "The head, the top of the tower, with ears and popcorn. deg<0 tilts left, deg>0 right. dy>0 ducks.",
+     "at": [
+      492,
+      236
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       12
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 46,
+      "deg": -3
+     }
+    },
+    "grown-face": {
+     "what": "The face in its window. dx looks out to the left (<0) or right (>0), dy>0 down.",
+     "at": [
+      480,
+      200
+     ],
+     "range": {
+      "dx": [
+       -2,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang. It flicks when it hears something.",
+     "at": [
+      444,
+      146
+     ],
+     "range": {
+      "deg": [
+       -34,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      546,
+      142
+     ],
+     "range": {
+      "deg": [
+       -12,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "grown-tuft": {
+     "what": "The popcorn on top of the head. With each false alarm it pops: a quick sx and sy up to the end of the range, then slowly back.",
+     "at": [
+      496,
+      146
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.16
+      ],
+      "sy": [
+       0.86,
+       1.3
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy<0 up. Always on the lookout, so they dart.",
+     "at": [
+      488,
+      184
+     ],
+     "range": {
+      "dx": [
+       -10,
+       3
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them: startled. dy>0 lowers them: suspicious.",
+     "at": [
+      482,
+      158
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "A small tail of popcorn. Wiggles, or pops.",
+     "at": [
+      676,
+      312
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.9,
+       1.15
+      ],
+      "sy": [
+       0.9,
+       1.15
+      ]
+     }
+    },
+    "grown-leg-ff": {
+     "what": "The far front leg, on the left. deg>0 swings it forward (left) and up.",
+     "at": [
+      446,
+      322
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-leg-ff-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "sy": {
+       "dy": -0.008928571428571428
+      }
+     },
+     "at": [
+      446,
+      322
+     ]
+    },
+    "grown-leg-fn": {
+     "what": "The near front leg. deg>0 swings it forward (left).",
+     "at": [
+      506,
+      332
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-leg-fn-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "sy": {
+       "dy": -0.008771929824561403
+      }
+     },
+     "at": [
+      506,
+      332
+     ]
+    },
+    "grown-leg-hf": {
+     "what": "The far hind leg. deg<0 swings it back (right).",
+     "at": [
+      592,
+      332
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-leg-hf-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "sy": {
+       "dy": -0.00980392156862745
+      }
+     },
+     "at": [
+      592,
+      332
+     ]
+    },
+    "grown-leg-hn": {
+     "what": "The near hind leg, on the right. deg<0 swings it back (right).",
+     "at": [
+      642,
+      332
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-leg-hn-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "sy": {
+       "dy": -0.008771929824561403
+      }
+     },
+     "at": [
+      642,
+      332
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-asleep"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-ff": {
+     "deg": 131,
+     "dx": 14,
+     "dy": -70,
+     "sy": 1.5
+    }
+   },
+   "ideas": {
+    "idle": "It keeps watch: breathes, the eyes go slowly from one side to the other. Suddenly an ear flicks, brows up, it ducks a bit, the tuft pops. Nothing there. It comes up again.",
+    "working": "Patrol on the spot: it stamps with its front feet in turns, stiff like a guard, the head looks left, then right, the tuft bounces with each step.",
+    "needs-you": "It holds its left front leg up next to its head: halt, who goes there? It stays up and waves a little. Calm face, eyes on you, ears up.",
+    "celebrating": "Stiff hops with all legs, eyes-glad and mouth-open are on during the whole jump (on from 0.1 s to 1.5 s), the popcorn pops big at the top of each hop.",
+    "sleeping": "Everything has sunk: the walls down over the legs, the head low, the ears hang. It breathes slowly, the popcorn rises and falls a little.",
+    "stuck": "It has fallen over and lies there. The eyes stay OPEN and dazed, the pupils drift. An ear twitches.",
+    "talking": "Whispers a report: mouth-open opens and shuts a few times, small nods, the eyes check both sides in between."
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "grown-tower": {
+      "deg": -84
+     },
+     "grown-body": {
+      "sy": 0.85
+     },
+     "grown-leg-hn": {
+      "deg": -20
+     },
+     "grown-leg-ff": {
+      "deg": 20
+     },
+     "grown-leg-fn": {
+      "deg": -14
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy castle on four short legs, seen from the front. Its legs are the corner towers, and popcorn boils over the walls. The wool falls into its face. It looks out over its wall.",
+   "box": [
+    575,
+    -70,
+    640,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 hops with stiff legs. sy squashes and stretches.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches: the walls sink down over the legs. deg<0 leans left.",
+     "ids": [
+      "last-body-hold",
+      "last-neck-hold",
+      "last-head-hold",
+      "last-boil-hold"
+     ],
+     "at": [
+      945,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "last-body": {
+     "what": "The castle walls, which are its fleece. For breathing.",
+     "at": [
+      945,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-tower": {
+     "ids": [
+      "last-head-lift"
+     ],
+     "what": "The neck with the head, a tower that stands behind the front wall. dy>0 ducks: the tower slides down into the castle, quickly when it's startled. dy<0 stretches up to look out. deg<0 leans left.",
+     "at": [
+      862,
+      330
+     ],
+     "range": {
+      "dy": [
+       -6,
+       26
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "last-neck": {
+     "follows": {
+      "joint": "last-tower",
+      "deg": 1,
+      "sy": {
+       "dy": -0.007142857142857143
+      }
+     },
+     "at": [
+      862,
+      330
+     ]
+    },
+    "last-head": {
+     "what": "The head, the top of the tower, with ears and popcorn. deg<0 tilts left, deg>0 right. dy>0 ducks.",
+     "at": [
+      862,
+      236
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       12
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 52,
+      "deg": -3
+     }
+    },
+    "last-face": {
+     "what": "The face in its window. dx looks out to the left (<0) or right (>0), dy>0 down.",
+     "at": [
+      848,
+      190
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg>0 lifts it, deg<0 lets it hang. It flicks when it hears something.",
+     "at": [
+      798,
+      128
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      930,
+      124
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "last-tuft": {
+     "what": "The popcorn on top of the head. With each false alarm it pops: a quick sx and sy up to the end of the range, then slowly back.",
+     "at": [
+      864,
+      112
+     ],
+     "range": {
+      "sx": [
+       0.92,
+       1.16
+      ],
+      "sy": [
+       0.86,
+       1.3
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy<0 up. Always on the lookout, so they dart.",
+     "at": [
+      854,
+      162
+     ],
+     "range": {
+      "dx": [
+       -4,
+       8
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them: startled. dy>0 lowers them: suspicious.",
+     "at": [
+      856,
+      138
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     }
+    },
+    "last-boil": {
+     "what": "The mountain of popcorn that boils over the walls. It swells and settles, slowly while breathing, and with a jolt when it pops.",
+     "at": [
+      1000,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.1
+      ]
+     }
+    },
+    "last-over": {
+     "what": "The piece that has spilled over the wall. It pops up a bit late.",
+     "at": [
+      1044,
+      326
+     ],
+     "range": {
+      "sx": [
+       0.93,
+       1.12
+      ],
+      "sy": [
+       0.93,
+       1.12
+      ]
+     }
+    },
+    "last-fringe": {
+     "what": "The popcorn that has spilled over its forehead. Bounces a bit late.",
+     "at": [
+      910,
+      104
+     ],
+     "range": {
+      "sx": [
+       0.94,
+       1.08
+      ],
+      "sy": [
+       0.94,
+       1.12
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-leg-fl": {
+     "what": "The left front leg, a corner tower. deg>0 swings it out to the left and up.",
+     "at": [
+      770,
+      336
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-leg-fr": {
+     "what": "The right front leg. Heavy.",
+     "at": [
+      962,
+      346
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-leg-hf": {
+     "what": "The far hind leg, half hidden.",
+     "at": [
+      1016,
+      346
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-leg-hn": {
+     "what": "The near hind leg, on the right.",
+     "at": [
+      1122,
+      346
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-asleep"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-fl": {
+     "deg": 138,
+     "dx": -8,
+     "dy": -92,
+     "sy": 1.5
+    }
+   },
+   "ideas": {
+    "idle": "It keeps watch: breathes, the eyes go slowly from one side to the other. Suddenly an ear flicks, brows up, it ducks a bit, the tuft pops. Nothing there. It comes up again.",
+    "working": "Patrol on the spot: it stamps with its front feet in turns, stiff like a guard, the head looks left, then right, the tuft bounces with each step.",
+    "needs-you": "It holds its big left front foot up next to its head: halt, who goes there? It stays up and waves a little. Calm face, eyes on you, ears up.",
+    "celebrating": "Stiff hops with all legs, eyes-glad and mouth-open are on during the whole jump (on from 0.1 s to 1.5 s), the popcorn pops big at the top of each hop.",
+    "sleeping": "Everything has sunk: the walls down over the legs, the head low, the ears hang. It breathes slowly, the popcorn rises and falls a little.",
+    "stuck": "It has fallen over and lies there. The eyes stay OPEN and dazed, the pupils drift. An ear twitches.",
+    "talking": "Whispers a report: mouth-open opens and shuts a few times, small nods, the eyes check both sides in between."
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "last-tower": {
+      "deg": -70
+     },
+     "last-boil": {
+      "sy": 0.5
+     },
+     "last-tuft": {
+      "sy": 0.8
+     },
+     "last-leg-hn": {
+      "deg": -14
+     },
+     "last-leg-fl": {
+      "deg": 14
+     }
+    }
+   }
+  }
+ }
+}

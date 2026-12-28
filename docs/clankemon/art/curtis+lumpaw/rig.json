@@ -1,0 +1,1182 @@
+{
+ "about": "A Highland cow with stage fright, made of potter's clay. Its long red hair is a stage curtain with a gold hem: the fringe hangs in front of its face in two halves that open and shut. Heavy, on short thick legs, bashful, and it secretly hopes for applause.",
+ "forms": {
+  "baby": {
+   "about": "A gray calf of wet clay lies on its belly, the front hooves under its chin, and hides behind its shut curtain. One eye looks out through the gap.",
+   "box": [
+    -30,
+    130,
+    350,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole calf, fixed at the floor. dy<0 hops. sx and sy squash and stretch it like wet clay.",
+     "at": [
+      180,
+      446
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The body, a loaf of wet clay. It breathes with sx and sy.",
+     "at": [
+      195,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.94,
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears and curtain. dy>0 ducks down behind its hooves, dy<0 stretches up to look. deg tilts it.",
+     "at": [
+      152,
+      390
+     ],
+     "range": {
+      "dy": [
+       -12,
+       16
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": -5
+     }
+    },
+    "baby-leg-a": {
+     "what": "The front leg on the left, from the shoulder. deg>0 swings it out to the left and up.",
+     "at": [
+      116,
+      410
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-leg-b": {
+     "what": "The front leg on the right. It taps nervously with dy<0.",
+     "at": [
+      176,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The little tail with its red tassel. deg wags it.",
+     "at": [
+      262,
+      374
+     ],
+     "range": {
+      "deg": [
+       -24,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-curtain-a": {
+     "what": "The left half of the curtain, its fringe. sx<1 pulls it open to the side, like a stage curtain, sx>1 shuts it. deg sways it.",
+     "at": [
+      86,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.45,
+       1.05
+      ],
+      "deg": [
+       -3,
+       7
+      ]
+     }
+    },
+    "baby-curtain-b": {
+     "what": "The right half of the curtain, its fringe. sx<1 pulls it open to the side, sx>1 shuts it. deg sways it, mirrored: opposite sign.",
+     "at": [
+      222,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.6,
+       1.5
+      ],
+      "deg": [
+       -7,
+       3
+      ]
+     }
+    },
+    "baby-ear-a": {
+     "what": "The ear on the left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      98,
+      324
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-ear-b": {
+     "what": "The ear on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      206,
+      316
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They glance at the audience and away again.",
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ],
+     "at": [
+      152,
+      346
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating, on during the whole jump, from 0.1 s to 1.3 s. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open",
+      "baby-jaw-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing. Only for celebrating, on during the whole jump, from 0.1 s to 1.3 s. Always 0 when stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-wrap",
+      "baby-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-a": {
+     "deg": 146,
+     "dx": -46,
+     "dy": -74,
+     "sy": 1.7
+    },
+    "baby-curtain-a": {
+     "sx": 0.7
+    },
+    "baby-curtain-b": {
+     "sx": 0.8
+    },
+    "baby-ear-a": {
+     "deg": -30
+    },
+    "baby-head": {
+     "dx": 6,
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It hides behind its curtain. The gap opens a bit (curtain-b sx<1), the eye looks out to the left, to the right, then it ducks and the curtain shuts again.",
+    "needs-you": "One front hoof is up high next to its head and waves a little. The curtain has opened, and the eye looks at you. Calm face, mouth shut.",
+    "celebrating": "The curtain flies open to both sides (curtain-a sx 0.45, curtain-b sx 0.6), and for the first time you see its whole face. It hops twice. mouth-open and eyes-glad are on during the whole jump, from 0.1 s to 1.3 s. Then the curtain shuts.",
+    "sleeping": "Head down on its hooves, ears hanging, slow breath.",
+    "stuck": "It fell over like a wet lump. The curtain is open, its eyes stay OPEN and dazed. eyes-closed and eyes-glad stay 0. No keys for the tail.",
+    "talking": "The mouth opens and shuts, and the curtain moves with its breath."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "baby-head": {
+      "deg": 40
+     },
+     "baby-leg-a": {
+      "deg": -60
+     },
+     "baby-tail": {
+      "deg": 45
+     },
+     "baby-curtain-a": {
+      "sx": 0.55
+     },
+     "baby-curtain-b": {
+      "sx": 0.8
+     },
+     "baby-ear-b": {
+      "deg": 45
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on four legs, turned to the left, its face toward the viewer. The front knees touch, because they knock. The curtain is half open.",
+   "box": [
+    240,
+    -100,
+    520,
+    580
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole cow, fixed at the hooves. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, the legs shorten by themselves. deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-coat-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      560,
+      410
+     ],
+     "range": {
+      "dy": [
+       -3,
+       20
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "grown-body": {
+     "what": "Breathing. The coat goes along.",
+     "ids": [
+      "grown-body",
+      "grown-coat"
+     ],
+     "at": [
+      560,
+      396
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with horns, ears and curtain. deg tilts it, dy>0 ducks.",
+     "at": [
+      480,
+      290
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -7,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 64,
+      "deg": -6,
+      "dx": -6
+     }
+    },
+    "grown-brows": {
+     "what": "The worried brows. dy<0 lifts them.",
+     "at": [
+      462,
+      200
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with its red tassel. deg<0 swings it out to the right.",
+     "at": [
+      680,
+      254
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4,
+      "sy": 0.88
+     }
+    },
+    "grown-leg-a": {
+     "what": "The front leg on the left, from the shoulder. deg>0 swings it out to the left and up. Its knee knocks against the other one.",
+     "at": [
+      440,
+      348
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-leg-a-up": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0125
+      }
+     },
+     "at": [
+      440,
+      421
+     ]
+    },
+    "grown-leg-b": {
+     "what": "The front leg on the right. dx trembles very quickly, so that the knees knock.",
+     "at": [
+      496,
+      348
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-leg-b-up": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0125
+      }
+     },
+     "at": [
+      496,
+      421
+     ]
+    },
+    "grown-hind-a": {
+     "what": "The near hind leg.",
+     "at": [
+      650,
+      340
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-hind-a-up": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0125
+      }
+     },
+     "at": [
+      650,
+      421
+     ]
+    },
+    "grown-hind-b": {
+     "what": "The far hind leg.",
+     "at": [
+      584,
+      350
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-hind-b-up": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0125
+      }
+     },
+     "at": [
+      584,
+      421
+     ]
+    },
+    "grown-hoof-a": {
+     "what": "The hoof of the left front leg. deg waves it when the leg is up.",
+     "at": [
+      424,
+      418
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-curtain-a": {
+     "what": "The left half of the curtain, its fringe. sx<1 pulls it open to the side, like a stage curtain, sx>1 shuts it. deg sways it.",
+     "at": [
+      384,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.62,
+       1.1
+      ],
+      "deg": [
+       -3,
+       7
+      ]
+     }
+    },
+    "grown-curtain-b": {
+     "what": "The right half of the curtain, its fringe. sx<1 pulls it open to the side, sx>1 shuts it. deg sways it, mirrored: opposite sign.",
+     "at": [
+      560,
+      200
+     ],
+     "range": {
+      "sx": [
+       0.7,
+       1.3
+      ],
+      "deg": [
+       -7,
+       3
+      ]
+     }
+    },
+    "grown-ear-a": {
+     "what": "The ear on the left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      402,
+      184
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-ear-b": {
+     "what": "The ear on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      520,
+      202
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. They glance at the audience and away again.",
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ],
+     "at": [
+      462,
+      226
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating, on during the whole jump, from 0.1 s to 1.3 s. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open",
+      "grown-jaw-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing. Only for celebrating, on during the whole jump, from 0.1 s to 1.3 s. Always 0 when stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-wrap",
+      "grown-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-a": {
+     "deg": 140,
+     "dx": -30,
+     "dy": -30,
+     "sy": 1.78
+    },
+    "grown-hoof-a": {
+     "sy": 0.8
+    },
+    "grown-head": {
+     "dx": 8,
+     "deg": 6
+    },
+    "grown-curtain-a": {
+     "sx": 0.72
+    },
+    "grown-curtain-b": {
+     "sx": 0.85
+    }
+   },
+   "ideas": {
+    "idle": "Stage fright: it looks out at the audience, the eyes go left and right, the knees knock shortly and quickly (leg-b dx), it swallows, and pulls the curtain a bit further shut (curtain sx 1.1). Then it dares to look again.",
+    "working": "It rehearses its lines: small nods in a steady rhythm, curtain halves open and shut a bit with each nod, and the front hoof on the left taps the beat.",
+    "needs-you": "One front leg is up high next to its head and stays there, the hoof waves a little. The curtain is open and both eyes look at you. Calm face, mouth shut.",
+    "celebrating": "The curtain flies wide open (both curtains sx 0.65), it crouches and jumps with all four legs. mouth-open and eyes-glad are on during the whole jump, from 0.1 s to 1.3 s. Tail out.",
+    "sleeping": "It lies on its folded legs, chin on the floor, ears hanging. The coat rises and sinks slowly.",
+    "stuck": "It fell over stiff from stage fright, all legs in the air. The curtain is open, its eyes stay OPEN and dazed. eyes-closed and eyes-glad stay 0. No keys for the tail.",
+    "talking": "The mouth opens and shuts, and it gets a bit braver."
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "grown-hip": {
+      "deg": 2.5
+     },
+     "grown-head": {
+      "deg": 20
+     },
+     "grown-tail": {
+      "deg": 60
+     },
+     "grown-leg-b": {
+      "deg": 14
+     },
+     "grown-leg-a": {
+      "deg": 10
+     },
+     "grown-hoof-a": {
+      "deg": -14
+     },
+     "grown-hind-a": {
+      "deg": -8
+     },
+     "grown-ear-a": {
+      "deg": 20
+     },
+     "grown-curtain-a": {
+      "sx": 0.72
+     },
+     "grown-curtain-b": {
+      "sx": 0.85
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge bull that takes a bow: one front leg is stretched out to the left, the other one kneels, the hind legs stand. Its face is toward the viewer, the fringe hangs open at both sides.",
+   "box": [
+    550,
+    -90,
+    720,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole huge bull, fixed at the ground. dy<0 is a heavy hop. sy squashes and stretches.",
+     "at": [
+      930,
+      446
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 bows deeper, dy<0 rises a bit. The legs follow by themselves. deg<0 leans forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-coat-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      1040,
+      410
+     ],
+     "range": {
+      "dy": [
+       -12,
+       14
+      ],
+      "deg": [
+       -2,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "last-body": {
+     "what": "Breathing, very slow and deep. The coat goes along.",
+     "ids": [
+      "last-body",
+      "last-coat"
+     ],
+     "at": [
+      1000,
+      408
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with horns, ears and the open curtain. dy>0 bows it, dy<0 lifts it. deg tilts it.",
+     "at": [
+      870,
+      320
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 18,
+      "deg": -3
+     }
+    },
+    "last-brows": {
+     "what": "The touched brows. dy<0 lifts them.",
+     "at": [
+      846,
+      240
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail with its red tassel. deg<0 swings it out to the right, only a little.",
+     "at": [
+      1150,
+      170
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 3,
+      "sy": 0.85
+     }
+    },
+    "last-leg-a": {
+     "what": "The front leg that's stretched out to the left for the bow. deg>0 lifts it.",
+     "at": [
+      810,
+      352
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-leg-a-up": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     },
+     "at": [
+      810,
+      412
+     ]
+    },
+    "last-leg-b": {
+     "what": "The front leg that kneels.",
+     "at": [
+      912,
+      346
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-b-up": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      912,
+      446
+     ]
+    },
+    "last-hind-a": {
+     "what": "The near hind leg.",
+     "at": [
+      1122,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-hind-a-up": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     },
+     "at": [
+      1122,
+      412
+     ]
+    },
+    "last-hind-b": {
+     "what": "The far hind leg.",
+     "at": [
+      1043,
+      345
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-hind-b-up": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     },
+     "at": [
+      1043,
+      412
+     ]
+    },
+    "last-hoof-a": {
+     "what": "The hoof of the leg that's stretched out. deg waves it when the leg is up.",
+     "at": [
+      730,
+      416
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "last-curtain-a": {
+     "what": "The left half of the curtain, its fringe. sx<1 pulls it open to the side, like a stage curtain, sx>1 shuts it. deg sways it. Here it hangs open at the side of the face. sx up to 1.35 pulls it in front of the eyes for a moment.",
+     "at": [
+      742,
+      190
+     ],
+     "range": {
+      "sx": [
+       0.85,
+       1.35
+      ],
+      "deg": [
+       -3,
+       6
+      ],
+      "sy": [
+       0.9,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-curtain-b": {
+     "what": "The right half of the curtain, its fringe. sx<1 pulls it open to the side, sx>1 shuts it. deg sways it, mirrored: opposite sign. Here it hangs open at the side of the face. sx up to 1.35 pulls it in front of the eyes for a moment.",
+     "at": [
+      950,
+      190
+     ],
+     "range": {
+      "sx": [
+       0.85,
+       1.35
+      ],
+      "deg": [
+       -6,
+       3
+      ],
+      "sy": [
+       0.9,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-ear-a": {
+     "what": "The ear on the left. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      776,
+      258
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "last-ear-b": {
+     "what": "The ear on the right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      912,
+      238
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. They glance at the audience and away again.",
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ],
+     "at": [
+      846,
+      270
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating, on during the whole jump, from 0.1 s to 1.3 s. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open",
+      "last-jaw-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "glad eyes, bent from laughing. Only for celebrating, on during the whole jump, from 0.1 s to 1.3 s. Always 0 when stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-wrap",
+      "last-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-a": {
+     "deg": 70,
+     "dx": -60,
+     "dy": -40,
+     "sy": 1.2
+    },
+    "last-head": {
+     "dx": 8,
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "It takes its bow, slowly and deep: the head and the hip go down and stay there, then it comes up a bit, looks at the audience, touched, and an ear flicks.",
+    "working": "It bows in a steady rhythm to the left, to the middle and to the right (head deg and dx), and the coat sways like a heavy curtain.",
+    "needs-you": "The front leg is up high next to its head and stays there, the hoof waves a little. It looks at you, calm, mouth shut.",
+    "celebrating": "It crouches, then one heavy hop, both curtains fly out to the side (deg), ears up. mouth-open and eyes-glad are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "It has sunk to the floor, chin down, ears hanging. The huge coat rises and sinks very slowly.",
+    "stuck": "It has keeled over like a statue. Its eyes stay OPEN and dazed. eyes-closed and eyes-glad stay 0. No keys for the tail.",
+    "talking": "The mouth opens and shuts, with small nods."
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "last-body": {
+      "sy": 0.74
+     },
+     "last-head": {
+      "deg": -70,
+      "dy": 10,
+      "dx": 4
+     },
+     "last-tail": {
+      "deg": -34
+     },
+     "last-leg-a": {
+      "deg": -20
+     },
+     "last-hind-a": {
+      "deg": -9
+     },
+     "last-hoof-a": {
+      "deg": 14
+     },
+     "last-ear-a": {
+      "deg": 25
+     }
+    }
+   }
+  }
+ }
+}

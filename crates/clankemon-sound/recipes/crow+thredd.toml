@@ -1,0 +1,48 @@
+# A Dimetrodon that's still cold: single creaks that you can count, which come quicker as the sun warms it until they melt into a yawning growl, while a sleepy voice sinks, then a thread of lightning twangs up, and far away there's a very small rumble
+length = 0.85
+
+[[voice]]
+wave = "pulse"
+duty = 0.125
+at = [0, 0.74]
+pitch = [[0, 9], [0.4, 14], [0.6, 35], [0.75, 98], [1, 123]]
+filter = "band"
+cut = [[0, 380], [0.6, 450], [0.85, 1000], [1, 500]]
+q = 2
+vol = [[0, 0.8], [0.6, 0.8], [0.85, 1], [1, 0]]
+gain = 2.2
+
+[[voice]]
+wave = "tri"
+at = [0.25, 0.76]
+pitch = [[0, 392], [0.4, 370], [1, 220]]
+vol = [[0, 0], [0.3, 0.6], [0.8, 1], [1, 0]]
+gain = 0.2
+
+[[voice]]
+wave = "pulse"
+duty = 0.125
+at = [0.77, 0.93]
+pitch = [[0, 262], [0.3, 440], [1, 988]]
+vib = [28, 1]
+vol = [[0, 1], [0.5, 0.5], [1, 0]]
+gain = 0.45
+
+[[voice]]
+wave = "noise"
+at = [0.76, 0.82]
+pitch = 12000
+filter = "high"
+cut = [[0, 5000], [1, 1500]]
+vol = [[0, 1], [1, 0]]
+gain = 0.4
+
+[[voice]]
+wave = "noise"
+at = [0.85, 1]
+pitch = 900
+filter = "low"
+cut = [[0, 450], [1, 150]]
+grain = [60, 30]
+vol = [[0, 0.3], [0.4, 1], [1, 0]]
+gain = 0.45

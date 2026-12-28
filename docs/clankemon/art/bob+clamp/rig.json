@@ -1,0 +1,881 @@
+{
+ "about": "A seabird of glossy, bouncy rubber with enormous mint swim fins for feet. A dancer that takes itself dead seriously. It moves springy, taps, bows, and never notices that it's funny.",
+ "forms": {
+  "baby": {
+   "about": "A tiny rubber chick, mostly head, with two stub wings held out for balance. Its swim fins are much too big for it, and it's standing on one of them with the other: the fins cross in front of it. It looks to the left at you, a bit worried about its feet.",
+   "box": [
+    -10,
+    100,
+    360,
+    380
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches: it's rubber.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 sinks down, deg sways: it nearly loses its balance.",
+     "at": [
+      170,
+      430
+     ],
+     "ids": [
+      "baby-body-hold",
+      "baby-wing-left-hold",
+      "baby-wing-right-hold",
+      "baby-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -5,
+       9
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the bill, deg<0 lowers it to look at its feet.",
+     "at": [
+      170,
+      366
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 24
+     }
+    },
+    "baby-wing-left": {
+     "what": "The stub wing at the left, held out for balance. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      120,
+      382
+     ],
+     "range": {
+      "deg": [
+       -30,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -28
+     }
+    },
+    "baby-wing-right": {
+     "what": "The stub wing at the right, held out for balance. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      218,
+      382
+     ],
+     "range": {
+      "deg": [
+       -28,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "baby-fin-right": {
+     "what": "The upper fin, points left and lies on the other one. deg>0 lifts its toes: it tries to get free.",
+     "at": [
+      222,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "baby-fin-left": {
+     "what": "The lower fin, points right, under the other one. deg<0 lifts its toes a little.",
+     "at": [
+      112,
+      443
+     ],
+     "range": {
+      "deg": [
+       -9,
+       0
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right a little, dy>0 looks down at its own feet.",
+     "at": [
+      165,
+      300
+     ],
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The upper lids of both eyes. dy<0 raises them: eyes wide open. dy>0 lowers them a bit: solemn, dignified.",
+     "at": [
+      165,
+      300
+     ],
+     "ids": [
+      "baby-lid-near",
+      "baby-lid-far"
+     ],
+     "range": {
+      "dy": [
+       -2,
+       10
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open. A big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-right": {
+     "deg": -34,
+     "dx": 24,
+     "dy": -40,
+     "sx": 1.5,
+     "sy": 1.7
+    }
+   },
+   "ideas": {
+    "idle": "It tries to stand still and wobbles a bit, the stub wings balance. It looks down at its fins, puzzled, lifts the toes of the upper one, puts them down again, and looks up.",
+    "needs-you": "It stretches one stub wing up next to its head and looks at you.",
+    "celebrating": "It crouches, then springs up like a pressed rubber toy with both wings thrown up and all toes up, and laughs. mouth-open and eyes-glad are both on from 0.45 s to 1.7 s, the whole jump. It lands with a big squash, both fins slap flat on the floor, and it settles, solemn again.",
+    "sleeping": "The big head has sunk down onto its own crossed fins like onto a pillow. It breathes, and a fin twitches now and then.",
+    "stuck": "It has tripped over its own fins for good and lies on its back, fins in the air. Its eyes stay OPEN and dazed. A fin flops, the stub wings twitch.",
+    "talking": "The bill opens and shuts, the head nods, the stub wings flap at the important words."
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "baby-head": {
+      "deg": 16
+     },
+     "baby-wing-left": {
+      "deg": 40
+     },
+     "baby-wing-right": {
+      "deg": -20
+     },
+     "baby-fin-right": {
+      "deg": 34
+     },
+     "baby-fin-left": {
+      "deg": 12
+     },
+     "baby-lids": {
+      "dy": 0
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A slim but big-chested seabird in glossy rubber. It stands on two orange legs, looks left and a bit toward you, with a long bill. Its feet are huge mint swim fins that point left: the front one (far) stands on its heel with the toes up, ready to tap, the back one (near) lies flat. One wing in chocolate plates is folded at its side and points down to the right, a tail stands up at the right.",
+   "box": [
+    290,
+    -30,
+    520,
+    510
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches: it's rubber.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back with its chest out.",
+     "at": [
+      560,
+      375
+     ],
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-far-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -5,
+       18
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 56
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: the big rubber chest swells.",
+     "at": [
+      550,
+      383
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail at the right, points up. deg<0 up, deg>0 down. It cocks it when it's proud.",
+     "at": [
+      625,
+      345
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-head": {
+     "what": "The head with the long bill, on a short neck. deg>0 lifts the bill high: proud. deg<0 lowers the bill to look at its feet.",
+     "at": [
+      520,
+      196
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -7,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 26,
+      "dx": -2
+     }
+    },
+    "grown-wing": {
+     "what": "The wing at its side, points down and right. deg<0 lifts it away from the body, up to the side. deg>0 lets it hang.",
+     "at": [
+      572,
+      262
+     ],
+     "range": {
+      "deg": [
+       -60,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -15
+     }
+    },
+    "grown-wing-far": {
+     "what": "The other wing, hidden behind the body. deg above 90 swings it out at the left, in front of its chest, like a dancer's arm. 0 is hidden.",
+     "at": [
+      506,
+      262
+     ],
+     "range": {
+      "deg": [
+       0,
+       125
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The front leg. dy<0 lifts it a little.",
+     "at": [
+      500,
+      350
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-fin-far": {
+     "what": "The big front fin, on its heel with the toes up. deg -26 puts it flat on the floor: tap. deg>0 lifts the toes further.",
+     "at": [
+      456,
+      438
+     ],
+     "range": {
+      "deg": [
+       -26,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-leg-near": {
+     "what": "The back leg. dy<0 lifts it a little.",
+     "at": [
+      596,
+      350
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-fin-near": {
+     "what": "The big back fin, flat on the floor. deg>0 lifts the toes: it taps.",
+     "at": [
+      608,
+      440
+     ],
+     "range": {
+      "deg": [
+       0,
+       18
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right a little, dy>0 looks down at its own feet.",
+     "at": [
+      480,
+      150
+     ],
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The upper lids of both eyes. dy<0 raises them: eyes wide open. dy>0 lowers them a bit: solemn, dignified.",
+     "at": [
+      480,
+      150
+     ],
+     "ids": [
+      "grown-lid-near",
+      "grown-lid-far"
+     ],
+     "range": {
+      "dy": [
+       -11,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open. A big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -112,
+     "dx": 6,
+     "dy": -14
+    },
+    "grown-lids": {
+     "dy": -6
+    },
+    "grown-tail": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "It stands there like before a big performance: chest out, bill up. It breathes, looks down at its front fin, puts it down once with a slow tap, lifts the toes again, and looks up, very satisfied.",
+    "working": "It rehearses its dance: the front fin taps in a steady rhythm (deg between -26 and 10), the back fin answers between the taps, the body bobs, the head nods along with a lifted bill, wing and tail swing. Dead serious.",
+    "needs-you": "It holds one wing straight up next to its head like a dancer at the end of a dance, the tip waves a little, and it looks at you kindly.",
+    "celebrating": "It crouches, then springs up like a pressed rubber toy with both wings thrown up and all toes up, and laughs. mouth-open and eyes-glad are both on from 0.45 s to 1.7 s, the whole jump. It lands with a big squash, both fins slap flat on the floor, and it settles, solemn again.",
+    "sleeping": "It has sat down over its feet, the head has sunk between its shoulders, and the front fin lies flat. The rubber body swells and sinks, and now and then the front fin twitches: it dances in its dream.",
+    "stuck": "It lies on its back with its big fins in the air. Its eyes stay OPEN and dazed. A fin flops, then the other one, and the wing twitches.",
+    "talking": "The bill opens and shuts, the head nods with a lifted bill, the wing makes a grand gesture, and the front fin taps at the most important word."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "grown-tail": {
+      "deg": -62
+     },
+     "grown-wing": {
+      "deg": -128,
+      "dy": 10
+     },
+     "grown-wing-far": {
+      "deg": 150
+     },
+     "grown-head": {
+      "deg": 12
+     },
+     "grown-leg-far": {
+      "deg": 14
+     },
+     "grown-fin-far": {
+      "deg": 14
+     },
+     "grown-leg-near": {
+      "deg": -6
+     },
+     "grown-fin-near": {
+      "deg": -12
+     },
+     "grown-lids": {
+      "dy": -11
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, wide seabird of glossy rubber, seen from the front, its head turned a bit to the left. It stands in the first position of ballet: heels together in the middle, two giant mint swim fins turned out to the left and to the right, flat on the floor. A giant chest like a bell. Two heavy wings of three chocolate plates each hang down at both sides like a stiff skirt.",
+   "box": [
+    576,
+    -130,
+    760,
+    620
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches: it's rubber.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the feet. dy>0 bends the knees, a small ballet plie. deg sways to the left or right.",
+     "at": [
+      940,
+      415
+     ],
+     "ids": [
+      "last-body-hold",
+      "last-wing-left-hold",
+      "last-wing-right-hold",
+      "last-head-hold"
+     ],
+     "range": {
+      "dy": [
+       -6,
+       18
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "last-body": {
+     "what": "Breathing: the giant chest swells.",
+     "at": [
+      940,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the long bill, that points down to the left. deg>0 lifts the bill to the left, deg<0 tucks it in to the chest. dy<0 stretches the neck.",
+     "at": [
+      940,
+      160
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 34
+     }
+    },
+    "last-wing-left": {
+     "what": "The wing at the left of the picture, hangs down to the left. deg>0 lifts it out to the side.",
+     "at": [
+      856,
+      200
+     ],
+     "range": {
+      "deg": [
+       -4,
+       48
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-wing-right": {
+     "what": "The wing at the right of the picture, hangs down to the right. deg<0 lifts it out to the side.",
+     "at": [
+      1024,
+      200
+     ],
+     "range": {
+      "deg": [
+       -48,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-fin-left": {
+     "what": "The giant left fin, flat on the floor. deg>0 lifts the toes, the heel stays: tap.",
+     "at": [
+      928,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     }
+    },
+    "last-fin-right": {
+     "what": "The giant right fin, flat on the floor. deg<0 lifts the toes, the heel stays: tap.",
+     "at": [
+      952,
+      444
+     ],
+     "range": {
+      "deg": [
+       -16,
+       0
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right a little, dy>0 looks down at its own feet.",
+     "at": [
+      925,
+      108
+     ],
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The upper lids of both eyes. dy<0 raises them: eyes wide open. dy>0 lowers them a bit: solemn, dignified.",
+     "at": [
+      925,
+      108
+     ],
+     "ids": [
+      "last-lid-near",
+      "last-lid-far"
+     ],
+     "range": {
+      "dy": [
+       -12,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open. A big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-right": {
+     "deg": -104,
+     "dx": -4,
+     "dy": -6
+    },
+    "last-lids": {
+     "dy": -7
+    }
+   },
+   "ideas": {
+    "idle": "It stands perfectly still, as if the curtain had just gone up. The giant chest rises and sinks. It lowers its eyes to its feet, taps once with one fin, very slowly, and looks up again with great dignity.",
+    "working": "It dances with as little effort as possible and total dignity: the left and the right fin tap in turn in a steady rhythm, the knees bend with each beat, both wings lift a bit like a skirt, and the head keeps time.",
+    "needs-you": "It holds one heavy wing straight up next to its head like a dancer at the end of a dance, and looks at you kindly.",
+    "celebrating": "It crouches, then springs up like a pressed rubber toy with both wings thrown up and all toes up, and laughs. mouth-open and eyes-glad are both on from 0.45 s to 1.7 s, the whole jump. It lands with a big squash, both fins slap flat on the floor, and it settles, solemn again.",
+    "sleeping": "It sleeps standing, sunk down over its fins, the bill on its chest. The giant body swells and sinks. A fin twitches: it dances in its dream.",
+    "stuck": "It lies flat on its back, wings flung out. Its eyes stay OPEN and dazed. A giant fin flops, then the other one.",
+    "talking": "The bill opens and shuts, the head nods, one wing lifts in a grand gesture, and a fin taps at the most important word."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "last-body": {
+      "sx": 0.9
+     },
+     "last-head": {
+      "deg": 16,
+      "dx": 54,
+      "dy": 16
+     },
+     "last-wing-left": {
+      "deg": -22,
+      "dx": 18
+     },
+     "last-wing-right": {
+      "deg": 30,
+      "dx": -12,
+      "dy": 4
+     },
+     "last-fin-left": {
+      "deg": -30
+     },
+     "last-fin-right": {
+      "deg": 84,
+      "dx": 20
+     },
+     "last-lids": {
+      "dy": -12
+     }
+    }
+   }
+  }
+ }
+}

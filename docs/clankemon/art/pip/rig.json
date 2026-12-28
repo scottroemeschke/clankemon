@@ -1,0 +1,1073 @@
+{
+ "about": "A dalmatian whose body is one hard, flat domino tile of polished bone. The tile never bends: it tips, clacks and wobbles. The legs, the hanging ears and the tail are loose. It is clumsy: every move goes a bit too far, it almost falls over, catches itself and looks surprised.",
+ "forms": {
+  "baby": {
+   "about": "A blocky puppy that has fallen on its chin: the head lies on the floor on the left, the rump is up in the air on the right, with the tail up. It finds that fine. One ear has landed the wrong way up.",
+   "box": [
+    -45,
+    165,
+    400,
+    315
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole dog, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it a little, like a domino that nearly falls.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The body with the tail. deg>0 lowers the rump on the right, deg<0 lifts it higher. dx wiggles it.",
+     "at": [
+      150,
+      400
+     ],
+     "range": {
+      "deg": [
+       -5,
+       12
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "ids": [
+      "baby-body-hold"
+     ],
+     "sleep": {
+      "deg": 21,
+      "dy": 8
+     }
+    },
+    "baby-body": {
+     "what": "The body tile, for breathing.",
+     "at": [
+      190,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the ears. Its chin is on the floor. dy<0 lifts it, deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      150,
+      410
+     ],
+     "range": {
+      "dy": [
+       -26,
+       2
+      ],
+      "deg": [
+       -7,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 13,
+      "deg": -3
+     }
+    },
+    "baby-ear-far": {
+     "what": "The ear on the left, which sticks up the wrong way. deg<0 lets it fall down to the left, deg>0 lifts it.",
+     "at": [
+      66,
+      330
+     ],
+     "range": {
+      "deg": [
+       -30,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "baby-ear-near": {
+     "what": "The hanging ear on the right. deg<0 swings it out to the right and up.",
+     "at": [
+      172,
+      318
+     ],
+     "range": {
+      "deg": [
+       -45,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail, up in the air. deg swings it. Wags fast.",
+     "at": [
+      254,
+      288
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-arm-far": {
+     "what": "The front paw on the left. dy<0 lifts it, deg>0 swings it forward and up.",
+     "at": [
+      106,
+      396
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ],
+      "dy": [
+       -14,
+       0
+      ],
+      "dx": [
+       -10,
+       6
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The front paw under the chin. dx<0 slides it forward.",
+     "at": [
+      170,
+      392
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "dx": [
+       -10,
+       8
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near hind leg. dy<0 stamps.",
+     "at": [
+      242,
+      374
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far hind leg. dy<0 stamps.",
+     "at": [
+      206,
+      374
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 at the human.",
+     "at": [
+      122,
+      354
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with laughing eyes, only for celebrating",
+     "show": [
+      "baby-mouth-open",
+      "baby-eyes-happy"
+     ],
+     "hide": [
+      "baby-mouth-smile",
+      "baby-eyes-both",
+      "baby-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 100,
+     "dx": -52,
+     "dy": -58
+    },
+    "baby-ear-far": {
+     "deg": 40
+    },
+    "baby-head": {
+     "dy": -14,
+     "deg": 4,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, rump sways, tail wags now and then, the wrong ear twitches, pupils look around.",
+    "working": "wiggles its rump with zeal and paddles with its paws, the chin stays near the floor; the hind legs slip.",
+    "needs-you": "arm-far stays up next to the head and waves a little, head lifted, pupils look at the human.",
+    "celebrating": "hops with mouth-open during the whole jump, tail wags very fast, ears fly.",
+    "sleeping": "rump sinks down, chin on the floor, slow breath, the tail twitches once."
+   }
+  },
+  "grown": {
+   "about": "Stands to the left on four long legs that slide apart. The tile is not level, it slopes down to the right. It concentrates on standing, with the tip of its tongue out. One ear sticks up the wrong way.",
+   "box": [
+    190,
+    -40,
+    590,
+    510
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole dog, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it a little, like a domino that nearly falls.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: tile, neck, head, tail. dy>0 crouches, deg<0 tips forward (left), deg>0 tips back (right), dx shifts the weight.",
+     "at": [
+      548,
+      380
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-back-hold",
+      "grown-neck-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 132,
+      "deg": -7
+     }
+    },
+    "grown-back": {
+     "what": "The dark back of the tile, breathes with it.",
+     "at": [
+      548,
+      300
+     ],
+     "follows": {
+      "joint": "grown-body",
+      "sx": 1,
+      "sy": 1
+     }
+    },
+    "grown-body": {
+     "what": "The tile, for breathing.",
+     "at": [
+      548,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.015
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The neck with the head. deg<0 lowers the head to the left, deg>0 lifts it back.",
+     "at": [
+      456,
+      250
+     ],
+     "range": {
+      "deg": [
+       -14,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -32,
+      "dy": -9
+     }
+    },
+    "grown-head-reach": {
+     "at": [
+      456,
+      250
+     ],
+     "follows": {
+      "joint": "grown-neck",
+      "deg": 1
+     }
+    },
+    "grown-head": {
+     "what": "The head with the ears. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      424,
+      160
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 32,
+      "dy": 52,
+      "dx": -4
+     }
+    },
+    "grown-ear-far": {
+     "what": "The ear on the left, which sticks up the wrong way. deg<0 lets it fall to the left, deg>0 lifts it.",
+     "at": [
+      344,
+      84
+     ],
+     "range": {
+      "deg": [
+       -35,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "grown-ear-near": {
+     "what": "The long hanging ear. deg<0 swings it out to the right and up, deg>0 to the left.",
+     "at": [
+      424,
+      68
+     ],
+     "range": {
+      "deg": [
+       -50,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them, surprised. dy>0 concentrates.",
+     "at": [
+      370,
+      76
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The thin tail. deg swings it. Wags.",
+     "at": [
+      660,
+      240
+     ],
+     "range": {
+      "deg": [
+       -24,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 60
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near front leg, turns at the shoulder. deg>0 slides it forward (left), dy<0 lifts it.",
+     "at": [
+      440,
+      292
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-arm-near-low": {
+     "what": "The lower part of that leg. deg>0 bends it forward, deg<0 back.",
+     "at": [
+      424,
+      356
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The dark far front leg. deg>0 swings it forward (left), dy<0 lifts it.",
+     "at": [
+      478,
+      272
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-arm-far-low": {
+     "what": "The lower part of the far front leg. deg bends it.",
+     "at": [
+      496,
+      350
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near hind leg, turns at the hip. deg<0 slides it out to the right.",
+     "at": [
+      636,
+      284
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-leg-near-low": {
+     "what": "The lower part of the near hind leg.",
+     "at": [
+      668,
+      350
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The dark far hind leg. deg swings it.",
+     "at": [
+      590,
+      284
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "grown-leg-far-low": {
+     "what": "The lower part of the far hind leg.",
+     "at": [
+      578,
+      350
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 at the human.",
+     "at": [
+      366,
+      100
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with laughing eyes, only for celebrating",
+     "show": [
+      "grown-mouth-open",
+      "grown-eyes-happy"
+     ],
+     "hide": [
+      "grown-mouth-smile",
+      "grown-eyes-both",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "legs-folded": {
+     "what": "folded legs, only for sleeping",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-arm-near-drawn",
+      "grown-arm-far-drawn",
+      "grown-leg-near-drawn",
+      "grown-leg-far-drawn"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "raise": {
+    "grown-arm-near": {
+     "deg": 88,
+     "dx": -46,
+     "dy": -34
+    },
+    "grown-arm-near-low": {
+     "deg": 36
+    },
+    "grown-hip": {
+     "deg": 5
+    },
+    "grown-neck": {
+     "deg": 8
+    },
+    "grown-head": {
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "tile sways slowly from side to side as if it could tip, the legs slide a little and correct it, tail swings, an ear flicks.",
+    "working": "trots on the spot with legs that go in all directions, the tile tips back and forth, ears swing late, brows concentrate.",
+    "needs-you": "arm-near stays up next to the head and waves a little, head lifted, brows up, pupils look at the human.",
+    "celebrating": "jumps with mouth-open during the whole jump, lands with a wobble, ears fly, tail wags.",
+    "sleeping": "lies on its folded legs, chin on the floor, slow breath."
+   }
+  },
+  "last": {
+   "about": "Sits facing the human, as tall as a standing stone and a bit crooked. Its chest is one huge upright tile. Very heavy: when it sways, everything takes its time. Kind and a bit tired, with its tongue out.",
+   "box": [
+    596,
+    -60,
+    656,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole dog, fixed at the feet. dy<0 jumps. sy squashes and stretches. deg tips it a little, like a domino that nearly falls.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.91,
+       1.05
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Tile, neck and head. dy>0 sinks down, deg tips the stone to the left (<0) or right (>0), dx shifts the weight.",
+     "at": [
+      930,
+      420
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-back-hold",
+      "last-neck-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 50,
+      "deg": 3
+     }
+    },
+    "last-back": {
+     "what": "The dark back, breathes with the tile.",
+     "at": [
+      930,
+      390
+     ],
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     }
+    },
+    "last-body": {
+     "what": "The huge tile, for breathing.",
+     "at": [
+      930,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.015
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the ears. deg<0 tilts it to the left, deg>0 to the right. dy>0 lowers it onto the chest.",
+     "at": [
+      895,
+      130
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 78,
+      "deg": -9
+     }
+    },
+    "last-ear-far": {
+     "what": "The ear on the left, which sticks out the wrong way. deg<0 lets it hang down, deg>0 lifts it.",
+     "at": [
+      826,
+      52
+     ],
+     "range": {
+      "deg": [
+       -50,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -50
+     }
+    },
+    "last-ear-near": {
+     "what": "The long hanging ear on the right. deg<0 swings it out and up.",
+     "at": [
+      950,
+      42
+     ],
+     "range": {
+      "deg": [
+       -50,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them, surprised. dy>0 is calm.",
+     "at": [
+      886,
+      45
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail on the right. deg swings it. Thumps.",
+     "at": [
+      1116,
+      362
+     ],
+     "range": {
+      "deg": [
+       -20,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "last-arm-far": {
+     "what": "The front leg on the left, a pillar. dy<0 lifts it a bit, deg>0 swings it out.",
+     "at": [
+      842,
+      282
+     ],
+     "range": {
+      "deg": [
+       -3,
+       7
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-arm-far-low": {
+     "what": "The lower part of that leg.",
+     "at": [
+      832,
+      352
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The front leg on the right, a pillar. dy<0 lifts it a bit, deg<0 slides it out.",
+     "at": [
+      992,
+      282
+     ],
+     "range": {
+      "deg": [
+       -6,
+       3
+      ],
+      "dy": [
+       -12,
+       0
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The haunch and hind foot on the left. dy<0 lifts it a bit.",
+     "at": [
+      826,
+      372
+     ],
+     "range": {
+      "dy": [
+       -6,
+       0
+      ],
+      "dx": [
+       -5,
+       3
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The haunch and hind foot on the right. dy<0 taps, dx>0 slides out.",
+     "at": [
+      1050,
+      366
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "dx": [
+       -3,
+       8
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 at the human.",
+     "at": [
+      884,
+      66
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-neck": {
+     "at": [
+      895,
+      130
+     ],
+     "follows": {
+      "joint": "last-head",
+      "dy": 1
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with laughing eyes, only for celebrating",
+     "show": [
+      "last-mouth-open",
+      "last-eyes-happy"
+     ],
+     "hide": [
+      "last-mouth-smile",
+      "last-eyes-both",
+      "last-eyes-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 128,
+     "dx": -50,
+     "dy": -20
+    },
+    "last-arm-far-low": {
+     "deg": 18
+    },
+    "last-hip": {
+     "deg": 2
+    },
+    "last-head": {
+     "deg": 5,
+     "dx": 6
+    },
+    "last-ear-far": {
+     "deg": 20
+    }
+   },
+   "ideas": {
+    "idle": "the stone breathes heavily and tilts very slowly, ears hang, tail thumps, pupils look at the human.",
+    "working": "stamps with arm-far and arm-near in turn, the stone rocks from side to side, a bit too far, and settles.",
+    "needs-you": "arm-far stays up next to the head and waves a little, brows up, pupils look at the human.",
+    "celebrating": "heavy hop with mouth-open during the whole jump, ears fly, tail thumps, lands with a long wobble.",
+    "sleeping": "sinks down over its paws, head on the chest, ears hang, slow deep breath."
+   }
+  }
+ }
+}

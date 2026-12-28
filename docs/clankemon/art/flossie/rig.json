@@ -1,0 +1,873 @@
+{
+ "about": "A flamingo whose feathers are cotton candy: soft, light floss on thin pink legs, with a bent bill that is black at the tip. It is vain and airy, holds its head high and never hurries.",
+ "forms": {
+  "baby": {
+   "about": "A gray-white ball of cotton candy with a face, on one short gray leg. It is nearly asleep. The other foot is tucked in on the right. It looks left and a bit at you. One pink wisp of floss stands up on its head.",
+   "box": [
+    20,
+    110,
+    300,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole chick, fixed at its one foot. dy<0 jumps. deg sways it on its leg like a flower. sy squashes and stretches.",
+     "at": [
+      178,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the leg: body, head, wing. dy>0 crouches down over the leg, deg leans.",
+     "ids": [
+      "baby-tuck-hold",
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-wing-hold"
+     ],
+     "at": [
+      178,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the small body.",
+     "at": [
+      180,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big fluffy head with bill and wisp. dy>0 lets it sink with sleepiness, deg<0 nods to the left and down, deg>0 lifts the bill.",
+     "at": [
+      172,
+      352
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dy": [
+       -5,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 10
+     }
+    },
+    "baby-crest": {
+     "what": "The wisp of floss on its head, soft and airy. deg waves it, sy stretches it.",
+     "at": [
+      156,
+      240
+     ],
+     "range": {
+      "deg": [
+       -18,
+       20
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-wing": {
+     "what": "The small wing, points right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      206,
+      364
+     ],
+     "range": {
+      "deg": [
+       -40,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-tuck": {
+     "what": "The tucked foot, under the body on the right. deg wiggles it.",
+     "at": [
+      212,
+      390
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": -10
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      140,
+      298
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big laugh, only for celebrating. It stays off when something fails, and when it works or asks",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -56,
+     "dx": 40,
+     "dy": -42,
+     "sx": 1.45,
+     "sy": 1.35
+    },
+    "baby-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It dozes off on its leg: the head sinks slowly, the whole chick sways a bit to one side, then it catches itself and blinks.",
+    "needs-you": "It holds its small wing up high next to its head and is wide awake for once.",
+    "celebrating": "A little hop on its one leg, wing up, the wisp flies, a big laugh with eyes-glad and mouth-open in the air. Then it lands and sinks together a bit.",
+    "sleeping": "It has sunk down over its foot like a ball of cotton, eyes closed, head low. It breathes deeply and the wisp moves with the breath."
+   }
+  },
+  "grown": {
+   "about": "A flamingo of cotton candy, looking left, on one long thin leg. The other leg is tucked in like a dancer's. A full, light puff of pink floss is its body. The neck is an S, the head is held high, the lids hang low. It is vain, airy and slow: nothing about it is ever in a hurry.",
+   "box": [
+    330,
+    -30,
+    470,
+    510
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at its one foot. dy<0 jumps. deg sways it a little on its leg. sy squashes and stretches.",
+     "at": [
+      561.5,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the standing leg. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-tuck-hold",
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-wing-hold",
+      "grown-ruff-hold"
+     ],
+     "at": [
+      563.2,
+      331.1
+     ],
+     "range": {
+      "dy": [
+       -4,
+       24
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 92
+     }
+    },
+    "grown-leg": {
+     "what": "The standing leg. It only turns while the creature is in the air. Otherwise it stays at 0.",
+     "at": [
+      563.2,
+      321.8
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     }
+    },
+    "grown-tuck": {
+     "what": "The tucked leg from the hip. deg<0 lifts its knee out to the right, deg>0 lowers it.",
+     "at": [
+      600.6,
+      301.4
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -74
+     }
+    },
+    "grown-tuck-shin": {
+     "what": "Its lower part with the pointed foot. deg<0 stretches the foot down and out, deg>0 folds it up.",
+     "at": [
+      639.7,
+      338.8
+     ],
+     "range": {
+      "deg": [
+       -45,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 48
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the puff.",
+     "at": [
+      578.5,
+      318.4
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail of loose floss, on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      655.0,
+      241.8
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-neck": {
+     "what": "The lower half of the neck, with everything on it. deg<0 bends forward (left) and down, deg>0 pulls it back.",
+     "at": [
+      523.2,
+      250.3
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-neck-up": {
+     "what": "The upper half of the neck with the head. deg<0 bends forward, deg>0 pulls the head back.",
+     "at": [
+      473.1,
+      197.7
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 60
+     }
+    },
+    "grown-head": {
+     "what": "The head with the bill. deg>0 lifts the bill proudly, deg<0 lowers it.",
+     "at": [
+      473.1,
+      114.4
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -60
+     }
+    },
+    "grown-crest": {
+     "what": "The wisps of floss on its head. deg waves them, sy stretches them.",
+     "at": [
+      459.5,
+      92.2
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ],
+      "sy": [
+       0.88,
+       1.14
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      451.0,
+      109.2
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "grown-ruff": {
+     "what": "The puff of floss on its chest. sx and sy fluff it up.",
+     "at": [
+      520.7,
+      254.6
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.1
+      ],
+      "sy": [
+       0.94,
+       1.1
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The wing of floss, points right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      568.3,
+      250.3
+     ],
+     "range": {
+      "deg": [
+       -34,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big laugh, only for celebrating. It stays off when something fails, and when it works or asks",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -82,
+     "dx": 6,
+     "dy": -26,
+     "sx": 1.12
+    },
+    "grown-head": {
+     "deg": 4
+    },
+    "grown-neck": {
+     "deg": -4
+    }
+   },
+   "ideas": {
+    "idle": "It poses. The neck sways slowly, once it lifts the bill and turns the head a bit so that you see its better side. The floss breathes.",
+    "working": "It fluffs itself up, very busy: the wing goes up and down and beats the floss into shape, the head dips down to the puff again and again to put it right, chest and tail fluff up after each stroke, and the tucked foot taps the air. It never stops.",
+    "needs-you": "It holds its wing up high next to its head like a lady who calls a waiter, and looks at you.",
+    "celebrating": "It bends its knee, leaps like a dancer with the wing thrown up and the tucked leg stretched out, all floss flies, a big laugh with eyes-glad and mouth-open in the air. Then it lands on one leg and is elegant again.",
+    "sleeping": "It has sunk down over its leg like a big puff, the neck is folded back and the bill lies in its own floss. The puff rises and sinks, tail and wisps follow later."
+   }
+  },
+  "last": {
+   "about": "A huge flamingo in a ball gown of its own floss, piled up in thick layers, with a train on the floor on the right. Two strong legs with big webbed feet, a thick neck, and a small head far up on the left that looks down at you. Heavy and soft: everything it does is slow, and the floss follows later.",
+   "box": [
+    630,
+    -100,
+    610,
+    575
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      910,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Upper body, neck, wing. dy>0 sinks into the gown, dx shifts the weight, deg<0 leans forward (left).",
+     "ids": [
+      "last-body-hold",
+      "last-neck-hold",
+      "last-wing-hold",
+      "last-ruff-hold"
+     ],
+     "at": [
+      960,
+      340
+     ],
+     "range": {
+      "dy": [
+       -5,
+       20
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-skirt": {
+     "what": "The skirt of the gown. sx makes it wide, deg swings it a little.",
+     "at": [
+      970,
+      300
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 18,
+      "sx": 1.03
+     }
+    },
+    "last-train": {
+     "what": "The train on the floor, on the right. deg<0 lifts its end a little, sx stretches it.",
+     "at": [
+      1040,
+      430
+     ],
+     "range": {
+      "deg": [
+       -7,
+       1
+      ],
+      "sx": [
+       0.97,
+       1.05
+      ]
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the piled up floss.",
+     "at": [
+      990,
+      310
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The lower half of the neck, with everything on it. deg<0 bends forward (left) and down, deg>0 pulls it back.",
+     "at": [
+      930,
+      240
+     ],
+     "range": {
+      "deg": [
+       -7,
+       6
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 2,
+      "dy": 32
+     }
+    },
+    "last-neck-up": {
+     "what": "The upper half of the neck with the head. deg<0 bends forward and down, deg>0 pulls the head back.",
+     "at": [
+      842,
+      178
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-head": {
+     "what": "The head with the heavy bill and the piled up wisps. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      806,
+      108
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "last-crest": {
+     "what": "The piled up floss on its head. deg wobbles it, sy stretches it.",
+     "at": [
+      806,
+      72
+     ],
+     "range": {
+      "deg": [
+       -7,
+       10
+      ],
+      "sx": [
+       0.95,
+       1.08
+      ],
+      "sy": [
+       0.9,
+       1.14
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      766,
+      104
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-ruff": {
+     "what": "The thick floss on chest and shoulder. sx and sy fluff it up.",
+     "at": [
+      930,
+      250
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.07
+      ],
+      "sy": [
+       0.95,
+       1.08
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The big wing of floss, points right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1020,
+      244
+     ],
+     "range": {
+      "deg": [
+       -30,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg, on the left. dy<0 lifts the foot, deg swings it.",
+     "at": [
+      858,
+      356
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg. dy<0 lifts the foot, deg swings it.",
+     "at": [
+      954,
+      356
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the bill wide open in a big laugh, only for celebrating. It stays off when something fails, and when it works or asks",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -78,
+     "dx": -36,
+     "dy": -84,
+     "sx": 1.2,
+     "sy": 1.05
+    },
+    "last-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It stands there and lets itself be admired. The gown breathes and sways slowly, the head turns a bit, and once it lifts the bill and looks down along it.",
+    "working": "It arranges its gown, very busy: the skirt swings from side to side, the wing strokes the floss again and again, the head dips to check each layer, chest and crest fluff up, and the feet step from one to the other. It never stops.",
+    "needs-you": "It holds its huge wing up high above its gown and looks down at you, calmly.",
+    "celebrating": "It sinks deep into the gown, then the whole mountain leaps up, the wing is thrown high, all layers fly up and come down later. A big laugh with eyes-glad and mouth-open in the air. It lands with its weight, and the floss wobbles.",
+    "sleeping": "It has sunk into its own gown like into a bed, the head lies back on the floss, eyes closed. The mountain rises and sinks deeply, train and wisps follow later."
+   }
+  }
+ }
+}

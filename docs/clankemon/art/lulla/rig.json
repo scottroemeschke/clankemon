@@ -1,0 +1,928 @@
+{
+ "about": "An octopus that lies like a sphinx: the head up, two arms stretched out on the ground in front. Soft, no bones, light for its size. One arm in the back curves up and is a harp with strings of light, and the solar wind plays it. The two fins on its head are like silk, and always move a bit in the wind. A round window in its chest shows its mood. It moves smoothly, like in water, and never walks.",
+ "forms": {
+  "baby": {
+   "about": "Lies on the ground with a very big head, and looks at the human. Two short arms in front, a third one at the right end is a tiny harp with two strings.",
+   "box": [
+    0,
+    170,
+    340,
+    300
+   ],
+   "asleep": [
+    "strings-away"
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The small body behind the head, for breathing.",
+     "at": [
+      170,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with face and fins. deg<0 tilts it to the left, deg>0 to the right. dy>0 lowers it onto the arms.",
+     "at": [
+      160,
+      385
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 32
+     }
+    },
+    "baby-near-fin": {
+     "what": "The silk fin on the right side of the head. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      234,
+      288
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ],
+      "sx": [
+       0.9,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "baby-far-fin": {
+     "what": "The silk fin on the left side of the head. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      92,
+      282
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ],
+      "sx": [
+       0.9,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": -38
+     }
+    },
+    "baby-harp": {
+     "what": "The little arm at the right that is a harp. deg>0 leans it to the right, away from the head.",
+     "at": [
+      216,
+      420
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "baby-near-arm": {
+     "what": "The front arm on the right, on the ground. deg>0 lifts its tip a little, for tapping or waving.",
+     "at": [
+      216,
+      408
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ]
+     }
+    },
+    "baby-far-arm": {
+     "what": "The front arm on the left, on the ground. deg>0 lifts its tip, for tapping or waving.",
+     "at": [
+      126,
+      408
+     ],
+     "range": {
+      "deg": [
+       0,
+       22
+      ]
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      148,
+      343
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth is open: it laughs or sings",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "chest-happy": {
+     "what": "the round window in its chest turns gold and shows a sun: it is happy or proud",
+     "show": [
+      "baby-chest-happy"
+     ],
+     "hide": [
+      "baby-chest-calm"
+     ]
+    },
+    "chest-storm": {
+     "what": "the window in its chest turns pink and shows a flash: it is upset or urgent. Never on together with chest-happy",
+     "show": [
+      "baby-chest-storm"
+     ],
+     "hide": [
+      "baby-chest-calm"
+     ]
+    },
+    "strings-away": {
+     "what": "the strings of light go out. Only for sleeping",
+     "show": [],
+     "hide": [
+      "baby-strings-hold"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with baby-body, blinks, baby-look wanders to the harp and back, and both fins flutter one after the other.",
+    "needs-you": "baby-far-arm waves with its tip while baby-head tilts and both fins go up. Then it only looks up and waits.",
+    "celebrating": "It squashes, hops with baby-all, both fins flap, mouth-open and chest-happy are on.",
+    "sleeping": "The head lies on the arms, the fins hang down, and only baby-body breathes."
+   },
+   "raise": {
+    "baby-far-fin": {
+     "deg": 60
+    },
+    "baby-far-arm": {
+     "deg": 60
+    }
+   }
+  },
+  "grown": {
+   "about": "Lies like a sphinx, facing left, with its face a bit toward the human. Chest and head are up, the two front arms lie on the ground to the left, and a silk cape lies over its back. At the right end, the harp arm curves up, with three strings down to the back.",
+   "box": [
+    250,
+    -40,
+    530,
+    510
+   ],
+   "asleep": [
+    "strings-away"
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      510,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "Body, chest and cape, for breathing.",
+     "at": [
+      540,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-cape": {
+     "what": "The silk cape on its back. sy ripples it in the wind.",
+     "at": [
+      580,
+      340
+     ],
+     "range": {
+      "sy": [
+       0.95,
+       1.06
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The big head with face and fins. deg>0 lifts the chin and leans back, deg<0 nods to the left. dy>0 pulls it down.",
+     "at": [
+      440,
+      312
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dy": [
+       -9,
+       16
+      ],
+      "dx": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 78,
+      "dx": -14
+     }
+    },
+    "grown-near-fin": {
+     "what": "The large silk fin on the right side of the head. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      512,
+      180
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.92,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "grown-far-fin": {
+     "what": "The silk fin on top of the head, behind it. deg<0 swings it to the left, deg>0 to the right.",
+     "at": [
+      430,
+      112
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "sy": [
+       0.9,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-harp": {
+     "what": "The harp arm with its strings. deg>0 leans it to the right, away from the head.",
+     "at": [
+      668,
+      416
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -15
+     }
+    },
+    "grown-harp-tip": {
+     "what": "The upper half of the harp arm, with the curl. deg<0 bends it down toward the head, deg>0 stretches it up.",
+     "at": [
+      721,
+      232
+     ],
+     "range": {
+      "deg": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-strings": {
+     "what": "The three strings. Shake dx quickly for a note.",
+     "at": [
+      650,
+      280
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-near-arm": {
+     "what": "The whole front arm nearest to us. deg>0 lifts it from the ground.",
+     "at": [
+      500,
+      374
+     ],
+     "range": {
+      "deg": [
+       0,
+       5
+      ]
+     }
+    },
+    "grown-near-tip": {
+     "what": "The front half of this arm. deg>0 lifts it: for tapping the beat, waving or beckoning.",
+     "at": [
+      367,
+      424
+     ],
+     "range": {
+      "deg": [
+       0,
+       28
+      ]
+     }
+    },
+    "grown-far-tip": {
+     "what": "The front half of the other front arm. deg>0 lifts it.",
+     "at": [
+      354,
+      425
+     ],
+     "range": {
+      "deg": [
+       0,
+       30
+      ]
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 back to the harp, dy<0 looks up.",
+     "at": [
+      416,
+      266
+     ],
+     "range": {
+      "dx": [
+       -3,
+       6
+      ],
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      416,
+      215
+     ],
+     "range": {
+      "dy": [
+       -7,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth is open: it laughs or sings",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "chest-happy": {
+     "what": "the round window in its chest turns gold and shows a sun: it is happy or proud",
+     "show": [
+      "grown-chest-happy"
+     ],
+     "hide": [
+      "grown-chest-calm"
+     ]
+    },
+    "chest-storm": {
+     "what": "the window in its chest turns pink and shows a flash: it is upset or urgent. Never on together with chest-happy",
+     "show": [
+      "grown-chest-storm"
+     ],
+     "hide": [
+      "grown-chest-calm"
+     ]
+    },
+    "strings-ringing": {
+     "what": "the strings of the harp light up and sparkle: a note is playing",
+     "show": [
+      "grown-ringing"
+     ],
+     "hide": []
+    },
+    "strings-away": {
+     "what": "the strings of light go out. Only for sleeping",
+     "show": [],
+     "hide": [
+      "grown-strings-hold"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with grown-body, blinks, both fins and the cape ripple in the wind one after the other, and once grown-look goes back to the harp as a single note rings.",
+    "working": "It plays: grown-harp and grown-harp-tip pull and let go, grown-strings shake with strings-ringing on each note, grown-near-tip taps the beat, and the head sways with it with closed eyes for a moment.",
+    "needs-you": "grown-near-arm and grown-near-tip lift high and beckon, the head leans forward, the brows go up, and chest-storm blinks. Then it looks at the human and waits.",
+    "startled": "The head jerks back and up, both fins shoot up, chest-storm is on, the harp tip snaps up, and then all of it settles slowly.",
+    "celebrating": "It crouches, then rises with grown-all, throws the head back with mouth-open, both fins spread, the harp rings, and chest-happy is on.",
+    "sleeping": "The head lies on the front arms, the harp arm hangs over its back like a blanket without strings, and only grown-body breathes."
+   },
+   "raise": {
+    "grown-far-fin": {
+     "deg": -60,
+     "sx": 1.35,
+     "sy": 1.35
+    },
+    "grown-near-fin": {
+     "deg": -50
+    }
+   }
+  },
+  "last": {
+   "about": "Lies like a huge sphinx, seen from the front, very calm. The two front arms lie on the ground to the left and right. Two giant arms rise behind it and form a lyre around its head, with a bow of light on top, six strings and a curtain of northern lights. A large silk sail blows to the right from the right one.",
+   "box": [
+    680,
+    -30,
+    560,
+    500
+   ],
+   "asleep": [
+    "strings-away"
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. It is heavy: use dy only a little.",
+     "at": [
+      936,
+      445
+     ],
+     "range": {
+      "dy": [
+       -22,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-body": {
+     "what": "Body with the chest, for breathing.",
+     "at": [
+      936,
+      442
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with face and fins. deg tilts it to the left (<0) or right (>0). dy>0 lowers it.",
+     "at": [
+      936,
+      350
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 58
+     }
+    },
+    "last-left-fin": {
+     "what": "The silk fin that hangs at the left of the face. deg>0 lifts it away from the head.",
+     "at": [
+      866,
+      212
+     ],
+     "range": {
+      "deg": [
+       -3,
+       14
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-right-fin": {
+     "what": "The silk fin that hangs at the right of the face. deg<0 lifts it away from the head.",
+     "at": [
+      1006,
+      212
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-lyre": {
+     "what": "The whole lyre: both giant arms, bow, strings and silk. deg sways it, sy makes it grow.",
+     "at": [
+      936,
+      410
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "sy": 0.5,
+      "dy": 6
+     }
+    },
+    "last-left-harp": {
+     "what": "The giant arm at the left. Only for sleeping and very small movements, because the bow hangs on it.",
+     "at": [
+      884,
+      402
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "deg": 9
+     }
+    },
+    "last-right-harp": {
+     "what": "The giant arm at the right, with the silk sail. Only for sleeping and very small movements.",
+     "at": [
+      990,
+      402
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "deg": -9
+     }
+    },
+    "last-left-tip": {
+     "what": "The curl at the end of the left giant arm. deg<0 opens it outward and down.",
+     "at": [
+      796,
+      141
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-right-tip": {
+     "what": "The curl at the end of the right giant arm. deg>0 opens it outward and down.",
+     "at": [
+      1082,
+      116
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-silk": {
+     "what": "The silk sail at the right. sx lets it billow, deg swings it.",
+     "at": [
+      1090,
+      230
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.05
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "sx": 0.8
+     }
+    },
+    "last-strings": {
+     "what": "The bow, the curtain of light and the strings. Shake dx quickly for a deep note.",
+     "at": [
+      936,
+      200
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-left-arm-tip": {
+     "what": "The front half of the arm on the ground at the left. deg>0 lifts it.",
+     "at": [
+      796,
+      425
+     ],
+     "range": {
+      "deg": [
+       0,
+       22
+      ]
+     }
+    },
+    "last-right-arm-tip": {
+     "what": "The front half of the arm on the ground at the right. deg<0 lifts it.",
+     "at": [
+      1080,
+      425
+     ],
+     "range": {
+      "deg": [
+       -22,
+       0
+      ]
+     }
+    },
+    "last-look": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      933,
+      302
+     ],
+     "range": {
+      "dx": [
+       -5,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      933,
+      262
+     ],
+     "range": {
+      "dy": [
+       -6,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth is open: it laughs or sings",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "chest-happy": {
+     "what": "the round window in its chest turns gold and shows a sun: it is happy or proud",
+     "show": [
+      "last-chest-happy"
+     ],
+     "hide": [
+      "last-chest-calm"
+     ]
+    },
+    "chest-storm": {
+     "what": "the window in its chest turns pink and shows a flash: it is upset or urgent. Never on together with chest-happy",
+     "show": [
+      "last-chest-storm"
+     ],
+     "hide": [
+      "last-chest-calm"
+     ]
+    },
+    "strings-ringing": {
+     "what": "the strings of the harp light up and sparkle: a note is playing",
+     "show": [
+      "last-ringing"
+     ],
+     "hide": []
+    },
+    "strings-away": {
+     "what": "the strings of light go out. Only for sleeping",
+     "show": [],
+     "hide": [
+      "last-strings-hold"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes very slowly with last-body and last-head, last-silk billows, both fins sway, and it blinks slowly.",
+    "working": "last-lyre sways from side to side, last-strings shake with strings-ringing on each deep note, and the tips of the two arms on the ground tap in turn.",
+    "needs-you": "It lowers its head toward the human, raises its brows, lifts last-right-arm-tip as an invitation, and one long note rings. Then it waits.",
+    "startled": "The head pulls back, the lyre shrinks a little, chest-storm flashes, the fins spread, and then it is calm again.",
+    "celebrating": "The lyre grows and rings, the curls open, both arm tips rise from the ground, the head lifts with mouth-open, and chest-happy is on.",
+    "sleeping": "The strings go out, the giant arms sink down around its lowered head like a nest, and only last-body breathes."
+   },
+   "raise": {
+    "last-left-fin": {
+     "deg": 120,
+     "sx": 1.3,
+     "sy": 1.3
+    },
+    "last-left-arm-tip": {
+     "deg": 90
+    }
+   }
+  }
+ }
+}

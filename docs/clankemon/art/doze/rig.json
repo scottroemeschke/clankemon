@@ -1,0 +1,1012 @@
+{
+ "about": "A bull made of fine china that is painfully careful, so that nothing breaks. It stands on the tips of its hooves, holds its breath with full cheeks, and looks down at where it steps. Its movements are slow, small and precise, like somebody who carries a full cup. Its tail is a paintbrush with blue paint.",
+ "forms": {
+  "baby": {
+   "about": "A lumpy calf of soft clay. It's getting up bottom first, the way calves do: hind legs already stand, front legs are still folded, chin close to the ground. Looks left at the viewer.",
+   "box": [
+    -15,
+    180,
+    385,
+    275
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole calf, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The body with its raised bottom, and the tail. deg>0 lets the bottom sink down (right), deg<0 pushes it up.",
+     "ids": [
+      "baby-body-hold",
+      "baby-tail-hold"
+     ],
+     "at": [
+      150,
+      405
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 15,
+      "dy": 4
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      190,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears. dy>0 lowers it, deg tilts it.",
+     "ids": [
+      "baby-head-hold"
+     ],
+     "at": [
+      134,
+      420
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -14,
+       6
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 13,
+      "deg": -6
+     }
+    },
+    "baby-ear-a": {
+     "what": "The left ear. deg<0 droops, deg>0 lifts.",
+     "at": [
+      74,
+      316
+     ],
+     "range": {
+      "deg": [
+       -25,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-ear-b": {
+     "what": "The right ear. deg>0 droops, deg<0 lifts.",
+     "at": [
+      192,
+      318
+     ],
+     "range": {
+      "deg": [
+       -25,
+       25
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. Normal: they look down at its hooves. dy<0 looks at the human.",
+     "ids": [
+      "baby-pupil-a",
+      "baby-pupil-b"
+     ],
+     "at": [
+      128,
+      340
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -7,
+       2
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "The worried brows. dy<0 lifts them.",
+     "at": [
+      128,
+      312
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The little tail with a brush at its end. deg<0 lifts it to the right.",
+     "at": [
+      286,
+      260
+     ],
+     "range": {
+      "deg": [
+       -45,
+       15
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The brush, just dipped into blue. It flicks.",
+     "at": [
+      318,
+      306
+     ],
+     "range": {
+      "deg": [
+       -30,
+       35
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "baby-arm": {
+     "what": "The far front leg, folded under its head. deg>0 swings it forward (left) and up. It's what it holds up when it needs you.",
+     "at": [
+      92,
+      392
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ],
+      "dx": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-arm-shin": {
+     "what": "Its lower leg with the hoof, folded back. deg>0 unfolds it. This is the part that waves when the leg is up.",
+     "at": [
+      92,
+      430
+     ],
+     "range": {
+      "deg": [
+       0,
+       15
+      ]
+     }
+    },
+    "baby-hind-thigh": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": {
+       "deg": 2.1,
+       "dy": 1
+      }
+     },
+     "at": [
+      274,
+      384
+     ]
+    },
+    "baby-hind-far-thigh": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": {
+       "deg": 1.6,
+       "dy": 1
+      }
+     },
+     "at": [
+      232,
+      384
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "it lets its breath out in a big, happy laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": 128,
+     "dx": -26,
+     "dy": -26
+    },
+    "baby-arm-shin": {
+     "deg": 128
+    }
+   },
+   "ideas": {
+    "idle": "It wobbles a tiny bit with its bottom, checks its hooves with its eyes, and the brush tail flicks once.",
+    "needs-you": "One front leg is up high next to its head and stays there. The hoof waves a little. It looks at the human, brows lifted, mouth closed.",
+    "celebrating": "It lets go: a little hop with the bottom first, brush tail up, ears flying, a big laugh.",
+    "sleeping": "The bottom has sunk down, chin on the ground, ears hang. It breathes slowly."
+   }
+  },
+  "grown": {
+   "about": "Stands on four hoof tips, close together, body to the left, and turns its head to look back at its own hooves. A round glossy jar of a chest, a small rump.",
+   "box": [
+    270,
+    10,
+    480,
+    445
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the hoof tips. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head and tail. dy>0 crouches and the legs shorten by themselves. deg<0 leans forward (left).",
+     "ids": [
+      "grown-body-hold",
+      "grown-jar-hold",
+      "grown-head-hold",
+      "grown-tail-hold"
+     ],
+     "at": [
+      530,
+      370
+     ],
+     "range": {
+      "dy": [
+       -5,
+       20
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 84
+     }
+    },
+    "grown-body": {
+     "what": "Breathing: rump. Always together with the jar.",
+     "at": [
+      530,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-jar": {
+     "what": "Breathing: the big round chest. It swells when it holds its breath.",
+     "at": [
+      530,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with horns and ears. deg<0 tilts to the left, deg>0 to the right. dy>0 looks down.",
+     "at": [
+      470,
+      240
+     ],
+     "range": {
+      "deg": [
+       -11,
+       11
+      ],
+      "dy": [
+       -8,
+       16
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 104,
+      "deg": 6
+     }
+    },
+    "grown-ear-a": {
+     "what": "One ear. Lifts and droops.",
+     "at": [
+      504,
+      166
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-ear-b": {
+     "what": "The other ear, the mirror image: opposite sign for the same movement.",
+     "at": [
+      415,
+      157
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. Normal: they look down at its own hooves. dy<0 looks at the human.",
+     "ids": [
+      "grown-pupil-a",
+      "grown-pupil-b"
+     ],
+     "at": [
+      463,
+      171
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The worried brows. dy<0 lifts them.",
+     "at": [
+      466,
+      145
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, from its root at the rump. deg>0 swings it to the left, over the thigh. deg<0 lifts it to the right.",
+     "at": [
+      640,
+      200
+     ],
+     "range": {
+      "deg": [
+       -45,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The brush at the end of the tail, full of blue paint. deg>0 to the left. With the tail, it dabs paint on its own thigh.",
+     "at": [
+      686,
+      278
+     ],
+     "range": {
+      "deg": [
+       -35,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "grown-front": {
+     "what": "The near front leg, straight, comes out below the chest. dy<0 lifts the hoof off the ground, deg>0 swings it forward (left).",
+     "at": [
+      508,
+      300
+     ],
+     "range": {
+      "dy": [
+       -16,
+       0
+      ],
+      "deg": [
+       -7,
+       14
+      ]
+     }
+    },
+    "grown-arm": {
+     "what": "The far front leg from the shoulder. deg>0 swings it forward (left) and up. It's what it holds up when it needs you.",
+     "at": [
+      456,
+      290
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "dx": [
+       -10,
+       0
+      ],
+      "deg": [
+       -6,
+       20
+      ]
+     }
+    },
+    "grown-arm-shin": {
+     "what": "Its lower leg with the hoof, from the knee. deg>0 bends it further to the left. This is the part that waves when the leg is up.",
+     "at": [
+      456,
+      374
+     ],
+     "range": {
+      "deg": [
+       -20,
+       30
+      ]
+     }
+    },
+    "grown-arm-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.6
+     },
+     "at": [
+      456,
+      374
+     ]
+    },
+    "grown-front-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.6
+     },
+     "at": [
+      508,
+      378
+     ]
+    },
+    "grown-hind-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.6
+     },
+     "at": [
+      614,
+      364
+     ]
+    },
+    "grown-hind-far-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.6
+     },
+     "at": [
+      568,
+      360
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "it lets its breath out in a big, happy laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "chin-shadow-off": {
+     "what": "only for sleeping: the shadow of the head on the chest is gone",
+     "show": [],
+     "hide": [
+      "grown-chin-shadow"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 124,
+     "dx": -36,
+     "dy": -66
+    },
+    "grown-arm-shin": {
+     "deg": 38
+    }
+   },
+   "ideas": {
+    "idle": "It holds its breath: the chest swells slowly, stays, and sinks. The eyes check the hooves. The tail sways a little.",
+    "working": "It paints itself: the tail swings to its thigh and dabs with the brush, again and again, while it looks back at it with a tilted head. Now and then it shifts one front hoof, very carefully.",
+    "needs-you": "One front leg is up high next to its head and stays there. The hoof waves a little. It looks at the human, calm, mouth closed.",
+    "startled": "It jerks up onto its very tips, brows and ears up, pupils up, tail out stiff, and freezes completely. The mouth stays closed the whole time and the eyes stay open: it holds its breath. Then it settles slowly.",
+    "celebrating": "It forgets to be careful: a crouch, a real jump, tail and ears fly up, a big laugh, and a very soft landing.",
+    "sleeping": "It lies on its belly like a cow, chin on the ground, and breathes slowly."
+   },
+   "asleep": [
+    "chin-shadow-off"
+   ]
+  },
+  "last": {
+   "about": "A gigantic, heavy jar of a bull on four short tiptoe hooves that stand close together, so that it doesn't break anything. Its hump is a lid. The small head hangs at the left, in front of the chest.",
+   "box": [
+    610,
+    -20,
+    650,
+    475
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the hoof tips. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, head and tail. dy>0 crouches and the legs shorten by themselves. deg<0 leans forward (left).",
+     "ids": [
+      "last-body-hold",
+      "last-jar-hold",
+      "last-head-hold",
+      "last-tail-hold"
+     ],
+     "at": [
+      950,
+      390
+     ],
+     "range": {
+      "dy": [
+       -5,
+       20
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 70
+     }
+    },
+    "last-body": {
+     "what": "Breathing: rump. Always together with the jar.",
+     "at": [
+      950,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-jar": {
+     "what": "Breathing: the big round chest. It swells when it holds its breath.",
+     "at": [
+      950,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with horns and ears. deg<0 tilts to the left, deg>0 to the right. dy>0 looks down.",
+     "at": [
+      830,
+      290
+     ],
+     "range": {
+      "deg": [
+       -11,
+       11
+      ],
+      "dy": [
+       -8,
+       16
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 76,
+      "deg": -5
+     }
+    },
+    "last-ear-a": {
+     "what": "One ear. Lifts and droops.",
+     "at": [
+      759,
+      212
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "last-ear-b": {
+     "what": "The other ear, the mirror image: opposite sign for the same movement.",
+     "at": [
+      848,
+      207
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. Normal: they look down at its own hooves. dy<0 looks at the human.",
+     "ids": [
+      "last-pupil-a",
+      "last-pupil-b"
+     ],
+     "at": [
+      799,
+      218
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The worried brows. dy<0 lifts them.",
+     "at": [
+      798,
+      192
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     }
+    },
+    "last-lid": {
+     "what": "Its hump is the lid of the jar. dy<0 lifts it a bit, deg rattles it. It rattles when it's startled, and jumps when it lands.",
+     "at": [
+      956,
+      100
+     ],
+     "range": {
+      "dy": [
+       -20,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail, from its root at the rump. deg>0 swings it to the left, over the rump. deg<0 lifts it to the right.",
+     "at": [
+      1146,
+      176
+     ],
+     "range": {
+      "deg": [
+       -40,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-tail-tip": {
+     "what": "The brush at the end of the tail, full of blue paint. deg>0 to the left. With the tail, it dabs paint on its own rump.",
+     "at": [
+      1188,
+      272
+     ],
+     "range": {
+      "deg": [
+       -35,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": 48
+     }
+    },
+    "last-front": {
+     "what": "The near front leg, short and thick. dy<0 lifts the hoof very carefully, deg>0 swings it forward (left).",
+     "at": [
+      940,
+      310
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "deg": [
+       -5,
+       8
+      ]
+     }
+    },
+    "last-arm": {
+     "what": "The far front leg from the shoulder. deg>0 swings it forward (left) and up. It's what it holds up when it needs you.",
+     "at": [
+      876,
+      300
+     ],
+     "range": {
+      "dy": [
+       -12,
+       0
+      ],
+      "dx": [
+       -10,
+       0
+      ],
+      "deg": [
+       -5,
+       14
+      ]
+     }
+    },
+    "last-arm-shin": {
+     "what": "Its lower leg with the hoof, from the knee. deg>0 bends it further to the left. This is the part that waves when the leg is up.",
+     "at": [
+      876,
+      376
+     ],
+     "range": {
+      "deg": [
+       -15,
+       25
+      ]
+     }
+    },
+    "last-arm-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.6
+     },
+     "at": [
+      876,
+      376
+     ]
+    },
+    "last-front-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.6
+     },
+     "at": [
+      940,
+      380
+     ]
+    },
+    "last-hind-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.6
+     },
+     "at": [
+      1060,
+      374
+     ]
+    },
+    "last-hind-far-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.6
+     },
+     "at": [
+      1000,
+      374
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "it lets its breath out in a big, happy laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm": {
+     "deg": 112,
+     "dx": -108,
+     "dy": -84
+    },
+    "last-arm-shin": {
+     "deg": 50
+    }
+   },
+   "ideas": {
+    "idle": "The huge chest swells slowly, stays, and sinks. The lid moves a hair. It checks its hooves.",
+    "working": "It paints its own rump: the tail swings to the left (deg 18 to 28) and its brush too (deg 25 to 45), and dabs there again and again, three or four strokes, then back for a moment. The head nods a little with each stroke, and the lid tilts with it. The tail never goes to the right.",
+    "needs-you": "One front leg is up high next to its head and stays there. The hoof waves a little. It looks at the human, calm, mouth closed.",
+    "startled": "It freezes, and the lid jumps and rattles, faster and smaller, until it lies still. The eyes are up.",
+    "celebrating": "It crouches, hops with its whole weight, the lid flies up a bit and lands after it with a rattle, tail up, a big laugh.",
+    "sleeping": "The jar has sunk to the ground, chin down, lid closed. It breathes slowly and deeply."
+   }
+  }
+ }
+}

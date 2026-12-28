@@ -1,0 +1,1194 @@
+{
+ "about": "A raptor in tennis ball felt with a white seam, whose feathers are paper kites. Light and springy, and as eager as a puppy: it bounces, wags its stiff tail with the kite on it, tilts its head, and taps its killer claw because it wants you to throw something.",
+ "forms": {
+  "baby": {
+   "about": "A fuzzy raptor chick that sits, facing left, and tilts its big head at you like a puppy. Tiny arms, big feet, a short tail with a small crumpled kite at the right.",
+   "box": [
+    -30,
+    100,
+    340,
+    380
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      125,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Head and arms, which sink when it crouches. dy>0 is down.",
+     "ids": [
+      "baby-head-hold",
+      "baby-arm-near-hold",
+      "baby-arm-far-hold"
+     ],
+     "at": [
+      132,
+      404
+     ],
+     "range": {
+      "dy": [
+       -2,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "baby-body-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0085
+      },
+      "sx": {
+       "dy": 0.002
+      }
+     },
+     "at": [
+      130,
+      445
+     ]
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      132,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 tilts it back to the right, deg<0 to the left. Tilting it is what it does best.",
+     "at": [
+      129,
+      330
+     ],
+     "range": {
+      "deg": [
+       -20,
+       9
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 24,
+      "dx": -8
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near arm. deg>0 lifts the hand.",
+     "at": [
+      144,
+      359
+     ],
+     "range": {
+      "deg": [
+       -14,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far arm. deg>0 lifts the hand.",
+     "at": [
+      90,
+      376
+     ],
+     "range": {
+      "deg": [
+       -10,
+       26
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail with its kite. deg>0 lowers it, deg<0 lifts it. It wags with quick turns.",
+     "at": [
+      188,
+      420
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near leg. Tiny.",
+     "at": [
+      177,
+      404
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The far foot. Tiny.",
+     "at": [
+      109,
+      422
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      100,
+      280
+     ],
+     "range": {
+      "dx": [
+       -4,
+       3
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them: hopeful.",
+     "at": [
+      103,
+      249
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-tongue": {
+     "what": "The tongue hangs from the mouth. deg swings it, sy makes it longer or shorter: quick small changes are panting.",
+     "at": [
+      78,
+      322
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.75,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.5
+     }
+    },
+    "baby-claw": {
+     "what": "The big killer claw on the near foot. deg>0 lifts it. Two or three quick taps mean: throw it already!",
+     "at": [
+      184,
+      429
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only together with the big laugh, during the whole jump for joy",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "sx": -1.6,
+     "sy": 1.35,
+     "deg": -104,
+     "dx": 32,
+     "dy": -26
+    },
+    "baby-head": {
+     "deg": -6,
+     "dx": -8
+    }
+   },
+   "ideas": {
+    "idle": "It tilts its head slowly to one side, waits, then to the other. The tail wags in short bursts, and the claw taps twice.",
+    "needs-you": "It holds its near arm up high next to its head. The hand waves a little, and the tail wags.",
+    "celebrating": "It crouches, then leaps up like a ball, tail and arms thrown up, with mouth-open and eyes-glad on during the whole jump (from 0.1 s to 1.3 s), and lands with a squash.",
+    "sleeping": "It sank down with its chin on its chest and breathes deeply. Once, the tail thumps.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies there, the tail twitches once."
+   },
+   "fallen": {
+    "turn": 94,
+    "pose": {
+     "baby-head": {
+      "deg": -12,
+      "dx": 6
+     },
+     "baby-tail": {
+      "deg": 136,
+      "dx": -6,
+      "dy": -4
+     },
+     "baby-arm-far": {
+      "deg": 24
+     },
+     "baby-arm-near": {
+      "deg": 34
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A raptor in a play bow, side view, facing left: its chest and both forearms lie on the floor, its bottom is high, and the stiff tail with a kite at the end stands up at the right. It looks at you and waits for you to throw something.",
+   "box": [
+    190,
+    -60,
+    730,
+    540
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      470,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "The body, tail and head. dy>0 crouches, deg>0 lowers the bottom, deg<0 lifts it.",
+     "ids": [
+      "grown-body-hold",
+      "grown-tail-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      380,
+      424
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 10,
+      "deg": 9
+     }
+    },
+    "grown-leg-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0054,
+       "deg": -0.0215
+      },
+      "dx": {
+       "deg": 2.4
+      }
+     },
+     "at": [
+      601,
+      445
+     ]
+    },
+    "grown-leg-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0054,
+       "deg": -0.0215
+      },
+      "dx": {
+       "deg": 2.2
+      }
+     },
+     "at": [
+      564,
+      441
+     ]
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      464,
+      424
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The stiff tail. deg>0 lowers it to the right, deg<0 to the left. It wags with quick turns.",
+     "at": [
+      593,
+      273
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 62,
+      "dy": 6
+     }
+    },
+    "grown-kite": {
+     "what": "The kite at the end of the tail. It flutters, a bit later than the tail.",
+     "at": [
+      640,
+      187
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.88,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      393,
+      310
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 76,
+      "dx": 8,
+      "deg": -5
+     }
+    },
+    "grown-crest": {
+     "what": "The feathers behind the head. deg<0 raises them when it is excited, deg>0 lays them down.",
+     "at": [
+      393,
+      248
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm, lying on the floor. dx slides it a bit.",
+     "at": [
+      418,
+      348
+     ],
+     "range": {
+      "dx": [
+       -8,
+       4
+      ],
+      "deg": [
+       -1,
+       4
+      ]
+     }
+    },
+    "grown-wing-near": {
+     "what": "The kites along the near arm. deg<0 fans them up, for a moment.",
+     "at": [
+      435,
+      409
+     ],
+     "range": {
+      "deg": [
+       -14,
+       2
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The near forearm on the floor. deg>0 lifts the hand: it pats the floor.",
+     "at": [
+      447,
+      417
+     ],
+     "range": {
+      "deg": [
+       -1,
+       9
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm, lying on the floor. dx slides it a bit, deg>0 lifts the hand: it pats the floor.",
+     "at": [
+      380,
+      365
+     ],
+     "range": {
+      "dx": [
+       -8,
+       4
+      ],
+      "deg": [
+       -1,
+       14
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near hind leg. Tiny.",
+     "at": [
+      586,
+      286
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far hind leg. Tiny.",
+     "at": [
+      548,
+      306
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      346,
+      249
+     ],
+     "range": {
+      "dx": [
+       -4,
+       3
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them: hopeful.",
+     "at": [
+      349,
+      222
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "grown-tongue": {
+     "what": "The tongue hangs from the mouth. deg swings it, sy makes it longer or shorter: quick small changes are panting.",
+     "at": [
+      321,
+      310
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.75,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.5
+     }
+    },
+    "grown-claw": {
+     "what": "The big killer claw on the near foot. deg>0 lifts it. Two or three quick taps mean: throw it already!",
+     "at": [
+      598,
+      427
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only together with the big laugh, during the whole jump for joy",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open",
+      "grown-mouth-lip"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "sx": -1.15,
+     "sy": 1.3,
+     "deg": -134,
+     "dx": 30,
+     "dy": -42
+    },
+    "grown-wing-near": {
+     "deg": 20
+    },
+    "grown-crest": {
+     "deg": 40
+    },
+    "grown-head": {
+     "deg": 4,
+     "dx": -8
+    }
+   },
+   "ideas": {
+    "idle": "It stays in its play bow and looks at you. The tail wags in bursts, the kite flutters after it, the claw taps, and it pants.",
+    "working": "It wiggles its bottom before the start: hip and tail go left and right, the far hand pats the floor, the eyes follow something that flies from left to right, the kites on its arm fan up.",
+    "needs-you": "It holds its near arm up high behind its head like a sail. It waves a little, the tail wags softly.",
+    "celebrating": "It crouches, then leaps up like a ball, tail and arms thrown up, with mouth-open and eyes-glad on during the whole jump (from 0.1 s to 1.3 s), and lands with a squash.",
+    "sleeping": "It lies flat with its chin on its arms, the tail on the floor. It breathes deeply, and the kite rustles once.",
+    "stuck": "Its eyes stay OPEN and dazed. The tail twitches once, the kite trembles."
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "grown-hip": {
+      "deg": -3
+     },
+     "grown-tail": {
+      "deg": 75
+     },
+     "grown-head": {
+      "deg": 10
+     },
+     "grown-arm-near": {
+      "deg": 4
+     },
+     "grown-kite": {
+      "deg": -12
+     },
+     "grown-leg-near": {
+      "deg": 75
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, heavy raptor that sits up and begs like a dog, facing left: chest up, both hands drooping in front of it, tongue out. Fans of paper feathers hang from its arms, and behind it the tail holds up a kite that is as big as its body. It moves slowly and with weight.",
+   "box": [
+    570,
+    -140,
+    720,
+    620
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      900,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Head and arms, which sink when the body sinks. dy>0 is down.",
+     "ids": [
+      "last-arm-near-hold",
+      "last-arm-far-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      911,
+      440
+     ],
+     "range": {
+      "dy": [
+       -4,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 84
+     }
+    },
+    "last-body-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0037
+      },
+      "sx": {
+       "dy": 0.0006
+      }
+     },
+     "at": [
+      911,
+      445
+     ]
+    },
+    "last-leg-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0028
+      }
+     },
+     "at": [
+      956,
+      445
+     ]
+    },
+    "last-body": {
+     "what": "Breathing.",
+     "at": [
+      911,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The heavy tail. deg>0 lowers it to the right, deg<0 to the left. It wags slowly.",
+     "at": [
+      1029,
+      415
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-kite": {
+     "what": "The big kite at the end of the tail. It sways and flutters, a bit later than the tail. sx makes it narrower, as if the wind lets go.",
+     "at": [
+      1087,
+      313
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "sx": [
+       0.84,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": 10,
+      "sx": 0.62,
+      "sy": 0.86
+     }
+    },
+    "last-head": {
+     "what": "The long, heavy head. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      874,
+      213
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dx": [
+       -8,
+       4
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 78,
+      "dx": -6,
+      "deg": -8
+     }
+    },
+    "last-crest": {
+     "what": "The crest behind the head. deg<0 raises it when it is excited, deg>0 lays it down.",
+     "at": [
+      889,
+      149
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-arm-near": {
+     "what": "The whole near arm in front of the chest. deg>0 lifts the hand.",
+     "at": [
+      909,
+      242
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": -20
+     }
+    },
+    "last-forearm-near": {
+     "what": "The near forearm with its drooping hand. deg>0 lifts the hand: it begs with short paddling strokes.",
+     "at": [
+      915,
+      335
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     }
+    },
+    "last-wing-near": {
+     "what": "The feather fan that hangs from the near arm. deg swings it.",
+     "at": [
+      891,
+      331
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -52,
+      "sy": 0.3
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm with its drooping hand. deg>0 lifts the hand.",
+     "at": [
+      813,
+      262
+     ],
+     "range": {
+      "deg": [
+       -6,
+       18
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The feather fan of the far arm. deg swings it.",
+     "at": [
+      785,
+      302
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ]
+     },
+     "sleep": {
+      "sy": 0.3,
+      "deg": -20
+     }
+    },
+    "last-leg-near": {
+     "what": "The huge near thigh. Tiny.",
+     "at": [
+      993,
+      404
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The near foot. Tiny.",
+     "at": [
+      929,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1,
+       3
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The far foot. Tiny.",
+     "at": [
+      843,
+      440
+     ],
+     "range": {
+      "deg": [
+       -1,
+       3
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      833,
+      138
+     ],
+     "range": {
+      "dx": [
+       -4,
+       3
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them: hopeful.",
+     "at": [
+      840,
+      115
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-tongue": {
+     "what": "The tongue hangs from the mouth. deg swings it, sy makes it longer or shorter: quick small changes are panting.",
+     "at": [
+      790,
+      217
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "sy": [
+       0.75,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.5
+     }
+    },
+    "last-claw": {
+     "what": "The big killer claw on the near foot. deg>0 lifts it. Two or three quick taps mean: throw it already!",
+     "at": [
+      916,
+      419
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only together with the big laugh, during the whole jump for joy",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open",
+      "last-mouth-lip"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "sx": -1.05,
+     "sy": 1.15,
+     "deg": -114,
+     "dx": -2,
+     "dy": -34
+    },
+    "last-crest": {
+     "deg": 58
+    },
+    "last-head": {
+     "dx": -14
+    }
+   },
+   "ideas": {
+    "idle": "It sits up and begs: heavy breathing, eyes full of hope, now and then the hands paddle twice. The tail wags slowly and the big kite sways after it. The claw taps.",
+    "working": "It is so excited that the hands paddle quickly, the eyes follow something that flies past from left to right, the crest goes up, and the big kite sways.",
+    "needs-you": "It holds its near arm up high behind its head, with the feather fan open. It waves slowly.",
+    "celebrating": "It crouches, then leaps up like a ball, tail and arms thrown up, with mouth-open and eyes-glad on during the whole jump (from 0.1 s to 1.3 s), and lands with a squash.",
+    "sleeping": "It sank down into itself with its chin on the floor. The whole back rises and sinks slowly, and the kite leans.",
+    "stuck": "Its eyes stay OPEN and dazed. The tail twitches once, the kite trembles."
+   },
+   "fallen": {
+    "turn": 124,
+    "pose": {
+     "last-head": {
+      "deg": 24,
+      "dx": 6,
+      "dy": 6
+     },
+     "last-crest": {
+      "deg": -16
+     },
+     "last-tail": {
+      "deg": 143,
+      "dx": -10,
+      "dy": -30
+     },
+     "last-kite": {
+      "sy": 0.85,
+      "sx": 0.7
+     },
+     "last-arm-near": {
+      "deg": 6
+     },
+     "last-forearm-near": {
+      "deg": 16
+     },
+     "last-arm-far": {
+      "deg": 40
+     },
+     "last-wing-near": {
+      "deg": 9
+     }
+    }
+   }
+  }
+ }
+}

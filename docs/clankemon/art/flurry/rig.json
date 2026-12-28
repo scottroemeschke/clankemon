@@ -1,0 +1,954 @@
+{
+ "about": "A Saint Bernard whose white fur is thick, soft snow. Rust brown, heavy, slow and reassuring: it comes, sits down next to you, and stays. Everything that hangs on it, such as ears and lips, follows late.",
+ "forms": {
+  "baby": {
+   "about": "A round brown puppy that lies flat on its belly with all legs out, big head low, facing you. A cap of snow on its head. Calm and trusting, a bit clumsy.",
+   "box": [
+    -26,
+    176,
+    406,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole puppy, flat on its belly, fixed at the floor. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      162,
+      446
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round body behind the head, for breathing.",
+     "at": [
+      192,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.95
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and the cap of snow. dy<0 lifts it, dy>0 lays the chin on the floor. deg tips it to a side.",
+     "at": [
+      137,
+      425
+     ],
+     "range": {
+      "dy": [
+       -14,
+       4
+      ],
+      "dx": [
+       -5,
+       6
+      ],
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 6,
+      "deg": -5
+     },
+     "ids": [
+      "baby-head-hold"
+     ]
+    },
+    "baby-ear-far": {
+     "what": "The hanging ear on the left. deg>0 swings it out to the left and up.",
+     "at": [
+      82,
+      308
+     ],
+     "range": {
+      "deg": [
+       -6,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-ear-near": {
+     "what": "The hanging ear on the right. deg<0 swings it out to the right and up.",
+     "at": [
+      184,
+      298
+     ],
+     "range": {
+      "deg": [
+       -32,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-cap": {
+     "what": "The cap of snow on its head. dy<0 bounces up a bit, sy squashes it.",
+     "at": [
+      132,
+      345
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "baby-arm-far": {
+     "what": "The front leg on the left, flat on the floor. deg>0 lifts the paw. Small pats.",
+     "at": [
+      104,
+      430
+     ],
+     "range": {
+      "deg": [
+       0,
+       22
+      ],
+      "dx": [
+       -4,
+       6
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The front leg on the right, flat on the floor. deg<0 lifts the paw. Small pats.",
+     "at": [
+      178,
+      430
+     ],
+     "range": {
+      "deg": [
+       -22,
+       0
+      ],
+      "dx": [
+       -6,
+       4
+      ]
+     }
+    },
+    "baby-leg": {
+     "what": "The hind leg, stretched out behind it on the floor. deg<0 lifts the foot and kicks.",
+     "at": [
+      220,
+      430
+     ],
+     "range": {
+      "deg": [
+       -16,
+       0
+      ],
+      "dx": [
+       -4,
+       5
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The pointed tail, sticks up behind. Wags with deg.",
+     "at": [
+      260,
+      408
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      132,
+      364
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, on during the jump together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating (and for the syllables in talking)",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 60,
+     "dx": -46,
+     "dy": -66,
+     "sx": 1.25
+    },
+    "baby-head": {
+     "deg": 4,
+     "dx": 8
+    },
+    "baby-tail": {
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, blinks slowly, tips its head a little, and the tail wags twice.",
+    "needs-you": "The left front paw is up high next to the snow cap and stays there. It looks at you, calm, mouth closed.",
+    "startled": "The head pops up, the ears fly out and the cap of snow hops.",
+    "celebrating": "It hops on its belly, ears and all paws fly out, the tail wags fast, eyes-glad and mouth-open are on.",
+    "sleeping": "The chin lies on the floor, the tail is down, and a hind foot twitches in a dream.",
+    "talking": "The head nods, the tail wags along."
+   }
+  },
+  "grown": {
+   "about": "A big heavy Saint Bernard that sits and leans over to the left, facing you. Deep snow on back, chest and paws. Both front legs stand straight, the right hind leg is folded. Slow, calm, reassuring.",
+   "box": [
+    216,
+    28,
+    520,
+    446
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole dog, sitting, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      499.0,
+      446.0
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, chest and head together, over the legs. deg<0 leans to the left, against its human. deg>0 leans back.",
+     "at": [
+      508.0,
+      440.6
+     ],
+     "range": {
+      "deg": [
+       -5,
+       4
+      ],
+      "dx": [
+       -5,
+       4
+      ]
+     },
+     "ids": [
+      "grown-body-hold",
+      "grown-bib-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "The heavy body with the snow on its back, for breathing.",
+     "at": [
+      508.0,
+      446.0
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.1,
+      "sy": 0.72
+     }
+    },
+    "grown-bib": {
+     "at": [
+      445.0,
+      446.0
+     ],
+     "sleep": {
+      "dx": 22,
+      "dy": 4,
+      "sx": 1.05,
+      "sy": 0.74
+     },
+     "follows": {
+      "joint": "grown-body",
+      "sx": 1,
+      "sy": 1
+     }
+    },
+    "grown-leg-near": {
+     "what": "The folded hind leg on the right with its foot. deg<0 lifts the foot a little.",
+     "at": [
+      589.0,
+      422.6
+     ],
+     "range": {
+      "deg": [
+       -5,
+       0
+      ],
+      "dx": [
+       -4,
+       2
+      ]
+     },
+     "sleep": {
+      "sy": 0.84
+     }
+    },
+    "grown-head": {
+     "what": "The big heavy head. deg<0 tilts it to the left, deg>0 to the right. dy>0 sinks.",
+     "at": [
+      445.0,
+      280.4
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -8,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 113,
+      "dx": -14,
+      "deg": 6
+     }
+    },
+    "grown-ear-far": {
+     "what": "The heavy hanging ear on the left. deg>0 swings it out and up.",
+     "at": [
+      385.6,
+      156.2
+     ],
+     "range": {
+      "deg": [
+       -6,
+       36
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-ear-near": {
+     "what": "The heavy hanging ear on the right. deg<0 swings it out and up.",
+     "at": [
+      457.6,
+      145.4
+     ],
+     "range": {
+      "deg": [
+       -36,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-cap": {
+     "what": "The snow on its head. dy<0 bounces a bit, sy squashes it.",
+     "at": [
+      425.2,
+      188.6
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The straight front leg on the left. dy<0 lifts the paw off the floor, deg>0 swings it out to the left.",
+     "at": [
+      404.5,
+      321.8
+     ],
+     "range": {
+      "deg": [
+       -4,
+       34
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The left front paw at the ankle. Waves with deg.",
+     "at": [
+      389.2,
+      415.4
+     ],
+     "range": {
+      "deg": [
+       -22,
+       26
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The straight front leg on the right. dy<0 lifts the paw off the floor.",
+     "at": [
+      475.6,
+      321.8
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The right front paw at the ankle.",
+     "at": [
+      472.0,
+      415.4
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The bushy tail, lies on the floor on the right. deg<0 lifts and wags it.",
+     "at": [
+      610.6,
+      433.4
+     ],
+     "range": {
+      "deg": [
+       -26,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      427.0,
+      195.8
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, on during the jump together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating (and for the syllables in talking)",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "legs-lying": {
+     "what": "the front legs lie stretched out on the floor. Only while it sleeps",
+     "show": [
+      "grown-legs-lying"
+     ],
+     "hide": [
+      "grown-arm-far-up",
+      "grown-arm-near-up"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-lying"
+   ],
+   "raise": {
+    "grown-arm-far": {
+     "deg": 134,
+     "dx": -26,
+     "dy": -16,
+     "sy": 1.28
+    },
+    "grown-hand-far": {
+     "deg": -16
+    },
+    "grown-head": {
+     "deg": 5,
+     "dx": 8
+    },
+    "grown-hip": {
+     "deg": 1
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, leans over a bit more, blinks softly, one ear twitches.",
+    "working": "It pats the floor with one front paw, then the other, steadily, as if it digs through snow, and its head follows the paws.",
+    "needs-you": "It gives you its paw: the left front leg is up high next to its head and stays there. Calm face, mouth closed.",
+    "startled": "Head up, both ears fly out, the snow cap hops.",
+    "celebrating": "It jumps with all its weight, the ears fly up, the left paw is thrown out, the tail wags, eyes-glad and mouth-open are on.",
+    "sleeping": "It lies with its chin on its paws. The snowy back rises and sinks slowly.",
+    "talking": "The head nods and tilts, one paw pats."
+   }
+  },
+  "last": {
+   "about": "A gigantic Saint Bernard that lies like a mountain. Its back is a snowy ridge with two peaks, its chin rests on two huge white paws on the left. Very heavy, very calm. It rarely gets up, but it lifts its head and paws.",
+   "box": [
+    556,
+    -10,
+    680,
+    486
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole mountain of a dog, lying, fixed at the floor. dy<0 heaves it up. sy squashes and stretches.",
+     "at": [
+      914.8,
+      446.0
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The huge back, a snowy ridge with two peaks, with shoulder and thigh. For breathing: slow and deep.",
+     "at": [
+      942.7,
+      446.0
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sx": 1.02,
+      "sy": 0.95
+     }
+    },
+    "last-head": {
+     "what": "The big warm head that rests on its paws. dy<0 lifts it, deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      859.0,
+      366.0
+     ],
+     "range": {
+      "deg": [
+       -3,
+       8
+      ],
+      "dy": [
+       -24,
+       4
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 9,
+      "deg": -3
+     },
+     "ids": [
+      "last-head-hold"
+     ]
+    },
+    "last-ear-far": {
+     "what": "The heavy hanging ear on the left. deg>0 swings it out and up.",
+     "at": [
+      719.5,
+      260.0
+     ],
+     "range": {
+      "deg": [
+       -5,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-ear-near": {
+     "what": "The heavy hanging ear on the right. deg<0 swings it out and up.",
+     "at": [
+      844.1,
+      254.4
+     ],
+     "range": {
+      "deg": [
+       -38,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-cap": {
+     "what": "The snow on its head. dy<0 bounces a bit, sy squashes it.",
+     "at": [
+      786.5,
+      310.2
+     ],
+     "range": {
+      "dy": [
+       -5,
+       2
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Its two eyebrows of snow. dy<0 raises them, friendly. dy>0 lets them sink.",
+     "at": [
+      784.6,
+      287.0
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-arm-far": {
+     "what": "The front leg on the left, stretched out on the floor under its chin. deg>0 lifts the paw a bit.",
+     "at": [
+      818.1,
+      425.5
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ],
+      "dx": [
+       -10,
+       6
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The left front paw at the wrist. Pats and waves with deg.",
+     "at": [
+      738.1,
+      425.5
+     ],
+     "range": {
+      "deg": [
+       -6,
+       22
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The front leg on the right, on the floor under its chin. deg>0 lifts the paw a bit.",
+     "at": [
+      905.5,
+      425.5
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dx": [
+       -8,
+       6
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The hind foot, flat on the floor. deg>0 lifts it a little.",
+     "at": [
+      1037.6,
+      436.7
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ],
+      "dx": [
+       -5,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The bushy tail behind it on the right, stands up a bit. deg wags it.",
+     "at": [
+      1087.8,
+      431.1
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look. dx<0 is left.",
+     "at": [
+      770.7,
+      306.5
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, on during the jump together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, only for celebrating (and for the syllables in talking)",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 64,
+     "dx": -106,
+     "dy": -66,
+     "sx": 1.18
+    },
+    "last-hand-far": {
+     "deg": 8
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": 8,
+     "dy": -6
+    },
+    "last-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "The mountain breathes, slow and deep. It blinks, the brows lift a bit, the tail sweeps once.",
+    "working": "It pats the floor with one paw, then the other, in a slow steady beat, the head nods along and the tail wags.",
+    "needs-you": "The left paw is up high next to its head and stays there. It looks at you calmly, brows up, mouth closed.",
+    "startled": "The head comes up, the brows jump and the ears fly out.",
+    "celebrating": "The whole mountain heaves itself up and lands with a thud, ears and paws fly, eyes-glad and mouth-open are on, the tail wags.",
+    "sleeping": "The chin sinks between its paws, the tail lies down, and the ridge rises and sinks very slowly.",
+    "talking": "It lifts its head and nods, one paw pats."
+   }
+  }
+ }
+}

@@ -1,0 +1,1192 @@
+{
+ "about": "A sea lion in tennis ball felt that is always half asleep. Its left half (orange) sleeps: lid half shut, ear hanging, flipper of drifting mist, everything slow and late. Its right half (lime) is wide awake and dependable: quick eye, ear up, a strong flipper. Soft and heavy, it lies or sits on the floor and never walks.",
+ "forms": {
+  "baby": {
+   "about": "A round pup that lies on its belly like a ball with a head. It looks straight at you with one big eye, the other one is dozing off. Its left flipper is mist and lies on the floor, the right one (lime) is its hand.",
+   "box": [
+    -30,
+    120,
+    390,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      190,
+      447
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The whole body with its flippers, not the head. sy<1 sinks down, and the head comes along.",
+     "ids": [
+      "baby-body-hold",
+      "baby-flip-near-hold",
+      "baby-flip-far-hold"
+     ],
+     "at": [
+      190,
+      447
+     ],
+     "range": {
+      "sy": [
+       0.93,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "baby-head-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": {
+       "sy": -97
+      }
+     },
+     "at": [
+      150,
+      350
+     ]
+    },
+    "baby-body": {
+     "what": "The body. It breathes.",
+     "at": [
+      190,
+      447
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head. deg<0 nods off to the left, deg>0 tilts to the right. dy>0 lowers it.",
+     "at": [
+      150,
+      350
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       9
+      ]
+     },
+     "sleep": {
+      "dx": 6,
+      "dy": 38,
+      "deg": -5
+     }
+    },
+    "baby-ear-near": {
+     "what": "The awake ear (right). deg<0 pricks it up, deg>0 lowers it.",
+     "at": [
+      206,
+      308
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "baby-ear-far": {
+     "what": "The sleepy ear (left), it hangs. deg>0 lifts it.",
+     "at": [
+      66,
+      312
+     ],
+     "range": {
+      "deg": [
+       -8,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-lid": {
+     "what": "The heavy lid of the sleepy eye. sy<1 opens the eye wider, sy>1 shuts it.",
+     "at": [
+      81,
+      300
+     ],
+     "range": {
+      "sy": [
+       0.45,
+       1.45
+      ]
+     }
+    },
+    "baby-brow": {
+     "what": "The brow over the awake eye. dy<0 lifts it.",
+     "at": [
+      164,
+      312
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "baby-look": {
+     "what": "The pupil of the awake eye. It looks around.",
+     "ids": [
+      "baby-pupil-awake"
+     ],
+     "at": [
+      164,
+      312
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "baby-look-sleepy": {
+     "what": "The pupil of the sleepy eye. It comes along lazily.",
+     "ids": [
+      "baby-pupil-sleepy"
+     ],
+     "at": [
+      81,
+      300
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -1,
+       2
+      ]
+     }
+    },
+    "baby-flip-near": {
+     "what": "The awake lime flipper, its arm. deg<0 lifts it to the right.",
+     "at": [
+      200,
+      392
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     }
+    },
+    "baby-flip-far": {
+     "what": "The sleeping flipper, which is mist. It drifts slowly: sx, sy spread it, deg>0 lifts it.",
+     "at": [
+      130,
+      418
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.18
+      ]
+     },
+     "sleep": {
+      "sx": 1.06
+     }
+    },
+    "baby-hind-far": {
+     "what": "The rear flipper behind. deg<0 lifts its tip.",
+     "at": [
+      250,
+      416
+     ],
+     "range": {
+      "deg": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-hind-near": {
+     "what": "The rear flipper in front. deg<0 lifts its tip.",
+     "at": [
+      240,
+      434
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "both eyes closed: a blink, or real sleep",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-flip-near": {
+     "deg": -158,
+     "dx": 36,
+     "dy": -36,
+     "sy": 1.75,
+     "sx": 0.9
+    }
+   },
+   "ideas": {
+    "idle": "It breathes. The awake eye looks around curiously and blinks, the sleepy lid sinks, then jerks up again. The mist drifts.",
+    "needs-you": "It holds its lime flipper up next to its head and waves it a little, head tilted, the sleepy lid lifts a bit.",
+    "celebrating": "It squashes, then hops up like a ball, twice, with eyes-glad and mouth-open on during the whole jump, ears up.",
+    "sleeping": "Now the other eye is shut too. The head lies on the floor, the body heaves softly, the mist rises and falls, an ear twitches."
+   },
+   "fallen": {
+    "turn": 160,
+    "pose": {
+     "baby-head": {
+      "deg": 14,
+      "dx": 4,
+      "dy": 6
+     },
+     "baby-lid": {
+      "sy": 0.4
+     },
+     "baby-ear-near": {
+      "deg": -60
+     },
+     "baby-ear-far": {
+      "deg": 30
+     },
+     "baby-flip-near": {
+      "deg": -58,
+      "sy": 1.3
+     },
+     "baby-flip-far": {
+      "deg": 24
+     },
+     "baby-hind-near": {
+      "deg": -20
+     },
+     "baby-hind-far": {
+      "deg": 14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits upright on two long front flippers, chest out, body stretched out to the right. The left half is asleep: half-shut turquoise eye, hanging ear, flipper of mist on the floor. The right half (lime) is awake: big eye, ear up, a strong flipper.",
+   "box": [
+    210,
+    -10,
+    650,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      447
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "The whole body with its flippers, not the head. sy<1 sinks down, and the head comes along.",
+     "ids": [
+      "grown-body-hold",
+      "grown-flip-near-hold",
+      "grown-flip-far-hold",
+      "grown-tail-hold"
+     ],
+     "at": [
+      560,
+      447
+     ],
+     "range": {
+      "sy": [
+       0.93,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.54
+     }
+    },
+    "grown-head-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": {
+       "sy": -233
+      }
+     },
+     "at": [
+      484,
+      214
+     ]
+    },
+    "grown-body": {
+     "what": "The body. It breathes.",
+     "at": [
+      560,
+      447
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg<0 nods off to the left, deg>0 tilts to the right. dy>0 lowers it.",
+     "at": [
+      484,
+      214
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       9
+      ]
+     },
+     "sleep": {
+      "dx": 16,
+      "dy": 106,
+      "deg": -6
+     }
+    },
+    "grown-ear-near": {
+     "what": "The awake ear (right). deg<0 pricks it up, deg>0 lowers it.",
+     "at": [
+      544,
+      166
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "grown-ear-far": {
+     "what": "The sleepy ear (left), it hangs. deg>0 lifts it.",
+     "at": [
+      406,
+      186
+     ],
+     "range": {
+      "deg": [
+       -8,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-lid": {
+     "what": "The heavy lid of the sleepy eye. sy<1 opens the eye wider, sy>1 shuts it.",
+     "at": [
+      424,
+      146
+     ],
+     "range": {
+      "sy": [
+       0.45,
+       1.45
+      ]
+     }
+    },
+    "grown-brow": {
+     "what": "The brow over the awake eye. dy<0 lifts it.",
+     "at": [
+      507,
+      159
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-look": {
+     "what": "The pupil of the awake eye. It looks around.",
+     "ids": [
+      "grown-pupil-awake"
+     ],
+     "at": [
+      507,
+      159
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "grown-look-sleepy": {
+     "what": "The pupil of the sleepy eye. It comes along lazily.",
+     "ids": [
+      "grown-pupil-sleepy"
+     ],
+     "at": [
+      424,
+      146
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -1,
+       2
+      ]
+     }
+    },
+    "grown-flip-near": {
+     "what": "The awake lime flipper, its arm. deg<0 lifts it to the right.",
+     "at": [
+      554,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     }
+    },
+    "grown-hand-near": {
+     "what": "The hand of the awake flipper, flat on the floor. deg<0 lifts its tip: it pats the floor.",
+     "at": [
+      554,
+      398
+     ],
+     "range": {
+      "deg": [
+       -16,
+       2
+      ]
+     }
+    },
+    "grown-flip-far": {
+     "what": "The arm of the sleeping flipper. It hardly moves.",
+     "at": [
+      448,
+      310
+     ],
+     "range": {
+      "deg": [
+       -2,
+       6
+      ]
+     }
+    },
+    "grown-hand-far": {
+     "what": "The sleeping hand, which is mist. It drifts slowly: sx, sy spread it, deg>0 lifts it.",
+     "at": [
+      410,
+      400
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.18
+      ]
+     },
+     "sleep": {
+      "sx": 1.06
+     }
+    },
+    "grown-tail": {
+     "what": "The tiny tail. deg<0 wags up.",
+     "at": [
+      726,
+      410
+     ],
+     "range": {
+      "deg": [
+       -20,
+       8
+      ]
+     }
+    },
+    "grown-hind-far": {
+     "what": "The rear flipper behind. deg<0 lifts its tip.",
+     "at": [
+      700,
+      424
+     ],
+     "range": {
+      "deg": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-hind-near": {
+     "what": "The rear flipper in front. deg<0 lifts its tip.",
+     "at": [
+      666,
+      434
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "both eyes closed: a blink, or real sleep",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-flip-near": {
+     "deg": -142,
+     "dx": 6,
+     "dy": -10
+    },
+    "grown-hand-near": {
+     "deg": 26,
+     "sy": 1.7,
+     "sx": 0.85
+    }
+   },
+   "ideas": {
+    "idle": "It sits and breathes. The awake eye looks left and right, the head follows a little, the sleepy lid slowly sinks and lifts. The mist drifts.",
+    "working": "The awake half works: the lime flipper pats the floor in a steady rhythm, the head turns, brow up, while the sleepy half just hangs and its lid sinks. Then the head nods to the left, and jerks up again.",
+    "needs-you": "It holds the lime flipper high next to its head, and the hand waves a little. The head tilts, the sleepy lid opens wider. Calm face.",
+    "celebrating": "It sinks, then hops with its whole body. eyes-glad and mouth-open go on BEFORE it leaves the floor, and stay on until it has landed, ears fly, a big squash when it lands.",
+    "sleeping": "Both halves sleep at last. The head lies on the floor, the back heaves deeply, the mist rises and falls, one ear twitches."
+   },
+   "fallen": {
+    "turn": 140,
+    "pose": {
+     "grown-head": {
+      "deg": 26,
+      "dx": 0,
+      "dy": 44
+     },
+     "grown-lid": {
+      "sy": 0.4
+     },
+     "grown-ear-near": {
+      "deg": -50
+     },
+     "grown-ear-far": {
+      "deg": 40
+     },
+     "grown-flip-near": {
+      "deg": -48
+     },
+     "grown-hand-near": {
+      "deg": 40,
+      "sy": 1.4
+     },
+     "grown-flip-far": {
+      "deg": 24
+     },
+     "grown-hand-far": {
+      "deg": 58
+     },
+     "grown-hind-near": {
+      "deg": 36
+     },
+     "grown-hind-far": {
+      "deg": 40
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant bull with a neck like a mountain. The left half has slumped down on the floor and sleeps, the right half is propped up on one pillar of a flipper and keeps watch. The head leans to the left. Slow, heavy, calm.",
+   "box": [
+    500,
+    -130,
+    780,
+    605
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      449
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The whole body with its flippers, not the head. sy<1 sinks down, and the head comes along.",
+     "ids": [
+      "last-body-hold",
+      "last-flip-near-hold",
+      "last-flip-far-hold"
+     ],
+     "at": [
+      940,
+      449
+     ],
+     "range": {
+      "sy": [
+       0.93,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "last-head-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": {
+       "sy": -257
+      }
+     },
+     "at": [
+      846,
+      190
+     ]
+    },
+    "last-body": {
+     "what": "The body. It breathes.",
+     "at": [
+      940,
+      449
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.02
+      ]
+     }
+    },
+    "last-mane-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": {
+       "sy": -160
+      }
+     },
+     "at": [
+      910,
+      330
+     ]
+    },
+    "last-mane": {
+     "what": "The mountain of a neck. It breathes deeply, a bit later than the body.",
+     "at": [
+      910,
+      322
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 60
+     }
+    },
+    "last-head": {
+     "what": "The head. deg<0 nods off to the left, deg>0 tilts to the right. dy>0 lowers it.",
+     "at": [
+      846,
+      190
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       9
+      ]
+     },
+     "sleep": {
+      "dx": -18,
+      "dy": 140,
+      "deg": -10
+     }
+    },
+    "last-ear-near": {
+     "what": "The awake ear (right). deg<0 pricks it up, deg>0 lowers it.",
+     "at": [
+      886,
+      152
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-ear-far": {
+     "what": "The sleepy ear (left), it hangs. deg>0 lifts it.",
+     "at": [
+      738,
+      198
+     ],
+     "range": {
+      "deg": [
+       -8,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-lid": {
+     "what": "The heavy lid of the sleepy eye. sy<1 opens the eye wider, sy>1 shuts it.",
+     "at": [
+      762,
+      152
+     ],
+     "range": {
+      "sy": [
+       0.45,
+       1.45
+      ]
+     }
+    },
+    "last-brow": {
+     "what": "The brow over the awake eye. dy<0 lifts it.",
+     "at": [
+      846,
+      153
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "last-look": {
+     "what": "The pupil of the awake eye. It looks around.",
+     "ids": [
+      "last-pupil-awake"
+     ],
+     "at": [
+      846,
+      153
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "last-look-sleepy": {
+     "what": "The pupil of the sleepy eye. It comes along lazily.",
+     "ids": [
+      "last-pupil-sleepy"
+     ],
+     "at": [
+      762,
+      152
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -1,
+       2
+      ]
+     }
+    },
+    "last-flip-near": {
+     "what": "The awake lime flipper, its arm. deg<0 lifts it to the right.",
+     "at": [
+      1010,
+      262
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     }
+    },
+    "last-hand-near": {
+     "what": "The hand of the awake flipper, flat on the floor. deg<0 lifts its tip: it pats the floor.",
+     "at": [
+      1010,
+      394
+     ],
+     "range": {
+      "deg": [
+       -16,
+       2
+      ]
+     }
+    },
+    "last-flip-far": {
+     "what": "The arm of the sleeping flipper. It hardly moves.",
+     "at": [
+      764,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       6
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The sleeping hand, which is mist. It drifts slowly: sx, sy spread it, deg>0 lifts it.",
+     "at": [
+      748,
+      410
+     ],
+     "range": {
+      "deg": [
+       -3,
+       9
+      ],
+      "sx": [
+       0.93,
+       1.1
+      ],
+      "sy": [
+       0.9,
+       1.18
+      ]
+     },
+     "sleep": {
+      "sx": 1.06
+     }
+    },
+    "last-hind-far": {
+     "what": "The rear flipper behind. deg<0 lifts its tip.",
+     "at": [
+      1104,
+      416
+     ],
+     "range": {
+      "deg": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-hind-near": {
+     "what": "The rear flipper in front. deg<0 lifts its tip.",
+     "at": [
+      1072,
+      436
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "both eyes closed: a blink, or real sleep",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. On during the whole jump for joy",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-flip-near": {
+     "deg": -142,
+     "dx": 24,
+     "dy": -30
+    },
+    "last-hand-near": {
+     "deg": 24,
+     "sy": 1.6,
+     "sx": 0.95
+    }
+   },
+   "ideas": {
+    "idle": "The huge neck breathes slowly. Only the awake eye wanders left and right and blinks, the sleepy side doesn't care. The mist drifts.",
+    "working": "It keeps watch: the head turns slowly, the brow goes up, the big lime hand pats the floor, the neck heaves. The sleepy lid sinks a bit further.",
+    "needs-you": "It holds up its huge lime flipper high next to its head, the hand waves a little, the brow is up. Calm face.",
+    "celebrating": "It sinks deep, then the whole mountain leaves the floor and throws the lime flipper up. Switches: eyes-glad on from 0.1 s to 1.3 s, mouth-open on from 0.1 s to 1.3 s, the whole jump. It lands with a big squash.",
+    "sleeping": "The last eye has shut too. The head lies on the floor, the neck rises and falls like a hill that breathes, the mist drifts."
+   },
+   "fallen": {
+    "turn": 118,
+    "pose": {
+     "last-hip": {
+      "sx": 0.86
+     },
+     "last-mane": {
+      "sx": 0.92
+     },
+     "last-head": {
+      "deg": 24,
+      "dx": 96,
+      "dy": -66
+     },
+     "last-lid": {
+      "sy": 0.4
+     },
+     "last-ear-near": {
+      "deg": -50
+     },
+     "last-ear-far": {
+      "deg": 40
+     },
+     "last-flip-near": {
+      "deg": -30
+     },
+     "last-hand-near": {
+      "deg": 50,
+      "sy": 1.4
+     },
+     "last-flip-far": {
+      "deg": 14
+     },
+     "last-hand-far": {
+      "deg": 52
+     },
+     "last-hind-near": {
+      "deg": 52
+     },
+     "last-hind-far": {
+      "deg": 48
+     }
+    }
+   }
+  }
+ }
+}

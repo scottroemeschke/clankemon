@@ -1,0 +1,1010 @@
+{
+ "about": "A badger with a swan's wings and a neck of liquid gold. It has no weight in the air: it floats, glides and sinks slowly, and everything golden on it flows. It guards a small golden heart.",
+ "forms": {
+  "baby": {
+   "about": "Sits in the air with its feet out, a finger's width above the ground, and looks at the human. Two stubby wings, golden metal like a melting collar around its neck. The head is bigger than the body.",
+   "box": [
+    30,
+    130,
+    270,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby. It floats: dy<0 rises. deg tilts it, sy squashes and stretches it.",
+     "at": [
+      174,
+      440
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "deg": [
+       -9,
+       9
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round belly, for breathing.",
+     "at": [
+      176,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and tuft. deg>0 tilts it to the right, deg<0 to the left, dy>0 lets it sink onto the belly.",
+     "at": [
+      164,
+      356
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 24
+     }
+    },
+    "baby-ear": {
+     "what": "The ear on the right. deg>0 folds it outward and down.",
+     "at": [
+      214,
+      250
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-ear-far": {
+     "what": "The ear on the left. deg<0 folds it outward and down.",
+     "at": [
+      106,
+      250
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "baby-lock": {
+     "what": "The tuft of two feathers on top of the head. It wobbles.",
+     "at": [
+      156,
+      232
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-wing": {
+     "what": "The stubby wing on the right. deg<0 lifts it, deg>0 lowers it. Flutters fast.",
+     "at": [
+      206,
+      374
+     ],
+     "range": {
+      "deg": [
+       -32,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "baby-wing-far": {
+     "what": "The stubby wing on the left. deg>0 lifts it, deg<0 lowers it. Flutters fast, mirrored to wing.",
+     "at": [
+      136,
+      376
+     ],
+     "range": {
+      "deg": [
+       -24,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": -32
+     }
+    },
+    "baby-arm": {
+     "what": "The arm on the right, it hangs down. deg<0 lifts it out to the side.",
+     "at": [
+      203,
+      387
+     ],
+     "range": {
+      "deg": [
+       -85,
+       10
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The arm on the left, it hangs down. deg>0 lifts it out to the side.",
+     "at": [
+      128,
+      386
+     ],
+     "range": {
+      "deg": [
+       -10,
+       85
+      ]
+     }
+    },
+    "baby-foot": {
+     "what": "The foot on the right, sole to the front. deg wiggles it.",
+     "at": [
+      204,
+      428
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "dy": [
+       -5,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-foot-far": {
+     "what": "The foot on the left, sole to the front. deg wiggles it.",
+     "at": [
+      136,
+      428
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "dy": [
+       -5,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open, happy or calling",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "brows-off": {
+     "what": "without brows, completely relaxed. Only for sleeping.",
+     "hide": [
+      "baby-brows"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-off"
+   ],
+   "raise": {
+    "baby-arm": {
+     "deg": -165,
+     "dx": 52,
+     "dy": -50,
+     "sx": 1.8,
+     "sy": 1.8
+    }
+   },
+   "ideas": {
+    "idle": "It hovers a little with baby-all, the wings flutter for a moment, and the feet wiggle one after the other.",
+    "needs-you": "It tilts the baby-head far to one side, stretches both arms out to the human and flutters with the wings, then waits.",
+    "celebrating": "It shoots up with baby-all, with fast wings, arms out and its mouth open, wobbles from side to side in the air and plops down.",
+    "sleeping": "It sits on the ground, the head has sunk onto the belly, the wings hang. The body breathes, and one ear twitches."
+   }
+  },
+  "grown": {
+   "about": "Floats low above the ground, facing left. A swan's neck of liquid gold carries a badger's head. The wing is raised, and a golden heart hovers over its two open front paws: it guards it. The neck has a mind of its own.",
+   "box": [
+    196,
+    -10,
+    570,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature. It floats: dy<0 rises, dy>0 sinks. deg<0 dips the front (left) down, deg>0 rears up.",
+     "at": [
+      516,
+      410
+     ],
+     "range": {
+      "dy": [
+       -45,
+       8
+      ],
+      "dx": [
+       -16,
+       16
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      520,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The whole golden neck with the head, from the chest. deg<0 stretches it forward (left) and down, deg>0 pulls it back. sy makes the liquid neck longer or shorter.",
+     "at": [
+      444,
+      362
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "sy": [
+       0.94,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "grown-collar": {
+     "follows": {
+      "joint": "grown-neck",
+      "deg": {
+       "deg": -1
+      }
+     },
+     "at": [
+      444,
+      362
+     ]
+    },
+    "grown-neck-up": {
+     "what": "The upper half of the neck with the head. deg<0 bends it forward and down, deg>0 back. Together with grown-neck it sways like a snake.",
+     "at": [
+      492,
+      248
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -128
+     }
+    },
+    "grown-head": {
+     "what": "The head on the neck. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      432,
+      186
+     ],
+     "range": {
+      "deg": [
+       -18,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 64
+     }
+    },
+    "grown-ear": {
+     "what": "The near ear. deg>0 lays it back.",
+     "at": [
+      438,
+      112
+     ],
+     "range": {
+      "deg": [
+       -10,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. deg<0 lays it forward and down.",
+     "at": [
+      370,
+      116
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     }
+    },
+    "grown-plume": {
+     "what": "Two short feathers behind the ear. deg<0 raises them, deg>0 lowers them.",
+     "at": [
+      452,
+      148
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-wing": {
+     "what": "The near wing, raised. deg<0 swings it forward and up, deg>0 folds it back and down over the tail.",
+     "at": [
+      542,
+      338
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 50,
+      "sx": 0.82,
+      "sy": 0.8
+     }
+    },
+    "grown-wing-tip": {
+     "what": "The five long feathers at the end of the wing. deg>0 closes them, deg<0 spreads them.",
+     "at": [
+      578,
+      228
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing behind it. deg>0 folds it back. Moves a little later than grown-wing.",
+     "at": [
+      530,
+      330
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 56,
+      "sx": 0.8,
+      "sy": 0.76
+     }
+    },
+    "grown-tail": {
+     "what": "The tail feathers. deg<0 raises them, deg>0 lowers them.",
+     "at": [
+      604,
+      380
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-arm": {
+     "what": "The near arm, reaching forward with its palm up. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      478,
+      384
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-hand": {
+     "what": "The near paw with four golden claws. deg>0 turns the claws up, deg<0 down.",
+     "at": [
+      396,
+      404
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm, on the other side of the heart. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      430,
+      370
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-heart": {
+     "what": "The golden heart that it guards. It hovers freely over the paws. It can rise, circle, and beat with sx and sy.",
+     "at": [
+      356,
+      312
+     ],
+     "range": {
+      "dx": [
+       -16,
+       16
+      ],
+      "dy": [
+       -40,
+       18
+      ],
+      "deg": [
+       -16,
+       16
+      ],
+      "sx": [
+       0.86,
+       1.18
+      ],
+      "sy": [
+       0.86,
+       1.18
+      ]
+     },
+     "sleep": {
+      "dx": -14,
+      "dy": 58
+     }
+    },
+    "grown-leg": {
+     "what": "The hind leg that trails behind. deg>0 pulls it down and forward, deg<0 lifts it back.",
+     "at": [
+      592,
+      386
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-drips": {
+     "what": "The liquid gold under the belly. sy makes the drops longer or shorter.",
+     "at": [
+      520,
+      402
+     ],
+     "range": {
+      "sy": [
+       0.8,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.75
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open, happy or calling",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "brows-off": {
+     "what": "without brows, completely relaxed. Only for sleeping.",
+     "hide": [
+      "grown-brows"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-off"
+   ],
+   "raise": {
+    "grown-arm": {
+     "deg": 70
+    }
+   },
+   "ideas": {
+    "idle": "It hovers with grown-all, breathes, the heart beats twice softly, and the neck with neck-up sways by itself, slowly like a swan's.",
+    "working": "The heart circles over the paws and hand turns under it as if it shapes it, the head follows the heart, and the wing beats with short, even strokes.",
+    "needs-you": "The neck stretches high, neck-up and head turn up, the wing opens wide, and it lifts the heart toward the human with the arms. Then small tilts of the head.",
+    "startled": "The neck jerks back, wing and plume shoot up, the arms pull the heart close, then all of it settles.",
+    "celebrating": "It sinks and shortens the neck, then shoots up with grown-all, the wing beats large, the heart flies up and beats, mouth open, and it glides back down.",
+    "sleeping": "It lies on the ground, the neck curled back and the head on its own back, with folded wings. The heart rests between the paws. Body breathes slowly."
+   }
+  },
+  "last": {
+   "about": "Huge and calm, facing the human. Its golden neck has split into two rivers of metal that make a huge heart, and the head hangs where they meet. Wide wings, two resting paws, and it rides on a wave of liquid gold. The small heart hovers under its chin.",
+   "box": [
+    645,
+    -50,
+    590,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature on its wave. It floats: dy<0 rises. Heavy and slow.",
+     "at": [
+      940,
+      450
+     ],
+     "range": {
+      "dy": [
+       -36,
+       6
+      ],
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      940,
+      425
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-ring": {
+     "what": "The huge heart of two golden necks. The head moves along. deg sways it, sy lowers or raises it with the head, sx makes it wider.",
+     "at": [
+      940,
+      330
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.64,
+      "sx": 1.06
+     }
+    },
+    "last-head-hold": {
+     "follows": {
+      "joint": "last-ring",
+      "deg": {
+       "deg": 1
+      },
+      "dy": {
+       "sy": -222
+      }
+     },
+     "at": [
+      940,
+      330
+     ]
+    },
+    "last-head": {
+     "what": "The head. deg tilts it to a side, dy>0 bows it.",
+     "at": [
+      940,
+      100
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 6,
+      "deg": -5
+     }
+    },
+    "last-ear": {
+     "what": "The ear on the right. deg>0 folds it out.",
+     "at": [
+      986,
+      98
+     ],
+     "range": {
+      "deg": [
+       -10,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-ear-far": {
+     "what": "The ear on the left. deg<0 folds it out.",
+     "at": [
+      894,
+      98
+     ],
+     "range": {
+      "deg": [
+       -18,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-wing-left": {
+     "what": "The wing on the left. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      868,
+      346
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -75,
+      "sx": 0.75,
+      "sy": 0.75
+     }
+    },
+    "last-wing-right": {
+     "what": "The wing on the right. deg<0 raises it, deg>0 lowers it. Mirrored to wing-left.",
+     "at": [
+      1012,
+      346
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 75,
+      "sx": 0.75,
+      "sy": 0.75
+     }
+    },
+    "last-tip-left": {
+     "what": "The long feathers of the left wing. deg<0 folds them down, deg>0 raises them.",
+     "at": [
+      772,
+      284
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-tip-right": {
+     "what": "The long feathers of the right wing. deg>0 folds them down, deg<0 raises them.",
+     "at": [
+      1108,
+      284
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-arm-left": {
+     "what": "The arm and paw on the left. deg>0 lifts it outward, deg<0 moves it to the middle.",
+     "at": [
+      866,
+      348
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-arm-right": {
+     "what": "The arm and paw on the right. deg<0 lifts it outward, deg>0 moves it to the middle.",
+     "at": [
+      1014,
+      348
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-heart": {
+     "what": "The small golden heart that it guards, hovering inside the big one. It beats with sx and sy.",
+     "at": [
+      940,
+      264
+     ],
+     "range": {
+      "dx": [
+       -12,
+       12
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.8,
+       1.25
+      ],
+      "sy": [
+       0.8,
+       1.25
+      ]
+     },
+     "sleep": {
+      "dy": 140
+     }
+    },
+    "last-wave": {
+     "what": "The wave of liquid gold that carries it. sx widens it, sy makes it higher or flatter.",
+     "at": [
+      940,
+      424
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.07
+      ],
+      "sy": [
+       0.85,
+       1.2
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sx": 1.06,
+      "sy": 0.8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open, happy or calling",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "brows-off": {
+     "what": "without brows, completely relaxed. Only for sleeping.",
+     "hide": [
+      "last-brows"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-off"
+   ],
+   "raise": {
+    "last-arm-right": {
+     "deg": -165,
+     "dx": 70,
+     "dy": -70,
+     "sx": 1.6,
+     "sy": 1.6
+    }
+   },
+   "ideas": {
+    "idle": "It rides slowly up and down with last-all, the wave swells, the small heart beats, and the ring sways a little.",
+    "working": "The wings row with long, calm strokes, the tips a little later, the wave rolls from side to side, and the heart beats faster.",
+    "needs-you": "The ring stretches up, both wings rise wide, one arm lifts toward the human, and the head tilts and stays that way.",
+    "startled": "The ring shrinks and the wings close in for protection, the ears fold, then everything opens again slowly.",
+    "celebrating": "It sinks into the wave, then rises with wide open wings, the ring grows, the heart beats large, mouth open, and it comes down heavily with a high wave.",
+    "sleeping": "The ring has sunk, the head rests low between the lowered wings, the heart lies between the paws. Body and wave breathe together."
+   }
+  }
+ }
+}

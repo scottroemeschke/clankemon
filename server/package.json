@@ -1,0 +1,23 @@
+{
+  "name": "clankemon-server",
+  "private": true,
+  "description": "Counts how many people use Clankemon, and hands crashes on to Sentry",
+  "type": "module",
+  "scripts": {
+    "dev": "cf d1 migrations apply $(node database.ts) --local && cf dev -- --port 8790",
+    "site": "wrangler dev --assets ../site --port 8791 --compatibility-date 2026-12-26",
+    "test": "vitest run",
+    "types": "cf workers types",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm types && pnpm typecheck && pnpm test && ./publish.sh --check"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@types/node": "^24.0.0",
+    "cf": "1.4.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "4.177.0"
+  },
+  "packageManager": "pnpm@10.28.0+sha512.05df71d1421f21399e053fde567cea34d446fa02c76571441bfc1c7956e98e363088982d940465fd34480d4d90a0668bc12362f8aa88000a64e83d0b0e47be48"
+}

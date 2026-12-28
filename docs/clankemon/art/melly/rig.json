@@ -1,0 +1,1444 @@
+{
+ "about": "An easygoing stegosaurus with the colors of a watermelon: a heavy, round body with striped, leathery skin on four short, thick legs, a low head with a pale beak, and living, pointed plates on its back, green at the root and red at the tip. It's slow and relaxed, it chews all the time, and its plates sway one after the other like in a warm wind.",
+ "forms": {
+  "baby": {
+   "about": "A small round striped dinosaur on four stubs, with a big head and a row of little green bumps on its back. It stands on all fours and looks left. A short tail at the right.",
+   "box": [
+    0,
+    135,
+    340,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body with the plates, tail and head. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      185,
+      410
+     ],
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 9
+     }
+    },
+    "baby-body": {
+     "what": "Slow, deep breathing of the round body, with the plates.",
+     "at": [
+      185,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sx": 1.015,
+      "sy": 0.985
+     }
+    },
+    "baby-head": {
+     "what": "The heavy head, looks left. deg>0 lifts the beak, deg<0 lowers it. dy>0 lets it hang.",
+     "at": [
+      150,
+      370
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 26
+     }
+    },
+    "baby-chew": {
+     "what": "The mouth. It chews slowly: dx and dy go round in a small, lazy circle.",
+     "at": [
+      90,
+      385
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2.5,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      110,
+      342
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail, points up right. It wags lazily: deg<0 up, deg>0 down.",
+     "at": [
+      250,
+      388
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-plate-1": {
+     "what": "One of the bumps on its back, number 1 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      150,
+      296
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "baby-plate-2": {
+     "what": "One of the bumps on its back, number 2 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      186,
+      284
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "baby-plate-3": {
+     "what": "One of the bumps on its back, number 3 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      226,
+      292
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "baby-plate-4": {
+     "follows": {
+      "joint": "baby-plate-3",
+      "deg": 0.8
+     },
+     "at": [
+      252,
+      316
+     ]
+    },
+    "baby-foreleg-near-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 0.3
+     },
+     "at": [
+      156,
+      394
+     ]
+    },
+    "baby-foreleg-near": {
+     "what": "The near front leg. deg>0 lifts it to the front (left). On the ground it stays near 0.",
+     "at": [
+      156,
+      394
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-foreleg-near-shin": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": -0.3
+     },
+     "at": [
+      156,
+      418
+     ]
+    },
+    "baby-foreleg-far-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 0.3
+     },
+     "at": [
+      112,
+      394
+     ]
+    },
+    "baby-foreleg-far": {
+     "what": "The far front leg stands on the ground. Hardly moves.",
+     "at": [
+      112,
+      394
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "baby-foreleg-far-shin": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": -0.3
+     },
+     "at": [
+      112,
+      418
+     ]
+    },
+    "baby-foreleg-far-foot": {
+     "what": "The front foot of the leg that it raises. It waves a little when the leg is up: deg.",
+     "at": [
+      112,
+      414
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-hindleg-near-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 0.3
+     },
+     "at": [
+      230,
+      394
+     ]
+    },
+    "baby-hindleg-near": {
+     "what": "The near hind leg stands on the ground. Hardly moves.",
+     "at": [
+      230,
+      394
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "baby-hindleg-near-shin": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": -0.3
+     },
+     "at": [
+      230,
+      418
+     ]
+    },
+    "baby-hindleg-far-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": 0.3
+     },
+     "at": [
+      196,
+      394
+     ]
+    },
+    "baby-hindleg-far": {
+     "what": "The far hind leg stands on the ground. Hardly moves.",
+     "at": [
+      196,
+      394
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "baby-hindleg-far-shin": {
+     "follows": {
+      "joint": "baby-hip",
+      "dy": -0.3
+     },
+     "at": [
+      196,
+      418
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open, and on during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-foreleg-far": {
+     "deg": 148,
+     "dx": -24,
+     "dy": -52,
+     "sy": 1.75,
+     "sx": 1.05
+    },
+    "baby-head": {
+     "deg": 4,
+     "dx": 0
+    }
+   },
+   "ideas": {
+    "idle": "It chews: the mouth goes round slowly, then a pause, then it chews again. The plates sway one after the other from head to tail, very little. One slow blink, the tail wags once.",
+    "needs-you": "It holds its front leg up high next to its head and looks at you, calm and friendly. The foot waves a little. It has stopped chewing.",
+    "celebrating": "It crouches, then one heavy little hop with a big laugh and glad eyes, all plates shake in a wave, it lands and squashes, the tail wags quickly.",
+    "sleeping": "It has sunk down on its belly, the head lies on the ground, the plates lean back. The big body breathes slowly."
+   },
+   "fallen": {
+    "turn": 186,
+    "pose": {
+     "baby-plate-1": {
+      "deg": -35,
+      "sy": 0.5
+     },
+     "baby-plate-2": {
+      "deg": 0,
+      "sy": 0.35
+     },
+     "baby-plate-3": {
+      "deg": 35,
+      "sy": 0.5
+     },
+     "baby-foreleg-near": {
+      "deg": 14
+     },
+     "baby-foreleg-far": {
+      "deg": 34
+     },
+     "baby-hindleg-near": {
+      "deg": -22
+     },
+     "baby-hindleg-far": {
+      "deg": -4
+     },
+     "baby-tail": {
+      "deg": 25
+     },
+     "baby-head": {
+      "deg": 14,
+      "dy": -6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on all fours, seen from the side, with high hips and a low head, and looks left. An arched row of pointed red plates on its back, a tapering tail with two spikes of horn at the right.",
+   "box": [
+    235,
+    -15,
+    600,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body with the plates, tail and head. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      560,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 38
+     }
+    },
+    "grown-body": {
+     "what": "Slow, deep breathing of the round body, with the plates.",
+     "at": [
+      560,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sx": 1.015,
+      "sy": 0.985
+     }
+    },
+    "grown-head": {
+     "what": "The heavy head, looks left. deg>0 lifts the beak, deg<0 lowers it. dy>0 lets it hang.",
+     "at": [
+      440,
+      330
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 20
+     }
+    },
+    "grown-chew": {
+     "what": "The mouth. It chews slowly: dx and dy go round in a small, lazy circle.",
+     "at": [
+      340,
+      356
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2.5,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      374,
+      316
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, points up right. It wags lazily: deg<0 up, deg>0 down.",
+     "at": [
+      672,
+      318
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-plate-1": {
+     "what": "One of the plates on its back, number 1 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      446,
+      276
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-plate-3": {
+     "what": "One of the plates on its back, number 3 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      506,
+      234
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-plate-5": {
+     "what": "One of the plates on its back, number 5 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      578,
+      216
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-plate-7": {
+     "what": "One of the plates on its back, number 7 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      645,
+      246
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-plates-far": {
+     "what": "The far row of plates, all together. They sway a little later than the near ones: deg.",
+     "ids": [
+      "grown-plate-2",
+      "grown-plate-4",
+      "grown-plate-6",
+      "grown-plate-8"
+     ],
+     "at": [
+      570,
+      232
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-foreleg-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.3
+     },
+     "at": [
+      494,
+      322
+     ]
+    },
+    "grown-foreleg-near": {
+     "what": "The near front leg. deg>0 lifts it to the front (left). On the ground it stays near 0.",
+     "at": [
+      494,
+      322
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-foreleg-near-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -0.3
+     },
+     "at": [
+      494,
+      418
+     ]
+    },
+    "grown-foreleg-near-foot": {
+     "what": "The front foot of the leg that it raises. It waves a little when the leg is up: deg.",
+     "at": [
+      494,
+      414
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-foreleg-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.3
+     },
+     "at": [
+      436,
+      344
+     ]
+    },
+    "grown-foreleg-far": {
+     "what": "The far front leg stands on the ground. Hardly moves.",
+     "at": [
+      436,
+      344
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-foreleg-far-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -0.3
+     },
+     "at": [
+      436,
+      418
+     ]
+    },
+    "grown-hindleg-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.3
+     },
+     "at": [
+      634,
+      304
+     ]
+    },
+    "grown-hindleg-near": {
+     "what": "The near hind leg stands on the ground. Hardly moves.",
+     "at": [
+      634,
+      304
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-hindleg-near-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -0.3
+     },
+     "at": [
+      634,
+      418
+     ]
+    },
+    "grown-hindleg-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 0.3
+     },
+     "at": [
+      566,
+      344
+     ]
+    },
+    "grown-hindleg-far": {
+     "what": "The far hind leg stands on the ground. Hardly moves.",
+     "at": [
+      566,
+      344
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "grown-hindleg-far-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -0.3
+     },
+     "at": [
+      566,
+      418
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open, and on during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-foreleg-near": {
+     "deg": 150,
+     "dy": -14,
+     "dx": -4
+    },
+    "grown-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It chews: the mouth goes round slowly, then a pause, then it chews again. The plates sway one after the other from head to tail, very little. One slow blink, the tail wags once.",
+    "working": "It looks down at its work and chews steadily. The head nods in the same calm rhythm, the plates ripple from head to tail in a wave, the tail swings.",
+    "needs-you": "It holds its front leg up high next to its head and looks at you, calm and friendly. The foot waves a little. It has stopped chewing.",
+    "celebrating": "It crouches, then one heavy little hop with a big laugh and glad eyes, all plates shake in a wave, it lands and squashes, the tail wags quickly.",
+    "sleeping": "It has sunk down on its belly, the head lies on the ground, the plates lean back. The big body breathes slowly."
+   },
+   "fallen": {
+    "turn": 184,
+    "pose": {
+     "grown-plate-1": {
+      "deg": -22,
+      "sy": 1
+     },
+     "grown-plates-far": {
+      "deg": 0,
+      "sy": 0.42
+     },
+     "grown-plate-3": {
+      "deg": -42,
+      "sy": 0.68
+     },
+     "grown-plate-5": {
+      "deg": 0,
+      "sy": 0.48
+     },
+     "grown-plate-7": {
+      "deg": 40,
+      "sy": 0.7
+     },
+     "grown-foreleg-near": {
+      "deg": 18
+     },
+     "grown-foreleg-far": {
+      "deg": 42
+     },
+     "grown-hindleg-near": {
+      "deg": -20
+     },
+     "grown-hindleg-far": {
+      "deg": 6
+     },
+     "grown-tail": {
+      "deg": -26
+     },
+     "grown-head": {
+      "deg": 24,
+      "dy": -34
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge, low and wide, like a hill. It stands on four short pillars with its belly close to the ground, the broad head hangs low at the left. Two rows of plates as big as sails on its back, and a tail with four spikes of horn at the right.",
+   "box": [
+    645,
+    -60,
+    610,
+    535
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body with the plates, tail and head. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      420
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -2.5,
+       2.5
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "last-body": {
+     "what": "Slow, deep breathing of the round body, with the plates.",
+     "at": [
+      940,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     },
+     "sleep": {
+      "sx": 1.015,
+      "sy": 0.985
+     }
+    },
+    "last-head": {
+     "what": "The heavy head, looks left. deg>0 lifts the beak, deg<0 lowers it. dy>0 lets it hang.",
+     "at": [
+      840,
+      350
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": 27
+     }
+    },
+    "last-chew": {
+     "what": "The mouth. It chews slowly: dx and dy go round in a small, lazy circle.",
+     "at": [
+      780,
+      370
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2.5,
+       3
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      780,
+      320
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail, points up right. It wags lazily: deg<0 up, deg>0 down.",
+     "at": [
+      1084,
+      362
+     ],
+     "range": {
+      "deg": [
+       -8,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-plate-1": {
+     "what": "One of the plates on its back, number 1 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      834,
+      270
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-plate-3": {
+     "what": "One of the plates on its back, number 3 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      896,
+      254
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-plate-5": {
+     "what": "One of the plates on its back, number 5 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      984,
+      252
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-plate-7": {
+     "what": "One of the plates on its back, number 7 from the head. It sways: deg<0 to the head, deg>0 to the tail. They move one after the other, like a wave.",
+     "at": [
+      1050,
+      288
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-plates-far": {
+     "what": "The far row of plates, all together. They sway a little later than the near ones: deg.",
+     "ids": [
+      "last-plate-2",
+      "last-plate-4",
+      "last-plate-6"
+     ],
+     "at": [
+      945,
+      228
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-foreleg-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.3
+     },
+     "at": [
+      914,
+      344
+     ]
+    },
+    "last-foreleg-near": {
+     "what": "The near front leg. deg>0 lifts it to the front (left). On the ground it stays near 0.",
+     "at": [
+      914,
+      344
+     ],
+     "range": {
+      "deg": [
+       -3,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-foreleg-near-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -0.3
+     },
+     "at": [
+      914,
+      418
+     ]
+    },
+    "last-foreleg-near-foot": {
+     "what": "The front foot of the leg that it raises. It waves a little when the leg is up: deg.",
+     "at": [
+      914,
+      414
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foreleg-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.3
+     },
+     "at": [
+      806,
+      350
+     ]
+    },
+    "last-foreleg-far": {
+     "what": "The far front leg stands on the ground. Hardly moves.",
+     "at": [
+      806,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-foreleg-far-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -0.3
+     },
+     "at": [
+      806,
+      418
+     ]
+    },
+    "last-hindleg-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.3
+     },
+     "at": [
+      1052,
+      346
+     ]
+    },
+    "last-hindleg-near": {
+     "what": "The near hind leg stands on the ground. Hardly moves.",
+     "at": [
+      1052,
+      346
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-hindleg-near-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -0.3
+     },
+     "at": [
+      1052,
+      418
+     ]
+    },
+    "last-hindleg-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 0.3
+     },
+     "at": [
+      976,
+      384
+     ]
+    },
+    "last-hindleg-far": {
+     "what": "The far hind leg stands on the ground. Hardly moves.",
+     "at": [
+      976,
+      384
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "last-hindleg-far-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -0.3
+     },
+     "at": [
+      976,
+      418
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open, and on during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-foreleg-near": {
+     "deg": 150,
+     "dy": -22,
+     "dx": -12,
+     "sy": 1.15
+    },
+    "last-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It chews: the mouth goes round slowly, then a pause, then it chews again. The plates sway one after the other from head to tail, very little. One slow blink, the tail wags once.",
+    "working": "It looks down at its work and chews steadily. The head nods in the same calm rhythm, the plates ripple from head to tail in a wave, the tail swings.",
+    "needs-you": "It holds its front leg up high next to its head and looks at you, calm and friendly. The foot waves a little. It has stopped chewing.",
+    "celebrating": "It crouches, then one heavy little hop with a big laugh and glad eyes, all plates shake in a wave, it lands and squashes, the tail wags quickly.",
+    "sleeping": "It has sunk down on its belly, the head lies on the ground, the plates lean back. The big body breathes slowly."
+   },
+   "fallen": {
+    "turn": 184,
+    "pose": {
+     "last-plate-1": {
+      "deg": -30,
+      "sy": 0.8
+     },
+     "last-plates-far": {
+      "deg": 0,
+      "sy": 0.34
+     },
+     "last-plate-3": {
+      "deg": -46,
+      "sy": 0.6
+     },
+     "last-plate-5": {
+      "deg": 10,
+      "sy": 0.42
+     },
+     "last-plate-7": {
+      "deg": 42,
+      "sy": 0.75
+     },
+     "last-foreleg-near": {
+      "deg": 16
+     },
+     "last-foreleg-far": {
+      "deg": 30
+     },
+     "last-hindleg-near": {
+      "deg": -16
+     },
+     "last-hindleg-far": {
+      "deg": 4
+     },
+     "last-tail": {
+      "deg": -14
+     },
+     "last-head": {
+      "deg": 20,
+      "dy": -44
+     }
+    }
+   }
+  }
+ }
+}

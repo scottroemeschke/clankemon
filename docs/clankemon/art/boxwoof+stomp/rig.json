@@ -1,0 +1,1414 @@
+{
+ "about": "Moonmow, a very heavy, grumpy hippo with rose skin. Its back and the top of its head are a mown green lawn, and its two tusks are golden crescent moons. It behaves like a grumpy neighbor who watches over the lawn: slow, square on all fours, nothing hurries it, but it stamps when somebody comes too close.",
+ "forms": {
+  "baby": {
+   "about": "A chubby baby on all fours, mostly head, seen nearly from the front. Long unmown grass hangs over its eyes like a mop and down its back. It sulks.",
+   "box": [
+    -20,
+    50,
+    370,
+    430
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body, lawn and head. dy>0 sinks down, dy<0 stretches up, deg<0 leans forward (left).",
+     "ids": [
+      "baby-body-hold",
+      "baby-lawn-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      195,
+      425
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 8
+     }
+    },
+    "baby-body": {
+     "what": "The barrel of the body with its lawn. sx and sy breathe.",
+     "ids": [
+      "baby-body",
+      "baby-lawn"
+     ],
+     "at": [
+      195,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.84,
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The huge heavy head with ears, tusks and hair. deg<0 lowers the muzzle to the left, deg>0 lifts it. dy>0 sinks.",
+     "at": [
+      160,
+      400
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "dy": [
+       -6,
+       6
+      ],
+      "dx": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "deg": -3
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far (left) ear. It flicks quickly, as hippos' ears do. deg<0 folds it down.",
+     "at": [
+      84,
+      318
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near (right) ear. It flicks quickly. deg>0 folds it down.",
+     "at": [
+      210,
+      318
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx>0 looks right, at its own back. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      142,
+      320
+     ],
+     "range": {
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide, dy>0 looks grumpier.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      142,
+      320
+     ],
+     "range": {
+      "dy": [
+       -11,
+       4
+      ]
+     }
+    },
+    "baby-mop": {
+     "what": "The mop of long grass on its head. sy stretches or flattens it, deg sways it: it's blown up when the baby puffs.",
+     "at": [
+      153,
+      266
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.9,
+       1.12
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "sx": 1.03
+     }
+    },
+    "baby-leg-hf": {
+     "what": "The far hind leg. deg>0 swings it forward (left).",
+     "at": [
+      205,
+      409
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "baby-leg-hf-shin": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.02564
+      }
+     },
+     "at": [
+      205,
+      434.0
+     ]
+    },
+    "baby-leg-hf-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      215.8,
+      438
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-leg-ff": {
+     "what": "The far (left) front leg. deg>0 swings it forward (left).",
+     "at": [
+      108,
+      399
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "baby-leg-ff-shin": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.02058
+      }
+     },
+     "at": [
+      108,
+      433.6
+     ]
+    },
+    "baby-leg-ff-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      120.0,
+      439
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-leg-hn": {
+     "what": "The near hind leg. deg>0 swings it forward (left).",
+     "at": [
+      240,
+      399
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "baby-leg-hn-shin": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.01965
+      }
+     },
+     "at": [
+      240,
+      435.9
+     ]
+    },
+    "baby-leg-hn-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      252.6,
+      442
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "baby-leg-fn": {
+     "what": "The near front leg. deg>0 swings it forward (left).",
+     "at": [
+      172,
+      399
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "baby-leg-fn-shin": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.01992
+      }
+     },
+     "at": [
+      172,
+      435.2
+     ]
+    },
+    "baby-leg-fn-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      185.2,
+      442
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, on during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-ff": {
+     "deg": 134,
+     "dx": -26,
+     "dy": -64,
+     "sy": 1.7,
+     "sx": 1.3
+    },
+    "baby-leg-ff-foot": {
+     "deg": 8,
+     "sy": 0.8
+    },
+    "baby-head": {
+     "deg": 5,
+     "dx": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, an ear flicks, it puffs upward so that the mop of grass flies up, and blinks.",
+    "needs-you": "It holds one stubby front leg up high next to its head, the foot waves, the mop shakes. It looks calmly at the human.",
+    "celebrating": "It hops on its stubby legs with eyes-glad and mouth-open on during the whole jump, the grass flies up, and it lands with a squash.",
+    "sleeping": "It has sunk down on its belly, the chin on the ground, the grass over its eyes. The grass on its back rises and sinks slowly."
+   },
+   "fallen": {
+    "turn": 172,
+    "pose": {
+     "baby-body": {
+      "sy": 0.92
+     },
+     "baby-mop": {
+      "sy": 0.45,
+      "sx": 1.25
+     },
+     "baby-head": {
+      "deg": 12
+     },
+     "baby-ear-far": {
+      "deg": -20
+     },
+     "baby-ear-near": {
+      "deg": 20
+     },
+     "baby-lids": {
+      "dy": -11
+     },
+     "baby-leg-ff": {
+      "deg": 32
+     },
+     "baby-leg-fn": {
+      "deg": 8
+     },
+     "baby-leg-hn": {
+      "deg": -34
+     },
+     "baby-leg-hf": {
+      "deg": -12
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands square on four thick legs, seen from the side, looking left, with its eyes on you. The front half of its back is mown in stripes. On its rump the grass still stands long, because it can't reach it.",
+   "box": [
+    140,
+    -15,
+    640,
+    495
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      545,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, lawn and head. dy>0 sinks down, dy<0 stretches up, deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-lawn-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      570,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "grown-body": {
+     "what": "The barrel of the body with its lawn. sx and sy breathe.",
+     "ids": [
+      "grown-body",
+      "grown-lawn"
+     ],
+     "at": [
+      570,
+      408
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.02
+     }
+    },
+    "grown-head": {
+     "what": "The huge heavy head with ears, tusks and hair. deg<0 lowers the muzzle to the left, deg>0 lifts it. dy>0 sinks.",
+     "at": [
+      490,
+      290
+     ],
+     "range": {
+      "deg": [
+       -9,
+       8
+      ],
+      "dy": [
+       -8,
+       16
+      ],
+      "dx": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 22,
+      "deg": -5
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far (left) ear. It flicks quickly, as hippos' ears do. deg<0 folds it down.",
+     "at": [
+      412,
+      186
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near (right) ear. It flicks quickly. deg>0 folds it down.",
+     "at": [
+      506,
+      206
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx>0 looks right, at its own back. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      432,
+      214
+     ],
+     "range": {
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide, dy>0 looks grumpier.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      432,
+      214
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ]
+     }
+    },
+    "grown-rump": {
+     "what": "The long grass on its rump that it can't reach. deg sways it in the wind, sy makes it stand up.",
+     "at": [
+      650,
+      290
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "sy": [
+       0.95,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail with a tuft of grass. deg swishes it.",
+     "at": [
+      694,
+      272
+     ],
+     "range": {
+      "deg": [
+       -34,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-leg-hf": {
+     "what": "The far hind leg. deg>0 swings it forward (left).",
+     "at": [
+      586,
+      344
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-leg-hf-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.01059
+      }
+     },
+     "at": [
+      586,
+      424.4
+     ]
+    },
+    "grown-leg-hf-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      604.0,
+      437
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "grown-leg-ff": {
+     "what": "The far front leg. deg>0 swings it forward (left).",
+     "at": [
+      444,
+      324
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-leg-ff-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00874
+      }
+     },
+     "at": [
+      444,
+      424.4
+     ]
+    },
+    "grown-leg-ff-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      462.0,
+      437
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "grown-leg-hn": {
+     "what": "The near hind leg. deg>0 swings it forward (left).",
+     "at": [
+      654,
+      310
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-leg-hn-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00775
+      }
+     },
+     "at": [
+      654,
+      425.1
+     ]
+    },
+    "grown-leg-hn-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      675.6,
+      442
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "grown-leg-fn": {
+     "what": "The near front leg. deg>0 swings it forward (left).",
+     "at": [
+      516,
+      300
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-leg-fn-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.00719
+      }
+     },
+     "at": [
+      516,
+      425.1
+     ]
+    },
+    "grown-leg-fn-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      537.6,
+      442
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, on during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-leg-ff": {
+     "deg": 142,
+     "dx": -110,
+     "dy": -50,
+     "sy": 1.3,
+     "sx": 1.35
+    },
+    "grown-leg-ff-foot": {
+     "deg": 8,
+     "sy": 0.85
+    },
+    "grown-head": {
+     "deg": 6,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, an ear flicks, its eyes go to its own rump, where the grass is still long, and back. The long grass sways.",
+    "working": "It mows: the head goes forward and down and back again in an even rhythm, one lane after the other, and the front feet stamp in turn. At the end of each lane it looks back, and checks if it's straight.",
+    "needs-you": "It holds one thick front leg up high next to its head, the foot waves slowly. It looks calmly at the human.",
+    "celebrating": "A heavy jump with eyes-glad and mouth-open on during the whole jump, the long grass flies up, the ears flick, and it lands with a stamp and a squash.",
+    "sleeping": "It lies on its belly, the chin on the ground, the legs under it. The lawn rises and sinks slowly, an ear twitches."
+   },
+   "fallen": {
+    "turn": 178,
+    "pose": {
+     "grown-body": {
+      "sy": 0.92
+     },
+     "grown-head": {
+      "deg": 16,
+      "dy": 4
+     },
+     "grown-ear-far": {
+      "deg": -22
+     },
+     "grown-ear-near": {
+      "deg": 22
+     },
+     "grown-lids": {
+      "dy": -9
+     },
+     "grown-rump": {
+      "sy": 0.8,
+      "deg": 6
+     },
+     "grown-tail": {
+      "deg": -60
+     },
+     "grown-leg-ff": {
+      "deg": 34
+     },
+     "grown-leg-fn": {
+      "deg": 14
+     },
+     "grown-leg-hn": {
+      "deg": -24
+     },
+     "grown-leg-hf": {
+      "deg": -14
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant. The huge head hangs low in front, with two great crescent moons for tusks. Behind it is a perfectly mown lawn as big as a playing field, and on it stands one single daisy. It hardly moves, and when it does, everything shakes.",
+   "box": [
+    545,
+    -120,
+    670,
+    600
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, lawn and head. dy>0 sinks down, dy<0 stretches up, deg<0 leans forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-lawn-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      960,
+      410
+     ],
+     "range": {
+      "dy": [
+       -4,
+       12
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "last-body": {
+     "what": "The barrel of the body with its lawn. sx and sy breathe.",
+     "ids": [
+      "last-body",
+      "last-lawn"
+     ],
+     "at": [
+      960,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "sx": 1.02
+     }
+    },
+    "last-head": {
+     "what": "The huge heavy head with ears, tusks and hair. deg<0 lowers the muzzle to the left, deg>0 lifts it. dy>0 sinks.",
+     "at": [
+      880,
+      430
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -8,
+       8
+      ],
+      "dx": [
+       -12,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 2,
+      "deg": -2,
+      "sy": 0.93,
+      "sx": 1.03
+     }
+    },
+    "last-ear-far": {
+     "what": "The far (left) ear. It flicks quickly, as hippos' ears do. deg<0 folds it down.",
+     "at": [
+      782,
+      206
+     ],
+     "range": {
+      "deg": [
+       -24,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-ear-near": {
+     "what": "The near (right) ear. It flicks quickly. deg>0 folds it down.",
+     "at": [
+      928,
+      210
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx>0 looks right, at its own back. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      852,
+      220
+     ],
+     "range": {
+      "dx": [
+       -6,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide, dy>0 looks grumpier.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      852,
+      220
+     ],
+     "range": {
+      "dy": [
+       -10,
+       4
+      ]
+     }
+    },
+    "last-daisy": {
+     "what": "The one daisy on its back that it left standing. deg sways it gently.",
+     "at": [
+      1062,
+      100
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "last-tail": {
+     "what": "The short tail with a tuft of grass. deg swishes it.",
+     "at": [
+      1152,
+      264
+     ],
+     "range": {
+      "deg": [
+       -30,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-leg-hf": {
+     "what": "The far hind leg. deg>0 swings it forward (left).",
+     "at": [
+      1040,
+      354
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-leg-hf-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0133
+      }
+     },
+     "at": [
+      1040,
+      415.2
+     ]
+    },
+    "last-leg-hf-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      1064.0,
+      435
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "last-leg-ff": {
+     "what": "The far (left) front leg. deg>0 swings it forward (left).",
+     "at": [
+      782,
+      334
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-leg-ff-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.01065
+      }
+     },
+     "at": [
+      782,
+      413.9
+     ]
+    },
+    "last-leg-ff-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      809.6,
+      438
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "last-leg-hn": {
+     "what": "The near hind leg, a thick column. deg>0 swings it forward (left).",
+     "at": [
+      1113,
+      276
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-leg-hn-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00648
+      }
+     },
+     "at": [
+      1113,
+      416.4
+     ]
+    },
+    "last-leg-hn-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      1141.8,
+      442
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    },
+    "last-leg-fn": {
+     "what": "The near front leg, a thick column. deg>0 swings it forward (left).",
+     "at": [
+      962,
+      290
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-leg-fn-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.00731
+      }
+     },
+     "at": [
+      962,
+      412.8
+     ]
+    },
+    "last-leg-fn-foot": {
+     "what": "Its big round foot. deg>0 lifts the toes on the left, for stamping.",
+     "at": [
+      993.8,
+      442
+     ],
+     "range": {
+      "deg": [
+       0,
+       12
+      ],
+      "dy": [
+       -4,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for celebrating, on during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-ff": {
+     "deg": 148,
+     "dx": -38,
+     "dy": -78,
+     "sy": 1.5,
+     "sx": 1.2
+    },
+    "last-leg-ff-foot": {
+     "deg": 6,
+     "sy": 0.8
+    },
+    "last-head": {
+     "deg": 4,
+     "dx": 6
+    }
+   },
+   "ideas": {
+    "idle": "It breathes very slowly. The daisy sways, an ear flicks, the eyes go back to the daisy for a moment, and then quickly forward again as if nothing had happened.",
+    "working": "It mows like a heavy machine: the head swings slowly forward and back in an even rhythm, the front feet stamp in turn, the daisy trembles with every stamp. It's careful with the daisy.",
+    "needs-you": "It holds one enormous front leg up high next to its head, the foot waves slowly. It looks calmly at the human.",
+    "celebrating": "A low, very heavy jump with eyes-glad and mouth-open on during the whole jump, it lands with a squash, everything shakes, and the daisy whips back and forth.",
+    "sleeping": "It has sunk down on its belly, the chin on the ground. The lawn rises and sinks like a hill. The daisy hangs its head, because daisies really close at night."
+   },
+   "fallen": {
+    "turn": 178,
+    "pose": {
+     "last-body": {
+      "sy": 0.86,
+      "sx": 1.04
+     },
+     "last-head": {
+      "deg": 8,
+      "dy": -14
+     },
+     "last-ear-far": {
+      "deg": -22
+     },
+     "last-ear-near": {
+      "deg": 22
+     },
+     "last-lids": {
+      "dy": -10
+     },
+     "last-daisy": {
+      "deg": 96
+     },
+     "last-tail": {
+      "deg": -60
+     },
+     "last-leg-ff": {
+      "deg": 34
+     },
+     "last-leg-fn": {
+      "deg": 10
+     },
+     "last-leg-hn": {
+      "deg": -24
+     },
+     "last-leg-hf": {
+      "deg": -10
+     }
+    }
+   }
+  }
+ }
+}

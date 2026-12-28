@@ -1,0 +1,1038 @@
+{
+ "about": "A hyena in front, a dolphin behind: it has two arms, no legs, and one long tail with a fluke. It never touches the ground, it swims in the air, light and springy, and every movement runs through its body like a wave, from the head to the fluke. Its belly is a black hole: deep black, with a burning ring around it that belongs to its skin, and scales that turn into threads of light and fall in.",
+ "forms": {
+  "baby": {
+   "about": "Floats upright like a seahorse, facing left and a bit to the viewer. It has a small, deep black belly with a thin burning ring, and one paw lies on it. The tail curls up at the right.",
+   "box": [
+    15,
+    165,
+    310,
+    315
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, floating. dy<0 rises, dy>0 sinks. deg tilts it, deg<0 forward (left). sy squashes and stretches.",
+     "at": [
+      170,
+      390
+     ],
+     "range": {
+      "dy": [
+       -40,
+       10
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -18,
+       18
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.07
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 8
+     }
+    },
+    "baby-head-all": {
+     "what": "The big head with ears and mane. deg<0 lowers the nose, deg>0 lifts it. dy>0 pulls it in.",
+     "at": [
+      168,
+      374
+     ],
+     "range": {
+      "deg": [
+       -15,
+       13
+      ],
+      "dy": [
+       -4,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 6
+     }
+    },
+    "baby-ear-far": {
+     "what": "The ear at the left. deg<0 folds it down to the side, deg>0 pricks it up.",
+     "at": [
+      122,
+      298
+     ],
+     "range": {
+      "deg": [
+       -26,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "baby-ear": {
+     "what": "The ear at the right. deg>0 folds it down to the side, deg<0 pricks it up.",
+     "at": [
+      202,
+      298
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "baby-mane": {
+     "what": "Three small burning fins on top of the head. sy makes them flare up or shrink.",
+     "at": [
+      168,
+      284
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "sy": [
+       0.75,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "baby-body": {
+     "what": "The little body with the black belly. sx and sy breathe.",
+     "at": [
+      172,
+      415
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The whole tail. deg<0 swings it up, deg>0 curls it down and under the body.",
+     "at": [
+      180,
+      412
+     ],
+     "range": {
+      "deg": [
+       -14,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-fluke": {
+     "what": "The tail fin at its end. It wags.",
+     "at": [
+      232,
+      394
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-arm": {
+     "what": "The near arm. deg<0 pushes the paw out to the right, deg>0 presses it onto the belly.",
+     "at": [
+      186,
+      384
+     ],
+     "range": {
+      "deg": [
+       -30,
+       12
+      ]
+     }
+    },
+    "baby-hole": {
+     "what": "The threads of light that fall into the black belly. deg turns them, sx and sy pull them in or let them out. The belly itself stays.",
+     "at": [
+      155,
+      405
+     ],
+     "range": {
+      "deg": [
+       -35,
+       35
+      ],
+      "sx": [
+       0.7,
+       1.15
+      ],
+      "sy": [
+       0.7,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the jaw drops in a big hyena laugh",
+     "show": [
+      "baby-mouth-open",
+      "baby-mouth-top"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "baby-all bobs slowly up and down, baby-tail and baby-fluke follow later, one ear twitches, and baby-hole turns slowly.",
+    "needs-you": "It leans forward with baby-all, lifts the nose with baby-head-all, pricks both ears, and pats its belly with baby-arm.",
+    "celebrating": "baby-all sinks and squashes, then shoots up, mouth-open, with baby-mane flaring, baby-hole growing and the fluke wagging fast.",
+    "sleeping": "It hangs low in the air with its head on its belly. Only baby-body breathes, and the light in baby-hole gets a bit bigger and smaller."
+   },
+   "raise": {
+    "baby-arm": {
+     "deg": -160,
+     "dx": 40,
+     "dy": -20,
+     "sx": 1.35,
+     "sy": 1.35
+    }
+   }
+  },
+  "grown": {
+   "about": "Floats upright, chest out, facing left. The near paw (right in the picture) rests on its hip. The far paw is raised at the left. The tail swings down and up again at the right.",
+   "box": [
+    255,
+    -25,
+    490,
+    510
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, floating. dy<0 rises, dy>0 sinks. deg<0 tilts it forward (left). sy squashes and stretches.",
+     "at": [
+      530,
+      350
+     ],
+     "range": {
+      "dy": [
+       -42,
+       16
+      ],
+      "dx": [
+       -20,
+       20
+      ],
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "dy": 6,
+      "deg": 0
+     }
+    },
+    "grown-upper": {
+     "what": "Everything above the hips: body, arms and head. deg<0 bows forward (left), deg>0 leans back proudly.",
+     "at": [
+      552,
+      384
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-body": {
+     "what": "The body with the black belly, its burning ring and the fin on its back. sx and sy breathe.",
+     "at": [
+      545,
+      375
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head-all": {
+     "what": "The head with ears and mane. deg<0 lowers the nose, deg>0 lifts it. dy>0 pulls it in.",
+     "at": [
+      484,
+      222
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ],
+      "dy": [
+       -4,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -20,
+      "dy": 8
+     }
+    },
+    "grown-ear-far": {
+     "what": "The ear at the left. deg<0 folds it down to the side, deg>0 pricks it up.",
+     "at": [
+      405,
+      138
+     ],
+     "range": {
+      "deg": [
+       -28,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-ear": {
+     "what": "The ear at the right. deg>0 folds it back, deg<0 pricks it up.",
+     "at": [
+      488,
+      138
+     ],
+     "range": {
+      "deg": [
+       -14,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-mane": {
+     "what": "The five burning fins on head and neck. sx and sy make them flare up or shrink, deg>0 lays them back.",
+     "at": [
+      475,
+      185
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "sx": [
+       0.9,
+       1.08
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 6,
+      "sx": 0.92,
+      "sy": 0.9
+     }
+    },
+    "grown-brows": {
+     "what": "Two glowing dots above the eyes. dy<0 looks surprised, dy>0 looks serious.",
+     "at": [
+      418,
+      132
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-arm-far": {
+     "what": "The whole raised arm. deg>0 lifts the paw (clockwise), deg<0 lowers it.",
+     "at": [
+      462,
+      275
+     ],
+     "range": {
+      "deg": [
+       -18,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-arm-far-low": {
+     "what": "The raised forearm. deg<0 tips it to the left and down, deg>0 brings it to the chest.",
+     "at": [
+      415,
+      325
+     ],
+     "range": {
+      "deg": [
+       -30,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-moons": {
+     "what": "Empty, nothing to see here any more. Leave it out.",
+     "at": [
+      369,
+      262
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -20,
+       10
+      ],
+      "deg": [
+       -40,
+       40
+      ],
+      "sx": [
+       0.75,
+       1.2
+      ],
+      "sy": [
+       0.75,
+       1.2
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "sx": 0.8,
+      "sy": 0.8
+     }
+    },
+    "grown-arm": {
+     "what": "The near arm with its padded shoulder. deg<0 swings the elbow out to the right, deg>0 presses it to the body.",
+     "at": [
+      532,
+      272
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-arm-low": {
+     "what": "The near forearm. deg>0 raises the paw to the belly, deg<0 lets it hang down.",
+     "at": [
+      572,
+      332
+     ],
+     "range": {
+      "deg": [
+       -40,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail. deg<0 swings it up, deg>0 curls it down and under the body.",
+     "at": [
+      553,
+      384
+     ],
+     "range": {
+      "deg": [
+       -12,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-tail-end": {
+     "what": "The last part of the tail. deg<0 bends it to the body, deg>0 stretches it out to the right.",
+     "at": [
+      624,
+      382
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-fluke": {
+     "what": "The tail fin at its end.",
+     "at": [
+      651,
+      318
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-hole": {
+     "what": "The threads of light that fall into the black belly. deg turns them, sx and sy pull them in or let them out. The belly itself stays.",
+     "at": [
+      467,
+      313
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "sx": [
+       0.7,
+       1.12
+      ],
+      "sy": [
+       0.7,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 0.75,
+      "sy": 0.75
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the jaw drops in a big hyena laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "grown-all bobs slowly, the wave runs on through grown-tail, grown-tail-end and grown-fluke, and grown-hole turns a little.",
+    "working": "It pulls something in: grown-arm-far-low beckons again and again, grown-hole turns to and fro, and the head follows with small nods.",
+    "needs-you": "It leans forward with grown-upper, lifts the nose, raises grown-brows and both ears, and waves with grown-arm-far and grown-arm-far-low.",
+    "startled": "grown-all jerks back and up, grown-mane flares, the ears fold, and everything stops completely for a moment, as if time stands still.",
+    "celebrating": "It sinks and bows, then grown-all shoots up, grown-upper leans back, mouth-open, grown-mane and grown-hole flare, and the tail beats.",
+    "sleeping": "It hangs low in the air, bowed over its belly, with the tail curled under. Only grown-body breathes, and the light in grown-hole slowly gets bigger and smaller."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": -140,
+     "dx": 10,
+     "dy": -10
+    },
+    "grown-arm-low": {
+     "deg": -15
+    }
+   }
+  },
+  "last": {
+   "about": "Leaps to the left through the air, with a body that bends into a huge ring. The whole middle of the ring is deep black: it has become the black hole itself. Its inner side burns, and its scales turn into threads of light that fall in. Head and both paws are at the left, the tail comes back at the bottom.",
+   "box": [
+    660,
+    -60,
+    580,
+    550
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, floating. dy<0 rises, dy>0 sinks. deg<0 dives to the left. sx and sy squash.",
+     "at": [
+      985,
+      256
+     ],
+     "range": {
+      "dy": [
+       -45,
+       16
+      ],
+      "dx": [
+       -24,
+       24
+      ],
+      "deg": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": -3
+     }
+    },
+    "last-body": {
+     "what": "The big arch from the neck to the right side, with its fins. sx and sy breathe.",
+     "at": [
+      1000,
+      150
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head-all": {
+     "what": "The head with ears and mane. deg<0 lowers the nose, deg>0 lifts it. dx<0 lunges forward.",
+     "at": [
+      872,
+      205
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ],
+      "dx": [
+       -12,
+       6
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 8
+     }
+    },
+    "last-ear-far": {
+     "what": "The ear at the left. deg<0 folds it down, deg>0 pricks it up.",
+     "at": [
+      782,
+      168
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "last-ear": {
+     "what": "The ear at the right. deg>0 folds it back, deg<0 pricks it up.",
+     "at": [
+      866,
+      150
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "last-mane": {
+     "what": "The burning fins on its head. sx and sy make them flare up or shrink, deg>0 lays them back.",
+     "at": [
+      850,
+      170
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "sx": [
+       0.9,
+       1.08
+      ],
+      "sy": [
+       0.84,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 6,
+      "sx": 0.92,
+      "sy": 0.86
+     }
+    },
+    "last-brow-far": {
+     "what": "The burning brow at the left. deg<0 relaxes it, deg>0 frowns. dy<0 raises it.",
+     "at": [
+      778,
+      186
+     ],
+     "range": {
+      "deg": [
+       -36,
+       6
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -34,
+      "dy": -3
+     }
+    },
+    "last-brow": {
+     "what": "The burning brow at the right. deg>0 relaxes it, deg<0 frowns. dy<0 raises it.",
+     "at": [
+      830,
+      166
+     ],
+     "range": {
+      "deg": [
+       -6,
+       36
+      ],
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 34,
+      "dy": -1
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm, stretched forward. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      862,
+      240
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "last-arm-far-low": {
+     "what": "The far forearm. deg>0 lifts the paw, deg<0 lowers it.",
+     "at": [
+      806,
+      292
+     ],
+     "range": {
+      "deg": [
+       -30,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "last-arm": {
+     "what": "The near arm. deg>0 swings it forward (left), deg<0 back to the ring.",
+     "at": [
+      882,
+      232
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-arm-low": {
+     "what": "The near forearm with the claws. deg>0 lifts the paw for a strike, deg<0 lowers it.",
+     "at": [
+      866,
+      326
+     ],
+     "range": {
+      "deg": [
+       -34,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-tail": {
+     "what": "The lower half of the ring. deg>0 closes the ring, deg<0 opens it to the right.",
+     "at": [
+      1112,
+      180
+     ],
+     "range": {
+      "deg": [
+       -9,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "last-tail-end": {
+     "what": "The thin end of the tail. deg>0 curls it up into the ring, deg<0 lets it hang down.",
+     "at": [
+      1113,
+      330
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-fluke": {
+     "what": "The tail fin at its end.",
+     "at": [
+      972,
+      387
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-hole-all": {
+     "what": "All threads of light in the black middle. sx and sy pull them in or let them out. The black and its burning ring stay.",
+     "at": [
+      996,
+      256
+     ],
+     "range": {
+      "dx": [
+       -10,
+       10
+      ],
+      "dy": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.65,
+       1.1
+      ],
+      "sy": [
+       0.65,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.7,
+      "sy": 0.7
+     }
+    },
+    "last-hole": {
+     "what": "The dark red threads of light, deep inside. deg turns them.",
+     "at": [
+      996,
+      256
+     ],
+     "range": {
+      "deg": [
+       -50,
+       50
+      ],
+      "sx": [
+       0.8,
+       1.1
+      ],
+      "sy": [
+       0.8,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-shards": {
+     "what": "The three bright threads of light that spiral into the black. deg turns them like a whirlpool, as far as you like.",
+     "at": [
+      996,
+      256
+     ],
+     "range": {
+      "deg": [
+       -80,
+       80
+      ],
+      "sx": [
+       0.8,
+       1.1
+      ],
+      "sy": [
+       0.8,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.85,
+      "sy": 0.85
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the jaw drops in a big hyena laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "last-shards turn slowly, last-all bobs, last-hole tilts a little, and last-tail-end and last-fluke follow.",
+    "working": "last-shards turn fast, last-arm-low and last-arm-far-low claw at the air in turns, and the head pushes forward again and again.",
+    "needs-you": "The head lifts and comes forward with raised last-brow, last-brow-far and ears, last-arm-low waves its paw, and last-shards stop turning.",
+    "startled": "last-all jerks back, last-mane flares, last-hole-all shrinks at once, and all stops for a moment, as if time stands still.",
+    "celebrating": "The ring tightens and sinks, then last-all shoots up, mouth-open, last-hole-all grows, last-shards turn once around, and both arms strike.",
+    "sleeping": "The ring is closed, the head rests low on its paws, last-hole-all is small. Only last-body breathes, and last-shards stand still."
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 40
+    },
+    "last-arm-far-low": {
+     "deg": 30
+    }
+   }
+  }
+ }
+}

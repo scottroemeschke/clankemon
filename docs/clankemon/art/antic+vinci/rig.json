@@ -1,0 +1,922 @@
+{
+ "about": "A hornbill in red lacquer armor that grew on it. Solemn: it stands guard and takes that very seriously. It moves little, precisely, and always straight. When it's glad, it claps its bill twice. When something really goes well, it forgets its duty for a moment and laughs.",
+ "forms": {
+  "baby": {
+   "about": "A round navy chick that stands at attention on two small feet, very straight, under a red lacquer bowl that is a size too big. It looks left. Short wings pressed to its sides, a stub of a flat tail on the right.",
+   "box": [
+    30,
+    130,
+    300,
+    340
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: body, wings and head. deg<0 leans left (forward), deg>0 leans back. dy>0 slumps.",
+     "at": [
+      172,
+      436
+     ],
+     "range": {
+      "dy": [
+       -3,
+       3
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the little body.",
+     "at": [
+      172,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with bill and bowl. It looks left. deg>0 lifts the bill, deg<0 lowers it. dy>0 sinks onto the chest.",
+     "at": [
+      176,
+      362
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 16
+     }
+    },
+    "baby-casque": {
+     "what": "The bowl on its head. It's too big: deg tilts it, dy>0 lets it slip down a little, dy<0 lifts it, like raised brows.",
+     "at": [
+      172,
+      300
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3,
+      "deg": -3
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "at": [
+      150,
+      318
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-jaw": {
+     "what": "The lower half of the bill. deg<0 opens it a bit. It claps: open and shut, quickly, twice.",
+     "at": [
+      152,
+      358
+     ],
+     "range": {
+      "deg": [
+       -14,
+       0
+      ]
+     }
+    },
+    "baby-wing-near": {
+     "what": "The short wing on the right side. deg<0 lifts it to the side, deg>0 presses it to the body.",
+     "at": [
+      206,
+      370
+     ],
+     "range": {
+      "deg": [
+       -50,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-wing-far": {
+     "what": "The short wing on the left side. deg>0 lifts it to the side, deg<0 presses it to the body.",
+     "at": [
+      126,
+      372
+     ],
+     "range": {
+      "deg": [
+       -6,
+       46
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The stub of a flat tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      212,
+      414
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot, on the ground. deg taps a little.",
+     "at": [
+      212,
+      440
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot, on the ground. deg taps a little.",
+     "at": [
+      146,
+      440
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -150,
+     "dx": 34,
+     "dy": -52,
+     "sx": 1.4,
+     "sy": 1.65
+    },
+    "baby-head": {
+     "deg": 3,
+     "dx": -6
+    },
+    "baby-hip": {
+     "deg": -2
+    }
+   },
+   "ideas": {
+    "idle": "It stands guard and hardly moves. Then the bowl slips a bit, it looks up at it, and puts it straight with a short jerk of its head.",
+    "needs-you": "It stands even straighter and holds one short wing up high next to its bowl, like a soldier who reports.",
+    "celebrating": "One quick hop: at the top at 0.6 seconds, on the ground again at 1.0. The bowl jumps up a bit later than the head, both wings fly out. mouth-open and eyes-glad from 0.4 to 1.7 seconds. Then it remembers its duty and stands at attention again.",
+    "sleeping": "It fell asleep on guard: standing, the bill on its chest, the bowl over its eyes. It breathes slowly."
+   },
+   "fallen": {
+    "turn": 106,
+    "pose": {
+     "baby-head": {
+      "deg": 8
+     },
+     "baby-casque": {
+      "deg": 8,
+      "dy": -8
+     },
+     "baby-wing-near": {
+      "deg": -70
+     },
+     "baby-wing-far": {
+      "deg": 60
+     },
+     "baby-foot-near": {
+      "deg": 18
+     },
+     "baby-foot-far": {
+      "deg": -16
+     },
+     "baby-tail": {
+      "deg": -20
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A slim, upright navy hornbill that stands guard on two thick golden feet and looks left. A very big golden bill, a red helmet with one tall horn, red plates that hang over its neck and its near shoulder, a long flat tail that touches the ground on the right.",
+   "box": [
+    310,
+    -30,
+    430,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      525,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, wings, neck plates and head. dy>0 crouches. deg<0 bows forward (left), deg>0 puts the chest out.",
+     "at": [
+      530,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      520,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with bill, helmet and neck plates. It looks left. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      522,
+      268
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -17,
+      "dy": 12
+     }
+    },
+    "grown-casque": {
+     "what": "The helmet with its horn. dy<0 lifts it a little, like raised brows. dy>0 sinks into a frown.",
+     "at": [
+      500,
+      205
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "at": [
+      475,
+      213
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-jaw": {
+     "what": "The lower half of the bill. deg<0 opens it a bit. It claps: open and shut, quickly, twice.",
+     "at": [
+      474,
+      272
+     ],
+     "range": {
+      "deg": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near wing with the red plates on its shoulder, folded, tip down right. deg<0 lifts it out to the right, deg>0 presses it to the body.",
+     "at": [
+      562,
+      286
+     ],
+     "range": {
+      "deg": [
+       -34,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -16,
+      "sy": 0.86
+     }
+    },
+    "grown-plates": {
+     "what": "The red plates on the shoulder. They rattle: deg trembles, quickly.",
+     "at": [
+      568,
+      272
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, behind the chest on the left. deg>0 lifts it out to the left.",
+     "at": [
+      452,
+      284
+     ],
+     "range": {
+      "deg": [
+       -4,
+       40
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The long flat tail, its tip on the ground. deg<0 lifts it, and it can tap on the ground.",
+     "at": [
+      580,
+      374
+     ],
+     "range": {
+      "deg": [
+       -16,
+       1
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg with its foot. A tiny step.",
+     "at": [
+      560,
+      372
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg with its foot. A tiny step.",
+     "at": [
+      484,
+      372
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -134,
+     "dx": 26,
+     "dy": -14,
+     "sx": 1.05,
+     "sy": 1.3
+    },
+    "grown-head": {
+     "deg": 3
+    },
+    "grown-hip": {
+     "deg": -2
+    }
+   },
+   "ideas": {
+    "idle": "It stands guard: chest out, very still, breathing. Only its eyes follow something, once from left to right. Then the plates settle with a short rattle.",
+    "working": "It checks everything that passes: looks down along its bill, nods, and claps its bill twice.",
+    "needs-you": "It stands to attention and holds its wing high next to its helmet, the plates hanging down. Its face stays solemn.",
+    "celebrating": "It bows quickly, then one jump with the chest out, the wing thrown up. mouth-open and eyes-glad during the jump and shortly after. It lands, the plates rattle, and it stands straight again.",
+    "sleeping": "It sits down over its feet, the heavy bill rests on its chest, the horn leans forward. Slow breaths."
+   },
+   "fallen": {
+    "turn": 114,
+    "pose": {
+     "grown-head": {
+      "deg": -4
+     },
+     "grown-wing-near": {
+      "deg": -24
+     },
+     "grown-wing-far": {
+      "deg": 70
+     },
+     "grown-tail": {
+      "deg": -50
+     },
+     "grown-leg-near": {
+      "deg": 14
+     },
+     "grown-leg-far": {
+      "deg": -12
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, very heavy hornbill, as wide as a castle gate. It stands on two thick feet, and red plates like roofs hang from its neck and from both wings down to the ground. A big golden bill to the left, a helmet with a wide crescent. It moves slowly and little.",
+   "box": [
+    640,
+    -60,
+    630,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, and it is heavy. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.03
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, plates, wings and head. dy>0 sinks down a little. deg leans, heavily.",
+     "at": [
+      940,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       5
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body, chest and belly plates.",
+     "at": [
+      930,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.03
+      ]
+     },
+     "ids": [
+      "last-body",
+      "last-chest",
+      "last-skirt"
+     ]
+    },
+    "last-head": {
+     "what": "The head with bill, helmet and neck plates. It looks left. deg>0 lifts the bill, deg<0 lowers it. dy>0 sinks between the shoulders.",
+     "at": [
+      916,
+      236
+     ],
+     "range": {
+      "deg": [
+       -8,
+       7
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 30
+     }
+    },
+    "last-guard": {
+     "what": "The neck plates like a wide roof. They rattle: deg trembles, dy<0 lifts them.",
+     "at": [
+      910,
+      170
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -16
+     }
+    },
+    "last-casque": {
+     "what": "The helmet with its crescent. dy<0 lifts it a little, like raised brows. dy>0 sinks into a frown.",
+     "at": [
+      890,
+      150
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "at": [
+      866,
+      152
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-jaw": {
+     "what": "The lower half of the bill. deg<0 opens it a bit. It claps: open and shut, twice, slowly and loud.",
+     "at": [
+      874,
+      226
+     ],
+     "range": {
+      "deg": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-wing-near": {
+     "what": "The right wing, covered in four big plates down to the ground. deg<0 opens it to the right like a gate. deg>0 closes it.",
+     "at": [
+      1010,
+      214
+     ],
+     "range": {
+      "deg": [
+       -26,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "deg": -3
+     }
+    },
+    "last-wing-far": {
+     "what": "The left wing, covered in plates down to the ground. deg>0 opens it to the left like a gate. deg<0 closes it.",
+     "at": [
+      836,
+      224
+     ],
+     "range": {
+      "deg": [
+       -3,
+       24
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "deg": 3
+     }
+    },
+    "last-tail": {
+     "what": "The end of the flat tail, on the ground at the right. deg<0 lifts it, and it taps.",
+     "at": [
+      1070,
+      420
+     ],
+     "range": {
+      "deg": [
+       -14,
+       1
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right leg with its thick foot. A tiny step.",
+     "at": [
+      988,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg with its thick foot. A tiny step.",
+     "at": [
+      880,
+      370
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -142,
+     "dx": 16,
+     "dy": 0,
+     "sx": 0.85,
+     "sy": 0.92
+    },
+    "last-head": {
+     "deg": 2,
+     "dx": -8
+    },
+    "last-hip": {
+     "deg": -2
+    }
+   },
+   "ideas": {
+    "idle": "It stands like a gate and breathes. With each breath, the plates lift a little, one after the other. Once its eyes go slowly from left to right.",
+    "working": "It lets things pass: one wing opens a bit like a gate, closes again, and the bill claps twice.",
+    "needs-you": "The gate is open: it holds one whole wing up next to its crescent, plates and all, and looks at you, solemn and patient.",
+    "celebrating": "It crouches, then a short, heavy jump with both wings open, and the plates rattle when it lands. mouth-open and eyes-glad during it and shortly after.",
+    "sleeping": "The head sinks down between the shoulders, the bill lies on the chest, the plates close around it. A closed gate that breathes."
+   },
+   "fallen": {
+    "turn": 114,
+    "pose": {
+     "last-head": {
+      "deg": 4
+     },
+     "last-wing-near": {
+      "deg": 2
+     },
+     "last-wing-far": {
+      "deg": 40
+     },
+     "last-tail": {
+      "deg": -20
+     },
+     "last-leg-near": {
+      "deg": 10
+     },
+     "last-leg-far": {
+      "deg": -10
+     }
+    }
+   }
+  }
+ }
+}

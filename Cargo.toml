@@ -1,0 +1,65 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# `cargo install` doesn't read rust-toolchain.toml, so this is what tells people with an older Rust.
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+clankemon-events = { path = "crates/clankemon-events" }
+clankemon-turns = { path = "crates/clankemon-turns" }
+clankemon-svg = { path = "crates/clankemon-svg" }
+clankemon-desktop = { path = "crates/clankemon-desktop" }
+clankemon-core = { path = "crates/clankemon-core" }
+clankemon-mind = { path = "crates/clankemon-mind" }
+clankemon-art = { path = "crates/clankemon-art" }
+clankemon-sound = { path = "crates/clankemon-sound" }
+clankemon-counts = { path = "crates/clankemon-counts" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+# Keeps the order of keys, because we edit other programs' settings files.
+serde_json = { version = "1", features = ["preserve_order"] }
+# GPUI isn't at version 1, so we stay on one exact version until we choose to update.
+gpui = "=0.3.0"
+# Text boxes, switches and buttons for the settings window. It works with exactly this GPUI.
+gpui-kit = { version = "1.1", default-features = false, features = ["gpui-pre", "component", "assets"] }
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit"] }
+roxmltree = "0.21"
+resvg = { version = "0.51", default-features = false, features = ["raster-images"] }
+toml = "1.2"
+include_dir = "0.7"
+# For the drawings inside the program: no encryption, and one kind of compression.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+tray-icon = "0.29"
+# Only for `clankemon-tools`.
+indexmap = { version = "2", features = ["serde"] }
+jiff = "1"
+regex = "1"
+
+[workspace.lints.cargo]
+unused_workspace_dependencies = "allow"
+
+[profile.dev.package."*"]
+opt-level = 2
+[profile.dev.package.clankemon-svg]
+opt-level = 3
+# The tools go through all recipes, and without this it takes minutes.
+[profile.dev.package.clankemon-sound]
+opt-level = 3
+[profile.dev.package.clankemon-tools]
+opt-level = 3
+[profile.release]
+lto = "thin"
+codegen-units = 1
+# On Windows, this makes a `.pdb` next to each program, and with it, a crash in the log has names. It doesn't make the
+# program larger there.
+strip = "none"
+# The lines of our own code are in it too.
+debug = "line-tables-only"
+[profile.release.package."*"]
+debug = false

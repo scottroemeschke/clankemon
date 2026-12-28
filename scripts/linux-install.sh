@@ -1,0 +1,233 @@
+#!/bin/bash
+# Builds Clankemon on Linux and puts it into ~/.local, with its icon and its entry in the menu of programs.
+# Run it again after `git pull` to update it.
+#   scripts/linux-install.sh             build it, install it, and start it
+#   scripts/linux-install.sh --no-open   the same, but don't start it
+#   scripts/linux-install.sh --remove    disconnect your agents, and take it away. Your clankemon stay
+#
+# It never asks for your password. If something is missing, it says what, and how to get it.
+# For tests: CLANKEMON_PREFIX is another folder than ~/.local, CARGO another way to run cargo, and CARGO_TARGET_DIR the
+# folder that it builds in.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+name=Clankemon
+prefix=${CLANKEMON_PREFIX:-$HOME/.local}
+program="$prefix/bin/clankemon"
+hook="$prefix/bin/clankemon-hook"
+entry="$prefix/share/applications/clankemon.desktop"
+icons="$prefix/share/icons/hicolor"
+# The program itself, and not the hook next to it.
+running="^$program( |\$)"
+target=${CARGO_TARGET_DIR:-target}
+needs_gb=5
+
+say() { printf '%s\n' "$@"; }
+stop() { { echo; say "$@"; } >&2; exit 1; }
+# For the paths that we print: people read ~ more easily.
+short() { case "$1" in "$HOME"/*) echo "~${1#"$HOME"}" ;; *) echo "$1" ;; esac; }
+
+# Ends the one that runs from this place, and says if there was one. It saves after everything that happens, so nothing
+# gets lost.
+quit() {
+  pgrep -f "$running" > /dev/null || return 1
+  pkill -f "$running" || true
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    pgrep -f "$running" > /dev/null || return 0
+    sleep 0.3
+  done
+  stop "Clankemon doesn't quit. Quit it from its menu, then run this again."
+}
+
+remove() {
+  [ -x "$program" ] || stop "There's no Clankemon in $(short "$prefix/bin")."
+  quit || true
+  # Your agents would call a program that isn't there anymore, so this comes first. It also takes away the file that
+  # starts it with your computer.
+  "$program" --leave ||
+    stop "One of your agents couldn't be disconnected, so Clankemon is still there." \
+      "Open it and disconnect them under Settings, Agents. Then run this again."
+  rm -f "$program" "$hook" "$entry" "$icons"/*/apps/clankemon.png "$icons/scalable/apps/clankemon.svg"
+  refresh
+  say "Clankemon is gone, and your agents are disconnected." \
+    "Your clankemon are still in ~/.clankemon. Delete that folder if you don't want them anymore."
+}
+
+check_linux() {
+  [ "$(uname -s)" = Linux ] || stop "This script is only for Linux. On a Mac, it's scripts/mac-app.sh."
+  [ "$(id -u)" != 0 ] || stop "Run it without sudo. It only installs Clankemon for you."
+}
+
+# Which family of Linux this is, by the tool that installs packages.
+family() {
+  local like=
+  [ ! -r /etc/os-release ] || like=$(. /etc/os-release && echo "${ID:-} ${ID_LIKE:-}")
+  case " $like " in
+    *" debian "* | *" ubuntu "*) echo debian ;;
+    *" fedora "* | *" rhel "*) echo fedora ;;
+    *" arch "*) echo arch ;;
+    *) echo other ;;
+  esac
+}
+
+# What a missing part is called in each family: Debian and Ubuntu, Fedora, Arch.
+package() {
+  case "$1" in
+    cc) say build-essential "gcc gcc-c++" base-devel ;;
+    pkg-config) say pkg-config pkgconf-pkg-config pkgconf ;;
+    xkbcommon) say libxkbcommon-dev libxkbcommon-devel libxkbcommon ;;
+    xkbcommon-x11) say libxkbcommon-x11-dev libxkbcommon-x11-devel libxkbcommon-x11 ;;
+    xcb) say libxcb1-dev libxcb-devel libxcb ;;
+    fontconfig) say libfontconfig-dev fontconfig-devel fontconfig ;;
+    freetype2) say libfreetype-dev freetype-devel freetype2 ;;
+  esac
+}
+
+# Rust builds the program, and a few parts of it are in C. Those need a compiler, and the files of five libraries
+# that every desktop has, but only for running.
+check_tools() {
+  local missing=() library
+  command -v cc > /dev/null || command -v gcc > /dev/null || missing+=(cc)
+  if command -v pkg-config > /dev/null; then
+    for library in xkbcommon xkbcommon-x11 xcb fontconfig freetype2; do
+      pkg-config --exists "$library" || missing+=("$library")
+    done
+  else
+    # Without it, we can't look. So we ask for everything, and what's there already is skipped.
+    missing+=(pkg-config xkbcommon xkbcommon-x11 xcb fontconfig freetype2)
+  fi
+  [ ${#missing[@]} -gt 0 ] || return 0
+  local family column=1 install packages=() part
+  family=$(family)
+  case "$family" in
+    debian) column=1 install="sudo apt install" ;;
+    fedora) column=2 install="sudo dnf install" ;;
+    arch) column=3 install="sudo pacman -S --needed" ;;
+  esac
+  for part in "${missing[@]}"; do packages+=("$(package "$part" | sed -n "${column}p")"); done
+  if [ "$family" = other ]; then
+    stop "A few things for building are missing: ${missing[*]}." \
+      "I don't know how your Linux installs them. On Debian, they're called: ${packages[*]}" \
+      "When they're there, run this script again."
+  fi
+  stop "A few things for building are missing. Get them with this:" "    $install ${packages[*]}" \
+    "Then run this script again."
+}
+
+check_rust() {
+  # A terminal that was open before Rust was installed doesn't find it.
+  command -v cargo > /dev/null || export PATH="$HOME/.cargo/bin:$PATH"
+  command -v cargo > /dev/null ||
+    stop "Rust is missing. Get it with this, and take what it suggests:" \
+      "    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh" "Then run this script again."
+  local needed found
+  needed=$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
+  # In this folder, rustup takes the version that we need, and gets it first if it isn't there.
+  found=$(rustc --version 2> /dev/null | awk '{ print $2 }') || true
+  if [ -z "$found" ] && command -v rustup > /dev/null; then
+    rustup toolchain install
+    found=$(rustc --version | awk '{ print $2 }')
+  fi
+  [ -n "$found" ] || stop "Rust is there, but it doesn't start. This says why:" "    rustc --version"
+  is_at_least "$found" "$needed" ||
+    stop "Your Rust is version $found, and Clankemon needs $needed. The one of your system is often too old." \
+      "Get the newest one with this, and take what it suggests:" \
+      "    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
+}
+
+# Whether version $1 isn't older than $2.
+is_at_least() {
+  awk -v found="$1" -v needed="$2" 'BEGIN {
+    split(found, f, "[.-]"); split(needed, n, "[.-]")
+    for (i = 1; i <= 3; i++) if (f[i] + 0 != n[i] + 0) exit f[i] + 0 < n[i] + 0
+    exit 0
+  }'
+}
+
+check_room() {
+  # The next time, most of it is already there.
+  [ ! -d "$target/release" ] || return 0
+  local free
+  free=$(df -Pk . | awk 'NR == 2 { print int($4 / 1048576) }')
+  [ "$free" -ge "$needs_gb" ] ||
+    stop "Building needs about $needs_gb GB, and only $free GB are free. Make some room, then run this again."
+}
+
+# What the menu of programs shows. The path is in quotes, with a backslash before what would mean something else there.
+write_entry() {
+  local exec
+  exec=$(printf '%s' "$program" | sed -e 's/[\\"`$]/\\&/g' -e 's/%/%%/g')
+  mkdir -p "$(dirname "$entry")"
+  cat > "$entry.new" << EOF
+[Desktop Entry]
+Type=Application
+Name=$name
+Comment=Your work with an AI coding agent hatches creatures that you collect
+Exec="$exec"
+Icon=clankemon
+Terminal=false
+Categories=Development;
+Keywords=agent;creature;companion;
+StartupNotify=false
+StartupWMClass=clankemon
+EOF
+  mv "$entry.new" "$entry"
+}
+
+# Each size comes from the drawing that was made for it.
+copy_icons() {
+  local size
+  for size in 16 32 192; do
+    install -D -m 644 "crates/clankemon/icon/favicon-$size.png" "$icons/${size}x$size/apps/clankemon.png"
+  done
+  install -D -m 644 crates/clankemon/icon/icon.svg "$icons/scalable/apps/clankemon.svg"
+}
+
+# Some desktops only look at these folders when somebody tells them. If the tools aren't there, they look by themselves.
+refresh() {
+  ! command -v update-desktop-database > /dev/null || update-desktop-database -q "$prefix/share/applications" || true
+  ! command -v gtk-update-icon-cache > /dev/null || gtk-update-icon-cache -q -t -f "$icons" 2> /dev/null || true
+}
+
+# A program can be replaced while it runs, if the new one comes in one step.
+put() {
+  install -D -m 755 "$1" "$2.new"
+  mv "$2.new" "$2"
+}
+
+build_and_install() {
+  check_linux
+  check_tools
+  check_rust
+  check_room
+  say "Building Clankemon. The first time, that takes about 10 minutes."
+  # You may have another folder in your own settings, and then this wouldn't find the programs.
+  ${CARGO:-cargo} build --locked --release --target-dir "$target" -p clankemon -p clankemon-hook
+  local was_there=
+  [ ! -x "$program" ] || was_there=1
+  quit || [ -z "$was_there" ] || opens=
+  put "$target/release/clankemon-hook" "$hook"
+  put "$target/release/clankemon" "$program"
+  copy_icons
+  write_entry
+  refresh
+  if [ -n "$was_there" ]; then
+    say "Clankemon is updated."
+  else
+    say "Clankemon is in $(short "$prefix/bin"), and in your menu of programs."
+  fi
+  # Without a screen, for example over SSH, there's nothing to start it on.
+  if [ -n "$opens" ] && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+    setsid "$program" > /dev/null 2>&1 < /dev/null &
+  elif [ -z "$was_there" ]; then
+    say "Start it from there, or with: $(short "$program")"
+  fi
+}
+
+opens=1
+case "${1:-}" in
+  "") build_and_install ;;
+  --no-open) opens= && build_and_install ;;
+  --remove) check_linux && remove ;;
+  *) stop "I only know --no-open and --remove." ;;
+esac

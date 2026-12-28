@@ -1,0 +1,1188 @@
+{
+ "about": "A giddy pterosaur that's a paper kite: tight yellow and red paper over light wooden sticks. Very light, it bobs, flutters and snaps with every little gust, and it can't keep still.",
+ "forms": {
+  "baby": {
+   "about": "A small flat kite on two short feet, with a big head on its top corner. The two side corners are its wings, and it flutters with them. A string with one bow lies on the ground behind it. It looks to the left.",
+   "box": [
+    10,
+    110,
+    340,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      178,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: body, wings, head. dy>0 crouches, deg<0 leans forward (left). It bobs with every gust.",
+     "ids": [
+      "baby-wings-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      178,
+      436
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      178,
+      438
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.5,
+      "sx": 1.1
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the crest. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      180,
+      336
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 82
+     }
+    },
+    "baby-crest": {
+     "what": "The paper crest with its bent corner. It flaps in the wind.",
+     "at": [
+      192,
+      266
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-wing-far": {
+     "what": "The left wing, one corner of the kite. deg>0 lifts its tip, deg<0 lowers it. It flutters fast.",
+     "at": [
+      178,
+      368
+     ],
+     "range": {
+      "deg": [
+       -10,
+       30
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 36,
+      "sy": 0.55
+     }
+    },
+    "baby-wing-near": {
+     "what": "The right wing, the other corner. deg<0 lifts its tip, deg>0 lowers it. It flutters fast.",
+     "at": [
+      178,
+      368
+     ],
+     "range": {
+      "deg": [
+       -28,
+       12
+      ],
+      "sx": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dy": 36,
+      "sy": 0.55
+     }
+    },
+    "baby-tail": {
+     "what": "The string on the ground. deg<0 flicks it up.",
+     "at": [
+      196,
+      428
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "baby-bow": {
+     "what": "The white paper bow on the string. It twists.",
+     "at": [
+      255,
+      426
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ],
+      "sx": [
+       0.8,
+       1.1
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left foot. dy<0 lifts it for a small step.",
+     "at": [
+      152,
+      412
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The right foot. dy<0 lifts it for a small step.",
+     "at": [
+      200,
+      412
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      160,
+      285
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Off while eyes-glad is on",
+     "show": [
+      "baby-eyes-closed",
+      "baby-eyes-closed-far"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-open-far"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent up. Only together with the big laugh, when it celebrates",
+     "show": [
+      "baby-eyes-glad",
+      "baby-eyes-glad-far"
+     ],
+     "hide": [
+      "baby-open-hold",
+      "baby-open-hold-far",
+      "baby-closed-hold",
+      "baby-closed-hold-far"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -46,
+     "dx": 46,
+     "dy": -16,
+     "sx": 1.15,
+     "sy": 0.75
+    },
+    "baby-head": {
+     "deg": -4,
+     "dx": -12
+    }
+   },
+   "ideas": {
+    "idle": "A small gust: the crest and both wings flutter, it bobs up once and looks after the wind.",
+    "needs-you": "It holds its right wing straight up next to its head and waves the tip a little. Calm face, mouth shut, looking at you.",
+    "celebrating": "It hops up twice with fluttering wings, laughing (eyes-glad and mouth-open on during the jump). The bow twists.",
+    "sleeping": "The kite has come down: it lies flat on the ground, the head on top. It breathes slowly, and the crest hangs.",
+    "stuck": "Blown over. It lies on its back, the wings flat. Its eyes stay OPEN and dazed. A foot twitches once."
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "baby-hip": {
+      "deg": -4
+     },
+     "baby-crest": {
+      "deg": 78
+     },
+     "baby-wing-far": {
+      "deg": -30,
+      "sx": 0.8
+     },
+     "baby-tail": {
+      "deg": 76
+     },
+     "baby-bow": {
+      "deg": 15
+     },
+     "baby-head": {
+      "deg": 12,
+      "dx": -14
+     },
+     "baby-wing-near": {
+      "deg": 58,
+      "sx": 0.8
+     },
+     "baby-leg-far": {
+      "deg": -14
+     },
+     "baby-leg-near": {
+      "deg": 10
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on its two short hind legs and leans into the wind to the left. Both wings are up and tight behind its back, the tail with three bows streams out to the right. A long toothy bill.",
+   "box": [
+    240,
+    -110,
+    680,
+    590
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      605,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, neck, head, wings, tail. dy>0 crouches, deg<0 leans further into the wind (left), deg>0 is blown back.",
+     "ids": [
+      "grown-wing-far-hold",
+      "grown-tail-hold",
+      "grown-neck-hold",
+      "grown-body-hold",
+      "grown-wing-near-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      600,
+      405
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      590,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-neck": {
+     "what": "The neck with the head on it. deg<0 stretches it forward and down, deg>0 lifts it back.",
+     "ids": [
+      "grown-neck",
+      "grown-head-turn"
+     ],
+     "at": [
+      546,
+      262
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -52
+     }
+    },
+    "grown-head": {
+     "what": "The head with bill and crest. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      484,
+      214
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 46,
+      "dy": 4
+     }
+    },
+    "grown-crest": {
+     "what": "The paper sail on its head. It flaps in the wind.",
+     "at": [
+      452,
+      152
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near wing, tight paper on sticks. deg<0 lifts it, deg>0 lowers it. sx pulls it tight or lets it go slack. It shivers in the wind.",
+     "at": [
+      556,
+      264
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ],
+      "sx": [
+       0.93,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, behind the body. deg<0 lifts it forward, deg>0 lowers it.",
+     "at": [
+      540,
+      268
+     ],
+     "range": {
+      "deg": [
+       -10,
+       18
+      ],
+      "sx": [
+       0.93,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": 46
+     }
+    },
+    "grown-tail": {
+     "what": "The stiff tail with the bows. deg<0 lifts it, deg>0 lowers it. It streams in the wind.",
+     "at": [
+      640,
+      336
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The outer half of the tail with the red diamond. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      756,
+      322
+     ],
+     "range": {
+      "deg": [
+       -20,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      430,
+      165
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg, at the hip.",
+     "at": [
+      540,
+      352
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg, at the hip.",
+     "at": [
+      622,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-leg-far-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0095
+      }
+     },
+     "at": [
+      560,
+      445
+     ]
+    },
+    "grown-leg-near-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0095
+      }
+     },
+     "at": [
+      640,
+      445
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Off while eyes-glad is on",
+     "show": [
+      "grown-eyes-closed",
+      "grown-eyes-closed-far"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-open-far"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent up. Only together with the big laugh, when it celebrates",
+     "show": [
+      "grown-eyes-glad",
+      "grown-eyes-glad-far"
+     ],
+     "hide": [
+      "grown-open-hold",
+      "grown-open-hold-far",
+      "grown-closed-hold",
+      "grown-closed-hold-far"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -52
+    },
+    "grown-head": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "The wind pulls: both wings shiver, the tail streams, it leans in a bit further and catches itself.",
+    "working": "It rides the wind: leans forward, the wings beat small and even, the tail follows in waves, the eyes stay on the thing to the left.",
+    "needs-you": "It holds its near wing straight up, high above its head, and the tip waves a little. Calm face, mouth shut.",
+    "celebrating": "A gust takes it: it jumps, wings up, tail whipping, laughing (eyes-glad and mouth-open on during the jump).",
+    "sleeping": "The wind is gone. It lies on its belly, wings folded down over its back, bill on the ground, tail on the ground.",
+    "stuck": "Crashed. It lies on its back or side, wings flat. Its eyes stay OPEN and dazed. The tail tip twitches."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-neck": {
+      "deg": -62
+     },
+     "grown-head": {
+      "deg": 62
+     },
+     "grown-crest": {
+      "deg": 70
+     },
+     "grown-wing-near": {
+      "deg": 26,
+      "sy": 0.8
+     },
+     "grown-wing-far": {
+      "deg": 44,
+      "sy": 0.7
+     },
+     "grown-tail": {
+      "deg": -34
+     },
+     "grown-tail-tip": {
+      "deg": 20
+     },
+     "grown-leg-far": {
+      "deg": 24
+     },
+     "grown-leg-near": {
+      "deg": -20
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant that stands on its two arms, which are pillars of paper. Its folded wings stand up behind the shoulders like two giant kites. Heavy hull of a chest, short hind legs, a tail of bows on the ground that ends in a red diamond. It looks to the left.",
+   "box": [
+    540,
+    -110,
+    720,
+    590
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      920,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the limbs: chest, neck, head, both kite wings. dy>0 sinks down, deg<0 leans to the left.",
+     "ids": [
+      "last-wing-far-hold",
+      "last-neck-hold",
+      "last-body-hold",
+      "last-wing-near-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      930,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the big chest.",
+     "at": [
+      910,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The neck with the head on it. deg<0 stretches it forward and down, deg>0 lifts it back.",
+     "ids": [
+      "last-neck",
+      "last-head-turn"
+     ],
+     "at": [
+      918,
+      226
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -58
+     }
+    },
+    "last-head": {
+     "what": "The head with bill and crest. deg>0 lifts the bill, deg<0 lowers it.",
+     "at": [
+      866,
+      140
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-crest": {
+     "what": "The big sail on its head. It flaps slowly.",
+     "at": [
+      830,
+      90
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-wing-near": {
+     "what": "The near wing, folded: a giant kite. deg>0 lowers its tip to the right, deg<0 lifts it. sx pulls it tight. It catches every gust.",
+     "at": [
+      950,
+      206
+     ],
+     "range": {
+      "deg": [
+       -5,
+       9
+      ],
+      "sx": [
+       0.94,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, folded: a kite behind the back. deg>0 lowers its tip to the right.",
+     "at": [
+      880,
+      226
+     ],
+     "range": {
+      "deg": [
+       -6,
+       9
+      ],
+      "sx": [
+       0.94,
+       1.03
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-tail": {
+     "what": "The tail on the ground. deg<0 lifts it a bit.",
+     "at": [
+      1050,
+      330
+     ],
+     "range": {
+      "deg": [
+       -6,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "last-tail-tip": {
+     "what": "The end of the tail with bows and the red diamond. deg>0 lowers it to the right, deg<0 flicks it up.",
+     "at": [
+      1108,
+      426
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm, a pillar of paper. deg>0 swings it forward (left).",
+     "at": [
+      830,
+      236
+     ],
+     "range": {
+      "deg": [
+       -2,
+       5
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The far forearm with the hand. deg>0 bends it forward (left).",
+     "at": [
+      794,
+      312
+     ],
+     "range": {
+      "deg": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "The far hand. deg lifts the claws, to drum on the ground.",
+     "at": [
+      776,
+      428
+     ],
+     "range": {
+      "deg": [
+       -2,
+       8
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near arm, a pillar of paper.",
+     "at": [
+      954,
+      204
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-forearm-near": {
+     "what": "The near forearm with the hand.",
+     "at": [
+      966,
+      312
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far hind leg.",
+     "at": [
+      990,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near hind leg.",
+     "at": [
+      1050,
+      340
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-arm-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0046
+      }
+     },
+     "at": [
+      790,
+      445
+     ]
+    },
+    "last-arm-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.004
+      }
+     },
+     "at": [
+      936,
+      445
+     ]
+    },
+    "last-leg-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.006
+      }
+     },
+     "at": [
+      980,
+      445
+     ]
+    },
+    "last-leg-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.006
+      }
+     },
+     "at": [
+      1040,
+      445
+     ]
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      800,
+      95
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Off while eyes-glad is on",
+     "show": [
+      "last-eyes-closed",
+      "last-eyes-closed-far"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-open-far"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent up. Only together with the big laugh, when it celebrates",
+     "show": [
+      "last-eyes-glad",
+      "last-eyes-glad-far"
+     ],
+     "hide": [
+      "last-open-hold",
+      "last-open-hold-far",
+      "last-closed-hold",
+      "last-closed-hold-far"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 75,
+     "dx": -40,
+     "dy": 0
+    },
+    "last-forearm-far": {
+     "deg": 98
+    },
+    "last-hand-far": {
+     "deg": -20
+    },
+    "last-neck": {
+     "deg": 16
+    },
+    "last-head": {
+     "deg": -12
+    }
+   },
+   "ideas": {
+    "idle": "The wind goes through it: first the crest, then both kites, then the tail tip. It sways and settles again.",
+    "working": "Steady wind: both kites pull and breathe evenly, the far hand drums on the ground, the eyes stay on the thing to the left.",
+    "needs-you": "It lifts its far hand up in front of its bill, as high as its head, and waves it a little. Calm face, mouth shut.",
+    "celebrating": "It bounces heavily, both kites snap tight, and it laughs (eyes-glad and mouth-open on during the jump).",
+    "sleeping": "It has sunk down on its chest, bill on the ground, the kites leaning back. It breathes very slowly.",
+    "stuck": "Blown over. It lies on its side, the kites flat on the ground. Its eyes stay OPEN and dazed. The tail tip twitches."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-neck": {
+      "deg": -72
+     },
+     "last-head": {
+      "deg": 68
+     },
+     "last-crest": {
+      "deg": 78
+     },
+     "last-wing-near": {
+      "deg": 42,
+      "sy": 0.8
+     },
+     "last-wing-far": {
+      "deg": 48,
+      "sy": 0.8
+     },
+     "last-tail": {
+      "deg": -60
+     },
+     "last-tail-tip": {
+      "deg": 30
+     },
+     "last-arm-far": {
+      "deg": 24
+     },
+     "last-forearm-far": {
+      "deg": 40
+     },
+     "last-arm-near": {
+      "deg": 14
+     },
+     "last-forearm-near": {
+      "deg": -34
+     },
+     "last-leg-far": {
+      "deg": -10
+     },
+     "last-leg-near": {
+      "deg": -30
+     }
+    }
+   }
+  }
+ }
+}

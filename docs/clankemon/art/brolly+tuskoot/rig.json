@@ -1,0 +1,1410 @@
+{
+ "about": "A hellbender, a giant, flat, wrinkly salamander, that is sure that it is a biker. Its loose skin is like a worn red leather jacket, with a popped collar and fringes, and it always rides a bike that is not there. Slow, soft and heavy: it moves little and calmly, with the tremble of an engine that idles.",
+ "forms": {
+  "baby": {
+   "about": "Sits down on its short tail, big round head with the face toward you, inside a stiff collar that is far too big. Both short, stiff arms are stuck out to the left with fists, round handlebars that are not there.",
+   "box": [
+    -20,
+    150,
+    350,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches. Tiny fast dy or dx changes: it shakes as if an engine were running under it.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, dx shifts the weight, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "baby-arm-far-hold",
+      "baby-collar-back-hold",
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-collar-far-hold",
+      "baby-arm-hold",
+      "baby-collar-hold"
+     ],
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       6
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 7
+     }
+    },
+    "baby-body": {
+     "what": "The small body, for breathing.",
+     "at": [
+      172,
+      435
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with the gill tufts. deg>0 lifts the chin, deg<0 nods. dy>0 sinks into the collar.",
+     "at": [
+      160,
+      366
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 13,
+      "deg": -5
+     }
+    },
+    "baby-gills": {
+     "what": "All the coral tufts on its head, like a mohawk. They flutter and flop a bit late. sy<1 flattens them.",
+     "at": [
+      170,
+      284
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.72,
+      "deg": 8
+     }
+    },
+    "baby-gill-2": {
+     "what": "The middle tufts. They flick by themselves.",
+     "at": [
+      170,
+      284
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at the human on the right, dy<0 up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      152,
+      320
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-lid-far": {
+     "what": "The heavy eyelid on the left. dy<0 opens the eye wide, dy>0 gets sleepier.",
+     "at": [
+      112,
+      322
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-lid-near": {
+     "what": "The heavy eyelid on the right. dy<0 opens the eye wide, dy>0 gets sleepier. Always together with the other one.",
+     "at": [
+      192,
+      319
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "baby-collar": {
+     "what": "The stiff collar on the right. deg>0 opens it, deg<0 closes it round the head.",
+     "at": [
+      190,
+      392
+     ],
+     "range": {
+      "deg": [
+       -5,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-collar-far": {
+     "what": "The stiff collar on the left. deg<0 opens it, deg>0 closes it round the head.",
+     "at": [
+      130,
+      392
+     ],
+     "range": {
+      "deg": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-collar-back": {
+     "follows": {
+      "joint": "baby-collar",
+      "deg": 0.5
+     },
+     "at": [
+      164,
+      384
+     ]
+    },
+    "baby-arm-far": {
+     "what": "The left arm, straight out to the left. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      112,
+      394
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ],
+      "dx": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "baby-hand-far": {
+     "what": "The left fist. deg turns the throttle that is not there.",
+     "at": [
+      62,
+      382
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "baby-arm": {
+     "what": "The right arm, straight out to the left in front of the body. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      206,
+      394
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ],
+      "dx": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dx": 4
+     }
+    },
+    "baby-hand": {
+     "what": "The right fist. deg turns the throttle that is not there.",
+     "at": [
+      136,
+      404
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The left foot. dy<0 lifts it a bit, for tapping.",
+     "at": [
+      146,
+      412
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg": {
+     "what": "The right foot. dy<0 lifts it a bit, for tapping.",
+     "at": [
+      196,
+      408
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short, flat paddle of a tail on the ground. deg<0 lifts it, it pats the ground.",
+     "at": [
+      198,
+      430
+     ],
+     "range": {
+      "deg": [
+       -12,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates. Never otherwise",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-wrap",
+      "baby-eyes-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 68,
+     "sx": 1.5,
+     "dx": -36,
+     "dy": -36
+    },
+    "baby-hand-far": {
+     "sx": 0.66,
+     "deg": -60
+    },
+    "baby-lid-far": {
+     "dy": -4
+    },
+    "baby-lid-near": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It holds on to handlebars that are not there, trembles as if an engine ran, and turns the throttle. The tufts flutter, it blinks and looks around.",
+    "working": "It rides: leans forward, both fists turn the throttle, the whole body trembles.",
+    "needs-you": "arm-far is up high next to the head like a biker's greeting, and stays there, the fist nods a little. The right fist stays on the invisible handlebar. The pupils look at the human.",
+    "celebrating": "It crouches and trembles, then jumps with both fists still on the handlebars like over a ramp, eyes-glad and mouth-open are on from 0.1 s to 1.4 s, the tufts fly up. It lands and bounces.",
+    "sleeping": "It has sunk into its collar, eyes shut, the tufts lie flat. The body and the head rise and sink slowly. Once a fist twitches.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on its back like a bike that fell over, fists still on the handlebars. A foot kicks, a fist turns the throttle once, nothing happens.",
+    "talking": "It nods, mouth-open opens and shuts, one fist beats the time."
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "baby-tail": {
+      "deg": 60
+     },
+     "baby-lid-far": {
+      "dy": -4
+     },
+     "baby-lid-near": {
+      "dy": -4
+     },
+     "baby-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Leans back on its broad, flat tail, bottom in the air, one foot ahead of the other, both fists far out to the left at the height of its chest. It rides a motorbike that is not there. Heavy lids, a small, pleased smile.",
+   "box": [
+    290,
+    -60,
+    510,
+    515
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches. Tiny fast dy or dx changes: it shakes as if an engine were running under it.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, dx shifts the weight, deg<0 leans forward (left) over the handlebars, deg>0 leans back.",
+     "ids": [
+      "grown-collar-back-hold",
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-arm-hold",
+      "grown-neck-hold",
+      "grown-head-hold",
+      "grown-collar-hold"
+     ],
+     "at": [
+      570,
+      392
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": 3
+     }
+    },
+    "grown-body": {
+     "what": "The body with its fringe, for breathing.",
+     "at": [
+      570,
+      398
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The broad head. deg>0 lifts the chin, deg<0 nods.",
+     "at": [
+      604,
+      214
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 12,
+      "dx": -8
+     }
+    },
+    "grown-collar": {
+     "what": "The popped collar in front, two folds of its neck. It lifts a little in the wind.",
+     "at": [
+      596,
+      264
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "grown-collar-back": {
+     "what": "The tip of the collar behind the head. deg>0 folds back, deg<0 comes up.",
+     "at": [
+      640,
+      226
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at the human on the right, dy<0 up.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      587,
+      137
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-lid-far": {
+     "what": "The heavy eyelid on the left. dy<0 opens the eye wide, dy>0 gets sleepier.",
+     "at": [
+      533,
+      133
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "grown-lid-near": {
+     "what": "The heavy eyelid on the right. dy<0 opens the eye wide, dy>0 gets sleepier. Always together with the other one.",
+     "at": [
+      642,
+      141
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      562,
+      232
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The left forearm. deg>0 bends it up.",
+     "at": [
+      484,
+      250
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-hand-far": {
+     "what": "The left fist. deg turns the throttle that is not there.",
+     "at": [
+      422,
+      218
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 22
+     }
+    },
+    "grown-arm": {
+     "what": "The right arm, elbow out. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      650,
+      250
+     ],
+     "range": {
+      "deg": [
+       -7,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-forearm": {
+     "what": "The right forearm. deg>0 bends it up.",
+     "at": [
+      580,
+      306
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-hand": {
+     "what": "The right fist. deg turns the throttle that is not there.",
+     "at": [
+      496,
+      262
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-fringe": {
+     "what": "The fringe of the right upper arm. Swings a bit late.",
+     "at": [
+      596,
+      312
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "grown-fringe-low": {
+     "what": "The fringe of the right forearm. Swings a bit late.",
+     "at": [
+      530,
+      312
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-fringe-side": {
+     "what": "The fringe down its side. Swings a bit late, flies back (deg<0) when it rides.",
+     "at": [
+      668,
+      310
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     }
+    },
+    "grown-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.72
+      }
+     },
+     "at": [
+      504,
+      350
+     ]
+    },
+    "grown-thigh-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.72
+      }
+     },
+     "at": [
+      450,
+      350
+     ]
+    },
+    "grown-leg-far": {
+     "what": "The left foot, ahead. dy<0 lifts it a bit, for tapping.",
+     "at": [
+      450,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "grown-leg": {
+     "what": "The right foot. dy<0 lifts it a bit.",
+     "at": [
+      504,
+      350
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "grown-tail-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      600,
+      445
+     ]
+    },
+    "grown-tail": {
+     "what": "The flat, frilled paddle of a tail that it leans on. deg<0 lifts it, it pats the ground.",
+     "at": [
+      600,
+      430
+     ],
+     "range": {
+      "deg": [
+       -8,
+       1
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates. Never otherwise",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-wrap",
+      "grown-eyes-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 42,
+     "dx": -14,
+     "dy": 4
+    },
+    "grown-forearm-far": {
+     "deg": 10
+    },
+    "grown-hand-far": {
+     "deg": -34
+    },
+    "grown-lid-far": {
+     "dy": -5
+    },
+    "grown-lid-near": {
+     "dy": -5
+    }
+   },
+   "ideas": {
+    "idle": "It holds on to handlebars that are not there. A short tremble like an engine that idles, then calm. A fist turns the throttle a little, the fringes swing, it blinks slowly and looks around.",
+    "working": "It rides: leans into a curve to the left, then back, both fists turn the throttle, the fringes fly back, the body trembles lightly.",
+    "needs-you": "arm-far is up high next to the head like a biker's greeting, and stays there, the fist nods a little. The right fist stays on the invisible handlebar. Lids open, the pupils look at the human.",
+    "celebrating": "It crouches, trembles, then jumps with both fists on the handlebars like over a ramp, eyes-glad and mouth-open are on from 0.1 s to 1.4 s, fringes fly up. It lands heavily and bounces.",
+    "sleeping": "It has slid down onto the ground, the fists lie on its knees, the chin is on its chest. The body swells slowly. Once it trembles like an engine that turns over, then it is quiet.",
+    "stuck": "Its eyes stay OPEN and dazed. It lies on its back like a bike that fell over, fists still on the handlebars. A foot kicks, a fist turns the throttle once, nothing happens. No keys for the tail.",
+    "talking": "It nods slowly, mouth-open opens and shuts, one fist beats the time."
+   },
+   "fallen": {
+    "turn": 88,
+    "pose": {
+     "grown-tail": {
+      "deg": 34
+     },
+     "grown-lid-far": {
+      "dy": -5
+     },
+     "grown-lid-near": {
+      "dy": -5
+     },
+     "grown-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Lies far back in the loop of its own thick, flat tail, which is its seat, like on a long chopper. Both arms reach up high to the left, to tall handlebars that are not there. One foot is on the ground, the other one is stretched ahead in the air. Its fringes always fly back to the right, in a wind that is not there either.",
+   "box": [
+    650,
+    -140,
+    580,
+    595
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches. Tiny fast dy or dx changes: it shakes as if an engine were running under it.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "dx": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the seat. dy>0 sinks into the seat, deg<0 leans forward (left), deg>0 leans further back.",
+     "ids": [
+      "last-collar-back-hold",
+      "last-arm-far-hold",
+      "last-body-hold",
+      "last-arm-hold",
+      "last-neck-hold",
+      "last-head-hold",
+      "last-collar-hold"
+     ],
+     "at": [
+      970,
+      384
+     ],
+     "range": {
+      "dy": [
+       -5,
+       6
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 7,
+      "deg": 1
+     }
+    },
+    "last-body": {
+     "what": "The huge body with its fringe, for breathing.",
+     "at": [
+      980,
+      384
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The heavy head. deg>0 lifts the chin, deg<0 nods.",
+     "at": [
+      1046,
+      196
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 16,
+      "dx": -4
+     }
+    },
+    "last-collar": {
+     "what": "The popped collar in front, two folds of its neck. It lifts a little in the wind.",
+     "at": [
+      1036,
+      258
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "last-collar-back": {
+     "what": "The tip of the collar behind the head. deg>0 folds back, deg<0 comes up.",
+     "at": [
+      1110,
+      206
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at the human on the right, dy<0 up.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      1031,
+      110
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-lid-far": {
+     "what": "The heavy eyelid on the left. dy<0 opens the eye wide, dy>0 gets sleepier.",
+     "at": [
+      970,
+      112
+     ],
+     "range": {
+      "dy": [
+       -8,
+       4
+      ]
+     }
+    },
+    "last-lid-near": {
+     "what": "The heavy eyelid on the right. dy<0 opens the eye wide, dy>0 gets sleepier. Always together with the other one.",
+     "at": [
+      1092,
+      108
+     ],
+     "range": {
+      "dy": [
+       -8,
+       4
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm, up high. deg>0 raises it further, deg<0 lowers it.",
+     "at": [
+      976,
+      224
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -46
+     }
+    },
+    "last-forearm-far": {
+     "what": "The left forearm. deg>0 bends it back.",
+     "at": [
+      854,
+      212
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "last-hand-far": {
+     "what": "The left fist. deg turns the throttle that is not there.",
+     "at": [
+      786,
+      112
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "last-arm": {
+     "what": "The right arm, up high. deg>0 raises it further, deg<0 lowers it.",
+     "at": [
+      1106,
+      248
+     ],
+     "range": {
+      "deg": [
+       -8,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-forearm": {
+     "what": "The right forearm. deg>0 bends it toward the head, deg<0 away from it.",
+     "at": [
+      964,
+      260
+     ],
+     "range": {
+      "deg": [
+       -12,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -62
+     }
+    },
+    "last-hand": {
+     "what": "The right fist. deg turns the throttle that is not there.",
+     "at": [
+      892,
+      138
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 50
+     }
+    },
+    "last-fringe": {
+     "what": "The fringe of the right arm. Flutters in the wind to the right.",
+     "at": [
+      1010,
+      284
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "last-fringe-side": {
+     "what": "The fringe down its back. Flutters in the wind to the right.",
+     "at": [
+      1138,
+      234
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.45
+      }
+     },
+     "at": [
+      886,
+      320
+     ]
+    },
+    "last-thigh-far": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.55
+      }
+     },
+     "at": [
+      812,
+      306
+     ]
+    },
+    "last-leg-far": {
+     "what": "The left leg, stretched ahead with the foot in the air. deg>0 lifts the foot, deg<0 lowers it.",
+     "at": [
+      812,
+      306
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-leg": {
+     "what": "The right foot on the ground. dy<0 lifts it a bit, for tapping.",
+     "at": [
+      886,
+      320
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "last-seat": {
+     "what": "The tail on the ground, the seat. It carries the whole weight: leave it alone, or press it down a tiny bit.",
+     "at": [
+      1165,
+      405
+     ],
+     "range": {
+      "sy": [
+       0.985,
+       1.01
+      ],
+      "deg": [
+       -0.3,
+       0.3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The loop of the tail behind its back. Only sways a little.",
+     "at": [
+      1164,
+      396
+     ],
+     "range": {
+      "deg": [
+       -3,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the jump when it celebrates. Never otherwise",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-wrap",
+      "last-eyes-closed-wrap"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 32,
+     "dx": -22
+    },
+    "last-forearm-far": {
+     "deg": 14
+    },
+    "last-hand-far": {
+     "deg": -28
+    },
+    "last-lid-far": {
+     "dy": -7
+    },
+    "last-lid-near": {
+     "dy": -7
+    }
+   },
+   "ideas": {
+    "idle": "It lies back and holds on to tall handlebars that are not there. A deep, slow tremble like a big engine that idles. The fringes flutter in the wind all the time, a fist turns the throttle, it blinks slowly.",
+    "working": "It cruises: leans softly to the left and back, the fists turn the throttle, all fringes flutter strongly, the stretched foot bobs.",
+    "needs-you": "arm-far is straight up, high above its head, like a biker's greeting, and stays there, the fist nods a little. The right fist stays on the invisible handlebar. Lids open, the pupils look at the human.",
+    "celebrating": "It sinks into its seat, trembles, then the whole creature takes off like over a ramp, fists on the handlebars, eyes-glad and mouth-open are on from 0.1 s to 1.5 s, the fringes fly. It lands heavily and bounces twice.",
+    "sleeping": "It dozes in its own tail like in an armchair: the arms have come down onto its knees, the chin is on its chest. The huge body swells slowly. Once it trembles like an engine that turns over.",
+    "stuck": "Its eyes stay OPEN and dazed. It has tipped over onto its back like a bike that fell over, fists still on the handlebars, feet in the air. A foot kicks, a fist turns the throttle once, nothing happens.",
+    "talking": "It nods slowly, mouth-open opens and shuts, one fist beats the time."
+   },
+   "fallen": {
+    "turn": 88,
+    "pose": {
+     "last-seat": {
+      "deg": 89
+     },
+     "last-lid-far": {
+      "dy": -7
+     },
+     "last-lid-near": {
+      "dy": -7
+     },
+     "last-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1218 @@
+{
+ "about": "A yak that is a metalhead: long black hair with fire at the tips, white horns that hang out and up like saber fangs, a pale muzzle, short woolly legs, a pom-pom for a tail. It moves to a beat all the time, and the hair always comes after the head.",
+ "forms": {
+  "baby": {
+   "about": "A calf that sits on its behind, soles toward you: its very first headbang has thrown it over. Hair like a pom-pom stands up all around its head.",
+   "box": [
+    -20,
+    110,
+    320,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      156,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "baby-tail-hold",
+      "baby-head-hold",
+      "baby-arm-up-hold"
+     ],
+     "at": [
+      156,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       8
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "baby-body": {
+     "what": "Breathing.",
+     "at": [
+      156,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-body-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.008
+      }
+     },
+     "at": [
+      156,
+      444
+     ]
+    },
+    "baby-head": {
+     "what": "The head with horns and hair. deg<0 lowers the nose, deg>0 throws it back. Headbanging: deg and dy together, fast down, slower up.",
+     "at": [
+      154,
+      384
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -4,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 22,
+      "dx": -6
+     }
+    },
+    "baby-mane": {
+     "what": "All the long hair on its head. It always comes after the head: when the head goes down, it flies up (sy 1.1), when the head goes up, it falls (sy 0.8). deg swings it.",
+     "at": [
+      158,
+      320
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "sy": [
+       0.78,
+       1.12
+      ],
+      "sx": [
+       0.92,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.82
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear, left. deg<0 lets it hang.",
+     "at": [
+      105,
+      328
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near ear, right. deg>0 lets it hang.",
+     "at": [
+      205,
+      342
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      154,
+      334
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "ids": [
+      "baby-brow-far",
+      "baby-brow-near"
+     ],
+     "at": [
+      154,
+      334
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with the pom-pom. deg wags it.",
+     "at": [
+      198,
+      424
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far front leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      138,
+      372
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near front leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      176,
+      372
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far hind leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      106,
+      412
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near hind leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      210,
+      412
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-arm-up": {
+     "what": "A front leg that's hidden upright behind the head: a raised hoof with its two toes spread, the metal sign. Only for needs-you and celebrating, always 0 otherwise.",
+     "at": [
+      152,
+      388
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open, during the whole jump. Never when it's stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-up": {
+     "deg": -42,
+     "dx": -18,
+     "dy": -38,
+     "sy": 1.35
+    },
+    "baby-arm-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "baby-head": {
+     "deg": 6,
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "It looks up at its own hair, tries one careful nod, wobbles with its whole head and blinks.",
+    "needs-you": "It holds one front hoof up high next to its head, the two toes spread like the metal sign, and moves it a little to the beat. Calm face, mouth shut, eyes on you. No headbanging.",
+    "celebrating": "Two quick nods, then it jumps with its hoof up, hair flying up (mane sy 1.12). eyes-glad and mouth-open are on from 0.1 s until it has landed.",
+    "sleeping": "It has nodded off sitting, its head sunk onto its chest, hair flat. It breathes slowly.",
+    "stuck": "It has fallen over from headbanging. Its eyes stay OPEN and dazed: no keys for eyes-closed, eyes-glad and mouth-open. The pupils wander slowly, one ear twitches. No keys for the tail and none for arm-up."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "baby-hip": {
+      "deg": 4
+     },
+     "baby-head": {
+      "deg": 14
+     },
+     "baby-ear-near": {
+      "deg": -16
+     },
+     "baby-tail": {
+      "deg": 75
+     },
+     "baby-leg-far": {
+      "deg": -60
+     },
+     "baby-arm-up": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A shaggy yak on four short legs, seen from the side, its head low at the left and turned to you. It's in the middle of headbanging: its long hair with fire at the tips flies up.",
+   "box": [
+    160,
+    -130,
+    690,
+    610
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      576,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-head-hold",
+      "grown-arm-up-hold",
+      "grown-body-hold",
+      "grown-coat-hold"
+     ],
+     "at": [
+      576,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 58
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      586,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-hump": {
+     "follows": {
+      "joint": "grown-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      586,
+      370
+     ]
+    },
+    "grown-skirt-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0062
+      }
+     },
+     "at": [
+      576,
+      240
+     ]
+    },
+    "grown-skirt": {
+     "what": "The long hair along its side. deg swings it, sy>1 lets it fly in a jump, a bit later than the body.",
+     "at": [
+      576,
+      240
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with horns and hair. deg<0 lowers the nose, deg>0 throws it back. Headbanging: deg and dy together, fast down, slower up.",
+     "at": [
+      476,
+      300
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ],
+      "dy": [
+       -14,
+       14
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "dy": -10,
+      "dx": -6
+     }
+    },
+    "grown-mane": {
+     "what": "All the long hair on its head. It always comes after the head: when the head goes down, it flies up (sy 1.1), when the head goes up, it falls (sy 0.8). deg swings it.",
+     "at": [
+      422,
+      244
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "sy": [
+       0.78,
+       1.12
+      ],
+      "sx": [
+       0.92,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 58,
+      "sy": 0.72
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, left. deg<0 lets it hang.",
+     "at": [
+      352,
+      286
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear, right. deg>0 lets it hang.",
+     "at": [
+      446,
+      254
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      404,
+      290
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "ids": [
+      "grown-brow-far",
+      "grown-brow-near"
+     ],
+     "at": [
+      404,
+      290
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with the pom-pom. deg wags it.",
+     "at": [
+      682,
+      256
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 70
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far front leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      478,
+      320
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near front leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      526,
+      310
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far hind leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      688,
+      330
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near hind leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      628,
+      320
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     }
+    },
+    "grown-arm-up": {
+     "what": "A front leg that's hidden upright behind the head: a raised hoof with its two toes spread, the metal sign. Only for needs-you and celebrating, always 0 otherwise.",
+     "at": [
+      416,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open, during the whole jump. Never when it's stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-up": {
+     "deg": -42,
+     "dx": -50,
+     "dy": -45,
+     "sy": 1.25
+    },
+    "grown-arm-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "grown-head": {
+     "deg": 10,
+     "dx": 12
+    }
+   },
+   "ideas": {
+    "idle": "It hears a song that nobody else hears: one ear twitches to the beat, its head nods along softly three times, the hair follows, the tail bobs. Then it looks at you.",
+    "working": "Headbanging: six beats in the loop, the head goes down fast and up slower (deg, dy), the mane always the other way and a little later (sy, deg), the skirt swings, the hip bobs, the legs stay. Eyes open or shut, mouth shut.",
+    "needs-you": "It holds one front hoof up high next to its head, the two toes spread like the metal sign, and moves it a little to the beat. Calm face, mouth shut, eyes on you. No headbanging.",
+    "celebrating": "One headbang, then it jumps with its hoof up, mane and skirt fly (sy). eyes-glad and mouth-open are on from 0.1 s until it has landed.",
+    "sleeping": "The concert is over: it lies flat on its belly, chin on the floor, hair fallen. It breathes slowly and heavily.",
+    "stuck": "It has fallen over from headbanging. Its eyes stay OPEN and dazed: no keys for eyes-closed, eyes-glad and mouth-open. The pupils wander slowly, one ear twitches. No keys for the tail and none for arm-up."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-hip": {
+      "deg": -4
+     },
+     "grown-head": {
+      "deg": -40
+     },
+     "grown-mane": {
+      "deg": -75
+     },
+     "grown-tail": {
+      "deg": 75
+     },
+     "grown-arm-far": {
+      "deg": -14
+     },
+     "grown-arm-near": {
+      "deg": 10
+     },
+     "grown-leg-far": {
+      "deg": -10
+     },
+     "grown-leg-near": {
+      "deg": 12
+     },
+     "grown-arm-up": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant wild yak, a wall of hair with fire at the tips, on four heavy legs. Its head is at the left, turned to you, with a mane like fireworks and a beard. Slow and very heavy: when it nods, the floor shakes.",
+   "box": [
+    570,
+    -120,
+    700,
+    600
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      966,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-head-hold",
+      "last-arm-up-hold",
+      "last-body-hold",
+      "last-coat-hold"
+     ],
+     "at": [
+      966,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 62
+     }
+    },
+    "last-body": {
+     "what": "Breathing.",
+     "at": [
+      976,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-hump": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      976,
+      360
+     ]
+    },
+    "last-skirt-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0056
+      }
+     },
+     "at": [
+      966,
+      190
+     ]
+    },
+    "last-skirt": {
+     "what": "The long hair along its side. deg swings it, sy>1 lets it fly in a jump, a bit later than the body.",
+     "at": [
+      966,
+      190
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.92,
+       1.06
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with horns and hair. deg<0 lowers the nose, deg>0 throws it back. Headbanging: deg and dy together, fast down, slower up.",
+     "at": [
+      916,
+      290
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dy": [
+       -10,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 4,
+      "dy": 2
+     }
+    },
+    "last-mane": {
+     "what": "All the long hair on its head. It always comes after the head: when the head goes down, it flies up (sy 1.1), when the head goes up, it falls (sy 0.8). deg swings it.",
+     "at": [
+      882,
+      210
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "sy": [
+       0.78,
+       1.12
+      ],
+      "sx": [
+       0.92,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.86
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear, left. deg<0 lets it hang.",
+     "at": [
+      818,
+      234
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear, right. deg>0 lets it hang.",
+     "at": [
+      930,
+      224
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      874,
+      244
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "ids": [
+      "last-brow-far",
+      "last-brow-near"
+     ],
+     "at": [
+      874,
+      244
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
+    "last-beard": {
+     "what": "The beard. deg swings it.",
+     "at": [
+      874,
+      336
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.35
+     }
+    },
+    "last-tail": {
+     "what": "The tail with the pom-pom. deg wags it.",
+     "at": [
+      1098,
+      238
+     ],
+     "range": {
+      "deg": [
+       -16,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 56
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      828,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near front leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      950,
+      290
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far hind leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      1026,
+      340
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near hind leg. deg>0 swings the hoof forward (left).",
+     "at": [
+      1116,
+      320
+     ],
+     "range": {
+      "deg": [
+       -6,
+       7
+      ]
+     }
+    },
+    "last-arm-up": {
+     "what": "A front leg that's hidden upright behind the head: a raised hoof with its two toes spread, the metal sign. Only for needs-you and celebrating, always 0 otherwise.",
+     "at": [
+      866,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open, during the whole jump. Never when it's stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-up": {
+     "deg": -44,
+     "dx": -70,
+     "dy": -50,
+     "sy": 1.3
+    },
+    "last-arm-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "last-head": {
+     "deg": 5,
+     "dx": 12
+    }
+   },
+   "ideas": {
+    "idle": "It breathes like a bellows, nods once, very slowly, the mane settles after it, and an ear flicks.",
+    "working": "Slow, heavy headbanging: four beats in the loop, the whole body goes with it (hip dy), the mane bursts up on each beat (sy 1.12) and falls again, the beard and the skirt swing after it.",
+    "needs-you": "It holds one front hoof up high next to its head, the two toes spread like the metal sign, and moves it a little to the beat. Calm face, mouth shut, eyes on you. No headbanging.",
+    "celebrating": "It crouches, then a short, heavy jump with its hoof up, mane and skirt fly. eyes-glad and mouth-open are on from 0.1 s until it has landed.",
+    "sleeping": "The concert is over: it lies flat on its belly, chin on the floor, hair fallen. It breathes slowly and heavily.",
+    "stuck": "It has fallen over from headbanging. Its eyes stay OPEN and dazed: no keys for eyes-closed, eyes-glad and mouth-open. The pupils wander slowly, one ear twitches. No keys for the tail and none for arm-up."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-hip": {
+      "deg": -3
+     },
+     "last-head": {
+      "deg": -34
+     },
+     "last-mane": {
+      "deg": -30,
+      "sy": 0.9
+     },
+     "last-tail": {
+      "deg": 70
+     },
+     "last-arm-far": {
+      "deg": -12
+     },
+     "last-arm-near": {
+      "deg": 9
+     },
+     "last-leg-far": {
+      "deg": -8
+     },
+     "last-leg-near": {
+      "deg": 12
+     },
+     "last-arm-up": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  }
+ }
+}

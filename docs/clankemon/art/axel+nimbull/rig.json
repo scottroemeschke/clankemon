@@ -1,0 +1,1331 @@
+{
+ "about": "A blue wildebeest with a thundercloud for a mane, golden gills like horns, and golden hooves. It is headlong: always about to run off, always first. Strong and heavy in front, light behind.",
+ "forms": {
+  "baby": {
+   "about": "A calf that has just learned to stand. A big round head, a small body with its rump up, four short legs that point in different directions. It looks left.",
+   "box": [
+    -25,
+    150,
+    390,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole calf, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, head and tail together, above the legs. dy>0 crouches, deg wobbles.",
+     "at": [
+      190,
+      410
+     ],
+     "range": {
+      "dy": [
+       -2,
+       12
+      ],
+      "dx": [
+       -5,
+       5
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 39
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ]
+    },
+    "baby-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      210,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The small tail with a gold tip. deg>0 lowers it to the right. It wags.",
+     "at": [
+      256,
+      314
+     ],
+     "range": {
+      "deg": [
+       -26,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 104,
+      "dy": 4
+     }
+    },
+    "baby-head": {
+     "what": "The big head with cloud and gills. deg<0 lowers the nose, deg>0 lifts it. It nods and butts.",
+     "at": [
+      176,
+      372
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dx": [
+       -8,
+       5
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": -8
+     }
+    },
+    "baby-mane": {
+     "what": "The white puff of cloud behind its forehead. sy squashes it, deg sways it. It bounces a little later than the head.",
+     "at": [
+      142,
+      308
+     ],
+     "range": {
+      "sx": [
+       0.93,
+       1.07
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.04
+     }
+    },
+    "baby-horn-far": {
+     "what": "The gold gill on the left that hangs down. deg>0 lifts it, deg<0 lets it hang closer. It flutters.",
+     "at": [
+      86,
+      330
+     ],
+     "range": {
+      "deg": [
+       -14,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-horn-near": {
+     "what": "The gold gill on the right that stands up. deg>0 lowers it to the right. It flutters.",
+     "at": [
+      184,
+      313
+     ],
+     "range": {
+      "deg": [
+       -16,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right.",
+     "at": [
+      128,
+      357
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-f",
+      "baby-pupil-n"
+     ]
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      128,
+      330
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-leg-ff": {
+     "what": "The left front leg, from the shoulder. deg>0 swings the hoof out to the left. dy<0 lifts it for a step.",
+     "at": [
+      112,
+      392
+     ],
+     "range": {
+      "deg": [
+       -10,
+       24
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "baby-leg-fn": {
+     "what": "The right front leg, from the shoulder. dy<0 lifts it for a step.",
+     "at": [
+      186,
+      386
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "baby-leg-hf": {
+     "what": "The far hind leg.",
+     "at": [
+      224,
+      352
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-leg-hn": {
+     "what": "The near hind leg.",
+     "at": [
+      246,
+      348
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the celebration",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-both",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs are folded under the body, only for sleeping",
+     "show": [
+      "baby-legs-folded"
+     ],
+     "hide": [
+      "baby-stand-hf",
+      "baby-stand-hn"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "ideas": {
+    "idle": "breathes, wobbles a little on its legs, the hanging gill flutters, the tail wags once, the pupils look ahead to the left.",
+    "needs-you": "the left front leg is up high next to its head and stays there, the hoof waves a little, mouth closed.",
+    "celebrating": "crouches, jumps with eyes-glad and mouth-open, both gills fly up, the puff squashes and stretches, then it lands and wobbles.",
+    "sleeping": "lies on its belly, head on the ground, the puff rises and sinks, the gills hang and flick, the tail twitches.",
+    "talking": "the head nods and tilts, the front hooves step, the gill on the right waves."
+   },
+   "raise": {
+    "baby-leg-ff": {
+     "deg": 120,
+     "dx": -42,
+     "dy": -40
+    },
+    "baby-head": {
+     "deg": 4,
+     "dx": 12
+    },
+    "baby-horn-far": {
+     "deg": 104
+    }
+   },
+   "fallen": {
+    "turn": 166,
+    "pose": {
+     "baby-leg-ff": {
+      "deg": 30
+     },
+     "baby-leg-fn": {
+      "deg": -24
+     },
+     "baby-leg-hf": {
+      "deg": 16
+     },
+     "baby-leg-hn": {
+      "deg": -22
+     },
+     "baby-head": {
+      "deg": 10
+     },
+     "baby-mane": {
+      "sy": 0.74,
+      "sx": 1.08
+     },
+     "baby-horn-far": {
+      "deg": 34
+     },
+     "baby-horn-near": {
+      "deg": 44
+     },
+     "baby-tail": {
+      "deg": 70
+     },
+     "baby-brows": {
+      "dy": -4
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A wildebeest that leans so far forward that its chest is in front of its hooves. High shoulders under a tall mane of thundercloud, and the back slopes down to small hips. The head is low in front, with two big gills like horns. It looks left.",
+   "box": [
+    205,
+    -45,
+    620,
+    520
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      570,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Body, mane, head and tail together, above the legs. dy>0 crouches, dx<0 pushes forward, deg<0 leans forward (left).",
+     "at": [
+      590,
+      380
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ],
+      "dx": [
+       -10,
+       8
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 60
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-mane-hold",
+      "grown-head-hold"
+     ]
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      570,
+      380
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with its gold tip. deg<0 lifts it to the right, deg>0 brings it to the legs. It swishes.",
+     "at": [
+      694,
+      276
+     ],
+     "range": {
+      "deg": [
+       -60,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-mane": {
+     "what": "The mane, a tall thundercloud on neck and shoulders. sy swells up and sinks, sx gets wider, deg leans. It rolls a little later than the body.",
+     "at": [
+      520,
+      205
+     ],
+     "range": {
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.09
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.02
+     }
+    },
+    "grown-glow": {
+     "what": "The lightning inside the cloud. sx and sy together make it flare up and shrink. It flickers when it rumbles.",
+     "at": [
+      520,
+      136
+     ],
+     "range": {
+      "sx": [
+       0.45,
+       1.5
+      ],
+      "sy": [
+       0.45,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sx": 0.6,
+      "sy": 0.6
+     }
+    },
+    "grown-head": {
+     "what": "The head with gills, ears and beard. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      446,
+      226
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ],
+      "dx": [
+       -10,
+       8
+      ],
+      "dy": [
+       -8,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 58,
+      "deg": 4,
+      "dx": -6
+     }
+    },
+    "grown-beard": {
+     "what": "The beard that hangs down like rain. It sways a little later than the head.",
+     "at": [
+      432,
+      284
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "sy": [
+       0.9,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 0.36
+     }
+    },
+    "grown-horn-far": {
+     "what": "The left gill, like a horn with gold leaves. deg<0 lowers it to the left. It flutters.",
+     "at": [
+      366,
+      188
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-horn-near": {
+     "what": "The right gill, like a horn with gold leaves. deg>0 lowers it to the right. It flutters.",
+     "at": [
+      436,
+      182
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 lowers it, deg>0 lifts it.",
+     "at": [
+      364,
+      218
+     ],
+     "range": {
+      "deg": [
+       -20,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 lowers it, deg<0 lifts it. It flicks.",
+     "at": [
+      442,
+      216
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right.",
+     "at": [
+      388,
+      232
+     ],
+     "range": {
+      "dx": [
+       -3,
+       6
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-f",
+      "grown-pupil-n"
+     ]
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      388,
+      208
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-leg-ff": {
+     "what": "The left front leg, from the shoulder. deg>0 swings it forward (left). dy<0 lifts it. It paws the ground.",
+     "at": [
+      470,
+      326
+     ],
+     "range": {
+      "deg": [
+       -8,
+       22
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-shin-ff": {
+     "what": "The left front leg below the knee, with the hoof. deg<0 bends it back, deg>0 stretches it forward.",
+     "at": [
+      476,
+      382
+     ],
+     "range": {
+      "deg": [
+       -40,
+       20
+      ]
+     }
+    },
+    "grown-leg-fn": {
+     "what": "The right front leg, from the shoulder. deg>0 swings it forward (left). dy<0 lifts it. It paws the ground.",
+     "at": [
+      516,
+      328
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-shin-fn": {
+     "what": "The right front leg below the knee, with the hoof. deg<0 bends it back.",
+     "at": [
+      524,
+      384
+     ],
+     "range": {
+      "deg": [
+       -30,
+       14
+      ]
+     }
+    },
+    "grown-leg-hf": {
+     "what": "The far hind leg.",
+     "at": [
+      655,
+      326
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-leg-hn": {
+     "what": "The near hind leg.",
+     "at": [
+      676,
+      322
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the celebration",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-both",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs are folded under the body, only for sleeping",
+     "show": [
+      "grown-legs-folded"
+     ],
+     "hide": [
+      "grown-stand-hf",
+      "grown-stand-hn",
+      "grown-stand-ff",
+      "grown-stand-fn"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "ideas": {
+    "idle": "breathes, leans forward and comes back, the mane rolls slowly, the glow flares up softly once, an ear flicks, the tail swishes.",
+    "working": "gallops on the spot: hip, head and mane go up and down, the front hooves paw in turn, the glow flickers in time, the gills flutter, the tail is up.",
+    "needs-you": "the left front leg is up high next to its head and stays there, the hoof waves a little, mouth closed, brows up.",
+    "celebrating": "crouches, then jumps with eyes-glad and mouth-open, the mane swells up and the glow flares to its largest, the tail flies up, then it lands with its weight.",
+    "sleeping": "lies on its belly with its head on the ground, the cloud swells and sinks deeply, the glow is small and pulses slowly, an ear and the tail twitch.",
+    "talking": "the head nods and tilts, the glow flares at the important words, the left front hoof paws."
+   },
+   "raise": {
+    "grown-leg-ff": {
+     "deg": 120,
+     "dx": -84,
+     "dy": -52
+    },
+    "grown-shin-ff": {
+     "deg": 26
+    },
+    "grown-head": {
+     "deg": 3,
+     "dx": 16
+    },
+    "grown-horn-far": {
+     "deg": 6
+    }
+   }
+  },
+  "last": {
+   "about": "A mountain of a wildebeest bull that kneels on its front legs like a calf that wants to play: chest on the ground, forearms flat in front of it, rump and tail up in the air. A huge thundercloud covers neck and shoulders, and rain hangs from it. The big head is low between its hooves. Very heavy. It looks left.",
+   "box": [
+    590,
+    -70,
+    690,
+    550
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, mane, head and tail together. dx pushes forward (dx<0) or back, deg rocks a little.",
+     "at": [
+      960,
+      440
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "deg": [
+       -1.5,
+       2.5
+      ]
+     },
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-mane-hold",
+      "last-head-hold"
+     ]
+    },
+    "last-body": {
+     "what": "The body with its rump up, for breathing. sy<1 lets the rump sink.",
+     "at": [
+      960,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.87
+     }
+    },
+    "last-tail": {
+     "what": "The tail with its gold tip, up in the air. deg>0 lowers it to the right. It wags like a dog that wants to play.",
+     "at": [
+      1148,
+      216
+     ],
+     "range": {
+      "deg": [
+       -26,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 136,
+      "dy": 40
+     }
+    },
+    "last-mane": {
+     "what": "The mane, a huge thundercloud on neck and shoulders. sy swells up and sinks, sx gets wider, deg leans. It rolls a little later than the body.",
+     "at": [
+      940,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "sy": 0.93,
+      "dy": 12
+     }
+    },
+    "last-glow": {
+     "what": "The lightning inside the cloud. sx and sy together make it flare up and shrink. It flickers when it rumbles.",
+     "at": [
+      976,
+      172
+     ],
+     "range": {
+      "sx": [
+       0.45,
+       1.45
+      ],
+      "sy": [
+       0.45,
+       1.45
+      ]
+     },
+     "sleep": {
+      "sx": 0.6,
+      "sy": 0.6
+     }
+    },
+    "last-rain": {
+     "what": "The rain that hangs from the cloud over its side. It sways.",
+     "at": [
+      990,
+      280
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ],
+      "sy": [
+       0.94,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 0.9
+     }
+    },
+    "last-head": {
+     "what": "The big head with gills, ears and beard. deg<0 lowers the nose, deg>0 lifts it.",
+     "at": [
+      872,
+      280
+     ],
+     "range": {
+      "deg": [
+       -8,
+       11
+      ],
+      "dx": [
+       -8,
+       10
+      ],
+      "dy": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 44,
+      "deg": 0,
+      "dx": -4
+     }
+    },
+    "last-beard": {
+     "what": "The beard that hangs down like rain. It sways a little later than the head.",
+     "at": [
+      830,
+      340
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.5
+     }
+    },
+    "last-horn-far": {
+     "what": "The left gill, like a horn with gold leaves. deg<0 lowers it to the left. It flutters.",
+     "at": [
+      772,
+      218
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-horn-near": {
+     "what": "The right gill, like a horn with gold leaves. deg>0 lowers it to the right. It flutters.",
+     "at": [
+      866,
+      218
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lowers it, deg>0 lifts it.",
+     "at": [
+      766,
+      258
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 lowers it, deg<0 lifts it. It flicks.",
+     "at": [
+      872,
+      264
+     ],
+     "range": {
+      "deg": [
+       -20,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right.",
+     "at": [
+      806,
+      280
+     ],
+     "range": {
+      "dx": [
+       -3,
+       7
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-f",
+      "last-pupil-n"
+     ]
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 lifts them.",
+     "at": [
+      806,
+      256
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-leg-ff": {
+     "what": "The left forearm, flat on the ground, from the elbow. deg>0 lifts the hoof, and it thumps on the ground.",
+     "at": [
+      860,
+      425
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-hand-ff": {
+     "what": "The left front hoof, at the wrist. deg>0 bends it up. It taps.",
+     "at": [
+      786,
+      418
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ]
+     }
+    },
+    "last-hand-fn": {
+     "what": "The right front hoof, at the wrist. deg>0 bends it up. It taps.",
+     "at": [
+      912,
+      412
+     ],
+     "range": {
+      "deg": [
+       -5,
+       10
+      ]
+     }
+    },
+    "last-leg-fn": {
+     "what": "The right forearm, flat on the ground, from the elbow. deg>0 lifts the hoof, and it thumps on the ground.",
+     "at": [
+      1006,
+      425
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-leg-hf": {
+     "what": "The far hind leg.",
+     "at": [
+      1086,
+      326
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-hn": {
+     "what": "The near hind leg.",
+     "at": [
+      1132,
+      312
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for the celebration",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-both",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "legs-folded": {
+     "what": "the legs are folded under the body, only for sleeping",
+     "show": [
+      "last-legs-folded"
+     ],
+     "hide": [
+      "last-stand-hf",
+      "last-stand-hn"
+     ]
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "ideas": {
+    "idle": "breathes slowly, the cloud rolls, the glow flares up softly once, the tail wags twice, an ear flicks.",
+    "working": "drums on the ground with both front hooves in turn, the head nods in time, the glow flickers with each beat, the tail wags, the cloud shakes.",
+    "needs-you": "the left front leg is up high next to its head and stays there, mouth closed, brows up.",
+    "celebrating": "rocks back, then jumps with eyes-glad and mouth-open, the cloud swells and the glow flares to its largest, the tail wags wildly, then it lands with all its weight.",
+    "sleeping": "the rump has sunk down and the chin lies on the ground between the hooves, the cloud swells and sinks deeply, the glow is small and pulses slowly, the tail and an ear twitch.",
+    "talking": "the head nods and tilts, the glow flares at the important words, the left hoof thumps, the tail wags."
+   },
+   "raise": {
+    "last-leg-ff": {
+     "deg": 58,
+     "dx": -140,
+     "dy": -92,
+     "sx": 1.3
+    },
+    "last-hand-ff": {
+     "deg": 54
+    },
+    "last-head": {
+     "deg": 6,
+     "dx": 22
+    },
+    "last-horn-far": {
+     "deg": 8
+    }
+   },
+   "fallen": {
+    "turn": 164,
+    "pose": {
+     "last-leg-ff": {
+      "deg": 34
+     },
+     "last-hand-ff": {
+      "deg": 24
+     },
+     "last-leg-fn": {
+      "deg": 20
+     },
+     "last-hand-fn": {
+      "deg": 16
+     },
+     "last-leg-hf": {
+      "deg": 12
+     },
+     "last-leg-hn": {
+      "deg": -16
+     },
+     "last-head": {
+      "deg": 8
+     },
+     "last-mane": {
+      "sy": 0.84,
+      "sx": 1.05
+     },
+     "last-horn-far": {
+      "deg": -24
+     },
+     "last-horn-near": {
+      "deg": 26
+     },
+     "last-ear-near": {
+      "deg": 30
+     },
+     "last-ear-far": {
+      "deg": -24
+     },
+     "last-tail": {
+      "deg": 66
+     },
+     "last-brows": {
+      "dy": -5
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1169 @@
+{
+ "about": "A cheerful gray collie whose big ruff is a glowing lampshade. It loves being looked at. Soft and bouncy, walks on four short legs with big white paws.",
+ "forms": {
+  "baby": {
+   "about": "A puppy that sits upright, seen from the front. The shade hangs around it down to its paws and shines faintly. It's a bit embarrassed and looks up at you.",
+   "box": [
+    0,
+    120,
+    340,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      166,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-shade": {
+     "what": "The shade that hangs around it like on a table lamp. It sways (deg) and puffs up (sx, sy).",
+     "at": [
+      166,
+      420
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.96,
+       1.06
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.66,
+      "sx": 1.1
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the ears. deg>0 tilts it to the right, deg<0 to the left. dy>0 sinks into the shade.",
+     "at": [
+      166,
+      346
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 56,
+      "deg": -5
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear, hangs. deg>0 lifts it.",
+     "at": [
+      104,
+      276
+     ],
+     "range": {
+      "deg": [
+       -10,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear, stands up. deg>0 lets it drop to the right.",
+     "at": [
+      206,
+      270
+     ],
+     "range": {
+      "deg": [
+       -12,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. They look up at you.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      146,
+      304
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2,
+       5
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      146,
+      268
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail at the right. deg>0 wags down, deg<0 up.",
+     "at": [
+      222,
+      412
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front leg, stands on the ground.",
+     "at": [
+      136,
+      390
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front leg, stands on the ground.",
+     "at": [
+      192,
+      390
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-arm-up": {
+     "what": "A front leg that's hidden upright behind the head. Only for needs-you and celebrating, always 0 otherwise.",
+     "at": [
+      194,
+      376
+     ],
+     "range": {
+      "deg": [
+       0,
+       4
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "baby-arm-up-paw": {
+     "what": "Its paw. It waves.",
+     "at": [
+      194,
+      302
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open, during the whole jump. Never when it's stuck",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "light-out": {
+     "what": "the light in its shade is out. Always 0 while it celebrates, talks, works or needs you: then the light is on the whole time. In idle, a short blink of 0.1 s is fine. It's out while it sleeps, and it flickers when it's stuck",
+     "show": [
+      "baby-light-out"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "light-out"
+   ],
+   "raise": {
+    "baby-arm-up": {
+     "deg": 46,
+     "dx": 22,
+     "dy": -22,
+     "sy": 1.1
+    },
+    "baby-arm-near": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "baby-head": {
+     "deg": -6,
+     "dx": -6
+    }
+   },
+   "ideas": {
+    "idle": "It looks up at you, then to the side, tilts its head, and the light blinks out for a moment and comes back, as if the switch didn't work right yet.",
+    "needs-you": "It holds one paw up high next to its head and waves it a little. Mouth shut, calm face, the light stays on.",
+    "celebrating": "It crouches, jumps, the shade flies up (sy, sx) and both ears go up. eyes-glad and mouth-open are on from 0.1 s until it has landed. Light on the whole time: no keys for light-out.",
+    "sleeping": "Its head has sunk into its shade like into a pillow. The light is out. It breathes slowly.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, no keys for eyes-closed. The light flickers twice (light-out) and then stays on. No keys for the arm-up."
+   },
+   "fallen": {
+    "turn": 100,
+    "pose": {
+     "baby-head": {
+      "deg": -14,
+      "dx": 0
+     },
+     "baby-ear-far": {
+      "deg": 20
+     },
+     "baby-ear-near": {
+      "deg": -10
+     },
+     "baby-tail": {
+      "deg": -20
+     },
+     "baby-arm-far": {
+      "deg": 14
+     },
+     "baby-arm-near": {
+      "deg": -10
+     },
+     "baby-arm-up": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on four legs, body from the side, head to the left with the glowing shade open around it, tail up. The star of the evening.",
+   "box": [
+    225,
+    -60,
+    660,
+    520
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      590,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "grown-tail-hold",
+      "grown-body-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      600,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       18
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 60
+     }
+    },
+    "grown-body": {
+     "what": "Breathing.",
+     "at": [
+      610,
+      310
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-bib": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0028
+      }
+     },
+     "at": [
+      530,
+      250
+     ]
+    },
+    "grown-head": {
+     "what": "The head with ears and shade. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      548,
+      262
+     ],
+     "range": {
+      "deg": [
+       -8,
+       9
+      ],
+      "dx": [
+       -6,
+       8
+      ],
+      "dy": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 50,
+      "dx": -8,
+      "deg": -4
+     }
+    },
+    "grown-shade": {
+     "what": "The lampshade around its head. sx, sy open and close it a little, deg lets it bob after the head.",
+     "at": [
+      552,
+      250
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.94,
+       1.05
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear, left. deg<0 lays it out to the left.",
+     "at": [
+      428,
+      138
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -28
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear, right. deg>0 lays it out to the right.",
+     "at": [
+      482,
+      138
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx>0 looks back at you, dx<0 where it goes.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      440,
+      184
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      440,
+      156
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The bushy tail, stands up behind. deg wags it.",
+     "at": [
+      694,
+      280
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 88,
+      "dy": 18
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far front leg. deg>0 swings the paw forward (left).",
+     "at": [
+      520,
+      320
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "grown-arm-far-paw": {
+     "what": "Its paw. deg>0 lifts the toes.",
+     "at": [
+      514,
+      424
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near front leg. deg>0 swings the paw forward (left).",
+     "at": [
+      558,
+      320
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     }
+    },
+    "grown-arm-near-paw": {
+     "what": "Its paw. deg>0 lifts the toes.",
+     "at": [
+      560,
+      424
+     ],
+     "range": {
+      "deg": [
+       -6,
+       14
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near hind leg.",
+     "at": [
+      662,
+      330
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far hind leg.",
+     "at": [
+      696,
+      330
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     }
+    },
+    "grown-arm-up": {
+     "what": "A front leg that's hidden upright behind the head. Only for needs-you and celebrating, always 0 otherwise.",
+     "at": [
+      470,
+      325
+     ],
+     "range": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "grown-arm-up-paw": {
+     "what": "Its paw. It waves.",
+     "at": [
+      470,
+      136
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open, during the whole jump. Never when it's stuck",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "light-out": {
+     "what": "the light in its shade is out. Always 0 while it celebrates, talks, works or needs you: then the light is on the whole time. In idle, a short blink of 0.1 s is fine. It's out while it sleeps, and it flickers when it's stuck",
+     "show": [
+      "grown-light-out"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "light-out"
+   ],
+   "raise": {
+    "grown-arm-up": {
+     "deg": -50,
+     "dx": -8
+    },
+    "grown-arm-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "grown-head": {
+     "deg": 4,
+     "dx": 14
+    }
+   },
+   "ideas": {
+    "idle": "It turns its head like for a photo, first a bit up, then to you, wags its tail, and the light blinks twice quickly (light-out for 0.1 s each).",
+    "working": "It struts on the spot: the four legs swing in turns, the paws lift their toes, the tail wags in time and the shade bobs after the head. Mouth shut.",
+    "needs-you": "It holds one front paw up high in front of its shade and waves it a little. Calm face, mouth shut, the light stays on.",
+    "celebrating": "It crouches, jumps with its tail wagging and one paw up, the shade opens wide (sx, sy). eyes-glad and mouth-open are on from 0.1 s until it has landed. Light on the whole time: no keys for light-out.",
+    "sleeping": "It lies flat on its belly, its nose on the floor, the light is out and the shade is dark. It breathes slowly.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, no keys for eyes-closed. The light flickers twice (light-out), then stays on. No keys for the tail and none for arm-up."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "grown-head": {
+      "deg": -62,
+      "dx": -14,
+      "dy": 26
+     },
+     "grown-tail": {
+      "deg": 78,
+      "dy": -10
+     },
+     "grown-arm-far": {
+      "deg": 14
+     },
+     "grown-arm-near": {
+      "deg": -12
+     },
+     "grown-leg-near": {
+      "deg": 10
+     },
+     "grown-leg-far": {
+      "deg": -16
+     },
+     "grown-arm-up": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge and heavy, on four big white paws. The shade opens to the left like a floodlight, in three layers, and the calm, friendly face is in the middle of the light. Moves slowly.",
+   "box": [
+    570,
+    -90,
+    700,
+    550
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left).",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      970,
+      420
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 34
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the whole layered shade and the body.",
+     "at": [
+      1000,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-shade": {
+     "what": "The huge shade in three layers. sx<1 folds it up a little, sx>1 opens it.",
+     "at": [
+      1150,
+      330
+     ],
+     "range": {
+      "deg": [
+       -1.5,
+       2
+      ],
+      "sx": [
+       0.96,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "last-bib": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0022
+      }
+     },
+     "at": [
+      830,
+      250
+     ]
+    },
+    "last-head": {
+     "what": "The head with the ears, in front of the light. deg>0 tilts it to the right, dy>0 sinks.",
+     "at": [
+      835,
+      250
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "dy": 86,
+      "deg": -5,
+      "dx": -6
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lays it out to the left.",
+     "at": [
+      776,
+      172
+     ],
+     "range": {
+      "deg": [
+       -24,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 lays it out to the right.",
+     "at": [
+      850,
+      168
+     ],
+     "range": {
+      "deg": [
+       -12,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      798,
+      203
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      798,
+      176
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail, hangs down behind on the right. deg<0 lifts it out to the right.",
+     "at": [
+      1150,
+      262
+     ],
+     "range": {
+      "deg": [
+       -24,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": -22
+     }
+    },
+    "last-arm-far": {
+     "what": "The far front leg, stands on the ground.",
+     "at": [
+      835,
+      350
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near front leg, stands on the ground.",
+     "at": [
+      930,
+      350
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ]
+     }
+    },
+    "last-arm-near-paw": {
+     "what": "Its huge paw. deg>0 lifts the toes, it taps.",
+     "at": [
+      945,
+      430
+     ],
+     "range": {
+      "deg": [
+       -2,
+       9
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near hind leg, stands on the ground.",
+     "at": [
+      1075,
+      350
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The far hind leg, stands on the ground.",
+     "at": [
+      1140,
+      350
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-arm-up": {
+     "what": "A front leg that's hidden upright behind the head. Only for needs-you and celebrating, always 0 otherwise.",
+     "at": [
+      852,
+      364
+     ],
+     "range": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "sleep": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    },
+    "last-arm-up-paw": {
+     "what": "Its paw. It waves.",
+     "at": [
+      852,
+      205
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only while it celebrates, together with mouth-open, during the whole jump. Never when it's stuck",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "light-out": {
+     "what": "the light in its shade is out. Always 0 while it celebrates, talks, works or needs you: then the light is on the whole time. In idle, a short blink of 0.1 s is fine. It's out while it sleeps, and it flickers when it's stuck",
+     "show": [
+      "last-light-out"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "light-out"
+   ],
+   "raise": {
+    "last-arm-up": {
+     "deg": -42,
+     "dx": -40,
+     "dy": -10,
+     "sy": 1.06
+    },
+    "last-arm-far": {
+     "sx": 0.01,
+     "sy": 0.01
+    },
+    "last-head": {
+     "dx": 10,
+     "deg": 4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deeply, the layers of the shade open and close a little, it looks slowly from one side to the other, and one ear twitches.",
+    "working": "It taps one huge front paw in a slow beat, the head nods along and the layers of the shade bob after it. Mouth shut.",
+    "needs-you": "It holds one huge front paw up high next to its head and waves it slowly. Calm face, mouth shut, the light stays on.",
+    "celebrating": "It crouches deeply, jumps a little with one paw up, the shade opens as wide as it can, and it lands with its whole weight. eyes-glad and mouth-open are on from 0.1 s until it has landed. Light on the whole time: no keys for light-out.",
+    "sleeping": "It lies there like a loaf, its chin on the floor, and the light is out. It breathes slowly and deeply.",
+    "stuck": "It has fallen over. Its eyes stay OPEN and dazed, no keys for eyes-closed. The light flickers twice (light-out), then stays on. No keys for the tail and none for arm-up."
+   },
+   "fallen": {
+    "turn": 152,
+    "pose": {
+     "last-shade": {
+      "sy": 0.72
+     },
+     "last-head": {
+      "deg": -22,
+      "dy": 34,
+      "dx": -6
+     },
+     "last-ear-far": {
+      "deg": 16
+     },
+     "last-tail": {
+      "deg": -30,
+      "dy": 20
+     },
+     "last-arm-far": {
+      "deg": 10
+     },
+     "last-arm-near": {
+      "deg": -8
+     },
+     "last-leg-near": {
+      "deg": 8
+     },
+     "last-leg-far": {
+      "deg": -10
+     },
+     "last-arm-up": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
+    }
+   }
+  }
+ }
+}

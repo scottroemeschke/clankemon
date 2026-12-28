@@ -1,0 +1,990 @@
+{
+ "about": "A bloodhound made of soft candle wax, with long heavy ears that lie on the ground and drooping jowls. Slow, soft and heavy: everything sags, comes a bit late and settles with a wobble. Gloomy face, warm heart. Its light flickers softly.",
+ "forms": {
+  "baby": {
+   "about": "A puppy, seen from the front, standing on its own ears. Head low, a short wick with a tiny flame on the head, small tail behind it on the right.",
+   "box": [
+    -34,
+    105,
+    430,
+    360
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the paws. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      168,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches: the head sinks, body and ears get flatter with it.",
+     "ids": [
+      "baby-head-hold"
+     ],
+     "at": [
+      168,
+      430
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "baby-body-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.009
+      }
+     },
+     "at": [
+      220,
+      446
+     ]
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      220,
+      424
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail, behind on the right. deg<0 and >0 wag it. It wags slowly even when it looks sad.",
+     "at": [
+      290,
+      366
+     ],
+     "range": {
+      "deg": [
+       -16,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "baby-head": {
+     "what": "The head with the flame. deg tilts it to the side, dy>0 lowers it.",
+     "at": [
+      168,
+      380
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": -4
+     }
+    },
+    "baby-ear-l-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0062
+      }
+     },
+     "at": [
+      116,
+      446
+     ]
+    },
+    "baby-ear-l": {
+     "what": "The long, heavy left ear. It lies on the ground. deg>0 swings it out and up, only in a jump or a fright.",
+     "at": [
+      116,
+      306
+     ],
+     "range": {
+      "deg": [
+       -3,
+       34
+      ]
+     }
+    },
+    "baby-ear-r-hold": {
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.0062
+      }
+     },
+     "at": [
+      220,
+      446
+     ]
+    },
+    "baby-ear-r": {
+     "what": "The long, heavy right ear. It lies on the ground. deg<0 swings it out and up, only in a jump or a fright.",
+     "at": [
+      220,
+      306
+     ],
+     "range": {
+      "deg": [
+       -34,
+       3
+      ]
+     }
+    },
+    "baby-arm-l": {
+     "what": "The left front leg, stands on the ear. deg>0 lifts it out to the left and up. deg 135 holds the paw up next to the head.",
+     "at": [
+      132,
+      372
+     ],
+     "range": {
+      "deg": [
+       -4,
+       26
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-arm-r": {
+     "what": "The right front leg, stands on the ear. deg<0 lifts it out to the right.",
+     "at": [
+      204,
+      372
+     ],
+     "range": {
+      "deg": [
+       -26,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils, look around.",
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ],
+     "at": [
+      168,
+      334
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them, dy>0 sinks them.",
+     "at": [
+      168,
+      310
+     ],
+     "range": {
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-flame": {
+     "what": "The candle flame on the head. It flickers softly all the time: small sy, sx and deg. It leans away when the head moves, and gets tall when it sighs.",
+     "at": [
+      167,
+      250
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.86,
+       1.14
+      ],
+      "sy": [
+       0.72,
+       1.3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, on during the whole jump",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with light in it. Only for celebrating. Never when it works, waits or is startled",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "flame-low": {
+     "what": "the flame is only an ember. For sleeping, and for a blink of an eye when it's startled",
+     "hide": [
+      "baby-flame-big"
+     ],
+     "show": [
+      "baby-flame-ember"
+     ]
+    }
+   },
+   "asleep": [
+    "flame-low"
+   ],
+   "raise": {
+    "baby-arm-l": {
+     "deg": 138,
+     "dx": -22,
+     "dy": -26,
+     "sy": 1.2
+    },
+    "baby-head": {
+     "deg": 4
+    },
+    "baby-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, the flame flickers, the tail wags twice, slowly. It looks to the side and back, and sinks with a sigh.",
+    "needs-you": "It keeps its left paw up next to its head and looks at you with raised brows. A calm, sad face, mouth shut. Only the paw waves a little.",
+    "celebrating": "Eyes glad and mouth open: it hops, both ears fly out and up, the flame gets tall, then it lands softly on its ears and the tail wags.",
+    "sleeping": "It has sunk down onto its paws, eyes closed. The flame is only an ember. Slow breath."
+   }
+  },
+  "grown": {
+   "about": "Lies flat, seen from the front, with its chin on the ground between its paws. The paws lie on its long ears. It looks up at you. The body is a low hill behind it on the right, with the tail.",
+   "box": [
+    205,
+    20,
+    620,
+    445
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed on the ground. dy<0 jumps, all of it. sy squashes and stretches.",
+     "at": [
+      500,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the hill of a back.",
+     "at": [
+      600,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, behind on the right. deg wags it, slowly.",
+     "at": [
+      716,
+      360
+     ],
+     "range": {
+      "deg": [
+       -22,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-head": {
+     "what": "The big head with flame and brows. The chin rests on the ground. dy<0 lifts it off the ground, deg tilts it, sy<1 lets it melt flatter.",
+     "at": [
+      500,
+      446
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.9
+     }
+    },
+    "grown-ear-l-hold": {
+     "follows": {
+      "joint": "grown-head",
+      "sy": {
+       "dy": -0.0047,
+       "sy": 0.8
+      }
+     },
+     "at": [
+      440,
+      446
+     ]
+    },
+    "grown-ear-r-hold": {
+     "follows": {
+      "joint": "grown-head",
+      "sy": {
+       "dy": -0.0047,
+       "sy": 0.8
+      }
+     },
+     "at": [
+      560,
+      446
+     ]
+    },
+    "grown-ear-l": {
+     "what": "The long left ear, lies on the ground under the paw. deg>0 swings it out and up, only in a jump or a fright.",
+     "at": [
+      436,
+      250
+     ],
+     "range": {
+      "deg": [
+       -2,
+       26
+      ]
+     }
+    },
+    "grown-ear-r": {
+     "what": "The long right ear, lies on the ground under the paw. deg<0 swings it out and up, only in a jump or a fright.",
+     "at": [
+      564,
+      250
+     ],
+     "range": {
+      "deg": [
+       -26,
+       2
+      ]
+     }
+    },
+    "grown-arm-l": {
+     "what": "The left front leg, lies on the ear and points left. deg>0 lifts the paw.",
+     "at": [
+      462,
+      410
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-paw-l": {
+     "what": "The left paw at the end of the leg. deg>0 lifts it, it can tap.",
+     "at": [
+      384,
+      424
+     ],
+     "range": {
+      "deg": [
+       -4,
+       22
+      ]
+     }
+    },
+    "grown-arm-r": {
+     "what": "The right front leg, lies on the ear and points right. deg<0 lifts the paw.",
+     "at": [
+      538,
+      410
+     ],
+     "range": {
+      "deg": [
+       -16,
+       0
+      ],
+      "dx": [
+       -6,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-paw-r": {
+     "what": "The right paw at the end of the leg. deg<0 lifts it, it can tap.",
+     "at": [
+      616,
+      424
+     ],
+     "range": {
+      "deg": [
+       -22,
+       4
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. It mostly looks up at you.",
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ],
+     "at": [
+      500,
+      294
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -2,
+       6
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The cap of molten wax. Its drips are the brows. dy>0 lets them sink, dy<0 and sy raise them. They sag slowly and come back.",
+     "at": [
+      500,
+      176
+     ],
+     "range": {
+      "sy": [
+       0.93,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 1.02
+     }
+    },
+    "grown-flame": {
+     "what": "The candle flame on the head. It flickers softly all the time: small sy, sx and deg. It leans away when the head moves, and gets tall when it sighs.",
+     "at": [
+      499,
+      159
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.86,
+       1.14
+      ],
+      "sy": [
+       0.72,
+       1.3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, on during the whole jump",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with light in it. Only for celebrating. Never when it works, waits or is startled",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "flame-low": {
+     "what": "the flame is only an ember. For sleeping, and for a blink of an eye when it's startled",
+     "hide": [
+      "grown-flame-big"
+     ],
+     "show": [
+      "grown-flame-ember"
+     ]
+    }
+   },
+   "asleep": [
+    "flame-low"
+   ],
+   "raise": {
+    "grown-arm-l": {
+     "deg": 74,
+     "dx": -86,
+     "dy": -132
+    },
+    "grown-paw-l": {
+     "deg": 96
+    },
+    "grown-head": {
+     "dy": -10,
+     "deg": 3
+    },
+    "grown-brows": {
+     "sy": 0.94
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, looks left, looks right without moving its head, then a big sigh: it melts a bit flatter, and the flame gets tall. The tail wags once.",
+    "working": "The paws tap on the ground in turn, small and even, the pupils follow them, the brows sag slowly with the effort. The flame burns tall and steady. The mouth stays shut.",
+    "needs-you": "It keeps its left paw up next to its head, high, and looks at you. Head a bit off the ground, calm sad face, mouth shut. Only the paw waves a little.",
+    "startled": "The head jerks up off the ground, the ears swing out, the flame nearly goes out for a moment. Then all of it sinks back slowly. Mouth shut.",
+    "celebrating": "Eyes glad and mouth open: the head comes up and the whole hound hops, the ears fly out, the tail wags fast, the flame gets tall. It lands and wobbles like jelly.",
+    "sleeping": "Melted flat on the ground, eyes closed, brows sunk, the flame only an ember. Very slow breath."
+   }
+  },
+  "last": {
+   "about": "A huge heap of wax, sitting slumped, seen from the front. Neck and shoulders are the wall of a burned-down candle, with the light inside. The head hangs out over the rim, on the left. Two thick front legs like columns.",
+   "box": [
+    555,
+    -20,
+    700,
+    485
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the paws. dy<0 jumps, heavily. sy squashes and stretches.",
+     "at": [
+      940,
+      446
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, wax rim and head together. sy<1 slumps, sy>1 straightens up. deg leans a little.",
+     "ids": [
+      "last-body-hold",
+      "last-cape-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      446
+     ],
+     "range": {
+      "sy": [
+       0.96,
+       1.03
+      ],
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.02
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body with the hollow.",
+     "at": [
+      940,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-cape": {
+     "what": "The thick layer of wax on the shoulders. It sags after each movement: sy up to 1.05, then back.",
+     "at": [
+      940,
+      230
+     ],
+     "range": {
+      "sy": [
+       0.96,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sy": 1.05
+     }
+    },
+    "last-tail": {
+     "what": "The heavy tail on the right. deg wags it, slowly.",
+     "at": [
+      1110,
+      424
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-head": {
+     "what": "The head, it hangs out over the rim. dy>0 lowers it, deg tilts it.",
+     "at": [
+      866,
+      250
+     ],
+     "range": {
+      "dy": [
+       -8,
+       14
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 84,
+      "deg": -3
+     }
+    },
+    "last-ear-l-hold": {
+     "follows": {
+      "joint": "last-head",
+      "dy": 1,
+      "dx": 1
+     },
+     "at": [
+      866,
+      250
+     ]
+    },
+    "last-ear-r-hold": {
+     "follows": {
+      "joint": "last-head",
+      "dy": 1,
+      "dx": 1
+     },
+     "at": [
+      866,
+      250
+     ]
+    },
+    "last-ear-l": {
+     "what": "The long left ear, hangs down. deg>0 swings it out.",
+     "at": [
+      824,
+      166
+     ],
+     "range": {
+      "deg": [
+       -3,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-ear-r": {
+     "what": "The long right ear, hangs down. deg<0 swings it out.",
+     "at": [
+      908,
+      166
+     ],
+     "range": {
+      "deg": [
+       -30,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "last-arm-l": {
+     "what": "The left front leg, a column. dy<0 lifts the paw for a stamp, deg>0 swings it out to the left. deg 150 holds the paw up next to the head.",
+     "at": [
+      774,
+      296
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-arm-r": {
+     "what": "The right front leg, a column. dy<0 lifts the paw for a stamp.",
+     "at": [
+      978,
+      296
+     ],
+     "range": {
+      "deg": [
+       -6,
+       2
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils, look around slowly.",
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ],
+     "at": [
+      866,
+      198
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -2,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The cap of wax. Its drips are the brows. sy>1 lets them sink, sy<1 raises them.",
+     "at": [
+      866,
+      112
+     ],
+     "range": {
+      "sy": [
+       0.93,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sy": 1.02
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, on during the whole jump",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with light in it. Only for celebrating. Never when it works, waits or is startled",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "light-low": {
+     "what": "the light in the hollow is low. For sleeping",
+     "show": [
+      "last-hollow-dim"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "light-low"
+   ],
+   "raise": {
+    "last-arm-l": {
+     "deg": 160,
+     "dx": -34,
+     "dy": -52,
+     "sy": 1.1
+    },
+    "last-head": {
+     "deg": 4,
+     "dy": -4
+    },
+    "last-brows": {
+     "sy": 0.94
+    }
+   },
+   "ideas": {
+    "idle": "Slow, heavy breath, the wax on the shoulders sags a little after it. It looks to one side, sighs deeply and slumps.",
+    "working": "The two front legs press down in turn, slowly and heavily, like kneading dough. The head nods with it, the wax follows late. The mouth stays shut.",
+    "needs-you": "It keeps its huge left paw up next to its head, and looks at you. A calm, sad face, mouth shut. Only the paw waves a little.",
+    "startled": "It straightens up, the ears swing out, the brows go up. Then everything sinks back, the wax wobbles. Mouth shut.",
+    "celebrating": "Eyes glad and mouth open: a heavy hop, the ears fly out, the tail wags, and when it lands the whole heap wobbles.",
+    "sleeping": "The head has sunk down onto its paws, eyes closed, the light is low. Very slow, heavy breath."
+   }
+  }
+ }
+}

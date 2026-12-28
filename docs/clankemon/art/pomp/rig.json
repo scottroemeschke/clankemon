@@ -1,0 +1,1050 @@
+{
+ "about": "A pangolin with black scales, trimmed in rose gold like embroidery, and lava inside. Its scales open and close like shutters, and its head can come off its glowing neck and come back. It's solid, about as heavy as a cat, and moves with big, stage-like gestures.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom like a kitten, with both feet out, and looks to the left. Its hands are empty. One scale at the back of its head stands open, and a bit of lava shines out.",
+   "box": [
+    20,
+    120,
+    300,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      162,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-body-hold": {
+     "what": "Body and both arms. deg<0 leans to the left.",
+     "at": [
+      164,
+      440
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       0,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-body": {
+     "what": "The belly, for breathing.",
+     "at": [
+      164,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head-hold": {
+     "what": "The head comes off the neck. dy<0 lifts it, and the glowing lava neck shows below. Comes back at 0.",
+     "at": [
+      165,
+      388
+     ],
+     "range": {
+      "dy": [
+       -26,
+       4
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 38,
+      "dx": -10
+     }
+    },
+    "baby-head": {
+     "what": "The head turns. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      165,
+      372
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -7
+     }
+    },
+    "baby-shutter": {
+     "what": "The one loose scale at the back of the head. deg>0 opens it wider and shows more lava, deg<0 closes it.",
+     "at": [
+      196,
+      274
+     ],
+     "range": {
+      "deg": [
+       -12,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 44,
+      "dy": 10,
+      "dx": -2
+     }
+    },
+    "baby-arm-near": {
+     "what": "Right arm in the picture. deg>0 lifts the hand to the left, over the belly.",
+     "at": [
+      180,
+      396
+     ],
+     "range": {
+      "deg": [
+       -12,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-arm-far": {
+     "what": "Left arm in the picture. deg>0 lifts the hand to the left, outward. The arm is short: mostly the claws peek out beside the foot.",
+     "at": [
+      124,
+      396
+     ],
+     "range": {
+      "deg": [
+       -20,
+       105
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-tail": {
+     "what": "The whole tail. deg<0 lifts it.",
+     "at": [
+      196,
+      412
+     ],
+     "range": {
+      "deg": [
+       -10,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-tail-tip": {
+     "what": "End of the tail. deg>0 curls out to the right, deg<0 to the head.",
+     "at": [
+      250,
+      398
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-pupil-near": {
+     "what": "Pupil of the right eye. Moves together with the other one.",
+     "at": [
+      163,
+      340
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-pupil-far": {
+     "follows": {
+      "joint": "baby-pupil-near",
+      "dx": 1,
+      "dy": 1
+     },
+     "at": [
+      106,
+      336
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "lava-out": {
+     "what": "the lava in the back of the head goes out",
+     "show": [],
+     "hide": [
+      "baby-lava-pop"
+     ]
+    }
+   },
+   "asleep": [
+    "lava-out"
+   ],
+   "ideas": {
+    "idle": "It breathes (body), its loose scale opens and closes a bit (shutter), and its tail-tip sways.",
+    "needs-you": "It looks at you (pupils), its head hops off the neck a few times (head-hold), and its loose scale opens (shutter).",
+    "celebrating": "It jumps (all), its head flies up from the neck and lands again (head-hold), and its tail lifts (tail).",
+    "sleeping": "The head sinks down onto its feet, the loose scale is shut, and only the body breathes."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 100,
+     "dx": -22,
+     "dy": -5,
+     "sx": 1.3,
+     "sy": 1.2
+    }
+   }
+  },
+  "grown": {
+   "about": "Sits upright like a proud cat and looks to the left. One hand with claws is raised, its big collar stands open behind the head, and the head hovers just above the neck. A flame is embroidered on its chest.",
+   "box": [
+    240,
+    -30,
+    620,
+    510
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Chest, collar, neck, head and raised arm, turning at the rump. deg<0 leans forward (left), deg>0 leans back proudly.",
+     "at": [
+      606,
+      420
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -50,
+      "dy": 4
+     }
+    },
+    "grown-body": {
+     "what": "The chest, for breathing.",
+     "at": [
+      570,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.02
+      ]
+     }
+    },
+    "grown-head-hold": {
+     "what": "The head comes off. dy<0 lifts it off the neck and the lava neck shows below. dx moves it to the side. Comes back at 0.",
+     "at": [
+      508,
+      240
+     ],
+     "range": {
+      "dy": [
+       -34,
+       8
+      ],
+      "dx": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 63,
+      "dx": -3
+     }
+    },
+    "grown-head": {
+     "what": "The head turns. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      505,
+      195
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "grown-ring": {
+     "at": [
+      510,
+      242
+     ],
+     "follows": {
+      "joint": "grown-head-hold",
+      "dy": 0.5,
+      "dx": 0.5
+     }
+    },
+    "grown-shutters": {
+     "what": "The big collar of seven scales. deg>0 opens it wide and more lava shows, deg<0 closes it. All others follow.",
+     "at": [
+      516,
+      262
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 102
+     }
+    },
+    "grown-arm": {
+     "what": "The raised arm on the left, at the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      480,
+      325
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     }
+    },
+    "grown-hand": {
+     "what": "Its hand with three claws. deg<0 bends it to the left and down, deg>0 up. Waves.",
+     "at": [
+      434,
+      336
+     ],
+     "range": {
+      "deg": [
+       -22,
+       22
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail, at the rump. deg<0 lifts it.",
+     "at": [
+      612,
+      400
+     ],
+     "range": {
+      "deg": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-tail-mid": {
+     "what": "From the middle of the tail on. deg>0 lowers it to the right, deg<0 brings it to the back.",
+     "at": [
+      688,
+      400
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 34
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The end of the tail. deg>0 curls out, deg<0 curls in.",
+     "at": [
+      722,
+      345
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "grown-pupil-near": {
+     "what": "Pupil of the right eye. Moves together with the other one.",
+     "at": [
+      484,
+      171
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-pupil-far": {
+     "follows": {
+      "joint": "grown-pupil-near",
+      "dx": 0.8,
+      "dy": 1
+     },
+     "at": [
+      433,
+      168
+     ]
+    },
+    "grown-brow-near": {
+     "what": "Right brow. dy<0 lifts it. The other one follows.",
+     "at": [
+      485,
+      140
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-brow-far": {
+     "follows": {
+      "joint": "grown-brow-near",
+      "dy": 1,
+      "deg": -1
+     },
+     "at": [
+      434,
+      142
+     ]
+    },
+    "grown-blade1": {
+     "follows": {
+      "joint": "grown-shutters",
+      "deg": -1.3
+     },
+     "at": [
+      480,
+      266
+     ],
+     "sleep": {
+      "deg": 176
+     }
+    },
+    "grown-blade2": {
+     "follows": {
+      "joint": "grown-shutters",
+      "deg": -1
+     },
+     "at": [
+      490,
+      264
+     ],
+     "sleep": {
+      "deg": 154
+     }
+    },
+    "grown-blade3": {
+     "follows": {
+      "joint": "grown-shutters",
+      "deg": -0.5
+     },
+     "at": [
+      500,
+      262
+     ],
+     "sleep": {
+      "deg": 132
+     }
+    },
+    "grown-blade5": {
+     "follows": {
+      "joint": "grown-shutters",
+      "deg": 0.6
+     },
+     "at": [
+      532,
+      266
+     ],
+     "sleep": {
+      "deg": 81
+     }
+    },
+    "grown-blade6": {
+     "follows": {
+      "joint": "grown-shutters",
+      "deg": 0.9
+     },
+     "at": [
+      543,
+      272
+     ],
+     "sleep": {
+      "deg": 60
+     }
+    },
+    "grown-blade7": {
+     "follows": {
+      "joint": "grown-shutters",
+      "deg": 1
+     },
+     "at": [
+      548,
+      280
+     ],
+     "sleep": {
+      "deg": 30
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "lava-out": {
+     "what": "the lava behind the collar goes out",
+     "show": [],
+     "hide": [
+      "grown-lava-hot",
+      "grown-glow"
+     ]
+    },
+    "paws-in": {
+     "what": "only for sleeping: the front legs are folded under the chest",
+     "show": [
+      "grown-paws-folded"
+     ],
+     "hide": [
+      "grown-leg-in",
+      "grown-arm-in",
+      "grown-belly",
+      "grown-lapels"
+     ]
+    }
+   },
+   "asleep": [
+    "lava-out",
+    "paws-in"
+   ],
+   "ideas": {
+    "idle": "It breathes (body), its collar slowly opens and closes (shutters), and its tail-tip sways.",
+    "working": "It conducts with its hand (arm, hand), while the collar opens and closes to the beat (shutters) and the head nods.",
+    "needs-you": "It looks at you (pupils), leans back (hip), lifts its brows and hand, and the collar opens wide.",
+    "startled": "The head pops off the neck (head-hold), and the collar snaps shut (shutters). Then the head comes back.",
+    "celebrating": "It jumps (all), throws its head up off the neck (head-hold), and the collar bursts open (shutters).",
+    "sleeping": "It lies on its folded paws, the collar is closed over its back like a blanket, and the lava is out."
+   },
+   "raise": {
+    "grown-arm": {
+     "deg": 40,
+     "dx": -22,
+     "dy": -20
+    },
+    "grown-hand": {
+     "deg": 10
+    }
+   }
+  },
+  "last": {
+   "about": "Stands on its hind legs like a real pangolin, bent forward to the left, with huge claws. All scales on its back have burst open into blades full of lava. The head hovers off the body, held by a stream of lava with two floating rings.",
+   "box": [
+    590,
+    -50,
+    660,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      990,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs without the tail, turning at the hip. deg<0 bends forward (left), dy>0 crouches.",
+     "at": [
+      1020,
+      390
+     ],
+     "range": {
+      "deg": [
+       -5,
+       4
+      ],
+      "dy": [
+       -2,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -33,
+      "dy": 22
+     }
+    },
+    "last-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      1000,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.02
+      ]
+     }
+    },
+    "last-head-hold": {
+     "what": "The head is off the neck and moves freely. dy<0 up, dx<0 to the left. The lava between stretches.",
+     "at": [
+      840,
+      180
+     ],
+     "range": {
+      "dy": [
+       -20,
+       18
+      ],
+      "dx": [
+       -20,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 97,
+      "dx": 6
+     }
+    },
+    "last-head": {
+     "what": "The head turns. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      835,
+      165
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 28
+     }
+    },
+    "last-stream": {
+     "follows": {
+      "joint": "last-head-hold",
+      "dx": 0.4,
+      "dy": 0.3
+     },
+     "at": [
+      894,
+      262
+     ]
+    },
+    "last-ring1": {
+     "follows": {
+      "joint": "last-head-hold",
+      "dx": 0.3,
+      "dy": 0.3
+     },
+     "at": [
+      878,
+      234
+     ]
+    },
+    "last-ring2": {
+     "follows": {
+      "joint": "last-head-hold",
+      "dx": 0.7,
+      "dy": 0.7
+     },
+     "at": [
+      852,
+      203
+     ]
+    },
+    "last-shutters": {
+     "what": "The five huge blades on the back, molten inside. deg>0 swings them back and down, deg<0 up and forward. All others follow, so they spread wider or narrower.",
+     "at": [
+      1010,
+      300
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "last-arm": {
+     "what": "The near arm, at the shoulder. deg>0 lifts the claws, deg<0 lowers them.",
+     "at": [
+      914,
+      312
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     }
+    },
+    "last-hand": {
+     "what": "Hand of the near arm with three huge claws. deg>0 turns them up, deg<0 down.",
+     "at": [
+      870,
+      378
+     ],
+     "range": {
+      "deg": [
+       -20,
+       25
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm that reaches up, at the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      876,
+      306
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     }
+    },
+    "last-hand-far": {
+     "what": "Hand of the far arm. deg<0 bends the claws to the left, deg>0 to the right.",
+     "at": [
+      790,
+      284
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The whole tail with its raised scales. deg<0 lifts it.",
+     "at": [
+      1044,
+      392
+     ],
+     "range": {
+      "deg": [
+       -9,
+       2
+      ]
+     }
+    },
+    "last-tail-mid": {
+     "what": "From the middle of the tail on. deg<0 lifts it.",
+     "at": [
+      1110,
+      406
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-tail-tip": {
+     "what": "The end of the tail. deg>0 stretches it out, deg<0 curls it up.",
+     "at": [
+      1160,
+      390
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-blade1": {
+     "follows": {
+      "joint": "last-shutters",
+      "deg": 0.4
+     },
+     "at": [
+      944,
+      264
+     ],
+     "sleep": {
+      "deg": 98
+     }
+    },
+    "last-blade2": {
+     "follows": {
+      "joint": "last-shutters",
+      "deg": 0.7
+     },
+     "at": [
+      978,
+      276
+     ],
+     "sleep": {
+      "deg": 80
+     }
+    },
+    "last-blade4": {
+     "follows": {
+      "joint": "last-shutters",
+      "deg": 1.2
+     },
+     "at": [
+      1034,
+      330
+     ],
+     "sleep": {
+      "deg": 46
+     }
+    },
+    "last-blade5": {
+     "follows": {
+      "joint": "last-shutters",
+      "deg": 1.0
+     },
+     "at": [
+      1046,
+      362
+     ],
+     "sleep": {
+      "deg": 28
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth opens and a long tongue of lava comes out",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "brows-calm": {
+     "what": "calm brows instead of angry ones",
+     "show": [
+      "last-brow-calm"
+     ],
+     "hide": [
+      "last-brow"
+     ]
+    },
+    "lava-out": {
+     "what": "only for sleeping: the lava goes out, the blades are dark, and the head is back on the neck",
+     "show": [],
+     "hide": [
+      "last-lava-hot",
+      "last-stream-hot",
+      "last-ring1-in",
+      "last-ring2-in",
+      "last-blade1-hot",
+      "last-blade2-hot",
+      "last-shutters-hot",
+      "last-blade4-hot",
+      "last-blade5-hot"
+     ]
+    },
+    "legs-in": {
+     "what": "only for sleeping: the legs are folded, and the arms lie in front",
+     "show": [
+      "last-legs-folded",
+      "last-paws-folded"
+     ],
+     "hide": [
+      "last-leg-in",
+      "last-leg-far-in",
+      "last-arm-in",
+      "last-arm-far-in",
+      "last-belly",
+      "last-lapels"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-calm",
+    "lava-out",
+    "legs-in"
+   ],
+   "ideas": {
+    "idle": "It breathes (body), the blades spread and close slowly (shutters), and the head drifts above the neck (head-hold).",
+    "working": "It digs and shapes something in the air with both hands (arm, arm-far, hand, hand-far), and the head follows.",
+    "needs-you": "The head floats toward you (head-hold, head), the far arm beckons, and the brows are calm.",
+    "startled": "The head shoots up off the neck (head-hold), and the blades jump up (shutters).",
+    "celebrating": "It jumps (all), throws up both arms, spreads the blades, and the tongue of lava shoots out (mouth-open).",
+    "sleeping": "It lies on its belly with its head on its paws. The blades are closed over its back, dark, and nothing glows."
+   },
+   "raise": {
+    "last-arm": {
+     "deg": 70,
+     "dx": -10,
+     "dy": -10
+    }
+   }
+  }
+ }
+}

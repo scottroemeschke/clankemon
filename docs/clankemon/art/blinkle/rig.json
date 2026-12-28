@@ -1,0 +1,2418 @@
+{
+ "about": "A firefly whose rump is a paper lantern. It has a hard, smooth brown shell, a red neck shield, two feelers and six legs. It is cheerful and hopeful, and a bit of a flirt: it signals to everybody, and then it waits for somebody to answer.",
+ "forms": {
+  "baby": {
+   "about": "A round bug, mostly head, on six short stubs. Its body points left, and it looks back to the right at the squashed pack of paper on its rump, which hardly glows. It presses its lips together and tries harder. Light and wobbly.",
+   "box": [
+    0,
+    150,
+    370,
+    320
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 lifts the right side with the lantern, deg>0 lifts the head.",
+     "ids": [
+      "baby-lantern-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      190,
+      410
+     ],
+     "range": {
+      "dy": [
+       -3,
+       10
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 16,
+      "deg": 0
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      200,
+      415
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "baby-lantern": {
+     "what": "The folded paper lantern on its rump, at the right. It works like a small bellows: sx and sy together above 1 try to open it, below 1 it folds up again. deg wags it.",
+     "at": [
+      250,
+      366
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.9,
+       1.16
+      ],
+      "sy": [
+       0.9,
+       1.16
+      ]
+     },
+     "sleep": {
+      "deg": 16,
+      "sx": 0.94,
+      "sy": 0.92
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the red shield. deg>0 tilts it to the right, deg<0 to the left.",
+     "at": [
+      160,
+      392
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 12
+     }
+    },
+    "baby-feeler-left": {
+     "what": "The left feeler, bends up from the forehead. deg<0 lowers it to the left, deg>0 lifts it.",
+     "at": [
+      118,
+      308
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "baby-feeler-right": {
+     "what": "The right feeler. deg>0 lowers it to the right, deg<0 lifts it to the left.",
+     "at": [
+      168,
+      304
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right, dy<0 up.",
+     "ids": [
+      "baby-pupil-left",
+      "baby-pupil-right"
+     ],
+     "at": [
+      152.5,
+      348.5
+     ],
+     "range": {
+      "dx": [
+       -12,
+       4
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     }
+    },
+    "baby-leg-far-front-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "dx": {
+       "deg": 0.326
+      },
+      "dy": {
+       "dy": 1,
+       "deg": -0.693
+      },
+      "deg": {
+       "dy": 3.8,
+       "deg": 1.36
+      }
+     },
+     "at": [
+      150,
+      392
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 16.0,
+      "deg": 49.43
+     }
+    },
+    "baby-leg-far-front-shin-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": -7.64,
+       "deg": -2.52
+      }
+     },
+     "at": [
+      140,
+      412
+     ],
+     "sleep": {
+      "deg": -91.28
+     }
+    },
+    "baby-leg-far-front-foot-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 3.84,
+       "deg": 1.16
+      }
+     },
+     "at": [
+      136,
+      428
+     ],
+     "sleep": {
+      "deg": 41.85
+     }
+    },
+    "baby-leg-far-front": {
+     "what": "The far front leg, on the left, a stub. deg>0 swings it forward (left) and up.",
+     "at": [
+      150,
+      392
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-leg-far-front-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      140,
+      412
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "baby-leg-far-front-foot": {
+     "what": "The two claws at the end of that leg.",
+     "at": [
+      136,
+      428
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "baby-leg-front-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "dx": {
+       "deg": 0.25
+      },
+      "dy": {
+       "dy": 1,
+       "deg": -0.345
+      },
+      "deg": {
+       "dy": 3.92,
+       "deg": 0.93
+      }
+     },
+     "at": [
+      170,
+      396
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 16.0,
+      "deg": 51.65
+     }
+    },
+    "baby-leg-front-shin-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": -7.9,
+       "deg": -1.29
+      }
+     },
+     "at": [
+      162,
+      414
+     ],
+     "sleep": {
+      "deg": -96.12
+     }
+    },
+    "baby-leg-front-foot-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 3.98,
+       "deg": 0.36
+      }
+     },
+     "at": [
+      160,
+      429
+     ],
+     "sleep": {
+      "deg": 44.47
+     }
+    },
+    "baby-leg-front": {
+     "what": "The near front leg. deg>0 swings it forward (left) and up.",
+     "at": [
+      170,
+      396
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-leg-front-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      162,
+      414
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "baby-leg-front-foot": {
+     "what": "The two claws at the end of that leg.",
+     "at": [
+      160,
+      429
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "baby-leg-mid-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "dx": {
+       "deg": 0.204
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 0.3
+      },
+      "deg": {
+       "dy": -3.81,
+       "deg": -2.47
+      }
+     },
+     "at": [
+      207,
+      398
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 16.0,
+      "deg": -41.0
+     }
+    },
+    "baby-leg-mid-shin-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 9.09,
+       "deg": 6.38
+      }
+     },
+     "at": [
+      207,
+      415
+     ],
+     "sleep": {
+      "deg": 110.19
+     }
+    },
+    "baby-leg-mid-foot-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": -5.28,
+       "deg": -3.9
+      }
+     },
+     "at": [
+      204,
+      429
+     ],
+     "sleep": {
+      "deg": -69.19
+     }
+    },
+    "baby-leg-mid": {
+     "what": "The near middle leg. deg>0 swings it forward (left) and up.",
+     "at": [
+      207,
+      398
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-leg-mid-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      207,
+      415
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "baby-leg-hind-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "dx": {
+       "deg": 0.333
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 0.931
+      },
+      "deg": {
+       "dy": -2.97,
+       "deg": -3.36
+      }
+     },
+     "at": [
+      243,
+      390
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 16.0,
+      "deg": -41.88
+     }
+    },
+    "baby-leg-hind-shin-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 5.48,
+       "deg": 7.61
+      }
+     },
+     "at": [
+      256,
+      409
+     ],
+     "sleep": {
+      "deg": 71.41
+     }
+    },
+    "baby-leg-hind-foot-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": -2.52,
+       "deg": -4.24
+      }
+     },
+     "at": [
+      256,
+      428
+     ],
+     "sleep": {
+      "deg": -29.52
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The near hind leg, on the right. deg>0 swings it forward (left) and up.",
+     "at": [
+      243,
+      390
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-leg-hind-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      256,
+      409
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "baby-leg-far-hind-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "dx": {
+       "deg": 0.303
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 0.634
+      },
+      "deg": {
+       "dy": -3.12,
+       "deg": -2.42
+      }
+     },
+     "at": [
+      226,
+      392
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 16.0,
+      "deg": -43.6
+     }
+    },
+    "baby-leg-far-hind-shin-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": 5.9,
+       "deg": 5.78
+      }
+     },
+     "at": [
+      236,
+      410
+     ],
+     "sleep": {
+      "deg": 77.32
+     }
+    },
+    "baby-leg-far-hind-foot-f": {
+     "follows": {
+      "joint": "baby-hip",
+      "deg": {
+       "dy": -2.78,
+       "deg": -3.36
+      }
+     },
+     "at": [
+      234,
+      428
+     ],
+     "sleep": {
+      "deg": -33.72
+     }
+    },
+    "baby-leg-far-hind": {
+     "what": "The far hind leg. deg>0 swings it forward (left) and up.",
+     "at": [
+      226,
+      392
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "baby-leg-far-hind-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      236,
+      410
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for the jump while celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-closed-hold"
+     ]
+    },
+    "light-on": {
+     "what": "its lantern lights up brightly. For very short blinks of 0.1 to 0.3 seconds, when it tries hard, and on while celebrating",
+     "show": [
+      "baby-light"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "baby-leg-far-front": {
+     "deg": 118,
+     "dx": -74,
+     "dy": -34,
+     "sx": 1.25,
+     "sy": 1.6
+    },
+    "baby-leg-far-front-shin": {
+     "deg": 24
+    },
+    "baby-head": {
+     "deg": 5
+    },
+    "baby-pupils": {
+     "dx": -5,
+     "dy": 3
+    }
+   },
+   "ideas": {
+    "idle": "It looks back at its lantern, squeezes, the paper swells a little and lights up twice for a moment, then it goes out again, and it blinks at you.",
+    "needs-you": "It holds one little front leg up next to its head and looks at you full of hope.",
+    "celebrating": "It hops, its lantern lights up brightly for the first time (light-on), eyes-glad and a big laugh during the jump.",
+    "sleeping": "It has sunk down on its legs, chin on the floor, the feelers hang down. The paper breathes like a small bellows.",
+    "talking": "The feelers bob, and its lantern lights up with light-on at the important word."
+   },
+   "fallen": {
+    "turn": -168,
+    "pose": {
+     "baby-feeler-left": {
+      "deg": -30
+     },
+     "baby-feeler-right": {
+      "deg": 22
+     },
+     "baby-lantern": {
+      "deg": 14
+     },
+     "baby-leg-far-front": {
+      "deg": 30
+     },
+     "baby-leg-far-front-foot": {
+      "deg": 25
+     },
+     "baby-leg-front": {
+      "deg": 26
+     },
+     "baby-leg-front-shin": {
+      "deg": -18
+     },
+     "baby-leg-mid": {
+      "deg": -8
+     },
+     "baby-leg-mid-shin": {
+      "deg": 26
+     },
+     "baby-leg-hind": {
+      "deg": -34
+     },
+     "baby-leg-hind-shin": {
+      "deg": 14
+     },
+     "baby-leg-far-hind": {
+      "deg": -20
+     },
+     "baby-pupils": {
+      "dx": -5,
+      "dy": 6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A firefly from the side, facing left, the face to you. It bows its chest down and holds its round paper lantern up high behind it. Two wing shells stick out. It signals with its light, then waits for an answer. Quick, light, and a bit of a flirt.",
+   "box": [
+    232,
+    0,
+    548,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      520,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 lifts the rump with the lantern higher, deg>0 lowers the rump.",
+     "ids": [
+      "grown-body-hold",
+      "grown-shell-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      470,
+      380
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": 7
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body, with lantern and far shell.",
+     "at": [
+      520,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-shell-b": {
+     "follows": {
+      "joint": "grown-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      520,
+      340
+     ]
+    },
+    "grown-lantern": {
+     "what": "The paper lantern, its rump, up at the right. deg>0 lowers it to the right, deg<0 lifts it to the left. sx and sy together: the paper swells above 1, folds up a bit below 1.",
+     "at": [
+      592,
+      268
+     ],
+     "range": {
+      "deg": [
+       -13,
+       14
+      ],
+      "sx": [
+       0.92,
+       1.09
+      ],
+      "sy": [
+       0.88,
+       1.09
+      ]
+     },
+     "sleep": {
+      "deg": 20,
+      "sy": 0.86,
+      "sx": 0.98
+     }
+    },
+    "grown-shell-far": {
+     "what": "The far wing shell, points up. deg<0 opens it further to the left.",
+     "at": [
+      528,
+      252
+     ],
+     "range": {
+      "deg": [
+       -18,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-shell": {
+     "what": "The near wing shell with the wing under it, points right. deg<0 lifts it, deg>0 lowers it. It can flutter fast.",
+     "at": [
+      522,
+      290
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-wing": {
+     "what": "The thin wing under the near shell. deg<0 lifts it, deg>0 lowers it. It trembles fast.",
+     "at": [
+      528,
+      298
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-head": {
+     "what": "The head with the red shield. deg>0 tilts it back to the right, deg<0 lowers it to the left.",
+     "at": [
+      480,
+      340
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -8,
+      "dy": 8
+     }
+    },
+    "grown-feeler-left": {
+     "what": "The left feeler, bends up from the forehead. deg<0 lowers it to the left, deg>0 lifts it.",
+     "at": [
+      386,
+      296
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-feeler-right": {
+     "what": "The right feeler. deg>0 lowers it to the right, deg<0 lifts it to the left.",
+     "at": [
+      432,
+      288
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right, dy<0 up.",
+     "ids": [
+      "grown-pupil-left",
+      "grown-pupil-right"
+     ],
+     "at": [
+      412.0,
+      325.0
+     ],
+     "range": {
+      "dx": [
+       -4,
+       8
+      ],
+      "dy": [
+       -4,
+       7
+      ]
+     }
+    },
+    "grown-leg-far-front-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "dx": {
+       "deg": 0.533
+      },
+      "dy": {
+       "dy": 1,
+       "deg": -0.514
+      },
+      "deg": {
+       "dy": 1.27,
+       "deg": -1.46
+      }
+     },
+     "at": [
+      440,
+      350
+     ],
+     "sleep": {
+      "dx": 3.88,
+      "dy": 38.57,
+      "deg": 37.02
+     }
+    },
+    "grown-leg-far-front-shin-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -2.45,
+       "deg": 4.05
+      }
+     },
+     "at": [
+      384,
+      390
+     ],
+     "sleep": {
+      "deg": -50.54
+     }
+    },
+    "grown-leg-far-front-foot-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 1.18,
+       "deg": -2.59
+      }
+     },
+     "at": [
+      366,
+      426
+     ],
+     "sleep": {
+      "deg": 13.52
+     }
+    },
+    "grown-leg-far-front": {
+     "what": "The far front leg, on the left. deg>0 swings it forward (left) and up.",
+     "at": [
+      440,
+      350
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-leg-far-front-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      384,
+      390
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-far-front-foot": {
+     "what": "The two claws at the end of that leg.",
+     "at": [
+      366,
+      426
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "grown-leg-front-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "dx": {
+       "deg": 0.526
+      },
+      "dy": {
+       "dy": 1,
+       "deg": -0.13
+      },
+      "deg": {
+       "dy": 2.33,
+       "deg": 1.45
+      }
+     },
+     "at": [
+      462,
+      350
+     ],
+     "sleep": {
+      "dx": 3.72,
+      "dy": 41.25,
+      "deg": 55.25
+     }
+    },
+    "grown-leg-front-shin-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -5.73,
+       "deg": -2.81
+      }
+     },
+     "at": [
+      446,
+      396
+     ],
+     "sleep": {
+      "deg": -112.65
+     }
+    },
+    "grown-leg-front-foot-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 3.39,
+       "deg": 1.37
+      }
+     },
+     "at": [
+      440,
+      425
+     ],
+     "sleep": {
+      "deg": 57.4
+     }
+    },
+    "grown-leg-front": {
+     "what": "The near front leg. deg>0 swings it forward (left) and up.",
+     "at": [
+      462,
+      350
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-leg-front-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      446,
+      396
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-front-foot": {
+     "what": "The two claws at the end of that leg.",
+     "at": [
+      440,
+      425
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "grown-leg-far-mid-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "dx": {
+       "deg": 0.683
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 0.885
+      },
+      "deg": {
+       "dy": 1.67,
+       "deg": 2.02
+      }
+     },
+     "at": [
+      520,
+      340
+     ],
+     "sleep": {
+      "dx": 4.5,
+      "dy": 48.39,
+      "deg": 51.77
+     }
+    },
+    "grown-leg-far-mid-shin-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -4.06,
+       "deg": -3.89
+      }
+     },
+     "at": [
+      494,
+      392
+     ],
+     "sleep": {
+      "deg": -99.43
+     }
+    },
+    "grown-leg-far-mid-foot-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 2.39,
+       "deg": 1.87
+      }
+     },
+     "at": [
+      490,
+      426
+     ],
+     "sleep": {
+      "deg": 47.66
+     }
+    },
+    "grown-leg-far-mid": {
+     "what": "The far middle leg. deg>0 swings it forward (left) and up.",
+     "at": [
+      520,
+      340
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-leg-far-mid-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      494,
+      392
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-mid-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "dx": {
+       "deg": 0.684
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 0.815
+      },
+      "deg": {
+       "dy": -1.24,
+       "deg": -1.05
+      }
+     },
+     "at": [
+      516,
+      340
+     ],
+     "sleep": {
+      "dx": 4.53,
+      "dy": 47.9,
+      "deg": -42.13
+     }
+    },
+    "grown-leg-mid-shin-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 2.62,
+       "deg": 3.29
+      }
+     },
+     "at": [
+      552,
+      386
+     ],
+     "sleep": {
+      "deg": 85.19
+     }
+    },
+    "grown-leg-mid-foot-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -1.37,
+       "deg": -2.24
+      }
+     },
+     "at": [
+      550,
+      425
+     ],
+     "sleep": {
+      "deg": -43.06
+     }
+    },
+    "grown-leg-mid": {
+     "what": "The near middle leg. deg>0 swings it forward (left) and up.",
+     "at": [
+      516,
+      340
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-leg-mid-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      552,
+      386
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-far-hind-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "dx": {
+       "deg": 1.194
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 1.592
+      },
+      "deg": {
+       "dy": -0.86,
+       "deg": -1.16
+      }
+     },
+     "at": [
+      560,
+      310
+     ],
+     "sleep": {
+      "dx": 7.86,
+      "dy": 53.49,
+      "deg": -32.7
+     }
+    },
+    "grown-leg-far-hind-shin-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 1.71,
+       "deg": 3.54
+      }
+     },
+     "at": [
+      608,
+      368
+     ],
+     "sleep": {
+      "deg": 69.26
+     }
+    },
+    "grown-leg-far-hind-foot-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -0.84,
+       "deg": -2.38
+      }
+     },
+     "at": [
+      596,
+      425
+     ],
+     "sleep": {
+      "deg": -36.56
+     }
+    },
+    "grown-leg-far-hind": {
+     "what": "The far hind leg. deg>0 swings it forward (left) and up.",
+     "at": [
+      560,
+      310
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-leg-far-hind-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      608,
+      368
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-hind-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "dx": {
+       "deg": 1.086
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 1.764
+      },
+      "deg": {
+       "dy": -0.63,
+       "deg": -1.13
+      }
+     },
+     "at": [
+      570,
+      316
+     ],
+     "sleep": {
+      "dx": 7.05,
+      "dy": 54.66,
+      "deg": -29.28
+     }
+    },
+    "grown-leg-hind-shin-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 1.26,
+       "deg": 3.51
+      }
+     },
+     "at": [
+      658,
+      372
+     ],
+     "sleep": {
+      "deg": 55.52
+     }
+    },
+    "grown-leg-hind-foot-f": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -0.63,
+       "deg": -2.38
+      }
+     },
+     "at": [
+      660,
+      424
+     ],
+     "sleep": {
+      "deg": -26.24
+     }
+    },
+    "grown-leg-hind": {
+     "what": "The near hind leg, long, on the right. deg>0 swings it forward (left) and up.",
+     "at": [
+      570,
+      316
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     }
+    },
+    "grown-leg-hind-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      658,
+      372
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for the jump while celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-closed-hold"
+     ]
+    },
+    "light-out": {
+     "what": "its lantern goes dark. For its blinking signals: off and on in a rhythm, each time dark for 0.15 to 0.4 seconds. The rest of the time it is lit",
+     "show": [
+      "grown-dim"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "light-out"
+   ],
+   "raise": {
+    "grown-leg-far-front": {
+     "deg": 84,
+     "dx": -66,
+     "dy": -26,
+     "sx": 1.35,
+     "sy": 1.35
+    },
+    "grown-leg-far-front-shin": {
+     "deg": 50
+    },
+    "grown-head": {
+     "deg": 6
+    },
+    "grown-pupils": {
+     "dy": 2
+    }
+   },
+   "ideas": {
+    "idle": "It breathes. Once, its lantern blinks a short signal (light-out twice), then the feelers go up and it waits, listening, with its head tilted.",
+    "working": "It sends signals: the lantern swings up and down in big, quick strokes and blinks in a rhythm with light-out, four to six times, the wing shells flutter, the front feet tap in turn.",
+    "needs-you": "It holds its front leg up high next to its head. The lantern is lit and calm.",
+    "celebrating": "It crouches, then jumps as high as it can (all dy -42), legs flung apart, shells wide open, lantern swinging up, eyes-glad and a big laugh during the jump. The lantern stays lit.",
+    "sleeping": "It lies on its belly with folded legs, the chin low, the lantern is out and has sunk down, half folded. The paper swells and sinks with its breath.",
+    "talking": "The lantern nods with the words, and blinks once with light-out."
+   },
+   "fallen": {
+    "turn": 206,
+    "pose": {
+     "grown-lantern": {
+      "deg": 22,
+      "sy": 0.88
+     },
+     "grown-shell-far": {
+      "deg": 24
+     },
+     "grown-shell": {
+      "deg": -14
+     },
+     "grown-head": {
+      "deg": 9
+     },
+     "grown-feeler-left": {
+      "deg": -40
+     },
+     "grown-feeler-right": {
+      "deg": 26
+     },
+     "grown-leg-far-front": {
+      "deg": 34
+     },
+     "grown-leg-far-front-shin": {
+      "deg": -30
+     },
+     "grown-leg-front": {
+      "deg": 6
+     },
+     "grown-leg-front-shin": {
+      "deg": 44
+     },
+     "grown-leg-far-mid": {
+      "deg": -10
+     },
+     "grown-leg-mid": {
+      "deg": -8
+     },
+     "grown-leg-mid-shin": {
+      "deg": 40
+     },
+     "grown-leg-far-hind": {
+      "deg": 6
+     },
+     "grown-leg-hind": {
+      "deg": -22
+     },
+     "grown-leg-hind-shin": {
+      "deg": 46
+     },
+     "grown-pupils": {
+      "dx": 3,
+      "dy": 4
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A beetle like a boulder, on six thick legs. Its shells are open, and between them its whole back is one great festival lantern. It is very heavy, calm and friendly. It never blinks with its light: it just shines. Everything that it does is slow and has weight.",
+   "box": [
+    566,
+    -60,
+    680,
+    530
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      950,
+      445
+     ],
+     "range": {
+      "dy": [
+       -28,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 lifts the front.",
+     "ids": [
+      "last-body-hold",
+      "last-shell-hold",
+      "last-hood-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      930,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 38,
+      "deg": 0
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body, with lantern and far shell.",
+     "at": [
+      960,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-shell-b": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      960,
+      390
+     ]
+    },
+    "last-hood-b": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      960,
+      390
+     ]
+    },
+    "last-lantern": {
+     "what": "The great paper lantern on its back. deg sways it. sx and sy together: the paper swells above 1, sinks together a bit below 1.",
+     "at": [
+      990,
+      310
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 0.92,
+      "sx": 1.02,
+      "deg": 2
+     }
+    },
+    "last-shell-far": {
+     "what": "The far wing shell, points up at the left. deg<0 opens it further.",
+     "at": [
+      890,
+      262
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-shell": {
+     "what": "The near wing shell, points right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      960,
+      290
+     ],
+     "range": {
+      "deg": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "last-hood": {
+     "what": "The red shield over neck and shoulders. deg tilts it a little.",
+     "at": [
+      930,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The broad, low head. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      868,
+      350
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dx": [
+       -8,
+       4
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 1
+     }
+    },
+    "last-feeler-left": {
+     "what": "The left feeler, bends up from the forehead. deg<0 lowers it to the left, deg>0 lifts it.",
+     "at": [
+      744,
+      296
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "last-feeler-right": {
+     "what": "The right feeler. deg>0 lowers it to the right, deg<0 lifts it to the left.",
+     "at": [
+      842,
+      282
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right, dy<0 up.",
+     "ids": [
+      "last-pupil-left",
+      "last-pupil-right"
+     ],
+     "at": [
+      793.0,
+      327.5
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-leg-far-front-f": {
+     "follows": {
+      "joint": "last-hip",
+      "dx": {
+       "deg": 1.255
+      },
+      "dy": {
+       "dy": 1,
+       "deg": -1.898
+      },
+      "deg": {
+       "dy": 1.43,
+       "deg": -5.19
+      }
+     },
+     "at": [
+      820,
+      330
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 38.0,
+      "deg": 43.39
+     }
+    },
+    "last-leg-far-front-shin-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -2.39,
+       "deg": 11.31
+      }
+     },
+     "at": [
+      776,
+      366
+     ],
+     "sleep": {
+      "deg": -58.77
+     }
+    },
+    "last-leg-far-front-foot-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.96,
+       "deg": -6.13
+      }
+     },
+     "at": [
+      762,
+      412
+     ],
+     "sleep": {
+      "deg": 15.38
+     }
+    },
+    "last-leg-far-front": {
+     "what": "The far front leg, on the left. deg>0 swings it forward (left) and up.",
+     "at": [
+      820,
+      330
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     }
+    },
+    "last-leg-far-front-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      776,
+      366
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "last-leg-far-front-foot": {
+     "what": "The two claws at the end of that leg.",
+     "at": [
+      762,
+      412
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "last-leg-front-f": {
+     "follows": {
+      "joint": "last-hip",
+      "dx": {
+       "deg": 1.324
+      },
+      "dy": {
+       "dy": 1,
+       "deg": -0.85
+      },
+      "deg": {
+       "dy": -1.14,
+       "deg": 1.75
+      }
+     },
+     "at": [
+      880,
+      325
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 38.0,
+      "deg": -44.66
+     }
+    },
+    "last-leg-front-shin-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 1.68,
+       "deg": -1.23
+      }
+     },
+     "at": [
+      916,
+      352
+     ],
+     "sleep": {
+      "deg": 54.56
+     }
+    },
+    "last-leg-front-foot-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.54,
+       "deg": -0.52
+      }
+     },
+     "at": [
+      892,
+      404
+     ],
+     "sleep": {
+      "deg": -9.9
+     }
+    },
+    "last-leg-front": {
+     "what": "The near front leg, the thickest. deg>0 swings it forward (left) and up.",
+     "at": [
+      880,
+      325
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     }
+    },
+    "last-leg-front-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      916,
+      352
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "last-leg-front-foot": {
+     "what": "The two claws at the end of that leg.",
+     "at": [
+      892,
+      404
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "last-leg-far-mid-f": {
+     "follows": {
+      "joint": "last-hip",
+      "dx": {
+       "deg": 1.038
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 0.542
+      },
+      "deg": {
+       "dy": -1.07,
+       "deg": -0.18
+      }
+     },
+     "at": [
+      960,
+      340
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 38.0,
+      "deg": -39.09
+     }
+    },
+    "last-leg-far-mid-shin-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 1.82,
+       "deg": 1.75
+      }
+     },
+     "at": [
+      1000,
+      372
+     ],
+     "sleep": {
+      "deg": 55.39
+     }
+    },
+    "last-leg-far-mid-foot-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.75,
+       "deg": -1.57
+      }
+     },
+     "at": [
+      986,
+      414
+     ],
+     "sleep": {
+      "deg": -16.3
+     }
+    },
+    "last-leg-far-mid": {
+     "what": "The far middle leg. deg>0 swings it forward (left) and up.",
+     "at": [
+      960,
+      340
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     }
+    },
+    "last-leg-far-mid-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      1000,
+      372
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "last-leg-mid-f": {
+     "follows": {
+      "joint": "last-hip",
+      "dx": {
+       "deg": 1.284
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 1.419
+      },
+      "deg": {
+       "dy": -0.92,
+       "deg": -1.12
+      }
+     },
+     "at": [
+      1010,
+      325
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 38.0,
+      "deg": -33.78
+     }
+    },
+    "last-leg-mid-shin-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 1.45,
+       "deg": 3.37
+      }
+     },
+     "at": [
+      1066,
+      356
+     ],
+     "sleep": {
+      "deg": 43.21
+     }
+    },
+    "last-leg-mid-foot-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.53,
+       "deg": -2.25
+      }
+     },
+     "at": [
+      1060,
+      404
+     ],
+     "sleep": {
+      "deg": -9.43
+     }
+    },
+    "last-leg-mid": {
+     "what": "The near middle leg. deg>0 swings it forward (left) and up.",
+     "at": [
+      1010,
+      325
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     }
+    },
+    "last-leg-mid-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      1066,
+      356
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "last-leg-hind-f": {
+     "follows": {
+      "joint": "last-hip",
+      "dx": {
+       "deg": 1.522
+      },
+      "dy": {
+       "dy": 1,
+       "deg": 2.819
+      },
+      "deg": {
+       "dy": -0.87,
+       "deg": -2.38
+      }
+     },
+     "at": [
+      1090,
+      310
+     ],
+     "sleep": {
+      "dx": 0.0,
+      "dy": 38.0,
+      "deg": -30.28
+     }
+    },
+    "last-leg-hind-shin-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 1.46,
+       "deg": 5.65
+      }
+     },
+     "at": [
+      1152,
+      350
+     ],
+     "sleep": {
+      "deg": 42.8
+     }
+    },
+    "last-leg-hind-foot-f": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.58,
+       "deg": -3.27
+      }
+     },
+     "at": [
+      1152,
+      404
+     ],
+     "sleep": {
+      "deg": -12.52
+     }
+    },
+    "last-leg-hind": {
+     "what": "The near hind leg, on the right. deg>0 swings it forward (left) and up.",
+     "at": [
+      1090,
+      310
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     }
+    },
+    "last-leg-hind-shin": {
+     "what": "The lower half of that leg. It bends at the knee.",
+     "at": [
+      1152,
+      350
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, only for the jump while celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-closed-hold"
+     ]
+    }
+   },
+   "raise": {
+    "last-leg-far-front": {
+     "deg": 84,
+     "dx": -80,
+     "dy": -40,
+     "sx": 1.3,
+     "sy": 1.3
+    },
+    "last-leg-far-front-shin": {
+     "deg": 40
+    },
+    "last-head": {
+     "deg": 5
+    },
+    "last-feeler-left": {
+     "deg": 14
+    }
+   },
+   "ideas": {
+    "idle": "It breathes slowly, the lantern swells and sinks. Once it looks around, and the feelers follow.",
+    "working": "It stamps its weight from the front legs to the hind legs and back, the lantern sways after it and swells like a bellows, the shells open and close with it, the head goes along.",
+    "needs-you": "It holds its thick front leg up high next to its head, with a calm, friendly face.",
+    "celebrating": "A short, heavy jump, the shells fly open, the lantern swells, eyes-glad and a big laugh during the jump. It lands with all its weight and the lantern shakes.",
+    "sleeping": "It has sunk down on its folded legs like a boulder. The light stays on. The great lantern swells and sinks with each deep breath.",
+    "talking": "It nods slowly, the feelers go along."
+   },
+   "fallen": {
+    "turn": -172,
+    "pose": {
+     "last-hip": {
+      "deg": 3
+     },
+     "last-lantern": {
+      "deg": 6,
+      "sy": 0.94
+     },
+     "last-shell-far": {
+      "deg": 12
+     },
+     "last-head": {
+      "deg": 18
+     },
+     "last-feeler-left": {
+      "deg": -26
+     },
+     "last-feeler-right": {
+      "deg": 14
+     },
+     "last-leg-far-front": {
+      "deg": 30
+     },
+     "last-leg-far-front-shin": {
+      "deg": -24
+     },
+     "last-leg-front": {
+      "deg": 10
+     },
+     "last-leg-front-shin": {
+      "deg": 26
+     },
+     "last-leg-far-mid": {
+      "deg": -14
+     },
+     "last-leg-mid": {
+      "deg": -10
+     },
+     "last-leg-mid-shin": {
+      "deg": 30
+     },
+     "last-leg-hind": {
+      "deg": -24
+     },
+     "last-leg-hind-shin": {
+      "deg": 24
+     },
+     "last-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  }
+ }
+}

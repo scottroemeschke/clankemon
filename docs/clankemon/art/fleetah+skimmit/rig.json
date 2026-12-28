@@ -1,0 +1,1166 @@
+{
+ "about": "A Spinosaurus with the snout of a crocodile and the pattern of a cheetah. The sail on its back is a spinnaker: striped cloth between long spines, full of wind that pulls it along to the left. It is very fast and never takes a single step: it only leans back. Everything about it is relaxed, only the sail works.",
+ "forms": {
+  "baby": {
+   "about": "A puppy of a dinosaur. It sits, with its front legs braced, big head to the left. Its sail is still limp and hangs down behind it. It waits for wind.",
+   "box": [
+    -5,
+    165,
+    370,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      180,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks ahead (left), dx>0 back at its own sail.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      128,
+      304
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The heavy upper lids, half shut because it is so relaxed. dy<0 opens the eyes wide, dy>0 nearly shuts them.",
+     "ids": [
+      "baby-lid-far",
+      "baby-lid-near"
+     ],
+     "at": [
+      128,
+      304
+     ],
+     "range": {
+      "dy": [
+       -8,
+       4
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, sail and head. dy>0 sinks down, deg<0 leans forward (left), deg>0 sits further back.",
+     "ids": [
+      "baby-sail-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      215,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "deg": 0
+     }
+    },
+    "baby-body-hold": {
+     "at": [
+      215,
+      445
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "deg": 1,
+      "sy": {
+       "dy": -0.0092
+      }
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the small round body.",
+     "at": [
+      190,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     }
+    },
+    "baby-sail": {
+     "what": "Its small limp sail, hangs down behind it like wet washing. sy>1 is a puff of air that lifts and fills it, sy<1 lets it hang lower. deg>0 swings back, deg<0 to the front.",
+     "at": [
+      259,
+      388
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "sx": [
+       0.94,
+       1.05
+      ],
+      "sy": [
+       0.86,
+       1.22
+      ]
+     },
+     "sleep": {
+      "sy": 0.8
+     }
+    },
+    "baby-head": {
+     "what": "The big head, looks left. deg>0 lifts the snout, deg<0 lowers it.",
+     "at": [
+      172,
+      352
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ],
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 18,
+      "dx": -4
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail, lies on the ground. deg<0 lifts it. It wags.",
+     "at": [
+      236,
+      425
+     ],
+     "range": {
+      "deg": [
+       -14,
+       2
+      ]
+     }
+    },
+    "baby-leg-front-far-hold": {
+     "at": [
+      100,
+      445
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.014
+      }
+     }
+    },
+    "baby-leg-front-far": {
+     "what": "The far front leg, braced to the front. deg>0 lifts the paw forward (left).",
+     "at": [
+      128,
+      388
+     ],
+     "range": {
+      "deg": [
+       -2,
+       14
+      ]
+     }
+    },
+    "baby-leg-front-hold": {
+     "at": [
+      120,
+      445
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.014
+      }
+     }
+    },
+    "baby-leg-front": {
+     "what": "The near front leg, braced to the front. deg>0 lifts the paw forward (left).",
+     "at": [
+      156,
+      388
+     ],
+     "range": {
+      "deg": [
+       -2,
+       14
+      ]
+     }
+    },
+    "baby-leg-back-hold": {
+     "at": [
+      210,
+      445
+     ],
+     "follows": {
+      "joint": "baby-hip",
+      "sy": {
+       "dy": -0.007
+      }
+     }
+    },
+    "baby-leg-back": {
+     "what": "The near hind leg, folded, with its foot on the ground. deg>0 lifts the toes a bit.",
+     "at": [
+      238,
+      425
+     ],
+     "range": {
+      "deg": [
+       -2,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad, always 0 when stuck",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open. Always 0 when stuck, asleep, idle or working",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-rest"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails, always 0 when stuck",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-leg-front-far": {
+     "deg": 88,
+     "dx": -26,
+     "dy": -42,
+     "sx": 1.25,
+     "sy": 1.35
+    },
+    "baby-head": {
+     "deg": 3,
+     "dx": 6
+    },
+    "baby-lids": {
+     "dy": -5
+    }
+   },
+   "ideas": {
+    "startled": "A gust: the sail swells at once, the lids open wide, and it is pulled forward and leans back against it. Then the lids sink again.",
+    "stuck": "The wind has dropped and it fell over. Its eyes stay OPEN and dazed, with the lids up. The sail is slack. The feet twitch a little. No keys for sail, tail and hip.",
+    "idle": "It sits and waits for wind. A small puff lifts the limp sail a bit, it opens its eyes and hopes, then the sail hangs again, and it breathes out. The tail wags once.",
+    "needs-you": "It holds one paw up high in front of its snout, looks at you with open eyes, and the paw waves a little.",
+    "celebrating": "Wind at last: the sail fills (sy up to 1.22) and pulls it up in two jumps. Eyes-glad and mouth-open are on from 0.1 s until the last landing. Both front legs reach forward.",
+    "sleeping": "It has no wind anymore: the sail has sunk down over its back like a blanket, the body is down, the snout rests on its chest, the eyes are closed, and it breathes slowly and deeply."
+   },
+   "fallen": {
+    "turn": 160,
+    "pose": {
+     "baby-sail": {
+      "sy": 0.3,
+      "deg": 0
+     },
+     "baby-lids": {
+      "dy": -6
+     },
+     "baby-head": {
+      "deg": 14,
+      "dy": 4
+     },
+     "baby-leg-front": {
+      "deg": 40
+     },
+     "baby-leg-front-far": {
+      "deg": 62
+     },
+     "baby-leg-back": {
+      "deg": 14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It skids along on its two heels like a water skier: the legs are stiff and braced to the left, the toes point up, the seat hangs in the air, and it leans back against the pull of the sail. The arms hang loose.",
+   "box": [
+    295,
+    -90,
+    505,
+    570
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks ahead (left), dx>0 back at its own sail.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      480,
+      168
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The heavy upper lids, half shut because it is so relaxed. dy<0 opens the eyes wide, dy>0 nearly shuts them.",
+     "ids": [
+      "grown-lid-far",
+      "grown-lid-near"
+     ],
+     "at": [
+      480,
+      168
+     ],
+     "range": {
+      "dy": [
+       -10,
+       4
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, sail, tail, arms and head. dy>0 sinks lower towards the ground, dy<0 is pulled up. deg<0 gives in and is pulled forward (left), deg>0 leans further back against the wind.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-sail-hold",
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-arm-near-hold"
+     ],
+     "at": [
+      620,
+      330
+     ],
+     "range": {
+      "dy": [
+       -6,
+       16
+      ],
+      "deg": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 70,
+      "deg": -2
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      590,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-sail": {
+     "what": "The sail on its back: long spines with cloth between them, full of wind. sy>1 is a gust that swells it, sy<1 lets it go slack and sink. deg<0 pulls to the front (left), deg>0 back.",
+     "at": [
+      660,
+      296
+     ],
+     "range": {
+      "deg": [
+       -4,
+       5
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.8,
+       1.07
+      ]
+     },
+     "sleep": {
+      "sy": 0.36,
+      "deg": 0
+     }
+    },
+    "grown-head": {
+     "what": "The head on its neck, looks left. deg>0 lifts the snout, deg<0 lowers it.",
+     "at": [
+      518,
+      215
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 8
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, a rudder that curves up behind it. deg<0 up, deg>0 down.",
+     "at": [
+      640,
+      325
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near arm, hangs loose in front of its belly. deg>0 lifts it forward (left), deg<0 lets it swing back.",
+     "at": [
+      546,
+      238
+     ],
+     "range": {
+      "deg": [
+       -12,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-hand-near": {
+     "what": "Its hand, turns at the wrist.",
+     "at": [
+      502,
+      304
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm, hangs loose too. deg>0 lifts it forward (left), deg<0 lets it swing back.",
+     "at": [
+      514,
+      252
+     ],
+     "range": {
+      "deg": [
+       -12,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-hand-far": {
+     "what": "Its hand, turns at the wrist.",
+     "at": [
+      472,
+      286
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near leg, stiff and braced to the front, whole. deg>0 lifts the foot, deg<0 presses it down.",
+     "at": [
+      630,
+      310
+     ],
+     "range": {
+      "deg": [
+       -1,
+       4
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-thigh-near": {
+     "at": [
+      486,
+      424
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.3
+      },
+      "sx": {
+       "dy": -0.0016
+      }
+     }
+    },
+    "grown-foot-near": {
+     "what": "Its big foot, stands on the heel. deg>0 lifts the toes, deg<0 lowers them.",
+     "at": [
+      492,
+      440
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg, darker, stiff and braced, whole. deg>0 lifts the foot, deg<0 presses it down.",
+     "at": [
+      580,
+      320
+     ],
+     "range": {
+      "deg": [
+       -1,
+       4
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-thigh-far": {
+     "at": [
+      420,
+      424
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.26
+      },
+      "sx": {
+       "dy": -0.0016
+      }
+     }
+    },
+    "grown-foot-far": {
+     "what": "Its big foot, stands on the heel. deg>0 lifts the toes, deg<0 lowers them.",
+     "at": [
+      424,
+      440
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad, always 0 when stuck",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open. Always 0 when stuck, asleep, idle or working",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-rest"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails, always 0 when stuck",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": 163,
+     "sx": 1.2,
+     "sy": 1.4,
+     "dx": 16,
+     "dy": -6
+    },
+    "grown-head": {
+     "deg": 3,
+     "dx": -6
+    },
+    "grown-lids": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "startled": "A gust: the sail swells at once, the lids open wide, and it is pulled forward and leans back against it. Then the lids sink again.",
+    "stuck": "The wind has dropped and it fell over. Its eyes stay OPEN and dazed, with the lids up. The sail is slack. The feet twitch a little. No keys for sail, tail and hip.",
+    "idle": "It leans back and lets itself be pulled. The sail swells slowly and goes a bit slack again, and the body gives in and leans back with it. Now and then a slow blink and a toe that wiggles.",
+    "working": "Full speed, without a single step: the sail swells in strong, quick gusts, the whole creature trembles on its heels and bobs over small waves (hip dy), leans back against each gust, the toes flutter, the tail steers. Its face stays completely calm.",
+    "needs-you": "It holds one arm up high next to its head, like somebody who hails a taxi. The rest stays calm.",
+    "celebrating": "A gust lifts it off the ground in a big jump. Both arms fly up and stay up until it has landed, so that they never cross the laughing face in the air, the sail is full. Eyes-glad and mouth-open are on from 0.1 s until it lands. It lands on its heels, with a soft squash.",
+    "sleeping": "It has no wind anymore: the sail has sunk down over its back like a blanket, the body is down, the snout rests on its chest, the eyes are closed, and it breathes slowly and deeply."
+   },
+   "fallen": {
+    "turn": 150,
+    "pose": {
+     "grown-sail": {
+      "sy": 0.26,
+      "deg": 0
+     },
+     "grown-lids": {
+      "dy": -7
+     },
+     "grown-head": {
+      "deg": 34
+     },
+     "grown-tail": {
+      "deg": -20
+     },
+     "grown-leg-near": {
+      "deg": 30
+     },
+     "grown-leg-far": {
+      "deg": 52
+     },
+     "grown-arm-near": {
+      "deg": 60
+     },
+     "grown-arm-far": {
+      "deg": 95
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "It is so heavy now that it just sits down: on its huge rump, both legs stretched out to the left with giant feet on their heels, the hands on its belly, a contented smile. The sail is enormous and pulls it along.",
+   "box": [
+    620,
+    -110,
+    620,
+    590
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks ahead (left), dx>0 back at its own sail.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      810,
+      185
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The heavy upper lids, half shut because it is so relaxed. dy<0 opens the eyes wide, dy>0 nearly shuts them.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      810,
+      185
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the seat: body, sail, arms and head. dy>0 slumps down, deg<0 is pulled forward (left), deg>0 leans back.",
+     "ids": [
+      "last-sail-hold",
+      "last-arm-far-hold",
+      "last-head-hold",
+      "last-arm-near-hold"
+     ],
+     "at": [
+      1010,
+      445
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 36,
+      "deg": 0
+     }
+    },
+    "last-body-hold": {
+     "at": [
+      1010,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "deg": 1,
+      "sy": {
+       "dy": -0.0042
+      }
+     }
+    },
+    "last-body": {
+     "what": "Slow breathing of the huge body.",
+     "at": [
+      980,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.988,
+       1.016
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-sail": {
+     "what": "The giant sail on its back: long spines with cloth between them, full of wind. sy>1 is a gust that swells it, sy<1 lets it go slack and sink. deg<0 pulls to the front (left), deg>0 back.",
+     "at": [
+      1098,
+      336
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.8,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.32
+     }
+    },
+    "last-head": {
+     "what": "The heavy head, looks left. deg>0 lifts the snout, deg<0 lowers it.",
+     "at": [
+      866,
+      250
+     ],
+     "range": {
+      "deg": [
+       -8,
+       10
+      ],
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 14
+     }
+    },
+    "last-tail": {
+     "what": "The thick tail, lies on the ground, its tip points up. deg<0 lifts it. It taps on the ground.",
+     "at": [
+      1070,
+      420
+     ],
+     "range": {
+      "deg": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near arm, the hand rests on its belly and foot. deg>0 lifts it forward (left), deg<0 lets it slide back.",
+     "at": [
+      930,
+      248
+     ],
+     "range": {
+      "deg": [
+       -5,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "last-hand-near": {
+     "what": "Its hand, turns at the wrist. It pats its belly.",
+     "at": [
+      858,
+      346
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far arm. deg>0 lifts it forward (left), deg<0 lets it slide back.",
+     "at": [
+      840,
+      284
+     ],
+     "range": {
+      "deg": [
+       -8,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-hand-far": {
+     "what": "Its hand, turns at the wrist.",
+     "at": [
+      798,
+      328
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg, stretched out on the ground, whole. deg>0 lifts the foot a bit.",
+     "at": [
+      1030,
+      400
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "Its huge foot, rests on the heel. deg>0 tips the toes back, deg<0 forward. It wiggles.",
+     "at": [
+      886,
+      440
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg, darker, stretched out, whole. deg>0 lifts the foot a bit.",
+     "at": [
+      880,
+      410
+     ],
+     "range": {
+      "deg": [
+       -1,
+       5
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "Its huge foot, rests on the heel. deg>0 tips the toes back, deg<0 forward. It wiggles.",
+     "at": [
+      796,
+      440
+     ],
+     "range": {
+      "deg": [
+       -9,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad, always 0 when stuck",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open. Always 0 when stuck, asleep, idle or working",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-rest"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails, always 0 when stuck",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": 158,
+     "sx": 1.15,
+     "sy": 1.35,
+     "dx": 18,
+     "dy": -8
+    },
+    "last-head": {
+     "deg": 3,
+     "dx": -8
+    },
+    "last-lids": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "startled": "A gust: the sail swells at once, the lids open wide, and it is pulled forward and leans back against it. Then the lids sink again.",
+    "stuck": "The wind has dropped and it fell over. Its eyes stay OPEN and dazed, with the lids up. The sail is slack. The feet twitch a little. No keys for sail, tail and hip.",
+    "idle": "It sits and enjoys the ride. The giant sail swells very slowly and goes a bit slack again. It breathes deeply, the hand pats the belly once, and the toes wiggle.",
+    "working": "Full speed, sitting down: the sail swells in strong gusts, one after the other, the heavy body rocks and bumps over the waves (hip dy and deg), the feet tremble on their heels, the tail taps. The face stays calm. It doesn't use its legs.",
+    "needs-you": "It holds one arm up high next to its head, like somebody who orders one more drink. The rest stays seated and calm.",
+    "celebrating": "A huge gust: the sail is full, and the whole heavy creature is lifted off the ground, still sitting, with both arms up. Eyes-glad and mouth-open are on from 0.1 s until it lands. It lands with a heavy squash, and the feet bounce.",
+    "sleeping": "It has no wind anymore: the sail has sunk down over its back like a blanket, the body is down, the snout rests on its chest, the eyes are closed, and it breathes slowly and deeply."
+   },
+   "fallen": {
+    "turn": 158,
+    "pose": {
+     "last-sail": {
+      "sy": 0.24,
+      "deg": 0
+     },
+     "last-lids": {
+      "dy": -6
+     },
+     "last-head": {
+      "deg": 28
+     },
+     "last-tail": {
+      "deg": -50
+     },
+     "last-leg-near": {
+      "deg": 5
+     },
+     "last-leg-far": {
+      "deg": 34
+     },
+     "last-arm-near": {
+      "deg": 38
+     },
+     "last-arm-far": {
+      "deg": 60
+     }
+    }
+   }
+  }
+ }
+}

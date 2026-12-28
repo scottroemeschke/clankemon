@@ -1,0 +1,901 @@
+{
+ "about": "A slim blue meerkat that sits on its own strong tail. The tail is a thick, heavy braid with an open, frayed end, and there are plaits on its head too. White salt lies in the grooves, and small clear crystals stick to the ends. About 40 cm, 3 kg. It moves slowly and with dignity, and bounces softly on its tail. The braids swing a little later than the rest, like heavy ropes. It holds nothing.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its own tail, with its feet in front and its short arms crossed. Looks to the left and at the viewer, with a pout. The tail is a small, clumsy braid that is only half finished: its open end sticks up at the right.",
+   "box": [
+    30,
+    120,
+    325,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps, with the tail. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, head and arms together. The tail and the feet stay. dy>0 sinks down, deg<0 leans to the left.",
+     "ids": [
+      "baby-body-hold",
+      "baby-arm-far-hold",
+      "baby-head-hold",
+      "baby-arm-near-hold"
+     ],
+     "at": [
+      168,
+      410
+     ],
+     "range": {
+      "dy": [
+       -4,
+       7
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "deg": -3
+     }
+    },
+    "baby-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      168,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The head with ears and the scale on top. deg<0 lowers the chin to the left, deg>0 lifts it. dy>0 pulls it in.",
+     "at": [
+      168,
+      342
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 15
+     }
+    },
+    "baby-cap": {
+     "what": "The three locks of hair on top of the head. deg>0 lays them flat to the back, deg<0 raises them.",
+     "at": [
+      180,
+      222
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. It twitches.",
+     "at": [
+      238,
+      284
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils, inside the clear eyes. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      150,
+      286
+     ],
+     "range": {
+      "dx": [
+       -4,
+       7
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy>0 is grumpier, dy<0 is surprised.",
+     "at": [
+      150,
+      256
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm, crossed in front of the body. deg>0 lifts it to the chin, deg<0 lowers it. It taps impatiently.",
+     "at": [
+      202,
+      346
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The open end of the braid, with loose hair. deg>0 swings it out to the right, deg<0 to the head.",
+     "at": [
+      250,
+      415
+     ],
+     "range": {
+      "deg": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot. It wiggles.",
+     "at": [
+      122,
+      416
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot. It wiggles.",
+     "at": [
+      202,
+      418
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, the pout is gone",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-pout"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -200,
+     "dx": 25,
+     "dy": -15,
+     "sx": 1.4,
+     "sy": 1.4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body, and pouts. The pupils wander to the side and back, and tail-tip sways slowly.",
+    "needs-you": "It stares at the human with pupils, lifts brows, bobs with hip twice, and wiggles foot-near impatiently.",
+    "celebrating": "It sinks with hip, then all jumps, brows go up, mouth-open, tail-tip swings. Then it lands and pouts again.",
+    "sleeping": "The chin is on the crossed arms, and body breathes slowly. Once, ear-near twitches."
+   }
+  },
+  "grown": {
+   "about": "Sits on its own tail like on a bar stool, with its legs crossed, high above the ground. One hand is on its hip, the other arm is stretched out to the left, with an open, empty hand and spread fingers. It looks to the left. The tail is a thick braid: it goes down to the ground, lies there, rises at the right and ends in an open tuft. One big plait runs over its head and falls down its neck, and two more hang down at its shoulder and at its chest.",
+   "box": [
+    285,
+    -15,
+    525,
+    485
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps, with the tail. sy squashes and stretches.",
+     "at": [
+      580,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything that sits on the tail: body, head, arms and legs. dy>0 sinks down like on a spring, dy<0 rises. deg<0 leans forward to the left.",
+     "ids": [
+      "grown-arm-far-hold",
+      "grown-leg-far-hold",
+      "grown-body-hold",
+      "grown-leg-near-hold",
+      "grown-head-hold",
+      "grown-arm-near-hold"
+     ],
+     "at": [
+      560,
+      350
+     ],
+     "range": {
+      "dy": [
+       -10,
+       24
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 49,
+      "deg": -6
+     }
+    },
+    "grown-column": {
+     "at": [
+      582,
+      402
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0095
+      }
+     }
+    },
+    "grown-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      525,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and plaits. deg<0 lowers the nose, deg>0 lifts it. dy>0 pulls it in.",
+     "at": [
+      518,
+      215
+     ],
+     "range": {
+      "deg": [
+       -11,
+       11
+      ],
+      "dy": [
+       -3,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -17,
+      "dy": 24
+     }
+    },
+    "grown-plait-near": {
+     "what": "The plait that hangs from behind the ear over the shoulder. deg>0 swings its end to the left, deg<0 to the right. It swings a little later than the head.",
+     "at": [
+      566,
+      192
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-plait-back": {
+     "what": "The end of the big plait, which falls down the neck. deg>0 swings it to the left to the neck, deg<0 out to the right.",
+     "at": [
+      612,
+      180
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-plait-far": {
+     "what": "The small plait in front of the chest. deg>0 swings its end to the left, deg<0 to the right.",
+     "at": [
+      483,
+      208
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. It twitches.",
+     "at": [
+      582,
+      150
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils, inside the clear eyes. dx<0 looks where the hand points, dx>0 at the viewer. dy>0 looks down.",
+     "at": [
+      490,
+      155
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -1,
+       5
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy>0 is grumpier, dy<0 is surprised.",
+     "at": [
+      490,
+      125
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 6
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm, with its hand on the hip. deg<0 lifts the elbow. Small shrugs.",
+     "at": [
+      556,
+      238
+     ],
+     "range": {
+      "deg": [
+       -7,
+       5
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm, stretched to the left. The hand is open. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      482,
+      238
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -36
+     }
+    },
+    "grown-fore-far": {
+     "what": "The left forearm with the empty hand. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      444,
+      292
+     ],
+     "range": {
+      "deg": [
+       -12,
+       11
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-shin-near": {
+     "what": "The lower leg on top, which hangs down. deg>0 swings the foot forward and up, deg<0 back. It dangles.",
+     "at": [
+      484,
+      342
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 42
+     }
+    },
+    "grown-shin-far": {
+     "what": "The lower leg behind it.",
+     "at": [
+      470,
+      338
+     ],
+     "range": {
+      "deg": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 78
+     }
+    },
+    "grown-curl-mid": {
+     "what": "The braided tail from the ground up, with its open end. deg>0 swings it out to the right, deg<0 toward the body.",
+     "at": [
+      672,
+      401
+     ],
+     "range": {
+      "deg": [
+       -4,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 13
+     }
+    },
+    "grown-curl-tip": {
+     "what": "The upper end of the braid with the loose tuft. deg<0 bends it to the body, deg>0 away.",
+     "at": [
+      690,
+      310
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "open mouth, for a laugh or a complaint",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-frown"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 45,
+     "dx": -6,
+     "dy": -6
+    },
+    "grown-fore-far": {
+     "deg": 5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body, shin-near dangles, and curl-tip sways slowly. plait-near and plait-back swing a tiny bit after it. Once, pupils look at the viewer and back.",
+    "working": "It gives orders: arm-far and fore-far wave at one thing after the other with the open hand, head and pupils follow, and curl-tip beats the time like a conductor. The plaits swing along a little later.",
+    "needs-you": "head turns up and pupils look at the human, brows go up. arm-far lifts high and fore-far beckons twice, then shin-near swings impatiently and curl-tip taps.",
+    "startled": "hip jerks up, brows fly up, all plaits and curl-tip swing out. It freezes, then everything sinks back.",
+    "celebrating": "hip sinks deep on the tail like on a spring, then all jumps. mouth-open, arm-far goes up, plaits and curl-tip swing wide, and it lands with a bounce of hip.",
+    "sleeping": "It has sunk to the ground with its legs in front, the head hangs down, the plaits hang loose, and body breathes slowly."
+   }
+  },
+  "last": {
+   "about": "Seen from the front. It has no legs any more: from the hips down, its fur flows into two huge braided tails. They cross below its body, carry it high above the ground, and lie on the floor at the left and the right with open, frayed ends. Two heavy braids fall from its head over its shoulders, and its beard is a braid too. Its arms are crossed. It looks at the viewer, grumpy and calm.",
+   "box": [
+    655,
+    -60,
+    570,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps, with the tail. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the two tails that carry it: body, arms, head and hair. dy>0 sinks slowly, dy<0 rises. deg tilts it.",
+     "ids": [
+      "last-body-hold",
+      "last-arm-right-hold",
+      "last-arm-left-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      340
+     ],
+     "range": {
+      "dy": [
+       -10,
+       20
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-top-left": {
+     "at": [
+      935,
+      364
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.016
+      }
+     }
+    },
+    "last-top-right": {
+     "at": [
+      945,
+      364
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.016
+      }
+     }
+    },
+    "last-body": {
+     "what": "The body, for breathing.",
+     "at": [
+      940,
+      320
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with all of its braids. dy>0 bows it, deg tilts it to the side.",
+     "at": [
+      940,
+      196
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 15
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils of the face. dx<0 looks left, dy>0 looks down.",
+     "at": [
+      940,
+      134
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -1,
+       4
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy>0 is grumpier, dy<0 is surprised.",
+     "at": [
+      940,
+      109
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "last-hair-left-hang": {
+     "what": "The left heavy braid of its hair, which falls from the head over the shoulder to the knees. deg>0 swings its end out to the left. It is heavy and always comes a little later than the head.",
+     "at": [
+      846,
+      204
+     ],
+     "range": {
+      "deg": [
+       -5,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "last-hair-right-hang": {
+     "what": "The right heavy braid of its hair, which falls from the head over the shoulder to the knees. deg<0 swings its end out to the right. It is heavy and always comes a little later than the head.",
+     "at": [
+      1035,
+      204
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-beard-tip": {
+     "what": "The end of the braided beard, in front of the crossed arms. deg>0 swings it to the left, deg<0 to the right.",
+     "at": [
+      940,
+      238
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-arm-left": {
+     "what": "The left arm, crossed in front. deg<0 lifts the forearm to the chin, deg>0 lowers it. A slow tap, or a proud lift.",
+     "at": [
+      884,
+      222
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     }
+    },
+    "last-arm-right": {
+     "what": "The right arm, crossed behind the other one. deg>0 lifts it a little, deg<0 lowers it.",
+     "at": [
+      996,
+      222
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "last-end-left": {
+     "what": "The left tail on the ground, with its open end. deg>0 lifts the end off the ground, and it falls back heavily.",
+     "at": [
+      934,
+      366
+     ],
+     "range": {
+      "deg": [
+       -0.5,
+       8
+      ]
+     }
+    },
+    "last-end-right": {
+     "what": "The right tail on the ground, with its open end. deg<0 lifts the end off the ground, and it falls back heavily.",
+     "at": [
+      946,
+      366
+     ],
+     "range": {
+      "deg": [
+       -8,
+       0.5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "open mouth, with four teeth",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-frown"
+     ]
+    }
+   },
+   "raise": {
+    "last-hair-right-hang": {
+     "deg": -110
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with body and rises and sinks slowly with hip. hair-left-hang, hair-right-hang and beard-tip sway a little, one after the other. Once, end-right lifts and falls.",
+    "working": "It works like a loom: end-left and end-right lift and fall in turn in a steady beat, hip sinks a little each time, head nods, the hair and the beard swing after it, and pupils go from left to right.",
+    "needs-you": "hip rises, head tilts, brows go up and pupils look at the human. Then one tail end slaps the ground twice, arm-left taps, and it waits.",
+    "startled": "hip jerks up, brows go up, both braids and beard-tip swing outward, both tail ends lift. It freezes, then all of it settles heavily.",
+    "celebrating": "hip sinks deep, then all rises on its tails, head goes back, mouth-open, arm-left lifts, and the hair swings out wide on both sides. Then it lands heavily, and both ends slap the ground.",
+    "sleeping": "It has sunk down onto its tails, the head is bowed, the beard lies on the arms, the braids hang to the ground, and body breathes slowly."
+   }
+  }
+ }
+}

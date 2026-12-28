@@ -1,0 +1,1137 @@
+{
+ "about": "A light, floating green lobster that hangs from its own tail: the tail stands up from its back, glows from inside and is full of laughing gas, so it carries everything below it like a balloon. The baby is about 15 cm, the last form about 50 cm, and none weighs more than an apple. It bobs, swings gently like a pendulum, and snaps its two claws to a beat.",
+ "forms": {
+  "baby": {
+   "about": "It floats, hanging from its short glowing tail, and looks to the left and at the viewer. Both small claws are held up, and they're empty.",
+   "box": [
+    -50,
+    110,
+    420,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, floating. dy<0 rises, dy>0 sinks. sy squashes and stretches.",
+     "at": [
+      150,
+      400
+     ],
+     "range": {
+      "dy": [
+       -40,
+       20
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.06
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "baby-swing": {
+     "what": "Everything swings under the tip of the tail, like a pendulum. deg>0 swings the head to the left.",
+     "at": [
+      200,
+      200
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The small body, for breathing.",
+     "at": [
+      190,
+      385
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The whole tail with its fan, from the root. deg>0 leans it to the right, away from the head.",
+     "at": [
+      206,
+      326
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 66,
+      "dy": 8
+     }
+    },
+    "baby-tail-tip": {
+     "what": "The last ring of the tail and the fan. deg>0 bends it to the right.",
+     "at": [
+      205,
+      264
+     ],
+     "range": {
+      "deg": [
+       -16,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "baby-fan": {
+     "what": "The fan at the end of the tail. sx opens and closes it.",
+     "at": [
+      200,
+      244
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.8,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sx": 0.85
+     }
+    },
+    "baby-head": {
+     "what": "The head with feelers and face. deg>0 lifts the face, deg<0 lowers it.",
+     "at": [
+      160,
+      366
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 5
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm with its claw held up. deg>0 lifts it toward the face, deg<0 lowers it.",
+     "at": [
+      92,
+      366
+     ],
+     "range": {
+      "deg": [
+       -30,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -26,
+      "dx": 8,
+      "dy": -8
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm with its claw held up. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      196,
+      374
+     ],
+     "range": {
+      "deg": [
+       -18,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dy": -14
+     }
+    },
+    "baby-claw-near-thumb": {
+     "what": "The movable finger of the right claw. deg<0 closes the claw, deg>0 opens it.",
+     "at": [
+      236,
+      369
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-legs": {
+     "what": "The three tiny legs under the body.",
+     "at": [
+      190,
+      378
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": -16
+     }
+    },
+    "baby-gas": {
+     "what": "A small bubble of laughing gas with a grin, next to the tail. dy<0 rises.",
+     "at": [
+      256,
+      262
+     ],
+     "range": {
+      "dy": [
+       -30,
+       14
+      ],
+      "dx": [
+       -12,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "gas-off": {
+     "what": "no bubble",
+     "show": [],
+     "hide": [
+      "baby-gas-in"
+     ]
+    }
+   },
+   "asleep": [
+    "gas-off"
+   ],
+   "ideas": {
+    "idle": "baby-all bobs up and down, baby-swing follows a little late, and baby-gas rises beside it.",
+    "needs-you": "It lifts baby-head and waves baby-arm-near, while baby-fan opens and closes quickly.",
+    "celebrating": "baby-all bounces, both arms go up in turn with each beat, and mouth-open laughs.",
+    "sleeping": "baby-all sinks to the ground, the tail lies down to the right, and only baby-body breathes."
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 25,
+     "dx": -12,
+     "dy": -32,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   }
+  },
+  "grown": {
+   "about": "It floats, hanging from its big glowing tail, with its head at the lower left. It looks to the left and at the viewer. One claw is raised at the left, the other is stretched out to the right, and both are empty.",
+   "box": [
+    120,
+    -70,
+    720,
+    550
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, floating. dy<0 rises, dy>0 sinks. sy squashes and stretches.",
+     "at": [
+      500,
+      400
+     ],
+     "range": {
+      "dy": [
+       -40,
+       20
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 58
+     }
+    },
+    "grown-swing": {
+     "what": "Everything swings under the tip of the tail, like a pendulum. deg>0 swings the head to the left.",
+     "at": [
+      510,
+      30
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The shell of the body, for breathing.",
+     "at": [
+      510,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail with its fan, from the root. deg>0 leans it to the right, away from the head.",
+     "at": [
+      566,
+      250
+     ],
+     "range": {
+      "deg": [
+       -5,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 66,
+      "dy": 34
+     }
+    },
+    "grown-tail-mid": {
+     "what": "The upper half of the tail. deg>0 bends it to the right, deg<0 over the head.",
+     "at": [
+      552,
+      178
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The last ring of the tail and the fan. deg>0 bends it to the right.",
+     "at": [
+      530,
+      142
+     ],
+     "range": {
+      "deg": [
+       -10,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "grown-fan": {
+     "what": "The big fan at the end of the tail. sx opens and closes it.",
+     "at": [
+      514,
+      116
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.82,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.86
+     }
+    },
+    "grown-halo": {
+     "what": "The glow behind the tail. sx and sy together make it pulse.",
+     "at": [
+      520,
+      120
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.15
+      ],
+      "sy": [
+       0.8,
+       1.15
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with crest, feelers and face. deg>0 lifts the face, deg<0 lowers it.",
+     "at": [
+      470,
+      310
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 12
+     }
+    },
+    "grown-feeler-far": {
+     "what": "The left feeler. deg<0 bends it to the left and down.",
+     "at": [
+      364,
+      218
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-feeler-near": {
+     "what": "The right, longer feeler. deg<0 bends it to the left and down.",
+     "at": [
+      388,
+      210
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -42
+     }
+    },
+    "grown-brow-near": {
+     "what": "The brow over the big eye. dy<0 raises it.",
+     "at": [
+      414,
+      238
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 2,
+      "deg": 6
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      386,
+      346
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ]
+     },
+     "sleep": {
+      "dx": 14
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The left forearm with the raised claw. deg<0 swings it down to the left, deg>0 to the face.",
+     "at": [
+      322,
+      346
+     ],
+     "range": {
+      "deg": [
+       -34,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -64
+     }
+    },
+    "grown-claw-far-thumb": {
+     "what": "The movable finger of the left claw. deg>0 snaps it shut, deg<0 opens it.",
+     "at": [
+      273,
+      256
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm, from the shoulder. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      524,
+      354
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-forearm-near": {
+     "what": "The right forearm with its claw. deg<0 raises it, deg>0 lowers it.",
+     "at": [
+      574,
+      387
+     ],
+     "range": {
+      "deg": [
+       -34,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "grown-claw-near-thumb": {
+     "what": "The movable finger of the right claw. deg<0 snaps it shut, deg>0 opens it.",
+     "at": [
+      665,
+      343
+     ],
+     "range": {
+      "deg": [
+       -28,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -22
+     }
+    },
+    "grown-legs": {
+     "what": "The three small legs under the body. deg swings them.",
+     "at": [
+      505,
+      360
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": -34
+     }
+    },
+    "grown-gas-1": {
+     "what": "A bubble of laughing gas with a grin, left of the fan. dy<0 rises.",
+     "at": [
+      392,
+      60
+     ],
+     "range": {
+      "dy": [
+       -40,
+       20
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-gas-2": {
+     "what": "A bubble of laughing gas with a grin, right of the fan. dy<0 rises.",
+     "at": [
+      628,
+      104
+     ],
+     "range": {
+      "dy": [
+       -40,
+       20
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "gas-off": {
+     "what": "no bubbles and no glow",
+     "show": [],
+     "hide": [
+      "grown-gas-1-in",
+      "grown-gas-2-in",
+      "grown-gas-3",
+      "grown-halo-in"
+     ]
+    }
+   },
+   "asleep": [
+    "gas-off"
+   ],
+   "ideas": {
+    "idle": "grown-all bobs, grown-swing follows late, and grown-claw-far-thumb snaps a slow, steady beat.",
+    "working": "It beats a rhythm: grown-claw-far-thumb and grown-claw-near-thumb snap in turn, grown-head nods, and grown-halo pulses with each beat.",
+    "needs-you": "It turns grown-head up, raises grown-brow-near, and waves grown-forearm-near at the human.",
+    "startled": "grown-all jumps, the feelers shoot up, grown-fan opens wide, and both claws open.",
+    "celebrating": "grown-swing swings wide, grown-all bounces, both claws snap overhead, mouth-open laughs and the bubbles rise.",
+    "sleeping": "grown-all sinks to the ground, the tail lies down to the right, the claws rest, and grown-body breathes."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": -8,
+     "dx": -15,
+     "dy": -45
+    },
+    "grown-forearm-far": {
+     "deg": 5
+    }
+   }
+  },
+  "last": {
+   "about": "It stands upright on the curve of its tail, on the ground. The tail then rises at the right and holds up a huge glowing fan with sharp edges, its weapon. It looks to the left. One claw is raised, the other reaches forward, and both are empty.",
+   "box": [
+    480,
+    -90,
+    930,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the curve of the tail on the ground. dy<0 jumps.",
+     "at": [
+      1000,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the tail: body, head and arms. deg<0 leans forward (left), deg>0 rears up.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold",
+      "last-arm-far-hold",
+      "last-arm-near-hold"
+     ],
+     "at": [
+      968,
+      410
+     ],
+     "range": {
+      "deg": [
+       -9,
+       6
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -40,
+      "dy": -2
+     }
+    },
+    "last-body": {
+     "what": "The armored body, for breathing.",
+     "at": [
+      950,
+      420
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-tail-mid": {
+     "what": "The tail from where it rises, with the fan. deg<0 swings the weapon forward over the head, deg>0 pulls it back.",
+     "at": [
+      1090,
+      335
+     ],
+     "range": {
+      "deg": [
+       -8,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 62
+     }
+    },
+    "last-tail-up": {
+     "what": "The upper half of the tail. deg<0 swings it forward (left), deg>0 back.",
+     "at": [
+      1093,
+      288
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 32
+     }
+    },
+    "last-tail-tip": {
+     "what": "The last ring with the fan. deg<0 strikes forward (left), deg>0 pulls back.",
+     "at": [
+      1080,
+      240
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-fan": {
+     "what": "The huge glowing fan. sx opens and closes it.",
+     "at": [
+      1066,
+      204
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sx": [
+       0.8,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sx": 0.8
+     }
+    },
+    "last-halo": {
+     "what": "The glow behind the fan. sx and sy together make it pulse.",
+     "at": [
+      1050,
+      130
+     ],
+     "range": {
+      "sx": [
+       0.8,
+       1.15
+      ],
+      "sy": [
+       0.8,
+       1.15
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with crest and feelers. deg>0 lifts the face, deg<0 lowers it.",
+     "at": [
+      880,
+      250
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 24,
+      "dy": 10
+     }
+    },
+    "last-feeler-far": {
+     "what": "The left feeler. deg<0 bends it to the left.",
+     "at": [
+      812,
+      152
+     ],
+     "range": {
+      "deg": [
+       -14,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "last-feeler-near": {
+     "what": "The right feeler. deg<0 bends it to the left.",
+     "at": [
+      838,
+      140
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -46
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      826,
+      268
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 60,
+      "dx": 84
+     }
+    },
+    "last-forearm-far": {
+     "what": "The left forearm with the raised claw. deg<0 swings it down to the left, deg>0 to the face.",
+     "at": [
+      758,
+      268
+     ],
+     "range": {
+      "deg": [
+       -36,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -98
+     }
+    },
+    "last-claw-far-thumb": {
+     "what": "The movable finger of the raised claw. deg>0 snaps it shut, deg<0 opens it.",
+     "at": [
+      705,
+      147
+     ],
+     "range": {
+      "deg": [
+       -12,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      886,
+      322
+     ],
+     "range": {
+      "deg": [
+       -12,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 85
+     }
+    },
+    "last-forearm-near": {
+     "what": "The right forearm with the claw that reaches forward. deg>0 raises it, deg<0 lowers it.",
+     "at": [
+      838,
+      366
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -53
+     }
+    },
+    "last-claw-near-thumb": {
+     "what": "The movable finger of the front claw. deg<0 snaps it shut, deg>0 opens it.",
+     "at": [
+      734,
+      328
+     ],
+     "range": {
+      "deg": [
+       -30,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-gas-1": {
+     "what": "A bubble of laughing gas with a grin, left of the fan. dy<0 rises.",
+     "at": [
+      958,
+      40
+     ],
+     "range": {
+      "dy": [
+       -40,
+       20
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "last-gas-2": {
+     "what": "A bubble of laughing gas with a grin, right of the fan. dy<0 rises.",
+     "at": [
+      1172,
+      50
+     ],
+     "range": {
+      "dy": [
+       -40,
+       20
+      ],
+      "dx": [
+       -14,
+       14
+      ],
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "brows-calm": {
+     "what": "relaxed brows",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brows"
+     ]
+    },
+    "mouth-calm": {
+     "what": "a small, quiet smile without teeth",
+     "show": [
+      "last-mouth-calm"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "gas-off": {
+     "what": "no bubbles and no glow",
+     "show": [],
+     "hide": [
+      "last-gas-1-in",
+      "last-gas-2-in",
+      "last-gas-3",
+      "last-halo-in"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-calm",
+    "mouth-calm",
+    "gas-off"
+   ],
+   "ideas": {
+    "idle": "last-hip sways slowly, last-fan opens and closes a little, and last-halo pulses.",
+    "working": "It drums: last-claw-far-thumb and last-claw-near-thumb snap in turn, and on every fourth beat last-tail-mid, last-tail-up and last-tail-tip strike forward.",
+    "needs-you": "last-hip leans forward, last-head lifts, and last-forearm-near beckons.",
+    "startled": "last-hip rears up, last-fan opens wide in front of the danger, and both claws open.",
+    "celebrating": "last-all jumps, last-fan flares, last-halo pulses fast, and mouth-open laughs.",
+    "sleeping": "last-hip lies down forward, the head rests at the ground, the tail lies down to the right, and last-body breathes."
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": -5,
+     "dx": -12,
+     "dy": -50,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "last-forearm-far": {
+     "deg": 12
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,868 @@
+{
+ "about": "A shoebill, a big stern bird with a huge bill like a wooden shoe, made of cut stone. Heavy and stiff. It stands still for hours and stares, and only its pupils move. When it moves, it does so in short, exact jerks with a stop after each. When something really goes well, it forgets all that and laughs.",
+ "forms": {
+  "baby": {
+   "about": "A rough, round boulder that crouches on two short feet. The head is half of it. The heavy bill points to the left and rests on the floor. Fluff on top, one stub of a wing at the right side.",
+   "box": [
+    8,
+    112,
+    340,
+    353
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches, only a little: it is stone.",
+     "at": [
+      165,
+      443
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 slumps, deg<0 leans to the left, deg>0 leans back.",
+     "at": [
+      190,
+      438
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ],
+      "deg": [
+       -4,
+       8
+      ]
+     },
+     "ids": [
+      "baby-tail-hold",
+      "baby-body-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "sleep": {
+      "deg": 1
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the round body.",
+     "at": [
+      190,
+      440
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the heavy bill. deg>0 lifts the bill off the floor, which is hard work, and then it drops back. dy<0 raises the head.",
+     "at": [
+      196,
+      378
+     ],
+     "range": {
+      "deg": [
+       -1,
+       17
+      ],
+      "dy": [
+       -16,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "dy": 9
+     }
+    },
+    "baby-crest": {
+     "what": "The tuft of fluff on its head. It is soft and wobbles later than the head. deg and sy.",
+     "at": [
+      188,
+      262
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ],
+      "sy": [
+       0.86,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "sy": 0.92
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. Often the only thing on it that moves.",
+     "at": [
+      160,
+      320
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-brow": {
+     "what": "The straight stone ledge over both eyes. dy<0 raises it: surprised. dy>0 lowers it: even sterner.",
+     "at": [
+      170,
+      300
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-wing": {
+     "what": "The stub of a wing on the right side. deg<0 lifts it, deg>0 lets it hang. It flaps quickly.",
+     "at": [
+      236,
+      372
+     ],
+     "range": {
+      "deg": [
+       -55,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-tail": {
+     "what": "The stub of a tail, low at the right. deg<0 up, deg>0 down.",
+     "at": [
+      244,
+      412
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ]
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot. dy<0 lifts it, deg turns it a little.",
+     "at": [
+      158,
+      440
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot. dy<0 lifts it, deg turns it a little.",
+     "at": [
+      222,
+      440
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed stone lids, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-wake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with the bill wide open, only for celebrating and talking. Off when something fails or while it works",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -122,
+     "dx": 32,
+     "dy": -34,
+     "sx": 1.25,
+     "sy": 1.65
+    },
+    "baby-head": {
+     "deg": 6,
+     "dy": -4
+    },
+    "baby-hip": {
+     "deg": 2
+    },
+    "baby-brow": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It stares. Only the pupils move, slowly to one side and back. Once it lifts the heavy bill a little, and it drops back to the floor with a small bump, and the fluff wobbles.",
+    "needs-you": "It holds its little stub of a wing up as high as it can, next to its head, and stares at you.",
+    "celebrating": "It ducks until 0.35 seconds, then one hop: at 0.7 seconds it is at the top, bill lifted high, wing up, fluff stretched. mouth-open and eyes-glad from 0.45 to 1.7 seconds. At 1.05 seconds it lands, the bill bumps down, and the fluff wobbles.",
+    "sleeping": "The bill lies on the floor and carries the head. The body breathes, the fluff goes up and down, the wing twitches."
+   }
+  },
+  "grown": {
+   "about": "It stands upright and stiff on two thick, short legs, like a statue. A big head with a huge bill that points down to the left, one folded wing at the right side with long stone feathers, a small far wing at the left. A short tail at the lower right.",
+   "box": [
+    326,
+    -52,
+    460,
+    517
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches, only a little: it is stone.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "dy": [
+       -38,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "at": [
+      555,
+      380
+     ],
+     "range": {
+      "dy": [
+       -4,
+       20
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-far-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-neck-hold",
+      "grown-head-hold"
+     ],
+     "sleep": {
+      "dy": 56
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      555,
+      384
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the huge bill. deg>0 lifts the bill, deg<0 lowers it onto the chest. dy<0 stretches the neck.",
+     "at": [
+      560,
+      220
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ],
+      "dy": [
+       -12,
+       12
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -13,
+      "dy": 18
+     }
+    },
+    "grown-crest": {
+     "what": "The stone splinters at the back of its head. deg>0 lays them back, deg<0 raises them.",
+     "at": [
+      580,
+      140
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. Often the only thing on it that moves.",
+     "at": [
+      520,
+      176
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-brow": {
+     "what": "The straight stone ledge over both eyes. dy<0 raises it: surprised. dy>0 lowers it: even sterner.",
+     "at": [
+      530,
+      155
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The folded near wing at the right side, points down. deg<0 lifts it to the right and up, deg>0 presses it to the body.",
+     "at": [
+      610,
+      266
+     ],
+     "range": {
+      "deg": [
+       -50,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-wing-tip": {
+     "what": "The three long stone feathers at the end of the near wing. deg<0 spreads them out, deg>0 folds them.",
+     "at": [
+      636,
+      336
+     ],
+     "range": {
+      "deg": [
+       -14,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing at the left, points down. deg>0 lifts it to the left, away from the body.",
+     "at": [
+      492,
+      268
+     ],
+     "range": {
+      "deg": [
+       -3,
+       44
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short tail at the lower right. deg<0 up, deg>0 down.",
+     "at": [
+      640,
+      356
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg. dy<0 lifts the foot: it stomps.",
+     "at": [
+      516,
+      360
+     ],
+     "range": {
+      "dy": [
+       -15,
+       0
+      ],
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg. dy<0 lifts the foot: it stomps.",
+     "at": [
+      586,
+      360
+     ],
+     "range": {
+      "dy": [
+       -15,
+       0
+      ],
+      "deg": [
+       -6,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed stone lids, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-wake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with the bill wide open, only for celebrating and talking. Off when something fails or while it works",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -128,
+     "dx": 46,
+     "dy": -4
+    },
+    "grown-wing-tip": {
+     "deg": -8
+    },
+    "grown-head": {
+     "deg": 4,
+     "dy": -6
+    },
+    "grown-hip": {
+     "deg": -2
+    },
+    "grown-brow": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It stands still like a statue and stares. Only the pupils move: slowly to the left, a long stop, back to you. It blinks slowly. Once the ledge comes down a little: it has found something.",
+    "working": "It reviews: the head goes along a line from left to right in small, exact jerks (dx and deg), then back to the start of the next line, a bit lower. The pupils lead. At the end of each line it nods hard, one foot stomps, and the feathers of the wing tap.",
+    "needs-you": "It holds its big stone wing straight up next to its head, and looks down its bill at you.",
+    "celebrating": "It crouches until 0.4 seconds, then jumps: at 0.7 seconds it is at the top with both wings up, the bill lifted, both legs off the ground. mouth-open and eyes-glad from 0.45 to 1.7 seconds. At 1.05 seconds it lands hard like a block, everything shakes for a moment, and then it stands still as if nothing had happened.",
+    "sleeping": "It has sat down over its feet, and the bill lies on the floor. The body breathes, the head goes along, the feathers and the crest move."
+   }
+  },
+  "last": {
+   "about": "A huge, heavy monument of a bird. The body is a hill, and the near wing is three standing stone slabs, higher than the head. The head hangs low in front at the left, with a gigantic cracked bill almost at the floor. Two thick pillar legs. It moves slowly and with great weight.",
+   "box": [
+    610,
+    -120,
+    694,
+    585
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches, only a little: it is stone.",
+     "at": [
+      955,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.03
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, dx<0 pushes forward (left), deg<0 leans forward, deg>0 rears up.",
+     "at": [
+      970,
+      385
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "dx": [
+       -9,
+       9
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-body-hold",
+      "last-wing-hold",
+      "last-head-hold"
+     ],
+     "sleep": {
+      "dy": 50
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body.",
+     "at": [
+      970,
+      388
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The low head with the gigantic bill. deg>0 lifts the bill, deg<0 lowers it. dx<0 pushes it toward you, dx>0 pulls it back.",
+     "at": [
+      890,
+      250
+     ],
+     "range": {
+      "deg": [
+       -2,
+       12
+      ],
+      "dy": [
+       -14,
+       8
+      ],
+      "dx": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "dy": 2
+     }
+    },
+    "last-crest": {
+     "what": "The stone splinters at the back of its head. deg>0 lays them back, deg<0 raises them.",
+     "at": [
+      892,
+      186
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right. Often the only thing on it that moves.",
+     "at": [
+      820,
+      248
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-brow": {
+     "what": "The straight stone ledge over both eyes. dy<0 raises it: surprised. dy>0 lowers it: even sterner.",
+     "at": [
+      830,
+      228
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The near wing, three huge stone slabs that stand on its side. deg<0 lifts them to the right, deg>0 presses them to the body.",
+     "at": [
+      1005,
+      120
+     ],
+     "range": {
+      "deg": [
+       -26,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -30,
+      "dy": 82,
+      "dx": -14
+     }
+    },
+    "last-wing-tip": {
+     "what": "The second and third slab of the wing. deg<0 fans them out to the right, deg>0 pushes them together. They grind.",
+     "at": [
+      1060,
+      130
+     ],
+     "range": {
+      "deg": [
+       -14,
+       3
+      ]
+     }
+    },
+    "last-wing-end": {
+     "what": "The last slab of the wing. deg<0 fans it out further.",
+     "at": [
+      1130,
+      170
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The left pillar leg. dy<0 lifts the foot: it stomps.",
+     "at": [
+      870,
+      360
+     ],
+     "range": {
+      "dy": [
+       -15,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right pillar leg. dy<0 lifts the foot: it stomps.",
+     "at": [
+      1040,
+      360
+     ],
+     "range": {
+      "dy": [
+       -15,
+       0
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed stone lids, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-wake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big, happy laugh with the bill wide open, only for celebrating and talking. Off when something fails or while it works",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -104,
+     "dx": 36,
+     "dy": 44,
+     "sx": 0.86,
+     "sy": 0.84
+    },
+    "last-wing-tip": {
+     "deg": -10
+    },
+    "last-wing-end": {
+     "deg": -8
+    },
+    "last-head": {
+     "deg": 6,
+     "dy": -10
+    },
+    "last-brow": {
+     "dy": -3
+    }
+   },
+   "ideas": {
+    "idle": "It doesn't move, like a monument. It breathes very slowly, and the slabs grind a little against each other. The pupils wander to the side, wait, and come back to you. The ledge sinks a little.",
+    "working": "It inspects something on the floor: the low head swings from side to side in slow, exact steps, close over the ground, the pupils lead. Then it nods with its whole weight, one leg stomps, and all slabs shake one after the other.",
+    "needs-you": "It lifts its whole stone wing up behind its head like a gate that opens, and looks at you.",
+    "celebrating": "It crouches deeply until 0.45 seconds, then heaves itself off the ground: at 0.75 seconds it is at the top, the wing thrown up, the slabs fanned out, the bill up. mouth-open and eyes-glad from 0.5 to 1.7 seconds. At 1.05 seconds it lands like a falling rock, and all slabs rattle, one after the other.",
+    "sleeping": "It has sunk down over its feet, the bill lies flat on the floor. The slabs rise and sink slowly with its breath."
+   }
+  }
+ }
+}

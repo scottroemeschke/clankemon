@@ -1,0 +1,1104 @@
+{
+ "about": "A boar of pig iron: the body is cold, violet iron with corners, the head is still red-hot. Very heavy, hot-headed and huffy. It moves like a small steam engine: short, strong pushes, stamps, and long pauses. The body doesn't bend, it rocks on its thick legs.",
+ "forms": {
+  "baby": {
+   "about": "A round glowing piglet on four stubs, looks to the right and at you. Clumsy, and angry at everything.",
+   "box": [
+    5,
+    155,
+    300,
+    305
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, it's heavy, so only short hops. sy squashes and stretches. dx<0 goes back.",
+     "at": [
+      150,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "dx": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: body, head and tail. dy>0 crouches, the legs give way by themselves. deg>0 leans forward (right), dx>0 pushes forward.",
+     "ids": [
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-tail-hold"
+     ],
+     "at": [
+      120,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       18
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "baby-body": {
+     "what": "The trunk, for breathing.",
+     "at": [
+      120,
+      400
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {}
+    },
+    "baby-head": {
+     "what": "The head with ears, tusks and jaw. deg<0 lifts the snout, deg>0 lowers it. dx>0 pushes the snout forward.",
+     "at": [
+      150,
+      350
+     ],
+     "range": {
+      "deg": [
+       -13,
+       9
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 5,
+      "dy": 6
+     }
+    },
+    "baby-ear-near": {
+     "what": "The near ear. deg>0 pricks it up, deg<0 lays it back.",
+     "at": [
+      142,
+      296
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "baby-ear-far": {
+     "what": "The far ear. deg<0 pricks it up, deg>0 lowers it.",
+     "at": [
+      218,
+      280
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-tail": {
+     "what": "The short iron tail. It swings.",
+     "at": [
+      70,
+      284
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-brow": {
+     "what": "Both brows, heavy bars of iron. dy<0 lifts them: surprised or glad. dy>0 lowers them over the eyes.",
+     "at": [
+      230,
+      304
+     ],
+     "range": {
+      "dy": [
+       -10,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      230,
+      330
+     ],
+     "range": {
+      "dx": [
+       -5,
+       4
+      ],
+      "dy": [
+       -2,
+       5
+      ]
+     }
+    },
+    "baby-leg-ff": {
+     "what": "The far front leg, turns at the shoulder. deg<0 swings it forward and up (right). It's the one that goes up when it needs you.",
+     "at": [
+      212,
+      392
+     ],
+     "range": {
+      "deg": [
+       -24,
+       6
+      ]
+     }
+    },
+    "baby-leg-fn": {
+     "what": "The near front leg, turns at the shoulder. For stamping, small. dy<0 lifts it.",
+     "at": [
+      160,
+      400
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "baby-steam-hold": {
+     "what": "The puff of steam, only visible with the switch steam. dx>0 blows it away, sx and sy let it grow.",
+     "at": [
+      238,
+      366
+     ],
+     "range": {
+      "dx": [
+       0,
+       14
+      ],
+      "dy": [
+       -14,
+       0
+      ],
+      "sx": [
+       0.5,
+       1.15
+      ],
+      "sy": [
+       0.5,
+       1.15
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh, with the fire inside",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "eyes-happy": {
+     "what": "eyes squeezed shut from laughing, for celebrating, together with mouth-open. Never at the same time as eyes-closed",
+     "show": [
+      "baby-eyes-happy"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "steam": {
+     "what": "a puff of steam from the snout, only for short moments",
+     "show": [
+      "baby-steam"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "baby-leg-ff": {
+     "deg": -150,
+     "dx": 34,
+     "dy": -72
+    },
+    "baby-head": {
+     "deg": -6,
+     "dx": -6
+    }
+   },
+   "ideas": {
+    "idle": "Heavy and huffy. It breathes slowly, the ears twitch, now and then it blows a short puff of steam through the snout and looks away.",
+    "working": "Head down, it pushes forward with its snout again and again like a steam engine, in a steady beat, with puffs of steam in the same beat. The hind end rocks along.",
+    "needs-you": "It lifts one front leg high beside its head and holds it there, with a calm face. Only the hoof waves a little. No steam.",
+    "startled": "It jolts back, the ears go up, the pupils jump, and one big puff of steam shoots out.",
+    "celebrating": "It stamps and hops heavily, throws its head up and laughs with its mouth wide open, so that you see the fire in it. Steam puffs.",
+    "sleeping": "It has sunk down on its hooves with its chin on the ground. Slow, deep breaths. The jaw and the ears hang."
+   }
+  },
+  "grown": {
+   "about": "Stands wide on four thick legs, chin out, looks to the right and at you.",
+   "box": [
+    285,
+    30,
+    540,
+    430
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, it's heavy, so only short hops. sy squashes and stretches. dx<0 goes back.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "dx": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head and tail. dy>0 crouches, the legs give way by themselves. deg>0 leans forward (right), dx>0 pushes forward.",
+     "ids": [
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-tail-hold"
+     ],
+     "at": [
+      520,
+      350
+     ],
+     "range": {
+      "dy": [
+       -4,
+       18
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "grown-body": {
+     "what": "The trunk, for breathing.",
+     "at": [
+      520,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {}
+    },
+    "grown-head": {
+     "what": "The head with ears, tusks and jaw. deg<0 lifts the snout, deg>0 lowers it. dx>0 pushes the snout forward.",
+     "at": [
+      540,
+      215
+     ],
+     "range": {
+      "deg": [
+       -13,
+       9
+      ],
+      "dy": [
+       -8,
+       14
+      ],
+      "dx": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "dy": 54
+     }
+    },
+    "grown-ear-near": {
+     "what": "The near ear. deg>0 pricks it up, deg<0 lays it back.",
+     "at": [
+      518,
+      166
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "grown-ear-far": {
+     "what": "The far ear. deg<0 pricks it up, deg>0 lowers it.",
+     "at": [
+      628,
+      146
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-tail": {
+     "what": "The short iron tail. It swings.",
+     "at": [
+      376,
+      258
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-brow": {
+     "what": "Both brows, heavy bars of iron. dy<0 lifts them: surprised or glad. dy>0 lowers them over the eyes.",
+     "at": [
+      620,
+      169
+     ],
+     "range": {
+      "dy": [
+       -10,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      620,
+      195
+     ],
+     "range": {
+      "dx": [
+       -5,
+       4
+      ],
+      "dy": [
+       -2,
+       5
+      ]
+     }
+    },
+    "grown-jaw": {
+     "what": "The lower jaw, sticks out. dy>0 opens it a little, for a grumble.",
+     "at": [
+      570,
+      265
+     ],
+     "range": {
+      "dy": [
+       -2,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "grown-leg-hf-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      456,
+      310
+     ]
+    },
+    "grown-leg-hf-shin-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -1
+     },
+     "at": [
+      456,
+      310
+     ]
+    },
+    "grown-leg-ff-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      646,
+      290
+     ]
+    },
+    "grown-leg-ff-shin-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -1
+     },
+     "at": [
+      646,
+      290
+     ]
+    },
+    "grown-leg-hn-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      396,
+      310
+     ]
+    },
+    "grown-leg-hn-shin-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -1
+     },
+     "at": [
+      396,
+      310
+     ]
+    },
+    "grown-leg-fn-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "at": [
+      546,
+      270
+     ]
+    },
+    "grown-leg-fn-shin-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": -1
+     },
+     "at": [
+      546,
+      270
+     ]
+    },
+    "grown-leg-ff": {
+     "what": "The far front leg, turns at the shoulder. deg<0 swings it forward and up (right). It's the one that goes up when it needs you.",
+     "at": [
+      646,
+      290
+     ],
+     "range": {
+      "deg": [
+       -24,
+       6
+      ]
+     }
+    },
+    "grown-leg-ff-shin": {
+     "what": "The hoof of the far front leg, turns at the knee. deg<0 forward.",
+     "at": [
+      656,
+      370
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     }
+    },
+    "grown-leg-fn": {
+     "what": "The near front leg, turns at the shoulder. For stamping, small. dy<0 lifts it.",
+     "at": [
+      546,
+      270
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-steam-hold": {
+     "what": "The puff of steam, only visible with the switch steam. dx>0 blows it away, sx and sy let it grow.",
+     "at": [
+      716,
+      250
+     ],
+     "range": {
+      "dx": [
+       0,
+       14
+      ],
+      "dy": [
+       -14,
+       0
+      ],
+      "sx": [
+       0.5,
+       1.15
+      ],
+      "sy": [
+       0.5,
+       1.15
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh, with the fire inside",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "eyes-happy": {
+     "what": "eyes squeezed shut from laughing, for celebrating, together with mouth-open. Never at the same time as eyes-closed",
+     "show": [
+      "grown-eyes-happy"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "steam": {
+     "what": "a puff of steam from the snout, only for short moments",
+     "show": [
+      "grown-steam"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "grown-leg-ff": {
+     "deg": -152,
+     "dx": 44,
+     "dy": -50
+    },
+    "grown-leg-ff-shin": {
+     "deg": 12
+    },
+    "grown-hip": {
+     "deg": -4
+    }
+   },
+   "ideas": {
+    "idle": "Heavy and huffy. It breathes slowly, the ears twitch, now and then it blows a short puff of steam through the snout and looks away.",
+    "working": "Head down, it pushes forward with its snout again and again like a steam engine, in a steady beat, with puffs of steam in the same beat. The hind end rocks along.",
+    "needs-you": "It lifts one front leg high beside its head and holds it there, with a calm face. Only the hoof waves a little. No steam.",
+    "startled": "It jolts back, the ears go up, the pupils jump, and one big puff of steam shoots out.",
+    "celebrating": "It stamps and hops heavily, throws its head up and laughs with its mouth wide open, so that you see the fire in it. Steam puffs.",
+    "sleeping": "It has sunk down on its hooves with its chin on the ground. Slow, deep breaths. The jaw and the ears hang."
+   }
+  },
+  "last": {
+   "about": "Huge shoulders of forged plates, the head low in front, a tiny back. Shoulder down, about to charge to the right.",
+   "box": [
+    680,
+    -10,
+    560,
+    470
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, it's heavy, so only short hops. sy squashes and stretches. dx<0 goes back.",
+     "at": [
+      900,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "dx": [
+       -12,
+       14
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, head and tail. dy>0 crouches, the legs give way by themselves. deg>0 leans forward (right), dx>0 pushes forward.",
+     "ids": [
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      900,
+      360
+     ],
+     "range": {
+      "dy": [
+       -4,
+       14
+      ],
+      "deg": [
+       -4,
+       4
+      ],
+      "dx": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "last-body": {
+     "what": "The trunk, for breathing.",
+     "at": [
+      900,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {}
+    },
+    "last-head": {
+     "what": "The head with ears, tusks and jaw. deg<0 lifts the snout, deg>0 lowers it. dx>0 pushes the snout forward.",
+     "at": [
+      990,
+      310
+     ],
+     "range": {
+      "deg": [
+       -13,
+       4
+      ],
+      "dy": [
+       -10,
+       3
+      ],
+      "dx": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": -8
+     }
+    },
+    "last-ear-near": {
+     "what": "The near ear. deg>0 pricks it up, deg<0 lays it back.",
+     "at": [
+      966,
+      250
+     ],
+     "range": {
+      "deg": [
+       -22,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "last-ear-far": {
+     "what": "The far ear. deg<0 pricks it up, deg>0 lowers it.",
+     "at": [
+      1078,
+      250
+     ],
+     "range": {
+      "deg": [
+       -18,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-brow": {
+     "what": "Both brows, heavy bars of iron. dy<0 lifts them: surprised or glad. dy>0 lowers them over the eyes.",
+     "at": [
+      1070,
+      264
+     ],
+     "range": {
+      "dy": [
+       -10,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils.",
+     "at": [
+      1070,
+      290
+     ],
+     "range": {
+      "dx": [
+       -5,
+       4
+      ],
+      "dy": [
+       -2,
+       5
+      ]
+     }
+    },
+    "last-jaw": {
+     "what": "The lower jaw, sticks out. dy>0 opens it a little, for a grumble.",
+     "at": [
+      1020,
+      360
+     ],
+     "range": {
+      "dy": [
+       -2,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 2
+     }
+    },
+    "last-leg-hf-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      810,
+      320
+     ]
+    },
+    "last-leg-hf-shin-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -1
+     },
+     "at": [
+      810,
+      320
+     ]
+    },
+    "last-leg-ff-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      1064,
+      290
+     ]
+    },
+    "last-leg-ff-shin-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -1
+     },
+     "at": [
+      1064,
+      290
+     ]
+    },
+    "last-leg-hn-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      744,
+      320
+     ]
+    },
+    "last-leg-hn-shin-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -1
+     },
+     "at": [
+      744,
+      320
+     ]
+    },
+    "last-leg-fn-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1
+     },
+     "at": [
+      904,
+      290
+     ]
+    },
+    "last-leg-fn-shin-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": -1
+     },
+     "at": [
+      904,
+      290
+     ]
+    },
+    "last-leg-ff": {
+     "what": "The far front leg, turns at the shoulder. deg<0 swings it forward and up (right). It's the one that goes up when it needs you.",
+     "at": [
+      1064,
+      290
+     ],
+     "range": {
+      "deg": [
+       -24,
+       6
+      ]
+     }
+    },
+    "last-leg-ff-shin": {
+     "what": "The hoof of the far front leg, turns at the knee. deg<0 forward.",
+     "at": [
+      1074,
+      380
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     }
+    },
+    "last-leg-fn": {
+     "what": "The near front leg, turns at the shoulder. For stamping, small. dy<0 lifts it.",
+     "at": [
+      904,
+      290
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "last-steam-hold": {
+     "what": "The puff of steam, only visible with the switch steam. dx>0 blows it away, sx and sy let it grow.",
+     "at": [
+      1160,
+      380
+     ],
+     "range": {
+      "dx": [
+       0,
+       14
+      ],
+      "dy": [
+       -14,
+       0
+      ],
+      "sx": [
+       0.5,
+       1.15
+      ],
+      "sy": [
+       0.5,
+       1.15
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh, with the fire inside",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "eyes-happy": {
+     "what": "eyes squeezed shut from laughing, for celebrating, together with mouth-open. Never at the same time as eyes-closed",
+     "show": [
+      "last-eyes-happy"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "steam": {
+     "what": "a puff of steam from the snout, only for short moments",
+     "show": [
+      "last-steam"
+     ],
+     "hide": []
+    }
+   },
+   "raise": {
+    "last-leg-ff": {
+     "deg": -158,
+     "dx": 56,
+     "dy": -50
+    },
+    "last-leg-ff-shin": {
+     "deg": 10
+    }
+   },
+   "ideas": {
+    "idle": "Heavy and huffy. It breathes slowly, the ears twitch, now and then it blows a short puff of steam through the snout and looks away.",
+    "working": "Head down, it pushes forward with its snout again and again like a steam engine, in a steady beat, with puffs of steam in the same beat. The hind end rocks along.",
+    "needs-you": "It lifts one front leg high beside its head and holds it there, with a calm face. Only the hoof waves a little. No steam.",
+    "startled": "It jolts back, the ears go up, the pupils jump, and one big puff of steam shoots out.",
+    "celebrating": "It stamps and hops heavily, throws its head up and laughs with its mouth wide open, so that you see the fire in it. Steam puffs.",
+    "sleeping": "It has sunk down on its hooves with its chin on the ground. Slow, deep breaths. The jaw and the ears hang."
+   }
+  }
+ }
+}

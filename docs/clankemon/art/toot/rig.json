@@ -1,0 +1,1030 @@
+{
+ "about": "An eight-legged vulture with a long flute neck, and a collar of claw feathers that opens and closes like a grabber. About the size of a goose, light on its feet. It taps rhythms with its feet, blows bubbles, and its long neck sways like a slow dance.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground on eight stubby feet, faces the viewer. A bubble is balanced on its feather curl. The hand is the little wing on the right.",
+   "box": [
+    50,
+    170,
+    240,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      172,
+      446
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet: body, collar, wing and head. dy>0 sinks down between the feet. deg tilts to the side, deg<0 to the left.",
+     "at": [
+      172,
+      425
+     ],
+     "ids": [
+      "baby-ruff",
+      "baby-upper"
+     ],
+     "range": {
+      "dy": [
+       -3,
+       8
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 7
+     }
+    },
+    "baby-body": {
+     "what": "The round belly, breathes.",
+     "at": [
+      172,
+      430
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the curl and the bubble. deg<0 tilts it to the left, deg>0 to the right, dy>0 lowers it into the collar.",
+     "at": [
+      168,
+      384
+     ],
+     "range": {
+      "deg": [
+       -13,
+       13
+      ],
+      "dy": [
+       -6,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 14
+     }
+    },
+    "baby-look": {
+     "what": "Both pupils. dx<0 looks left, dx>0 right, dy<0 up.",
+     "at": [
+      160,
+      342
+     ],
+     "ids": [
+      "baby-eye-far-pupil",
+      "baby-eye-near-pupil"
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -3,
+       1.5
+      ]
+     }
+    },
+    "baby-crest": {
+     "what": "The feather curl on the head, with the bubble at its end. deg<0 bends it left.",
+     "at": [
+      180,
+      292
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-bubble": {
+     "what": "The bubble at the end of the curl. sx and sy together make it bigger or smaller, dy<0 makes it float up.",
+     "at": [
+      158,
+      248
+     ],
+     "range": {
+      "sx": [
+       0.5,
+       1.35
+      ],
+      "sy": [
+       0.5,
+       1.35
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     },
+     "sleep": {
+      "sx": 0.75,
+      "sy": 0.75
+     }
+    },
+    "baby-wing": {
+     "what": "The small wing on the right side. deg<0 lifts it and waves.",
+     "at": [
+      194,
+      394
+     ],
+     "range": {
+      "deg": [
+       -42,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-prong-1": {
+     "what": "Claw feather of the collar on the left. deg>0 closes it toward the head, deg<0 opens it.",
+     "at": [
+      150,
+      394
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-prong-2": {
+     "what": "Claw feather of the collar on the right. deg<0 closes it toward the head, deg>0 opens it.",
+     "at": [
+      190,
+      392
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "baby-legs-front": {
+     "what": "The four front feet. dy<0 taps them up a little.",
+     "at": [
+      172,
+      440
+     ],
+     "range": {
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak is wide open, a happy squeak",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "baby-crest sways slowly and baby-bubble grows and shrinks a bit, baby-body breathes, it blinks.",
+    "needs-you": "baby-head tilts far to the side, baby-wing waves, and baby-legs-front tap impatiently.",
+    "celebrating": "baby-hip sinks, then baby-all jumps, both collar feathers open, baby-wing flaps, baby-bubble gets big, mouth open.",
+    "sleeping": "It has sunk down between its feet, the head hangs to the side, and baby-bubble grows and shrinks with each breath."
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -120,
+     "dx": 55,
+     "dy": -25,
+     "sx": 1.4,
+     "sy": 1.4
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands on seven legs, the eighth is lifted at the front left like a hand. The neck rises from the collar of claw feathers, the head looks to the left and at the viewer.",
+   "box": [
+    290,
+    -20,
+    500,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the seven standing legs. dy>0 crouches until the belly lies on the ground, deg<0 leans forward (left).",
+     "at": [
+      560,
+      340
+     ],
+     "ids": [
+      "grown-tail-all",
+      "grown-upper"
+     ],
+     "range": {
+      "dy": [
+       -4,
+       84
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 82
+     }
+    },
+    "grown-body": {
+     "what": "The body with the wing, breathes.",
+     "at": [
+      560,
+      345
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-neck-all": {
+     "what": "The long neck with the head and the soap trails. deg<0 swings it forward and down to the left, deg>0 leans it back.",
+     "at": [
+      536,
+      280
+     ],
+     "range": {
+      "deg": [
+       -64,
+       10
+      ],
+      "dy": [
+       -4,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -62,
+      "dy": 10
+     }
+    },
+    "grown-head": {
+     "what": "The head with crest. deg<0 points the beak down, deg>0 lifts it.",
+     "at": [
+      492,
+      176
+     ],
+     "range": {
+      "deg": [
+       -22,
+       44
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 42,
+      "dy": 2
+     }
+    },
+    "grown-crest": {
+     "what": "The two feathers on the head. deg<0 raises them, deg>0 lays them flat.",
+     "at": [
+      486,
+      134
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-brow": {
+     "what": "Both eyebrows. dy<0 raises them.",
+     "at": [
+      466,
+      124
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils. dx<0 looks forward (left), dx>0 back, dy<0 up.",
+     "at": [
+      462,
+      158
+     ],
+     "ids": [
+      "grown-eye-far-pupil",
+      "grown-eye-near-pupil"
+     ],
+     "range": {
+      "dx": [
+       -2,
+       4
+      ],
+      "dy": [
+       -3,
+       1.5
+      ]
+     }
+    },
+    "grown-traces": {
+     "what": "Two thin soap trails behind the neck, like an afterimage. They follow the neck late. deg>0 is further behind. Small sx and sy hide them.",
+     "at": [
+      560,
+      268
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ],
+      "sx": [
+       0.2,
+       1.1
+      ],
+      "sy": [
+       0.2,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.2,
+      "sy": 0.2
+     }
+    },
+    "grown-ruff-back": {
+     "what": "The two back claw feathers of the collar. deg>0 opens them, deg<0 closes them around the neck.",
+     "at": [
+      552,
+      278
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-prong-3": {
+     "what": "The long front left claw feather of the collar. deg<0 opens it outward, deg>0 closes it.",
+     "at": [
+      506,
+      280
+     ],
+     "range": {
+      "deg": [
+       -20,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "grown-prong-4": {
+     "what": "The short front claw feather in the middle. deg<0 opens it to the left, deg>0 closes it.",
+     "at": [
+      520,
+      288
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "grown-prong-5": {
+     "what": "The short front claw feather on the right. deg>0 opens it, deg<0 closes it.",
+     "at": [
+      552,
+      286
+     ],
+     "range": {
+      "deg": [
+       -14,
+       20
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail of three feathers. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      630,
+      295
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-hand": {
+     "what": "The lifted front leg, turns at the shoulder. deg>0 lifts it high, deg<0 lowers it. It waves, or conducts.",
+     "at": [
+      506,
+      308
+     ],
+     "range": {
+      "deg": [
+       -20,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-hand-shin": {
+     "what": "The lower part of the lifted leg, bends at the knee. deg>0 stretches it out forward and up, deg<0 pulls it in.",
+     "at": [
+      432,
+      300
+     ],
+     "range": {
+      "deg": [
+       -30,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-legs-a": {
+     "what": "Every second standing leg. dy<0 lifts these feet a little, to tap a rhythm.",
+     "at": [
+      540,
+      440
+     ],
+     "ids": [
+      "grown-legs-far-a",
+      "grown-legs-near-b"
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-legs-b": {
+     "what": "The other standing legs. dy<0 lifts these feet a little, in turn with grown-legs-a.",
+     "at": [
+      540,
+      440
+     ],
+     "ids": [
+      "grown-legs-far-b",
+      "grown-legs-near-a"
+     ],
+     "range": {
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "grown-bubbles": {
+     "what": "Three bubbles above the back. dy<0 floats them up, sx and sy together make them bigger.",
+     "at": [
+      620,
+      92
+     ],
+     "range": {
+      "dy": [
+       -18,
+       20
+      ],
+      "dx": [
+       -12,
+       12
+      ],
+      "sx": [
+       0.7,
+       1.2
+      ],
+      "sy": [
+       0.7,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sx": 0.7,
+      "sy": 0.7,
+      "dy": 20
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak is open, it sings",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "grown-neck-all sways slowly with grown-head against it, grown-traces follow late, grown-bubbles drift, it blinks.",
+    "working": "It makes music: grown-legs-a and grown-legs-b tap in turn, grown-hand and grown-hand-shin conduct, and the collar (grown-prong-3, 4, 5, grown-ruff-back) opens on every beat.",
+    "needs-you": "grown-hand waves high with grown-hand-shin, grown-head tilts, then grown-legs-a taps and waits.",
+    "startled": "grown-neck-all jerks back, the collar snaps shut, grown-crest rises.",
+    "celebrating": "grown-hip crouches, then grown-all jumps, all claw feathers open wide, grown-hand up, mouth open, grown-bubbles rise.",
+    "sleeping": "The belly lies on the ground between the bent legs, the neck is laid forward with the head at the ground, and grown-body breathes slowly."
+   },
+   "raise": {
+    "grown-hand": {
+     "deg": 20,
+     "dx": -30
+    },
+    "grown-hand-shin": {
+     "deg": 60
+    }
+   }
+  },
+  "last": {
+   "about": "Stands low and wide on eight legs, the head is thrust forward to the left. Huge claw feathers have grown out of the collar and hold a giant dark bubble, in which a second face glows.",
+   "box": [
+    640,
+    -50,
+    600,
+    520
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps, heavy. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches until the belly lies on the ground, deg<0 leans forward (left).",
+     "at": [
+      985,
+      350
+     ],
+     "ids": [
+      "last-claw-wild-all",
+      "last-upper"
+     ],
+     "range": {
+      "dy": [
+       -5,
+       48
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-body": {
+     "what": "The body with its feather coat, breathes.",
+     "at": [
+      985,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-neck": {
+     "what": "The neck with the head. deg<0 lowers it forward to the left, deg>0 raises it.",
+     "at": [
+      930,
+      310
+     ],
+     "range": {
+      "deg": [
+       -38,
+       8
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "last-head": {
+     "what": "The head with crest. deg<0 points the beak down, deg>0 lifts it.",
+     "at": [
+      850,
+      226
+     ],
+     "range": {
+      "deg": [
+       -18,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 26
+     }
+    },
+    "last-crest": {
+     "what": "The two feathers on the head. deg<0 raises them, deg>0 lays them flat.",
+     "at": [
+      838,
+      196
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-brow": {
+     "what": "Both eyebrows. dy<0 raises them, dy>0 makes it look angrier.",
+     "at": [
+      816,
+      202
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -4
+     }
+    },
+    "last-orb": {
+     "what": "The giant bubble in the claws. dy<0 floats up out of them. sx and sy together make it bigger or smaller.",
+     "at": [
+      988,
+      200
+     ],
+     "range": {
+      "dy": [
+       -26,
+       16
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "sx": [
+       0.72,
+       1.06
+      ],
+      "sy": [
+       0.72,
+       1.06
+      ]
+     },
+     "sleep": {
+      "sx": 0.76,
+      "sy": 0.76,
+      "dy": 14
+     }
+    },
+    "last-ghost": {
+     "what": "The glowing second face inside of the bubble. It moves on its own, and always follows the head late.",
+     "at": [
+      988,
+      140
+     ],
+     "range": {
+      "dx": [
+       -22,
+       22
+      ],
+      "dy": [
+       -14,
+       14
+      ],
+      "deg": [
+       -14,
+       14
+      ],
+      "sx": [
+       0.5,
+       1.15
+      ],
+      "sy": [
+       0.5,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sx": 0.55,
+      "sy": 0.55
+     }
+    },
+    "last-claw-left": {
+     "what": "The huge claw feather on the left. deg<0 opens it, deg>0 closes it over the bubble.",
+     "at": [
+      940,
+      290
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-claw-right": {
+     "what": "The huge claw feather on the right. deg>0 opens it, deg<0 closes it over the bubble.",
+     "at": [
+      1040,
+      290
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-claw-wild": {
+     "what": "The claw feather at the far right that does what it wants: it snaps on its own. deg>0 opens it, deg<0 closes it.",
+     "at": [
+      1062,
+      298
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-prong-4": {
+     "what": "The front claw on the left. deg<0 opens it, deg>0 closes it.",
+     "at": [
+      968,
+      292
+     ],
+     "range": {
+      "deg": [
+       -20,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "last-prong-5": {
+     "what": "The front claw on the right. deg>0 opens it, deg<0 closes it.",
+     "at": [
+      1012,
+      292
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "last-hand": {
+     "what": "The front left leg. dy<0 lifts the foot, dx<0 sets it forward. It stomps.",
+     "at": [
+      762,
+      440
+     ],
+     "range": {
+      "dy": [
+       -22,
+       0
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     }
+    },
+    "last-legs-near": {
+     "what": "The other three near legs. dy<0 taps them up a little.",
+     "at": [
+      1000,
+      440
+     ],
+     "range": {
+      "dy": [
+       -7,
+       0
+      ]
+     }
+    },
+    "last-bubbles": {
+     "what": "Three small bubbles around it. dy<0 floats them up.",
+     "at": [
+      1000,
+      84
+     ],
+     "range": {
+      "dy": [
+       -20,
+       24
+      ],
+      "dx": [
+       -12,
+       12
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak is open, it roars",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "ghost-gone": {
+     "what": "the second face in the bubble is gone. Without this switch, it glows.",
+     "show": [],
+     "hide": [
+      "last-ghost-face"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "last-ghost drifts inside of the bubble, last-claw-wild snaps once on its own, last-body breathes heavily, last-neck sways.",
+    "working": "The claws knead the bubble in turn: last-claw-left, last-prong-4, last-prong-5, last-claw-right, while last-hand stomps the beat and last-ghost nods to it.",
+    "needs-you": "last-neck and last-head lift toward the human, last-orb floats up, last-ghost grows, then last-hand stomps and waits.",
+    "startled": "All claws snap shut, last-orb shrinks, last-neck jerks back.",
+    "celebrating": "last-hip crouches, then last-all jumps, all claws open wide, last-orb floats up and last-ghost grows, mouth open.",
+    "sleeping": "The belly lies on the ground, the head is laid down in front, the claws are closed over the small bubble, and last-ghost has become small and faint."
+   },
+   "raise": {
+    "last-hand": {
+     "deg": 65,
+     "dx": -45,
+     "dy": -125
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,911 @@
+{
+ "about": "A four-legged swordfish creature with a flat, notched blade on its snout, very long ears that stream back as if a current pulled at them, and a fish tail. About 60 cm long and 12 kg. It moves smoothly, like in water, but its steps have weight. Its last form is mostly one huge open mouth that pulls everything in.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom, facing left and a bit toward the viewer. Both feet point at the viewer, both arms hang down between them. It has a short, flat blade on its snout, and big ears with bent tips.",
+   "box": [
+    -5,
+    185,
+    326,
+    275
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -35,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything except the feet. dy>0 sinks down, deg<0 leans left, deg>0 leans right.",
+     "ids": [
+      "baby-tail-all",
+      "baby-sail-all",
+      "baby-body-all",
+      "baby-arm-far-all",
+      "baby-arm-near-all",
+      "baby-head-all"
+     ],
+     "at": [
+      170,
+      440
+     ],
+     "range": {
+      "dy": [
+       -3,
+       4
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "baby-body": {
+     "what": "The belly, for breathing.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and blade. deg>0 lifts the nose, deg<0 lowers it. dy>0 sinks onto the belly.",
+     "at": [
+      160,
+      385
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -4,
+       32
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 30
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear, a soft fin. deg<0 droops to the outside, deg>0 stands up.",
+     "at": [
+      108,
+      300
+     ],
+     "range": {
+      "deg": [
+       -38,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear, a soft fin. deg>0 droops to the outside, deg<0 stands up.",
+     "at": [
+      200,
+      306
+     ],
+     "range": {
+      "deg": [
+       -12,
+       60
+      ]
+     },
+     "sleep": {
+      "deg": 55
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left arm, from the shoulder. deg>0 lifts it to the left, outward.",
+     "at": [
+      138,
+      392
+     ],
+     "range": {
+      "deg": [
+       -8,
+       95
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right arm, from the shoulder. deg<0 swings it to the right, outward. deg>0 moves it to the middle.",
+     "at": [
+      172,
+      394
+     ],
+     "range": {
+      "deg": [
+       -100,
+       10
+      ]
+     }
+    },
+    "baby-sail": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      205,
+      395
+     ]
+    },
+    "baby-tail": {
+     "what": "The small tail fin on the ground. deg<0 lifts the tip.",
+     "at": [
+      205,
+      434
+     ],
+     "range": {
+      "deg": [
+       -22,
+       2
+      ]
+     }
+    },
+    "baby-drop": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      50,
+      312
+     ]
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at the human.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      140,
+      337
+     ],
+     "range": {
+      "dx": [
+       -3,
+       6
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth with one tooth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    },
+    "claws-out": {
+     "what": "the round pearls on its hands become tiny pink claws: excited or grumpy",
+     "show": [
+      "baby-arm-far-claws-b",
+      "baby-arm-near-claws-b"
+     ],
+     "hide": [
+      "baby-arm-far-claws-a",
+      "baby-arm-near-claws-a"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -140,
+     "dx": 45,
+     "dy": -35,
+     "sx": 1.8,
+     "sy": 1.8
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with baby-body, both ears sway one after the other as if in a slow current, and the tail tip lifts once.",
+    "needs-you": "baby-pupils look at the human, baby-arm-near waves, baby-head tilts and both ears stand up.",
+    "celebrating": "Squashes with baby-all and hops, both arms up, ears flap, mouth open, and the tail slaps the ground.",
+    "sleeping": "baby-head rests on the belly with drooping ears, baby-body breathes."
+   }
+  },
+  "grown": {
+   "about": "Stands on three legs, one front paw lifted, chest out, head high, facing left. A flat blade points up from its snout, and two very long ears stream back over its neck. The back is bare. The paws have round pearls that turn into claws.",
+   "box": [
+    165,
+    -25,
+    560,
+    490
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      490,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches: the legs slide up into the rings. The lifted paw is 8 above the ground, so from dy 8 on grown-lift and grown-lift-low have to swing forward too (to about 30 and 12 at dy 60). deg<0 leans forward (left).",
+     "ids": [
+      "grown-sail-all",
+      "grown-tail-all",
+      "grown-lift-all",
+      "grown-body-all",
+      "grown-shoulder",
+      "grown-haunch",
+      "grown-head-all"
+     ],
+     "at": [
+      498,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       60
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 60
+     }
+    },
+    "grown-body": {
+     "what": "The trunk, for breathing.",
+     "at": [
+      500,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the long ears and the blade. deg>0 lifts the blade, deg<0 lowers it. dy>0 sinks to the ground.",
+     "at": [
+      448,
+      235
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ],
+      "dy": [
+       -5,
+       86
+      ]
+     },
+     "sleep": {
+      "deg": -12,
+      "dy": 84
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear, very long, streams back. deg<0 lifts it up, deg>0 lays it back. Always a bit later than the head.",
+     "at": [
+      404,
+      172
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear, very long, streams back. deg<0 lifts it up, deg>0 lays it down on the back. Always a bit later than the head.",
+     "at": [
+      454,
+      180
+     ],
+     "range": {
+      "deg": [
+       -16,
+       42
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "grown-sail": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      522,
+      296
+     ]
+    },
+    "grown-arm1": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      484,
+      268
+     ]
+    },
+    "grown-arm3": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      535,
+      282
+     ]
+    },
+    "grown-arm5": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      578,
+      306
+     ]
+    },
+    "grown-tail": {
+     "what": "The tail with its fin. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      600,
+      346
+     ],
+     "range": {
+      "deg": [
+       -24,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "grown-tail-fluke": {
+     "what": "The fin at the end of the tail.",
+     "at": [
+      652,
+      358
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-lift": {
+     "what": "The lifted front leg, from the shoulder. deg>0 swings it forward and up, deg<0 back.",
+     "at": [
+      402,
+      322
+     ],
+     "range": {
+      "deg": [
+       -14,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-lift-low": {
+     "what": "The lower part of the lifted leg with the paw, from the knee. deg>0 stretches it forward, deg<0 bends it back.",
+     "at": [
+      358,
+      366
+     ],
+     "range": {
+      "deg": [
+       -24,
+       48
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-whirl": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      243,
+      108
+     ]
+    },
+    "grown-brows": {
+     "what": "The brows. dy<0 surprised, dy>0 stern.",
+     "at": [
+      380,
+      175
+     ],
+     "range": {
+      "dy": [
+       -7,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -4
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at the human.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      390,
+      205
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh with two teeth",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "claws-out": {
+     "what": "the round pearls on all paws become sharp pink claws: alarmed, or very busy",
+     "show": [
+      "grown-claws-b1",
+      "grown-claws-b2",
+      "grown-claws-b3",
+      "grown-claws-b4"
+     ],
+     "hide": [
+      "grown-claws-a1",
+      "grown-claws-a2",
+      "grown-claws-a3",
+      "grown-claws-a4"
+     ]
+    }
+   },
+   "raise": {
+    "grown-lift": {
+     "deg": 90
+    },
+    "grown-lift-low": {
+     "deg": -30
+    }
+   },
+   "ideas": {
+    "idle": "Breathes with grown-body, and the two long ears wave slowly one after the other as if a current pulled at them. grown-tail sways slowly.",
+    "working": "Cuts the air with its blade: grown-head goes in small quick circles, the long ears whip after it, the claws are out and grown-lift paws in time.",
+    "needs-you": "grown-pupils look at the human, grown-lift with grown-lift-low waves the paw, then the ears stand up and the head tilts.",
+    "startled": "The claws shoot out, grown-hip ducks, the head jerks back, and both ears shoot up.",
+    "celebrating": "Crouches with grown-hip, jumps with grown-all, throws the blade up with an open mouth, and the long ears fly after it.",
+    "sleeping": "Lies on its belly with the head on the ground and the long ears on its back. grown-body breathes."
+   }
+  },
+  "last": {
+   "about": "Stands wide on four legs with big claws. Its head is thrown up, and its blade has split into a huge pair of jaws, wide open to the left. Its throat glows and pulls everything in. From the jaws, the whole body gets narrower to the tail, like a funnel. The back is bare.",
+   "box": [
+    590,
+    -40,
+    640,
+    510
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -36,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches: the legs slide up into the rings. deg<0 leans forward (left).",
+     "ids": [
+      "last-wheel-all",
+      "last-tail-all",
+      "last-shoulder-far",
+      "last-body-all",
+      "last-shoulder",
+      "last-haunch",
+      "last-head-all"
+     ],
+     "at": [
+      1000,
+      410
+     ],
+     "range": {
+      "dy": [
+       -5,
+       34
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 32
+     }
+    },
+    "last-body": {
+     "what": "The trunk, for breathing.",
+     "at": [
+      1000,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The huge head with both jaws and the ears. deg>0 lifts it, deg<0 lowers it. dx<0 thrusts forward.",
+     "at": [
+      920,
+      292
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dx": [
+       -14,
+       6
+      ],
+      "dy": [
+       -8,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -46,
+      "dy": 34,
+      "dx": 20
+     }
+    },
+    "last-jaw": {
+     "what": "The lower jaw. deg>0 closes the mouth, nearly shut at 26. deg<0 opens it even wider.",
+     "at": [
+      900,
+      300
+     ],
+     "range": {
+      "deg": [
+       -7,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 60
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear, streams back. deg<0 lifts it, deg>0 lays it back.",
+     "at": [
+      890,
+      150
+     ],
+     "range": {
+      "deg": [
+       -20,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 58
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear, streams back. deg<0 lifts it, deg>0 lays it down on the back.",
+     "at": [
+      928,
+      205
+     ],
+     "range": {
+      "deg": [
+       -30,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 52
+     }
+    },
+    "last-wheel": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      1018,
+      300
+     ]
+    },
+    "last-wheel-in": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      1018,
+      204
+     ]
+    },
+    "last-pool": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      1018,
+      204
+     ]
+    },
+    "last-arm2": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      976,
+      191
+     ]
+    },
+    "last-arm3": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      993,
+      168
+     ]
+    },
+    "last-arm4": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      1023,
+      160
+     ]
+    },
+    "last-arm5": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      1050,
+      173
+     ]
+    },
+    "last-arm6": {
+     "what": "Empty. There is nothing to see any more, so do not use it.",
+     "at": [
+      1062,
+      199
+     ]
+    },
+    "last-tail": {
+     "what": "The tail with its fin. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      1100,
+      372
+     ],
+     "range": {
+      "deg": [
+       -22,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "last-pupils": {
+     "what": "The pupil. dx<0 looks left, dx>0 looks at the human.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      866,
+      188
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The brows. dy<0 surprised, dy>0 angrier.",
+     "at": [
+      872,
+      160
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": -4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the throat lights up brightly: it pulls or roars. Open last-jaw at the same time",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "claws-calm": {
+     "what": "the big claws become round pearls: calm, or asleep",
+     "show": [
+      "last-claws-b1",
+      "last-claws-b2",
+      "last-claws-b3",
+      "last-claws-b4"
+     ],
+     "hide": [
+      "last-claws-a1",
+      "last-claws-a2",
+      "last-claws-a3",
+      "last-claws-a4"
+     ]
+    },
+    "maw-shut": {
+     "what": "hides the inside of the mouth. Only for sleeping, with the jaws shut",
+     "show": [],
+     "hide": [
+      "last-maw"
+     ]
+    },
+    "brows-calm": {
+     "what": "calm brows and eyelids. Only for sleeping, with the head on the ground",
+     "show": [
+      "last-brows-calm",
+      "last-eyes-asleep"
+     ],
+     "hide": [
+      "last-brows-angry",
+      "last-eyes-blink"
+     ]
+    }
+   },
+   "asleep": [
+    "claws-calm",
+    "maw-shut",
+    "brows-calm"
+   ],
+   "raise": {
+    "last-hip": {
+     "deg": 10
+    },
+    "last-head": {
+     "deg": 15
+    },
+    "last-ear-near": {
+     "deg": 40
+    },
+    "last-ear-far": {
+     "deg": 40
+    }
+   },
+   "ideas": {
+    "idle": "last-body breathes heavily, last-jaw opens and closes a little with each breath, and the ears wave slowly in the current.",
+    "working": "It drinks the current: last-head thrusts forward, last-jaw opens wide with a bright throat, snaps, and does it again. The ears whip after it.",
+    "needs-you": "last-pupils look at the human, last-head lifts, last-jaw snaps twice, then it waits with open jaws.",
+    "startled": "last-hip ducks, last-jaw snaps shut at once, the brows jump up, then the jaws open again.",
+    "celebrating": "Crouches, then last-head goes up and last-jaw opens as wide as it can in a roar with a bright throat, it jumps, and lands heavily.",
+    "sleeping": "Lies on its belly with calm claws, the jaws are shut and lie on the ground, the ears lie on its back, last-body breathes."
+   }
+  }
+ }
+}

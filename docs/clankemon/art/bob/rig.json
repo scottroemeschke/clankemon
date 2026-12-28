@@ -1,0 +1,838 @@
+{
+ "about": "A duck made of thick, glossy rubber. It's a good listener: it tilts its head, looks at you kindly, and says nothing. It's never in a hurry. It moves like rubber, softly, and squashes a little and springs back.",
+ "forms": {
+  "baby": {
+   "about": "A tiny bath duck that's mostly head, sitting on a flat bottom without feet. One stub of a wing on the right side, a small tail at the right. It looks at you with a tilted head, and bobs and rocks as if it were in water.",
+   "box": [
+    30,
+    146,
+    310,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the flat bottom. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -44,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "The whole duck rocks on its bottom like a boat on small waves. deg<0 leans left, deg>0 right.",
+     "ids": [
+      "baby-body-hold",
+      "baby-wing-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      172,
+      470
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       0
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the little body.",
+     "at": [
+      172,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.04
+     }
+    },
+    "baby-tail": {
+     "what": "The tail at the right. It wags: deg<0 up, deg>0 down.",
+     "at": [
+      236,
+      408
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 tilts it to the right, deg<0 to the left: that's how it listens. dy>0 sinks, dy<0 stretches.",
+     "at": [
+      168,
+      385
+     ],
+     "range": {
+      "deg": [
+       -13,
+       9
+      ],
+      "dy": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 17
+     }
+    },
+    "baby-wing": {
+     "what": "The stub of a wing on the right. deg<0 lifts it. It flaps quickly.",
+     "at": [
+      204,
+      410
+     ],
+     "range": {
+      "deg": [
+       -45,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      153,
+      315
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "baby-lids": {
+     "what": "The soft, thick lids over both eyes. dy<0 raises them: interested, surprised. dy>0 lowers them: patient, relaxed.",
+     "at": [
+      153,
+      300
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, the bill wide open, only for celebrating",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing": {
+     "deg": -74,
+     "dx": 46,
+     "dy": -26,
+     "sx": 2.0,
+     "sy": 1.5
+    },
+    "baby-head": {
+     "deg": -10
+    },
+    "baby-hip": {
+     "deg": -3
+    }
+   },
+   "ideas": {
+    "idle": "It bobs and rocks very slowly, like on a full bathtub, breathes, and once it tilts its head slowly to the other side, because it listens.",
+    "needs-you": "It holds its small wing up as high as it goes and waits, with its head tilted.",
+    "celebrating": "It squashes flat like a pressed rubber toy, pops up into the air with the wing thrown up, laughs with mouth-open and eyes-glad from 0.45 to 1.7 seconds, lands with a squash, and wobbles from side to side until it's still.",
+    "sleeping": "The head has sunk down on the body and hangs to the side. It rocks a little like a boat, and the tail twitches."
+   }
+  },
+  "grown": {
+   "about": "A duck of glossy rubber that stands on two thick, webbed orange feet, looking left and toward you, with its head tilted. The big round breast is at the left, one wing is pressed into its side and points right, and a tail stands up at the right.",
+   "box": [
+    326,
+    16,
+    434,
+    464
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left) to listen, deg>0 leans back.",
+     "ids": [
+      "grown-body-hold",
+      "grown-neck-hold",
+      "grown-wing-hold"
+     ],
+     "at": [
+      548,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       16
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "ids": [
+      "grown-body",
+      "grown-neck-breath"
+     ],
+     "at": [
+      548,
+      405
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail at the right, points up. It wags: deg<0 up, deg>0 down.",
+     "at": [
+      632,
+      320
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-neck-bend": {
+     "what": "The whole neck with the head. deg<0 leans it forward (left), toward you, deg>0 back.",
+     "at": [
+      520,
+      272
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -2
+     }
+    },
+    "grown-neck": {
+     "what": "The length of the neck. sy above 1 stretches it, below 1 pulls the head in. The head moves along.",
+     "at": [
+      492,
+      285
+     ],
+     "range": {
+      "sy": [
+       0.84,
+       1.14
+      ]
+     },
+     "sleep": {
+      "sy": 0.6
+     }
+    },
+    "grown-head-hold": {
+     "at": [
+      475,
+      220
+     ],
+     "follows": {
+      "joint": "grown-neck",
+      "dy": {
+       "sy": -80
+      }
+     }
+    },
+    "grown-head": {
+     "what": "The head. deg<0 tilts it further to the left, deg>0 upright and to the right: that's how it listens.",
+     "at": [
+      476,
+      215
+     ],
+     "range": {
+      "deg": [
+       -9,
+       24
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 6
+     }
+    },
+    "grown-wing": {
+     "what": "The wing at its side, points right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      522,
+      318
+     ],
+     "range": {
+      "deg": [
+       -34,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "grown-leg-far": {
+     "what": "The left leg. dy<0 lifts it a little.",
+     "at": [
+      500,
+      385
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left foot. deg>0 lifts the toes: it taps.",
+     "at": [
+      512,
+      434
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "grown-leg-near": {
+     "what": "The right leg. dy<0 lifts it a little.",
+     "at": [
+      596,
+      385
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "dy": [
+       -10,
+       0
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot. deg>0 lifts the toes: it taps.",
+     "at": [
+      612,
+      436
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      438,
+      162
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The soft, thick lids over both eyes. dy<0 raises them: interested, surprised. dy>0 lowers them: patient, relaxed.",
+     "at": [
+      438,
+      147
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, the bill wide open, only for celebrating",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -74,
+     "dx": 58,
+     "dy": -36,
+     "sx": 1.25,
+     "sy": 1.1
+    },
+    "grown-hip": {
+     "deg": -2
+    },
+    "grown-head": {
+     "deg": 6
+    }
+   },
+   "ideas": {
+    "idle": "It stands there and listens. It breathes, tilts its head slowly to the other side, holds it, as if it had heard something interesting, and comes back. The tail wags once.",
+    "working": "It thinks along: it nods, slowly tilts its head left and right, taps one foot in a steady rhythm, the wing beats lightly at its side, and the body rocks from one foot to the other.",
+    "needs-you": "It holds one wing straight up next to its head and looks at you kindly.",
+    "startled": "It's squeezed together for a moment like a rubber toy, then the neck shoots up with raised lids and the wing lifts. It wobbles and settles. The bill stays shut.",
+    "celebrating": "It crouches with the neck pulled in, springs up like a pressed rubber toy, the wing is thrown up, the neck is long, it laughs with mouth-open and eyes-glad from 0.45 to 1.7 seconds, lands with a big squash and wobbles.",
+    "sleeping": "It has sat down over its feet, the neck is pulled in, and the bill rests on its breast. The whole rubber body swells and sinks."
+   }
+  },
+  "last": {
+   "about": "A mountain of a duck, as heavy and calm as a giant rubber duck in a harbor. The huge round body sits low on two giant orange feet. Its thick neck comes out of the front and holds the head low at the left, so that it hears you. One huge wing lies on its side and points right. It moves slowly, and with a lot of weight.",
+   "box": [
+    630,
+    -100,
+    620,
+    580
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "last-body-hold",
+      "last-neck-hold",
+      "last-wing-hold"
+     ],
+     "at": [
+      965,
+      405
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the huge body.",
+     "ids": [
+      "last-body",
+      "last-neck-breath"
+     ],
+     "at": [
+      965,
+      412
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail at the right, points up. It wags: deg<0 up, deg>0 down.",
+     "at": [
+      1090,
+      300
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-neck-bend": {
+     "what": "The thick neck with the head. deg<0 brings the head down to you, deg>0 lifts it.",
+     "at": [
+      957,
+      77
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-head": {
+     "what": "The head. deg<0 tilts it further to the left, deg>0 upright and to the right: that's how it listens.",
+     "at": [
+      850,
+      215
+     ],
+     "range": {
+      "deg": [
+       -7,
+       18
+      ],
+      "dy": [
+       -6,
+       8
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4,
+      "dy": 12
+     }
+    },
+    "last-wing": {
+     "what": "The huge wing at its side, points right. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      930,
+      250
+     ],
+     "range": {
+      "deg": [
+       -24,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg. dy<0 lifts it a little: a slow, heavy step.",
+     "at": [
+      878,
+      385
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The giant left foot. deg>0 lifts the toes: it taps.",
+     "at": [
+      900,
+      434
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right leg. dy<0 lifts it a little.",
+     "at": [
+      1066,
+      385
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "dy": [
+       -9,
+       0
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The giant right foot. deg>0 lifts the toes: it taps.",
+     "at": [
+      1092,
+      434
+     ],
+     "range": {
+      "deg": [
+       0,
+       10
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right a little.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      780,
+      197
+     ],
+     "range": {
+      "dx": [
+       -3,
+       3
+      ],
+      "dy": [
+       -2.5,
+       2.5
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The soft, thick lids over both eyes. dy<0 raises them: interested, surprised. dy>0 lowers them: patient, relaxed.",
+     "at": [
+      780,
+      182
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, the bill wide open, only for celebrating",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -80,
+     "dx": 30,
+     "dy": -60,
+     "sx": 1.0,
+     "sy": 0.92
+    },
+    "last-head": {
+     "deg": 8
+    }
+   },
+   "ideas": {
+    "idle": "It sits there like a hill and listens. It breathes slowly, and once the head comes a bit closer to you and tilts to the other side.",
+    "working": "It thinks hard: it nods slowly, tilts its head, the giant feet tap in turns, the wing pats its side in the same rhythm, and the whole body rocks. It never stops.",
+    "needs-you": "It holds its giant wing straight up over its back, and looks at you patiently.",
+    "startled": "The head jerks up with raised lids, the wing lifts, the whole body is squashed for a moment and wobbles like rubber. The bill stays shut.",
+    "celebrating": "It crouches deep, then it really leaves the ground for a moment with its wing up, laughs with mouth-open and eyes-glad from 0.45 to 1.7 seconds, lands with all its weight, is squashed wide, and wobbles.",
+    "sleeping": "It has sunk down over its feet, the head lies low in front of its breast, and the whole hill swells and sinks slowly."
+   }
+  }
+ }
+}

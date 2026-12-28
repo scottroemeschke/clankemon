@@ -1,0 +1,86 @@
+# Checks, tests and builds everything on a real Mac, because we develop on Windows. On the page of a run, there are also
+# pictures of it.
+name: Mac
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# It keeps nothing for later, and reads nothing from before.
+cache-mode: none
+
+# Only the newest one counts.
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    # While the project is private, only by hand: Mac minutes count ten times.
+    if: github.event_name != 'pull_request' || !github.event.repository.private
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # rust-toolchain.toml says which Rust, and rustup gets it.
+      - name: Check
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: |
+          cargo test --locked -p clankemon-events -p clankemon-desktop -p clankemon-core -p clankemon-art \
+            -p clankemon-mind -p clankemon-sound -p clankemon-hook -p clankemon
+
+      # The same script that people use.
+      - name: Build and install Clankemon.app
+        run: scripts/mac-app.sh --no-open
+
+      - name: Look at what was installed
+        run: |
+          app=~/Applications/Clankemon.app
+          plutil -lint "$app/Contents/Info.plist"
+          codesign --display --verbose=2 "$app"
+          iconutil --convert iconset --output "$RUNNER_TEMP/icon.iconset" "$app/Contents/Resources/icon.icns"
+          ls "$RUNNER_TEMP/icon.iconset"
+
+      # A Mac at GitHub has a desktop, but no real graphics card. If it can't draw there, that says nothing about yours.
+      - name: Start it, and take pictures
+        id: start
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          mkdir -p "$RUNNER_TEMP/pictures"
+          program=~/Applications/Clankemon.app/Contents/MacOS/clankemon
+          "$program" --demo 40 --muted --open home --measure 25 &
+          sleep 15
+          screencapture -x "$RUNNER_TEMP/pictures/home.png"
+          wait $!
+          "$program" --demo 40 --muted --open menu --measure 15 &
+          sleep 9
+          screencapture -x "$RUNNER_TEMP/pictures/menu.png"
+          wait $!
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+          if-no-files-found: ignore
+
+      - name: Say if it didn't start
+        if: steps.start.outcome == 'failure'
+        run: echo "::warning::Clankemon didn't start on GitHub's Mac. The step before says why."
+
+      - name: Update it, and remove it
+        run: |
+          scripts/mac-app.sh --no-open
+          scripts/mac-app.sh --remove
+          test ! -e ~/Applications/Clankemon.app

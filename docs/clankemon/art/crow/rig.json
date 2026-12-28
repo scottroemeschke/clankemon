@@ -1,0 +1,998 @@
+{
+ "about": "A small T. rex with a rooster's beak, hackles, feet and a comb of lightning, and a tail of plated plumes that is much too big. About 50 cm high and 6 kg. It struts and pecks, and the tail swings after every move, a moment late.",
+ "forms": {
+  "baby": {
+   "about": "Stands on two flat feet, faces left, holds its tiny arms in front of its belly. Its one huge plume towers behind it.",
+   "box": [
+    -10,
+    100,
+    460,
+    380
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the feet. dy<0 hops.",
+     "at": [
+      130,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg tips it over: more than 0 to the back (right).",
+     "ids": [
+      "baby-tail-hold",
+      "baby-chest",
+      "baby-head-hold"
+     ],
+     "at": [
+      140,
+      440
+     ],
+     "range": {
+      "dy": [
+       -2,
+       8
+      ],
+      "deg": [
+       -6,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "baby-body": {
+     "what": "Only the trunk, for breathing.",
+     "at": [
+      142,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the beak, deg<0 nods.",
+     "at": [
+      140,
+      362
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dy": [
+       -4,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 44
+     }
+    },
+    "baby-tail": {
+     "what": "Both plumes of the tail that is much too big. deg>0 lowers them to the back.",
+     "at": [
+      166,
+      408
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     }
+    },
+    "baby-plume-a": {
+     "what": "The huge plume. deg>0 lets it sink to the back.",
+     "at": [
+      164,
+      408
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 53
+     }
+    },
+    "baby-plume-b": {
+     "what": "The small plume. deg<0 lifts it.",
+     "at": [
+      168,
+      410
+     ],
+     "range": {
+      "deg": [
+       -16,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-arm-near": {
+     "what": "The near arm. deg>0 lifts the claws.",
+     "at": [
+      158,
+      386
+     ],
+     "range": {
+      "deg": [
+       -12,
+       36
+      ]
+     }
+    },
+    "baby-arm-far": {
+     "what": "The far arm. deg>0 lifts it.",
+     "at": [
+      110,
+      387
+     ],
+     "range": {
+      "deg": [
+       -12,
+       28
+      ]
+     }
+    },
+    "baby-pupil-near": {
+     "what": "Where it looks: both pupils. dx<0 left, dy<0 up.",
+     "at": [
+      131,
+      309
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    },
+    "baby-pupil-far": {
+     "follows": {
+      "joint": "baby-pupil-near",
+      "dx": 0.7,
+      "dy": 0.8
+     },
+     "at": [
+      79,
+      307
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, tail sways slowly and plume-a follows late, pupil-near looks around, now and then head tilts.",
+    "needs-you": "head lifts with deg>0, pupil-near looks up, arm-near and arm-far wave together, plume-b wags.",
+    "celebrating": "all hops, mouth-open crows, both arms go up, and the tail is so heavy that hip tips to the back.",
+    "sleeping": "hip is down, head rests on the feet, plume-a has sunk to the ground, body breathes slowly."
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": 150,
+     "sx": 2.5,
+     "sy": 1.5,
+     "dx": 30
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright and proud on two rooster legs and faces left, with its fan of five plumes up behind it. Its tiny claws are empty.",
+   "box": [
+    210,
+    -75,
+    740,
+    555
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      502,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the shins: body, thighs, tail, arms, head. dy>0 crouches over the feet, deg<0 leans forward (left), deg>0 puffs out the chest.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-thigh-far-hold",
+      "grown-chest",
+      "grown-head-hold"
+     ],
+     "at": [
+      517,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       26
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 39
+     }
+    },
+    "grown-body": {
+     "what": "Only the trunk. sx and sy a bit above 1 breathe in.",
+     "at": [
+      502,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with beak, comb and beard. deg>0 lifts the beak, as for crowing, deg<0 lowers it. dy>0 pulls the head in.",
+     "at": [
+      458,
+      236
+     ],
+     "range": {
+      "deg": [
+       -13,
+       16
+      ],
+      "dy": [
+       -4,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dx": -8,
+      "dy": 92
+     }
+    },
+    "grown-hackle": {
+     "follows": {
+      "joint": "grown-head",
+      "deg": 0.35,
+      "dy": 0.5
+     },
+     "at": [
+      458,
+      236
+     ],
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "grown-comb": {
+     "what": "The comb of lightning on the head. deg tilts it, sy above 1 makes it flare up.",
+     "at": [
+      428,
+      140
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     },
+     "sleep": {
+      "sy": 0.82
+     }
+    },
+    "grown-brows": {
+     "what": "The eyebrows. dy<0 raises them.",
+     "at": [
+      402,
+      145
+     ],
+     "range": {
+      "dy": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-pupil-near": {
+     "what": "Where it looks: both pupils. dx<0 left, dy<0 up.",
+     "at": [
+      418,
+      183
+     ],
+     "range": {
+      "dx": [
+       -4,
+       5
+      ],
+      "dy": [
+       -4,
+       5
+      ]
+     }
+    },
+    "grown-pupil-far": {
+     "follows": {
+      "joint": "grown-pupil-near",
+      "dx": 0.7,
+      "dy": 0.8
+     },
+     "at": [
+      368,
+      178
+     ]
+    },
+    "grown-arm-near": {
+     "what": "The tiny near arm with two claws. deg>0 lifts the claws to the left and up.",
+     "at": [
+      474,
+      308
+     ],
+     "range": {
+      "deg": [
+       -14,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "grown-arm-far": {
+     "what": "The tiny far arm. deg>0 lifts it.",
+     "at": [
+      424,
+      314
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The whole huge tail of five plated plumes. deg>0 lowers it to the back (right), deg<0 swings it over the head.",
+     "at": [
+      584,
+      296
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-plume-a": {
+     "what": "Front plume, nearest to the head. deg<0 opens the fan toward the head, deg>0 closes it.",
+     "at": [
+      566,
+      286
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 80
+     }
+    },
+    "grown-plume-b": {
+     "what": "Second and longest plume, straight up. deg turns it, more than 0 to the right.",
+     "at": [
+      578,
+      284
+     ],
+     "range": {
+      "deg": [
+       -7,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 72
+     }
+    },
+    "grown-plume-c": {
+     "what": "Third plume, with silk threads at its tip. deg>0 lowers it to the right.",
+     "at": [
+      586,
+      292
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 44
+     }
+    },
+    "grown-plume-d": {
+     "what": "Fourth plume, points right. deg<0 closes the fan upward, deg>0 opens it.",
+     "at": [
+      586,
+      298
+     ],
+     "range": {
+      "deg": [
+       -20,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 7
+     }
+    },
+    "grown-plume-e": {
+     "what": "Lowest plume, points down right. deg<0 lifts it and closes the fan.",
+     "at": [
+      586,
+      302
+     ],
+     "range": {
+      "deg": [
+       -28,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-leg-near": {
+     "what": "The near foot. dy<0 lifts it, for tapping or scratching. The hip has to stay up.",
+     "at": [
+      534,
+      445
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "sparks-off": {
+     "what": "no sparks above the tail",
+     "show": [],
+     "hide": [
+      "grown-sparks"
+     ]
+    }
+   },
+   "asleep": [
+    "sparks-off"
+   ],
+   "ideas": {
+    "idle": "body breathes, tail sways, plume-a to plume-e shift one after the other, pupil-near looks around, and sometimes it lifts leg-near.",
+    "working": "it scratches with leg-near, then head pecks down with hip, and the plumes close and open again in time.",
+    "needs-you": "hip puffs out the chest, head lifts, brows go up, arm-near waves, and plume-a to plume-e open as wide as they can.",
+    "startled": "all jumps, comb flares, all plumes snap open, mouth-open, sparks-off flickers.",
+    "celebrating": "head goes back with mouth-open and crows, comb flares, the fan opens and shuts, and all hops.",
+    "sleeping": "hip sits down over the feet, head lies low in front, and the plumes are closed and lie behind it on the ground."
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 42,
+     "dx": -55,
+     "dy": 15,
+     "sx": 2.8,
+     "sy": 1.7
+    },
+    "grown-head": {
+     "deg": 8
+    }
+   }
+  },
+  "last": {
+   "about": "Hangs in the air from its tail, which strikes down like a bolt. The back half is pure lightning, the front half is flesh. It swoops to the left with an open mouth, and looks left.",
+   "box": [
+    620,
+    -75,
+    740,
+    555
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. It hangs from the tip of its big bolt, and that is the fixed point. deg swings it, dy moves it up and down.",
+     "at": [
+      1156,
+      4
+     ],
+     "range": {
+      "dy": [
+       -20,
+       16
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 38
+     }
+    },
+    "last-front": {
+     "what": "The front half of flesh: body, arms, wing and head. deg<0 dives (the head goes down), deg>0 rears up.",
+     "ids": [
+      "last-front",
+      "last-mane-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      1030,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       9
+      ]
+     }
+    },
+    "last-body": {
+     "what": "Only the trunk, for breathing.",
+     "at": [
+      960,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.035
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with comb and jaw. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      880,
+      300
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": -8
+     }
+    },
+    "last-jaw": {
+     "what": "The lower jaw. deg>0 closes it, deg<0 opens it wider.",
+     "at": [
+      846,
+      312
+     ],
+     "range": {
+      "deg": [
+       -6,
+       17
+      ]
+     },
+     "sleep": {
+      "deg": 31
+     }
+    },
+    "last-throat": {
+     "follows": {
+      "joint": "last-jaw",
+      "deg": 0.6
+     },
+     "at": [
+      846,
+      312
+     ],
+     "sleep": {
+      "deg": 10,
+      "sy": 0.3
+     }
+    },
+    "last-comb": {
+     "what": "The comb of lightning. sy above 1 flares up, deg tilts it.",
+     "at": [
+      826,
+      220
+     ],
+     "range": {
+      "sy": [
+       0.8,
+       1.18
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "sy": 0.75
+     }
+    },
+    "last-pupil-near": {
+     "what": "Where it looks. dx<0 left.",
+     "at": [
+      806,
+      254
+     ],
+     "range": {
+      "dx": [
+       -7,
+       6
+      ],
+      "dy": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-tail-main": {
+     "what": "The biggest bolt of the tail. deg>0 swings it to the right.",
+     "at": [
+      1058,
+      250
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 70
+     }
+    },
+    "last-tail-left": {
+     "what": "The left bolt of the tail. deg<0 opens the fan toward the head.",
+     "at": [
+      1050,
+      240
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 90
+     }
+    },
+    "last-tail-right": {
+     "what": "The right bolt of the tail. deg>0 opens the fan downward.",
+     "at": [
+      1066,
+      262
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 36
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg of lightning with its talons. deg<0 stretches it to the back (right), deg>0 pulls it under the belly.",
+     "at": [
+      1070,
+      275
+     ],
+     "range": {
+      "deg": [
+       -26,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -52
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg of lightning. deg<0 stretches it to the back.",
+     "at": [
+      1030,
+      315
+     ],
+     "range": {
+      "deg": [
+       -22,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -84
+     }
+    },
+    "last-blade-1": {
+     "what": "Lowest plate of the wing. deg>0 opens the wing downward.",
+     "at": [
+      908,
+      312
+     ],
+     "range": {
+      "deg": [
+       -24,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-blade-2": {
+     "what": "Middle plate of the wing. deg<0 raises it.",
+     "at": [
+      908,
+      312
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ]
+     }
+    },
+    "last-blade-3": {
+     "what": "Top plate of the wing. deg<0 raises it like a wing beat.",
+     "at": [
+      908,
+      312
+     ],
+     "range": {
+      "deg": [
+       -48,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "last-arm-near": {
+     "what": "The tiny near arm. deg>0 reaches forward and up.",
+     "at": [
+      948,
+      350
+     ],
+     "range": {
+      "deg": [
+       -12,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-arm-far": {
+     "what": "The tiny far arm. deg>0 reaches forward and up.",
+     "at": [
+      908,
+      362
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-shards": {
+     "what": "Broken plates that hover over the lightning. dy<0 rises, sy above 1 spreads them upward.",
+     "at": [
+      1050,
+      265
+     ],
+     "range": {
+      "dy": [
+       -12,
+       10
+      ],
+      "deg": [
+       -6,
+       6
+      ],
+      "sy": [
+       0.94,
+       1.1
+      ]
+     },
+     "sleep": {
+      "dy": 10,
+      "sy": 0.55
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eye",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-pupil-look"
+     ]
+    },
+    "mouth-open": {
+     "what": "a roar: the mouth opens even wider",
+     "show": [
+      "last-jaw-wide",
+      "last-throat-wide"
+     ],
+     "hide": [
+      "last-jaw-normal",
+      "last-throat-normal"
+     ]
+    },
+    "brows-calm": {
+     "what": "a relaxed brow",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brows-angry"
+     ]
+    },
+    "glow-off": {
+     "what": "no glow around the lightning",
+     "show": [],
+     "hide": [
+      "last-glow"
+     ]
+    }
+   },
+   "asleep": [
+    "brows-calm",
+    "glow-off"
+   ],
+   "ideas": {
+    "idle": "all swings a little, body breathes, shards hover up and down, and tail-left, tail-main and tail-right shift one after the other.",
+    "working": "blade-1 to blade-3 beat like a wing, front dives and rears up, and arm-near and arm-far grab at something in turn.",
+    "needs-you": "front rears up, head lifts, jaw nearly closes, pupil-near looks over, and arm-near beckons.",
+    "startled": "jaw drops, comb flares, shards fly up, and the tail bolts spread.",
+    "celebrating": "mouth-open roars, the wing opens fully, the three tail bolts fan out, and all swings.",
+    "sleeping": "it has sunk to the ground on its belly with its jaw shut, legs and tail bolts lie stretched out behind it, and the glow is off."
+   },
+   "raise": {
+    "last-front": {
+     "deg": 16
+    },
+    "last-arm-near": {
+     "deg": 130,
+     "dy": -30,
+     "sx": 3,
+     "sy": 2
+    }
+   }
+  }
+ }
+}

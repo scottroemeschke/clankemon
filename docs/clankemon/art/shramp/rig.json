@@ -1,0 +1,1250 @@
+{
+ "about": "A small mantis shrimp with short olive velvet, that walks and stands on its two heavy, round orange fists instead of on its feet. Its three little feet are always in the air. About 30 cm and 3 kg, with most of the weight in the fists: the fists are slow and solid, and everything above them wobbles, kicks and springs back.",
+ "forms": {
+  "baby": {
+   "about": "A big head on two round mittens. Its little bottom with three tiny feet sticks up in the air behind the head, on the right. It looks left, a bit to the human.",
+   "box": [
+    20,
+    110,
+    390,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the fists. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      147,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.06
+      ]
+     }
+    },
+    "baby-bob": {
+     "what": "Everything above the fists. dy>0 bends the arms, deg wobbles left and right.",
+     "ids": [
+      "baby-rear-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      147,
+      420
+     ],
+     "range": {
+      "dy": [
+       -4,
+       12
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 16
+     }
+    },
+    "baby-rear": {
+     "what": "The little bottom with three feet and tail, up in the air behind the head. deg>0 tips it to the right, deg<0 to the left.",
+     "at": [
+      194,
+      372
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 46,
+      "dy": 8
+     }
+    },
+    "baby-body": {
+     "what": "The body breathes.",
+     "at": [
+      204,
+      360
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "baby-foot-left": {
+     "what": "The left little foot in the air. It kicks.",
+     "at": [
+      204,
+      262
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-foot-right": {
+     "what": "The right little foot in the air. It kicks.",
+     "at": [
+      258,
+      276
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-foot-middle": {
+     "what": "The middle little foot in the air. It kicks.",
+     "at": [
+      232,
+      258
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-tail": {
+     "what": "The stubby tail with a small fan. It wags.",
+     "at": [
+      240,
+      336
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -50
+     }
+    },
+    "baby-fist-left": {
+     "what": "The left fist, a round mitten on the ground. dy<0 lifts it, and it pats the ground.",
+     "at": [
+      104,
+      440
+     ],
+     "range": {
+      "dy": [
+       -16,
+       0
+      ],
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     }
+    },
+    "baby-fist-right": {
+     "what": "The right fist, a round mitten on the ground. dy<0 lifts it, and it pats the ground.",
+     "at": [
+      188,
+      440
+     ],
+     "range": {
+      "dy": [
+       -16,
+       0
+      ],
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     }
+    },
+    "baby-ear-left": {
+     "at": [
+      86,
+      302
+     ],
+     "sleep": {
+      "deg": -24
+     },
+     "follows": {
+      "joint": "baby-ear-right",
+      "deg": -1
+     }
+    },
+    "baby-ear-right": {
+     "what": "The right scale at the head, like an ear. The other one mirrors it.",
+     "at": [
+      192,
+      296
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      152,
+      390
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "deg": -4
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks. dx>0 is at the human.",
+     "ids": [
+      "baby-pupil-left",
+      "baby-pupil-right"
+     ],
+     "at": [
+      132,
+      300
+     ],
+     "range": {
+      "dx": [
+       -3,
+       8
+      ],
+      "dy": [
+       -6,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy little mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-fist-left": {
+     "deg": 60,
+     "dx": -60,
+     "dy": -150,
+     "sx": 1.1,
+     "sy": 1.1
+    }
+   },
+   "ideas": {
+    "idle": "It wobbles on its fists (bob, rear), the three feet kick a little at different times, the ears twitch.",
+    "needs-you": "The pupils go to the human, the head tilts, and fist-right pats the ground.",
+    "celebrating": "It crouches (bob), hops (all), all three feet kick fast and the tail wags.",
+    "sleeping": "The head lies on its mittens and the bottom has tipped to the side. It only breathes."
+   }
+  },
+  "grown": {
+   "about": "It stands on its two big fists, upside down: the body rises from the shoulders, and three feet kick in the air and juggle three glowing blocks. Its head is low on the left, the right way up, and looks left. The tail with its fan is on the right.",
+   "box": [
+    270,
+    -90,
+    580,
+    570
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the fists. dy<0 is a jump from the fists. sy squashes and stretches.",
+     "at": [
+      469.6,
+      445.0
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-balance": {
+     "what": "Everything above the fists. dy>0 bends the arms, like a push-up in a handstand. deg<0 sways left, deg>0 sways right: it keeps its balance.",
+     "ids": [
+      "grown-torso-hold",
+      "grown-arm-far",
+      "grown-arm-near",
+      "grown-head-hold"
+     ],
+     "at": [
+      469.6,
+      365.3
+     ],
+     "range": {
+      "dy": [
+       -5,
+       24
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "grown-torso": {
+     "what": "The upright body with legs and tail, bending at the shoulders. deg>0 tips over to the right, deg<0 to the left. The head stays.",
+     "at": [
+      512.8,
+      310.6
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 78
+     }
+    },
+    "grown-body": {
+     "what": "The body breathes.",
+     "at": [
+      522.4,
+      305.8
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-leg-left": {
+     "at": [
+      533.0,
+      200.2
+     ],
+     "sleep": {
+      "deg": 12
+     },
+     "follows": {
+      "joint": "grown-shin-left",
+      "deg": 0.5
+     }
+    },
+    "grown-shin-left": {
+     "what": "Its shin and foot, from the knee. deg>0 stretches it straight up, deg<0 bends it down to the left. Kicks a pixel. The thigh follows by half.",
+     "at": [
+      506.1,
+      161.8
+     ],
+     "range": {
+      "deg": [
+       -30,
+       28
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "grown-leg-middle": {
+     "at": [
+      554.1,
+      186.8
+     ],
+     "sleep": {
+      "deg": 12
+     },
+     "follows": {
+      "joint": "grown-shin-middle",
+      "deg": 0.5
+     }
+    },
+    "grown-shin-middle": {
+     "what": "Its shin and foot, from the knee. Kicks a pixel up. The thigh follows by half.",
+     "at": [
+      552.2,
+      144.5
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-leg-right": {
+     "at": [
+      571.4,
+      200.2
+     ],
+     "sleep": {
+      "deg": -55
+     },
+     "follows": {
+      "joint": "grown-shin-right",
+      "deg": 0.5
+     }
+    },
+    "grown-shin-right": {
+     "what": "Its shin and foot, from the knee. deg<0 stretches it straight up, deg>0 bends it down to the right. Kicks a pixel. The thigh follows by half.",
+     "at": [
+      611.7,
+      177.2
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 40
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail at the hip. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      565.6,
+      230.9
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -122
+     }
+    },
+    "grown-tail2": {
+     "what": "The end of the tail with the fan. deg<0 lifts it.",
+     "at": [
+      617.4,
+      281.8
+     ],
+     "range": {
+      "deg": [
+       -22,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-fan": {
+     "what": "The fan of pixels at the end of the tail. It wags, and sx, sy open it wide.",
+     "at": [
+      659.7,
+      260.7
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ],
+      "sx": [
+       0.8,
+       1.18
+      ],
+      "sy": [
+       0.8,
+       1.18
+      ]
+     },
+     "sleep": {
+      "deg": 20,
+      "sx": 0.85,
+      "sy": 0.85
+     }
+    },
+    "grown-fist-far": {
+     "what": "The left fist, on the ground. It can be lifted a bit and tap or push the ground. dy<0 lifts it.",
+     "at": [
+      394.7,
+      440.2
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "dx": [
+       -12,
+       6
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "grown-fist-near": {
+     "what": "The big right fist, on the ground. dy<0 lifts it a bit, to tap or push the ground.",
+     "at": [
+      523.4,
+      440.2
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "dx": [
+       -4,
+       12
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "grown-ear-near": {
+     "what": "The big scale on the right side of the head, like an ear. deg<0 raises it, deg>0 lets it hang. The other one mirrors it.",
+     "at": [
+      473.4,
+      269.3
+     ],
+     "range": {
+      "deg": [
+       -26,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 30
+     }
+    },
+    "grown-ear-far": {
+     "at": [
+      375.5,
+      254.0
+     ],
+     "sleep": {
+      "deg": -22
+     },
+     "follows": {
+      "joint": "grown-ear-near",
+      "deg": -0.8
+     }
+    },
+    "grown-feelers": {
+     "what": "The two thin feelers on the nose. They twitch.",
+     "at": [
+      367.8,
+      290.4
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "grown-eyes": {
+     "what": "Both eyes on their stalks. dy<0 pops them up in surprise, dy>0 pulls them in.",
+     "at": [
+      412.0,
+      253.0
+     ],
+     "range": {
+      "dy": [
+       -12,
+       8
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 10,
+      "deg": -6
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks. dx<0 left, dx>0 at the human or right.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      412.0,
+      206.9
+     ],
+     "range": {
+      "dx": [
+       -3,
+       9
+      ],
+      "dy": [
+       -6,
+       7
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with eyes, ears and feelers. deg>0 lifts the nose, deg<0 lowers it.",
+     "at": [
+      479.2,
+      302.0
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ],
+      "dx": [
+       -8,
+       6
+      ],
+      "dy": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 12,
+      "deg": -5
+     }
+    },
+    "grown-pixel-left": {
+     "what": "The glowing block above the left foot. dy<0 flies up, dy>0 falls onto the foot. deg spins it.",
+     "at": [
+      465.8,
+      48.5
+     ],
+     "range": {
+      "dx": [
+       -40,
+       40
+      ],
+      "dy": [
+       -30,
+       16
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     }
+    },
+    "grown-pixel-middle": {
+     "what": "The glowing block above the middle foot. dy<0 flies up, dy>0 falls onto the foot. deg spins it.",
+     "at": [
+      554.1,
+      15.9
+     ],
+     "range": {
+      "dx": [
+       -40,
+       40
+      ],
+      "dy": [
+       -30,
+       16
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     }
+    },
+    "grown-pixel-right": {
+     "what": "The glowing block above the right foot. dy<0 flies up, dy>0 falls onto the foot. deg spins it.",
+     "at": [
+      655.8,
+      63.9
+     ],
+     "range": {
+      "dx": [
+       -40,
+       40
+      ],
+      "dy": [
+       -30,
+       16
+      ],
+      "deg": [
+       -40,
+       40
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "juggling-off": {
+     "what": "the three blocks are gone, only while it sleeps",
+     "show": [],
+     "hide": [
+      "grown-juggling"
+     ]
+    }
+   },
+   "asleep": [
+    "juggling-off"
+   ],
+   "raise": {
+    "grown-fist-far": {
+     "deg": 30,
+     "dx": -80,
+     "dy": -150
+    }
+   },
+   "ideas": {
+    "idle": "It sways a little on its fists (balance, torso), the three shins kick the blocks lazily one after the other (pixel-left, -middle, -right), the fan wags.",
+    "working": "It juggles fast: shin-left, shin-middle and shin-right kick in turn, and each block flies up and spins just after its foot hits it. The balance bobs in the rhythm.",
+    "needs-you": "It pushes itself up (balance), turns its pupils to the human, tilts the head and taps the ground with fist-near, while the blocks hang still.",
+    "startled": "The eyes pop up, all three legs stretch, the fan opens and the blocks jump. The torso nearly tips over to the right and comes back.",
+    "celebrating": "It crouches (balance), jumps off its fists (all), all legs stretch out, the blocks fly high and spin, the fan opens wide, mouth open.",
+    "sleeping": "The body has tipped over to the right and lies on the ground with loose feet, the head rests on a fist. Only the body breathes."
+   }
+  },
+  "last": {
+   "about": "A calm giant, seen from the front. It carries its whole body in the air on two enormous fists, with its three feet folded under it. Its fan of pixels stands behind it like a rising sun.",
+   "box": [
+    680,
+    -70,
+    520,
+    550
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole giant, fixed at the fists. sy squashes and stretches. It hardly ever jumps.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -20,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "last-lift": {
+     "what": "Everything between the fists: it carries its whole body in the air on its arms. dy<0 lifts it higher, dy>0 lowers it. deg sways.",
+     "ids": [
+      "last-fan-hold",
+      "last-body-hold",
+      "last-arm-left",
+      "last-arm-right",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      330
+     ],
+     "range": {
+      "dy": [
+       -16,
+       22
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 44
+     }
+    },
+    "last-blade-1": {
+     "at": [
+      940,
+      240
+     ],
+     "sleep": {
+      "deg": 50.2
+     },
+     "follows": {
+      "joint": "last-fan",
+      "deg": {
+       "dx": -3.0
+      }
+     }
+    },
+    "last-blade-2": {
+     "at": [
+      940,
+      240
+     ],
+     "sleep": {
+      "deg": 33.5
+     },
+     "follows": {
+      "joint": "last-fan",
+      "deg": {
+       "dx": -2.0
+      }
+     }
+    },
+    "last-blade-3": {
+     "at": [
+      940,
+      240
+     ],
+     "sleep": {
+      "deg": 16.7
+     },
+     "follows": {
+      "joint": "last-fan",
+      "deg": {
+       "dx": -1.0
+      }
+     }
+    },
+    "last-blade-5": {
+     "at": [
+      940,
+      240
+     ],
+     "sleep": {
+      "deg": -16.7
+     },
+     "follows": {
+      "joint": "last-fan",
+      "deg": {
+       "dx": 1.0
+      }
+     }
+    },
+    "last-blade-6": {
+     "at": [
+      940,
+      240
+     ],
+     "sleep": {
+      "deg": -33.5
+     },
+     "follows": {
+      "joint": "last-fan",
+      "deg": {
+       "dx": 2.0
+      }
+     }
+    },
+    "last-blade-7": {
+     "at": [
+      940,
+      240
+     ],
+     "sleep": {
+      "deg": -50.2
+     },
+     "follows": {
+      "joint": "last-fan",
+      "deg": {
+       "dx": 3.0
+      }
+     }
+    },
+    "last-fan": {
+     "what": "The huge fan of pixels behind it. dx>0 opens it wider, dx<0 closes it, and the blades follow. sy and sx make it glow bigger.",
+     "at": [
+      940,
+      240
+     ],
+     "range": {
+      "dx": [
+       -14,
+       3
+      ],
+      "sx": [
+       0.94,
+       1.05
+      ],
+      "sy": [
+       0.94,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "sx": 0.9
+     }
+    },
+    "last-leg-left": {
+     "what": "The left leg, folded under the body in the air. It swings a little. The other one mirrors it.",
+     "at": [
+      900,
+      325
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 0,
+      "deg": 0
+     }
+    },
+    "last-leg-right": {
+     "at": [
+      980,
+      325
+     ],
+     "sleep": {
+      "dy": 0,
+      "deg": 0
+     },
+     "follows": {
+      "joint": "last-leg-left",
+      "deg": -1
+     }
+    },
+    "last-leg-middle": {
+     "what": "The middle foot, with the sole to the human. It bobs up and down.",
+     "at": [
+      940,
+      325
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": -4
+     }
+    },
+    "last-body": {
+     "what": "The chest breathes, slowly and deeply.",
+     "at": [
+      940,
+      340
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "last-fist-left": {
+     "what": "The enormous left fist, like a pillar on the ground. dy<0 lifts it a little for a heavy, slow tap.",
+     "at": [
+      777,
+      445
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-fist-right": {
+     "what": "The enormous right fist, like a pillar on the ground. dy<0 lifts it a little for a heavy, slow tap.",
+     "at": [
+      1103,
+      445
+     ],
+     "range": {
+      "dy": [
+       -14,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-ear-left": {
+     "what": "The left scale at the head, like an ear. The other one mirrors it.",
+     "at": [
+      888,
+      206
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -18
+     }
+    },
+    "last-ear-right": {
+     "at": [
+      992,
+      206
+     ],
+     "sleep": {
+      "deg": 18
+     },
+     "follows": {
+      "joint": "last-ear-left",
+      "deg": -1
+     }
+    },
+    "last-whisker-left": {
+     "what": "The long feeler that hangs down on the left like an old master's mustache. It swings. The other one mirrors it.",
+     "at": [
+      928,
+      222
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-whisker-right": {
+     "at": [
+      952,
+      222
+     ],
+     "sleep": {
+      "deg": 0
+     },
+     "follows": {
+      "joint": "last-whisker-left",
+      "deg": -1
+     }
+    },
+    "last-eyes": {
+     "what": "Both eyes on their stalks. dy<0 raises them, dy>0 pulls them in.",
+     "at": [
+      940,
+      180
+     ],
+     "range": {
+      "dy": [
+       -9,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 11
+     }
+    },
+    "last-pupils": {
+     "what": "Where it looks, under heavy lids.",
+     "ids": [
+      "last-pupil-left",
+      "last-pupil-right"
+     ],
+     "at": [
+      940,
+      155
+     ],
+     "range": {
+      "dx": [
+       -7,
+       7
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The calm head. It nods with dy, and tilts with deg.",
+     "at": [
+      940,
+      250
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": -3
+     }
+    },
+    "last-arm-right-up": {
+     "at": [
+      1000,
+      235
+     ],
+     "what": "the arm on the right of the picture. The fist is a joint of its own and has to go with it",
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a deep, friendly laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-right-up": {
+     "deg": -95
+    },
+    "last-fist-right": {
+     "deg": -160,
+     "dx": 24,
+     "dy": -400,
+     "sx": 0.85,
+     "sy": 0.85
+    }
+   },
+   "ideas": {
+    "idle": "It hovers on its arms: lift goes up and down very slowly, the fan opens and closes a little, the whiskers swing.",
+    "working": "It does slow push-ups in the air (lift), the fan opens with each one, and the feet bob in the rhythm.",
+    "needs-you": "The pupils look at the human, the head tilts, and fist-right taps the ground once, heavily.",
+    "startled": "The eyes rise, the fan closes for a moment (fan dx<0) and opens again. It stays where it is.",
+    "celebrating": "It sinks (lift), then pushes itself up high, the fan opens as wide as it can, and it laughs.",
+    "sleeping": "It has sat down on the ground between its fists, with its head low and the fan folded. Only the body breathes."
+   }
+  }
+ }
+}

@@ -1,0 +1,1114 @@
+{
+ "about": "A cockatrice with the wide head and blue-violet skin of a toad, and the comb, beak, feet and copper feathers of a rooster. It wears amber sunglasses, because its look could kill. It is cool and kind: every movement is slow and relaxed, and nothing upsets it.",
+ "forms": {
+  "baby": {
+   "about": "A round chick with the wide head of a toad, on two short feet, looking left. A drop of amber hangs over its right eye like a lens that's too big. The other eye is bare, so it politely looks to the side.",
+   "box": [
+    0,
+    90,
+    400,
+    380
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 crouches over the feet, deg<0 leans forward (left).",
+     "ids": [
+      "baby-tail-hold",
+      "baby-wing-far-hold",
+      "baby-body-hold",
+      "baby-wing-near-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "dy": [
+       -4,
+       9
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      170,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.95,
+      "sx": 1.03
+     }
+    },
+    "baby-head": {
+     "what": "The big head. deg>0 lifts the beak, deg<0 lowers it. dy>0 sinks onto the body.",
+     "at": [
+      180,
+      385
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "dy": [
+       -6,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 22,
+      "deg": -4
+     }
+    },
+    "baby-comb": {
+     "what": "The small red comb. It bobs.",
+     "at": [
+      165,
+      262
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ]
+     }
+    },
+    "baby-shades": {
+     "what": "The drop of amber with its bark brow over the right eye. dy<0 flies up, so that the eye is wide open. deg tilts it.",
+     "ids": [
+      "baby-lens",
+      "baby-shades"
+     ],
+     "at": [
+      208,
+      262
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-brow": {
+     "what": "The bark brow over the bare left eye. dy<0 lifts it, deg tilts it.",
+     "at": [
+      112,
+      258
+     ],
+     "range": {
+      "dy": [
+       -10,
+       6
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right.",
+     "at": [
+      150,
+      298
+     ],
+     "range": {
+      "dx": [
+       -5,
+       9
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     }
+    },
+    "baby-wing-near": {
+     "what": "The near wing, a stub with three copper feathers. deg<0 lifts it to the right.",
+     "at": [
+      232,
+      372
+     ],
+     "range": {
+      "deg": [
+       -50,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-wing-far": {
+     "what": "The far wing, at the left. deg>0 lifts it to the left.",
+     "at": [
+      106,
+      374
+     ],
+     "range": {
+      "deg": [
+       -6,
+       50
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The short lizard's tail with green copper feathers at its end. deg wags.",
+     "at": [
+      228,
+      402
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-leg-far": {
+     "what": "The far foot.",
+     "at": [
+      136,
+      428
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The near foot.",
+     "at": [
+      202,
+      428
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-hold",
+      "baby-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -138,
+     "dx": 44,
+     "dy": -62,
+     "sx": 1.7,
+     "sy": 1.75
+    },
+    "baby-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes and politely looks to the side, so that nothing happens to you. Once the amber drop slips a bit, and it lifts its head until it sits right again.",
+    "needs-you": "It holds its near wing up high, right of its head, and keeps it there. Calm face, the bare eye looks at you for once. Only the wing waves a little.",
+    "startled": "The amber drop and both brows fly up, one tiny hop. Then it pushes the drop back with a nod.",
+    "celebrating": "It hops, both wings flap. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "It has sunk over its feet, the head is down, the eyes are closed. Slow breaths.",
+    "stuck": "It lies there with eyes OPEN and dazed, and the amber drop has slipped off its eye. Only the feet twitch."
+   },
+   "fallen": {
+    "turn": 92,
+    "pose": {
+     "baby-head": {
+      "deg": 8
+     },
+     "baby-shades": {
+      "deg": 14,
+      "dy": -12,
+      "dx": 6
+     },
+     "baby-brow": {
+      "dy": -10,
+      "deg": -8
+     },
+     "baby-wing-near": {
+      "deg": -30
+     },
+     "baby-wing-far": {
+      "deg": 60
+     },
+     "baby-tail": {
+      "deg": -70,
+      "sx": 0.8
+     },
+     "baby-leg-far": {
+      "deg": 12
+     },
+     "baby-leg-near": {
+      "deg": -14
+     },
+     "baby-comb": {
+      "deg": -14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two rooster's legs, looking left, very relaxed. Amber sunglasses under a brow of bark, a red comb combed back, copper wings hanging down at its sides, a lizard's tail that ends in green copper feathers.",
+   "box": [
+    290,
+    -60,
+    460,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      480,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back, relaxed.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-far-hold",
+      "grown-body-hold",
+      "grown-wing-near-hold",
+      "grown-hackles-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      482,
+      380
+     ],
+     "range": {
+      "dy": [
+       -3,
+       13
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 50
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      482,
+      378
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.96,
+      "sx": 1.03
+     }
+    },
+    "grown-head": {
+     "what": "The head with comb and sunglasses. deg>0 lifts the beak, deg<0 lowers it. A slow nod is its way to say yes.",
+     "at": [
+      462,
+      272
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "dx": [
+       -5,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 24,
+      "deg": -7
+     }
+    },
+    "grown-comb": {
+     "what": "The red comb, combed back like hair. It bobs after each nod.",
+     "at": [
+      470,
+      150
+     ],
+     "range": {
+      "deg": [
+       -5,
+       8
+      ]
+     }
+    },
+    "grown-wattles": {
+     "what": "The two red wattles under its beak, like a loose tie. They swing.",
+     "at": [
+      430,
+      262
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-hackles": {
+     "what": "The copper feathers around its neck. They rise a little with sy.",
+     "at": [
+      455,
+      258
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.08
+      ]
+     }
+    },
+    "grown-shades": {
+     "what": "The amber sunglasses with the bark brow. dy<0 lifts them, so that the eyes are wide open. dy>0 lowers the brow, very relaxed. deg tilts them.",
+     "ids": [
+      "grown-lens",
+      "grown-shades"
+     ],
+     "at": [
+      453.0,
+      165.5
+     ],
+     "range": {
+      "dy": [
+       -10,
+       3
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right.",
+     "at": [
+      444.0,
+      186.2
+     ],
+     "range": {
+      "dx": [
+       -5,
+       9
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near wing, from the shoulder. deg<0 lifts it to the right.",
+     "at": [
+      535.8,
+      269.0
+     ],
+     "range": {
+      "deg": [
+       -40,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing, at the left. deg>0 lifts it to the left.",
+     "at": [
+      409.8,
+      274.4
+     ],
+     "range": {
+      "deg": [
+       -6,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-tail": {
+     "what": "The lizard's tail, from the rump. deg<0 lifts it.",
+     "at": [
+      540,
+      372
+     ],
+     "range": {
+      "deg": [
+       -10,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -4,
+      "dy": -44
+     }
+    },
+    "grown-plume": {
+     "what": "The green copper feathers at the end of the tail. They sway.",
+     "at": [
+      667,
+      340
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The far leg, from the hip.",
+     "at": [
+      446,
+      345
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-shin-far": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      438,
+      443
+     ]
+    },
+    "grown-leg-near": {
+     "what": "The near leg, from the hip.",
+     "at": [
+      518,
+      345
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-shin-near": {
+     "follows": {
+      "joint": "grown-hip",
+      "sy": {
+       "dy": -0.0085
+      }
+     },
+     "at": [
+      522,
+      443
+     ]
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-hold",
+      "grown-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -134,
+     "dx": 54,
+     "dy": -26,
+     "sx": 1.25,
+     "sy": 1.4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, nods very slowly, and looks a bit to the side. Once the sunglasses tilt a little and it lifts its beak until they sit right.",
+    "working": "It nods along to a slow beat that only it can hear. Comb and wattles bob after it.",
+    "needs-you": "It holds its near wing up high, right of its head, and keeps it there. A calm, relaxed face. Only the wing waves a little.",
+    "startled": "The sunglasses fly up, the comb jumps. Then it acts as if nothing had happened.",
+    "celebrating": "It jumps with both wings up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "It has sat down over its feet like a hen, the head has sunk into the feathers, the eyes behind the amber are closed. Slow, deep breaths.",
+    "stuck": "Flat on its back, the sunglasses have slipped up, its eyes are OPEN and dazed. Feet twitch."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "grown-head": {
+      "deg": 10
+     },
+     "grown-comb": {
+      "deg": -34
+     },
+     "grown-shades": {
+      "deg": 7,
+      "dy": -12
+     },
+     "grown-wing-near": {
+      "deg": 4
+     },
+     "grown-wing-far": {
+      "deg": 50
+     },
+     "grown-tail": {
+      "deg": 128,
+      "sx": 0.85,
+      "sy": 0.85
+     },
+     "grown-plume": {
+      "deg": -20
+     },
+     "grown-leg-far": {
+      "deg": 14
+     },
+     "grown-leg-near": {
+      "deg": -12
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "Huge and wide, on two wings that it leans on like arms, and on its hind legs. It looks left. Amber as big as a windshield runs across its whole face, under one long brow of bark. A heavy mantle of copper plates covers its back.",
+   "box": [
+    515,
+    -110,
+    770,
+    580
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, mantle, tail and head together, above the limbs. dy>0 sinks down.",
+     "ids": [
+      "last-tail-hold",
+      "last-body-hold",
+      "last-mantle-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -1.5,
+       1.5
+      ]
+     },
+     "sleep": {
+      "dy": 40
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body. Slow and deep.",
+     "at": [
+      960,
+      404
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sx": 1.02
+     }
+    },
+    "last-mantle": {
+     "what": "The copper plates on its back. They breathe with the body and rattle a little: sy lifts them.",
+     "at": [
+      960,
+      404
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.02
+      ],
+      "sy": [
+       0.985,
+       1.035
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The heavy head with comb and windshield. deg>0 lifts the beak, deg<0 lowers it. A very slow nod is its way to say yes.",
+     "at": [
+      900,
+      290
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "dy": [
+       -6,
+       12
+      ],
+      "dx": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -3
+     }
+    },
+    "last-comb": {
+     "what": "The big red comb, combed back. It bobs after each nod.",
+     "at": [
+      837.5,
+      214.5
+     ],
+     "range": {
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "last-wattles": {
+     "what": "The two red wattles under its beak, like a loose tie. They swing.",
+     "at": [
+      807.1,
+      352.2
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.35
+     }
+    },
+    "last-shades": {
+     "what": "The amber windshield with the long bark brow. dy<0 lifts it, so that the eyes are wide open. dy>0 lowers the brow, very relaxed. deg tilts it.",
+     "ids": [
+      "last-lens",
+      "last-shades"
+     ],
+     "at": [
+      828.0,
+      228.8
+     ],
+     "range": {
+      "dy": [
+       -9,
+       3
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks right.",
+     "at": [
+      809.0,
+      246.8
+     ],
+     "range": {
+      "dx": [
+       -4,
+       8
+      ],
+      "dy": [
+       -3,
+       5
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The near wing that it leans on like an arm, from the shoulder. It stays on the ground.",
+     "at": [
+      956,
+      262
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-arm-near-in": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      935,
+      440
+     ]
+    },
+    "last-hand-near": {
+     "what": "The near hand, copper claws. deg>0 lifts the claws to tap them.",
+     "at": [
+      940,
+      430
+     ],
+     "range": {
+      "deg": [
+       -1,
+       7
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The far wing that it leans on. It can lift it left of its head: deg>0.",
+     "at": [
+      792,
+      262
+     ],
+     "range": {
+      "deg": [
+       -2,
+       5
+      ]
+     }
+    },
+    "last-arm-far-in": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0052
+      }
+     },
+     "at": [
+      773,
+      440
+     ]
+    },
+    "last-hand-far": {
+     "what": "The far hand, copper claws.",
+     "at": [
+      778,
+      430
+     ],
+     "range": {
+      "deg": [
+       -4,
+       7
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The hind leg.",
+     "at": [
+      1100,
+      330
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-shin-near": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.006
+      }
+     },
+     "at": [
+      1105,
+      440
+     ]
+    },
+    "last-tail": {
+     "what": "The short lizard's tail that rises behind it. deg sways.",
+     "at": [
+      1110,
+      340
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 5
+     }
+    },
+    "last-plume": {
+     "what": "The green copper feathers at the end of the tail.",
+     "at": [
+      1147,
+      250
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-hold",
+      "last-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 148,
+     "dx": -64,
+     "dy": -10,
+     "sx": 1.1,
+     "sy": 1.15
+    },
+    "last-hand-far": {
+     "deg": -12,
+     "sx": 0.8,
+     "sy": 0.85
+    }
+   },
+   "ideas": {
+    "idle": "It breathes deeply, the copper plates lift and settle. A very slow nod, and a look to the side.",
+    "working": "It taps its near claws to a slow beat and nods along.",
+    "needs-you": "It holds its far wing up high, left of its head, and keeps it there. A calm face. Only the hand waves a little.",
+    "startled": "The windshield flies up, the plates rattle. Then it sinks back with a nod.",
+    "celebrating": "One heavy hop with everything, and the far wing goes up. eyes-glad and mouth-open are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "It has lain down on its belly, the chin rests on the ground, the eyes behind the amber are closed. Very slow breaths move the plates.",
+    "stuck": "It lies flat, the windshield has slipped up, and its eyes stay OPEN and dazed the whole time: eyes-closed is never on, no blink. Claws twitch."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-all": {
+      "sy": 0.8
+     },
+     "last-head": {
+      "deg": -14
+     },
+     "last-shades": {
+      "dy": -9,
+      "deg": -3
+     },
+     "last-arm-far": {
+      "deg": 40
+     },
+     "last-arm-near": {
+      "deg": -10
+     },
+     "last-leg-near": {
+      "deg": -20
+     },
+     "last-tail": {
+      "deg": 60
+     }
+    }
+   }
+  }
+ }
+}

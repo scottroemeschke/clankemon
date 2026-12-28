@@ -1,0 +1,1156 @@
+{
+ "about": "A raven that has swallowed the northern lights: they hang out under its beak as a thick, glowing beard with curls. It's innocent, much too innocent: brows up, beak shut, eyes somewhere else.",
+ "forms": {
+  "baby": {
+   "about": "A round ball of a chick, seen from the front, on two pink feet. The head is more than half of it. One curl of glowing light hangs from its chin over its chest. It has swallowed something that it shouldn't have, holds its beak shut and looks up and away.",
+   "box": [
+    15,
+    105,
+    320,
+    365
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      172,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg<0 leans to the left, deg>0 to the right.",
+     "ids": [
+      "baby-tail",
+      "baby-body-hold",
+      "baby-wing-left-hold",
+      "baby-wing-right-hold",
+      "baby-beard-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      172,
+      438
+     ],
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      172,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.05,
+      "sy": 0.96
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the beak. deg<0 tilts it to the left, deg>0 to the right. dy<0 stretches up, dy>0 sinks into the body.",
+     "at": [
+      172,
+      376
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 21
+     }
+    },
+    "baby-crest": {
+     "what": "The two white feathers on its crown. deg sways them.",
+     "at": [
+      172,
+      248
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -16
+     }
+    },
+    "baby-beard": {
+     "what": "The one curl of light under its beak. deg sways it, sy above 1 stretches it.",
+     "at": [
+      172,
+      366
+     ],
+     "range": {
+      "deg": [
+       -10,
+       12
+      ],
+      "sx": [
+       0.94,
+       1.1
+      ],
+      "sy": [
+       0.92,
+       1.12
+      ]
+     },
+     "sleep": {
+      "dy": 8,
+      "sy": 0.9
+     }
+    },
+    "baby-wing-left": {
+     "what": "The stub of a wing on the left. deg>0 lifts it outward to the left, deg<0 presses it to the body.",
+     "at": [
+      116,
+      374
+     ],
+     "range": {
+      "deg": [
+       -6,
+       55
+      ]
+     },
+     "sleep": {
+      "deg": 3,
+      "dy": 4
+     }
+    },
+    "baby-wing-right": {
+     "what": "The stub of a wing on the right. deg<0 lifts it outward to the right, deg>0 presses it to the body.",
+     "at": [
+      224,
+      374
+     ],
+     "range": {
+      "deg": [
+       -55,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -3,
+      "dy": 4
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dx>0 to the right, dy<0 up. It looks away, very innocently, and then quickly at you.",
+     "ids": [
+      "baby-pupil-left",
+      "baby-pupil-right"
+     ],
+     "at": [
+      168,
+      312
+     ],
+     "range": {
+      "dx": [
+       -3,
+       12
+      ],
+      "dy": [
+       -2,
+       12
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them even higher: who, me? dy>0 lowers them.",
+     "at": [
+      176,
+      276
+     ],
+     "range": {
+      "dy": [
+       -6,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-foot-left": {
+     "what": "The left foot. deg<0 lifts the toes at the left: it taps.",
+     "at": [
+      158,
+      444
+     ],
+     "range": {
+      "deg": [
+       -3,
+       12
+      ]
+     }
+    },
+    "baby-foot-right": {
+     "what": "The right foot. deg<0 lifts the toes at the right: it taps.",
+     "at": [
+      188,
+      444
+     ],
+     "range": {
+      "deg": [
+       -12,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open in a big laugh, for celebrating, and light shines out of it. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-right": {
+     "deg": -136,
+     "dx": 14,
+     "dy": 8,
+     "sx": 1.5,
+     "sy": 2.0
+    },
+    "baby-head": {
+     "deg": -6
+    },
+    "baby-hip": {
+     "deg": -2
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, its eyes wander from the upper left to the right and up again, as if nothing had happened. Once it swallows: the head sinks a little, and the curl jumps.",
+    "needs-you": "It holds one little wing straight up next to its head, and looks at you with raised brows: fine, it was me.",
+    "celebrating": "It ducks until 0.3 seconds, then one quick hop: at 0.6 seconds it is at the top, both wings out. At 0.95 seconds it is back on the ground (all dy 0) and squashes a little. Mouth-open and eyes-glad from 0.4 to 1.7 seconds. The curl swings after.",
+    "sleeping": "The head has sunk down onto the body, tilted to one side, the feathers hang. Only the slow breath, and the curl moves with it."
+   }
+  },
+  "grown": {
+   "about": "A tall raven on two pink legs that looks to the left, with its beak in the air and its chest out. A big glowing beard in three thick locks with curls hangs from under its beak down to its knees. Elegant and calm, and it pretends that it knows nothing about that light.",
+   "box": [
+    290,
+    -20,
+    480,
+    495
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      550,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-wing-back-hold",
+      "grown-body-hold",
+      "grown-wing-hold",
+      "grown-beard-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      552,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       18
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 42
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body.",
+     "at": [
+      550,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.03
+     }
+    },
+    "grown-tail": {
+     "what": "The tail, points down right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      602,
+      352
+     ],
+     "range": {
+      "deg": [
+       -16,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": -27
+     }
+    },
+    "grown-head": {
+     "what": "The head with the beak, looks left. deg>0 lifts the beak even higher, deg<0 lowers it. dy>0 pulls it in.",
+     "at": [
+      492,
+      226
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -8,
+       8
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -15,
+      "dy": 26,
+      "dx": 4
+     }
+    },
+    "grown-crest": {
+     "what": "The three feathers on its crown. deg<0 raises them, deg>0 lays them flat.",
+     "at": [
+      512,
+      124
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-beard": {
+     "what": "The whole beard of light. deg>0 swings it to the left, deg<0 to the right. sx above 1 ruffles it up.",
+     "at": [
+      456,
+      212
+     ],
+     "range": {
+      "deg": [
+       -7,
+       8
+      ],
+      "sx": [
+       0.94,
+       1.1
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "sy": 0.82
+     }
+    },
+    "grown-lock-small": {
+     "what": "The small lock in front, with its curl. deg>0 swings it to the left.",
+     "at": [
+      414,
+      216
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ],
+      "sy": [
+       0.93,
+       1.08
+      ]
+     }
+    },
+    "grown-lock-big": {
+     "what": "The big lock with the big curl. deg>0 swings it to the left.",
+     "at": [
+      450,
+      214
+     ],
+     "range": {
+      "deg": [
+       -6,
+       8
+      ],
+      "sy": [
+       0.95,
+       1.05
+      ]
+     }
+    },
+    "grown-lock-back": {
+     "what": "The lock over its chest. deg<0 swings it to the right.",
+     "at": [
+      490,
+      216
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "sy": [
+       0.93,
+       1.08
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The folded wing at its side, points down right. deg<0 lifts it, deg>0 presses it down.",
+     "at": [
+      530,
+      268
+     ],
+     "range": {
+      "deg": [
+       -16,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-wing-back": {
+     "what": "The other wing, pink inside, hidden behind the body. deg<0 lifts it up behind the head, far.",
+     "at": [
+      532,
+      278
+     ],
+     "range": {
+      "deg": [
+       -30,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dx>0 to the right, dy<0 up. It looks away, very innocently, and then quickly at you.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      446,
+      160
+     ],
+     "range": {
+      "dx": [
+       -10,
+       4
+      ],
+      "dy": [
+       -3,
+       8
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them: who, me? dy>0 lowers them.",
+     "at": [
+      446,
+      128
+     ],
+     "range": {
+      "dy": [
+       -7,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "grown-leg-front": {
+     "what": "The left leg, a tiny step.",
+     "at": [
+      516,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-leg-back": {
+     "what": "The right leg, a tiny step.",
+     "at": [
+      588,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "grown-thigh-front": {
+     "at": [
+      516,
+      340
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": {
+       "dy": 1
+      },
+      "sy": {
+       "dy": -0.012
+      }
+     }
+    },
+    "grown-thigh-back": {
+     "at": [
+      588,
+      340
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": {
+       "dy": 1
+      },
+      "sy": {
+       "dy": -0.012
+      }
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open in a big laugh, for celebrating, and light shines out of it. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-back": {
+     "deg": -112,
+     "dx": 44,
+     "dy": -22,
+     "sx": 1.5,
+     "sy": 1.5
+    },
+    "grown-head": {
+     "deg": -4,
+     "dx": -4
+    }
+   },
+   "ideas": {
+    "idle": "It breathes and looks around innocently: the pupils go to the front, up, and back to you. Once it lifts its beak and the beard ruffles up, wide, and settles again. The locks sway one after the other.",
+    "working": "It nods along in a calm rhythm, the beard swings a little late, the wing twitches as if it were counting something.",
+    "needs-you": "It has lifted one wing high behind its head, so that the pink inside shows, and looks at you with raised brows. The tip waves a little.",
+    "celebrating": "It crouches until 0.3 seconds, then one elegant hop, at the top at 0.65 seconds with the wings lifted and the beard swinging wide. On the ground again at 1.0 seconds (all dy 0). Mouth-open and eyes-glad from 0.45 to 1.8 seconds: it can't keep the secret any longer.",
+    "sleeping": "It has sat down over its legs, the beak rests on its beard, which lies on the ground. Slow breath."
+   }
+  },
+  "last": {
+   "about": "A giant raven from the front, looking to the left. It stands on two pink feet and leans on its two folded wings like on pillars: their bent joints are higher than its head. Its beard of light fills the whole front, five thick locks with curls. Heavy, old and satisfied, it moves slowly.",
+   "box": [
+    655,
+    -85,
+    615,
+    555
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      935,
+      445
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything between the wings: body, beard and head. dy>0 sinks down, deg leans to the left or the right. The wings bend with it.",
+     "ids": [
+      "last-body-hold",
+      "last-beard-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      935,
+      400
+     ],
+     "range": {
+      "dy": [
+       -3,
+       16
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the heavy body.",
+     "at": [
+      930,
+      404
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sx": 1.04
+     }
+    },
+    "last-tail": {
+     "what": "The short tail behind it.",
+     "at": [
+      950,
+      350
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "sy": 0.7
+     }
+    },
+    "last-head": {
+     "what": "The head with the beak, looks left. deg>0 lifts the beak, deg<0 lowers it onto the beard. dy>0 pulls it in between the shoulders.",
+     "at": [
+      935,
+      200
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dy": [
+       -8,
+       12
+      ],
+      "dx": [
+       -8,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 26,
+      "dx": 0
+     }
+    },
+    "last-crest": {
+     "what": "The three long feathers on its crown. deg<0 raises them, deg>0 lays them flat.",
+     "at": [
+      935,
+      112
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-beard": {
+     "what": "The whole beard of light. sx above 1 ruffles it up, wide. deg sways it a little.",
+     "at": [
+      915,
+      205
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sx": [
+       0.96,
+       1.07
+      ],
+      "sy": [
+       0.96,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.8,
+      "sx": 1.06,
+      "dy": 0
+     }
+    },
+    "last-lock-far": {
+     "what": "The small lock at the left with its curl. deg>0 swings it to the left.",
+     "at": [
+      846,
+      214
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ],
+      "sy": [
+       0.93,
+       1.08
+      ]
+     }
+    },
+    "last-lock-back": {
+     "what": "The small lock at the right with its curl. deg<0 swings it to the right.",
+     "at": [
+      968,
+      206
+     ],
+     "range": {
+      "deg": [
+       -10,
+       8
+      ],
+      "sy": [
+       0.93,
+       1.08
+      ]
+     }
+    },
+    "last-lock-big": {
+     "what": "The biggest lock, with the biggest curl, at the left. deg>0 swings it to the left.",
+     "at": [
+      880,
+      212
+     ],
+     "range": {
+      "deg": [
+       -3,
+       6
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     }
+    },
+    "last-lock-mid": {
+     "what": "The lock in the middle. deg swings it.",
+     "at": [
+      916,
+      212
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     }
+    },
+    "last-lock-right": {
+     "what": "The big lock at the right. deg<0 swings it to the right.",
+     "at": [
+      948,
+      212
+     ],
+     "range": {
+      "deg": [
+       -6,
+       4
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     }
+    },
+    "last-wing-near-hold": {
+     "at": [
+      1090,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0026
+      }
+     }
+    },
+    "last-wing-far-hold": {
+     "at": [
+      770,
+      445
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0026
+      }
+     }
+    },
+    "last-wing-near": {
+     "what": "The right wing, it leans on it. deg<0 lifts it off the ground, outward to the right.",
+     "at": [
+      1016,
+      172
+     ],
+     "range": {
+      "deg": [
+       -10,
+       2
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The left wing, it leans on it. deg>0 lifts it off the ground, outward to the left.",
+     "at": [
+      860,
+      186
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks to the left, dx>0 to the right, dy<0 up. It looks away, very innocently, and then quickly at you.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      880,
+      168
+     ],
+     "range": {
+      "dx": [
+       -3,
+       7
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them: who, me? dy>0 lowers them.",
+     "at": [
+      880,
+      134
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "last-leg-far": {
+     "what": "The left leg.",
+     "at": [
+      876,
+      360
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The right leg.",
+     "at": [
+      996,
+      360
+     ],
+     "range": {
+      "deg": [
+       -2,
+       2
+      ]
+     }
+    },
+    "last-thigh-far": {
+     "at": [
+      876,
+      320
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": {
+       "dy": 1
+      },
+      "sy": {
+       "dy": -0.014
+      }
+     }
+    },
+    "last-thigh-near": {
+     "at": [
+      996,
+      320
+     ],
+     "follows": {
+      "joint": "last-hip",
+      "dy": {
+       "dy": 1
+      },
+      "sy": {
+       "dy": -0.014
+      }
+     }
+    }
+   },
+   "fallen": {
+    "turn": 176,
+    "pose": {
+     "last-wing-near": {
+      "deg": -34
+     },
+     "last-wing-far": {
+      "deg": 34
+     },
+     "last-head": {
+      "deg": 12,
+      "dy": -14
+     },
+     "last-crest": {
+      "deg": 12
+     },
+     "last-lock-far": {
+      "deg": 18
+     },
+     "last-lock-back": {
+      "deg": -16
+     },
+     "last-lock-big": {
+      "deg": 9
+     },
+     "last-lock-right": {
+      "deg": -9
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open in a big laugh, for celebrating, and light shines out of it. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -124,
+     "dx": 44,
+     "dy": 14,
+     "sx": 0.84,
+     "sy": 0.84
+    },
+    "last-hip": {
+     "deg": -2
+    },
+    "last-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "Slow, deep breath. The locks sway one after the other, like a curtain. It looks at you from the corner of its eye and then away again, very innocently.",
+    "working": "It sways its weight slowly from one wing to the other, and the beard swings along, a little late.",
+    "needs-you": "It has lifted one giant wing straight up next to its head and keeps it there. It looks at you calmly, brows raised.",
+    "celebrating": "It sinks down until 0.35 seconds, then it rises, both wings lift off to the sides, the beard ruffles up wide and light shines out of its open beak: mouth-open and eyes-glad from 0.5 to 2 seconds. One short, heavy hop. All dy back to 0 at 1.2 seconds.",
+    "sleeping": "It has sunk down between its wings, the beak lies on the beard, and the curls lie on the ground. Very slow breath."
+   }
+  }
+ }
+}

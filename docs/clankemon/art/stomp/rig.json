@@ -1,0 +1,1195 @@
+{
+ "about": "An upright, stocky bear with smooth dolphin skin, a dolphin's tail fluke, a pink dorsal fin on its head and a mane of sea foam. About 60 cm tall and 14 kg, strong and springy, with a wild rhythm: its feet are polished metal and ring like drums when it taps or stomps. It throws a glowing crescent moon like a boomerang.",
+ "forms": {
+  "baby": {
+   "about": "The baby sits on the ground, both feet stretched out toward the viewer, and looks a bit to the left. Its raised hand on the left plays with a tiny glowing crescent moon.",
+   "box": [
+    10,
+    150,
+    310,
+    320
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      446
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The belly. Use it to breathe.",
+     "at": [
+      170,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.97,
+      "sx": 1.02
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and fin. deg<0 leans it to the left and lowers the nose, deg>0 leans it to the right. dy>0 sinks it onto the belly.",
+     "at": [
+      170,
+      382
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -5,
+       16
+      ],
+      "dx": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dy": 15
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 flicks it outward.",
+     "at": [
+      124,
+      284
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 flicks it outward.",
+     "at": [
+      218,
+      286
+     ],
+     "range": {
+      "deg": [
+       -12,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-fin": {
+     "what": "The small pink fin on its head. deg<0 raises it, deg>0 folds it back.",
+     "at": [
+      172,
+      280
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-arm-far": {
+     "what": "The raised arm on the left, with the little moon. deg>0 lifts it, deg<0 lowers it to the ground.",
+     "at": [
+      140,
+      396
+     ],
+     "range": {
+      "deg": [
+       -30,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "baby-moon": {
+     "what": "The little moon, which hovers over that hand. It goes along with the arm. deg spins it, dy<0 tosses it up.",
+     "at": [
+      72,
+      362
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "dx": [
+       -10,
+       8
+      ],
+      "dy": [
+       -60,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 14,
+      "dx": 4,
+      "dy": 2
+     }
+    },
+    "baby-arm-near": {
+     "what": "The other arm, on the right, resting on its foot. deg<0 lifts the hand toward its belly.",
+     "at": [
+      204,
+      392
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot, sole toward the viewer. deg wiggles it.",
+     "at": [
+      126,
+      440
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot, sole toward the viewer. deg wiggles it.",
+     "at": [
+      204,
+      440
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-tail": {
+     "what": "The small dolphin tail behind it, on the right. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      196,
+      418
+     ],
+     "range": {
+      "deg": [
+       -18,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a happy open mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 35,
+     "dx": -12,
+     "dy": -10
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with baby-body, blinks, and its little moon bobs and turns slowly over the hand.",
+    "needs-you": "It waves baby-arm-far with the moon high up, tilts baby-head to the right, and wiggles both feet, one after the other.",
+    "celebrating": "It tosses the moon up with a full spin, hops with baby-all, mouth open, and catches the moon again.",
+    "sleeping": "The head is sunk onto the belly, the arm with the moon lies low, and only baby-body breathes. The moon glows beside it."
+   }
+  },
+  "grown": {
+   "about": "It stands upright on two short legs and looks to the left, with a smirk. Its left hand is open and a crescent moon hovers above it, the other fist is on its hip. The toes of the left foot are up, because it taps a beat with it.",
+   "box": [
+    250,
+    20,
+    560,
+    460
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      555,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, arms, mane and head. dy>0 crouches, and all the way down it sits on the ground. deg<0 leans to the left, forward.",
+     "at": [
+      522,
+      392
+     ],
+     "range": {
+      "dy": [
+       -3,
+       37
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 37
+     }
+    },
+    "grown-body": {
+     "what": "The trunk only. Use it to breathe.",
+     "at": [
+      522,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.02
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, fin and face. deg<0 lowers the nose, deg>0 lifts it. dy>0 sinks it into the mane.",
+     "at": [
+      520,
+      272
+     ],
+     "range": {
+      "deg": [
+       -16,
+       12
+      ],
+      "dy": [
+       -5,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -14,
+      "dy": 12
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 turns it outward.",
+     "at": [
+      466,
+      188
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 turns it outward.",
+     "at": [
+      570,
+      186
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-fin": {
+     "what": "The pink dolphin fin on top of the head. deg<0 raises it, deg>0 folds it back.",
+     "at": [
+      516,
+      184
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-ruff": {
+     "what": "The mane of sea foam around the neck. sy>1 makes it bristle, deg swings it.",
+     "at": [
+      520,
+      272
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ],
+      "sx": [
+       0.98,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "grown-tail": {
+     "what": "The dolphin tail behind it, on the right, with a fluke. deg<0 lifts it, deg>0 lowers it. dy>0 goes along when it sits down.",
+     "at": [
+      566,
+      390
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ],
+      "dy": [
+       -3,
+       20
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": 4
+     }
+    },
+    "grown-arm-far": {
+     "what": "The whole arm on the left, whose open hand carries the hovering moon. deg>0 lifts it, deg<0 lowers it in front of the body.",
+     "at": [
+      482,
+      296
+     ],
+     "range": {
+      "deg": [
+       -40,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "grown-arm-far-low": {
+     "what": "The forearm and hand of that arm, from the elbow. deg>0 bends it toward the head, deg<0 stretches it out to the left. For a throw: first deg>0, then quickly deg<0.",
+     "at": [
+      430,
+      318
+     ],
+     "range": {
+      "deg": [
+       -45,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -28
+     }
+    },
+    "grown-moon": {
+     "what": "The glowing crescent moon. It hovers above the hand and goes along with the arm. deg spins it like a boomerang, dx<0 and dy<0 throw it away to the upper left. It always comes back.",
+     "at": [
+      388,
+      180
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "dx": [
+       -70,
+       8
+      ],
+      "dy": [
+       -60,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 30,
+      "dx": 4,
+      "dy": 16
+     }
+    },
+    "grown-arm-near": {
+     "what": "The arm on the right, with its fist on the hip. deg<0 moves the elbow outward and up, deg>0 pulls it in.",
+     "at": [
+      576,
+      284
+     ],
+     "range": {
+      "deg": [
+       -12,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-arm-near-low": {
+     "what": "The forearm and fist of that arm, from the elbow. deg<0 lowers the fist, deg>0 lifts it to the chest.",
+     "at": [
+      642,
+      318
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-sound": {
+     "what": "Three pink sound waves to the left of the tapping foot. sx and sy from 0 (gone) to 1.2. Let them grow with every tap.",
+     "at": [
+      404,
+      436
+     ],
+     "range": {
+      "sx": [
+       0,
+       1.2
+      ],
+      "sy": [
+       0,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sx": 0,
+      "sy": 0
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks at the human.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      500,
+      219
+     ],
+     "range": {
+      "dx": [
+       -3,
+       5
+      ],
+      "dy": [
+       -2,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both eyebrows. dy<0 raises them in surprise, dy>0 makes it look determined.",
+     "ids": [
+      "grown-brow-far",
+      "grown-brow-near"
+     ],
+     "at": [
+      500,
+      204
+     ],
+     "range": {
+      "dy": [
+       -9,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": -7
+     }
+    },
+    "grown-thigh-far": {
+     "what": "The upper leg on the left. dy>0 goes along when it crouches (about half as much as the hip).",
+     "at": [
+      478,
+      380
+     ],
+     "range": {
+      "dy": [
+       -2,
+       12
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "grown-foot-far": {
+     "what": "The metal foot on the left, which rings like a drum. The heel stays on the ground and the toes are up. deg<0 taps them onto the ground, deg>0 lifts them higher.",
+     "at": [
+      494,
+      443
+     ],
+     "range": {
+      "deg": [
+       -13,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "grown-thigh-near": {
+     "what": "The upper leg on the right. dy>0 goes along when it crouches (about half as much as the hip).",
+     "at": [
+      574,
+      380
+     ],
+     "range": {
+      "dy": [
+       -2,
+       12
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "grown-foot-near": {
+     "what": "The metal foot on the right, flat on the ground. deg>0 lifts the toes, and the heel stays.",
+     "at": [
+      610,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh or shout",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 10,
+     "dx": 8,
+     "dy": -30,
+     "sx": 1.2,
+     "sy": 1.2
+    },
+    "grown-arm-far-low": {
+     "deg": 15
+    },
+    "grown-arm-near": {
+     "deg": -100
+    },
+    "grown-arm-near-low": {
+     "deg": -40
+    }
+   },
+   "ideas": {
+    "idle": "It breathes with grown-body, the moon turns and bobs over the hand, the fluke swings with grown-tail, and it blinks.",
+    "working": "It drums a beat: grown-foot-far taps fast and grown-sound grows with every tap, grown-hip and grown-head nod along, and the moon spins on.",
+    "needs-you": "It lifts grown-arm-far with the moon, looks at the human with grown-pupils and raised grown-brows, tilts the head, and taps the foot twice.",
+    "startled": "grown-hip leans back, brows and ears go up, grown-ruff bristles, and the moon jumps out of the hand and is caught again.",
+    "celebrating": "It crouches, throws the moon to the upper left with grown-arm-far-low, jumps with an open mouth while the moon spins, catches it, and lands with both feet ringing.",
+    "sleeping": "It sits on the ground with the head sunk into the mane, the arm low, the sound gone, and the moon as a night light in front of it."
+   }
+  },
+  "last": {
+   "about": "It stands on two wide legs like a pitcher just before the throw, and looks to the left with glowing eyes and bared teeth. The left arm reaches toward the target, and the right one holds a crescent moon behind it that's half as big as itself.",
+   "box": [
+    610,
+    -95,
+    660,
+    575
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      445
+     ],
+     "range": {
+      "dy": [
+       -42,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, arms, mane and head. dy>0 crouches, and all the way down it sits on the ground. deg<0 leans to the left, forward.",
+     "at": [
+      905,
+      372
+     ],
+     "range": {
+      "dy": [
+       -3,
+       48
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 48
+     }
+    },
+    "last-body": {
+     "what": "The trunk only. Use it to breathe.",
+     "at": [
+      905,
+      372
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.02
+     }
+    },
+    "last-head": {
+     "what": "The head with ears, fin and face. deg<0 lowers the nose, deg>0 lifts it. dy>0 sinks it into the mane.",
+     "at": [
+      880,
+      240
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -5,
+       14
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 14
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 turns it outward.",
+     "at": [
+      822,
+      136
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 turns it outward.",
+     "at": [
+      944,
+      140
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-fin": {
+     "what": "The pink fin with the crest of white foam on top of the head. sy>1 makes it bristle, deg swings it. deg<0 forward, deg>0 back.",
+     "at": [
+      882,
+      140
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "sy": [
+       0.8,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 5,
+      "sy": 0.82
+     }
+    },
+    "last-ruff": {
+     "what": "The mane of sea foam around the neck. sy>1 makes it bristle, deg swings it.",
+     "at": [
+      880,
+      240
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.92,
+       1.1
+      ],
+      "sx": [
+       0.98,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.94
+     }
+    },
+    "last-tail": {
+     "what": "The dolphin tail behind it, on the right, with a fluke. deg<0 lifts it, deg>0 lowers it. dy>0 goes along when it sits down.",
+     "at": [
+      952,
+      352
+     ],
+     "range": {
+      "deg": [
+       -12,
+       5
+      ],
+      "dy": [
+       -3,
+       20
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": 3
+     }
+    },
+    "last-arm-far": {
+     "what": "The whole arm on the left, reaching toward the target with spread claws. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      832,
+      214
+     ],
+     "range": {
+      "deg": [
+       -36,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -30
+     }
+    },
+    "last-arm-far-low": {
+     "what": "The forearm and claws of that arm, from the elbow. deg>0 bends it up, deg<0 lowers it.",
+     "at": [
+      780,
+      262
+     ],
+     "range": {
+      "deg": [
+       -30,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "last-arm-near": {
+     "what": "The whole arm on the right, which holds the big moon up and back, ready to throw. deg<0 lifts it, deg>0 lowers it to the right.",
+     "at": [
+      984,
+      214
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-arm-near-low": {
+     "what": "The forearm, fist and moon, from the elbow. deg<0 swings the moon to the left, over its head, deg>0 swings it to the right and down. More than 26 is only for sleeping, with the moon small.",
+     "at": [
+      1080,
+      258
+     ],
+     "range": {
+      "deg": [
+       -14,
+       70
+      ]
+     },
+     "sleep": {
+      "deg": 70
+     }
+    },
+    "last-moon": {
+     "what": "The giant crescent moon in the fist. dy<0 lets it fly up out of the fist, deg spins it around its middle. For a full spin it has to be up in the air first. While it sleeps, the moon is small and rests under the fist: that is what dy>6, dx>20 and sx, sy<0.9 are for, and nothing else.",
+     "at": [
+      1103,
+      112
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "dx": [
+       -10,
+       50
+      ],
+      "dy": [
+       -60,
+       80
+      ],
+      "sx": [
+       0.6,
+       1.05
+      ],
+      "sy": [
+       0.6,
+       1.05
+      ]
+     },
+     "sleep": {
+      "dx": 48,
+      "dy": 78,
+      "sx": 0.6,
+      "sy": 0.6,
+      "deg": -70
+     }
+    },
+    "last-teeth": {
+     "what": "The bared teeth of the closed mouth. sy near 0.1 closes the lips to a calm line, only for sleeping. Up to 1.12 for a wider snarl.",
+     "at": [
+      846,
+      210
+     ],
+     "range": {
+      "sy": [
+       0.1,
+       1.12
+      ]
+     },
+     "sleep": {
+      "sy": 0.1
+     }
+    },
+    "last-sound": {
+     "what": "Pink sound waves to the left of the stomping foot. sx and sy from 0 (gone) to 1.2. Let them grow with every stomp.",
+     "at": [
+      748,
+      428
+     ],
+     "range": {
+      "sx": [
+       0,
+       1.2
+      ],
+      "sy": [
+       0,
+       1.2
+      ]
+     },
+     "sleep": {
+      "sx": 0,
+      "sy": 0
+     }
+    },
+    "last-brows": {
+     "what": "Both eyebrows. dy<0 raises them, dy>0 makes it look angrier.",
+     "ids": [
+      "last-brow-far",
+      "last-brow-near"
+     ],
+     "at": [
+      860,
+      155
+     ],
+     "range": {
+      "dy": [
+       -8,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -8
+     }
+    },
+    "last-thigh-far": {
+     "what": "The upper leg on the left. dy>0 goes along when it crouches (about half as much as the hip).",
+     "at": [
+      836,
+      364
+     ],
+     "range": {
+      "dy": [
+       -2,
+       14
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "last-foot-far": {
+     "what": "The metal foot on the left, flat on the ground. The heel stays. deg>0 lifts the toes, back to 0 stomps them down, and it rings.",
+     "at": [
+      868,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-thigh-near": {
+     "what": "The upper leg on the right. dy>0 goes along when it crouches (about half as much as the hip).",
+     "at": [
+      976,
+      364
+     ],
+     "range": {
+      "dy": [
+       -2,
+       14
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "last-foot-near": {
+     "what": "The metal foot on the right, flat on the ground. deg>0 lifts the toes, and the heel stays.",
+     "at": [
+      1036,
+      444
+     ],
+     "range": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a roar. Otherwise it bares its closed teeth",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 25,
+     "dx": -2,
+     "dy": -20,
+     "sx": 1.2,
+     "sy": 1.2
+    },
+    "last-arm-near": {
+     "deg": -15,
+     "dy": -20
+    }
+   },
+   "ideas": {
+    "idle": "Slow, heavy breathing with last-body and last-hip, the moon sways with last-arm-near, the tail swings, and the crest of foam follows a little later.",
+    "working": "It aims: last-arm-far moves up and down for the exact line, last-arm-near-low winds up with the moon, and last-foot-far stomps a beat with last-sound.",
+    "needs-you": "It lifts the moon high with last-arm-near and last-arm-near-low, raises the head and the brows, and stomps twice with last-foot-far.",
+    "startled": "last-hip leans back, crest and mane bristle, the claws come up, and the moon jumps out of the fist and is caught again.",
+    "celebrating": "It crouches deep, throws the moon straight up with a full spin, roars with mouth-open, both arms up, catches it, and stomps so that both feet ring.",
+    "sleeping": "It sits on the ground, head deep in the mane, crest flat, claws on the ground, and the moon rests small under its fist as a night light."
+   }
+  }
+ }
+}

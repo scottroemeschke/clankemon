@@ -1,0 +1,2195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#15132b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0b1e" media="(prefers-color-scheme: dark)">
+<title>Clankemon: hatch, collect, and breed animated digital pets as you work in your coding harness of choice</title>
+<meta name="description" content="Hatch, collect, and breed animated digital pets as you work in your coding harness of choice. Free and open source, for Windows, Mac and Linux.">
+<link rel="canonical" href="https://clankemon.dev/">
+<!-- What people see when somebody shares the address. `clankemon-tools pictures share` makes the picture. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clankemon.dev/">
+<meta property="og:site_name" content="Clankemon">
+<meta property="og:title" content="Clankemon">
+<meta property="og:description" content="Hatch, collect, and breed animated digital pets as you work in your coding harness of choice.">
+<meta property="og:image" content="https://clankemon.dev/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of creatures: a fox made of woolen bricks, a tarsier in a hedge, an owl with a heart for a face, a dog that is a mop, and two more">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="16x16" href="art/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="art/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="art/favicon-192.png">
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// The one place for the name, the date and the two addresses.
+// While an address is empty, its buttons say that it's coming, and lead to "Get it".
+// The name is also in <title>, in the description above, and in the text for people without JavaScript.
+// ─────────────────────────────────────────────────────────────────────────────
+const SITE = {
+  headline: 'Hatch, collect, and breed animated digital pets as you work in your coding harness of choice.',   // for the picture that's shared (`clankemon-tools pictures share`). It's also in <title>, and the longer one is in <h1> below
+  name: 'Clankemon',   // the program
+  one: 'clankemon',     // one creature
+  many: 'clankemon',   // several
+  ready: 'January 1, 2027',
+  readyShort: 'January 1',
+  download: 'https://github.com/scottroemeschke/clankemon/releases/latest',        // the installer for Windows, on GitHub
+  github: 'https://github.com/scottroemeschke/clankemon',          // the project on GitHub
+  install: false,      // true: "Copy agent install instructions" copies install.md. Until then it only says that it's to do
+}
+</script>
+<script>
+// Light or dark: the system decides, unless you've chosen here before. This runs before anything is painted.
+try { const mode = localStorage.getItem('clankemon-mode'); if (mode === 'light' || mode === 'dark') document.documentElement.dataset.mode = mode } catch {}
+// Which system this is, so that the button for the download can name it before anything is painted. An iPad says that
+// it's a Mac, and has touch. On a phone, a tablet or something unknown, it's nothing. Once there's a download, it's
+// only for Windows, so on a Mac and on Linux the button says "Get it", and leads to how it's built.
+{
+  const ua = navigator.userAgent, said = navigator.userAgentData?.platform || ua, touch = navigator.maxTouchPoints > 1
+  const os = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || navigator.userAgentData?.mobile ? '' : /Win/i.test(said) ? 'Windows' : /Mac/i.test(said) ? (touch ? '' : 'Mac') : /Linux|X11|CrOS/i.test(said) ? 'Linux' : ''
+  if (os) document.documentElement.dataset.os = os
+  if (SITE.download && os && os !== 'Windows') document.documentElement.dataset.way = 'get'
+}
+// The font is asked for right away. Opened as a file, a browser wouldn't allow that.
+if (location.protocol !== 'file:') document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous', href: 'font/bricolage-grotesque.woff2' }))
+</script>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(font/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* While the font loads, Arial stands in, stretched to the same width, so that the text doesn't jump. */
+@font-face{font-family:"Bricolage Stand-in";src:local("Arial");size-adjust:104%;font-weight:200 500}
+@font-face{font-family:"Bricolage Stand-in";src:local("Arial Bold"),local("Arial");size-adjust:97%;font-weight:600 800}
+
+/* ── All colors, for light and for dark ──────────────────────────────────────
+   The first value is for light, the second for dark. The system decides which, and the button at the top can
+   say otherwise: it sets data-mode on <html>. The creatures have dark outlines, so in the dark they get a soft
+   light behind them (--halo), and black shapes get a lighter ground (--tile). */
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#eceaf8,#17142f); --panel:light-dark(#f8f7fe,#25214b);
+  --ink:light-dark(#2d2748,#f1efff); --soft:light-dark(#575175,#b9b4dc);
+  --line:light-dark(#2d274826,#ffffff26); --edge:light-dark(#2d2748,#8b83c9);
+  --yolk:#fdc224; --on-yolk:#2d2748; --yolk-edge:light-dark(#2d2748,#fdc224); --yolk-over:#ffd457;
+  --pink:light-dark(#e0468a,#ff7fb2); --mint:#5fdcc9;
+  --desk:light-dark(#d3d0f1,#332e69); --chrome:light-dark(#f8f7fe,#48427f); --chrome-ink:light-dark(#2d2748,#f1efff);
+  --frame:light-dark(#2d2748,#0f0d22); --term:light-dark(#15132b,#0e0c20); --sheet:light-dark(#f8f7fe,#c9c4ee);
+  --shade:light-dark(#2d274855,#000000b0); --halo:light-dark(#fff0,#b3a8ff40);
+  --tile:light-dark(#ffffffb0,#9a92d6); --tile-on:light-dark(#f8f7fe,#e4e0ff);
+  --get:light-dark(#15132b,#0d0b1e); --get-ink:#f1efff; --get-soft:#b9b4dc; --deep:light-dark(#07060f,#040308);
+  --foot:light-dark(#2d2748,#eceaf8); --foot-ink:light-dark(#f1efff,#2d2748);
+  --pad:clamp(20px,5vw,64px); --out:cubic-bezier(.23,1,.32,1); --quick:.2s; --soft-time:.3s;
+}
+:root[data-mode=light]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 "Bricolage Grotesque","Bricolage Stand-in",ui-rounded,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.6vw,3.9rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--panel);padding:8px 14px;border-radius:8px}
+
+/* Buttons are drawn like the creatures: one dark outline, one flat color. */
+.btn{display:inline-flex;align-items:center;gap:.55em;min-height:48px;padding:.5em 1.15em;border:2.5px solid var(--edge);border-radius:999px;font-weight:700;font-size:1rem;line-height:1.1;text-decoration:none;white-space:nowrap;transition:transform .16s var(--out),background-color .16s}
+.btn:active{transform:scale(.97)}
+/* The yellow one is a sticker with an edge below it, and it gives way when you press it. */
+.btn.main{background:var(--yolk);color:var(--on-yolk);border-color:var(--yolk-edge);box-shadow:0 4px 0 var(--press,var(--edge))}
+.btn.main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--press,var(--edge))}
+.btn.side{background:transparent}
+[data-os=Windows] .os::after{content:" for Windows"}[data-os=Mac] .os::after{content:" for Mac"}[data-os=Linux] .os::after{content:" for Linux"}
+[data-way=get] .os>span{display:none}[data-way=get] .os::before{content:"Get it"}
+.os:not(:root[data-os] *)::after{content:""}
+.btn small{font-size:.78em;font-weight:600;padding:.25em .6em;border-radius:99px;background:var(--on-yolk);color:#fff}
+.btn.side small{background:transparent;border:1.5px solid currentColor;color:inherit}
+@media (hover:hover){.btn.main:hover{background:var(--yolk-over)}.btn.side:hover,.icon:hover{background:color-mix(in srgb,currentColor 10%,transparent)}}
+
+.bar-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--get) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:14px}
+/* In the bar, only the download stands out. The rest is quiet. */
+.top .icon{border-color:transparent}
+.quiet{font-weight:700;font-size:1rem;text-decoration:none;padding:.5em .7em;border-radius:99px;display:inline-flex;align-items:center;gap:.5em}
+@media (hover:hover){.quiet:hover{background:color-mix(in srgb,currentColor 10%,transparent)}}
+.icon{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px solid var(--edge);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .16s var(--out),background-color .16s}
+.icon:active{transform:scale(.94)}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.icon .on,.icon[data-is=on] .off,.icon[data-is=waits] .off{display:none}
+.icon[data-is=on] .on,.icon[data-is=waits] .on{display:block}
+#sound[data-is=on]{background:var(--yolk);color:var(--on-yolk);border-color:var(--yolk-edge)}
+#sound[data-is=waits]{border-style:dashed}
+/* Somebody clicked a creature while the sound is off. */
+#sound.here{box-shadow:0 0 0 5px color-mix(in srgb,var(--yolk) 70%,transparent)}
+@media (prefers-reduced-motion:no-preference){#sound.here{animation:here .8s var(--out) 2}}
+@keyframes here{0%{box-shadow:0 0 0 0 var(--yolk);rotate:0deg}20%{rotate:-10deg}45%{rotate:9deg}70%{rotate:-4deg}100%{box-shadow:0 0 0 14px #fdc22400;rotate:0deg}}
+#mode .sun,:root[data-shows=dark] #mode .moon{display:none}
+:root[data-shows=dark] #mode .sun{display:block}
+/* A label until it's ready. On a phone it's a strip below the bar. */
+.early{margin-right:auto;margin-left:4px;padding:.32em .8em;border-radius:7px;background:var(--yolk);color:var(--on-yolk);font-size:.92rem;font-weight:800;line-height:1.2;letter-spacing:-.01em;rotate:-1.5deg}
+@media (max-width:860px){.top{display:grid;grid-template-columns:auto 1fr}.top nav{justify-self:end}.early{grid-row:2;grid-column:1/-1;margin:0 calc(-1*var(--pad)) -14px;padding:.4em;border-radius:0;text-align:center;rotate:none}}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.6rem;letter-spacing:-.035em;line-height:1;text-decoration:none}
+.brand svg{width:46px;height:46px;flex:none;overflow:visible}
+.brand .pupil{transition:transform .25s var(--out)}
+@media (prefers-reduced-motion:no-preference){.brand .looks-out{transform-box:fill-box;transform-origin:center;animation:blink 7s 2s infinite}}
+@keyframes blink{0%,95.5%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+/* Light and dark blend into each other, quickly, where the browser can do that. */
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--quick)}
+.top nav{display:flex;gap:6px;align-items:center}
+.top .btn{min-height:46px;font-size:1rem;margin-left:8px}
+
+/* The top: one picture, the egg that hatches, next to the headline. */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,33vw,460px);gap:24px clamp(16px,3vw,48px);align-items:end;padding-block:clamp(20px,3.4vw,52px) clamp(56px,7vw,104px)}
+/* The name is the title, and the sentence under it is part of the same headline. */
+h1 .name{display:block;font-size:clamp(3.4rem,8vw,7.2rem);line-height:.86;letter-spacing:-.045em}
+h1 .pitch{display:block;font-size:clamp(1.3rem,2.25vw,2.05rem);line-height:1.14;letter-spacing:-.02em;font-weight:700;max-width:29ch;margin-top:.55em;text-wrap:balance}
+.gh{width:1.25em;height:1.25em;flex:none}
+.sys{display:none;width:1.1em;height:1.1em;flex:none}:root:not([data-os=Mac],[data-os=Linux]) .sys.windows,[data-os=Mac] .sys.mac,[data-os=Linux] .sys.lin{display:block}
+.btn.plain{flex-basis:100%;width:fit-content;flex-grow:0;border-color:transparent;background:none;color:var(--soft);font:inherit;font-weight:700;font-size:.95rem;min-height:40px;padding-inline:0;border-width:0;margin-top:-4px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.25em}
+.cta{max-width:34rem}
+.many{font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.45;max-width:31rem;margin-top:clamp(14px,1.6vw,22px);color:var(--soft)}.many b{color:var(--ink)}
+.many b{font-weight:800}
+.lede{color:var(--soft);line-height:1.45;max-width:34rem;margin-top:10px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,2.4vw,32px)}
+.nest{position:relative;aspect-ratio:1/1.02;container-type:size;margin-bottom:14px}
+.nest>*{position:absolute;left:50%;bottom:7%;translate:-50% 0}
+.nest .egg svg{height:112cqh;width:auto;display:block;overflow:visible}
+.nest .baby svg{height:88cqh;width:auto;display:block;overflow:visible}
+.nest .sh{height:7cqh}
+.nest::before{content:"";position:absolute;inset:4% 4% 2%;border-radius:50%;background:radial-gradient(closest-side,var(--halo),#fff0)}
+.nest{touch-action:pan-y}
+.picker{display:flex;align-items:center;justify-content:center;gap:14px}
+.picker button{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--edge);background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .16s var(--out)}
+.picker button{box-shadow:0 3px 0 var(--edge)}.picker button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.picker svg{width:20px;height:20px}
+.who.ask{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;max-width:calc(100vw - 32px);padding:.7em 1.2em;border-radius:99px;background:#17142f;color:#fff;border:2px solid #a79fe0;font-weight:700;pointer-events:none;opacity:0;transform:translate(-50%,12px);transition:opacity var(--quick),transform var(--soft-time) var(--out)}
+#toast[data-on]{opacity:1;transform:translate(-50%,0)}
+/* The egg waits, and wobbles now and then as if somebody's inside. The button below it rocks along, and is the
+   warmest thing on the first screen. Pressed, it says "Hatching…" and then "Hatched", in the same place, and is
+   then clearly nothing to press anymore. */
+#hatch{min-width:11.5rem;height:62px;padding:0 1.6em;border-radius:99px;border:2.5px solid #17142f;background:#ff7fb2;color:#2d1433;font:inherit;font-weight:800;font-size:1.45rem;letter-spacing:-.02em;cursor:pointer;box-shadow:0 5px 0 #a79fe0;transform-origin:50% 100%;transition:transform .18s var(--out),background-color var(--soft-time),color var(--soft-time),border-color var(--soft-time),box-shadow var(--soft-time)}
+#hatch[data-state=ready]:active{transform:translateY(4px);box-shadow:0 1px 0 #a79fe0}
+#hatch:not([data-state=ready]){cursor:default;background:#0000;box-shadow:none;border-color:#fff3;color:var(--soft)}
+#hatch[data-state=hatched]{transform:scale(.72);border-color:#0000}#hatch[data-state=hatched] span::before{content:"\2713\00a0"}
+.nest .egg{transform-origin:50% 92%}.mine:not([data-waits]) .nest{cursor:default}.mine[data-waits] .nest{cursor:pointer}
+@keyframes rock{0%,15%,to{transform:rotate(0)}3%{transform:rotate(-5deg)}6%{transform:rotate(4.5deg)}9%{transform:rotate(-3deg)}12%{transform:rotate(1.5deg)}}
+@media (prefers-reduced-motion:no-preference){
+  .mine[data-waits] .nest .egg:not(.was),.mine[data-waits] #hatch{animation:rock 4.6s 1.2s infinite}
+  @media (hover:hover){.mine[data-waits] #hatch:hover{animation:none;transform:scale(1.07) rotate(-2deg)}}
+  .mine[data-waits] #hatch:active{animation:none}
+}
+.mine>.ctl{min-height:66px;align-items:center}
+.who{min-width:6.5ch;min-height:1.7rem;display:grid;place-items:center;text-align:center;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.mine>.note{text-align:center;color:var(--soft);font-size:.95rem;margin-top:8px}
+.mine>.ctl{display:flex;justify-content:center;gap:8px;margin-top:12px;min-height:40px}
+.wide{display:inline}
+
+section{padding-block:clamp(40px,5vw,76px)}
+/* The text always stands below its heading, never beside it. */
+.head{display:grid;gap:clamp(14px,1.8vw,22px);margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--soft);max-width:44rem;font-size:1.2rem;line-height:1.5}
+.head p b{color:var(--ink);font-weight:700}
+
+/* Which agents it works with. "New" has a dashed edge, like everything here that's still a promise. */
+#agents .reads{grid-template-columns:minmax(0,1fr)}#agents h2{max-width:20ch}
+#agents .text b{color:var(--ink);font-weight:700}
+.agents{width:100%;border-collapse:collapse;border-top:2.5px solid var(--ink);text-align:left;line-height:1.3}
+.agents th,.agents td{padding:12px 14px 12px 0;border-bottom:1.5px solid var(--line);vertical-align:baseline}
+.agents th:last-child,.agents td:last-child{padding-right:0}
+.agents thead th{font-size:.95rem;font-weight:600;color:var(--soft)}
+.agents tbody th{font-size:1.2rem;font-weight:700}
+.agents td{color:var(--soft)}.agents .yes{color:var(--ink);padding-left:1.5em;position:relative}
+.agents .yes::before{content:"";position:absolute;left:.2em;margin-top:.22em;width:.36em;height:.72em;border:solid var(--pink);border-width:0 .17em .17em 0;rotate:42deg}
+.agents small,.key small{display:inline-block;vertical-align:.09em;margin-left:.1em;padding:.12em .6em;border:1.5px dashed currentColor;border-radius:99px;font-size:.8rem;font-weight:600;color:var(--soft);line-height:1.3}
+.key{margin-top:14px;font-size:.95rem;color:var(--soft)}.key small{margin:0 .35em 0 0}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* What it does while your agent works: four moments on one floor. */
+.legend{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;align-self:start}
+.legend button{display:flex;flex-direction:column;justify-content:flex-start;font:inherit;text-align:left;color:var(--soft);background:none;border:0;border-top:4px solid var(--line);padding:12px 8px 6px 0;cursor:pointer;line-height:1.35;font-size:1rem;transition:border-color var(--quick)}
+.legend b{display:block;color:var(--ink);font-size:1.12rem;font-weight:700}
+/* The mark slides from one moment to the next. */
+.legend::before{content:"";position:absolute;top:0;left:0;width:calc((100% - 48px)/5);height:4px;background:var(--ink);transform:translateX(calc(var(--i,0)*(100% + 12px)));transition:transform var(--soft-time) var(--out),opacity var(--quick)}
+.legend[data-at="-1"]::before,.legend:not([data-at])::before{opacity:0}.legend[data-at="1"]{--i:1}.legend[data-at="2"]{--i:2}.legend[data-at="3"]{--i:3}.legend[data-at="4"]{--i:4}
+.pose{align-self:end;width:min(100%,250px);aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center;margin-top:10px}
+.pose svg{width:100%;height:100%;display:block;overflow:visible}
+.aside{margin-top:28px;color:var(--soft);max-width:44rem}
+
+/* A clip: a piece of desktop that goes dark while something happens, like the real scene does. */
+.stage{position:relative;container-type:size;aspect-ratio:2.15/1;border:2.5px solid var(--edge);border-radius:22px;background:var(--desk);overflow:hidden;--k:1;--floor:9%;isolation:isolate;box-shadow:8px 8px 0 var(--edge);background:linear-gradient(#0000 calc(100% - var(--floor) - 5%),color-mix(in srgb,var(--edge) 14%,#0000) 0),var(--desk)}
+.stage>*{position:absolute}
+/* Desktop or terminal: two buttons above the first demo. In a terminal, the scene is one terminal: the agent's lines
+   on the left, and the same creature typed with symbols in a pane beside them. */
+/* One switch with two sides. The light part glides to the side that you see below. */
+.views{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(100%,29rem);margin-bottom:20px;padding:6px;border:2px solid var(--edge);border-radius:24px;background:var(--panel)}
+.views::before{content:"";position:absolute;inset:6px calc(50%) 6px 6px;border-radius:17px;background:#ffc533;transition:transform .38s cubic-bezier(.3,1.35,.5,1)}
+.views:has([data-view=terminal][aria-pressed=true])::before{transform:translateX(100%)}
+.views button{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;min-height:64px;padding:8px 10px;font:inherit;font-weight:800;font-size:1.15rem;line-height:1.1;letter-spacing:-.01em;text-align:left;color:var(--soft);background:none;border:0;border-radius:17px;cursor:pointer;transition:color var(--soft-time)}
+.views small{display:block;font-size:.82rem;font-weight:600;letter-spacing:0}
+.views svg{width:64px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--out)}
+.views .pet{fill:currentColor;stroke:none;font:700 9.5px ui-monospace,Consolas,monospace}
+.views button:hover{color:var(--ink)}.views button:hover svg{transform:translateY(-2px) rotate(-2deg)}
+.views button[aria-pressed=true]{color:#1b1636}
+@media (prefers-reduced-motion:reduce){.views::before,.views svg{transition:none}}
+.typed{position:absolute;right:0;top:0;bottom:0;width:30%;margin:0;display:grid;place-content:center;font:600 clamp(.5rem,2.15cqw,1.4rem)/1.2 ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;color:#fff;border-left:2px solid #ffffff2e;z-index:1;white-space:pre}
+.typed code{font:inherit;display:block}
+.stage:not([data-view=terminal]) .typed{display:none}
+/* The program's own signs above it: a "!", a cross, "zzz" and a star. */
+.signs{position:absolute;inset:0;pointer-events:none;z-index:3}
+.actor .signs img{position:absolute;left:50%;bottom:var(--up);height:var(--wide);width:auto;translate:-50% 0;opacity:0;scale:.5;transform-origin:50% 100%;transition:opacity .16s,scale .3s var(--out)}
+.actor .signs img.on{opacity:1;scale:1}
+#watch[data-view=terminal]{background:var(--term)}
+#watch[data-view=terminal] .actor,#watch[data-view=terminal]>.hear{display:none}
+#watch[data-view=terminal] .w-watch{left:0;top:0;width:70%;height:100%;border:0;border-radius:0;font-size:clamp(.6rem,1.6cqw,1rem)}
+#watch[data-view=terminal] .w-watch header{display:none}
+
+/* The desktop: windows that are as high as what's in them, and a calm ground that the creatures stand on. */
+.win{border:2.5px solid var(--frame);border-radius:12px;background:var(--term);overflow:hidden;z-index:0;font-size:clamp(.6rem,1.45cqw,.92rem)}
+.win header{height:2em;background:var(--chrome);border-bottom:2.5px solid var(--frame);display:flex;align-items:center;gap:.45em;padding-inline:.8em;font-weight:700;color:var(--chrome-ink)}
+.win header i{width:.72em;height:.72em;border-radius:50%;border:2px solid var(--chrome-ink)}
+.win header span{margin-left:.5em}
+.win .lines{padding:.8em 1em;font:500 1em/1.6 ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;color:#cfcbee}
+.win .lines p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .lines b{color:var(--yolk);font-weight:500}
+.win .lines .you{color:#fff}.win .lines .ok{color:var(--mint)}.win .lines .ask{color:var(--yolk)}.win .lines .bad{color:#ff8fb7}
+.win.paper{background:var(--sheet)}
+.win .lines .rule{height:.55em;border-radius:9px;background:#2d274830;margin:.7em 0}
+.w-watch{left:4%;top:8%;width:58%}
+.eyes{position:absolute;opacity:0;display:flex;gap:calc(2.2*var(--k)*1cqh);translate:-50% 0;left:var(--x);bottom:var(--y)}
+.eyes i{width:calc(6.6*var(--k)*1cqh);height:calc(8.6*var(--k)*1cqh);border-radius:50%;background:#fff;position:relative}
+.eyes i::after{content:"";position:absolute;width:46%;height:42%;border-radius:50%;background:#0c0b1c;top:30%;left:var(--p)}
+.eyes.you i::after{left:27%;top:34%}
+.actor{bottom:var(--floor);left:var(--x);height:calc(var(--h)*var(--k)*1cqh);translate:-50% 0;z-index:2}
+.actor .fx,.actor .turn{height:100%}
+.actor svg,.actor img{height:100%;width:auto;display:block;overflow:visible}
+.actor .turn{transition:none}
+.actor[data-flip="1"] .turn{scale:-1 1}
+/* Each drawing stands on the lower edge of its box: site.mjs measured where its lowest point is, also when it lies
+   on its back, and it slides there. The shadow lies on the floor under what touches it, and gets smaller and paler
+   while somebody jumps (--air). */
+svg[data-who]>g{transition:translate .3s var(--out)}
+.sh{position:absolute;left:var(--from,10%);width:var(--wide,80%);top:100%;height:calc(5.5*var(--k,1)*1cqh);translate:0 -50%;z-index:-1;pointer-events:none}
+.sh::before{content:"";position:absolute;inset:0 -9%;border-radius:50%;background:radial-gradient(closest-side,var(--shade),#0000);scale:calc(1 - var(--air,0)*.45);opacity:calc(1 - var(--air,0)*.65)}
+.actor .fx::after{content:"";position:absolute;inset:-8% -14% -2%;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,var(--halo),#fff0);pointer-events:none}
+.glow{left:var(--x);bottom:calc(var(--floor) + var(--up,10)*var(--k)*1cqh);width:calc(var(--d,40)*var(--k)*1cqh);aspect-ratio:1;translate:-50% 50%;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#fffc 30%,color-mix(in srgb,var(--c2) 45%,#0000) 48%,#0000 70%);opacity:0;z-index:1}
+.pillar{left:var(--x);top:-70cqh;bottom:calc(var(--floor) - 1%);width:calc(40*var(--k)*1cqh);translate:-50% 0;opacity:0;z-index:1;filter:blur(calc(.9*1cqh));
+  background:linear-gradient(90deg,#fff0,var(--c1) 14%,#fff 30%,var(--c2) 44%,#fff 50%,var(--c2) 56%,#fff 70%,var(--c1) 86%,#fff0);
+  -webkit-mask-image:linear-gradient(#0000,#000 30%);mask-image:linear-gradient(#0000,#000 30%)}
+.ring{left:var(--x);bottom:calc(var(--floor) - 5cqh*var(--k));width:calc(70*var(--k)*1cqh);height:calc(10*var(--k)*1cqh);translate:-50% 0;border:calc(.8*1cqh) solid #fff;border-radius:50%;opacity:0;z-index:1}
+.ring.two{border-color:var(--c1)}
+.spark{left:var(--x);bottom:calc(var(--floor) + var(--up,28)*var(--k)*1cqh);margin-left:calc(-2.5*var(--k)*1cqh);width:calc(5*var(--k)*1cqh);aspect-ratio:1;opacity:0;z-index:3;background:var(--c,#fff);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+/* Two scenes stand right on the page, without a frame: the one that evolves, and the two with their egg. Light lies
+   on the floor below them. */
+.stage.bare{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;--floor:8%;--x:50%}
+.pool{left:var(--x);bottom:calc(var(--floor) - 8cqh*var(--k));width:calc(var(--pool,120)*var(--k)*1cqh);height:calc(16*var(--k)*1cqh);translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--edge) 30%,#0000),#0000);z-index:0}
+/* While it evolves, the page around it goes dark (.veil, over the whole screen, below the bar at the top), the
+   heading is lit, rays turn behind it, and everything shakes when it lands. */
+.evolve{position:relative;z-index:1;color:var(--ink)}
+.split{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.split .side{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(24px,3vw,38px)}
+.split .text{display:grid;gap:18px;justify-items:start}
+.split .text p{color:var(--soft)}
+.split h2{font-size:clamp(2.4rem,5vw,4.4rem);position:relative}
+.split h2 .lit{position:absolute;inset:0;white-space:nowrap;color:#fff;opacity:0;pointer-events:none;text-shadow:0 0 .12em var(--c1),0 0 .5em var(--c1),0 0 1.1em var(--c1)}
+.evolve h2,.evolve .text p,.evolve figcaption{transition:color .5s}
+.evolve[data-night="1"]:has(#grow[data-plays]){--ink:#f1efff;--soft:#b9b4dc;--edge:#a79fe0;--shade:#000000b0;--yolk-edge:var(--yolk);--press:#8a6a00}
+#grow{width:100%;aspect-ratio:1.06/1;--pool:130;--floor:5%}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .45s}
+.evolve:has(#grow[data-plays]) .veil{opacity:1}
+.veil i,.veil b{position:absolute;inset:0;opacity:0}
+.veil i{background:radial-gradient(ellipse 80% 80% at 50% 55%,#0d0b20,#04030a)}.veil b{background:#fff}
+.rays{left:var(--x);bottom:calc(var(--floor) + var(--up,28)*var(--k)*1cqh);width:300cqh;aspect-ratio:1;translate:-50% 50%;border-radius:50%;opacity:0;z-index:0;
+  background:repeating-conic-gradient(color-mix(in srgb,var(--c1) 75%,#0000) 0 4deg,#0000 7deg 17deg,color-mix(in srgb,var(--c2) 50%,#0000) 19deg 21deg,#0000 24deg 36deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 6%,#0009 30%,#0000 78%);mask-image:radial-gradient(closest-side,#000 6%,#0009 30%,#0000 78%)}
+/* When it waits, out of sight or because you paused it, the light that reaches over the page is gone. */
+#grow:not([data-plays]) :is(.rays,.pillar){visibility:hidden}
+.rays.two{width:210cqh;background:repeating-conic-gradient(#fff9 0 2deg,#0000 5deg 26deg,#fff5 28deg 29deg,#0000 32deg 45deg)}
+/* Its button is the one thing to press here, and as wide as its longest word, so nothing moves when it changes. */
+.split .ctl button{height:54px;min-width:10.4em;padding:0 1.3em;font-size:1.08rem;font-weight:800;background:var(--yolk);color:var(--on-yolk);border:2.5px solid var(--yolk-edge);box-shadow:0 4px 0 var(--press,var(--edge));transition:transform .16s var(--out),border-color .5s,box-shadow .5s}
+.split .ctl button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--press,var(--edge))}
+.ctl button{height:40px;padding:0 1em;font:inherit;font-weight:700;font-size:.9rem;color:var(--ink);background:var(--panel);border:2px solid var(--edge);border-radius:99px;cursor:pointer;white-space:nowrap;transition:transform .16s var(--out)}
+.ctl button:active{transform:scale(.97)}
+/* The button of a clip is below it, and never on it. Its place is there from the start, so nothing jumps. */
+.below{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;margin-top:12px;min-height:40px}
+.below .ctl{margin-left:auto;flex:none}
+.below .cap{line-height:1.25;color:var(--soft);font-size:.95rem;transition:opacity .2s}.below .cap b{display:block;color:var(--ink);font-size:1.12rem;font-weight:700}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:14px 48px;margin-top:14px}
+.under>p{max-width:31rem;color:var(--soft)}
+
+/* Over each creature is a button without a look of its own. While nobody is there to be heard, it lets clicks through. */
+.hear{position:absolute;inset:0;z-index:3;margin:0;padding:0;border:0;background:none;border-radius:18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hear[data-who=""]{pointer-events:none}
+.stage>:not(button,.ctl){pointer-events:none}.stage .hear:not([data-who=""]){pointer-events:auto}
+.hear[data-gone="1"]{visibility:hidden}
+.stage>.hear{inset:auto auto var(--floor) var(--x);height:calc(var(--h)*var(--k)*1cqh);aspect-ratio:1;translate:-50% 0}
+.nest>.hear{inset:auto auto 7% 50%;width:min(76cqh,96cqw);height:90cqh;touch-action:pan-y}
+
+/* Two side notes next to each other: its dream, and its looks. Each is a small picture with its text beside it. */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,4vw,56px);padding-block:clamp(28px,3.4vw,48px)}
+.duo article{display:grid;grid-template-columns:clamp(150px,15vw,190px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:8px clamp(18px,2vw,26px);align-items:start}
+.duo .scene{display:contents}.duo .stage{grid-area:1/1/4/2}
+.duo h2{font-size:clamp(1.35rem,1.9vw,1.6rem);line-height:1.08;letter-spacing:-.025em}
+.duo article>p{color:var(--soft);font-size:1rem;line-height:1.5}.duo article>p b{color:var(--ink);font-weight:700}
+.duo .below{flex-wrap:nowrap;align-self:end;margin-top:6px;min-height:4.4em}.duo .cap{flex:1;min-width:0}.duo .ctl{flex:none}
+/* These two aren't desktops: one creature on a plain floor, with light behind it. */
+.stage.card{aspect-ratio:1;border-radius:18px;box-shadow:5px 5px 0 var(--edge);--floor:15%;background:radial-gradient(ellipse 46% 62% at 50% 58%,color-mix(in srgb,var(--panel) 80%,#0000),#0000 70%),linear-gradient(#0000 calc(100% - var(--floor)),color-mix(in srgb,var(--edge) 13%,#0000) 0),var(--desk)}
+/* What it dreams of is a thought next to its picture, with two small bubbles that lead over to it. */
+.said{position:relative;flex:1 1 9em;min-height:3.4em;display:grid;align-content:center;background:var(--chrome);color:var(--chrome-ink);border:2.5px solid var(--frame);border-radius:18px;padding:.45em .9em;font-weight:600;line-height:1.25;font-size:.9rem}
+.said::before,.said::after{content:"";position:absolute;right:calc(100% + .25em);top:.5em;width:.75em;height:.65em;border-radius:50%;background:var(--chrome);border:2.5px solid var(--frame)}
+.said::after{right:calc(100% + 1.15em);top:.1em;width:.5em;height:.45em;border-width:2px}
+.said small{display:block;font-weight:400;font-size:.9em}
+.said b{font-weight:800}
+#dream canvas{height:100%;width:auto;display:block}
+#dream .rise{left:var(--x);bottom:var(--floor);width:66cqh;height:9cqh;translate:-50% 50%;border-radius:50%;background:radial-gradient(closest-side,#fff,#fff0);opacity:0;z-index:3;pointer-events:none}
+.look{height:100%;aspect-ratio:1;background:var(--looks,none) 0 0/var(--many,1) no-repeat;transition:opacity .35s}
+#looks .actor{cursor:pointer}
+
+/* The three forms, side by side. What it hasn't become yet is a black shape on a tile, with "?" for a name. */
+.forms{display:flex;align-items:flex-end;gap:clamp(12px,1.8vw,24px)}
+.forms figure{display:grid;justify-items:center;gap:8px;font-size:.95rem;font-weight:600;min-width:0}
+.forms .mini{position:relative;display:block;height:calc(var(--s)*var(--z,1));aspect-ratio:1;padding:6%;border:0;border-radius:22%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:var(--tile);color:inherit}
+.forms .mini::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--yolk);opacity:0;pointer-events:none}
+.forms .mini svg{position:relative;height:100%;width:100%;display:block;transition:filter .5s}
+.forms figure[data-known="0"] .mini{cursor:default}
+.forms figure[data-known="0"] .mini svg{filter:brightness(0)}
+.forms figcaption{display:grid;justify-items:center;text-align:center;white-space:nowrap;line-height:1.3}
+.forms figcaption>*{grid-area:1/1;transition:opacity .4s,visibility 0s}
+.forms figcaption i{font-style:normal;font-weight:800;font-size:1.35rem;align-self:start}
+.forms figcaption span span{display:block;font-weight:400;color:var(--soft)}
+.forms figure[data-known="0"] figcaption>span,.forms figure:not([data-known="0"]) figcaption i{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+@media (prefers-reduced-motion:no-preference){
+  .forms figure[data-known="1"]:not(:first-child) .mini{animation:known .8s var(--out)}
+  .forms figure[data-known="1"]:not(:first-child) .mini::after{animation:known-ring .8s var(--out)}
+}
+@keyframes known{0%{transform:scale(.78)}40%{transform:scale(1.16) rotate(-4deg)}100%{transform:none}}
+@keyframes known-ring{0%{opacity:.95;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+
+/* A picture of the real window. It has its own title bar, so it only gets the page's edge and shadow. On a phone it
+   shows its upper left part in a size that can be read, instead of all of it tiny. */
+.shot{margin-top:clamp(28px,4vw,56px)}.shot img{display:block;width:100%;height:auto;border:2.5px solid var(--edge);border-radius:14px;box-shadow:8px 8px 0 var(--edge);background:var(--panel)}
+@media (max-width:620px){.shot picture{display:block;overflow:hidden;border:2.5px solid var(--edge);border-radius:14px;box-shadow:6px 6px 0 var(--edge)}.shot img{width:190%;max-width:none;border:0;border-radius:0;box-shadow:none}}
+
+/* Where the lights go out, the page is dark too. */
+.dark{margin-block:clamp(20px,3vw,44px);border-radius:clamp(24px,5vw,64px);--edge:#a79fe0}
+/* The two and their egg. When the lights go out, they go out on the whole screen, above the bar at the top too: only
+   then is this part above everything else. A click on the dark ends it. */
+.pairbox{position:relative}
+.pairbox[data-dark="1"]{z-index:40}
+#breed{aspect-ratio:1.95/1;--pool:92}
+#breed .a,#breed .pa{--x:24%;--h:80}#breed .b,#breed .pb{--x:76%;--h:78}#breed .egg{--x:50%;--h:44}
+.lights{position:fixed;inset:0;z-index:1;background:#030208;opacity:0;pointer-events:none}
+.pairbox[data-dark="1"] .lights{pointer-events:auto;cursor:pointer}
+.dusk{position:absolute;inset:0;z-index:2;container-type:size;pointer-events:none;--k:1}
+.dusk .ea{--x:36%;--y:44.5%}.dusk .eb{--x:58.7%;--y:55%}
+.dark .ctl button{background:var(--panel)}
+
+
+/* What you find. */
+.find{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,2.4vw,32px) clamp(24px,4vw,56px);align-items:center}.find .head{margin:0}.find .wall{grid-column:1/-1}
+.wall{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px}
+/* They come in as a wave, from one corner to the other. */
+@media (prefers-reduced-motion:no-preference){
+  .wall[data-in] button,.wall[data-in] .rest,.wall[data-in] .mark{opacity:0}
+  .wall[data-in="1"] button,.wall[data-in="1"] .rest{animation:arrive .5s calc(var(--late,0)*42ms) cubic-bezier(.2,1.5,.4,1) both}
+}
+@keyframes arrive{from{opacity:0;transform:translateY(26px) scale(.5)}50%{opacity:1}to{opacity:1;transform:none}}
+/* The last tile counts everybody who isn't here. */
+.wall .rest{margin:0;grid-column:span 4;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:clamp(14px,1.6vw,21px);background:var(--ink);color:var(--paper);line-height:1.1;font-weight:700;font-size:clamp(1.05rem,1.5vw,1.3rem)}
+.wall .rest b{font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:800;letter-spacing:-.045em;line-height:1}
+/* The mark glides from one shape to the next. */
+.wall .mark{position:absolute;left:0;top:0;border:2.5px solid var(--edge);border-radius:22%;pointer-events:none;z-index:1;transition:transform var(--soft-time) var(--out)}
+.wall button{position:relative}
+.wall button{aspect-ratio:1;padding:0;border:2.5px solid transparent;border-radius:22%;background:var(--tile) var(--shapes,none) no-repeat;cursor:pointer;transition:background-color var(--soft-time)}
+/* A shape stirs when you come near. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.wall button:hover{animation:stir .5s var(--out)}}
+@keyframes stir{30%{rotate:-4deg;scale:1.04}65%{rotate:3deg}}
+.wall button[aria-pressed=true]{background-color:var(--tile-on)}
+.lit{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 22px;align-items:center}
+.lit img{width:150px;height:auto;aspect-ratio:200/260;display:block;grid-row:span 2}
+.lit figcaption small{display:block;font-size:.95rem;color:var(--soft)}
+.lit figcaption b{display:block;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.lit blockquote{margin:0;color:var(--soft);min-height:4.6em;align-self:start}.lit figcaption{align-self:end}.lit img{transform-origin:50% 90%}
+.count{margin-top:22px;color:var(--soft);font-size:.95rem}
+
+/* The small model that sorts your work, and what it costs. */
+#sorts,#agents{scroll-margin-top:24px}
+.sorts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+.asks{border:2.5px solid var(--edge);border-radius:22px;box-shadow:8px 8px 0 var(--edge);background:var(--panel);padding:clamp(18px,2.6vw,30px);display:grid;gap:18px}
+.asks .msg{font:500 .95rem/1.4 ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;background:var(--term);color:#fff;border-radius:12px;padding:.8em 1em}.asks .msg b{color:var(--yolk);font-weight:500}
+.asks ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.asks li{display:grid;grid-template-columns:minmax(0,13.5em) 1fr;line-height:1.2;min-height:2.4em;align-items:center;gap:12px;font-size:.95rem;color:var(--soft)}
+.asks li:first-child{color:var(--ink);font-weight:700}
+.asks i{height:12px;border-radius:9px;background:var(--line);transform:scaleX(var(--n));transform-origin:left;transition:transform .7s var(--out) .15s}
+.asks li:first-child i{background:var(--pink)}
+.asks[data-out] i,.asks[data-new] i{transform:scaleX(0);transition:none}
+.more{display:grid;gap:18px;color:var(--soft)}
+.modes{list-style:none;margin:0;padding:0;display:grid;border-top:2.5px solid var(--ink)}
+.modes li{padding-block:14px;border-bottom:1.5px solid var(--line)}.modes b{display:block;color:var(--ink);font-weight:700;font-size:1.1rem}
+.more details{font-size:.9rem}.more summary{cursor:pointer;font-weight:700;color:var(--ink);width:fit-content;border-radius:6px}.more details p{margin-top:6px}
+.asks .msg{min-height:4.2em;font-size:clamp(.95rem,1.5vw,1.25rem)}.asks ul{gap:clamp(10px,1.6vw,22px)}.asks li{font-size:clamp(.95rem,1.25vw,1.1rem)}.asks i{height:clamp(12px,1.6vw,22px)}.asks li span{transition:opacity var(--quick)}
+.sorts .below span{color:var(--soft);font-size:.9rem}
+.sorts{align-items:center}
+.more b{color:var(--ink);font-weight:700}
+.agents.systems{margin-top:30px}.agents.systems td:nth-child(2){width:5.5em}
+
+/* The small window that says that it isn't ready yet. The egg of the logo looks over its edge. */
+#soon{border:2.5px solid var(--edge);border-radius:26px;background:var(--panel);color:var(--ink);padding:58px 34px 28px;text-align:center;width:min(88vw,340px);overflow:visible;opacity:0;transform:translateY(12px) scale(.96);transition:opacity var(--quick),transform var(--soft-time) var(--out),overlay var(--soft-time) allow-discrete,display var(--soft-time) allow-discrete}
+#soon[open],#cost[open]{opacity:1;transform:none}
+#cost{border:2.5px solid var(--edge);border-radius:26px;background:var(--panel);color:var(--ink);padding:28px clamp(20px,4vw,34px);width:min(92vw,560px);max-height:88vh;max-height:88svh;overflow:auto;opacity:0;transform:translateY(12px) scale(.96);transition:opacity var(--quick),transform var(--soft-time) var(--out),overlay var(--soft-time) allow-discrete,display var(--soft-time) allow-discrete}
+@starting-style{#cost[open]{opacity:0;transform:translateY(12px) scale(.96)}}
+#cost::backdrop{background:#0c0b1c8c}#cost h3{font-size:1.5rem;margin-bottom:14px}#cost p{color:var(--soft);margin-bottom:12px}#cost p b{color:var(--ink)}#cost form{margin-top:18px}
+.more h3{font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.15;letter-spacing:-.02em}
+.info{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;margin-left:6px;vertical-align:middle;border-radius:50%;border:2px solid var(--edge);background:var(--panel);color:var(--ink);font:italic 800 1rem/1 Georgia,serif;cursor:pointer;transition:transform .16s var(--out)}.info:active{transform:scale(.9)}.info::after{content:"";position:absolute;inset:-9px}
+@starting-style{#soon[open]{opacity:0;transform:translateY(12px) scale(.96)}}
+#soon::backdrop{background:#0c0b1c8c}
+#soon svg{position:absolute;left:50%;top:-50px;width:92px;height:92px;translate:-50% 0;overflow:visible}
+#soon p{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:20px}
+.builds h4{margin:12px 0 4px;font-size:.95rem;font-weight:700}
+
+/* What it reads. */
+.reads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(32px,6vw,96px);align-items:start}
+.reads .text{display:grid;gap:20px}.reads .text p{color:var(--soft);max-width:28rem}
+.reads h2{font-size:clamp(2.1rem,4vw,3.4rem)}
+.fine{columns:3 15rem;column-gap:clamp(20px,3vw,40px);font-size:.85rem;line-height:1.45}
+.fine h3{font-size:1rem;margin-bottom:8px}.fine p{break-inside:avoid;margin-bottom:10px}.fine b{font-weight:700}
+.facts{border-top:2.5px solid var(--ink)}
+.facts p{padding-block:20px;border-bottom:1.5px solid var(--line);color:var(--soft)}
+.facts b{display:block;color:var(--ink);font-size:1.2rem;font-weight:700;line-height:1.3;margin-bottom:4px}
+
+/* Get it: the lights are out for good, and the three you choose from shine. */
+/* The page starts and ends in the night, where the creatures shine. Between them, it's day on the desktops. */
+.night{--press:#8a6a00;background:var(--get);color:var(--get-ink);--ink:var(--get-ink);--soft:var(--get-soft);--line:#ffffff24;--halo:#b3a8ff40;--edge:#a79fe0;--panel:#25214b;--yolk-edge:var(--yolk);--shade:#000000b0}
+.night :focus-visible{outline-color:var(--yolk)}
+.dawn{background:radial-gradient(ellipse 46% 70% at 76% 56%,#3d3488,#3d348800 72%),var(--get);border-radius:0 0 50% 50%/0 0 clamp(24px,5vw,64px) clamp(24px,5vw,64px)}
+.get{padding-bottom:0;--edge:var(--get-ink);border-radius:50% 50% 0 0/clamp(24px,5vw,64px) clamp(24px,5vw,64px) 0 0;margin-top:clamp(20px,4vw,56px)}
+.pick{display:grid;justify-items:center;text-align:center;gap:18px;margin-bottom:clamp(20px,3vw,40px)}
+/* The word has a line of its own, so that a longer one moves nothing. */
+.adjs{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:700;letter-spacing:-.025em;line-height:1.2;color:#fff}.adjs #adj{display:block;font-size:clamp(1.55rem,8.4vw,6.2rem);font-weight:800;letter-spacing:-.045em;line-height:1.12;color:var(--yolk);white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px)}
+/* The three are always there as buttons, and below them is the card of the one that's chosen, in its own colors. All
+   three cards are built when somebody gets near, so changing only moves and fades what's there. */
+@property --c1{syntax:"<color>";inherits:true;initial-value:#8f7cf8}
+@property --c2{syntax:"<color>";inherits:true;initial-value:#fdc224}
+.shelf{display:grid;gap:24px}.shelf>*{min-width:0}
+.book{--c1:#8f7cf8;--c2:#fdc224;position:relative;isolation:isolate;padding:clamp(14px,2vw,24px);touch-action:pan-y}
+.book .frame{transition:--c1 var(--soft-time),--c2 var(--soft-time);position:absolute;inset:0;z-index:-1;border:2.5px solid color-mix(in srgb,var(--c1) 70%,#fff);border-radius:30px;background:radial-gradient(ellipse 70% 90% at 0 0,color-mix(in srgb,var(--c2) 22%,#0000),#0000 70%),#1c1938;box-shadow:8px 8px 0 color-mix(in srgb,var(--c1) 70%,#fff)}
+.pages{display:grid;min-height:clamp(240px,30vw,380px)}
+.page{grid-area:1/1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:16px clamp(16px,3vw,40px);align-items:stretch;opacity:.001;pointer-events:none}
+.page[data-on]{opacity:1;pointer-events:auto}
+
+/* What's written follows the form that's chosen. All three texts lie on top of each other, so nothing moves. */
+.lore{display:grid;align-content:center;gap:14px}.lore .names{display:grid}
+.lore .of{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity var(--quick)}
+.page[data-sel="0"] .of[data-i="0"],.page[data-sel="1"] .of[data-i="1"],.page[data-sel="2"] .of[data-i="2"]{opacity:1;visibility:visible}
+.lore h3{font-size:clamp(2.4rem,4.2vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:.95;color:color-mix(in srgb,var(--c1) 62%,#fff);outline-offset:6px;overflow-wrap:anywhere}.lore h3:focus{outline:none}
+.lore .no{font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;margin-top:.35em}
+.lore .what{font-size:1.05rem;line-height:1.45;color:var(--soft)}
+/* The three forms stand on one floor in a dark scene of their own color, with a light behind the last one, so that
+   its black shape can be seen. The last one is the biggest, and may be cut off by the edge. */
+.plates{position:relative;display:flex;align-items:flex-end;justify-content:space-between;overflow:hidden;min-height:clamp(240px,30vw,380px);border-radius:22px;padding:clamp(14px,2vw,26px) 0 5% clamp(8px,1.4vw,18px);background:radial-gradient(ellipse 44% 60% at 76% 50%,color-mix(in srgb,var(--c1) 70%,#fff) 0,color-mix(in srgb,var(--c1) 55%,#0000) 42%,#0000 74%),linear-gradient(#0000 calc(100% - 13%),#0003 0),color-mix(in srgb,var(--c2) 46%,#1b1836);--shade:#0008}
+.plates figure{flex:none;display:grid;gap:10px;justify-items:center;min-width:0;text-align:center;font-weight:700;font-size:clamp(.72rem,1.3vw,.95rem);line-height:1.2;white-space:nowrap;color:#fff;transform:scale(.9);transform-origin:50% 100%;transition:transform var(--soft-time) var(--out)}
+.plates figure:has([aria-pressed=true]){transform:none}
+.plates figure:last-child{margin-right:-4%}
+.plates figcaption b{display:block;font-size:clamp(1rem,2.1vw,1.6rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--c1) 45%,#fff)}
+.plate{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.plate svg{display:block;width:100%;height:auto;overflow:visible}.plate .sh{height:16px}
+.three button{--c1:#8f7cf8;--rim:color-mix(in srgb,var(--c1) 70%,#fff);position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,16px);min-width:0;font:inherit;font-weight:800;font-size:clamp(1.05rem,2.3vw,1.9rem);letter-spacing:-.03em;color:var(--soft);background:#1c1938;border:2.5px solid var(--line);border-radius:24px;padding:8px clamp(8px,1.6vw,22px);cursor:pointer;transition:color var(--quick),background-color var(--quick),border-color var(--quick),transform .16s var(--out)}
+.three button:active{transform:scale(.97)}
+@media (hover:hover){.three button:hover{color:#fff;border-color:var(--rim)}}
+.three button[aria-pressed=true]{color:#fff;border-color:var(--rim);background:color-mix(in srgb,var(--c1) 24%,#25214b)}
+/* A small corner points from the chosen one to its card. */
+.three button::after{content:"";position:absolute;left:50%;top:100%;width:30px;height:15px;translate:-50% 1px;background:var(--rim);clip-path:polygon(0 0,100% 0,50% 100%);opacity:0;transform:translateY(-70%);transition:opacity var(--quick),transform var(--soft-time) var(--out)}
+.three button[aria-pressed=true]::after{opacity:1;transform:none}
+.three .pose{position:relative;flex:none;width:clamp(56px,8.6vw,112px);aspect-ratio:1;margin:0;align-self:auto}
+.three .pose svg{position:absolute;inset:0;width:100%;height:100%}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:clamp(36px,5vw,64px)}
+.way{border-top:2.5px solid var(--get-ink);padding-top:22px;display:grid;gap:14px;align-content:start;justify-items:start}
+.way h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.way p{color:var(--soft);font-size:1rem}
+.way p b{color:#fff;font-weight:600}
+.get .btn.side{border-color:var(--get-ink)}
+.get .btn.main{border-color:var(--yolk);min-height:56px;font-size:1.1rem;padding-inline:1.4em}
+.get .btn small{background:var(--on-yolk);color:#fff}
+.get .btn.side small{background:transparent}
+pre{margin:0;max-width:100%;overflow-x:auto;font:500 .84rem/1.5 ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;background:#00000059;padding:.8em 1em;border-radius:10px;white-space:pre-wrap;word-break:break-word}
+.small{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:clamp(20px,3vw,32px);padding-top:18px;border-top:1.5px solid color-mix(in srgb,currentColor 25%,transparent);font-size:.88rem;flex-direction:column}
+/* The download is in the deepest night. The footer is the opposite of the page: dark in the light, light in the dark. */
+.deep{background:var(--deep);padding-block:clamp(40px,6vw,80px)}.deep .ways{margin-top:0}
+footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw,52px)}footer :focus-visible{outline-color:currentColor}
+
+/* ── The film, in a television ───────────────────────────────────────────────
+   A real <video> in a drawn set from the nineties: grey plastic in light and in dark, a black frame around the tube. The film brings its own scanlines and curved glass, so nothing lies
+   over the picture except a little light on the glass. The cabinet is as wide as the page allows and never higher than
+   the window: --high is the room it has, and the other lengths are its parts. The keys below the screen are the
+   controls. They're always there, except on the whole screen, where they come when something moves. */
+.film .head{margin-bottom:clamp(20px,3vw,36px)}
+.tv-slot{display:grid;scroll-margin-top:90px;background:radial-gradient(ellipse 58% 60% at 50% 46%,var(--halo),#0000 72%)}
+.tv{--side:clamp(12px,3vw,40px);--top:clamp(12px,2.8vw,36px);--chin:clamp(9px,1.9vw,24px);--lip:clamp(5px,1.35vw,17px);--grille:clamp(18px,2.5vw,30px);--keys:74px;--foot:clamp(6px,.9vw,11px);--round:clamp(14px,2.3vw,28px);
+  --high:max(300px,100vh - 190px);--high:max(300px,100svh - 190px);
+  --band:calc(var(--lip)*.8);--glow:#86f0b8;
+  --shell-hi:light-dark(#757472,#666563);--shell:light-dark(#555452,#484745);--shell-lo:light-dark(#41403f,#363534);--shell-line:light-dark(#141413,#090909);
+  --slope-top:#070708;--slope-mid:#161617;--slope-low:#3a3a3b;
+  display:grid;justify-items:center;min-width:0}
+.tv [hidden]{display:none!important}
+.tv:not([data-ready]){--keys:0px}
+.tv-set{position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,(var(--high) - var(--top) - var(--chin) - var(--grille) - var(--keys) - var(--foot) - 14px)*14/9 + 2*var(--side));padding:var(--top) var(--side) 0;margin-bottom:calc(var(--foot) + 14px)}
+.tv-body{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tv-body .shell{rx:var(--round)}
+.tv-body .rim{x:2.5px;y:2.5px;width:calc(100% - 5px);height:calc(100% - 5px);rx:calc(var(--round) - 2.5px)}
+.tv-body .line{x:.75px;y:.75px;width:calc(100% - 1.5px);height:calc(100% - 1.5px);rx:calc(var(--round) - .75px);stroke:var(--shell-line)}
+.tv-body .foot{height:calc(var(--foot) + 3px);fill:var(--shell-line)}.tv-body .floor{fill:var(--shade);cy:calc(var(--foot) + 3px)}
+.tv .s-hi{stop-color:var(--shell-hi)}.tv .s-mid{stop-color:var(--shell)}.tv .s-lo{stop-color:var(--shell-lo)}
+.tv .l-top{stop-color:var(--slope-top)}.tv .l-mid{stop-color:var(--slope-mid)}.tv .l-low{stop-color:var(--slope-low)}
+/* The tube: 14 to 9, with the soft corners and bowed sides of glass. Around it the cabinet slopes inward. */
+.tv-face{position:relative;padding-bottom:var(--chin)}
+.tv-tube{position:relative;aspect-ratio:14/9;container-type:inline-size}
+.tv-lip,.tv-glass{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tv-lip path{fill:none;vector-effect:non-scaling-stroke}
+.tv-lip .shade{stroke:#000;stroke-width:calc(2*var(--lip) + 2*var(--band) + 12px);opacity:.3}
+.tv-lip .step{stroke:url(#tv-step);stroke-width:calc(2*var(--lip) + 2*var(--band) + 3px)}
+.tv-lip .frame{stroke:url(#tv-frame);stroke-width:calc(2*var(--lip) + 2*var(--band))}
+.tv-lip .brink{stroke:url(#tv-brink);stroke-width:calc(2*var(--lip) + 3px)}
+.tv-lip .slope{stroke:url(#tv-slope);stroke-width:calc(2*var(--lip))}
+.tv-lip .gap{stroke:#05040b;stroke-width:calc(var(--lip)*.5 + 3px);fill:#05040b}
+.tv-lip .spill{stroke:#cfd8e6;stroke-width:calc(2*var(--lip));opacity:0;transition:opacity .6s}
+.tv[data-state=playing] .tv-lip .spill{opacity:.1}
+.tv-pic{position:absolute;inset:0;clip-path:url(#tv-clip);background:#0d120f;overflow:hidden}
+.tv-pic video,.tv-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tv-poster{transition:opacity .35s}
+.tv:not([data-state=off],[data-state=ended]) .tv-poster{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+/* It warms up: a line of light, which opens to the picture. */
+.tv-warm{position:absolute;inset:0;background:#030208;pointer-events:none;display:none}
+.tv-warm::before{content:"";position:absolute;inset:0;background:#f4f2ff;box-shadow:0 0 5cqw 1cqw #b9b4ff;transform:scale(.2,.005)}
+.tv[data-warm] .tv-warm{display:block}
+.tv[data-warm="2"] .tv-warm{animation:tv-lit .6s both}.tv[data-warm="2"] .tv-warm::before{animation:tv-on .6s var(--out) both}
+@keyframes tv-on{0%{transform:scale(.2,.005);opacity:1}40%{transform:scale(1,.005);opacity:1}75%{transform:scale(1,1);opacity:.5}100%{transform:scale(1,1);opacity:0}}
+@keyframes tv-lit{0%,40%{background:#030208}100%{background:#03020800}}
+/* What the set itself writes on the picture. */
+.tv-osd{position:absolute;left:5.5%;top:7%;margin:0;display:flex;align-items:center;gap:.6em;font:800 clamp(.8rem,3.1cqw,2rem)/1 ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;letter-spacing:.1em;color:#7dffd0;text-shadow:.07em .07em 0 #000d,0 0 .35em #5fdcc9aa;opacity:0;pointer-events:none}
+.tv-osd[data-on]{opacity:1}
+.tv-osd i{width:9em;height:.72em;background:linear-gradient(90deg,currentColor calc(var(--n)*10%),#ffffff40 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 .55em,#0000 0 .9em);mask:repeating-linear-gradient(90deg,#000 0 .55em,#0000 0 .9em);filter:drop-shadow(.07em .07em 0 #000d)}
+/* The whole picture is a button. While it's off or over, a round one of dark glass stands in its middle. */
+.tv-screen{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;border-radius:6%/9%;cursor:pointer;display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tv-screen:focus-visible{outline-color:var(--yolk);outline-offset:-7px;border-radius:6%/9%}
+.tv-go{width:clamp(64px,11cqw,116px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#141416d9;color:#fff;border:clamp(2.5px,.4cqw,4px) solid #fff;box-shadow:0 0 0 clamp(4px,.7cqw,8px) #00000059,0 6px 22px #000a;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform .16s var(--out),background-color .16s,opacity .2s}
+.tv-go svg{width:44%;height:44%;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tv-go .again{fill:none;stroke-width:2.6}
+.tv:not([data-state=ended]) .tv-go .again,.tv[data-state=ended] .tv-go .first{display:none}
+.tv:not([data-state=off],[data-state=ended]) .tv-go{opacity:0;visibility:hidden}
+@media (hover:hover){.tv-screen:hover .tv-go{background:#2c2c2fe6;transform:scale(1.06)}}
+.tv-screen:active .tv-go{transform:scale(.96)}
+/* Below the screen: two slotted speakers, and the keys in a tray that lies a little deeper. */
+.tv-grille{position:relative;height:var(--grille);display:grid;place-items:center}
+.tv-grille>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.tv-grille .bed{fill:color-mix(in srgb,var(--shell-lo) 82%,#000)}
+/* A groove runs across the cabinet where the lower part begins. */
+.tv-grille::before{content:"";position:absolute;left:calc(2px - var(--side));right:calc(2px - var(--side));top:calc(var(--chin)*-.42);height:2px;background:#00000080;box-shadow:0 1.5px 0 #ffffff33}
+.tv-keys{position:relative;display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto minmax(60px,.22fr) auto auto;align-items:center;gap:clamp(8px,1vw,14px);min-height:calc(var(--keys) - 10px);margin:4px 0 10px;padding:4px clamp(6px,1vw,14px) 7px;color:#eeede8;border-radius:9px;background:linear-gradient(color-mix(in srgb,var(--shell-lo) 80%,#000),color-mix(in srgb,var(--shell-lo) 96%,#000));box-shadow:inset 0 2px 4px #00000073,inset 0 0 0 1px #0000004d,0 1px 0 #ffffff38}
+.tv-led{width:9px;height:9px;border-radius:50%;--led:#ff4d6d;background:radial-gradient(circle at 40% 35%,#fff 0,var(--led) 45%);box-shadow:0 0 0 2px #151515,0 0 8px 1px color-mix(in srgb,var(--led) 60%,#0000);margin-inline:4px 2px}
+.tv[data-state=playing] .tv-led{--led:#52e88f}.tv[data-state=paused] .tv-led,.tv[data-state=loading] .tv-led{--led:#fdc224}
+.tv-key{position:relative;width:48px;height:44px;flex:none;display:grid;place-items:center;margin:0;padding:0;border:0;border-radius:7px;color:#f1f0eb;cursor:pointer;background:linear-gradient(#5b5b5d,#434345);box-shadow:0 0 0 1.5px #161617,0 2px 0 1.5px #161617,inset 0 1px 0 #ffffff38,inset 0 -2px 0 #0000004d;transition:transform .1s,box-shadow .1s,background-color .16s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tv-key:active{transform:translateY(2px);box-shadow:0 0 0 1.5px #161617,0 0 0 1.5px #161617,inset 0 1px 0 #ffffff1f,inset 0 -1px 0 #0000004d}
+.tv-key:focus-visible,.tv-bar:focus-visible{outline-color:var(--yolk)}
+.tv-key svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tv-key .solid{fill:currentColor}
+.tv-key.play{width:64px}
+/* A key that's on stays down, and its sign is lit. */
+.tv-key[aria-pressed=true]:not([data-key=mute]){background:linear-gradient(#343436,#3e3e40);color:var(--glow);transform:translateY(2px);box-shadow:0 0 0 1.5px #161617,inset 0 2px 3px #00000080}
+@media (hover:hover){.tv-key:hover{filter:brightness(1.14)}}
+.tv:not([data-state=playing],[data-state=loading]) .i-pause,.tv:is([data-state=playing],[data-state=loading],[data-state=ended]) .i-play,.tv:not([data-state=ended]) .i-again{display:none}
+.tv-key[aria-pressed=true] :is(.out,.loud),.tv-key:not([aria-pressed=true]) :is(.in,.hushed){display:none}
+.tv-time{font:600 .95rem/1 ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--glow);text-shadow:0 0 7px #86f0b873;background:#0a0c0b;padding:.62em .75em;border-radius:7px;box-shadow:inset 0 1px 3px #000,0 1px 0 #ffffff24}
+.tv-time b{font-weight:600;display:inline-block;min-width:4ch;text-align:right}.tv-time span{opacity:.62}
+/* Both sliders: a groove, with a knob like on a mixing desk. The first one also shows how much is loaded. */
+.tv-bar{--f:0;--g:0;--knob:14px;--fill:var(--glow);-webkit-appearance:none;appearance:none;display:block;min-width:0;width:100%;height:44px;margin:0;padding:0;background:none;border-radius:8px;cursor:pointer;touch-action:pan-y;
+  --groove:linear-gradient(90deg,var(--fill) 0 calc(var(--knob)/2 + (100% - var(--knob))*var(--f)),#ffffff66 0 calc(var(--knob)/2 + (100% - var(--knob))*var(--g)),#0a0a0b 0)}
+#tv-vol{--fill:#e4e3de}
+.tv-bar::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--groove);box-shadow:inset 0 1px 2px #000c,0 1px 0 #ffffff29}
+.tv-bar::-moz-range-track{height:8px;border-radius:99px;background:var(--groove);box-shadow:inset 0 1px 2px #000c,0 1px 0 #ffffff29}
+.tv-bar::-webkit-slider-thumb{-webkit-appearance:none;width:var(--knob);height:26px;margin-top:-9px;border:0;border-radius:4px;background:linear-gradient(90deg,#0000 42%,#2a2a2b 42% 58%,#0000 58%),linear-gradient(#fbfbf8,#b9b8b3);box-shadow:0 0 0 1.5px #161617,0 3px 3px #000a}
+.tv-bar::-moz-range-thumb{width:var(--knob);height:26px;border:0;border-radius:4px;background:linear-gradient(90deg,#0000 42%,#2a2a2b 42% 58%,#0000 58%),linear-gradient(#fbfbf8,#b9b8b3);box-shadow:0 0 0 1.5px #161617,0 3px 3px #000a}
+/* Theater: the set takes the window, with a thin cabinet, and the page behind it is dark. */
+.tv[data-theater]{position:fixed;inset:0;z-index:50;align-content:center;overflow:auto;color-scheme:dark;--gap:clamp(6px,1.4vw,20px);padding:var(--gap);background:radial-gradient(ellipse 80% 80% at 50% 50%,#100e26,#04030a);
+  --side:clamp(8px,1.2vw,18px);--top:clamp(8px,1.2vw,18px);--chin:clamp(6px,.8vw,12px);--lip:clamp(4px,.7vw,10px);--grille:0px;--keys:66px;--round:clamp(12px,1.6vw,22px);--high:calc(100vh - 2*var(--gap) - 6px);--high:calc(100svh - 2*var(--gap) - 6px)}
+.tv[data-theater] .tv-grille{display:none}
+@media (prefers-reduced-motion:no-preference){.tv[data-theater]{animation:tv-room .25s both}.tv[data-theater] .tv-set{animation:tv-near .35s var(--out) both}.tv[data-state=loading] .tv-led{animation:tv-waits .9s infinite}}
+@keyframes tv-room{from{background-color:#04030a00;opacity:.4}}@keyframes tv-near{from{transform:scale(.94)}}@keyframes tv-waits{50%{opacity:.35}}
+/* The whole screen: only the picture, and the keys come when something moves. */
+.tv[data-full]{position:static;display:block;padding:0;background:#000;--keys:66px}
+.tv[data-full] .tv-set{position:static;width:100%;height:100%;padding:0;margin:0;animation:none}
+.tv[data-full] :is(.tv-body,.tv-lip,.tv-glass,.tv-grille){display:none}
+.tv[data-full] :is(.tv-face,.tv-tube){position:absolute;inset:0;padding:0;aspect-ratio:auto}
+.tv[data-full] .tv-pic{clip-path:none;background:#000}.tv[data-full] .tv-pic video,.tv[data-full] .tv-poster{object-fit:contain}
+.tv[data-full] .tv-keys{position:absolute;left:0;right:0;bottom:0;margin:0;border-radius:0;box-shadow:none;padding:34px max(16px,3vw) 14px;background:linear-gradient(#0000,#040404e0 55%);transition:opacity .3s}
+.tv[data-full][data-idle] .tv-keys{opacity:0;pointer-events:none}.tv[data-full][data-idle] .tv-screen{cursor:none}
+@media (max-width:620px){
+  .tv-slot{margin-inline:calc(8px - var(--pad))}
+  .tv{--keys:112px;--side:10px;--top:10px;--chin:8px;--lip:5px;--grille:16px;--high:max(300px,100svh - 110px)}
+  .tv[data-theater]{--keys:112px;--side:7px;--top:7px;--lip:4px}.tv[data-full]{--keys:112px}
+  /* A phone has its own buttons for how loud it is, so here the slider makes room. */
+  .tv-keys{grid-template-columns:auto auto minmax(0,1fr) auto auto auto;grid-template-areas:"bar bar bar bar bar bar" "led play time mute theater full";gap:2px 6px;margin:2px 0 8px;padding:0 6px 6px}
+  .tv-time{grid-area:time;justify-self:start;font-size:.8rem;padding:.6em .5em}.tv-time b{min-width:0}#tv-seek{grid-area:bar}.tv-led{grid-area:led}.tv-key.play{grid-area:play;width:52px}[data-key=mute]{grid-area:mute}#tv-vol{display:none}[data-key=theater]{grid-area:theater}[data-key=full]{grid-area:full}
+  .tv-key{width:46px}
+}
+@media (max-height:520px) and (orientation:landscape){.tv{--high:max(240px,100svh - 20px);--grille:0px}.tv-grille{display:none}}
+
+/* Out of sight, nothing moves. */
+[data-out] svg *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .stage svg *,.nest .baby svg *,.forms svg *,.three svg *,.book svg *{animation-play-state:paused!important;animation-delay:-1.1s!important}
+  .three button,.three button::after,.plates figure,.book,.lore .of{transition:none!important}
+  .btn,.ctl button,.picker button,.icon,.look,svg[data-who]>g,.legend::before,.asks i,#soon,.cap{transition:none}
+}
+
+@media (max-width:1220px) and (min-width:901px){.forms{--z:.75}}
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  #grow{max-width:560px;margin-inline:auto}
+  .split .side{display:contents}.split .text{order:1}.split .forms{order:2}.split .scene{order:3}.split .ctl{order:4;justify-self:center}
+  .hero{grid-template-columns:1fr}
+  .hero-text{display:contents}
+  h1{order:1}.many{order:2;margin-top:0}.mine{order:3}.nest{width:min(50vw,230px);margin:0 auto 10px}.lede{order:4;margin-top:0}.cta{order:5;margin-top:0}
+  .hero{gap:16px}
+  .duo{grid-template-columns:minmax(0,1fr)}.duo article{grid-template-columns:clamp(150px,26vw,200px) minmax(0,1fr)}
+  .find{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(10,minmax(0,1fr))}.lit{grid-template-columns:96px minmax(0,1fr);gap:2px 14px}.lit img{width:96px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px}.legend button{border:2px solid var(--line);border-radius:99px;padding:6px 14px}.legend b{font-size:1rem}.legend::before{display:none}.legend button[data-on="1"]{border-color:var(--ink)}.legend button[data-on="1"]{border-top-color:var(--ink)}
+  .below:has(.legend){flex-direction:column-reverse;align-items:stretch}.below:has(.legend) .ctl{align-self:flex-end}
+  .sorts{grid-template-columns:1fr}
+  .page{grid-template-columns:1fr}.plates{order:-1}.lore{align-content:start}
+  .reads,.ways,#agents .reads{grid-template-columns:1fr}
+  .reads .text{position:static}
+}
+/* A phone: one column with room around each thing, and everything that's pressed is at least 44px high. */
+@media (max-width:620px){
+  body{font-size:1.06rem}
+  section{padding-block:46px}
+  .head{gap:16px;margin-bottom:30px}.head p{font-size:inherit;line-height:1.55}
+  .quiet{display:none}.top .btn .sys{display:none!important}
+  .top{gap:4px;padding-block:8px}.early{margin-bottom:-8px}.brand{font-size:1.15rem;gap:7px;min-height:44px}.brand svg{width:34px;height:34px}.top nav{gap:0}.top .btn{padding-inline:.75em;margin-left:4px;min-height:44px;font-size:.95rem}.top .icon{width:44px;height:44px}
+  /* The first screen is the name, the egg and its button. What's to read and to get comes after them. */
+  .hero{gap:24px;padding-block:28px 52px}
+  h1 .pitch{line-height:1.22;margin-top:.7em}
+  .mine{order:2}.many{order:3;font-size:inherit;line-height:1.5}.nest{width:min(56vw,230px)}
+  .cta{flex-direction:column;align-items:stretch;gap:14px}.cta .btn{justify-content:center;min-height:52px}.cta .btn.plain{width:auto;align-self:center;min-height:44px;margin-top:0}
+  .ctl button{height:44px;padding-inline:1.2em}.below{margin-top:16px;min-height:44px}
+  .views{margin-bottom:24px}.views svg{width:50px}.views button{gap:9px;font-size:1.05rem;padding-inline:4px}
+  .legend{gap:10px 8px}.legend button{min-height:44px;padding:6px 16px}
+  .split{gap:28px}.split .forms{justify-self:center}
+  .under{gap:16px}
+  .find{gap:26px}.shot{margin-top:36px}
+  .sorts{gap:32px}.info{margin-left:8px}.asks .msg,.asks li{font-size:1rem}
+  .agents.systems{margin-top:36px}.key{margin-top:18px;font-size:1rem}.below .cap,.said{font-size:1rem}
+  /* The side notes: the heading, then the picture with the text beside it, then what belongs to the picture. */
+  .duo{gap:32px;padding-block:32px}
+  .duo article{grid-template-columns:clamp(104px,34vw,140px) minmax(0,1fr);grid-template-rows:auto;gap:12px 16px}
+  .duo h2{grid-column:1/-1;font-size:1.45rem}.duo .stage{grid-area:2/1/3/2;border-radius:16px}.duo .below{grid-column:1/-1;margin-top:4px;min-height:4em}.duo .said{min-height:4.7em}
+  .duo #dream+.below{margin-top:16px}
+  .said::before{right:auto;left:2.4em;top:auto;bottom:calc(100% + .2em)}.said::after{right:auto;left:1.7em;top:auto;bottom:calc(100% + 1em)}
+  .ways{gap:40px}.way{gap:16px;padding-top:24px}
+  footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+  .fine{font-size:1rem;line-height:1.5}.fine h3{font-size:1.15rem;margin-bottom:14px}.fine p{margin-bottom:14px}.small{font-size:1rem;gap:10px;margin-top:26px;padding-top:22px}
+  .stage{aspect-ratio:1/1;border-radius:18px}
+  #watch{aspect-ratio:5/6;--k:.7}
+  #grow{aspect-ratio:1/1.12;--k:.86}#breed{aspect-ratio:1/1.2}.dusk{--k:.7}.dusk .ea{--x:54%;--y:66.5%}.dusk .eb{--x:36%;--y:33.5%}
+  #breed .a,#breed .pa{--x:37%;--h:50;bottom:44%}#breed .pa{bottom:calc(44% - 8cqh)}#breed .b,#breed .pb{--x:60%;--h:44}#breed .egg{--x:19%;--h:23}
+  .w-watch{left:4%;top:4%;width:92%}
+  .win .lines{line-height:1.42;padding:.6em .9em}
+  #watch .actor{left:66%}
+  .wide{display:none}
+  h1{font-size:clamp(2.5rem,12.5vw,3.5rem)}h1.long{font-size:clamp(2rem,9.5vw,2.7rem)}
+  .wall{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.wall button{border-width:2px}.wall .rest{grid-column:1/-1;flex-direction:row;gap:.35em;min-height:62px;align-items:baseline;align-content:center;flex-wrap:wrap}.wall .rest b{font-size:2.3rem}
+  .agents th,.agents td{padding:10px 8px 10px 0}.agents tbody th{font-size:1.06rem}.agents.systems td:last-child{font-size:1rem}
+  .three button{flex-direction:column;gap:2px;border-radius:18px;padding:6px 4px 8px}.three .pose{width:min(100%,76px)}.forms{--z:.62;gap:10px}.forms figure{font-size:.85rem}
+  .book .frame{border-radius:22px}
+}
+/* On the narrowest phones, the download is further down in the first part, so the bar does without it. */
+@media (max-width:370px){.top .btn{display:none}.duo .below{min-height:5em}.asks li{grid-template-columns:minmax(0,7.5em) 1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#get">Skip to the download</a>
+
+<div class="bar-top night"><header class="top wrap">
+  <a class="brand" href="#top"><svg id="logo" viewBox="0 0 256 256" aria-hidden="true"><defs><path id="lg-egg" d="M128 22C178 22 220 96 220 156C220 210 180 240 128 240C76 240 36 210 36 156C36 96 78 22 128 22Z"/><linearGradient id="lg-shell" gradientUnits="userSpaceOnUse" x1="70" y1="30" x2="190" y2="240"><stop offset="0" stop-color="#b3a6ff"/><stop offset=".55" stop-color="#8f7cf8"/><stop offset="1" stop-color="#7a64ee"/></linearGradient><clipPath id="lg-in"><use href="#lg-egg"/></clipPath><path id="lg-low" d="M0 256V172H56L76 190L100 166L128 190L158 164L184 188L202 170H256V256Z"/><path id="lg-top" d="M0 -40V84L72 116L96 94L126 114L156 88L184 104L256 72V-40Z"/><clipPath id="lg-lowc"><use href="#lg-low" y="12"/></clipPath><clipPath id="lg-topc"><use href="#lg-top" y="-12"/></clipPath><g id="lg-eye"><ellipse cx="93" cy="152" rx="26" ry="29" fill="#ffc533"/><path d="M67 152C67 136 79 123 93 123C107 123 119 136 119 152C105 142 81 142 67 152Z" fill="#f08a1a"/><path d="M72 166C79 178 107 178 114 166C110 176 102 181 93 181C84 181 76 176 72 166Z" fill="#fff0a0"/></g><g id="lg-pupil"><ellipse cx="95" cy="152" rx="14" ry="18" fill="#160e3a"/><circle cx="89" cy="143" r="6.5" fill="#fff"/><circle cx="101" cy="160" r="3" fill="#fff" opacity=".85"/></g></defs><use href="#lg-egg" fill="none" stroke="#efeaff" stroke-width="23"/><use href="#lg-egg" fill="#160e3a"/><g clip-path="url(#lg-in)"><path d="M52 256V170C52 128 86 104 128 104C170 104 204 128 204 170V256Z" fill="#2d1e78"/><path d="M68 152C74 132 90 120 108 116" fill="none" stroke="#4634a6" stroke-width="7" stroke-linecap="round"/><g class="looks-out"><use href="#lg-eye"/><use href="#lg-eye" x="70" y="-2"/><g class="pupil"><use href="#lg-pupil"/><use href="#lg-pupil" x="70" y="-2"/></g></g><use href="#lg-low" fill="#efeaff"/><g clip-path="url(#lg-lowc)"><rect width="256" height="256" fill="url(#lg-shell)"/><path d="M0 256V214C70 242 170 236 256 150V256Z" fill="#6a52e0"/><path d="M66 200C68 210 74 218 83 224" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/></g><use href="#lg-top" fill="#efeaff"/><g clip-path="url(#lg-topc)"><rect width="256" height="256" fill="url(#lg-shell)"/><path d="M146 0C196 30 214 70 230 120H190C190 76 176 36 146 0Z" fill="#7a64ee"/><path d="M74 80C80 60 94 46 112 40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g></g><use href="#lg-egg" fill="none" stroke="#2a1a6e" stroke-width="11"/></svg><span data-w="name">Clankemon</span></a>
+  <p class="early">Pre-Release <span>Scott Still Finishing</span></p>
+  <nav aria-label="Get it">
+    <button class="icon" id="sound" type="button" aria-pressed="false" aria-label="Sound" title="Sound" hidden><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button class="icon" id="mode" type="button" aria-label="Switch to dark mode" title="Light or dark" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+    <a class="quiet" href="#get" data-link="github"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+    <a class="btn main" href="#get" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span>Download</span></a>
+  </nav>
+</header></div>
+<p class="skip" id="said" aria-live="polite"></p>
+
+<main id="top">
+<div class="dawn night"><div class="hero wrap">
+  <div class="hero-text">
+    <h1 id="headline"><span class="name">Clankemon</span><span class="unseen"> - </span><span class="pitch">Hatch, collect, and breed animated digital pets with just the right blend of cute, cool, and jank as you work in your coding harness of choice.</span></h1>
+    <p class="many"><b>More than <span data-n="all">1,100</span> creatures with their own unique concepts, visuals, animations, sounds and eggs.</b> Small-batch slop, untouched by human hands.</p>
+    <div class="cta">
+      <a class="btn main" href="#get" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span class="os"><span>Download</span></span></a>
+      <a class="btn side" href="#get" data-link="github"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Grab the code on GitHub</span></a>
+      <!-- This one does nothing yet. Later it copies the instructions that an agent installs Clankemon with: see `#copy-agent` in the script. -->
+      <button class="btn plain" type="button" id="copy-agent">Copy agent install instructions</button>
+    </div>
+  </div>
+  <div class="mine">
+    <div class="nest" id="nest"></div>
+    <div class="picker" id="picker" role="group" aria-label="Four of them. Choose one to see">
+      <button type="button" data-step="-1" aria-label="The one before"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+      <p class="who" id="who" aria-live="polite"></p>
+      <button type="button" data-step="1" aria-label="The next one"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
+    </div>
+    <div class="ctl"><button type="button" id="hatch" data-state="ready"><span>Hatch</span></button></div>
+  </div>
+</div></div>
+
+<!-- The film. Its two files are in a bucket at video.clankemon.dev, and its poster is in video/, all with a hash of their
+     content in their names: when one changes, its name changes too. How to put a new cut there: docs/program/releasing.md.
+     Nothing of the film is asked for before somebody plays it, except the poster. -->
+<section class="wrap film" id="episode" aria-labelledby="h-film">
+  <div class="head">
+    <h2 id="h-film">Watch the anime episode</h2>
+  </div>
+  <div class="tv-slot"><div class="tv" id="tv" data-state="off">
+    <div class="tv-set">
+      <svg class="tv-body" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="tv-shell" x2="0" y2="1"><stop offset="0" class="s-hi"/><stop offset=".07" class="s-mid"/><stop offset=".7" class="s-mid"/><stop offset="1" class="s-lo"/></linearGradient>
+          <linearGradient id="tv-sides" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".03" stop-color="#fff" stop-opacity="0"/><stop offset=".96" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+          <linearGradient id="tv-rim" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".06" stop-color="#fff" stop-opacity=".16"/><stop offset=".9" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+          <linearGradient id="tv-slope" x2="0" y2="1"><stop offset="0" class="l-top"/><stop offset=".5" class="l-mid"/><stop offset="1" class="l-low"/></linearGradient>
+          <linearGradient id="tv-brink" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#8a8a8a" stop-opacity=".7"/></linearGradient>
+          <linearGradient id="tv-step" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset=".5" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+          <linearGradient id="tv-frame" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1c"/><stop offset="1" stop-color="#2c2c2d"/></linearGradient>
+          <linearGradient id="tv-sheen" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <filter id="tv-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.5 -.55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+          <filter id="tv-soft" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="tv-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/></filter>
+          <pattern id="tv-holes" width="6" height="40" patternUnits="userSpaceOnUse"><rect x="3.6" width="1" height="40" fill="#fff" fill-opacity=".22"/><rect x="1.4" width="2.4" height="40" fill="#0c0c0c"/></pattern>
+          <!-- The opening of the tube, once for cutting the picture and once for drawing. -->
+          <path id="tv-tube" d="M90 9Q700-9 1310 9C1355 10.3 1388.8 45 1391 90Q1409 450 1391 810C1388.8 855 1355 889.7 1310 891Q700 909 90 891C45 889.7 11.2 855 9 810Q-9 450 9 90C11.2 45 45 10.3 90 9Z"/>
+          <clipPath id="tv-clip" clipPathUnits="objectBoundingBox" transform="scale(.000714286 .001111111)"><use href="#tv-tube"/></clipPath>
+          <clipPath id="tv-in"><use href="#tv-tube"/></clipPath>
+        </defs>
+        <svg y="100%" overflow="visible"><ellipse class="floor" cx="50%" cy="12" rx="50%" ry="7" filter="url(#tv-soft)"/><rect class="foot" x="7%" y="-3" width="7%" height="13" rx="3"/><rect class="foot" x="86%" y="-3" width="7%" height="13" rx="3"/></svg>
+        <rect class="shell" width="100%" height="100%" rx="24" fill="url(#tv-shell)"/>
+        <rect class="shell" width="100%" height="100%" rx="24" fill="url(#tv-sides)"/>
+        <rect class="shell" width="100%" height="100%" rx="24" fill="#fff" opacity=".07" filter="url(#tv-grain)"/>
+        <rect class="rim" width="100%" height="100%" rx="22" fill="none" stroke="url(#tv-rim)" stroke-width="2"/>
+        <rect class="line" width="100%" height="100%" rx="24" fill="none" stroke-width="1.5"/>
+      </svg>
+      <div class="tv-face">
+        <div class="tv-tube">
+          <svg class="tv-lip" viewBox="0 0 1400 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="shade" filter="url(#tv-blur)" d="M90 9Q700-9 1310 9C1355 10.3 1388.8 45 1391 90Q1409 450 1391 810C1388.8 855 1355 889.7 1310 891Q700 909 90 891C45 889.7 11.2 855 9 810Q-9 450 9 90C11.2 45 45 10.3 90 9Z"/>
+            <path class="step" d="M90 9Q700-9 1310 9C1355 10.3 1388.8 45 1391 90Q1409 450 1391 810C1388.8 855 1355 889.7 1310 891Q700 909 90 891C45 889.7 11.2 855 9 810Q-9 450 9 90C11.2 45 45 10.3 90 9Z"/>
+            <path class="frame" d="M90 9Q700-9 1310 9C1355 10.3 1388.8 45 1391 90Q1409 450 1391 810C1388.8 855 1355 889.7 1310 891Q700 909 90 891C45 889.7 11.2 855 9 810Q-9 450 9 90C11.2 45 45 10.3 90 9Z"/>
+            <path class="brink" d="M90 9Q700-9 1310 9C1355 10.3 1388.8 45 1391 90Q1409 450 1391 810C1388.8 855 1355 889.7 1310 891Q700 909 90 891C45 889.7 11.2 855 9 810Q-9 450 9 90C11.2 45 45 10.3 90 9Z"/>
+            <path class="slope" d="M90 9Q700-9 1310 9C1355 10.3 1388.8 45 1391 90Q1409 450 1391 810C1388.8 855 1355 889.7 1310 891Q700 909 90 891C45 889.7 11.2 855 9 810Q-9 450 9 90C11.2 45 45 10.3 90 9Z"/>
+            <path class="spill" d="M90 9Q700-9 1310 9C1355 10.3 1388.8 45 1391 90Q1409 450 1391 810C1388.8 855 1355 889.7 1310 891Q700 909 90 891C45 889.7 11.2 855 9 810Q-9 450 9 90C11.2 45 45 10.3 90 9Z"/>
+            <path class="gap" d="M90 9Q700-9 1310 9C1355 10.3 1388.8 45 1391 90Q1409 450 1391 810C1388.8 855 1355 889.7 1310 891Q700 909 90 891C45 889.7 11.2 855 9 810Q-9 450 9 90C11.2 45 45 10.3 90 9Z"/>
+          </svg>
+          <div class="tv-pic">
+            <video id="film" controls playsinline preload="none" width="1680" height="1080" poster="video/poster.1c5243f00b.webp" data-lasts="148.17" aria-labelledby="h-film">
+              <source src="https://video.clankemon.dev/episode.av1.f46c5ce3e4.mp4" type='video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'>
+              <source src="https://video.clankemon.dev/episode.h264.8b7b44335f.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
+            </video>
+            <img class="tv-poster" src="video/poster.1c5243f00b.webp" width="1680" height="1080" alt="" decoding="async" hidden>
+            <div class="tv-warm"></div>
+            <p class="tv-osd" aria-hidden="true"></p>
+          </div>
+          <!-- A little light on the glass, and the shadow of its edge. -->
+          <svg class="tv-glass" viewBox="0 0 1400 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g clip-path="url(#tv-in)"><use href="#tv-tube" fill="none" stroke="#000" stroke-width="46" opacity=".5" filter="url(#tv-blur)"/><path d="M0 0H1400V900H0Z" fill="url(#tv-sheen)" opacity=".4"/><path d="M120 26Q700 8 1010 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".16" filter="url(#tv-soft)"/></g></svg>
+          <button class="tv-screen" type="button" aria-label="Play" hidden><span class="tv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="first" d="M8.5 5v14l11-7z"/><path class="again" d="M5 12a7 7 0 1 0 2.2-5.1M5 3.8v3.6h3.6"/></svg></span></button>
+        </div>
+      </div>
+      <div class="tv-grille" aria-hidden="true">
+        <svg focusable="false"><rect class="bed" width="30%" height="100%" rx="4"/><rect width="30%" height="100%" rx="4" fill="url(#tv-holes)"/><rect class="bed" x="70%" width="30%" height="100%" rx="4"/><rect x="70%" width="30%" height="100%" rx="4" fill="url(#tv-holes)"/></svg>
+      </div>
+      <div class="tv-keys" role="group" aria-label="The film's controls" hidden>
+        <i class="tv-led" aria-hidden="true"></i>
+        <button class="tv-key play" type="button" data-key="play" aria-label="Play" title="Play (k)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play solid" d="M8.5 5.5v13l10-6.5z"/><path class="i-pause" d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3.2"/><path class="i-again" d="M5 12a7 7 0 1 0 2.2-5.1M5 3.8v3.6h3.6"/></svg></button>
+        <span class="tv-time" aria-hidden="true"><b id="tv-now">0:00</b><span> / 2:28</span></span>
+        <input class="tv-bar" id="tv-seek" type="range" min="0" max="148.17" step="0.01" value="0" aria-label="Where in the film">
+        <button class="tv-key" type="button" data-key="mute" aria-pressed="false" aria-label="Mute" title="Mute (m)"><svg class="loud" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><svg class="hushed" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+        <input class="tv-bar" id="tv-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <button class="tv-key" type="button" data-key="theater" aria-pressed="false" aria-label="Theater mode" title="Theater mode (t)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path class="out" d="M9.5 9.5 7 12l2.5 2.5M14.5 9.5 17 12l-2.5 2.5"/><path class="in" d="M7 9.5 9.5 12 7 14.5M17 9.5 14.5 12l2.5 2.5"/></svg></button>
+        <button class="tv-key" type="button" data-key="full" aria-label="Full screen" title="Full screen (f)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="out" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="in" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="wrap" aria-labelledby="h-watch">
+  <div class="head">
+    <h2 id="h-watch">It's a buddy for your harness</h2>
+    <p>Your Clankemon hangs out on your desktop or in your terminal. This good boy is <i>Fetchador</i>. Fetchador reacts to activity in your terminal, and lets you know when your input is needed or your agent is working. And falls asleep when you (or your good-for-nothing agent) take a break.</p>
+  </div>
+  <div class="views" id="views" role="group" aria-label="Where it lives">
+    <button type="button" aria-pressed="true" data-view="desktop"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="41" rx="7"/><rect class="in" x="8" y="9" width="27" height="19" rx="3"/><path d="M12 15h12M12 20h17"/><path class="pet" d="M39 37v-9l-3-3 1-6 4 2h4l4-2 1 6v2h5c3 0 4-2 4-5 3 3 2 8-1 10v5h-4v-3h-7v3z"/></svg><span><small>On your </small>desktop</span></button>
+    <button type="button" aria-pressed="false" data-view="terminal"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="41" rx="7"/><path d="m9 11 4 4-4 4M17 19h9M9 28h15M9 34h10"/><text class="pet" x="46" y="21" text-anchor="middle">/\_/\</text><text class="pet" x="46" y="30" text-anchor="middle">(o.o)</text></svg><span><small>In your </small>terminal</span></button>
+  </div>
+  <div class="stage" id="watch" role="img" data-does="It trots on the spot while the agent works, holds a front paw up when the agent asks something, jumps and laughs when the task is done, lies on its back when the agent has stopped with an error, and falls asleep when nothing happens.">
+    <div class="actor" style="--x:81%;--h:56"><div class="fx"></div><div class="signs" aria-hidden="true"></div></div>
+    <pre class="typed" id="typed" aria-hidden="true"></pre>
+  </div>
+  <div class="below">
+    <div class="legend" id="legend">
+      <button type="button" data-at="1.2"><b>Busy</b></button>
+      <button type="button" data-at="4.2"><b>Input needed</b></button>
+      <button type="button" data-at="9.2"><b>Accomplishment</b></button>
+      <button type="button" data-at="13.9"><b>Stuck</b></button>
+      <button type="button" data-at="18.4"><b>Idle</b></button>
+    </div>
+    <div class="ctl"></div>
+  </div>
+</section>
+
+<section class="wrap evolve" aria-labelledby="h-grow">
+  <div class="veil" aria-hidden="true"><i></i><b></b></div>
+  <div class="split">
+  <div class="scene">
+    <div class="stage bare" id="grow" role="img">
+      <div class="pool"></div>
+      <div class="rays"></div><div class="rays two"></div>
+      <div class="glow"></div>
+      <div class="pillar"></div>
+      <div class="ring"></div><div class="ring two"></div>
+      <div class="actor baby" style="--h:64"><div class="fx"></div></div>
+      <div class="actor grown" style="--h:80"><div class="fx"></div></div>
+      <div class="actor last" style="--h:97"><div class="fx"></div></div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="text">
+      <h2 id="h-grow">They evolve!<span class="lit" aria-hidden="true">They evolve!</span></h2>
+      <p>As your agents work, your Clankemon gets experience, leveling up and eventually evolving from a smol baby, to a fully grown adult, and eventually its final form!</p>
+    </div>
+    <div class="ctl"></div>
+    <div class="forms" id="forms"></div>
+  </div>
+  </div>
+</section>
+
+<section class="dark night" aria-labelledby="h-breed"><div class="wrap">
+  <div class="head">
+    <h2 id="h-breed">Clankemon and the circle of life</h2>
+    <p>Add a second Clankemon to your screen, and eventually they'll decide to breed. Burning tokens has never been so romantic.</p>
+  </div>
+  <div class="pairbox">
+    <div class="stage bare" id="breed" role="img">
+      <div class="pool pa"></div><div class="pool pb"></div>
+      <div class="actor a"><div class="fx"><div class="turn"></div></div></div>
+      <div class="actor b"><div class="fx"><div class="turn"></div></div></div>
+      <div class="actor egg"><div class="fx"><img alt=""><i class="sh"></i></div></div>
+    </div>
+    <div class="lights" aria-hidden="true"></div>
+    <div class="dusk" aria-hidden="true">
+      <div class="eyes ea" style="--p:48%"><i></i><i></i></div><div class="eyes eb" style="--p:6%"><i></i><i></i></div>
+      <div class="eyes you ea"><i></i><i></i></div><div class="eyes you eb"><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="below under">
+    <p><span id="pairline"></span></p>
+    <div class="ctl"></div>
+  </div>
+</div></section>
+
+<section class="wrap" aria-labelledby="h-find">
+  <div class="find">
+  <div class="head">
+    <h2 id="h-find">Collect them all!</h2>
+    <p>As your agents work, you will periodically discover a new egg. There are more than <span data-n="work">40</span> categories of work supported, each with multiple Clankemon and their offspring.</p>
+  </div>
+  <figure class="lit" id="lit" aria-live="polite"><img alt="Its egg" width="200" height="260"><figcaption><small>Found with</small><b></b></figcaption><blockquote></blockquote></figure>
+    <div class="wall" id="wall" role="group" aria-label="Black shapes. Choose one to see its egg, the work it's found with, and a hint"></div>
+  </div>
+  <figure class="shot">
+    <picture><source type="image/webp" srcset="collection.webp"><img src="collection.png" loading="lazy" decoding="async" width="1280" height="890" alt="The collection window of Clankemon on Windows, more than half full: a grid of small cards, each with a clankemon that was found, its name and its number, and gray cards with a question mark for the ones that are still missing."></picture>
+  </figure>
+</section>
+
+<section class="wrap" id="sorts" aria-labelledby="h-sorts">
+  <div class="head">
+    <h2 id="h-sorts">Decisions, Decisions</h2>
+    <p><span data-w="name">Clankemon</span> classifies your work by asking a decision model. These are super fast, super cheap - BYOK or hit localhost.</p>
+  </div>
+  <div class="sorts">
+    <div>
+      <figure class="asks" id="asks" aria-label="An example of a message, and four kinds of work with a bar each for how sure the model is">
+        <p class="msg"><b aria-hidden="true">&gt;</b> <span id="ask-text">add favorites, people keep emailing themselves links</span></p>
+        <ul id="ask-bars">
+          <li style="--n:.29"><span>New features</span><i></i></li>
+          <li style="--n:.12"><span>Integrations with other services</span><i></i></li>
+          <li style="--n:.07"><span>Product</span><i></i></li>
+          <li style="--n:.07"><span>Bugs</span><i></i></li>
+        </ul>
+      </figure>
+    </div>
+    <div class="more">
+      <h3>Don't wanna pay ~$10 a year? <button type="button" class="info" id="cost-info" aria-label="How the cost is calculated, and how it works" aria-haspopup="dialog">i</button></h3>
+      <p>You can run in AI Free mode, which instead just awards xp and discovers eggs randomly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- What was tried, and where the rest is from, is in docs/program/agents.md. -->
+<section class="wrap" id="agents" aria-labelledby="h-agents">
+  <div class="reads">
+  <div class="text">
+    <h2 id="h-agents">(Probably) works with your harness and OS</h2>
+  </div>
+  <div>
+    <table class="agents">
+      <thead><tr><th scope="col">Agent</th><th scope="col">Terminal</th><th scope="col">Desktop app</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Claude Code</th><td class="yes"><span class="unseen">Works</span></td><td class="yes"><span class="unseen">Works, </span><small>New</small></td></tr>
+        <tr><th scope="row">Codex</th><td class="yes"><span class="unseen">Works</span></td><td class="yes"><span class="unseen">Works, </span><small>New</small></td></tr>
+        <tr><th scope="row">OpenCode</th><td class="yes"><span class="unseen">Works</span></td><td class="yes"><span class="unseen">Works, </span><small>New</small></td></tr>
+        <tr><th scope="row">GitHub Copilot CLI</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td><span class="unseen">Not supported</span></td></tr>
+        <tr><th scope="row">Antigravity</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td class="yes"><span class="unseen">Works, </span><small>New</small></td></tr>
+        <tr><th scope="row">pi</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td><span class="unseen">Not supported</span></td></tr>
+        <tr><th scope="row">Qwen Code</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td class="yes"><span class="unseen">Works, </span><small>New</small></td></tr>
+      </tbody>
+    </table>
+    <table class="agents systems">
+      <thead><tr><th scope="col">System</th><th scope="col"><span class="unseen">Works</span></th><th scope="col"><span class="unseen">How you get it</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Windows</th><td class="yes"><span class="unseen">Works</span></td><td>Download or build from source, supports WSL too.</td></tr>
+        <tr><th scope="row">Mac</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td>macOS 13+, build from source</td></tr>
+        <tr><th scope="row">Linux</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td>X11 or XWayland, build from source</td></tr>
+      </tbody>
+    </table>
+    <p class="key"><small>New</small> Should work, but we still need to test it more, to confirm it and fix edge cases.</p>
+  </div>
+  </div>
+</section>
+
+<section class="wrap duo">
+  <article aria-labelledby="h-dream">
+    <h2 id="h-dream">Every adult has a dream</h2>
+    <p>You can see what it dreams of. You're never told how to make it come true. <b>When it does, it turns holographic,</b> and that's the only way to get a holo.</p>
+    <div class="scene">
+      <div class="stage card" id="dream" role="img">
+        <div class="actor" style="--x:50%;--h:60"><div class="fx"><canvas></canvas><i class="sh"></i></div></div>
+        <div class="rise" style="--x:50%"></div>
+      </div>
+      <div class="below"><p class="said" aria-hidden="true"><small></small><b></b></p><div class="ctl"></div></div>
+    </div>
+  </article>
+  <article aria-labelledby="h-looks">
+    <h2 id="h-looks">Some come out weird</h2>
+    <p>Some hatch in rare colors, some with a rare trait. <b>There are more than <span data-n="traits">150</span> traits,</b> and parents can pass theirs on.</p>
+    <div class="scene">
+      <div class="stage card" id="looks">
+        <button class="actor" type="button" style="--x:50%;--h:72;background:none;border:0;padding:0" aria-label="Hear it, and see its next look"><div class="fx"><div class="look"></div><i class="sh"></i></div></button>
+      </div>
+      <div class="below"><p class="cap" id="look" aria-live="off"><b></b><span></span></p><div class="ctl"><button type="button" id="nextlook">Next look</button></div></div>
+    </div>
+  </article>
+</section>
+
+<section class="get night" id="get" aria-labelledby="h-get">
+  <div class="wrap">
+    <div class="pick">
+      <h2 class="adjs" id="h-get">Three <span id="adj">Clanktastic</span> starters to choose from.</h2>
+    </div>
+    <div class="shelf" id="shelf">
+      <div class="three" id="three" role="group" aria-label="The three starters. Choose one to see what it grows into"></div>
+      <article class="book" id="book" aria-label="One of the three"><i class="frame" aria-hidden="true"></i>
+        <div class="pages" id="pages"></div>
+      </article>
+    </div>
+  </div>
+  <div class="deep"><div class="wrap">
+    <div class="ways">
+      <div class="way">
+        <h3>Download it</h3>
+        <a class="btn main" href="#get" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span class="os"><span>Download</span></span></a>
+        <p data-if="!download">It's ready on <b data-w="ready">January 1, 2027</b>. For Windows, it's one small file.</p>
+        <p data-if="download" hidden>For Windows, it's one small file. It installs in a few seconds, and needs no administrator rights.</p>
+        <p>Windows will warn you, because we don't pay to have it signed. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+      </div>
+      <div class="way" id="build">
+        <h3>Or build it yourself</h3>
+        <a class="btn side" href="#get" data-link="github"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>The code on GitHub</span></a>
+        <p data-if="!github">The code is public from the same day. On Windows, one command builds it, with Rust and Microsoft's build tools. On a Mac and on Linux, one script builds it, with Rust.</p>
+        <div class="builds" data-if="github" hidden></div>
+        <p data-if="github" hidden>It needs Rust everywhere, and Microsoft's build tools on Windows, and takes a few minutes. Windows doesn't warn you about what you built yourself.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+    <div class="fine" id="reads" role="group" aria-labelledby="h-reads">
+      <h3 id="h-reads">What it reads, and what it sends</h3>
+      <p><b>In AI Free mode, nothing about your work leaves your computer.</b> The decision model only sorts your work. It isn't your agent.</p>
+      <p><b>With a model, a few messages go to the one that you chose.</b> Only when you find an egg, or while a grown-up dreams.</p>
+      <p><b>Keys, passwords and email addresses are taken out first.</b> That can miss something. Names and code in your messages stay in.</p>
+      <p><b>Your messages are never saved.</b> For each egg, it keeps the day, the kind of work and the folder.</p>
+      <p><b>We have no server.</b> This page loads nothing from other servers, and counts nobody. The program doesn't count users or report crashes. It asks GitHub once a day if there's a newer version, which says nothing about you, and you can turn that off.</p>
+      <p><b>All of the code is open,</b> so you can check each of these.</p>
+    </div>
+    <div class="small">
+      <span>Free and open source, under the <span id="license">MIT license</span>.</span>
+      <span><span data-w="name">Clankemon</span> slopped together by <a href="https://roemeschke.com" rel="noopener">Scott Roemeschke</a>.</span>
+    </div>
+</div></footer>
+
+<!-- Until both addresses in SITE are filled in, every button for the download and for GitHub opens this. -->
+<dialog id="cost" aria-labelledby="cost-says">
+  <h3 id="cost-says" tabindex="-1" autofocus>What the decision model costs</h3>
+  <p><b>You choose the model.</b> Ours is <a href="https://openrouter.ai/cloudflare/clef-flash" rel="noopener">Clef Flash</a> by Cloudflare, and it's open source. You can choose Jev or another one from OpenRouter's list, enter any address, or use a model on your own computer. You bring your own key.</p>
+  <p><b>What it costs depends on how much your agents work.</b> With Clef Flash, ten agents working 40 hours a week usually cost less than $9 a year. One agent with ten subagents usually costs less than $1, because it only asks about your own turns.</p>
+  <p><b>How we got there.</b> 6 finished turns an hour for each agent, 52 weeks, about 1,800 tokens for each question, and $0.038 for a million tokens. That's with short messages, and very long ones can cost up to three times as much. Otherwise it's the most it can be, because it only asks that often while a grown-up dreams of a kind of work.</p>
+  <p><b>There's a limit.</b> You see what it has cost, and you set a limit, which is $1 a month at first.</p>
+  <p><b>AI Free mode</b> looks for words in your message. If none fits, any egg can turn up. Everything else works the same, and nothing about your work leaves the computer.</p>
+  <form method="dialog"><button class="btn main">Close</button></form>
+</dialog>
+<p id="toast" role="status"></p>
+<dialog id="soon" aria-labelledby="soon-says">
+  <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#logo"/></svg>
+  <p id="soon-says">Scott's finishing up. Soon™</p>
+  <form method="dialog"><button class="btn main" autofocus>Close</button></form>
+</dialog>
+
+<script src="art/h/core.b0486ca793.js"></script>
+<script>
+'use strict'
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)]
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// The name and the numbers.
+for (const el of $$('[data-w]')) el.textContent = SITE[el.dataset.w]
+document.title = document.title.replace('Clankemon', SITE.name)
+for (const el of $$('[data-n]')) el.textContent = ART.counts[el.dataset.n].toLocaleString('en-US')
+
+// The two addresses. While one is empty, its buttons open a small window that says so. With both, the download is a
+// link on Windows, and on a Mac and on Linux it leads to how it's built, with that system's lines first.
+{
+  const os = document.documentElement.dataset.os ?? '', soon = $('#soon')
+  for (const which of ['download', 'github']) {
+    const to = SITE[which]
+    for (const el of $$(`[data-link=${which}]`)) {
+      if (!to) el.onclick = (e) => { e.preventDefault(); soon.showModal() }
+      else el.href = which === 'github' ? to : os === 'Windows' ? to : os ? '#build' : '#get'
+    }
+    for (const el of $$(`[data-if="${which}"]`)) el.hidden = !to
+    for (const el of $$(`[data-if="!${which}"]`)) el.hidden = !!to
+  }
+  // A click next to it closes it. Escape does that by itself, and the focus goes back to the button.
+  soon.onclick = (e) => { if (e.target === soon) soon.close() }
+  const cost = $('#cost'); $('#cost-info').onclick = () => cost.showModal(); cost.onclick = (e) => { if (e.target === cost) cost.close() }
+  // The license is in the project. HEAD is whatever its main branch is called.
+  if (SITE.github) {
+    $('#license').innerHTML = `<a href="${SITE.github}/blob/HEAD/LICENSE">MIT license</a>`
+    const folder = SITE.github.replace(/\/$/, '').split('/').pop(), get = `git clone ${SITE.github}\ncd ${folder}\n`
+    const ways = [['Windows', `cargo install --locked --git ${SITE.github} clankemon clankemon-hook\nclankemon`], ['Mac', `${get}scripts/mac-app.sh`], ['Linux', `${get}scripts/linux-install.sh`]]
+    $('.builds').innerHTML = ways.sort((a, b) => (b[0] === os) - (a[0] === os)).map(([name, lines]) => `<h4>${name}</h4><pre>${lines}</pre>`).join('')
+  }
+}
+
+// ── The parts that come later ────────────────────────────────────────────────
+// core.js has the first starter. Everything else is a file of its own, which is added shortly before it's needed:
+// the other two starters when the browser has nothing to do, and each clip's drawings before you scroll to it.
+function ART_ADD(part) { if (part.decisions) ART.decisions = part.decisions; Object.assign(ART.svg, part.svg ?? {}); Object.assign(ART.hatching, part.hatching ?? {}); Object.assign(ART.eggs, part.eggs ?? {}) }
+const asked = {}
+const need = (name) => asked[name] ??= new Promise((there, failed) => {
+  document.head.append(Object.assign(document.createElement('script'), { src: ART.parts[name], onload: there, onerror: failed }))
+})
+// Calls `then` once, when `el` is about one screen away.
+const soon = (el, then) => {
+  const watch = new IntersectionObserver((all) => { if (all.some((e) => e.isIntersecting)) { watch.disconnect(); then() } }, { rootMargin: '120% 0px' })
+  watch.observe(el)
+}
+const idle = (then) => (window.requestIdleCallback ? requestIdleCallback(then, { timeout: 3000 }) : setTimeout(then, 1200))
+const say = (text) => { $('#said').textContent = text }
+const keeps = { get: (key) => { try { return localStorage.getItem(key) } catch { return null } }, set: (key, value) => { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value) } catch {} } }
+
+// ── Light and dark ───────────────────────────────────────────────────────────
+// The system decides, also while the page is open. The button says otherwise, and that's remembered until it's
+// the same as the system again.
+{
+  const root = document.documentElement, system = matchMedia('(prefers-color-scheme: dark)'), button = $('#mode')
+  const ofSystem = () => (system.matches ? 'dark' : 'light'), shows = () => root.dataset.mode ?? ofSystem()
+  const tabs = $$('meta[name=theme-color]'), colors = tabs.map((m) => m.content)
+  const paint = () => {
+    root.dataset.shows = shows()
+    button.setAttribute('aria-label', shows() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')
+    tabs.forEach((m, i) => { m.content = root.dataset.mode ? colors[root.dataset.mode === 'dark' ? 1 : 0] : colors[i] })
+  }
+  const set = (mode) => {
+    if (mode === ofSystem()) { delete root.dataset.mode; keeps.set('clankemon-mode', null) } else { root.dataset.mode = mode; keeps.set('clankemon-mode', mode) }
+    paint()
+  }
+  // All colors blend, quickly, where the browser can do that. Never when the page loads.
+  const blend = (change) => (calm || !document.startViewTransition ? change() : document.startViewTransition(change))
+  const choose = (mode) => blend(() => set(mode))
+  button.hidden = false
+  button.onclick = () => { choose(shows() === 'dark' ? 'light' : 'dark'); say(shows() === 'dark' ? 'Dark mode' : 'Light mode') }
+  system.addEventListener('change', () => blend(() => { if (root.dataset.mode === ofSystem()) set(ofSystem()); else paint() }))
+  paint()
+}
+
+// The drawings. Each copy gets ids of its own.
+let copies = 0
+// `shadow` adds the one that lies on the floor below it.
+const put = (el, name, alt, shadow) => {
+  el.innerHTML = ART.svg[name].replaceAll(`${name}-`, `${name}-${++copies}-`) + (shadow ? '<i class="sh"></i>' : '')
+  const svg = el.firstElementChild
+  if (alt) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', alt) } else svg.setAttribute('aria-hidden', 'true')
+  return svg
+}
+const move = (el) => $('svg', el)
+const starter = (id) => ART.starters.find((s) => s.id === id)
+
+// The wall of black shapes. One at a time lights up with its egg and a hint.
+{
+  const { columns, shapes } = ART.wall, rows = Math.ceil(shapes.length / columns), wall = $('#wall'), lit = $('#lit')
+  wall.innerHTML = shapes.map((f, i) => `<button type="button" aria-pressed="false" aria-label="Shape ${i + 1}" style="background-size:${columns * 100}% ${rows * 100}%;background-position:${(i % columns) / (columns - 1) * 100}% ${Math.floor(i / columns) / Math.max(1, rows - 1) * 100}%"></button>`).join('') + `<p class="rest"><b>+${ART.counts.rest.toLocaleString('en-US')}</b>more</p>`
+  let now = -1, alone = true, inView = false, near = false
+  wall.insertAdjacentHTML('afterbegin', '<i class="mark" aria-hidden="true"></i>')
+  const mark = $('.mark', wall), img = $('img', lit), texts = [$('figcaption', lit), $('blockquote', lit)]
+  const place = () => { const b = $$('button', wall)[now]; if (b) { mark.style.width = `${b.offsetWidth}px`; mark.style.height = `${b.offsetHeight}px`; mark.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)` } }
+  new ResizeObserver(place).observe(wall)
+  const fill = (i) => { if (near) img.src = shapes[i].egg; $('blockquote', lit).textContent = shapes[i].hint; $('figcaption b', lit).textContent = shapes[i].place }
+  // The mark glides over, the old egg and its words fade, and the new egg comes in with a wobble, as if somebody's
+  // inside. Nothing around it moves: the words have room for the longest hint.
+  let turn = 0
+  const show = (i, soft = true) => {
+    const first = now < 0 || now === i
+    now = i
+    $$('button', wall).forEach((b, n) => b.setAttribute('aria-pressed', n === i))
+    place()
+    if (calm || first || !soft || !near) return fill(i)
+    const mine = ++turn, out = { duration: 140, easing: 'ease-in', fill: 'forwards' }
+    for (const el of [img, ...texts]) for (const a of el.getAnimations()) a.cancel()
+    for (const el of texts) el.animate([{ opacity: 1 }, { opacity: 0 }], out)
+    img.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(4%) scale(.94)' }], out).finished.then(async () => {
+      if (mine !== turn) return
+      fill(i); await img.decode().catch(() => {})
+      if (mine !== turn) return
+      for (const el of [img, ...texts]) for (const a of el.getAnimations()) a.cancel()
+      for (const el of texts) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' })
+      img.animate([{ opacity: 0, transform: 'translateY(4%) scale(.94)' }, { opacity: 1, transform: 'rotate(-5deg)', offset: 0.3 }, { transform: 'rotate(4deg)', offset: 0.5 }, { transform: 'rotate(-2.5deg)', offset: 0.7 }, { transform: 'rotate(1deg)', offset: 0.86 }, { opacity: 1, transform: 'none' }], { duration: 620, easing: 'ease-out' })
+    }, () => {})
+  }
+  $$('button', wall).forEach((b, i) => { b.onclick = () => { alone = false; lit.setAttribute('aria-live', 'polite'); show(i) } })
+  // One after the other lights up, until you choose one yourself.
+  lit.setAttribute('aria-live', 'off')
+  show(0)
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting }).observe(wall)
+  if (!calm) setInterval(() => { if (alone && inView && !document.hidden && !$('.find').matches(':hover,:focus-within')) show((now + 1) % shapes.length) }, 5200)
+  // The wave starts when the first rows are on the screen, and only once.
+  if (!calm) {
+    const arrive = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      arrive.disconnect()
+      const across = getComputedStyle(wall).gridTemplateColumns.split(' ').length
+      ;[...$$('button', wall), $('.rest', wall)].forEach((el, i) => el.style.setProperty('--late', (i % across) + Math.floor(i / across)))
+      wall.dataset.in = 1
+      setTimeout(() => { delete wall.dataset.in }, 1700)
+    }, { threshold: 0.2 })
+    wall.dataset.in = 0
+    arrive.observe(wall)
+  }
+  // Its pictures are only asked for shortly before you get there.
+  soon(wall, () => { near = true; wall.style.setProperty('--shapes', `url(${ART.wall.picture})`); show(now, false) })
+}
+
+// The desktops: windows drawn with boxes, above a calm ground.
+const desk = (stage, wins) => stage.insertAdjacentHTML('afterbegin', wins.map((w) => `<div class="win ${w.at}${w.lines ? '' : ' paper'}" aria-hidden="true"><header><i></i><i></i><i></i><span>${w.title}</span></header><div class="lines">${w.lines ? w.lines.map(([mark, text, kind = '']) => `<p class="${kind}"><b>${mark}</b> ${text}</p>`).join('') : [70, 92, 55, 84, 40].map((n) => `<p class="rule" style="width:${n}%"></p>`).join('')}</div></div>`).join(''))
+const SCRIPT = [[0, '&gt;', 'rename the helper', 'you'], [0, '&nbsp;', 'Done. 4 files changed.', 'ok'], [0.4, '&gt;', 'fix the flaky login test', 'you'], [1.2, '&nbsp;', 'Reads login.test.ts'], [2.4, '&nbsp;', 'Runs the tests'], [4.2, '?', 'May I push this branch?', 'ask'], [7.2, '&gt;', 'yes', 'you'], [8, '&nbsp;', 'Pushes the branch'], [9.2, '&nbsp;', 'Done. All tests pass.', 'ok'], [11.8, '&gt;', 'now the signup test', 'you'], [12.7, '&nbsp;', 'Reads signup.test.ts'], [13.9, '!', 'Stopped: API error', 'bad'], [16.4, '&gt;', 'never mind, tomorrow', 'you']]
+desk($('#watch'), [{ at: 'w-watch', title: 'agent', lines: SCRIPT.map(([, ...line]) => line) }])
+
+// Out of sight, nothing moves.
+const seen = new IntersectionObserver((all) => { for (const e of all) { e.target.toggleAttribute('data-out', !e.isIntersecting); if (!e.isIntersecting && calling?.where === e.target) hush() } })
+for (const el of $$('.stage, #nest, #forms, #three, #asks')) seen.observe(el)
+
+// ── Sound ────────────────────────────────────────────────────────────────────
+// One button at the top, for the whole page. It's off at first, and no tune is asked for before it's on. A browser
+// only lets a page make sound after a click or a key, so a choice from last time waits for that (`free`).
+const sound = { on: keeps.get('clankemon-sound') === 'on', free: false, players: {} }
+// The film has its own sound. While it plays, the page is quiet, and whoever asks the page for sound pauses the film.
+const film = { playing: false, pause() {} }
+const clips = {}
+const player = (tune) => sound.players[tune.file] ??= Object.assign(new Audio(tune.file), { preload: 'auto' })
+const audible = () => sound.on && sound.free && !document.hidden && !film.playing
+// Only one tune at a time: the one of the clip that plays and is the most in view.
+const front = () => Object.values(clips).filter((c) => c.playing).sort((a, b) => b.ratio - a.ratio)[0]
+const fade = (a) => {
+  if (a.fading || a.paused) return
+  a.fading = setInterval(() => { a.volume = Math.max(0, a.volume - 0.08); if (a.volume <= 0) { a.pause(); steady(a) } }, 30)
+}
+const steady = (a) => { clearInterval(a.fading); a.fading = 0 }
+{
+  const button = $('#sound')
+  const paint = () => {
+    const is = !sound.on ? 'off' : sound.free ? 'on' : 'waits'
+    button.dataset.is = is
+    button.setAttribute('aria-pressed', sound.on)
+    button.setAttribute('aria-label', is === 'waits' ? 'Sound: it starts with your first click or key' : 'Sound')
+    button.title = is === 'off' ? 'Sound is off' : is === 'on' ? 'Sound is on' : 'Sound is on, and starts with your first click or key'
+  }
+  sound.blocked = () => { sound.free = false; paint() }
+  sound.unlock = () => { if (!sound.free) { sound.free = true; paint() } }
+  button.hidden = false
+  button.onclick = () => {
+    sound.on = !sound.on; sound.free = true
+    keeps.set('clankemon-sound', sound.on ? 'on' : null)
+    if (sound.on) { film.pause(); load() } else for (const a of Object.values(sound.players)) fade(a)
+    button.classList.remove('here'); paint(); say(sound.on ? 'Sound is on' : 'Sound is off')
+  }
+  for (const what of ['pointerdown', 'keydown']) addEventListener(what, sound.unlock, { capture: true })
+  paint()
+}
+// The chirps, at the moments when the program has them, and when you click a creature. Never two at once: nobody calls
+// by itself over another one, and one that you click replaces it. As in the program, they're as loud as the music.
+let calling = null   // the one that you hear, `where` it is, and its clip if it called by itself
+const isCalling = () => !!calling && !calling.a.paused && !calling.a.ended
+const hush = (atOnce) => { if (calling) { if (atOnce) { steady(calling.a); calling.a.pause() } else fade(calling.a) } calling = null }
+const chirp = (who, where, clip = null, late = clip ? 400 : 1500) => {
+  if (!ART.chirps[who] || !audible() || (clip && isCalling())) return
+  hush(true)
+  const a = player(ART.chirps[who]), since = performance.now()
+  steady(a); a.volume = 1; a.currentTime = 0
+  calling = { a, where, clip }
+  // If it had to be loaded first and that took long, it's too late for it.
+  a.onplaying = () => { if (performance.now() - since > late) hush(true) }
+  a.play().catch((e) => { if (e.name === 'NotAllowedError') sound.blocked() })
+}
+// With the sound on, those are loaded that are about one screen away. With it off, none.
+const nearby = new Map()
+const load = () => { if (sound.on) for (const { near, all } of nearby.values()) if (near) for (const who of all) player(ART.chirps[who]) }
+const nearer = new IntersectionObserver((all) => { for (const e of all) nearby.get(e.target).near = e.isIntersecting; load() }, { rootMargin: '120% 0px' })
+const chirpsAt = (el, ...all) => { nearby.set(el, { near: nearby.get(el)?.near, all }); nearer.observe(el); load() }
+// A click makes it happy for a moment. A drawing that can't cheer, or that's only a picture, hops.
+const happy = new Map()
+const cheer = (el) => {
+  const svg = el && $('svg', el)
+  if (calm || !el) return
+  if (!svg || !$('style', svg).textContent.includes('[data-move=celebrating]')) return void el.animate([{ translate: '0 0', easing: 'ease-out' }, { translate: '0 -7%', easing: 'ease-in' }, { translate: '0 0' }], 380)
+  const now = happy.get(svg) ?? { then: svg.dataset.move }
+  clearTimeout(now.ends)
+  now.ends = setTimeout(() => { happy.delete(svg); svg.dataset.move = now.then }, 2400)
+  happy.set(svg, now); svg.dataset.move = 'celebrating'
+}
+// You clicked a creature. If the sound is off, the button at the top says so, once.
+let hasSaid = false
+const touch = (who, el, where) => {
+  cheer(el)
+  if (sound.on) { film.pause(); sound.unlock(); chirp(who, where) }
+  else if (!hasSaid) {
+    hasSaid = true
+    $('#sound').classList.add('here'); setTimeout(() => $('#sound').classList.remove('here'), 1700)
+    say('Sound is off. The button at the top turns it on.')
+  }
+}
+// The button over a creature. Clips say with `hears` who can be heard when. A picture can't have buttons in it for a
+// screen reader, so what's around it becomes a group.
+const hearable = (into, name, el, where) => {
+  const button = Object.assign(document.createElement('button'), { className: 'hear', type: 'button', onclick: () => { const it = button.dataset.who && el(); if (it) touch(button.dataset.who, it, where) } })
+  button.dataset.who = ''; button.setAttribute('aria-label', `Hear ${name}`)
+  into.append(button); where.setAttribute('role', 'group')
+  return button
+}
+const hears = (cue, button, all) => { for (const [t, who, name] of all) { cue(t, button, 'data-who', who); cue(t, button, 'aria-disabled', String(!who)); if (name) cue(t, button, 'aria-label', `Hear ${name}`) } }
+// In a hidden tab, nothing plays. What played goes on when you're back.
+{
+  let were = []
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { hush(true); were = Object.values(clips).filter((c) => c.playing); for (const c of were) c.pause() }
+    else { for (const c of were) c.play(); were = [] }
+  })
+}
+
+// ── The film ─────────────────────────────────────────────────────────────────
+// A <video> in a drawn television. In the page it has the browser's own controls, and they stay if anything here
+// fails. Otherwise the keys below the screen take over: play, where it is, how loud, theater and the whole screen.
+// The keyboard only works while something of the set has the focus, or in theater: space or k, the arrows, m, f, t.
+try {
+  const tv = $('#tv'), v = $('#film'), slot = tv.parentElement, screen = $('.tv-screen', tv), osd = $('.tv-osd', tv)
+  const key = (name) => $(`[data-key=${name}]`, tv), seek = $('#tv-seek'), vol = $('#tv-vol'), now = $('#tv-now')
+  const lasts = () => (v.duration > 0 && isFinite(v.duration) ? v.duration : +v.dataset.lasts)
+  const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
+  let began = false, waits = false, held = false, want = null, warmed = false
+
+  // What the set writes on its picture: a word, or how loud it is. "PAUSE" stays as long as it's paused.
+  let said = 0
+  const write = (html, stays = false) => { clearTimeout(said); osd.innerHTML = html; osd.dataset.on = ''; if (!stays) said = setTimeout(() => (v.paused && began && !v.ended ? write('PAUSE', true) : delete osd.dataset.on), 1400) }
+
+  const state = () => (v.ended ? 'ended' : !began ? 'off' : v.paused ? 'paused' : waits ? 'loading' : 'playing')
+  const paint = () => {
+    const is = tv.dataset.state = state(), does = is === 'ended' ? 'Play again' : is === 'playing' || is === 'loading' ? 'Pause' : 'Play'
+    for (const el of [screen, key('play')]) el.setAttribute('aria-label', does)
+    key('play').title = `${does} (k)`
+    if (is === 'off' || is === 'ended' || is === 'loading') { clearTimeout(said); delete osd.dataset.on }
+  }
+  const shows = () => {
+    const t = want ?? v.currentTime, all = lasts()
+    if (!held) seek.value = t
+    seek.style.setProperty('--f', Math.min(1, t / all)); now.textContent = clock(t)
+    seek.setAttribute('aria-valuetext', `${clock(t)} of ${clock(all)}`)
+  }
+  const loaded = () => {
+    let end = 0
+    for (let i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 0.5) end = Math.max(end, v.buffered.end(i))
+    seek.style.setProperty('--g', Math.min(1, end / lasts()))
+  }
+  const tick = () => { if (!v.paused) { shows(); requestAnimationFrame(tick) } }
+
+  // The tube warms up before the first picture: a line of light that opens. Not with less motion.
+  const warm = () => {
+    if (calm || warmed) return
+    warmed = true; tv.dataset.warm = '1'
+    v.addEventListener('playing', () => { tv.dataset.warm = '2'; setTimeout(() => delete tv.dataset.warm, 650) }, { once: true })
+  }
+  const play = () => {
+    if (v.ended) v.currentTime = 0
+    began = true; waits = v.readyState < 3; warm(); paint()
+    v.play()?.catch(() => { waits = false; delete tv.dataset.warm; warmed = false; paint() })
+  }
+  const toggle = () => (v.paused || v.ended ? play() : v.pause())
+  const to = (t) => {
+    t = Math.max(0, Math.min(lasts() - 0.05, t)); began = true
+    if (v.readyState >= 1) { want = null; v.currentTime = t } else { want = t; if (v.preload === 'none') { v.preload = 'metadata'; v.load() } }
+    paint(); shows()
+  }
+
+  v.addEventListener('play', () => { film.playing = true; for (const a of Object.values(sound.players)) fade(a); hush(); paint(); requestAnimationFrame(tick) })
+  v.addEventListener('playing', () => { waits = false; paint(); write('PLAY') })
+  v.addEventListener('waiting', () => { waits = true; paint() })
+  v.addEventListener('canplay', () => { waits = false; paint() })
+  v.addEventListener('pause', () => { film.playing = false; waits = false; paint(); shows(); if (!v.ended) write('PAUSE', true) })
+  v.addEventListener('ended', () => { film.playing = false; warmed = false; paint(); shows() })
+  v.addEventListener('seeked', () => { paint(); shows(); loaded() })
+  v.addEventListener('timeupdate', () => { if (v.paused) shows() })
+  v.addEventListener('progress', loaded)
+  v.addEventListener('loadedmetadata', () => { seek.max = lasts(); if (want !== null) { v.currentTime = want; want = null } shows() })
+  v.addEventListener('error', () => { waits = false; delete tv.dataset.warm; paint() })
+  film.pause = () => v.pause()
+
+  screen.onclick = key('play').onclick = toggle
+  seek.addEventListener('input', () => { held = true; to(+seek.value) })
+  seek.addEventListener('change', () => { held = false })
+
+  // How loud it is, and whether it's muted, is remembered. On an iPhone only its own buttons change the volume, so
+  // the slider isn't there.
+  const loud = () => {
+    const quiet = v.muted || v.volume === 0
+    key('mute').setAttribute('aria-pressed', quiet); key('mute').setAttribute('aria-label', quiet ? 'Unmute' : 'Mute')
+    vol.value = quiet ? 0 : v.volume; vol.style.setProperty('--f', vol.value); vol.setAttribute('aria-valuetext', `${Math.round(vol.value * 100)}%`)
+  }
+  const louder = (by) => { v.muted = false; v.volume = Math.max(0, Math.min(1, Math.round((v.volume + by) * 20) / 20)) }
+  v.volume = 0.5; vol.hidden = v.volume !== 0.5; v.volume = 1
+  if (vol.hidden) tv.dataset.fixed = ''
+  { const [level, muted] = (keeps.get('clankemon-film') ?? '').split(' '); if (level && +level >= 0 && +level <= 1) v.volume = +level; v.muted = muted === 'muted' }
+  loud()
+  v.addEventListener('volumechange', () => {
+    loud(); keeps.set('clankemon-film', `${v.volume}${v.muted ? ' muted' : ''}`)
+    if (began) write(v.muted || v.volume === 0 ? 'MUTE' : `VOLUME <i style="--n:${Math.round(v.volume * 10)}"></i>`)
+  })
+  vol.addEventListener('input', () => { v.volume = +vol.value; v.muted = +vol.value === 0 })
+  const mute = () => { if (v.muted || v.volume === 0) { v.muted = false; if (v.volume === 0) v.volume = 0.5 } else v.muted = true }
+  key('mute').onclick = mute
+
+  // Theater. The set stays where it is in the page and is only shown over it, so the film goes on without a jump.
+  // Its place keeps its height, everything else can't be reached, and the clips behind it wait.
+  let others = [], were = []
+  const theater = (on = !('theater' in tv.dataset)) => {
+    if (on === 'theater' in tv.dataset) return
+    const root = document.documentElement, at = slot.getBoundingClientRect().top
+    if (on) {
+      slot.style.height = `${slot.offsetHeight}px`; tv.dataset.theater = ''; root.style.overflow = 'hidden'
+      for (let el = tv; el !== document.body; el = el.parentElement) for (const next of el.parentElement.children) if (next !== el && !next.inert && next.id !== 'said') { next.inert = true; others.push(next) }
+      were = Object.values(clips).filter((c) => c.playing); for (const c of were) c.pause()
+    } else {
+      delete tv.dataset.theater; slot.style.height = ''; root.style.overflow = ''
+      for (const el of others) el.inert = false
+      for (const c of were) c.play()
+      others = []; were = []
+      scrollBy({ top: slot.getBoundingClientRect().top - at, behavior: 'instant' })
+    }
+    key('theater').setAttribute('aria-pressed', on); key('theater').setAttribute('aria-label', on ? 'Leave theater mode' : 'Theater mode')
+    if (!tv.contains(document.activeElement)) key('theater').focus({ preventScroll: true })
+    say(on ? 'Theater mode. Escape leaves it.' : 'Theater mode is off')
+  }
+  key('theater').onclick = () => theater()
+  tv.addEventListener('click', (e) => { if (e.target === tv) theater(false) })
+
+  // The whole screen. An iPhone can only do that with the video itself, and then shows its own controls.
+  const whole = () => document.fullscreenElement ?? document.webkitFullscreenElement
+  const full = () => {
+    if (whole()) (document.exitFullscreen ?? document.webkitExitFullscreen).call(document)
+    else if (tv.requestFullscreen) tv.requestFullscreen().catch(() => {})
+    else if (tv.webkitRequestFullscreen) tv.webkitRequestFullscreen()
+    else if (v.readyState >= 1) v.webkitEnterFullscreen()
+    else { v.addEventListener('loadedmetadata', () => { try { v.webkitEnterFullscreen() } catch {} }, { once: true }); play() }
+  }
+  key('full').hidden = !(tv.requestFullscreen || tv.webkitRequestFullscreen || v.webkitEnterFullscreen)
+  key('full').onclick = full
+  // There, the keys go away while it plays and nothing moves.
+  let idles = 0
+  const stir = () => { delete tv.dataset.idle; clearTimeout(idles); if ('full' in tv.dataset) idles = setTimeout(() => { if (!v.paused && !tv.querySelector('.tv-keys :focus-visible')) tv.dataset.idle = '' }, 2600) }
+  for (const what of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(what, () => {
+    const on = whole() === tv
+    tv.toggleAttribute('data-full', on); key('full').setAttribute('aria-pressed', on); key('full').setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); stir()
+  })
+  for (const what of ['pointermove', 'pointerdown', 'keydown', 'focusin']) tv.addEventListener(what, stir)
+
+  document.addEventListener('keydown', (e) => {
+    const inTheater = 'theater' in tv.dataset
+    if (e.altKey || e.ctrlKey || e.metaKey || !(inTheater || tv.contains(document.activeElement))) return
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, slider = e.target.type === 'range', button = e.target.tagName === 'BUTTON'
+    if (k === 'Escape') { if (!inTheater || whole()) return; theater(false) }
+    else if (k === 'k' || (k === ' ' && !button)) toggle()
+    else if (k === 'm') mute()
+    else if (k === 'f') { if (key('full').hidden) return; full() }
+    else if (k === 't') theater()
+    else if ((k === 'ArrowLeft' || k === 'ArrowRight') && !slider) { to((want ?? v.currentTime) + (k === 'ArrowLeft' ? -5 : 5)); if (began) write(clock(want ?? v.currentTime)) }
+    else if ((k === 'ArrowUp' || k === 'ArrowDown') && !slider) louder(k === 'ArrowUp' ? 0.1 : -0.1)
+    else return
+    e.preventDefault()
+  })
+
+  // From here on the set has its own keys, and the browser's are gone.
+  v.controls = false; v.removeAttribute('aria-labelledby'); v.tabIndex = -1
+  for (const el of [screen, $('.tv-keys', tv), $('.tv-poster', tv)]) el.hidden = false
+  tv.dataset.ready = ''; paint(); shows()
+} catch { const v = $('#film'); if (v) v.controls = true }
+
+// ── Clips ────────────────────────────────────────────────────────────────────
+// A clip is a list of movements on one clock, in seconds. `line` moves an element, `cue` sets an attribute at a
+// moment, `scrub` drives animations that a drawing brought along, `each` is called with the time whenever it
+// changes, `music` names its tune and when that starts, and `calls` says who chirps when. `build` is called again for each new round, so a clip
+// can change who's in it. Everything can be paused and set to any moment: clips.grow.seek(5.9)
+// Its button is below it, in a place that's there from the start. `press` decides what the button does while nothing
+// plays, and `again` is what it says when the clip is over: a word, or a function that gives one. While it plays, its
+// stage has `data-plays`.
+function clip(name, stage, build, { ctl = $('.ctl', stage.nextElementSibling), press, first = 'Play', again: over = 'Play again', auto = true, blink = true } = {}) {
+  let lines = [], cues = [], scrubs = [], eachs = [], chirps = [], music = null, total = 1
+  let playing = false, started = false, heard = false, inView = false, waits = !calm && auto, skew = null, level = 0
+  let ended = false
+  const again = Object.assign(document.createElement('button'), { className: 'again', type: 'button' })
+  ctl.append(again)
+  const make = () => {
+    for (const a of lines) a.cancel()
+    const raw = []
+    cues = []; scrubs = []; eachs = []; chirps = []; music = null
+    total = build({ line: (el, frames) => raw.push([el, frames]), cue: (t, el, attr, value) => cues.push({ t, el, attr, value }), scrub: (from, animations) => scrubs.push({ from, animations }), each: (fn) => eachs.push(fn), calls: (t, who) => chirps.push({ t, who, done: false }), music: (tune, at) => { music = { tune, at } } })
+    lines = [[stage, [[0, {}], [total, {}]]], ...raw].map(([el, frames]) => {
+      const a = el.animate(frames.map(([t, props, easing]) => ({ offset: Math.min(1, Math.max(0, t / total)), ...props, ...(easing && { easing }) })), { duration: total * 1000, fill: 'both' })
+      a.pause(); return a
+    })
+    cues.sort((a, b) => a.t - b.t)
+  }
+  const now = () => (lines[0].currentTime ?? 0) / 1000
+  const setAll = (t) => { for (const a of lines) a.currentTime = t * 1000 }
+  const apply = (t) => {
+    for (const c of cues) {
+      // Whoever is happy about your click does the next thing afterwards.
+      const later = c.attr === 'data-move' && happy.get(c.el)
+      if (c.t > t || (later ? later.then : c.el.getAttribute(c.attr)) === c.value || cues.some((o) => o.el === c.el && o.attr === c.attr && o.t > c.t && o.t <= t)) continue
+      if (later) later.then = c.value; else c.el.setAttribute(c.attr, c.value)
+    }
+    for (const s of scrubs) for (const a of s.animations) { a.pause(); a.currentTime = Math.max(0, t - s.from) * 1000 }
+    for (const fn of eachs) fn(t)
+  }
+  const quiet = () => { const a = music && sound.players[music.tune.file]; if (a) fade(a); heard = false; if (calling?.clip === me) hush() }
+  // Once in each round, and not when it was missed, such as when the sound is turned on later.
+  const call = (t) => { for (const c of chirps) if (!c.done && t >= c.t) { c.done = true; if (t - c.t < 0.3 && front() === me) chirp(c.who, stage, me) } }
+  // The same cut as in the program: where it starts in the file, how long it is, how loud, and how it fades. It can
+  // join in the middle: when the sound is turned on while this plays, the tune starts at the right moment.
+  const hear = (t) => {
+    if (!music) return
+    if (!audible() || front() !== me) { if (heard) quiet(); return }
+    const { tune, at } = music, local = t - at
+    if (local < 0 || local >= tune.lasts) { if (heard) { sound.players[tune.file]?.pause(); heard = false } return }
+    const a = player(tune)
+    if (a.readyState < 2) return
+    if (!heard) {
+      heard = true; skew = null; level = local < 0.3 ? 1 : 0
+      steady(a); a.volume = 0
+      if (Math.abs(a.currentTime - tune.from - local) > 0.05) a.currentTime = tune.from + local
+      a.play().catch(() => { heard = false; sound.blocked() })
+      return
+    }
+    if (a.seeking || a.paused) return
+    // Some servers can't start a file in the middle. Then it plays from where it is, and the picture goes along.
+    if (skew === null) skew = Math.abs(tune.from + local - a.currentTime) > 0.3 ? tune.from + local - a.currentTime : 0
+    // The picture follows the clock of the music.
+    const want = at + a.currentTime + skew - tune.from
+    if (Math.abs(want - t) > 0.07) setAll(want)
+    const heardAt = want - at, [comes, goes] = tune.fades
+    level = Math.min(1, level + 0.06)
+    // It makes room for the chirp, as in the program.
+    const [down, ducks] = MUSIC.under, [from, to] = tune.under_chirp ?? [0, 0], low = Math.max(0, Math.min(1, Math.min(heardAt - from, to - heardAt) / ducks))
+    a.volume = Math.max(0, Math.min(1, MUSIC.quieter * tune.gain * (1 - (1 - down) * low * low * (3 - 2 * low)) * level * (comes ? Math.min(1, heardAt / comes) : 1) * (goes ? Math.min(1, Math.max(0, tune.lasts - heardAt) / goes) ** 2 : 1)))
+  }
+  const atEnd = () => ended || now() >= total - 0.05
+  const word = (w) => (typeof w === 'function' ? w() : w)
+  const label = () => { again.textContent = playing ? 'Pause' : !started ? word(first) : atEnd() ? word(over) : 'Play on'; stage.toggleAttribute('data-plays', playing) }
+  const tick = () => {
+    if (!playing) return
+    const t = now()
+    apply(t); hear(t); call(t)
+    if (t >= total - 0.02) { playing = false; quiet(); label(); return }
+    requestAnimationFrame(tick)
+  }
+  const me = clips[name] = {
+    ratio: 0,
+    get total() { return total },
+    get playing() { return playing },
+    seek(t) { playing = false; started = true; for (const a of lines) a.pause(); setAll(t); apply(t); quiet(); for (const c of chirps) c.done = c.t < t; label() },
+    get over() { return atEnd() },
+    get at() { return now() },
+    play() {
+      // A new round comes in softly, instead of cutting back to the start.
+      if (atEnd()) { ended = false; make(); me.seek(0); if (!calm && blink) stage.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }) }
+      playing = started = true
+      for (const a of lines) a.play()
+      label(); requestAnimationFrame(tick)
+    },
+    pause() { if (!playing) return; playing = false; for (const a of lines) a.pause(); quiet(); label() },
+    // It's over, wherever it was: its tune fades, and the next round starts from the beginning.
+    stop() { playing = false; started = ended = true; waits = false; for (const a of lines) a.pause(); quiet(); label() },
+    // Somebody else is in it now. It starts over, and shows its end if nothing may move by itself.
+    // It's set up again from the start, and waits there until somebody plays it.
+    fresh() { ended = false; make(); me.seek(0); started = false; waits = false; label() },
+    reset() {
+      make()
+      if (calm) { me.seek(total); started = false } else { me.seek(0); started = false; if (inView) me.play(); else waits = true }
+      label()
+    },
+  }
+  again.onclick = () => { if (!playing && sound.on) film.pause(); playing ? me.pause() : press ? press() : me.play() }
+  make()
+  // It starts when you can see it, and waits when you can't. With less motion, it shows the end, and plays if you ask.
+  if (calm && auto) me.seek(total), started = false
+  else me.seek(0), started = false
+  // It starts by itself only when its middle reaches the middle third of the screen, or when it's all there and the
+  // page can't go further. Once it's off the screen for the most part it waits right where it is, and goes on from there.
+  let on = false
+  const look = () => {
+    const r = stage.getBoundingClientRect(), at = (r.top + r.height / 2) / innerHeight, mid = at > 0.3 && at < 0.7
+    const edge = me.ratio > 0.98 && (scrollY < 8 || scrollY + innerHeight > document.documentElement.scrollHeight - 8)
+    if (mid || edge) inView = true; else if (me.ratio < 0.3) inView = false
+    if (inView && waits) { waits = false; me.play() }
+    else if (!inView && playing) { me.pause(); waits = true }
+  }
+  me.ratio = 0; inView = false
+  new IntersectionObserver(([e]) => {
+    me.ratio = e.intersectionRatio; look()
+    // Only while it's on the screen does it follow the scrolling.
+    if (e.isIntersecting !== on) { on = e.isIntersecting; (on ? addEventListener : removeEventListener)('scroll', look, { passive: true }) }
+  }, { threshold: [0, 0.3, 0.6, 0.99] }).observe(stage)
+  label()
+  return me
+}
+const WHITE = 'contrast(0) brightness(2)', COLORS = 'contrast(1) brightness(1)'
+const IN_OUT = 'cubic-bezier(.77,0,.175,1)', OUT = 'cubic-bezier(.23,1,.32,1)', IN = 'cubic-bezier(.55,0,1,.45)'
+const part = (t, from, to) => Math.max(0, Math.min(1, (t - from) / (to - from)))
+const MUSIC = ART.music
+
+// ── Who's on the page ────────────────────────────────────────────────────────
+// site.mjs chooses who plays in the clips, and all names come from there. Of the three that you can choose from,
+// only the egg and the baby are ever shown: what they become is for you to find out.
+const CAST = ART.cast
+const nest = $('#nest')
+// Four of them are at the top. Which one is first is random at each visit, and only that one is asked for at once.
+const atTop = (id) => ART.top.find((t) => t.id === id)
+let mine = ART.top[Math.floor(Math.random() * ART.top.length)].id, shown = null, swiped = -1000
+// The egg stands on the floor, like everybody else: site.mjs measured where its shell ends.
+const eggOf = (id) => { const [gap, from, wide] = ART.eggs[id]; return `<span class="egg" style="translate:-50% ${gap * 100}%">${ART.hatching[id].replace('<svg ', '<svg aria-hidden="true" ')}<i class="sh" style="--from:${(from + wide * 0.2) * 100}%;--wide:${wide * 60}%"></i></span>` }
+// Who's in the nest: the baby, and before it its egg, if it's about to hatch.
+const settle = (id, withEgg) => {
+  const s = atTop(id)
+  shown = id
+  nest.innerHTML = `${withEgg ? eggOf(id) : ''}<span class="baby"></span>`
+  put($('.baby', nest), `${id}-baby`, null, true)
+  const button = hearable(nest, `${s.name}`, () => performance.now() - swiped > 400 && $('.baby:not(.was)', nest), nest); chirpsAt(nest, `${id}-baby`)
+  if (!withEgg) button.dataset.who = `${id}-baby`
+  nest.setAttribute('aria-label', withEgg ? `An egg rocks, cracks and opens, and ${s.name} comes out` : `${s.name}`)
+}
+let hatched = false
+let out = false
+const names = () => { const who = $('#who'); who.textContent = out ? atTop(mine).name : 'Who’s in there?'; who.classList.toggle('ask', !out) }
+// The button below the egg: "Hatch", then "Hatching…" while it does, then "Hatched". Nothing hatches by itself.
+const hatchButton = $('#hatch')
+const hatchSays = (state) => { hatchButton.dataset.state = state; hatchButton.setAttribute('aria-disabled', state !== 'ready'); $('span', hatchButton).textContent = { ready: 'Hatch', hatching: 'Hatching…', hatched: 'Hatched' }[state]; $('.mine').toggleAttribute('data-waits', state === 'ready') }
+const hatch = () => {
+  if (hatched || !shown || !clips.hatch) return
+  hatched = true; hatchSays('hatching')
+  const done = () => { hatchSays('hatched'); if (!out) { out = true; names(); if (!calm) $('#who').animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }) } }
+  if (calm) { clips.hatch.seek(clips.hatch.total); done(); return }
+  clips.hatch.play()
+  const wait = setInterval(() => { if (clips.hatch.over || clips.hatch.at >= 0.6 + MUSIC.hatch.baby) { clearInterval(wait); done() } }, 120)
+}
+hatchButton.onclick = hatch
+// A click on the egg does the same.
+nest.addEventListener('click', (e) => { if (!hatched) { e.stopPropagation(); hatch() } }, true)
+const less = (text) => text[0].toLowerCase() + text.slice(1).replace(/\.$/, '')
+// The texts are there at once, and the drawings follow.
+{
+  const w = CAST.watches
+  for (const el of $$('[data-cast]')) el.textContent = el.dataset.cast.split('.').reduce((at, key) => at[key], CAST)
+  $('#watch').setAttribute('aria-label', `A desktop with a terminal, where an agent works. ${w.name} stands below it: ${less(w.what)}. ${$('#watch').dataset.does}`)
+
+  const g = CAST.grows, grow = $('#grow'), evolve = grow.closest('section')
+  evolve.style.setProperty('--c1', g.colors[0]); evolve.style.setProperty('--c2', g.colors[1])
+  grow.setAttribute('aria-label', `${g.small}, ${less(g.what)}, turns white and shrinks to a point of light. The point becomes a pillar, and ${g.name} lands out of it, much bigger. The button then evolves ${g.name} into ${g.last}.`)
+  $('#forms').innerHTML = [[g.small, 'just hatched', 84], [g.name, 'grown up', 112], [g.last, 'its last form', 144]].map(([name, what, s], i) => `<figure style="--s:${s}px" data-known="${i ? 0 : 1}"><button class="mini" type="button"></button><figcaption><i aria-hidden="true">?</i><span>${name} <span>${what}</span></span></figcaption></figure>`).join('')
+  $('#forms').setAttribute('aria-label', `The three forms of ${g.name}`)
+
+  const [a, b] = CAST.pair, kid = CAST.child, breed = $('#breed')
+  const an = (name) => (/^[AEIOU]/.test(name) ? 'an' : 'a')
+  $('#pairline').textContent = `${a.name} and ${b.name} make an egg that eventually hatches ${an(kid.small)} ${kid.small}.`
+  breed.setAttribute('aria-label', `${a.name}, ${less(a.what)}, and ${b.name}, ${less(b.what)}, look at each other. The whole screen gets dark, and for a moment you only see two pairs of eyes. When the light comes back, an egg lies between them, and both look away.`)
+
+  const d = ART.dream
+  $('#dream').setAttribute('aria-label', `${d.name}, ${less(d.what)}, dreams of this: ${d.of}. Then the dream comes true: light runs up over ${d.name}, and from then on it shimmers in all colors of the rainbow.`)
+}
+$('#three').innerHTML = ART.starters.map((s) => `<button type="button" data-pick="${s.id}" aria-pressed="false" style="--c1:${s.colors[0]}"><span class="pose"></span><span class="nm">${s.small}</span></button>`).join('')
+const poses = () => { for (const b of $$('#three button')) { const name = `${b.dataset.pick}-baby`, pose = $('.pose', b); if (ART.svg[name] && !pose.firstChild) put(pose, name) } }
+chirpsAt($('#three'), ...ART.starters.map((s) => `${s.id}-baby`))
+names()
+// Another one comes: the one before leaves in the direction of the arrow, and the new one comes in from the other side
+// and lands softly, with its chirp. No egg: only the first one hatches by itself. If an egg was still hatching, that's
+// over, and its tune fades.
+function pick(id, by = 1) {
+  mine = id; names()
+  if (id === shown || !shown) return
+  const come = () => {
+    if (mine !== id || shown === id) return
+    // If its egg is still closed, the egg is what leaves.
+    const old = !calm && (((!hatched || (!clips.hatch.over && clips.hatch.at < 0.6 + MUSIC.hatch.hit)) && $('.egg', nest)) || $('.baby', nest))?.cloneNode(true)
+    // Before anything has hatched, the arrows show the other eggs. After that, the others come as babies.
+    if (hatched) { out = true; names(); clips.hatch.stop(); settle(id, false) } else { settle(id, true); clips.hatch.fresh() }
+    if (!calm) {
+      // Never both strong at once: the old one is nearly gone before the new one can be seen.
+      for (const was of $$('.was', nest)) was.remove()
+      const now = $(hatched ? '.baby' : '.egg', nest), who = $('#who')
+      if (old) { old.classList.add('was'); old.setAttribute('aria-hidden', 'true'); old.inert = true; nest.append(old); old.animate([{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: `translateX(${-by * 30}%)` }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished.then(() => old.remove(), () => old.remove()) }
+      now.animate([{ opacity: 0, transform: `translateX(${-by * -30}%)` }, { opacity: 1, transform: `translateX(${-by * 3}%)`, offset: 0.6 }, { opacity: 1, transform: 'translateX(0)' }], { duration: 340, delay: old ? 110 : 0, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)' })
+      who.animate([{ opacity: 0, transform: `translateX(${-by * -14}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 80, fill: 'backwards', easing: 'ease-out' })
+    }
+    if (hatched) chirp(`${id}-baby`, nest, null, 500)
+  }
+  if (ART.svg[`${id}-baby`]) come(); else need(`top-${id}`).then(come)
+}
+// ── What the decision model answers ──────────────────────────────────────────
+// One example after the other, in a shuffled order until each was shown, then shuffled again, and never the same one
+// twice in a row. The line types itself, the names fade over, and the bars grow from nothing. It waits while the part
+// is off the screen, or while somebody points at it.
+{
+  const box = $('#asks'), text = $('#ask-text'), rows = $$('#ask-bars li')
+  let left = [], last = null, typing = 0, onScreen = false
+  const next = () => {
+    const all = ART.decisions; if (!all) return
+    if (!left.length) { left = all.map((_, i) => i); for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [left[i], left[j]] = [left[j], left[i]] } if (left.at(-1) === last && left.length > 1) left.unshift(left.pop()) }
+    const [line, answers] = all[last = left.pop()], mine = ++typing
+    const bars = () => { rows.forEach((li, i) => { li.style.setProperty('--n', answers[i][1]); $('span', li).textContent = answers[i][0]; $('span', li).style.opacity = 1 }); void box.offsetWidth; box.removeAttribute('data-new') }
+    box.setAttribute('data-new', '')
+    if (calm) { text.textContent = line; return bars() }
+    for (const li of rows) $('span', li).style.opacity = 0
+    text.setAttribute('aria-hidden', 'true'); let n = 0
+    const type = () => { if (mine !== typing) return; text.textContent = line.slice(0, ++n); if (n < line.length) setTimeout(type, 16); else { text.removeAttribute('aria-hidden'); setTimeout(() => mine === typing && bars(), 180) } }
+    type()
+  }
+  soon($('#sorts'), () => need('decisions'))
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting }, { threshold: 0.6 }).observe(box)
+  if (!calm) setInterval(() => { if (onScreen && !document.hidden && !box.parentNode.matches(':hover,:focus-within')) next() }, 4600)
+}
+
+// The starters get a new word every few seconds: shuffled, each one once before any comes again. Only while the line
+// is on the screen, and not at all with less motion. A screen reader reads the line as it is when it gets there.
+{
+  const word = $('#adj'), all = ART.adjectives
+  let left = [], on = false
+  const next = () => { if (!left.length) { left = all.filter((w) => w !== word.textContent); for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [left[i], left[j]] = [left[j], left[i]] } } return left.pop() }
+  word.textContent = next()
+  new IntersectionObserver(([e]) => { on = e.isIntersecting }).observe(word)
+  if (!calm) setInterval(() => { if (!on || document.hidden) return; word.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-18%)' }], { duration: 150, easing: 'ease-in' }).finished.then(() => { word.textContent = next(); word.animate([{ opacity: 0, transform: 'translateY(18%)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' }) }) }, 2400)
+}
+
+// ── The card of a starter ────────────────────────────────────────────────────
+// One of the three is always chosen, and its card shows its three forms, its names and its numbers. The buttons above
+// it, the arrow keys and a swipe turn to another one like a page. All three cards are built as soon as their drawings
+// are there. The last form is only a black shape, in its file too, but you can hear it.
+const book = $('#book'), pages = $('#pages'), three = $('#three'), leafs = {}
+let opened = null
+const four = (n) => String(n).padStart(4, '0')
+const choose = (page, i) => { page.dataset.sel = i; $$('.plate', page).forEach((p, n) => p.setAttribute('aria-pressed', n === i)) }
+const leaf = (s) => {
+  const forms = [[`${s.id}-baby`, `${s.small}`], [`${s.id}-grown`, s.name], [`${s.id}-last`, s.last]]
+  const page = Object.assign(document.createElement('div'), { className: 'page' })
+  page.style.setProperty('--c1', s.colors[0]); page.style.setProperty('--c2', s.colors[1])
+  page.innerHTML = `<div class="lore"><div class="names">${forms.map(([, called], i) => `<div class="of" data-i="${i}"><h3 tabindex="-1">${called}</h3><p class="no"><span class="unseen">Number </span>${four(s.number + i)}</p></div>`).join('')}</div><p class="what">${s.what}</p></div><div class="plates">${forms.map(([, called], i) => `<figure style="width:${[25, 34, 45][i]}%"><button class="plate" type="button" aria-label="${called}, number ${four(s.number + i)}${i === 2 ? ', its last form, as a black shape' : ''}"></button></figure>`).join('')}</div>`
+  $$('.plate', page).forEach((plate, i) => { const [name] = forms[i]; put(plate, name, null, true); plate.onclick = () => { choose(page, i); touch(name, plate, book) }; plate.onpointerenter = (e) => e.pointerType === 'mouse' && choose(page, i) })
+  choose(page, 1)
+  return page
+}
+const build = () => { for (const s of ART.starters) if (!leafs[s.id] && ART.svg[`${s.id}-last`] && ART.svg[`${s.id}-baby`]) { const page = leafs[s.id] = leaf(s); pages.append(page); idle(() => opened !== s.id && runs(page, false)) } }
+const ready = () => Promise.all(ART.starters.flatMap((s) => [need(`book-${s.id}`), need(`starter-${s.id}`)])).then(() => { poses(); build(); if (!opened) turn(ART.starters[0].id) })
+// Our own movements are kept here, so that a new click can end them without asking every drawing for its own.
+let moving = []
+const glide = (el, frames, how) => { const a = el.animate(frames, how); moving.push(a); return a }
+const still = () => { for (const a of moving) a.cancel(); moving = [] }
+const turn = (id) => {
+  const s = starter(id)
+  opened = id
+  for (const [key, page] of Object.entries(leafs)) { page.toggleAttribute('data-on', key === id); page.inert = key !== id; if (key === id) runs(page, true); else if (page.moves) setTimeout(() => opened !== key && runs(page, false), 300) }
+  // Each page has its own colors, and only the frame blends from one to the next.
+  const frame = $('.frame', book); frame.style.setProperty('--c1', s.colors[0]); frame.style.setProperty('--c2', s.colors[1])
+  book.setAttribute('aria-label', `${s.small}, and what it grows into`)
+  for (const b of $$('button', three)) b.setAttribute('aria-pressed', b.dataset.pick === id)
+}
+// The drawings in a card that can't be seen hold still. Each card keeps a list of what moves in it, so that this
+// doesn't ask every line of every drawing.
+const runs = (page, on) => { page.moves ??= $$('svg', page).flatMap((svg) => svg.getAnimations({ subtree: true })); for (const a of page.moves) on ? a.play() : a.pause() }
+{
+  // The card stands still, and what's in it turns like a page. The next one is there while the one before leaves.
+  const all = ART.starters, at = (id) => all.findIndex((s) => s.id === id)
+  const go = (next, by = Math.sign(at(next) - at(opened))) => {
+    if (!opened || next === opened) return
+    const old = leafs[opened], page = leafs[next], s = starter(next)
+    still(); choose(old, 1); turn(next); say(`${s.small}. ${s.what}`)
+    if (!calm) {
+      glide(old, [{ opacity: 1, transform: 'none' }, { opacity: 0.001, transform: `translateX(${-by * 5}%)` }], { duration: 130, easing: 'ease-in' })
+      glide(page, [{ opacity: 0.001, transform: `translateX(${by * 5}%)` }, { opacity: 0.001, transform: `translateX(${by * 4}%)`, offset: 0.25 }, { opacity: 1, transform: 'none' }], { duration: 320, easing: OUT })
+    }
+  }
+  const step = (by) => { const next = all[(at(opened) + by + all.length) % all.length].id; go(next, by); chirp(`${next}-baby`, three, null, 500); return next }
+  for (const b of $$('button', three)) b.onclick = () => ready().then(() => { go(b.dataset.pick); touch(`${b.dataset.pick}-baby`, $('.pose', b), three) })
+  const keys = (then) => (e) => { if (opened && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); const next = step(e.key === 'ArrowLeft' ? -1 : 1); then?.(next) } }
+  book.onkeydown = keys(); three.onkeydown = keys((next) => $(`[data-pick="${next}"]`, three).focus())
+  let from = null
+  book.onpointerdown = (e) => { from = e.pointerType === 'mouse' ? null : e.clientX }
+  book.onpointerup = (e) => { if (opened && from !== null && Math.abs(e.clientX - from) > 50) step(e.clientX < from ? 1 : -1); from = null }
+  book.onpointercancel = () => { from = null }
+  chirpsAt(book, ...all.flatMap((s) => [`${s.id}-grown`, `${s.id}-last`]))
+  // Everything is asked for and built when somebody gets near.
+  soon($('#get'), ready)
+  seen.observe(book)
+}
+
+// The other three are asked for when there's nothing else to do, so that an arrow finds them there.
+idle(() => { for (const t of ART.top) need(`top-${t.id}`) })
+// "Copy agent install instructions": with SITE.install, it copies all of install.md, which is fetched as soon as
+// somebody points at the button, so that the copy happens within the click (Safari insists on that). If it can't
+// copy, it opens the file. Without SITE.install, it copies nothing and says that it's to do.
+{
+  const button = $('#copy-agent'), toast = $('#toast')
+  let text = null, hide = 0
+  const tell = (says) => { toast.textContent = says; toast.dataset.on = '1'; clearTimeout(hide); hide = setTimeout(() => { delete toast.dataset.on }, 3000) }
+  const get = () => { if (SITE.install) text ??= fetch('install.md').then((r) => (r.ok ? r.text() : Promise.reject())) }
+  for (const what of ['pointerenter', 'focus', 'pointerdown']) button.addEventListener(what, get)
+  button.onclick = () => {
+    if (!SITE.install) return tell('Scott, do this! todo')
+    get()
+    const copied = navigator.clipboard && window.ClipboardItem ? navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then((t) => new Blob([t], { type: 'text/plain' })) })]) : text.then((t) => navigator.clipboard.writeText(t))
+    copied.then(() => tell('Copied! Paste into your agent.'), () => { location.href = 'install.md' })
+  }
+}
+{
+  const step = (by) => { const all = ART.top, at = all.findIndex((s) => s.id === mine); pick(all[(at + by + all.length) % all.length].id, by) }
+  const picker = $('#picker')
+  for (const b of $$('button', picker)) b.onclick = () => step(Number(b.dataset.step))
+  picker.onkeydown = (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1) } }
+  let from = null
+  nest.onpointerdown = (e) => { from = e.clientX }
+  nest.onpointerup = (e) => { if (from !== null && Math.abs(e.clientX - from) > 40) { swiped = performance.now(); step(e.clientX < from ? 1 : -1) } from = null }
+  nest.onpointercancel = () => { from = null }
+}
+
+// At the top, the egg hatches. Its own movement comes from the program, and has the moments of its jingle.
+const startHatch = () => clip('hatch', nest, ({ line, cue, scrub, music, calls }) => {
+  const egg = $('.egg', nest), baby = $('.baby', nest), H = MUSIC.hatch, S = 0.6, T = S + H.cheers + 2.4
+  const small = { opacity: 0, transform: 'translateY(8%) scale(.45)' }, there = { opacity: 1, transform: 'translateY(0) scale(1)' }
+  music(H, S); calls(S + H.chirp, `${shown}-baby`)
+  hears(cue, $('.hear', nest), [[0, ''], [S + H.baby, `${shown}-baby`]])
+  scrub(S, egg.getAnimations({ subtree: true }))
+  line(egg, [[0, { opacity: 1 }], [S + H.lands, { opacity: 1 }], [S + H.baby - 0.1, { opacity: 0 }], [T, { opacity: 0 }]])
+  line(baby, [[0, small], [S + H.hit + 0.15, small, OUT], [S + H.lands + 0.05, { opacity: 1, transform: 'translateY(0) scale(1.07)' }, IN_OUT], [S + H.baby - 0.2, there], [T, there]])
+  cue(0, move(baby), 'data-move', 'idle'); cue(S + H.hit + 0.2, move(baby), 'data-move', 'celebrating'); cue(S + H.hit + 2.6, move(baby), 'data-move', 'idle')
+  cue(S + H.cheers, move(baby), 'data-move', 'celebrating'); cue(T - 0.03, move(baby), 'data-move', 'idle')
+  return T
+}, { ctl: document.createElement('div'), auto: false })
+{ const first = mine; need(`top-${first}`).then(() => { settle(first, true); startHatch(); hatchSays('ready'); if (mine !== first) pick(mine) }) }
+
+// What it does while an agent works. The lines come one after another, and it reacts to each.
+const startWatch = () => {
+  put($('#watch .fx'), `${CAST.watches.id}-grown`, null, true)
+  const watcher = `${CAST.watches.id}-grown`, button = hearable($('#watch .actor'), CAST.watches.name, () => $('#watch .fx'), $('#watch'))
+  chirpsAt($('#watch'), watcher)
+  const s = $('#watch'), rows = $$('.w-watch .lines p', s), keys = $$('#legend button')
+  // A sign starts its movement when it appears, so its picture is put there again each time.
+  const signs = CAST.watches.signs, above = $('.signs', s), body = move($('.actor', s))
+  above.innerHTML = signs.map((g) => `<img alt="" data-for="${g.does}" src="${g.svg}" style="--up:${g.above * 100}%;--wide:${g.wide * 100}%">`).join('')
+  const showSign = () => { for (const img of above.children) { const on = img.dataset.for === body.dataset.move; if (on && !img.classList.contains('on')) { const { src } = img; img.src = ''; img.src = src } img.classList.toggle('on', on) } }
+  new MutationObserver(showSign).observe(body, { attributes: true, attributeFilter: ['data-move'] })
+  const me = clip('watch', s, ({ line, cue, calls }) => {
+    const T = 22.5, it = move($('.actor', s))
+    // It calls when it comes to your desktop, and never for what the agent does.
+    calls(0.3, watcher); hears(cue, button, [[0, watcher]])
+    rows.forEach((row, i) => SCRIPT[i][0] && line(row, [[0, { opacity: 0 }], [SCRIPT[i][0] - 0.01, { opacity: 0 }], [SCRIPT[i][0] + 0.15, { opacity: 1 }], [T, { opacity: 1 }]]))
+    const does = [[0, 'idle', -1], [1.2, 'working', 0], [4.2, 'needs-you', 1], [7.3, 'working', 0], [9.2, 'celebrating', 2], [11.6, 'idle', -1], [12.7, 'working', 0], [13.9, 'stuck', 3], [16.6, 'idle', -1], [18.4, 'sleeping', 4]]
+    for (const [t, what, key] of does) {
+      cue(t, it, 'data-move', what)
+      keys.forEach((k, i) => cue(t, k, 'data-on', i === key ? '1' : '0'))
+      cue(t, $('#legend'), 'data-at', String(key))
+    }
+    return T
+  })
+  for (const k of keys) k.onclick = () => me.seek(Number(k.dataset.at) + 0.2)
+
+  // In a terminal, it's the same story, and the same creature typed with symbols. What each movement does to it is
+  // what the program does: dots while it works, eyes O and a ! that blinks, a hop with eyes ^, and eyes x with a ?.
+  const { picture, mask, colors } = CAST.watches.typed, typed = $('#typed'), wide = Math.max(...picture.map((l) => l.length)), svg = move($('.actor', s))
+  const hex = (c) => `#${[...c].map((d) => d + d).join('')}`
+  const draw = (frame) => {
+    const does = svg.dataset.move ?? 'idle', hop = does === 'celebrating' && frame % 2 === 0
+    const eyes = { idle: frame % 9 === 8 ? '-' : null, 'needs-you': 'O', celebrating: '^', stuck: 'x', sleeping: '-' }[does] ?? null
+    const sign = { working: '.'.repeat(frame % 3 + 1), 'needs-you': frame % 2 ? '!' : ' ', celebrating: '*', stuck: '?', sleeping: ['z', 'zZ', 'zZz'][frame % 3] }[does] ?? ''
+    const esc = (c) => (c === '<' ? '&lt;' : c === '&' ? '&amp;' : c)
+    const rows = picture.map((l, y) => [...l.padEnd(wide)].map((c, x) => { const m = mask[y]?.[x]?.trim() || 'm'; return `<span style="color:${hex(colors[m] ?? colors.m)}">${esc(m === 'e' && eyes ? eyes : c)}</span>` }).join(''))
+    const top = `<span style="color:${hex(colors.x)}">${`   ${sign}`.padEnd(wide)}</span>`
+    typed.innerHTML = '<code>' + (hop ? [...rows, top.replace(/>.*</, `>${' '.repeat(wide)}<`).replace('*', ' '), ''] : ['', top, ...rows]).slice(hop ? 0 : 1).join('\n') + (hop ? '' : '\n') + '</code>'
+  }
+  let frame = 0, ticking = null
+  new MutationObserver(() => draw(frame)).observe(svg, { attributes: true, attributeFilter: ['data-move'] })
+  const views = $('#views'), label = s.getAttribute('aria-label')
+  const view = (which) => {
+    const tty = which === 'terminal'
+    for (const b of $$('button', views)) b.setAttribute('aria-pressed', b.dataset.view === which)
+    const swap = () => {
+      s.dataset.view = which; draw(frame)
+      s.setAttribute('aria-label', tty ? label.replace('A desktop with a terminal, where an agent works.', 'A terminal where an agent works, and beside its lines the same creature typed with symbols.') : label)
+      clearInterval(ticking); ticking = tty && !calm ? setInterval(() => { if (me.playing || svg.dataset.move !== 'idle' || frame % 9 >= 7) draw(++frame); else frame++ }, 420) : null
+    }
+    if (calm || !s.animate) return swap()
+    s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-in' }).finished.then(() => { swap(); s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }) })
+  }
+  for (const b of $$('button', views)) b.onclick = () => b.getAttribute('aria-pressed') !== 'true' && view(b.dataset.view)
+}
+
+// Growing up, twice, with the moments of its jingle, as in the program: it turns white, swells and trembles, shrinks to
+// a point that breathes, the point becomes a line and the line a pillar, and the new form lands. The page takes part:
+// it goes dark around it, rays turn, the heading is lit, and everything shakes when it lands. The first time starts by
+// itself. After that the button evolves it again, grander, and then starts over.
+const startGrow = () => {
+  const g = CAST.grows, s = $('#grow'), here = s.closest('section'), G = MUSIC.grow, forms = $('#forms'), figs = $$('figure', forms)
+  const all = ['baby', 'grown', 'last'].map((form, i) => ({ who: `${g.id}-${form}`, name: [g.small, g.name, g.last][i], el: $(`.${form}`, s), fig: figs[i], mini: $('.mini', figs[i]) }))
+  for (const f of all) {
+    f.h = +f.el.style.getPropertyValue('--h')
+    put($('.fx', f.el), f.who, null, true); put(f.mini, f.who)
+    // What it hasn't become yet only shakes its head.
+    f.mini.onclick = () => { if (f.fig.dataset.known === '1') touch(f.who, f.mini, forms); else if (!calm) f.mini.animate([{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '6deg' }, { rotate: '-3deg' }, { rotate: '0deg' }], 360) }
+  }
+  const button = hearable(s, g.small, () => { const f = all.find((f) => f.who === button.dataset.who); return f && $('.fx', f.el) }, s)
+  chirpsAt(s, ...all.map((f) => f.who)); chirpsAt(forms, ...all.map((f) => f.who))
+  s.insertAdjacentHTML('beforeend', '<i class="spark in"></i>'.repeat(14) + '<i class="spark out"></i>'.repeat(26))
+  const veil = $('.veil', here), split = $('.split', here), lit = $('.lit', here)
+  let round = 0, told = -1
+  clip('grow', s, ({ line, cue, music, calls, each }) => {
+    const from = all[round], to = all[round + 1], rest = all[round ? 0 : 2], grand = round === 1, SHOWN = calm ? 0.45 : G.lands + 0.65
+    const old = $('svg', from.el), next = $('svg', to.el)
+    all.forEach((f, i) => {
+      cue(0, f.fig, 'data-known', i <= round ? '1' : '0'); cue(0, f.mini, 'aria-label', i <= round ? `Hear ${f.name}` : 'Not evolved yet'); cue(0, f.mini, 'aria-disabled', String(i > round))
+    })
+    cue(SHOWN, to.fig, 'data-known', '1'); cue(SHOWN, to.mini, 'aria-label', `Hear ${to.name}`); cue(SHOWN, to.mini, 'aria-disabled', 'false')
+    each((t) => { if (t >= SHOWN && told !== round && clips.grow?.playing) { told = round; say(`${from.name} evolved into ${to.name}.`) } })
+    s.style.setProperty('--up', from.h / 2)
+    cue(0, old, 'data-move', 'idle')
+    // With less motion, one fades into the other, and that's all.
+    if (calm) {
+      const T = 0.9, goes = [[0, { opacity: 1 }], [0.5, { opacity: 0 }], [T, { opacity: 0 }]], comes = [[0, { opacity: 0 }], [0.3, { opacity: 0 }], [0.8, { opacity: 1 }], [T, { opacity: 1 }]]
+      line($('.fx', rest.el), [[0, { opacity: 0 }], [T, { opacity: 0 }]]); line($('.fx', from.el), goes); line($('.fx', to.el), comes)
+      hears(cue, button, [[0, from.who, from.name], [0.1, ''], [0.8, to.who, to.name]]); cue(0, button, 'style', `--h:${from.h}`); cue(0.5, button, 'style', `--h:${to.h}`)
+      calls(0.8, to.who)
+      return T
+    }
+    const T = G.ends + 0.5, colors = ['#fff', ...g.colors, '#fff'], [thin, long] = G.line, wide = G.pillar + 0.6, much = grand ? 1.6 : 1
+    const glow = $('.glow', s); glow.style.setProperty('--d', from.h * 1.7)
+    music(G, 0); calls(G.chirp, to.who)
+    hears(cue, button, [[0, from.who, from.name], [0.9, ''], [SHOWN, to.who, to.name]])
+    cue(0, button, 'style', `--h:${from.h}`); cue(G.lands, button, 'style', `--h:${to.h}`)
+    line($('.fx', rest.el), [[0, { opacity: 0 }], [T, { opacity: 0 }]])
+    // The page: dark around it, one white flash when it lands, and the words in the colors of the night meanwhile.
+    cue(0, here, 'data-night', '0'); cue(0.35, here, 'data-night', '1'); cue(G.ends - 1, here, 'data-night', '0')
+    line($('i', veil), [[0, { opacity: 0 }], [1.1, { opacity: 0.93 }], [G.lands + 0.8, { opacity: 0.93 }], [G.ends - 0.1, { opacity: 0 }], [T, { opacity: 0 }]])
+    line($('b', veil), [[0, { opacity: 0 }], [G.lands - 0.04, { opacity: 0 }], [G.lands + 0.05, { opacity: grand ? 0.7 : 0.4 }], [G.lands + 0.6, { opacity: 0 }], [T, { opacity: 0 }]])
+    line(lit, [[0, { opacity: 0 }], [G.white - 0.4, { opacity: 0 }], [G.shrinks, { opacity: 0.75 }], [G.point, { opacity: 0.3 }], [thin, { opacity: 0.3 }], [wide, { opacity: 0.8 }], [G.lands, { opacity: 0.8 }], [G.lands + 0.06, { opacity: 1 }], [G.ends - 1, { opacity: 0.7 }], [G.ends - 0.2, { opacity: 0 }], [T, { opacity: 0 }]])
+    const quake = [[0, { transform: 'translateY(0)' }], [G.lands, { transform: 'translateY(0)' }]]
+    ;[9, -6, 4, -2.5, 1.5, 0].forEach((y, i) => quake.push([G.lands + 0.055 * (i + 1), { transform: `translateY(${y * much}px)` }]))
+    line(split, [...quake, [T, { transform: 'translateY(0)' }]])
+    line($('.rays:not(.two)', s), [[0, { opacity: 0, transform: 'rotate(0deg)' }], [G.white - 0.5, { opacity: 0 }], [G.shrinks, { opacity: 0.55 }], [G.point, { opacity: 0.2 }], [thin, { opacity: 0.2 }], [wide, { opacity: 0.6 }], [G.lands, { opacity: 0.7 }], [G.lands + 0.1, { opacity: 1 }], [G.ends - 1, { opacity: 0.65 }], [G.ends, { opacity: 0 }], [T, { opacity: 0, transform: `rotate(${grand ? 110 : 70}deg)` }]])
+    line($('.rays.two', s), [[0, { opacity: 0, transform: 'rotate(0deg)' }], [G.lands - 0.02, { opacity: 0 }], [G.lands + 0.12, { opacity: grand ? 0.9 : 0.45 }], [G.ends - 1, { opacity: grand ? 0.5 : 0.2 }], [G.ends - 0.2, { opacity: 0 }], [T, { opacity: 0, transform: 'rotate(-60deg)' }]])
+    line(old, [[0, { filter: COLORS, transform: 'scale(1)', opacity: 1 }], [0.9, { filter: COLORS }], [G.white, { filter: WHITE, transform: 'scale(1)' }], [G.shrinks, { transform: 'scale(1.09)' }, IN], [G.point, { transform: 'scale(.03)', opacity: 1 }], [G.point + 0.04, { opacity: 0 }], [T, { filter: WHITE, transform: 'scale(.03)', opacity: 0 }]])
+    // It trembles more and more, and stops just before it shrinks.
+    const shakes = [[0, { transform: 'translateX(0)' }], [G.white, { transform: 'translateX(0)' }]]
+    for (let t = G.white + 1 / 12, side = 1; t < G.shrinks; t += 1 / 12, side = -side) shakes.push([t, { transform: `translateX(${(side * 1.6 * part(t, G.white, G.shrinks) * (1 - part(t, G.shrinks - 0.12, G.shrinks))).toFixed(2)}%)` }])
+    shakes.push([G.shrinks, { transform: 'translateX(0)' }], [T, { transform: 'translateX(0)' }])
+    line(from.el, shakes)
+    line(glow, [[0, { opacity: 0, transform: 'scale(1)' }], [0.9, { opacity: 0 }], [G.white, { opacity: 0.75 }], [G.shrinks, { opacity: 0.9, transform: 'scale(1.08)' }, IN], [G.point, { opacity: 1, transform: 'scale(.16)' }], [(G.point + thin) / 2, { transform: 'scale(.24)' }], [thin, { opacity: 1, transform: 'scale(.16)' }], [thin + 0.4, { opacity: 0, transform: 'scale(.16)' }], [T, { opacity: 0, transform: 'scale(.16)' }]])
+    line($('.pillar', s), [[0, { opacity: 0, transform: 'scale(.03,0)' }], [thin - 0.02, { opacity: 0, transform: 'scale(.03,0)' }], [thin, { opacity: 1, transform: 'scale(.03,0)' }, OUT], [long, { transform: 'scale(.03,1)' }], [G.pillar, { transform: 'scale(.03,1)' }, OUT], [wide, { transform: `scale(${much},1)` }], [G.lands, { opacity: 1, transform: `scale(${much},1)` }, IN_OUT], [G.lands + 0.75, { opacity: 0, transform: 'scale(.35,1)' }], [T, { opacity: 0, transform: 'scale(.35,1)' }]])
+    line(next, [[0, { opacity: 0, filter: WHITE, transform: 'translateY(-125%)' }], [G.falls - 0.02, { opacity: 0 }], [G.falls, { opacity: 1, transform: 'translateY(-125%)' }, IN], [G.lands, { filter: WHITE, transform: 'translateY(0) scale(1,1)' }, OUT], [G.lands + 0.1, { transform: 'translateY(0) scale(1.06,.92)' }, OUT], [G.lands + 0.34, { transform: 'translateY(0) scale(1,1)' }], [SHOWN, { filter: COLORS }], [T, { opacity: 1, filter: COLORS, transform: 'translateY(0) scale(1,1)' }]])
+    // Two waves run over the floor from where it lands.
+    $$('.ring', s).forEach((el, i) => {
+      const at = G.lands + i * 0.16, far = (i ? 3.3 : 2.3) * (grand ? 1.25 : 1)
+      line(el, [[0, { opacity: 0, transform: 'scale(.3)' }], [at - 0.02, { opacity: 0, transform: 'scale(.3)' }], [at + 0.02, { opacity: 0.9 }, OUT], [at + 1.05, { opacity: 0, transform: `scale(${far})` }], [T, { opacity: 0, transform: `scale(${far})` }]])
+    })
+    const gone = (el) => line(el, [[0, { opacity: 0 }], [T, { opacity: 0 }]])
+    $$('.spark.in', s).forEach((el, i, every) => {
+      const many = grand ? every.length : 8
+      if (i >= many) return gone(el)
+      const at = 0.25 + (G.shrinks - 0.75) * i / many, side = i % 2 ? 1 : -1, start = `translate(${side * (46 + (i % 5) * 9)}cqh, ${14 - (i % 4) * 16}cqh)`
+      el.style.setProperty('--c', colors[1 + i % 2])
+      line(el, [[0, { opacity: 0, transform: `${start} scale(.6)` }], [at, { opacity: 0, transform: `${start} scale(.6)` }], [at + 0.11, { opacity: 1 }], [at + 0.55, { opacity: 1, transform: `translate(0, 0) scale(.9) rotate(${side * 90}deg)` }], [at + 0.6, { opacity: 0 }], [T, { opacity: 0 }]])
+    })
+    // The evolved one throws sparks, and the last form a second round of them when it calls.
+    $$('.spark.out', s).forEach((el, i, every) => {
+      const first = 12, many = grand ? every.length : first
+      if (i >= many) return gone(el)
+      const later = i >= first, n = later ? many - first : first, k = later ? i - first : i
+      const angle = -Math.PI * (later ? -0.1 + 1.2 * k / (n - 1) : 0.04 + 0.92 * k / (n - 1)), far = (later ? 62 + (k % 3) * 12 : 40 + (k % 3) * 13) * (grand ? 1.15 : 1), at = (later ? G.chirp - 0.05 : G.lands) + (k % 4) * 0.07
+      const end = `translate(${(Math.cos(angle) * far).toFixed(1)}cqh, ${(Math.sin(angle) * far * 0.8).toFixed(1)}cqh)`
+      el.style.cssText = `--c:${colors[i % 4]};--up:${to.h * 0.3}`
+      line(el, [[0, { opacity: 0, transform: 'translate(0,0) scale(.2)' }], [at, { opacity: 0, transform: 'translate(0,0) scale(.2)' }, OUT], [at + 0.5, { opacity: 1, transform: `${end} scale(${later ? 1.3 : 1})` }], [at + 1.3, { opacity: 0, transform: `${end} scale(.4) rotate(40deg)` }], [T, { opacity: 0, transform: `${end} scale(.4)` }]])
+    })
+    cue(0, next, 'data-move', 'idle'); cue(G.lands, next, 'data-move', 'celebrating'); cue(T - 0.04, next, 'data-move', 'idle')
+    // The shadows stay on the floor: the old one's goes with it, and the new one is there when it lands.
+    line($('.sh', from.el), [[0, { opacity: 1 }], [G.white, { opacity: 1 }], [G.point, { opacity: 0 }], [T, { opacity: 0 }]])
+    line($('.sh', to.el), [[0, { opacity: 0, transform: 'scale(.4)' }], [G.falls, { opacity: 0, transform: 'scale(.4)' }, IN], [G.lands, { opacity: 1, transform: 'scale(1)' }], [T, { opacity: 1, transform: 'scale(1)' }]])
+    return T
+  }, {
+    ctl: $('.ctl', here), auto: !calm, blink: false, first: 'Evolve', again: () => (round ? 'Start over' : 'Evolve again'),
+    press: () => {
+      const c = clips.grow
+      if (!c.over) return c.play()
+      if (!round) { round = 1; return c.play() }
+      round = 0; told = -1; c.fresh(); say(`${g.small} is back.`)
+      if (!calm) s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' })
+    },
+  })
+}
+
+// Two have an egg. Up to the egg, it's the scene of the program, with one of its tunes: the egg is there on its big
+// note, and it stays an egg. Here, the lights go out on the whole screen. Nobody is kept in the dark: a click, Escape
+// or scrolling away turns them back on, and the egg is there.
+const startBreed = () => {
+  put($('#breed .a .turn'), `${CAST.pair[0].id}-grown`, null, true); put($('#breed .b .turn'), `${CAST.pair[1].id}-grown`, null, true)
+  $('#breed .egg img').src = CAST.child.egg
+  const s = $('#breed'), box = s.parentNode, lights = $('.lights', box), a = $('.a', s), b = $('.b', s), { chirps } = ART
+  // They say hello first: one calls, and the other one answers. That needs a bit more time than the program's scene.
+  const names = [`${CAST.pair[0].id}-grown`, `${CAST.pair[1].id}-grown`]
+  const HI = 0.3, ANSWER = HI + chirps[names[0]].lasts + 0.35, HELLO = Math.max(0, ANSWER + chirps[names[1]].lasts + 0.1 - MUSIC.lights.DIMS)
+  const L = { ...MUSIC.lights, DIMS: MUSIC.lights.DIMS + HELLO, MUSIC: MUSIC.lights.MUSIC + HELLO, DARK: MUSIC.lights.DARK + HELLO }
+  const buttons = [a, b].map((el, i) => hearable(el, CAST.pair[i].name, () => $('.fx', el), s))
+  chirpsAt(s, ...names)
+  let from = 0, was = false, told = true
+  const dark = () => box.dataset.dark === '1'
+  const c = clip('breed', s, ({ line, cue, music, calls, each }) => {
+    const [one, other] = CAST.pair, egg = $('.egg .fx', s)
+    const tune = MUSIC.dark, back = L.MUSIC + tune.egg, ENDS = L.MUSIC + tune.lasts
+    const ROCKS = ENDS + 0.8, T = ENDS + 2.4
+    music(tune, L.MUSIC); calls(HI, names[0]); calls(ANSWER, names[1])
+    buttons.forEach((button, i) => hears(cue, button, [[0, names[i]], [L.DIMS, ''], [back + L.BRIGHT, names[i]]]))
+    cue(0, box, 'data-dark', '0'); cue(L.DIMS, box, 'data-dark', '1'); cue(back + L.BRIGHT, box, 'data-dark', '0')
+    told = false
+    each(() => { const is = dark(); if (is && !was) from = scrollY; was = is })
+    each((t) => { if (t >= back && !told && clips.breed?.playing) { told = true; say(`The lights are back on. An egg lies between ${one.name} and ${other.name}.`) } })
+    // With less motion, it only gets dimmer, nobody walks, and the egg fades in.
+    if (calm) {
+      line(lights, [[0, { opacity: 0 }], [L.DIMS, { opacity: 0 }], [L.DARK + 0.6, { opacity: 0.6 }], [back, { opacity: 0.6 }], [back + L.BRIGHT, { opacity: 0 }], [T, { opacity: 0 }]])
+      line(egg, [[0, { opacity: 0 }], [back - 0.4, { opacity: 0 }], [back + 0.4, { opacity: 1 }], [T, { opacity: 1 }]])
+      for (const el of [a, b]) cue(0, move(el), 'data-move', 'idle')
+      return T
+    }
+    // Whoever calls leans over to the other.
+    const leans = (el, i, from, to) => line(el, [[0, { transform: 'translateX(0)' }], [from, { transform: 'translateX(0)' }, 'ease-out'], [from + chirps[names[i]].lasts / 2, { transform: `translateX(${to}%)` }, 'ease-in'], [from + chirps[names[i]].lasts, { transform: 'translateX(0)' }], [T, { transform: 'translateX(0)' }]])
+    leans(a, 0, HI, 5); leans(b, 1, ANSWER, -5)
+    const walk = (el, near, far) => line($('.fx', el), [[0, { transform: 'translateX(0)' }], [HELLO + 0.4, { transform: 'translateX(0)' }, IN_OUT], [L.DIMS, { transform: `translateX(${near}%)` }], [back + L.BEHIND, { transform: `translateX(${near}%)` }], [back + L.BEHIND + 0.01, { transform: `translateX(${far}%)` }], [T, { transform: `translateX(${far}%)` }]])
+    walk(a, 9, -4); walk(b, -9, 4)
+    // The light comes back with one slow flicker.
+    line(lights, [[0, { opacity: 0 }], [L.DIMS, { opacity: 0 }], [L.DARK, { opacity: 1 }], [back, { opacity: 1 }], [back + 0.35, { opacity: 0.45 }], [back + 0.65, { opacity: 0.75 }], [back + L.BRIGHT, { opacity: 0 }], [T, { opacity: 0 }]])
+    const open = { opacity: 1, transform: 'scaleY(1)' }, shut = { opacity: 0, transform: 'scaleY(.1)' }
+    const eyes = (el, from, to, blinks) => line(el, [[0, shut], [from, shut], [from + 0.1, open], ...(blinks ? [[blinks, open], [blinks + 0.08, { opacity: 1, transform: 'scaleY(.1)' }], [blinks + 0.17, open]] : []), [to, open], [to + 0.08, shut], [T, shut]])
+    for (const e of $$('.eyes:not(.you)', box)) eyes(e, L.DARK + 0.7, L.DARK + 1.7, L.DARK + 1.2)
+    for (const e of $$('.eyes.you', box)) eyes(e, L.DARK + 2.4, L.DARK + 3.05)
+    // It rocks a little, and then it just stays an egg: that's how the scene ends, too.
+    line(egg, [[0, { opacity: 0, transform: 'rotate(0)' }], [back - 0.1, { opacity: 0 }], [back - 0.05, { opacity: 1 }], [ROCKS, { transform: 'rotate(0)' }], [ROCKS + 0.12, { transform: 'rotate(-7deg)' }], [ROCKS + 0.28, { transform: 'rotate(6deg)' }], [ROCKS + 0.4, { transform: 'rotate(0)' }], [T, { opacity: 1, transform: 'rotate(0)' }]])
+    // Both look away shortly before the light is back, and turn around again later.
+    const faces = (el, who, where) => (who.faces === where ? '0' : '1')
+    cue(0, a, 'data-flip', faces(a, one, 'right')); cue(back + L.BEHIND, a, 'data-flip', faces(a, one, 'left')); cue(back + L.NOT_SHY, a, 'data-flip', faces(a, one, 'right'))
+    cue(0, b, 'data-flip', faces(b, other, 'left')); cue(back + L.BEHIND, b, 'data-flip', faces(b, other, 'right')); cue(back + L.NOT_SHY + 0.25, b, 'data-flip', faces(b, other, 'left'))
+    for (const el of [a, b]) { cue(0, move(el), 'data-move', 'idle') }
+    return T
+  }, { ctl: $('.ctl', box.nextElementSibling), auto: !calm })
+  // Out of the dark, at once: the scene is over, the egg is there, and the dark fades from where it was.
+  const end = () => {
+    if (!dark()) return
+    const was = getComputedStyle(lights).opacity
+    c.seek(c.total); c.stop()
+    lights.animate([{ opacity: was }, { opacity: 0 }], { duration: 450, easing: 'ease-out' })
+    if (!told) { told = true; say(`The lights are back on. An egg lies between ${CAST.pair[0].name} and ${CAST.pair[1].name}.`) }
+  }
+  lights.onclick = end
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') end() })
+  addEventListener('scroll', () => { if (dark() && Math.abs(scrollY - from) > 60) end() }, { passive: true })
+}
+
+// Its dream comes true. The shimmer is painted over the finished picture, with the program's own formula, so it
+// fits every drawing: all colors of the rainbow run over it like over foil, and dark lines stay dark.
+const startDream = async () => {
+  const s = $('#dream'), D = ART.dream, canvas = $('canvas', s), said = $('.said', s.nextElementSibling), small = $('small', said)
+  $('b', said).textContent = D.of
+  // Its shadow: the drawing says where it touches the floor.
+  { const [, from, wide] = ART.svg[`${D.id}-${D.form}`].match(/\+\.sh\{--from:([\d.]+%);--wide:([\d.]+%)/) ?? []; if (from) $('.sh', s).style.cssText = `--from:${from};--wide:${wide}` }
+  const text = ART.svg[`${D.id}-${D.form}`], [, , w0, h0] = text.match(/viewBox="([^"]*)"/)[1].split(/[ ,]+/).map(Number)
+  const picture = new Image()
+  picture.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text.replace('<svg ', `<svg width="${w0}" height="${h0}" `))
+  await picture.decode()
+  const h = Math.min(400, Math.round(s.clientHeight * 0.6 * Math.min(2, devicePixelRatio || 1))), w = Math.round(h * w0 / h0)
+  canvas.width = w; canvas.height = h
+  const c = canvas.getContext('2d', { willReadFrequently: true })
+  c.drawImage(picture, 0, 0, w, h)
+  let plain = null
+  try { plain = c.getImageData(0, 0, w, h) } catch {}   // without it, it stays as it is
+  const out = plain && c.createImageData(w, h)
+  const STEPS = 256, BANDS = 1.5, RAINBOW = Array.from({ length: STEPS }, (_, i) => [0, 1 / 3, 2 / 3].map((k) => 0.5 + 0.5 * Math.cos(2 * Math.PI * (i / STEPS + k))))
+  const wrap = (x) => x - Math.floor(x)
+  // `at` moves the light, `strong` is 1 while you look at it, and `risen` goes from 0 to 1 while it becomes one.
+  const shine = (at, strong, risen) => {
+    const from = plain.data, to = out.data, edge = (1 - risen) * h, soft = h * 0.06, one = 1 / w, streak = wrap(at) * 2.6 - 0.5
+    to.set(from)
+    for (let y = 0; y < h; y++) {
+      const here = risen >= 1 ? 1 : Math.max(0, Math.min(1, (y - edge) / soft + 0.5))
+      if (here === 0) continue
+      const down = y * one, much0 = strong * here, glow = risen >= 1 ? 0 : Math.max(0, 1 - Math.abs((y - edge) / soft / 1.5))
+      for (let x = 0, i = y * w * 4; x < w; x++, i += 4) {
+        if (from[i + 3] === 0) continue
+        const along = x * one, r = from[i] / 255, g = from[i + 1] / 255, b = from[i + 2] / 255, light = 0.3 * r + 0.55 * g + 0.15 * b
+        const color = RAINBOW[Math.floor(wrap((along + down * 0.6) * BANDS + light * 0.45 - at) * STEPS) % STEPS]
+        const away = (along + down * 0.45 - streak) * 7, flash = 1 / (1 + away * away * away * away)
+        const much = (0.42 + 0.35 * flash) * much0 * Math.min(1, light * 2.2), paint = light * light
+        for (let k = 0; k < 3; k++) {
+          const was = k === 0 ? r : k === 1 ? g : b
+          const painted = was + ((0.5 + 0.5 * color[k]) * (0.75 + 0.25 * flash) - was) * much * 1.3
+          const lit = was + (1 - was) * color[k] * much
+          let mixed = lit + (painted - lit) * paint
+          mixed += (1 - mixed) * glow * 0.8
+          to[i + k] = Math.max(0, Math.min(1, mixed)) * 255
+        }
+      }
+    }
+    c.putImageData(out, 0, 0)
+  }
+  // Up to STARTS, it only dreams. Then the light runs up over it, as long as in the program.
+  const STARTS = 2.2, T = STARTS + D.rises + 3.4, born = performance.now()
+  const plainly = `${D.id}-${D.form}`, holo = `${D.id}-holo`, button = hearable($('.actor', s), D.name, () => $('.fx', s), s)
+  chirpsAt(s, holo)
+  let risen = 0, shimmer = D.quiet, looked = 0, last = 0
+  const looks = () => { looked = performance.now() + 1600 }
+  s.addEventListener('pointermove', looks); s.addEventListener('pointerdown', looks)
+  if (matchMedia('(hover: none)').matches) addEventListener('scroll', looks, { passive: true })
+  const draw = () => {
+    if (!plain) return
+    if (risen <= 0) { c.putImageData(plain, 0, 0); return }
+    shimmer += ((performance.now() < looked ? 1 : D.quiet) - shimmer) * 0.2
+    shine((performance.now() - born) / 1000 / D.around + scrollY / innerHeight * 0.6, shimmer, risen)
+  }
+  // It goes on shimmering after the clip, as long as you can see it.
+  const loop = (time) => {
+    requestAnimationFrame(loop)
+    if (s.hasAttribute('data-out') || document.hidden || time - last < 33 || risen <= 0) return
+    last = time; draw()
+  }
+  if (!calm) requestAnimationFrame(loop)
+  else for (const what of ['pointermove', 'pointerdown', 'pointerleave']) s.addEventListener(what, () => { shimmer = what === 'pointerleave' ? D.quiet : 1; looked = what === 'pointerleave' ? 0 : Infinity; if (risen > 0) shine(0.2, shimmer, risen) })
+  clip('dream', s, ({ line, cue, each, calls }) => {
+    calls(STARTS + D.rises, holo); hears(cue, button, [[0, plainly], [STARTS, ''], [STARTS + D.rises, holo]])
+    const top = 'translateY(-60cqh)'
+    line($('.rise', s), [[0, { opacity: 0, transform: 'translateY(0)' }], [STARTS, { opacity: 0, transform: 'translateY(0)' }], [STARTS + 0.15, { opacity: 0.9 }], [STARTS + D.rises - 0.2, { opacity: 0.9, transform: top }], [STARTS + D.rises, { opacity: 0, transform: top }], [T, { opacity: 0, transform: top }]])
+    line(said, [[0, { opacity: 1 }], [STARTS + D.rises - 0.25, { opacity: 1 }], [STARTS + D.rises - 0.05, { opacity: 0 }], [STARTS + D.rises + 0.2, { opacity: 1 }], [T, { opacity: 1 }]])
+    each((t) => {
+      const was = risen
+      risen = part(t, STARTS, STARTS + D.rises)
+      const says = risen >= 1 ? 'Its dream came true:' : `${D.name} dreams of:`
+      if (small.textContent !== says) small.textContent = says
+      if (calm || was !== risen) { if (calm) shimmer = D.quiet; draw() }
+    })
+    return T
+  })
+}
+
+// One creature in several looks, as the program draws them. A tap brings the next one.
+const startLooks = () => {
+  const s = $('#looks'), L = ART.looks, all = L.looks, el = $('.look', s), said = $('#look'), button = $('button.actor', s), who = `${L.id}-${L.form}`
+  s.style.setProperty('--looks', `url(${L.picture})`); el.style.setProperty('--many', `${all.length * 100}% 100%`)
+  // It stands on the floor too: site.mjs measured the first look.
+  const [gap, from, wide] = L.floor
+  el.style.translate = `0 ${gap * 100}%`; $('.sh', s).style.cssText = `--from:${from * 100}%;--wide:${wide * 100}%`
+  let now = 0, alone = true
+  const show = (i) => {
+    now = i
+    el.style.backgroundPosition = `${i / (all.length - 1) * 100}% 0`
+    $('b', said).textContent = all[i].name; $('span', said).textContent = all[i].see ?? L.name
+  }
+  const next = () => {
+    if (calm) return show((now + 1) % all.length)
+    el.style.opacity = 0; said.style.opacity = 0
+    setTimeout(() => { show((now + 1) % all.length); el.style.opacity = 1; said.style.opacity = 1 }, 200)
+  }
+  const mine = () => { alone = false; said.setAttribute('aria-live', 'polite'); next() }
+  button.onclick = () => { mine(); touch(who, $('.fx', s), s) }
+  $('#nextlook').onclick = mine
+  button.setAttribute('aria-label', `Hear ${L.name}, and see its next look`); chirpsAt(s, who)
+  show(0)
+  if (!calm) setInterval(() => { if (alone && !s.hasAttribute('data-out') && !document.hidden) next() }, 2800)
+}
+
+// While somebody jumps, its shadow gets smaller and paler. The whole drawing moves in a group whose name ends in "-all".
+if (!calm) {
+  const air = () => {
+    requestAnimationFrame(air)
+    if (document.hidden) return
+    for (const sh of $$('svg[data-who] + .sh')) {
+      if (sh.closest('[data-out]')) continue
+      const all = sh.all ??= $('[id$="-all"]', sh.previousElementSibling), m = all && getComputedStyle(all).transform
+      const up = (m && m !== 'none' ? Math.max(0, Math.min(1, -parseFloat(m.split(',')[5]) / 110)) : 0).toFixed(2)
+      if (sh.air !== up) sh.style.setProperty('--air', sh.air = up)
+    }
+  }
+  requestAnimationFrame(air)
+}
+// The eyes in the logo's egg follow the pointer.
+if (!calm && matchMedia('(pointer: fine)').matches) {
+  const logo = $('#logo'), pupil = $('.pupil', logo)
+  let waits = 0
+  addEventListener('pointermove', (e) => {
+    if (waits) return
+    waits = requestAnimationFrame(() => {
+      waits = 0
+      const at = logo.getBoundingClientRect(), dx = e.clientX - at.left - at.width / 2, dy = e.clientY - at.top - at.height / 2, far = Math.hypot(dx, dy) || 1, much = Math.min(1, far / 260)
+      pupil.style.transform = `translate(${(dx / far * 9 * much).toFixed(1)}px,${(dy / far * 7 * much).toFixed(1)}px)`
+    })
+  }, { passive: true })
+}
+
+soon($('#watch'), () => need('watch').then(startWatch))
+soon($('#grow'), () => need('grow').then(startGrow))
+soon($('#dream'), () => need('dream').then(startDream))
+soon($('#looks'), startLooks)
+soon($('#breed'), () => need('breed').then(startBreed))
+</script>
+<noscript><p class="wrap">The clips and the drawings on this page need JavaScript. Clankemon is a free, open source program for Windows, Mac and Linux: hatch, collect, and breed animated digital pets as you work in your coding harness of choice. It's ready on January 1, 2027.</p></noscript>
+</body>
+</html>

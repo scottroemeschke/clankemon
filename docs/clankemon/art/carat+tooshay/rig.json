@@ -1,0 +1,1150 @@
+{
+ "about": "A hummingbird that challenges everybody to a duel. Its long thin bill is a rapier, its moustache is the guard. Quick, exact and touchy: it thrusts, parries, and then holds perfectly still. The bill is stiff steel, only the baby's still bends.",
+ "forms": {
+  "baby": {
+   "about": "A round fluffy chick that sits on the floor on two feathery boots, looking left. Big head on a small body, tiny wings that can't fly yet, and a short bill that bends like a foil.",
+   "box": [
+    -20,
+    110,
+    370,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole chick, fixed at the floor. dy<0 hops. sy squashes and stretches.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The fluffy body. It breathes.",
+     "at": [
+      170,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "sx": 1.06
+     }
+    },
+    "baby-head": {
+     "what": "The big head with the bill. deg<0 lowers the bill, deg>0 lifts it. dx<0 thrusts forward.",
+     "ids": [
+      "baby-head"
+     ],
+     "at": [
+      172,
+      372
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ],
+      "dx": [
+       -10,
+       6
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 25,
+      "dx": -3
+     }
+    },
+    "baby-bill": {
+     "what": "The soft bill. It wobbles up and down like a foil after each thrust.",
+     "at": [
+      126,
+      340
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "baby-wing-near": {
+     "what": "The tiny wing on the right. deg<0 lifts it. Flaps very fast.",
+     "at": [
+      212,
+      358
+     ],
+     "range": {
+      "deg": [
+       -38,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 26,
+      "dy": 14
+     }
+    },
+    "baby-wing-far": {
+     "what": "The tiny wing on the left. deg>0 lifts it. Flaps very fast.",
+     "at": [
+      122,
+      358
+     ],
+     "range": {
+      "deg": [
+       -26,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": -24,
+      "dy": 14
+     }
+    },
+    "baby-tail": {
+     "what": "The short tail on the right. deg<0 lifts it.",
+     "at": [
+      212,
+      412
+     ],
+     "range": {
+      "deg": [
+       -24,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "baby-tuft": {
+     "what": "The three feathers on top of the head. They swing after it.",
+     "at": [
+      160,
+      258
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 18
+     }
+    },
+    "baby-gorget": {
+     "what": "The three ruby feathers at its throat. They rattle a little.",
+     "at": [
+      156,
+      364
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -1,
+       2
+      ]
+     }
+    },
+    "baby-leg-near": {
+     "what": "The feathery boot on the right. deg kicks it, dy<0 lifts it.",
+     "at": [
+      196,
+      424
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-leg-far": {
+     "what": "The feathery boot on the left. deg kicks it, dy<0 lifts it.",
+     "at": [
+      130,
+      424
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Where the eyes look.",
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ],
+     "at": [
+      150,
+      312
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both white brows. dy<0 lifts them.",
+     "at": [
+      150,
+      284
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when it's stuck or needs you",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh under the moustache, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -66,
+     "dx": 22,
+     "dy": -26,
+     "sx": 1.5,
+     "sy": 1.5
+    },
+    "baby-brows": {
+     "dy": -4
+    }
+   },
+   "ideas": {
+    "idle": "It sits very upright, blinks, the tuft sways. Once its wings whirr for half a second, and nothing happens.",
+    "needs-you": "One wing is up high beside its head and stays there, waving a little. Mouth shut, brows lifted.",
+    "celebrating": "It crouches, jumps up with both wings whirring and lands on its boots. eyes-glad and mouth-open are on from 0.1 s to 1.4 s. The bill wobbles after the landing.",
+    "sleeping": "The head has sunk onto its boots, the bill rests. Slow breaths, a wing twitches, the bill wobbles once.",
+    "stuck": "NO BLINK AT ALL in this one. It has lost the duel and lies flat on its back, wings flung out. Its eyes stay OPEN and dazed and it never blinks: eyes-closed, eyes-glad and mouth-open stay off all the time. The pupils wander slowly, and one foot kicks. No keys for the head, the hover, the hip or the bill.",
+    "talking": "The bill pokes at each important word."
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "baby-head": {
+      "deg": 20
+     },
+     "baby-wing-near": {
+      "deg": 60
+     },
+     "baby-wing-far": {
+      "deg": -75
+     },
+     "baby-tuft": {
+      "deg": -14
+     },
+     "baby-leg-near": {
+      "deg": -10
+     },
+     "baby-brows": {
+      "dy": -4
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It hovers just above the floor in a fencer's lunge, facing left: the bill straight ahead, one feathery boot forward, one back, both wings swept up behind it.",
+   "box": [
+    250,
+    -130,
+    620,
+    610
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole bird in the air. dy<0 flies up, dx<0 lunges forward. sy squashes and stretches.",
+     "at": [
+      570,
+      330
+     ],
+     "range": {
+      "dx": [
+       -34,
+       20
+      ],
+      "dy": [
+       -40,
+       14
+      ],
+      "deg": [
+       -7,
+       7
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "grown-hover": {
+     "what": "Hovering: everything together, dy goes slowly up and down.",
+     "ids": [
+      "grown-wing-far-hold",
+      "grown-tail-hold",
+      "grown-leg-far-hold",
+      "grown-body-hold",
+      "grown-leg-near-hold",
+      "grown-wing-near-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      570,
+      330
+     ],
+     "range": {
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 56
+     }
+    },
+    "grown-body": {
+     "what": "The body. It breathes.",
+     "at": [
+      560,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-gorget": {
+     "what": "The ruby throat feathers. They rattle after each move.",
+     "at": [
+      524,
+      196
+     ],
+     "range": {
+      "deg": [
+       -4,
+       4
+      ],
+      "sy": [
+       0.96,
+       1.05
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with the rapier. deg<0 lowers the tip, deg>0 lifts it. dx<0 thrusts. Quick and exact, like fencing.",
+     "at": [
+      532,
+      186
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ],
+      "dx": [
+       -14,
+       8
+      ],
+      "dy": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -34,
+      "dy": 20,
+      "dx": 2
+     }
+    },
+    "grown-plume": {
+     "what": "The feathers on top of the head. They swing after it.",
+     "at": [
+      532,
+      84
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "grown-wing-near": {
+     "what": "The near wing. deg<0 lifts it, deg>0 lowers it. It beats quickly in small strokes.",
+     "at": [
+      598,
+      206
+     ],
+     "range": {
+      "deg": [
+       -26,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 44,
+      "sx": 0.86,
+      "dy": -4
+     }
+    },
+    "grown-wing-far": {
+     "what": "The far wing. deg<0 lifts it, deg>0 lowers it. It beats together with the near one.",
+     "at": [
+      594,
+      196
+     ],
+     "range": {
+      "deg": [
+       -22,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": 62,
+      "sx": 0.8
+     }
+    },
+    "grown-tail": {
+     "what": "The tail. deg<0 lifts it to the back, deg>0 pulls it under. It steers.",
+     "at": [
+      618,
+      332
+     ],
+     "range": {
+      "deg": [
+       -24,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -36
+     }
+    },
+    "grown-leg-near": {
+     "what": "The front boot. deg>0 lifts it forward, dx<0 stamps forward for the lunge.",
+     "at": [
+      540,
+      338
+     ],
+     "range": {
+      "deg": [
+       -12,
+       16
+      ],
+      "dx": [
+       -10,
+       8
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 2
+     }
+    },
+    "grown-foot-near": {
+     "what": "The claws of the front boot.",
+     "at": [
+      474,
+      364
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The back boot. deg swings it.",
+     "at": [
+      602,
+      336
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -6,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": -12
+     }
+    },
+    "grown-foot-far": {
+     "what": "The claws of the back boot.",
+     "at": [
+      610,
+      384
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Where the eyes look.",
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ],
+     "at": [
+      510,
+      132
+     ],
+     "range": {
+      "dx": [
+       -2,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "The upper lids. dy<0 opens the eyes wide, dy>0 makes them narrow.",
+     "at": [
+      510,
+      125
+     ],
+     "range": {
+      "dy": [
+       -10,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both white brows. dy<0 lifts them.",
+     "at": [
+      510,
+      105
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when it's stuck or needs you",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh under the moustache, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing-near": {
+     "deg": -60,
+     "dx": 14,
+     "sx": 1.1,
+     "sy": 1.1
+    },
+    "grown-brows": {
+     "dy": -4
+    },
+    "grown-lids": {
+     "dy": -5
+    }
+   },
+   "ideas": {
+    "idle": "It hovers (hover dy up and down) with quick small wing beats, and holds its rapier still. Once the tip draws a tiny circle: head deg and dx.",
+    "working": "It fences with nobody: thrust (head dx -14, all dx -26, front boot forward), back, a parry upwards (head deg 14), a parry down (deg -12), another quick double thrust. The wings beat the whole time.",
+    "needs-you": "One wing is up high beside its head like a salute and stays there. Lids -5, brows up, mouth shut, the bill level.",
+    "celebrating": "It drops a little, shoots up with both wings beating and the rapier lifted to a salute (head deg 14), laughs, and comes back. eyes-glad and mouth-open are on from 0.1 s to 1.4 s.",
+    "sleeping": "It has sat down on its boots, wings folded, the tip of its bill rests near the floor. Slow deep breaths, the plume and one wing twitch.",
+    "stuck": "NO BLINK AT ALL in this one. It has lost the duel and lies flat on its back, wings flung out. Its eyes stay OPEN and dazed and it never blinks: eyes-closed, eyes-glad and mouth-open stay off all the time. The pupils wander slowly, and one foot kicks. No keys for the head, the hover, the hip or the bill.",
+    "talking": "It underlines each important word with the tip of its bill."
+   },
+   "fallen": {
+    "turn": 98,
+    "pose": {
+     "grown-plume": {
+      "deg": 14
+     },
+     "grown-head": {
+      "deg": 62,
+      "dx": -4
+     },
+     "grown-wing-near": {
+      "deg": 84,
+      "sx": 0.9
+     },
+     "grown-wing-far": {
+      "deg": -62
+     },
+     "grown-tail": {
+      "deg": 36
+     },
+     "grown-leg-far": {
+      "deg": -24
+     },
+     "grown-leg-near": {
+      "deg": 24
+     },
+     "grown-lids": {
+      "dy": -5
+     },
+     "grown-brows": {
+      "dy": -4
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "An old master of fencing, far too heavy to fly. It stands on two huge feathery boots with its folded wing like a cape over one shoulder, and leans on its long bill, whose tip is on the floor in front of it, on the left.",
+   "box": [
+    620,
+    -150,
+    740,
+    630
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the floor. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      960,
+      445
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Body, breastplate and head above the boots. dy>0 sinks, deg leans.",
+     "ids": [
+      "last-body-hold",
+      "last-gorget-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      960,
+      400
+     ],
+     "range": {
+      "dy": [
+       -4,
+       10
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "last-leg-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.007
+      }
+     },
+     "at": [
+      890,
+      445
+     ]
+    },
+    "last-leg-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.007
+      }
+     },
+     "at": [
+      1040,
+      445
+     ]
+    },
+    "last-wing-near-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0036
+      }
+     },
+     "at": [
+      1090,
+      445
+     ]
+    },
+    "last-wing-far-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.0036
+      }
+     },
+     "at": [
+      870,
+      445
+     ]
+    },
+    "last-tail-hold": {
+     "follows": {
+      "joint": "last-hip",
+      "sy": {
+       "dy": -0.012
+      }
+     },
+     "at": [
+      1096,
+      445
+     ]
+    },
+    "last-body": {
+     "what": "The huge chest. It breathes.",
+     "at": [
+      960,
+      390
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-gorget-breathe": {
+     "follows": {
+      "joint": "last-body",
+      "sx": 1,
+      "sy": 1
+     },
+     "at": [
+      960,
+      390
+     ]
+    },
+    "last-gorget": {
+     "what": "The breastplate of ruby feathers. It rattles after each move.",
+     "at": [
+      938,
+      190
+     ],
+     "range": {
+      "deg": [
+       -2.5,
+       2.5
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with the long bill. deg>0 lifts the tip off the floor to the left, deg<0 pulls it in. When deg is 0, dy has to stay at 0 or less, or the tip goes into the floor.",
+     "at": [
+      900,
+      176
+     ],
+     "range": {
+      "deg": [
+       -3,
+       26
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": 27,
+      "dy": 34,
+      "dx": 4
+     }
+    },
+    "last-plume": {
+     "what": "The long feathers on top of the head. They swing after it.",
+     "at": [
+      904,
+      60
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-wing-near": {
+     "what": "The wing that hangs over its right shoulder like a cape. deg<0 lifts it to the outside.",
+     "at": [
+      1082,
+      180
+     ],
+     "range": {
+      "deg": [
+       -26,
+       3
+      ]
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, behind the bill. deg>0 lifts it to the outside.",
+     "at": [
+      872,
+      196
+     ],
+     "range": {
+      "deg": [
+       -2,
+       14
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail behind it. deg<0 lifts it.",
+     "at": [
+      1090,
+      376
+     ],
+     "range": {
+      "deg": [
+       -14,
+       4
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The boot on the right. deg shifts the weight a little.",
+     "at": [
+      1040,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-leg-far": {
+     "what": "The boot on the left. deg shifts the weight a little.",
+     "at": [
+      890,
+      340
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The claws on the right. They tap.",
+     "at": [
+      1040,
+      440
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The claws on the left. They tap.",
+     "at": [
+      890,
+      440
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Where the eyes look.",
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ],
+     "at": [
+      878,
+      116
+     ],
+     "range": {
+      "dx": [
+       -2,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The upper lids. dy<0 opens the eyes wide, dy>0 makes them narrow.",
+     "at": [
+      878,
+      110
+     ],
+     "range": {
+      "dy": [
+       -10,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The bushy brows. dy<0 lifts them.",
+     "at": [
+      878,
+      92
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole celebration, never when it's stuck or needs you",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-shut-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh under the moustache, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing-near": {
+     "deg": -142,
+     "dy": -6
+    },
+    "last-brows": {
+     "dy": -4
+    },
+    "last-lids": {
+     "dy": -5
+    }
+   },
+   "ideas": {
+    "idle": "It leans on its rapier and breathes. The plume sways, and one brow goes up.",
+    "working": "It gives a lesson: the bill lifts off the floor (head deg 22), makes two small, exact cuts (deg 12, 24, 14), and comes back to the floor with a tap. The body leans along, the cape swings after. Twice per loop.",
+    "needs-you": "The wing on the right goes up high beside its head and stays there, waving a little. The bill stays on the floor. Lids -5, brows up, mouth shut.",
+    "celebrating": "It sinks, pushes off the floor and jumps, heavy, the bill lifted (head deg 22) and the cape wing out. eyes-glad and mouth-open are on from 0.1 s to 1.4 s. The breastplate rattles after the landing.",
+    "sleeping": "It has sunk down onto its boots, the bill rests on the floor in front of it. Slow deep breaths, the breastplate goes up and down.",
+    "stuck": "NO BLINK AT ALL in this one. It has lost the duel and lies flat on its back, wings flung out. Its eyes stay OPEN and dazed and it never blinks: eyes-closed, eyes-glad and mouth-open stay off all the time. The pupils wander slowly, and one foot kicks. No keys for the head, the hover, the hip or the bill.",
+    "talking": "The bill taps the floor at each important word: head deg 8, then 0."
+   },
+   "fallen": {
+    "turn": 170,
+    "pose": {
+     "last-hip": {
+      "deg": -3
+     },
+     "last-head": {
+      "deg": 40
+     },
+     "last-wing-near": {
+      "deg": -75
+     },
+     "last-lids": {
+      "dy": -5
+     },
+     "last-brows": {
+      "dy": -4
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,802 @@
+{
+ "about": "A tiger made of polished tiger's eye. The bands of the stone are its stripes. Lazy and regal: it lies, and it only moves what it has to. A silky line of light wanders through the stone.",
+ "forms": {
+  "baby": {
+   "about": "A curled-up pebble of rough brown stone. It lies behind its two small front paws and looks at you, a bit to the left. Only its face is polished and golden.",
+   "box": [
+    0,
+    205,
+    315,
+    250
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole cub, fixed on the ground. dy<0 hops, sy squashes.",
+     "at": [
+      180,
+      446
+     ],
+     "range": {
+      "dy": [
+       -30,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.06
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The round back behind the head. sx, sy for breathing.",
+     "at": [
+      190,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.96
+     }
+    },
+    "baby-head": {
+     "what": "The big stone head with its face. deg<0 tilts to the left, dy>0 lowers it onto the paws.",
+     "at": [
+      155,
+      425
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -12,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 9,
+      "dx": -6
+     }
+    },
+    "baby-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide, dy>0 nearly closes them. 0 is its lazy half-open look.",
+     "at": [
+      152,
+      350
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     },
+     "ids": [
+      "baby-lid-near",
+      "baby-lid-far"
+     ]
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      152,
+      350
+     ],
+     "range": {
+      "dx": [
+       -6,
+       7
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "baby-pupil-near",
+      "baby-pupil-far"
+     ]
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 turns it outward and down.",
+     "at": [
+      202,
+      298
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 turns it outward and down.",
+     "at": [
+      108,
+      298
+     ],
+     "range": {
+      "deg": [
+       -14,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "baby-tail": {
+     "what": "The short stone tail on the ground. deg>0 lifts its tip a bit.",
+     "at": [
+      270,
+      438
+     ],
+     "range": {
+      "deg": [
+       -2,
+       10
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right front paw. deg<0 or >0 paws, dy<0 taps.",
+     "at": [
+      182,
+      412
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ],
+      "dy": [
+       -8,
+       0
+      ],
+      "dx": [
+       -10,
+       6
+      ]
+     },
+     "sleep": {
+      "dx": -8
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left front paw. Mostly behind the head. deg>0 swings it out to the left, and up.",
+     "at": [
+      118,
+      384
+     ],
+     "range": {
+      "deg": [
+       -6,
+       40
+      ],
+      "dy": [
+       -10,
+       0
+      ],
+      "dx": [
+       -14,
+       4
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "both eyes closed, peaceful",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 128,
+     "dx": -38,
+     "dy": -50
+    }
+   },
+   "ideas": {
+    "idle": "Blinks slowly, looks at its own paw, yawns with the lids.",
+    "needs-you": "Lifts one little paw high next to its head and holds it. Calm face.",
+    "celebrating": "Hops on the spot and laughs.",
+    "sleeping": "A pebble that breathes."
+   }
+  },
+  "grown": {
+   "about": "Lounges on its side like an emperor, body to the right, face to the left. The cheek lies in its right paw, which stands on the elbow. The left arm lies flat on the ground to the left. One eye is shut, the other half open.",
+   "box": [
+    205,
+    60,
+    625,
+    400
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole tiger, fixed on the ground. dy<0 lifts it, sy squashes.",
+     "at": [
+      560,
+      446
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.94,
+       1.04
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "Chest and back. sx, sy for breathing.",
+     "at": [
+      570,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.02
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.83
+     }
+    },
+    "grown-light": {
+     "what": "A band of light in the polished stone of the back. It wanders along when dx changes: slowly, whenever it moves or breathes.",
+     "at": [
+      570,
+      300
+     ],
+     "range": {
+      "dx": [
+       -40,
+       40
+      ],
+      "dy": [
+       -20,
+       50
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head, cheek on the paw. deg>0 leans more into the paw, deg<0 lifts away from it. dy<0 raises it.",
+     "at": [
+      480,
+      290
+     ],
+     "range": {
+      "deg": [
+       -12,
+       5
+      ],
+      "dx": [
+       -10,
+       8
+      ],
+      "dy": [
+       -14,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -10,
+      "dx": -28,
+      "dy": 122
+     }
+    },
+    "grown-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide, dy>0 nearly closes them. 0 is its lazy half-open look.",
+     "at": [
+      435,
+      195
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     },
+     "ids": [
+      "grown-lid-near",
+      "grown-lid-far"
+     ]
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      435,
+      195
+     ],
+     "range": {
+      "dx": [
+       -6,
+       7
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "grown-pupil-near",
+      "grown-pupil-far"
+     ]
+    },
+    "grown-ear-near": {
+     "what": "The right ear. deg>0 turns it outward and down.",
+     "at": [
+      494,
+      155
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear. deg<0 turns it outward and down.",
+     "at": [
+      392,
+      140
+     ],
+     "range": {
+      "deg": [
+       -14,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm that props the head. Only trembles a little, or shifts.",
+     "at": [
+      610,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       4
+      ]
+     }
+    },
+    "grown-forearm-near": {
+     "what": "Forearm and paw under the cheek, turns at the elbow on the ground. deg>0 goes away from the cheek.",
+     "at": [
+      580,
+      424
+     ],
+     "range": {
+      "deg": [
+       -4,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -60,
+      "dy": -8
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm, from the shoulder. deg>0 lifts it forward to the left.",
+     "at": [
+      456,
+      328
+     ],
+     "range": {
+      "deg": [
+       -3,
+       28
+      ],
+      "dx": [
+       -10,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "grown-forearm-far": {
+     "what": "The left forearm on the ground, with the paw. deg>0 lifts the paw from the ground, for tapping with it, or to look at its claws.",
+     "at": [
+      464,
+      424
+     ],
+     "range": {
+      "deg": [
+       -2,
+       55
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The tail on the ground behind it. deg<0 lifts the tip, for a lazy flick.",
+     "at": [
+      742,
+      425
+     ],
+     "range": {
+      "deg": [
+       -22,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "both eyes closed, peaceful",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "second-eye": {
+     "what": "opens its other eye too, so that both are half open. For when it's really interested, startled or needs you.",
+     "show": [
+      "grown-far-open"
+     ],
+     "hide": [
+      "grown-far-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-far": {
+     "deg": 74,
+     "dx": -42,
+     "dy": -44
+    },
+    "grown-forearm-far": {
+     "deg": -12
+    },
+    "grown-head": {
+     "dx": 8
+    }
+   },
+   "ideas": {
+    "idle": "Doesn't move for a long time. A band of light wanders over its back. The tail tip flicks.",
+    "working": "Taps with the flat paw, one tap after another, and watches with one eye.",
+    "needs-you": "Lifts the free arm high, bored, like somebody who calls a waiter, and holds it. The other eye opens. Calm.",
+    "startled": "Both eyes wide open, the head comes up from the paw.",
+    "celebrating": "Laughs, slaps the ground with its paw, bounces.",
+    "sleeping": "The arm lies down, and its head on top of it."
+   }
+  },
+  "last": {
+   "about": "A giant, polished stone tiger that lies like a sphinx, both block-like arms forward to the left, head up, a huge smooth dome of a back behind it. Very heavy. Everything is slow.",
+   "box": [
+    610,
+    20,
+    590,
+    445
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole tiger, fixed on the ground. dy<0 lifts it a bit, sy squashes. It's very heavy.",
+     "at": [
+      950,
+      446
+     ],
+     "range": {
+      "dy": [
+       -16,
+       0
+      ],
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.03
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The dome of the back and the chest. sx, sy for deep breathing.",
+     "at": [
+      980,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.015
+      ],
+      "sy": [
+       0.98,
+       1.025
+      ]
+     },
+     "sleep": {
+      "sy": 0.97
+     }
+    },
+    "last-light": {
+     "what": "The line of light that runs over the whole dome. It wanders when dx or dy change, slowly, like in the real stone.",
+     "at": [
+      970,
+      240
+     ],
+     "range": {
+      "dx": [
+       -36,
+       36
+      ],
+      "dy": [
+       -30,
+       70
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with its ruff. deg>0 lifts the chin, deg<0 lowers it. dy>0 lowers it.",
+     "at": [
+      870,
+      270
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dx": [
+       -10,
+       14
+      ],
+      "dy": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dx": -22,
+      "dy": 126
+     }
+    },
+    "last-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide, dy>0 nearly closes them. 0 is its lazy half-open look.",
+     "at": [
+      815,
+      185
+     ],
+     "range": {
+      "dy": [
+       -9,
+       7
+      ]
+     },
+     "ids": [
+      "last-lid-near",
+      "last-lid-far"
+     ]
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      815,
+      185
+     ],
+     "range": {
+      "dx": [
+       -6,
+       7
+      ],
+      "dy": [
+       -3,
+       4
+      ]
+     },
+     "ids": [
+      "last-pupil-near",
+      "last-pupil-far"
+     ]
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 turns it outward and down.",
+     "at": [
+      876,
+      148
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 turns it outward and down.",
+     "at": [
+      780,
+      152
+     ],
+     "range": {
+      "deg": [
+       -14,
+       9
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-forearm-near": {
+     "what": "The right forearm on the ground. deg>0 lifts the paw a bit, for a slow, heavy tap.",
+     "at": [
+      905,
+      425
+     ],
+     "range": {
+      "deg": [
+       -1,
+       16
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm, from the shoulder. deg>0 lifts it forward to the left.",
+     "at": [
+      864,
+      318
+     ],
+     "range": {
+      "deg": [
+       -2,
+       24
+      ],
+      "dx": [
+       -10,
+       4
+      ],
+      "dy": [
+       -8,
+       0
+      ]
+     }
+    },
+    "last-forearm-far": {
+     "what": "The left forearm with the paw. deg>0 lifts the paw from the ground.",
+     "at": [
+      866,
+      408
+     ],
+     "range": {
+      "deg": [
+       -1,
+       40
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The tail that lies around its hip. deg>0 lifts the tip.",
+     "at": [
+      1172,
+      432
+     ],
+     "range": {
+      "deg": [
+       -1,
+       11
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "both eyes closed, peaceful",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big happy laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 78,
+     "dx": -40,
+     "dy": -20
+    },
+    "last-forearm-far": {
+     "deg": -8
+    },
+    "last-head": {
+     "dx": 12
+    }
+   },
+   "ideas": {
+    "idle": "Breathes. The line of light glides over its back. Now and then the tail tip lifts.",
+    "working": "One slow, heavy tap with the paw after another. The light runs faster.",
+    "needs-you": "Lifts one huge paw next to its head and holds it. Calm, both eyes on you.",
+    "startled": "Only the lids go up, and the ears.",
+    "celebrating": "A deep laugh that shakes the whole dome.",
+    "sleeping": "Puts its chin on its paws. The dome breathes."
+   }
+  }
+ }
+}

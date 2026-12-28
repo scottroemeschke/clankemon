@@ -1,0 +1,1002 @@
+{
+ "about": "A round bear that's a wooden nesting doll, turned from wood and painted in glossy red lacquer. Jolly. Its bottom is round, so it rocks from side to side like a tumbler and always comes back up. The bigger ones open at the seam round the belly. Hard wood: it doesn't squash, it rocks, tips, hops and clacks.",
+ "forms": {
+  "baby": {
+   "about": "The smallest doll, solid, no seam. An egg with a head that's half of it, stubby arms at its sides, two small feet. Looks at the viewer, a bit to the left.",
+   "box": [
+    20,
+    140,
+    300,
+    330
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches, only a little: it's wood.",
+     "at": [
+      170,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The painted body. It breathes with sx and sy.",
+     "at": [
+      170.0,
+      439.0
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "baby-head": {
+     "what": "The big round head with ears. deg tilts it to the side, dy>0 sinks it between the shoulders.",
+     "at": [
+      170.0,
+      347.0
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 26,
+      "deg": -9
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear in the picture. deg flicks it.",
+     "at": [
+      114.7,
+      274.4
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear in the picture. deg flicks it.",
+     "at": [
+      214.2,
+      264.0
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      160.3,
+      305.8
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       2.4
+      ]
+     },
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ]
+    },
+    "baby-doll": {
+     "what": "The whole egg without its feet. deg rocks it from side to side, like a tumbler that never falls over: slow, wide, back and forth, smaller each time.",
+     "at": [
+      170,
+      441
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     },
+     "sleep": {
+      "deg": -5,
+      "dy": 2
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left stubby arm. deg>0 lifts it away from the body.",
+     "at": [
+      104.0,
+      351.0
+     ],
+     "range": {
+      "deg": [
+       -12,
+       55
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right stubby arm. deg<0 lifts it away from the body.",
+     "at": [
+      236.0,
+      351.0
+     ],
+     "range": {
+      "deg": [
+       -55,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot. deg taps it.",
+     "at": [
+      128,
+      440
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot. deg taps it.",
+     "at": [
+      210,
+      440
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-asleep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-near": {
+     "deg": -134,
+     "dx": 6,
+     "dy": -20,
+     "sx": 1.4,
+     "sy": 1.9
+    },
+    "baby-doll": {
+     "deg": -3
+    }
+   },
+   "ideas": {
+    "idle": "doll rocks a little from side to side and settles, body breathes, one ear flicks.",
+    "working": "doll rocks steadily from side to side, and the arms swing against it to keep the balance.",
+    "needs-you": "calm face, mouth shut, pupils look up at the raised paw, doll leans a little.",
+    "talking": "head tilts to and fro, mouth-open opens and shuts a few times.",
+    "celebrating": "all jumps, arms fly out, eyes-glad and mouth-open on during the whole jump, then doll rocks wide.",
+    "sleeping": "head sunk and tilted, eyes closed, body breathes slowly, doll rocks by a degree.",
+    "stuck": "lies on its back like a tipped-over doll, limbs flung out."
+   },
+   "fallen": {
+    "turn": 97,
+    "pose": {
+     "baby-arm-far": {
+      "deg": 62
+     },
+     "baby-arm-near": {
+      "deg": -80
+     },
+     "baby-head": {
+      "deg": 8
+     },
+     "baby-foot-far": {
+      "deg": 6
+     },
+     "baby-foot-near": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "A pear-shaped doll with a seam round its belly. Rocks to one side and holds its belly with both paws, as if it's just been laughing.",
+   "box": [
+    310,
+    10,
+    440,
+    465
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches, only a little: it's wood.",
+     "at": [
+      530.0,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The painted body. It breathes with sx and sy.",
+     "at": [
+      518.5,
+      327.6
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The big round head with ears. deg tilts it to the side, dy>0 sinks it between the shoulders.",
+     "at": [
+      504.5,
+      232.5
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 34,
+      "deg": -8
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear in the picture. deg flicks it.",
+     "at": [
+      436.9,
+      142.1
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear in the picture. deg flicks it.",
+     "at": [
+      546.7,
+      134.4
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      476.5,
+      171.1
+     ],
+     "range": {
+      "dx": [
+       -3.5,
+       3.5
+      ],
+      "dy": [
+       -3.5,
+       2.1
+      ]
+     },
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ]
+    },
+    "grown-doll": {
+     "what": "The whole doll on its round bottom, without the feet. deg rocks it from side to side like a tumbler that never falls over: wide first, then smaller each time. This is its best move.",
+     "at": [
+      529.4,
+      431.0
+     ],
+     "range": {
+      "deg": [
+       -5.3999999999999995,
+       9
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "grown-upper": {
+     "what": "The upper half of the doll with head and arms. dy<0 lifts it off the lower half, so that it opens at the seam and you see the pale bare wood of the rim. deg tips it like a lid, only while it's lifted. It lands with a small clack at 0.",
+     "at": [
+      518.5,
+      327.6
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 30
+     }
+    },
+    "grown-arm-far": {
+     "what": "The left arm in the picture, turns at the shoulder. deg>0 swings the elbow out.",
+     "at": [
+      407.1,
+      262.9
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     }
+    },
+    "grown-arm-far-fore": {
+     "what": "The left forearm, turns at the elbow. deg>0 lifts the paw off the belly or the knee, to pat it.",
+     "at": [
+      376.1,
+      312.4
+     ],
+     "range": {
+      "deg": [
+       -22,
+       8
+      ]
+     }
+    },
+    "grown-arm-far-paw": {
+     "what": "The left paw, turns at the wrist. deg pats with it.",
+     "at": [
+      421.0,
+      337.8
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "grown-arm-near": {
+     "what": "The right arm in the picture, turns at the shoulder. deg<0 swings the elbow out.",
+     "at": [
+      612.0,
+      241.4
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     }
+    },
+    "grown-arm-near-fore": {
+     "what": "The right forearm, turns at the elbow. deg<0 lifts the paw off the belly or the knee, to pat it.",
+     "at": [
+      654.6,
+      283.1
+     ],
+     "range": {
+      "deg": [
+       -8,
+       22
+      ]
+     }
+    },
+    "grown-arm-near-paw": {
+     "what": "The right paw, turns at the wrist. deg pats with it.",
+     "at": [
+      614.2,
+      319.6
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "grown-foot-far": {
+     "what": "The left foot. deg taps it.",
+     "at": [
+      460.0,
+      436
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-foot-near": {
+     "what": "The right foot. deg taps it.",
+     "at": [
+      590.0,
+      436
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-asleep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-arm-near": {
+     "deg": -84,
+     "dx": 0,
+     "dy": -6,
+     "sx": 1.15,
+     "sy": 1.15
+    },
+    "grown-arm-near-fore": {
+     "deg": -146
+    },
+    "grown-arm-near-paw": {
+     "deg": -6,
+     "sx": 1.2,
+     "sy": 1.2
+    }
+   },
+   "ideas": {
+    "idle": "doll rocks a little from side to side and settles, body breathes, one ear flicks.",
+    "working": "doll rocks steadily from side to side, and the paws pat the belly in turn.",
+    "needs-you": "calm face, mouth shut, pupils look up at the raised paw, doll leans a little.",
+    "talking": "head tilts to and fro, mouth-open opens and shuts a few times.",
+    "celebrating": "all jumps, upper lifts off with a hop so that it opens at the seam and lands again, eyes-glad and mouth-open on during the whole jump, then doll rocks wide.",
+    "sleeping": "upper has slid down over the lower half, head sunk and tilted, eyes closed, body breathes slowly, doll rocks by a degree.",
+    "stuck": "lies on its back like a tipped-over doll, limbs flung out."
+   },
+   "fallen": {
+    "turn": -92,
+    "pose": {
+     "grown-arm-far": {
+      "deg": -8
+     },
+     "grown-arm-far-fore": {
+      "deg": -14
+     },
+     "grown-arm-near": {
+      "deg": -42
+     },
+     "grown-arm-near-fore": {
+      "deg": -30
+     },
+     "grown-arm-near-paw": {
+      "deg": 24
+     },
+     "grown-head": {
+      "deg": -6
+     },
+     "grown-foot-far": {
+      "deg": 6
+     },
+     "grown-foot-near": {
+      "deg": -6
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "The outer doll, huge and heavy. Sits like a king: wide feet, the left paw on its belly, the right one on its knee. Its seam is like a belt.",
+   "box": [
+    610,
+    -60,
+    770,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps. sy squashes and stretches, only a little: it's wood.",
+     "at": [
+      940.0,
+      445
+     ],
+     "range": {
+      "dy": [
+       -26,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.04
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The painted body. It breathes with sx and sy.",
+     "at": [
+      940.0,
+      311.0
+     ],
+     "range": {
+      "sx": [
+       0.99,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big round head with ears. deg tilts it to the side, dy>0 sinks it between the shoulders.",
+     "at": [
+      932.0,
+      169.0
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -6,
+       10
+      ],
+      "dx": [
+       -6,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 42,
+      "deg": -6
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear in the picture. deg flicks it.",
+     "at": [
+      869.4,
+      58.1
+     ],
+     "range": {
+      "deg": [
+       -18,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear in the picture. deg flicks it.",
+     "at": [
+      985.2,
+      52.0
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "at": [
+      916.0,
+      106.7
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       2.5
+      ],
+      "dy": [
+       -2.5,
+       1.5
+      ]
+     },
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ]
+    },
+    "last-doll": {
+     "what": "The whole doll on its round bottom, without the feet. deg rocks it from side to side like a tumbler that never falls over: wide first, then smaller each time. This is its best move.",
+     "at": [
+      940.0,
+      435.0
+     ],
+     "range": {
+      "deg": [
+       -2.1,
+       3.5
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "last-upper": {
+     "what": "The upper half of the doll with head and arms. dy<0 lifts it off the lower half, so that it opens at the seam and you see the pale bare wood of the rim. deg tips it like a lid, only while it's lifted. It lands with a small clack at 0.",
+     "at": [
+      940.0,
+      311.0
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 26
+     }
+    },
+    "last-arm-far": {
+     "what": "The left arm in the picture, turns at the shoulder. deg>0 swings the elbow out.",
+     "at": [
+      764.0,
+      189.0
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     }
+    },
+    "last-arm-far-fore": {
+     "what": "The left forearm, turns at the elbow. deg>0 lifts the paw off the belly or the knee, to pat it.",
+     "at": [
+      730.0,
+      257.0
+     ],
+     "range": {
+      "deg": [
+       -18,
+       8
+      ]
+     }
+    },
+    "last-arm-far-paw": {
+     "what": "The left paw, turns at the wrist. deg pats with it.",
+     "at": [
+      794.0,
+      283.0
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "last-arm-near": {
+     "what": "The right arm in the picture, turns at the shoulder. deg<0 swings the elbow out.",
+     "at": [
+      1116.0,
+      189.0
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     }
+    },
+    "last-arm-near-fore": {
+     "what": "The right forearm, turns at the elbow. deg<0 lifts the paw off the belly or the knee, to pat it.",
+     "at": [
+      1152.0,
+      259.0
+     ],
+     "range": {
+      "deg": [
+       -8,
+       18
+      ]
+     }
+    },
+    "last-arm-near-paw": {
+     "what": "The right paw, turns at the wrist. deg pats with it.",
+     "at": [
+      1108.0,
+      303.0
+     ],
+     "range": {
+      "deg": [
+       -18,
+       18
+      ]
+     }
+    },
+    "last-foot-far": {
+     "what": "The left foot. deg taps it.",
+     "at": [
+      766.0,
+      436
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The right foot. deg taps it.",
+     "at": [
+      1112.0,
+      436
+     ],
+     "range": {
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The bushy cream brows. dy<0 lifts them, glad or surprised.",
+     "at": [
+      913.5,
+      77.8
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes, for celebrating",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-asleep"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-near": {
+     "deg": -92,
+     "dx": 0,
+     "dy": -14,
+     "sx": 1.08,
+     "sy": 1.08
+    },
+    "last-arm-near-fore": {
+     "deg": -138
+    },
+    "last-arm-near-paw": {
+     "deg": -4,
+     "sx": 1.2,
+     "sy": 1.2
+    }
+   },
+   "ideas": {
+    "idle": "doll rocks a little from side to side and settles, body breathes, one ear flicks.",
+    "working": "doll rocks steadily from side to side, and the paws pat the belly in turn.",
+    "needs-you": "calm face, mouth shut, pupils look up at the raised paw, doll leans a little.",
+    "talking": "head tilts to and fro, mouth-open opens and shuts a few times.",
+    "celebrating": "all jumps, upper lifts off with a hop so that it opens at the seam and lands again, eyes-glad and mouth-open on during the whole jump, then doll rocks wide.",
+    "sleeping": "upper has slid down over the lower half, head sunk and tilted, eyes closed, body breathes slowly, doll rocks by a degree.",
+    "stuck": "lies on its back like a tipped-over doll, limbs flung out."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-arm-far": {
+      "deg": 52
+     },
+     "last-arm-far-fore": {
+      "deg": 82
+     },
+     "last-arm-near": {
+      "deg": -52
+     },
+     "last-arm-near-fore": {
+      "deg": -92
+     },
+     "last-head": {
+      "deg": 9,
+      "dy": 58
+     },
+     "last-foot-far": {
+      "deg": -6
+     },
+     "last-foot-near": {
+      "deg": 6
+     }
+    }
+   }
+  }
+ }
+}

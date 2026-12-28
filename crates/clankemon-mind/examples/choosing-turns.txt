@@ -1,0 +1,120 @@
+new-features|let people duplicate a project|There's a Duplicate entry in the project menu now. It copies the settings and the tasks, but not the comments.
+new-features|we need guest access with an expiry date|You can invite guests with a date now. After it, the link shows a friendly page. It touched the invite dialog, the API and the emails.
+new-projects-and-prototypes|quick mvp for a tool that ranks our lunch places|The first version runs: add a place, vote, and see the ranking. It's one page with SQLite.
+new-projects-and-prototypes|scaffold a new service for the thumbnails, same stack as the others|Created services/thumbs with the same setup as the others, a health check, and one example route.
+web-frontends|infinite scroll instead of the pager|The list loads the next 30 rows when you get near the end, and keeps the position when you come back.
+web-frontends|the dropdown closes when i click the scrollbar|Clicking the scrollbar counted as a click outside. It checks for that now.
+mobile-and-desktop-apps|push notifications on ios, only for mentions|Added the permission question, the token, and a push for each mention. Other messages stay silent.
+mobile-and-desktop-apps|apple rejected the build because of the privacy manifest|Added PrivacyInfo.xcprivacy with the two reasons that Apple asks for. The build can go in again.
+command-line-tools|make --help readable, its a wall of text|Grouped the options by topic, cut the texts to one line each, and added three examples.
+command-line-tools|das cli soll beim ersten start nach dem projekt fragen|Beim ersten Start fragt es jetzt nach dem Projekt und merkt es sich in der Konfiguration.
+backends-and-apis|return 409 not 500 when the name is taken|The create route answers 409 with the name of the field now.
+backends-and-apis|graphql resolver for the team members|Added members to Team, with paging, and it loads all of them in one query.
+integrations-with-other-services|paypal next to stripe|PayPal is a second way to pay now. Both end in the same order flow, and refunds work too.
+integrations-with-other-services|post new blog articles to mastodon automatically|A hook sends the title and the link to Mastodon when an article goes live.
+libraries-and-packages|our eslint plugin should be on npm|Added a build, types and a README, and published 1.0.0.
+libraries-and-packages|support cjs and esm in the client lib|The package ships both now, with the right exports field. I tried it with require and import.
+automation-and-scripts|i want my invoices from the mail in a folder, every month|The script looks for invoices in your mailbox, saves the PDFs by month, and runs on the first of each month.
+automation-and-scripts|a bash thing that opens all my projects in tmux|Wrote dev.sh: one window for each of the six projects, with the editor on the left and a shell on the right.
+games-and-graphics|enemies get stuck in corners|They steer around walls with some distance now, and pick a new path after a second without moving.
+games-and-graphics|particles when a coin is picked up|Added a burst of twelve sparks and a small flash. It costs less than 0.1 ms.
+hardware-and-embedded|stepper motor stutters at low speed|Turned on microstepping and made the ramp softer. It runs smoothly from 5 rpm on.
+hardware-and-embedded|zigbee plug should report power every minute|Set the reporting interval to 60 seconds, and the value shows up in MQTT.
+bugs|search finds nothing if there is a space at the end|The space was part of the search. It's cut off now.
+bugs|der export hat immer eine zeile zu wenig|Die Schleife hörte eins zu früh auf. Jetzt sind alle Zeilen da.
+incidents|customers in the us cant log in since the deploy, urgent|Rolled back the deploy at 15:20, and logins work again. The new cookie had the wrong domain.
+incidents|write up what happened last night with the queue|Wrote it up: the queue stood still for 3 hours, why nobody was called, and three things to change.
+performance|the bundle is 4 mb|Moved the charts and the editor into their own chunks and dropped moment. It's 900 KB now.
+performance|scrolling the timeline is janky|Only the visible rows are rendered now, and the shadows are gone. It stays at 60 frames.
+refactoring-and-cleanup|use one date lib, not three|Everything uses date-fns now. The other two are gone from the code and package.json.
+refactoring-and-cleanup|rename Client to Customer everywhere|Renamed it in 48 files, with the tests. The names in the API stay the same.
+dependencies-and-upgrades|go 1.22 -> 1.25|It's on 1.25. Two linters needed newer versions, and all tests pass.
+dependencies-and-upgrades|can we get off this deprecated request package|Replaced it with the built-in fetch in seven places, and removed it.
+porting-and-migrations|vuex to pinia|Moved all five stores to Pinia and removed Vuex.
+porting-and-migrations|bring our jenkins jobs over to github actions|All nine jobs are workflows now. Jenkins can be turned off when the release job has run once.
+testing|why did nobody notice this, add a test|Added a test that fails with the old code: an order with two currencies.
+testing|mocks everywhere, can we test against a real postgres|The tests start a Postgres in a container now, and 40 mocks are gone.
+code-review|is this pr ok to merge|Not yet: the new column has no default, so old rows break. The rest is good.
+code-review|answer the comments from jonas on my pr|Changed the two names he asked for, and explained why the timeout has to stay.
+security|are we safe against csrf|Two forms had no token. They have one now, and the cookie is SameSite=Lax.
+security|rate limit the password reset, someone is playing with it|Five tries an hour for each address now, and the answer is the same whether the account exists or not.
+logins-and-permissions|sso with okta for the enterprise people|Added SAML with Okta. People of a company get their role from the group there.
+logins-and-permissions|api tokens that can only read|A token has a scope now, read or write, and you choose it when you make one.
+accessibility|voiceover reads "button button button"|All 14 icon buttons have a name now, such as "Delete row".
+accessibility|focus ring is invisible on dark|It's two colors now, so you see it on light and dark.
+git-and-version-control|undo the last merge on develop|Reverted the merge with a new commit, so nobody has to force anything.
+git-and-version-control|which commit broke the footer|git bisect says 4f2c1a, "Use the new grid", from last Thursday.
+computer-and-environment-setup|docker desktop wont start on my mac since the update|The old helper was still installed. I removed it, and it starts.
+computer-and-environment-setup|git soll meinen privaten und den arbeits-account trennen|In ~/work gilt jetzt der Arbeits-Account mit eigenem Schlüssel, sonst der private.
+builds-and-project-configuration|cmake doesnt find openssl|Set OPENSSL_ROOT_DIR from pkg-config and raised the minimum version. It builds.
+builds-and-project-configuration|source maps for the production build but dont ship them|They're built into their own folder now, and the bundle doesn't mention them.
+converting-and-processing-files|xlsx to csv, one per sheet|Made nine CSV files, one for each sheet, in UTF-8.
+converting-and-processing-files|rename all scans to date + title|Renamed 212 scans, such as "2024-03-11 Insurance.pdf". Five had no date, they're in a list.
+ci-pipelines|cache the cargo build in actions|Added a cache for the target folder. The second run took 3 minutes and not 12.
+ci-pipelines|nightly job didnt run|The schedule was on a branch that isn't the default one. It's on main now, and I started it once.
+cloud-and-infrastructure|ssl cert expires in 3 days|Turned on automatic renewal and got a new one. It's good until March.
+cloud-and-infrastructure|put cloudflare in front of the api|The DNS goes through Cloudflare now, with full TLS and no caching for /api.
+containers|image doesnt build on arm|One package had no build for ARM. Switched the base image, both platforms build now.
+containers|why is my volume empty after restart|The compose file had an unnamed volume. It has a name now, so the data stays.
+releases-and-deployments|hotfix out please|2.3.1 is live, with only that one commit on top of 2.3.0.
+releases-and-deployments|testflight build for the testers|Build 88 is on TestFlight, and the testers got a mail with what's new.
+monitoring-and-logging|sentry is full of noise|Grouped the network errors, ignored those from extensions, and set a rule for new ones only.
+monitoring-and-logging|how do i know if the cron job died|It pings a check after each run now. If one is missing for 10 minutes, you get a message.
+databases|unique email but ignore upper case|Added a unique index on lower(email). There were three doubles, they're in a list.
+databases|show me the 10 biggest tables|events has 84 GB, more than all others together. The next is audit_log with 9 GB.
+data-pipelines-and-scraping|wetterdaten der letzten 5 jahre holen, täglich nachladen|Die Daten seit 2021 sind geladen, und jeden Morgen kommt der letzte Tag dazu.
+data-pipelines-and-scraping|the etl runs twice on sundays and we get doubles|Two schedules started it. One is gone, and the load replaces a day instead of adding to it.
+data-analysis-and-charts|which day do people cancel most|Mondays, 24 percent of all. Most of them within three days after an invoice.
+data-analysis-and-charts|is the difference between a and b real|Probably not: 4.1 against 4.4 percent, p is 0.31. You'd need about four times as many people.
+machine-learning|confusion matrix looks weird, class 3 never predicted|Class 3 had only 40 examples. With weights for the classes, it finds 61 percent of them.
+machine-learning|embed all articles and cluster them|Made embeddings for 3,200 articles and found 18 clusters. The names and examples are in the notebook.
+ai-features-and-prompts|chat answers should stream|The answer comes in word by word now, and you can stop it.
+ai-features-and-prompts|the model returns broken json sometimes|It uses structured output with a schema now. 500 calls gave no broken one.
+agents-and-agent-setup|connect the figma mcp|It's in .mcp.json, and I could read your file "Checkout" with it.
+agents-and-agent-setup|slash command for our release checklist|Made /release-check. It goes through the eight points and stops at the first problem.
+understanding-code|wo kommt der wert timeout eigentlich her|Aus config/default.yml, und in der Produktion überschreibt ihn die Variable HTTP_TIMEOUT.
+understanding-code|give me a tour of this repo|There are three parts: the API in src/server, the worker, and the shared types. A request starts in router.ts.
+research-and-learning|is bun ready for production|For scripts and small services yes. Some native packages still break, so I'd try yours first.
+research-and-learning|whats a bloom filter|It tells you quickly if something is surely not in a set, or maybe is. It needs little space, and is sometimes wrong with "maybe".
+architecture-and-technical-planning|queue or cron for the reminders|A queue with a delay for each reminder. A cron job would check all users each minute.
+architecture-and-technical-planning|write an adr for why we chose postgres over dynamo|Wrote ADR 12: the reasons, what we give up, and when we'd look at it again.
+product|users say onboarding is confusing. what do we cut|I'd cut the team step and the tour: 40 percent leave there. The first project can come right after signing up.
+product|write a one pager for the reporting idea|Wrote a page: the problem, who has it, what we'd build first, and how we'd know that it works.
+project-management|what's blocked right now|Three tickets: two wait for the design, and one for the access to the test server.
+project-management|plan the next sprint, 3 people, one is off for a week|The plan has 11 tickets for 24 days of work, with the import first.
+leading-people|write goals for a junior for the next half year|Wrote three goals: own one small feature, review one change a week, and give one short talk.
+leading-people|zwei im team streiten sich ständig über code style|Sprich erst mit beiden allein, dann legt ihr zusammen Regeln fest, und ein Formatter entscheidet den Rest. Einen Ablauf habe ich aufgeschrieben.
+marketing|comparison page us vs trello|Wrote the page with a table, three honest differences, and when Trello fits better.
+marketing|a thread about our new feature for x|Wrote a thread of five posts. The first one shows the picture before and after.
+business-and-finances|how much can we pay a freelancer until the end of the year|About 18,000, if the two open invoices are paid. The table has it month by month.
+business-and-finances|explain the terms in this saas contract|The three that matter: it renews for a year, you have to cancel 90 days before, and the price can go up by 7 percent.
+ui-and-visual-design|icons dont match, some are filled some are lines|Replaced the six filled ones, so all are lines with the same width.
+ui-and-visual-design|give the cards a bit more life|Added a soft shadow, a small lift when you point at them, and rounder corners.
+technical-writing|changelog entry for this|Wrote two sentences: what changed, and what people have to do.
+technical-writing|comments for the public functions pls|All 32 public functions have a comment with the parameters and an example.
+writing-and-presenting|name for a tool that cleans up branches|Pruner, Twig or Sweep. I'd take Twig: it's short, and nobody uses it yet.
+writing-and-presenting|toast for the 10th birthday of the company, 1 min|Wrote about 140 words, with the story of the first office and a thank you at the end.
+translation-and-localization|arabic layout is mirrored wrong|The page uses start and end instead of left and right now, and the arrows turn around.
+translation-and-localization|übersetz die fehlermeldungen ins polnische|Alle 64 Fehlermeldungen sind in pl.json. Bei dreien habe ich eine Frage dazugeschrieben.
+none|hello|Hello! What are we working on today?
+none|super, danke dir|Gern geschehen!
+none|you're a lifesaver|Happy I could help!
+none|ok thx bye|Bye! See you next time.
+none|write the tests for the parser|Which parser do you mean, the one for dates or the one for prices?
+none|push it|I can't push: this branch is protected. Someone with the rights has to do it.
+none|mach weiter|Sehr gern. Welche von den zwei Varianten soll ich nehmen?
+none|stop stop stop|(The user stopped the agent.)
+none|clean up the css|(It stopped with an error.)
+none|are you still working on it|Yes, I'm still reading the files. It won't take long.
+none|what version are you|I'm Claude, and I run in your terminal. You can see the version with /status.
+none|looks great, i'll show it to my boss|Great! Good luck with the demo.
+none|why does the login fail|I need the error message for that. Can you paste what the console says?
+none|let's do it tomorrow|Okay, tomorrow then. Everything is saved.
+none|oh wow its snowing|How nice! Enjoy the view.
+none|import the customers from the old system|I'll first look at the format of the export, then write the import. Shall I begin?
+none|run it again|It can't start: the port is in use by another program, and I'm not allowed to stop that one.
+none|what did you change so far|So far, I changed the header and the menu. The footer is still open.
+none|sorry wrong window|No problem!
+none|nope|Okay, then I leave it like that.
+none|you were right about the index btw|Good to hear! It's nice when the numbers agree.
+none|can you speak french|Yes, of course. Would you like to go on in French?

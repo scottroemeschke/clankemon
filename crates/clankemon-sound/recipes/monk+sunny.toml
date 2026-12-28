@@ -1,0 +1,50 @@
+# A grey parrot knows everybody's voice and does them all in one breath: a squawk, a whistle, a deep "hello", the telephone, and right in the middle of the next word it claps its beak shut, and five more words bump against it from inside, higher and higher, while something warm climbs like the sun, and then it really says nothing, and for that, one feather turns to gold and rings
+length = 0.85
+
+[[voice]]
+wave = "pulse"
+duty = 0.25
+pitch = [[0, 370], [0.04, 587], [0.1, 349], [0.19, 349], [0.2, 233], [0.24, 208], [0.28, 175], [0.38, 175], [0.39, 370], [0.46, 659], [1, 659]]
+vol = [[0, 0], [0.02, 1], [0.08, 0.8], [0.1, 0], [0.19, 0], [0.205, 0.9], [0.235, 0.4], [0.25, 0.9], [0.285, 0], [0.385, 0], [0.4, 1], [0.455, 1], [0.46, 0], [1, 0]]
+filter = "low"
+cut = 3000
+
+[[voice]]
+wave = "tri"
+pitch = [[0, 784], [0.105, 784], [0.18, 1397], [0.285, 1397], [0.29, 1175], [1, 1175]]
+trem = [38, 0.6]
+vol = [[0, 0], [0.105, 0], [0.12, 0.8], [0.17, 1], [0.18, 0], [0.29, 0], [0.3, 0.9], [0.37, 0.8], [0.38, 0], [1, 0]]
+gain = 0.7
+
+[[voice]]
+wave = "noise"
+at = [0.46, 0.5]
+pitch = 6000
+filter = "band"
+cut = 1300
+q = 2
+vol = [[0, 1], [1, 0]]
+gain = 1.4
+
+[[voice]]
+wave = "pulse"
+duty = 0.5
+notes = [[0, 0], [0.51, 262], [0.565, 247], [0.61, 311], [0.655, 294], [0.695, 370], [0.735, 0]]
+bend = [[0, -2], [0.4, 2], [1, -2]]
+filter = "low"
+cut = 480
+vol = [[0, 0], [0.25, 1], [0.7, 0.7], [1, 0]]
+gain = 0.75
+
+[[voice]]
+wave = "sine"
+notes = [[0, 0], [0.82, 1047], [0.86, 1568]]
+trem = [7, 0.4]
+vol = [[0, 1], [0.3, 0.6], [1, 0]]
+gain = 0.6
+
+[[voice]]
+wave = "tri"
+line = "-*16 D5*3 F#5*2 A5*3 -*8"
+vol = [[0, 0], [0.3, 0.8], [1, 0.5]]
+gain = 0.45

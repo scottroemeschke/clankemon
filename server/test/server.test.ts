@@ -1,0 +1,319 @@
+import { createExecutionContext, createScheduledController, waitOnExecutionContext } from 'cloudflare:test'
+import { env } from 'cloudflare:workers'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import examples from '../../crates/clankemon-counts/examples.json'
+import server from '../src/index.ts'
+import type { Numbers } from '../src/sums.ts'
+import { weekOf } from '../src/week.ts'
+
+type Sent = Record<string, unknown>
+
+const DSN = 'https://abc123@o1.ingest.de.sentry.io/42'
+const DAY = 86_400_000
+const [started, firstEgg, week, fromSource, fromDownload] = examples as unknown as [Sent, Sent, Sent, Sent, Sent]
+
+let sender = 0
+const once = () => crypto.randomUUID().replaceAll('-', '')
+
+async function call(path: string, init: RequestInit = {}, settings: object = {}) {
+  const context = createExecutionContext()
+  const request = new Request(`https://counts.test${path}`, init) as Request<unknown, IncomingRequestCfProperties>
+  const answer = await server.fetch(request, { ...env, ...settings }, context)
+  await waitOnExecutionContext(context)
+  return answer
+}
+
+/** Each one comes from another address, unless you say which. */
+async function send(message: unknown, settings: object = {}, from = `10.0.0.${++sender}`) {
+  const body = typeof message === 'string' ? message : JSON.stringify(message)
+  const headers = { 'cf-connecting-ip': from, 'content-length': String(new TextEncoder().encode(body).length) }
+  return call('/send', { method: 'POST', body, headers }, settings)
+}
+
+async function nextHour(at = Date.now(), settings: object = {}) {
+  await server.scheduled(createScheduledController({ scheduledTime: new Date(at), cron: '7 * * * *' }), {
+    ...env,
+    ...settings
+  })
+}
+
+const saved = async () => (await env.DB.prepare('SELECT * FROM messages').all<Sent>()).results
+const numbers = async () => (await (await call('/numbers')).json<Numbers>()).weeks
+
+/** What would have gone to Sentry. Nothing really goes there. */
+function pretendSentry(status = 200) {
+  const requests: { url: string; headers: Headers; event: any; text: string }[] = []
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
+    const text = String(init?.body)
+    requests.push({ url: String(url), headers: new Headers(init?.headers), event: JSON.parse(text.split('\n')[2]!), text })
+    return new Response('{}', { status })
+  })
+  return requests
+}
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.useRealTimers()
+})
+
+describe('what may arrive', () => {
+  it('takes every message that the program can send, and saves it as it is', async () => {
+    for (const example of examples) expect((await send(example)).status, example.message).toBe(204)
+    const rows = await saved()
+    expect(rows.map((row) => JSON.parse(String(row.body)))).toEqual(expect.arrayContaining(examples))
+    expect(rows).toHaveLength(examples.length)
+  })
+
+  it('refuses a field that isn’t on the list, in every message', async () => {
+    for (const example of examples) {
+      for (const field of ['prompt', 'project', 'user', 'ip', '__proto__', 'toString']) {
+        const answer = await send(`{"${field}": "secret", ${JSON.stringify(example).slice(1)}`)
+        expect(answer.status, `${example.message} with ${field}`).toBe(400)
+        expect(await answer.text()).not.toContain('secret')
+      }
+    }
+    expect(await saved()).toEqual([])
+  })
+
+  it('refuses a message without one of its fields', async () => {
+    for (const example of examples) {
+      for (const field of Object.keys(example)) {
+        const { [field]: _, ...rest } = example as Sent
+        expect((await send(rest)).status, `${example.message} without ${field}`).toBe(400)
+      }
+    }
+  })
+
+  it.each([
+    ['version', '1.0.0-me@example.com'],
+    ['system', 'Windows 11 of Ada'],
+    ['once', 'ada'],
+    ['build', 'checkout-api']
+  ])('refuses a wrong %s', async (field, value) => {
+    const answer = await send({ ...started, [field]: value })
+    expect([answer.status, await answer.json()]).toEqual([400, { wrong: field }])
+  })
+
+  it.each([
+    ['place', '/home/ada/secret/src/main.rs:1'],
+    ['place', 'C:/Users/ada/main.rs:1'],
+    ['place', '../ada/main.rs:1'],
+    ['part', 'main\nmy prompt'],
+    ['reason', 'can’t read "my secret plan"'],
+    ['reason', 'no such file: /home/ada'],
+    ['reason', 'ada@example.com'],
+    ['reason', 'a'.repeat(201)]
+  ])('refuses a crash with a wrong %s: %s', async (field, value) => {
+    expect(await (await send({ ...fromSource, [field]: value })).json()).toEqual({ wrong: field })
+  })
+
+  it.each([
+    { function: 'open "my plan"' },
+    { function: '/home/ada/run' },
+    { function: 'a'.repeat(301) },
+    { function: 'main', place: '/home/ada/main.rs:1' },
+    { function: 'main', text: 'my prompt' },
+    { place: 'main.rs:1' },
+    'main'
+  ])('refuses a crash with a wrong frame: %j', async (frame) => {
+    expect(await (await send({ ...fromSource, frames: [frame] })).json()).toEqual({ wrong: 'frames' })
+    expect((await send({ ...fromSource, frames: Array(31).fill({ function: 'main' }) })).status).toBe(400)
+  })
+
+  it('refuses weeks that can’t be, and agents that nobody knows', async () => {
+    for (const wrong of [
+      { started_in: '2031-W01' },
+      { started_in: '2026-W01' },
+      { agents: ['my-agent'] },
+      { agents: ['codex', 'codex'] },
+      { ended_badly: 1.5 },
+      { eggs: '4' }
+    ]) {
+      expect((await send({ ...week, ...wrong })).status, JSON.stringify(wrong)).toBe(400)
+    }
+  })
+
+  it('refuses what’s no message, too long, or somewhere else', async () => {
+    for (const text of ['', 'hello', 'null', '[]', '{}', '{"message":"constructor"}']) {
+      expect((await send(text)).status, text).toBe(400)
+    }
+    expect((await send({ ...started, more: 'x'.repeat(17_000) })).status).toBe(413)
+    expect((await call('/send')).status).toBe(405)
+    expect((await call('/numbers', { method: 'POST' })).status).toBe(405)
+    expect((await call('/admin')).status).toBe(404)
+  })
+})
+
+describe('what’s kept', () => {
+  it('counts a message once, also when it comes twice', async () => {
+    expect((await send(started)).status).toBe(204)
+    expect((await send(started)).status).toBe(204)
+    expect(await saved()).toHaveLength(1)
+  })
+
+  it('never saves or logs the address of whoever sent it', async () => {
+    const log = ['log', 'error', 'warn', 'info'] as const
+    const lines = log.map((how) => vi.spyOn(console, how).mockImplementation(() => {}))
+    const sentry = pretendSentry(500)
+    await send(fromDownload, { SENTRY_DSN: DSN }, '203.0.113.77')
+    await nextHour(Date.now(), { SENTRY_DSN: DSN })
+    const everything = JSON.stringify([
+      await saved(),
+      (await env.DB.prepare('SELECT * FROM sums').all()).results,
+      lines.map((line) => line.mock.calls),
+      sentry.map(({ url, text, headers }) => [url, text, [...headers]])
+    ])
+    expect(sentry).toHaveLength(2)
+    expect(everything).toContain('Sentry said 500')
+    expect(everything).not.toContain('203.0.113')
+  })
+
+  it('only knows the week a message came in', async () => {
+    await send(started)
+    expect(Object.keys((await saved())[0]!)).toEqual(['once', 'week', 'kind', 'body', 'waits'])
+    expect((await saved())[0]!.week).toBe(weekOf(Date.now()))
+  })
+
+  it('slows down whoever sends too much, also with many addresses of one network', async () => {
+    const answers = []
+    for (let i = 0; i < 40; i++) answers.push((await send({ ...started, once: once() }, {}, `2001:db8:1:2::${i}`)).status)
+    expect(answers.filter((status) => status === 429).length).toBeGreaterThan(5)
+    expect((await send({ ...started, once: once() }, {}, '2001:db8:1:3::1')).status).toBe(204)
+  })
+
+  it('deletes single messages after three months, and keeps the sums', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 0, 4, 9) })
+    await send(started)
+    await send({ ...week, once: once() })
+    await nextHour()
+    const before = await numbers()
+    expect(before['2027-W01']).toMatchObject({ messages: { started: 1, week: 1 }, agents: { codex: 1 } })
+
+    await nextHour(Date.UTC(2027, 2, 28, 23))
+    expect(await saved()).toHaveLength(2)
+    await nextHour(Date.UTC(2027, 3, 5, 0, 7))
+    expect(await saved(), '91 days after it came').toHaveLength(0)
+    expect(await numbers()).toEqual(before)
+  })
+})
+
+describe('the numbers', () => {
+  it('has the sums, and counts the same week again and again', async () => {
+    for (const example of examples) await send(example)
+    await send({ ...week, once: once(), agents: ['codex'], ended_badly: 2, eggs: '0' })
+    await nextHour()
+    await nextHour()
+    expect((await numbers())[weekOf(Date.now())]).toEqual({
+      messages: { crash: 2, week: 2, 'first-egg': 1, started: 1 },
+      system: { 'linux-gnome': 2, 'windows-11': 1 },
+      version: { '1.0.0': 3 },
+      build: { source: 2, download: 1 },
+      ai: { off: 2, openrouter: 1 },
+      connected: { yes: 1 },
+      agents: { codex: 2, 'claude-code': 1 },
+      eggs: { '0': 1, '3-5': 1 },
+      ended_badly: { yes: 1, no: 1 },
+      started_in: { '2026-W52': 2 },
+      crashes: { '1.0.0': 2 }
+    })
+    const text = await (await call('/')).text()
+    expect(text).toContain('<b>3</b> people used it')
+    expect(text).not.toContain('game.rs')
+  })
+
+  it('starts with nothing', async () => {
+    expect(await numbers()).toEqual({})
+    expect(await (await call('/')).text()).toContain('nothing yet')
+  })
+
+  it('knows in which week a day is', () => {
+    const weeks = { '2026-12-26': '2026-W52', '2027-01-03': '2026-W53', '2027-01-04': '2027-W01', '2028-01-02': '2027-W52' }
+    for (const [day, name] of Object.entries(weeks)) {
+      expect([day, weekOf(Date.parse(day)), weekOf(Date.parse(day) + DAY - 1)]).toEqual([day, name, name])
+    }
+  })
+})
+
+describe('Sentry', () => {
+  it('gets a crash of a download, with the names of the functions', async () => {
+    const sentry = pretendSentry()
+    await send(fromDownload, { SENTRY_DSN: DSN })
+    const [{ url, headers, event }] = sentry as [(typeof sentry)[number]]
+    expect(url).toBe('https://o1.ingest.de.sentry.io/api/42/envelope/')
+    expect(headers.get('x-sentry-auth')).toContain('sentry_key=abc123')
+    expect([...headers.keys()].sort()).toEqual(['content-type', 'x-sentry-auth'])
+    const { timestamp, ...rest } = event
+    expect(timestamp).toBeCloseTo(Date.now() / 1000, -1)
+    expect(rest).toEqual({
+      event_id: fromDownload.once,
+      platform: 'native',
+      level: 'fatal',
+      release: 'clankemon@1.0.0',
+      environment: 'download',
+      transaction: 'gpui-0.3.0/src/window.rs',
+      tags: { system: 'windows-11', part: 'main', place: fromDownload.place, week: weekOf(Date.now()) },
+      contexts: { os: { name: 'Windows', version: '11' } },
+      exception: {
+        values: [
+          {
+            type: 'panic',
+            value: fromDownload.reason,
+            mechanism: { type: 'panic', handled: false },
+            // The oldest call first.
+            stacktrace: {
+              frames: [
+                { function: 'gpui::window::Window::draw', filename: 'gpui-0.3.0/src/window.rs', lineno: 2210, in_app: false },
+                { function: '<clankemon::home::Home as gpui::element::Render>::render', in_app: true },
+                {
+                  function: 'clankemon::home::collection::Home::rows::{{closure}}',
+                  filename: 'crates/clankemon/src/home/collection.rs',
+                  lineno: 212,
+                  in_app: true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      sdk: { name: 'clankemon-server', version: '1', settings: { infer_ip: 'never' } }
+    })
+  })
+
+  it('gets a crash without names, with its place', async () => {
+    const sentry = pretendSentry()
+    await send(fromSource, { SENTRY_DSN: DSN })
+    const { event } = sentry[0]!
+    expect(event.fingerprint).toEqual([fromSource.place, fromSource.reason])
+    expect(event.exception.values[0].stacktrace.frames).toEqual([
+      { filename: 'crates/clankemon/src/game.rs', lineno: 308, in_app: true }
+    ])
+  })
+
+  it('gets nothing but crashes, and each one once', async () => {
+    const sentry = pretendSentry()
+    for (const example of [started, firstEgg, week, fromSource, fromSource]) await send(example, { SENTRY_DSN: DSN })
+    await nextHour(Date.now(), { SENTRY_DSN: DSN })
+    expect(sentry.map(({ event }) => event.event_id)).toEqual([fromSource.once])
+  })
+
+  it('gets it an hour later if it didn’t answer, or once somebody has set it up', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    await send(fromSource)
+    pretendSentry(429)
+    await send(fromDownload, { SENTRY_DSN: DSN })
+    vi.restoreAllMocks()
+    const sentry = pretendSentry()
+    await nextHour(Date.now(), { SENTRY_DSN: DSN })
+    expect(sentry.map(({ event }) => event.event_id).sort()).toEqual([fromSource.once, fromDownload.once].sort())
+    await nextHour(Date.now(), { SENTRY_DSN: DSN })
+    expect(sentry).toHaveLength(2)
+  })
+
+  it('doesn’t get the same crash more than 100 times a week', async () => {
+    const sentry = pretendSentry()
+    for (let i = 0; i < 103; i++) await send({ ...fromSource, once: once() }, { SENTRY_DSN: DSN })
+    await send(fromDownload, { SENTRY_DSN: DSN })
+    expect(sentry).toHaveLength(101)
+    expect(await saved(), 'all of them are counted').toHaveLength(104)
+  })
+})

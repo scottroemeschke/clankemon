@@ -1,0 +1,979 @@
+{
+ "about": "A box turtle whose shell is a red toadstool with a lamp between its gills. Low, broad and heavy, on four legs like pillars. Dreamy and welcoming: it moves slowly and little, and always leaves the light on.",
+ "forms": {
+  "baby": {
+   "about": "A round little turtle with a big head. It stands low on three short stubs of legs, looks left and up, and has just opened its shell by a crack.",
+   "box": [
+    -40,
+    110,
+    370,
+    370
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      190,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the legs: shell, body and head. dy>0 sinks down over the legs. deg<0 leans forward (left).",
+     "ids": [
+      "baby-cap-hold",
+      "baby-body-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      190,
+      425
+     ],
+     "range": {
+      "dy": [
+       -3,
+       6
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 5
+     }
+    },
+    "baby-body": {
+     "what": "Breathing of the body. Small.",
+     "ids": [
+      "baby-body"
+     ],
+     "at": [
+      190,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "baby-cap": {
+     "what": "The shell, which is a mushroom cap with a lamp under it. dy<0 opens it, so that more light comes out. dy>0 shuts it. deg tips it like a hat: deg>0 lifts the front.",
+     "at": [
+      196,
+      360
+     ],
+     "range": {
+      "dy": [
+       -9,
+       8
+      ],
+      "deg": [
+       -3,
+       4
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 10
+     }
+    },
+    "baby-head": {
+     "what": "The head on its short neck. It looks left. dx<0 stretches it out, dx>0 pulls it in under the shell. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      170,
+      366
+     ],
+     "range": {
+      "dx": [
+       -8,
+       10
+      ],
+      "dy": [
+       -7,
+       14
+      ],
+      "deg": [
+       -9,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 22,
+      "dx": 4
+     }
+    },
+    "baby-pupils": {
+     "what": "The pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-eye-near-pupil",
+      "baby-eye-far-pupil"
+     ],
+     "at": [
+      120,
+      346
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       3
+      ],
+      "dy": [
+       -2.5,
+       3
+      ]
+     }
+    },
+    "baby-leg-front": {
+     "what": "The near front leg. deg>0 swings the foot to the left, dy<0 lifts it a little for a step.",
+     "at": [
+      172,
+      412
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg-front-far": {
+     "what": "The far front leg, the one that it holds up. deg>0 swings the foot to the left, dy<0 lifts it a little for a step.",
+     "at": [
+      98,
+      400
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "baby-leg-hind": {
+     "what": "The near hind leg. dy<0 lifts it a little for a step.",
+     "at": [
+      250,
+      416
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open-hold",
+      "baby-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    },
+    "light-out": {
+     "what": "the lamp under the shell is dimmed. For a slow blink of the light, like a lighthouse, and while it sleeps",
+     "show": [
+      "baby-dark"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "light-out"
+   ],
+   "raise": {
+    "baby-leg-front-far": {
+     "dx": -30,
+     "dy": -40,
+     "deg": 148,
+     "sy": 2.1,
+     "sx": 0.9
+    },
+    "baby-head": {
+     "dx": 6,
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It stands calmly and looks up past everybody, lost in thought. The shell opens a little (cap dy -6) and light falls out. Once the light goes out and comes back slowly (light-out on for half a second), like a lighthouse. It blinks slowly.",
+    "working": "Slow small steps on the spot, one foot after the other, the head moves a little out and in with each step. The shell rocks gently. The light stays on.",
+    "needs-you": "It holds its far front leg high up next to its head, stretches its head out and looks at you with a calm, kind face. The shell is open and the light is on. Only the raised foot waves a little. Beak shut.",
+    "celebrating": "It sinks down, then jumps with all four feet and lands heavily, and the shell flaps open in the air (cap dy -9). mouth-open and eyes-glad are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "The shell has sunk down, the lamp is dimmed, the head lies on the floor in front of it with its eyes closed. It breathes slowly: the shell rises and sinks a little.",
+    "stuck": "It lies on its back in its own shell like in a bowl, and rocks slowly. Its eyes stay OPEN and dazed. The legs paddle a little in the air."
+   },
+   "fallen": {
+    "turn": -176,
+    "pose": {
+     "baby-head": {
+      "deg": 14,
+      "dx": 6
+     },
+     "baby-leg-front-far": {
+      "dx": 26,
+      "dy": 2,
+      "deg": 16
+     },
+     "baby-leg-front": {
+      "deg": 14
+     },
+     "baby-leg-hind": {
+      "deg": -22
+     },
+     "baby-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands high on four legs under its tipped-back cap and stretches its head out to the left, looking up.",
+   "box": [
+    220,
+    -40,
+    530,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      545,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: shell, body and head. dy>0 sinks down over the legs. deg<0 leans forward (left).",
+     "ids": [
+      "grown-cap-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-tail-hold",
+      "grown-neck-hold",
+      "grown-mantle-hold"
+     ],
+     "at": [
+      545,
+      425
+     ],
+     "range": {
+      "dy": [
+       -3,
+       14
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 28
+     }
+    },
+    "grown-body": {
+     "what": "Breathing of the body. Small.",
+     "ids": [
+      "grown-body",
+      "grown-neck",
+      "grown-mantle"
+     ],
+     "at": [
+      545,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "grown-cap": {
+     "what": "The shell, which is a mushroom cap with a lamp under it. dy<0 opens it, so that more light comes out. dy>0 shuts it. deg tips it like a hat: deg>0 lifts the front.",
+     "at": [
+      552,
+      262
+     ],
+     "range": {
+      "dy": [
+       -9,
+       8
+      ],
+      "deg": [
+       -3,
+       4
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 22
+     }
+    },
+    "grown-head": {
+     "what": "The head on its short neck. It looks left. dx<0 stretches it out, dx>0 pulls it in under the shell. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      470,
+      320
+     ],
+     "range": {
+      "dx": [
+       -8,
+       10
+      ],
+      "dy": [
+       -7,
+       14
+      ],
+      "deg": [
+       -9,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 62,
+      "dx": -4
+     }
+    },
+    "grown-pupils": {
+     "what": "The pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-eye-near-pupil",
+      "grown-eye-far-pupil"
+     ],
+     "at": [
+      400,
+      280
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       3
+      ],
+      "dy": [
+       -2.5,
+       3
+      ]
+     }
+    },
+    "grown-tail": {
+     "what": "The short pointed tail at the right. deg<0 lifts it.",
+     "at": [
+      640,
+      372
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-leg-front": {
+     "what": "The near front leg. deg>0 swings the foot to the left, dy<0 lifts it a little for a step.",
+     "at": [
+      500,
+      345
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-front-far": {
+     "what": "The far front leg, the one that it holds up. deg>0 swings the foot to the left, dy<0 lifts it a little for a step.",
+     "at": [
+      436,
+      345
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-hind": {
+     "what": "The near hind leg. dy<0 lifts it a little for a step.",
+     "at": [
+      616,
+      345
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "grown-leg-hind-far": {
+     "what": "The far hind leg. dy<0 lifts it a little for a step.",
+     "at": [
+      566,
+      345
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open-hold",
+      "grown-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    },
+    "light-out": {
+     "what": "the lamp under the shell is dimmed. For a slow blink of the light, like a lighthouse, and while it sleeps",
+     "show": [
+      "grown-dark",
+      "grown-dark-body",
+      "grown-dark-root"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "light-out"
+   ],
+   "raise": {
+    "grown-leg-front-far": {
+     "dx": -66,
+     "dy": -52,
+     "deg": 150,
+     "sy": 1.3
+    },
+    "grown-head": {
+     "dx": 6,
+     "dy": 4
+    }
+   },
+   "ideas": {
+    "idle": "It stands calmly and looks up past everybody, lost in thought. The shell opens a little (cap dy -6) and light falls out. Once the light goes out and comes back slowly (light-out on for half a second), like a lighthouse. It blinks slowly.",
+    "working": "Slow small steps on the spot, one foot after the other, the head moves a little out and in with each step. The shell rocks gently. The light stays on.",
+    "needs-you": "It holds its far front leg high up next to its head, stretches its head out and looks at you with a calm, kind face. The shell is open and the light is on. Only the raised foot waves a little. Beak shut.",
+    "celebrating": "It sinks down, then jumps with all four feet and lands heavily, and the shell flaps open in the air (cap dy -9). mouth-open and eyes-glad are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "The shell has sunk down, the lamp is dimmed, the head lies on the floor in front of it with its eyes closed. It breathes slowly: the shell rises and sinks a little.",
+    "stuck": "It lies on its back in its own shell like in a bowl, and rocks slowly. Its eyes stay OPEN and dazed. The legs paddle a little in the air."
+   },
+   "fallen": {
+    "turn": -184,
+    "pose": {
+     "grown-head": {
+      "deg": 16,
+      "dx": 4
+     },
+     "grown-leg-front": {
+      "deg": 12
+     },
+     "grown-leg-front-far": {
+      "deg": 24,
+      "dx": 12
+     },
+     "grown-leg-hind": {
+      "deg": -20
+     },
+     "grown-leg-hind-far": {
+      "deg": -12
+     },
+     "grown-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A giant tortoise with bushy brows and a beard, on four pillars, under a cap as wide as a roof. It looks at you kindly. Very heavy.",
+   "box": [
+    620,
+    -80,
+    600,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      945,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: shell, body and head. dy>0 sinks down over the legs. deg<0 leans forward (left).",
+     "ids": [
+      "last-cap-hold",
+      "last-body-hold",
+      "last-head-hold",
+      "last-tail-hold",
+      "last-neck-hold",
+      "last-mantle-hold"
+     ],
+     "at": [
+      945,
+      425
+     ],
+     "range": {
+      "dy": [
+       -3,
+       12
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 18
+     }
+    },
+    "last-body": {
+     "what": "Breathing of the body. Small.",
+     "ids": [
+      "last-body",
+      "last-neck",
+      "last-mantle"
+     ],
+     "at": [
+      945,
+      410
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.025
+      ],
+      "sy": [
+       0.985,
+       1.025
+      ]
+     }
+    },
+    "last-cap": {
+     "what": "The shell, which is a mushroom cap with a lamp under it. dy<0 opens it, so that more light comes out. dy>0 shuts it. deg tips it like a hat: deg>0 lifts the front.",
+     "at": [
+      946,
+      220
+     ],
+     "range": {
+      "dy": [
+       -9,
+       8
+      ],
+      "deg": [
+       -3,
+       4
+      ],
+      "sy": [
+       0.96,
+       1.04
+      ]
+     },
+     "sleep": {
+      "dy": 20
+     }
+    },
+    "last-head": {
+     "what": "The head on its short neck. It looks left. dx<0 stretches it out, dx>0 pulls it in under the shell. deg>0 lifts the beak, deg<0 lowers it.",
+     "at": [
+      900,
+      330
+     ],
+     "range": {
+      "dx": [
+       -8,
+       10
+      ],
+      "dy": [
+       -7,
+       14
+      ],
+      "deg": [
+       -9,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 30,
+      "dx": -4
+     }
+    },
+    "last-pupils": {
+     "what": "The pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-eye-near-pupil",
+      "last-eye-far-pupil"
+     ],
+     "at": [
+      830,
+      282
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       3
+      ],
+      "dy": [
+       -2.5,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The bushy brows. dy<0 raises them, surprised.",
+     "at": [
+      830,
+      255
+     ],
+     "range": {
+      "dy": [
+       -7,
+       2
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "last-beard": {
+     "what": "The beard of ragged skin. deg swings its tips a little.",
+     "at": [
+      816,
+      346
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ],
+      "sy": [
+       0.97,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.6
+     }
+    },
+    "last-tail": {
+     "what": "The short pointed tail at the right. deg<0 lifts it.",
+     "at": [
+      1096,
+      372
+     ],
+     "range": {
+      "deg": [
+       -16,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-leg-front": {
+     "what": "The near front leg. deg>0 swings the foot to the left, dy<0 lifts it a little for a step.",
+     "at": [
+      934,
+      320
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-leg-front-far": {
+     "what": "The far front leg, the one that it holds up. deg>0 swings the foot to the left, dy<0 lifts it a little for a step.",
+     "at": [
+      812,
+      320
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-leg-hind": {
+     "what": "The near hind leg. dy<0 lifts it a little for a step.",
+     "at": [
+      1056,
+      320
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    },
+    "last-leg-hind-far": {
+     "what": "The far hind leg. dy<0 lifts it a little for a step.",
+     "at": [
+      1006,
+      320
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -6,
+       0
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open-hold",
+      "last-eyes-closed-hold"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    },
+    "light-out": {
+     "what": "the lamp under the shell is dimmed. For a slow blink of the light, like a lighthouse, and while it sleeps",
+     "show": [
+      "last-dark",
+      "last-dark-body",
+      "last-dark-root"
+     ],
+     "hide": []
+    }
+   },
+   "asleep": [
+    "light-out"
+   ],
+   "raise": {
+    "last-leg-front-far": {
+     "dx": -34,
+     "dy": -26,
+     "deg": 146,
+     "sy": 1.35,
+     "sx": 0.8
+    },
+    "last-head": {
+     "dx": 8,
+     "dy": 4
+    }
+   },
+   "ideas": {
+    "idle": "It stands calmly and looks up past everybody, lost in thought. The shell opens a little (cap dy -6) and light falls out. Once the light goes out and comes back slowly (light-out on for half a second), like a lighthouse. It blinks slowly.",
+    "working": "Slow small steps on the spot, one foot after the other, the head moves a little out and in with each step. The shell rocks gently. The light stays on.",
+    "needs-you": "It holds its far front leg high up next to its head, stretches its head out and looks at you with a calm, kind face. The shell is open and the light is on. Only the raised foot waves a little. Beak shut.",
+    "celebrating": "It sinks down, then jumps with all four feet and lands heavily, and the shell flaps open in the air (cap dy -9). mouth-open and eyes-glad are on during the whole jump, from 0.1 s to 1.3 s.",
+    "sleeping": "The shell has sunk down, the lamp is dimmed, the head lies on the floor in front of it with its eyes closed. It breathes slowly: the shell rises and sinks a little.",
+    "stuck": "It lies on its back in its own shell like in a bowl, and rocks slowly. Its eyes stay OPEN and dazed. The legs paddle a little in the air."
+   },
+   "fallen": {
+    "turn": -183,
+    "pose": {
+     "last-head": {
+      "deg": 8
+     },
+     "last-leg-front": {
+      "deg": 10
+     },
+     "last-leg-front-far": {
+      "deg": 22,
+      "dx": 10
+     },
+     "last-leg-hind": {
+      "deg": -17
+     },
+     "last-leg-hind-far": {
+      "deg": -6
+     },
+     "last-brows": {
+      "dy": -6
+     },
+     "last-pupils": {
+      "dx": 3,
+      "dy": 3
+     }
+    }
+   }
+  }
+ }
+}

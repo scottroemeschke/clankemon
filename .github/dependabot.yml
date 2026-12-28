@@ -1,0 +1,13 @@
+# The actions are pinned to exact commits, so somebody has to say when there's a newer one: Dependabot does, once a month,
+# in one pull request. It waits a week first, because a version that was tampered with is usually found within days.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

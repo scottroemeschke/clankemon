@@ -1,0 +1,1046 @@
+{
+ "about": "A black panther with fine white spider web all over its fur. The web is thin and half see-through. It clings to neck, shoulders and back, lifts off there like a torn cape, hangs between the legs, and the tail runs out into torn web. A few grains of golden pollen dust stick in it like dew. The web is light: it sways after every movement, a bit later than the body, and trembles in small quick shivers. Nothing ever spins. The panther is slim, about 55 cm long and 5 kg, soft and quiet on its feet. It moves smoothly and elegantly, and never hastily.",
+ "forms": {
+  "baby": {
+   "about": "It sits on its bottom and faces the viewer. Two big hind feet stick out at the sides, two short arms hang down in front, under a very big head. It got tangled in a bit of spider web: over its right ear, and over its left paw. Its paws are empty.",
+   "box": [
+    30,
+    170,
+    275,
+    290
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole kitten, fixed at the ground. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      166,
+      446
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.94,
+       1.07
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Body, arms and head together, above the feet that stay. deg<0 leans to the left, deg>0 to the right. dy>0 sinks down.",
+     "ids": [
+      "baby-body-hold",
+      "baby-arms-hold",
+      "baby-head-hold"
+     ],
+     "at": [
+      166,
+      438
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dy": [
+       -3,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 4
+     }
+    },
+    "baby-body": {
+     "what": "The body only, for breathing.",
+     "at": [
+      166,
+      445
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.96,
+      "sx": 1.05
+     }
+    },
+    "baby-head": {
+     "what": "The big head with everything on it. deg<0 tilts it to the left, deg>0 to the right. dy>0 lowers it.",
+     "at": [
+      166,
+      384
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 46,
+      "deg": -7
+     }
+    },
+    "baby-ear-l": {
+     "what": "The left ear. deg<0 lays it flat to the side, deg>0 pricks it up.",
+     "at": [
+      114,
+      302
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-ear-r": {
+     "what": "The right ear. deg>0 lays it flat to the side, deg<0 pricks it up.",
+     "at": [
+      212,
+      300
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-arm-l": {
+     "what": "The left arm, with web stuck to it. deg>0 lifts the paw to the left and up, for waving, reaching out, or shaking off the web. Add dx<0 then, so that the paw comes out from under the head.",
+     "at": [
+      143,
+      390
+     ],
+     "range": {
+      "deg": [
+       -6,
+       96
+      ],
+      "dx": [
+       -14,
+       2
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with a small tuft and a bit of web, on the right. deg>0 swings it out to the right, deg<0 to the body.",
+     "at": [
+      200,
+      430
+     ],
+     "range": {
+      "deg": [
+       -8,
+       20
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx<0 looks left, dy<0 looks up.",
+     "ids": [
+      "baby-pupil-l",
+      "baby-pupil-r"
+     ],
+     "at": [
+      160,
+      331
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-threads": {
+     "what": "The loose piece of web that hangs from the right ear, beside the head. deg<0 blows it out to the right, deg>0 swings it to the head. It sways a bit later than the head, and trembles by 2 or 3 degrees.",
+     "at": [
+      234,
+      276
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ],
+      "sy": [
+       0.9,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open: a happy meow, or a roar in the last form",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (body), looks up at the web over its ear (pupils), tilts its head, and the ear twitches (ear-r), so that the loose web sways (threads). It blinks.",
+    "needs-you": "It leans over (hip), tilts its head far, looks up with big eyes (pupils) and holds up its arm with the web on it (arm-l), shakes it a little, then meows once with its mouth open. The loose web swings along (threads).",
+    "celebrating": "It ducks, hops (all), throws its arm up, the loose web flies out (threads), mouth open, and it lands with a soft squash.",
+    "sleeping": "Its head lies on its feet, eyes closed. Only the body breathes, and the loose web sways a tiny bit (threads)."
+   },
+   "raise": {
+    "baby-arm-l": {
+     "deg": 140,
+     "dx": -45,
+     "dy": -10
+    }
+   }
+  },
+  "grown": {
+   "about": "It stands on four legs and looks to the left, with its head turned a bit to the viewer. The far front leg is stretched forward elegantly, on the tips of its toes, like a dancer. Web covers neck, shoulders and legs, lifts off its back like a short torn cape, and hangs under the belly. The tail rises at the back in an S and has torn web at its end. Its paws are empty.",
+   "box": [
+    280,
+    20,
+    530,
+    450
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole panther, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      446
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, tail, web and head. dy>0 crouches, dy<0 rises. deg<0 lowers the front, deg>0 lifts it.",
+     "ids": [
+      "grown-body-hold",
+      "grown-tail-hold",
+      "grown-cape-hold",
+      "grown-drape-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      560,
+      350
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       18
+      ],
+      "deg": [
+       -3,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 86
+     }
+    },
+    "grown-body": {
+     "what": "Trunk and haunch, for breathing.",
+     "at": [
+      560,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.98
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and whiskers. deg>0 lifts the nose, deg<0 lowers it. dx<0 stretches it forward.",
+     "at": [
+      472,
+      226
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ],
+      "dx": [
+       -7,
+       5
+      ],
+      "dy": [
+       -6,
+       12
+      ]
+     },
+     "sleep": {
+      "dy": 68,
+      "dx": -14,
+      "deg": -5
+     }
+    },
+    "grown-ear-l": {
+     "what": "The left ear. deg<0 lays it flat, deg>0 pricks it up.",
+     "at": [
+      393,
+      158
+     ],
+     "range": {
+      "deg": [
+       -16,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-ear-r": {
+     "what": "The right ear. deg>0 lays it flat, deg<0 pricks it up.",
+     "at": [
+      476,
+      158
+     ],
+     "range": {
+      "deg": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx<0 looks left, dx>0 looks to the viewer and right, dy<0 up.",
+     "ids": [
+      "grown-pupil-l",
+      "grown-pupil-r"
+     ],
+     "at": [
+      425,
+      186
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 is surprised, dy>0 is concentrated.",
+     "ids": [
+      "grown-brow-l",
+      "grown-brow-r"
+     ],
+     "at": [
+      425,
+      162
+     ],
+     "range": {
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 3
+     }
+    },
+    "grown-farleg": {
+     "what": "The whole far front leg, from the shoulder. deg>0 lifts it forward and up, for a careful step or to offer its paw.",
+     "at": [
+      458,
+      312
+     ],
+     "range": {
+      "deg": [
+       -3,
+       30
+      ]
+     },
+     "sleep": {
+      "deg": -43,
+      "dx": 14,
+      "dy": -52
+     }
+    },
+    "grown-farfore": {
+     "what": "The lower part of the same leg, from the elbow. deg>0 stretches it forward, deg<0 lets the paw hang down a bit.",
+     "at": [
+      424,
+      352
+     ],
+     "range": {
+      "deg": [
+       -12,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "grown-farleg-hold": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "dx": 1,
+      "deg": {
+       "dy": 0.67
+      }
+     },
+     "at": [
+      458,
+      312
+     ]
+    },
+    "grown-forearm": {
+     "what": "The near front leg below the elbow. It stands on the ground. Leave it still while awake, or lift the paw by a few degrees with deg>0 for tapping.",
+     "at": [
+      500,
+      352
+     ],
+     "range": {
+      "deg": [
+       0,
+       8
+      ]
+     },
+     "sleep": {
+      "dy": 78,
+      "deg": 84
+     }
+    },
+    "grown-paw": {
+     "what": "The near front paw. deg>0 lifts the toes and taps.",
+     "at": [
+      498,
+      430
+     ],
+     "range": {
+      "deg": [
+       0,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -80,
+      "dx": -4
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail, from its base. deg>0 swings it to the right and down, deg<0 to the left over the back.",
+     "at": [
+      646,
+      272
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 120
+     }
+    },
+    "grown-tail-tip": {
+     "what": "The upper half of the tail with its tuft and the torn web. deg>0 bends it to the right, deg<0 to the left. It follows the tail a bit later.",
+     "at": [
+      705.5,
+      243
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": -42
+     }
+    },
+    "grown-cape-neck": {
+     "follows": {
+      "joint": "grown-head",
+      "deg": 0.5,
+      "dx": 0.6,
+      "dy": 0.6
+     },
+     "at": [
+      486,
+      205
+     ],
+     "sleep": {
+      "dy": 36,
+      "dx": -6
+     }
+    },
+    "grown-cape": {
+     "what": "The web that lifts off the back like a short torn cape. It hangs at the neck. deg<0 blows it up, deg>0 lets it sink onto the back. sx and sy above 1 fill it with air. Quick changes of 1 or 2 degrees make it tremble. It always follows the body a bit later.",
+     "at": [
+      488,
+      205
+     ],
+     "range": {
+      "deg": [
+       -10,
+       6
+      ],
+      "sx": [
+       0.92,
+       1.08
+      ],
+      "sy": [
+       0.82,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 9,
+      "sy": 0.7,
+      "sx": 0.94
+     }
+    },
+    "grown-drape": {
+     "what": "The web that hangs under belly and chest, between the legs. deg sways it a little, sy above 1 stretches it.",
+     "at": [
+      530,
+      330
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.85,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sy": 0.05
+     }
+    },
+    "grown-tail-web": {
+     "ids": [
+      "grown-tailweb"
+     ],
+     "what": "The torn web at the end of the tail. deg<0 blows it out to the right, deg>0 lets it hang to the tail. It flutters a bit later than the tail.",
+     "at": [
+      696,
+      150
+     ],
+     "range": {
+      "deg": [
+       -14,
+       8
+      ],
+      "sx": [
+       0.85,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open: a happy meow, or a roar in the last form",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "It breathes (body), the cape rises and sinks as in a light wind (cape, drape), its tail sways slowly with tip and web later (tail, tail-tip, tail-web), it blinks, and an ear twitches.",
+    "working": "It works on its web: it looks at its far front paw (head, pupils), lifts it and pulls the threads tight in small careful strokes (farleg, farfore), and on each stroke the cape and the web under the belly tremble shortly (cape, drape). The near paw taps now and then (paw), brows concentrated.",
+    "needs-you": "It turns its eyes to the human (pupils), offers its paw high (farleg, farfore), tilts its head, and the cape fills with air (cape). Then smaller, with a meow.",
+    "startled": "It jerks back and up (all, hip), the ears go flat, the brows go up, the cape flies up (cape deg<0) and trembles, and the tail stands stiff. Then everything settles.",
+    "celebrating": "It crouches (hip), leaps up (all) with the cape blown wide open (cape), the front leg up (farleg), mouth open, tail high with fluttering web (tail-web), and it lands softly while the web sinks down later.",
+    "sleeping": "It lies on its belly with its head on its front legs, eyes closed, covered by its web, tail on the ground. Only the body breathes, slowly, and the cape rises and sinks a tiny bit with it."
+   },
+   "raise": {
+    "grown-farleg": {
+     "deg": 30
+    },
+    "grown-farfore": {
+     "deg": 70
+    }
+   }
+  },
+  "last": {
+   "about": "It stalks toward the left on four wide legs with its claws out, head low in front of its high shoulders, and looks straight at the human with glowing eyes. Its whole body is covered in web like a second skin. It lifts off shoulders and back as a wild torn cape that streams to the right, and hangs between the legs down to the ground. The tail rises on the right, with a big torn web on it. Its paws are empty.",
+   "box": [
+    655,
+    -55,
+    650,
+    525
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole panther, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      930,
+      450
+     ],
+     "range": {
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything above the legs: body, shoulders, tail, web and head. dy>0 crouches like before a leap. dx sways from side to side.",
+     "ids": [
+      "last-body-hold",
+      "last-tail-hold",
+      "last-cape-hold",
+      "last-drape-hold",
+      "last-farup-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      950,
+      370
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -5,
+       18
+      ],
+      "deg": [
+       -2,
+       2
+      ]
+     },
+     "sleep": {
+      "dy": 64
+     }
+    },
+    "last-body": {
+     "what": "Trunk, shoulders and haunch, for breathing.",
+     "at": [
+      950,
+      385
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.86,
+      "sx": 1.02
+     }
+    },
+    "last-head": {
+     "what": "The head with ears and whiskers. deg tilts it to the sides, dy>0 lowers it, dy<0 lifts it.",
+     "at": [
+      806,
+      294
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dx": [
+       -8,
+       8
+      ],
+      "dy": [
+       -10,
+       16
+      ]
+     },
+     "sleep": {
+      "dy": 50,
+      "deg": -5
+     }
+    },
+    "last-ear-l": {
+     "what": "The left ear. deg<0 lays it flat, deg>0 pricks it up.",
+     "at": [
+      758,
+      204
+     ],
+     "range": {
+      "deg": [
+       -16,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-ear-r": {
+     "what": "The right ear. deg>0 lays it flat, deg<0 pricks it up.",
+     "at": [
+      854,
+      204
+     ],
+     "range": {
+      "deg": [
+       -8,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-pupils": {
+     "what": "Both narrow pupils. dx<0 looks left, dy<0 up.",
+     "ids": [
+      "last-pupil-l",
+      "last-pupil-r"
+     ],
+     "at": [
+      806,
+      243
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy>0 is grim, dy<0 is surprised or friendly.",
+     "ids": [
+      "last-brow-l",
+      "last-brow-r"
+     ],
+     "at": [
+      806,
+      226
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": -2
+     }
+    },
+    "last-step": {
+     "what": "The front leg on the left, from the elbow down. deg>0 lifts the paw with its claws forward and up.",
+     "at": [
+      820,
+      352
+     ],
+     "range": {
+      "deg": [
+       -2,
+       26
+      ]
+     }
+    },
+    "last-tail": {
+     "what": "The whole tail, from its base. deg>0 swings it to the right and down, deg<0 to the left.",
+     "at": [
+      1112,
+      238
+     ],
+     "range": {
+      "deg": [
+       -14,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 116,
+      "dy": 8
+     }
+    },
+    "last-tail-tip": {
+     "what": "The upper half of the tail with its tuft and the big torn web. deg>0 bends it to the right, deg<0 to the left.",
+     "at": [
+      1173,
+      196
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -26
+     }
+    },
+    "last-cape-neck": {
+     "follows": {
+      "joint": "last-head",
+      "deg": 0.3,
+      "dx": 0.5,
+      "dy": 0.5
+     },
+     "at": [
+      868,
+      230
+     ],
+     "sleep": {
+      "dy": 14
+     }
+    },
+    "last-cape": {
+     "what": "The big torn cape of web that lifts off shoulders and back. It hangs at the neck. deg<0 blows it up, deg>0 lets it sink onto the back. sx and sy above 1 fill it with wind. Quick changes of 1 or 2 degrees make it tremble. It always follows the body a bit later.",
+     "at": [
+      868,
+      235
+     ],
+     "range": {
+      "deg": [
+       -8,
+       6
+      ],
+      "sx": [
+       0.92,
+       1.07
+      ],
+      "sy": [
+       0.8,
+       1.12
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "sy": 0.55,
+      "sx": 0.98
+     }
+    },
+    "last-drape": {
+     "what": "The torn web that hangs from chest and belly between the legs. deg sways it a little, sy above 1 stretches it.",
+     "at": [
+      940,
+      335
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.82,
+       1.05
+      ]
+     },
+     "sleep": {
+      "sy": 0.05
+     }
+    },
+    "last-tail-web": {
+     "ids": [
+      "last-tailweb"
+     ],
+     "what": "The torn web on the tail, on its left side. deg>0 blows it up, deg<0 lets it hang to the tail. It flutters a bit later than the tail.",
+     "at": [
+      1158,
+      120
+     ],
+     "range": {
+      "deg": [
+       -8,
+       12
+      ],
+      "sx": [
+       0.85,
+       1.1
+      ]
+     },
+     "sleep": {
+      "sx": 0.5
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "mouth open: a happy meow, or a roar in the last form",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "lying": {
+     "what": "Only for sleeping: the legs lie flat on the ground, instead of standing. Never use it while awake.",
+     "show": [
+      "last-lying",
+      "last-thigh-line"
+     ],
+     "hide": [
+      "last-stand-far",
+      "last-stand-near",
+      "last-stand-hind",
+      "last-stand-back",
+      "last-farup"
+     ]
+    },
+    "brows-calm": {
+     "what": "Calm brows, instead of the grim ones. Only for sleeping.",
+     "show": [
+      "last-brows-calm"
+     ],
+     "hide": [
+      "last-brow-l-grim",
+      "last-brow-r-grim"
+     ]
+    }
+   },
+   "asleep": [
+    "lying",
+    "brows-calm"
+   ],
+   "ideas": {
+    "idle": "It breathes (body), sways a bit from side to side (hip), the cape streams slowly as in a wind (cape, drape), the tail tip flicks and its web follows later (tail-tip, tail-web), and it blinks.",
+    "working": "It stalks something in its web: it crouches and rises slowly (hip), its pupils follow something from left to right, the paw lifts and presses down on a thread (step), and on each step a quick shiver runs through the web (cape, drape, tail-web). The head follows.",
+    "needs-you": "It lowers its head and looks at the human (head, pupils), the cape fills with wind and grows (cape), and it lifts its paw toward the human (step). Then it tilts its head and waits.",
+    "startled": "The hip drops into a crouch, the head pulls up, the ears go flat, and the cape flies up and trembles (cape, drape, tail-web). Then it settles.",
+    "celebrating": "It crouches deep (hip), leaps (all), the cape blows wide open (cape, tail-web), and it roars with its mouth open. The web sinks down after it has landed.",
+    "sleeping": "It lies on its belly with its head on its front paws, eyes closed, covered by its web like a blanket. Only the body breathes, and the web rises and sinks a tiny bit with it (cape)."
+   },
+   "raise": {
+    "last-step": {
+     "deg": 60
+    }
+   }
+  }
+ }
+}

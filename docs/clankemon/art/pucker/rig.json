@@ -1,0 +1,869 @@
+{
+ "about": "A canary that is a lemon: one plump body of waxy, dimpled yellow rind, with small wings of thick peel, a tail of green leaves and green feet. It's sour and picky: one eye is squeezed, it leans away from what it looks at and shudders as if it had bitten into something sour. When something really goes well, it forgets all that and laughs.",
+ "forms": {
+  "baby": {
+   "about": "A hard, round green ball with a face, two stubby wings, two leaf buds for a tail, and two feet on the ground. It looks to the left with one eye squeezed. Small and light, it wobbles.",
+   "box": [
+    25,
+    130,
+    320,
+    345
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      170,
+      444
+     ],
+     "range": {
+      "dy": [
+       -46,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.07
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything above the feet. deg>0 leans back, away from what it looks at. deg<0 leans forward (left). dy>0 sits down over the feet.",
+     "ids": [
+      "baby-upper"
+     ],
+     "at": [
+      170,
+      430
+     ],
+     "range": {
+      "dy": [
+       -5,
+       10
+      ],
+      "deg": [
+       -7,
+       9
+      ]
+     },
+     "sleep": {
+      "dy": 13,
+      "deg": 3
+     }
+    },
+    "baby-breath": {
+     "what": "Breathing of the whole ball. When it tastes something sour, sx goes below 1 for a moment.",
+     "at": [
+      170,
+      436
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.97,
+       1.04
+      ]
+     }
+    },
+    "baby-face": {
+     "what": "The whole face with the eyes and the beak, on the ball. dx<0 turns it to the left, dy>0 looks down.",
+     "at": [
+      148,
+      330
+     ],
+     "range": {
+      "dx": [
+       -4,
+       8
+      ],
+      "dy": [
+       -5,
+       8
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "dy": 14,
+      "deg": -5
+     }
+    },
+    "baby-beak": {
+     "what": "The small beak. dy moves it a little, sx below 1 pinches it: sour. sy a bit above 1 and back: a peep.",
+     "at": [
+      135,
+      350
+     ],
+     "range": {
+      "dy": [
+       -2,
+       3
+      ],
+      "sx": [
+       0.82,
+       1.08
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ]
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      150,
+      320
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "The fold of rind over the eye. dy<0 raises it: it doubts what it sees. dy>0 lowers it: sour.",
+     "at": [
+      112,
+      280
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "baby-wing-near": {
+     "what": "The near wing, on the right side. deg<0 lifts it, deg>0 presses it to the body. It flaps quickly.",
+     "at": [
+      222,
+      348
+     ],
+     "range": {
+      "deg": [
+       -55,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "baby-wing-far": {
+     "what": "The far wing, at the left edge. deg>0 lifts it, deg<0 lets it hang.",
+     "at": [
+      100,
+      384
+     ],
+     "range": {
+      "deg": [
+       -14,
+       45
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "baby-tail": {
+     "what": "Two leaf buds at the back. deg<0 up, deg>0 down.",
+     "at": [
+      246,
+      297
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-foot-far": {
+     "what": "The left foot. dy<0 lifts it for a tap.",
+     "at": [
+      130,
+      430
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    },
+    "baby-foot-near": {
+     "what": "The right foot. dy<0 lifts it for a tap.",
+     "at": [
+      206,
+      432
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -8,
+       8
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-awake"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open in a big laugh, only for celebrating. Never when it works, talks, waits or fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "baby-wing-near": {
+     "deg": -112,
+     "sx": 1.75,
+     "sy": 1.6,
+     "dx": 18,
+     "dy": -14
+    },
+    "baby-hip": {
+     "deg": -3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes and looks sideways at something it doesn't trust. Once its face puckers: the beak pinches, the ball gets a bit narrower, and it leans back.",
+    "needs-you": "It holds its little wing up high next to its head and looks at you, impatient.",
+    "celebrating": "It ducks, then one quick hop with both wings up, with mouth-open and eyes-glad on during the whole jump, and it lands with a squash and a wobble.",
+    "sleeping": "The ball has settled over its feet, face low, eyes closed. Slow, deep breaths."
+   }
+  },
+  "grown": {
+   "about": "A plump lemon of a bird, tilted, head up on the left, tail of leaves down on the right. Two short green legs, the front one braced to the left, so that its weight is on the back one and it leans away from what it looks at. One wing of thick peel on its side.",
+   "box": [
+    265,
+    -20,
+    565,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      540,
+      445
+     ],
+     "range": {
+      "dy": [
+       -44,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "The whole lemon above the legs. dy>0 crouches. deg>0 leans back, away from what it looks at. deg<0 leans forward (left).",
+     "ids": [
+      "grown-upper"
+     ],
+     "at": [
+      566,
+      370
+     ],
+     "range": {
+      "dy": [
+       -5,
+       20
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 60,
+      "deg": -9
+     }
+    },
+    "grown-breath": {
+     "what": "Breathing of the whole lemon.",
+     "at": [
+      560,
+      370
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head, the tip of the lemon. deg>0 lifts the beak, deg<0 lowers it. dx>0 pulls it back: disgusted.",
+     "at": [
+      452,
+      212
+     ],
+     "range": {
+      "deg": [
+       -8,
+       7
+      ],
+      "dx": [
+       -3,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": 3
+     }
+    },
+    "grown-beak": {
+     "what": "The small beak. sx below 1 pinches it: sour. sy a bit above 1 and back: a chirp or a taste.",
+     "at": [
+      362,
+      190
+     ],
+     "range": {
+      "sx": [
+       0.82,
+       1.08
+      ],
+      "sy": [
+       0.85,
+       1.15
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      396,
+      160
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The fold of rind over the eye. dy<0 raises it: it doubts what it sees. dy>0 lowers it: sour.",
+     "at": [
+      372,
+      115
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "grown-wing": {
+     "what": "The wing of peel. deg<0 lifts it, deg>0 presses it down. It taps or flaps with it.",
+     "at": [
+      522,
+      228
+     ],
+     "range": {
+      "deg": [
+       -60,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "grown-tail": {
+     "what": "The tail of three leaves. deg<0 flicks it up, deg>0 lets it hang.",
+     "at": [
+      672,
+      318
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-leg-near": {
+     "what": "The front leg, braced to the left. dy<0 lifts the foot for a tap.",
+     "at": [
+      520,
+      362
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -6,
+       8
+      ]
+     }
+    },
+    "grown-leg-far": {
+     "what": "The back leg, with the weight on it. dy<0 lifts the foot.",
+     "at": [
+      604,
+      352
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -6,
+       6
+      ]
+     }
+    },
+    "grown-thigh-near": {
+     "at": [
+      526,
+      366
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "sleep": {
+      "dy": 36
+     }
+    },
+    "grown-thigh-far": {
+     "at": [
+      602,
+      362
+     ],
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1
+     },
+     "sleep": {
+      "dy": 36
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-awake"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open in a big laugh, only for celebrating. Never when it works, talks, waits or fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "grown-wing": {
+     "deg": -120,
+     "dx": 6,
+     "dy": -14,
+     "sx": 1.1
+    },
+    "grown-hip": {
+     "deg": -2
+    },
+    "grown-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "idle": "It breathes, looks at something sideways, and leans away from it. Once the beak pinches and a short shudder runs through the lemon. The tail flicks.",
+    "working": "It tastes: it leans forward, dips the beak two times quickly, pulls back with a pinched beak and thinks about it. Then the next one.",
+    "needs-you": "It holds its wing up high beside its head and looks at you, impatient, one foot taps.",
+    "celebrating": "It ducks, then one quick jump with the wing thrown up, mouth-open and eyes-glad on during the whole jump, and it lands with a squash.",
+    "sleeping": "The lemon lies down over its feet, head low, eyes closed. Slow breaths."
+   }
+  },
+  "last": {
+   "about": "A mountain of a citron with knobbly rind. Its chest rests on the ground, two big green feet in front, a tail of leaves on the ground on the right. The big head sits on top left, pulled back into the neck. Two wings of thick peel stand off from its sides, white inside. Very heavy: small, slow movements.",
+   "box": [
+    622,
+    -85,
+    618,
+    565
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the ground. dy<0 jumps, low and heavy. sy squashes and stretches.",
+     "at": [
+      920,
+      446
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.04
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The whole mountain without the feet. deg>0 leans back, away from what it looks at. deg<0 leans forward (left).",
+     "ids": [
+      "last-low",
+      "last-high"
+     ],
+     "at": [
+      930,
+      444
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "sy": [
+       0.96,
+       1.03
+      ]
+     },
+     "sleep": {
+      "sy": 0.95
+     }
+    },
+    "last-breath": {
+     "what": "Breathing of the whole body.",
+     "ids": [
+      "last-low-breath",
+      "last-high-breath"
+     ],
+     "at": [
+      925,
+      444
+     ],
+     "range": {
+      "sx": [
+       0.985,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The big head. deg>0 lifts the beak, deg<0 lowers it. dy>0 sinks into the neck, dx>0 pulls it back: disgusted.",
+     "at": [
+      890,
+      205
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ],
+      "dx": [
+       -4,
+       8
+      ],
+      "dy": [
+       -8,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 26,
+      "dx": -2
+     }
+    },
+    "last-beak": {
+     "what": "The thick beak. sx below 1 pinches it: sour. sy a bit above 1 and back: a taste or a click.",
+     "at": [
+      792,
+      182
+     ],
+     "range": {
+      "sx": [
+       0.86,
+       1.06
+      ],
+      "sy": [
+       0.88,
+       1.12
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "at": [
+      842,
+      142
+     ],
+     "range": {
+      "dx": [
+       -4,
+       6
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "The fold of rind over the eye. dy<0 raises it: it doubts what it sees. dy>0 lowers it: sour.",
+     "at": [
+      874,
+      124
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
+     }
+    },
+    "last-wing": {
+     "what": "The near wing, a heavy slab of peel. deg<0 lifts it and shows the white under it, deg>0 lets it sink onto the body.",
+     "at": [
+      996,
+      196
+     ],
+     "range": {
+      "deg": [
+       -34,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 17
+     }
+    },
+    "last-wing-far": {
+     "what": "The far wing, on the left. deg>0 lifts it, deg<0 lets it sink.",
+     "at": [
+      796,
+      250
+     ],
+     "range": {
+      "deg": [
+       -10,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-tail": {
+     "what": "The tail of leaves, on the ground at the right. deg<0 lifts it.",
+     "at": [
+      1078,
+      412
+     ],
+     "range": {
+      "deg": [
+       -22,
+       2
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-foot-far": {
+     "what": "The left foot. dy<0 lifts it for a tap.",
+     "at": [
+      790,
+      440
+     ],
+     "range": {
+      "dy": [
+       -8,
+       0
+      ],
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    },
+    "last-foot-near": {
+     "what": "The right foot. dy<0 lifts it for a heavy tap.",
+     "at": [
+      950,
+      442
+     ],
+     "range": {
+      "dy": [
+       -10,
+       0
+      ],
+      "deg": [
+       -4,
+       6
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping. Never on together with eyes-glad",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-awake"
+     ]
+    },
+    "eyes-glad": {
+     "what": "happy, laughing eyes, bent upward. Only for celebrating, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "the beak wide open in a big laugh, only for celebrating. Never when it works, talks, waits or fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-shut"
+     ]
+    }
+   },
+   "raise": {
+    "last-wing": {
+     "deg": -108,
+     "sx": 0.9,
+     "sy": 0.9,
+     "dx": 14,
+     "dy": -6
+    },
+    "last-hip": {
+     "deg": -1.5
+    }
+   },
+   "ideas": {
+    "idle": "It breathes heavily. It looks at something sideways, pulls the head back, and the wings lift a bit, as if it didn't want to touch it. Then they sink.",
+    "working": "It tastes, slowly and strictly: the head goes forward and down, the beak clicks two times, then the head pulls back with a pinched beak, and it thinks about it.",
+    "needs-you": "It holds its huge wing up high, white side visible, and looks at you, impatient.",
+    "celebrating": "It ducks, then a low, heavy hop with both wings thrown up, mouth-open and eyes-glad on during the whole hop, and a big squash when it lands.",
+    "sleeping": "The head has sunk into the neck, the wings lie on the body, eyes closed. Slow, deep breaths."
+   }
+  }
+ }
+}

@@ -1,0 +1,1043 @@
+{
+ "about": "A humpback whale whose ribbed throat and belly are stuffed corduroy, one body with the blue skin. It is cozy, heavy and content: it lies on its own belly, saves you a seat, and never hurries. The belly swells, sinks and wobbles after every move. Its long flippers are its arms.",
+ "forms": {
+  "baby": {
+   "about": "A calf that is mostly head. It lies on its belly. Its corduroy throat is still slack and far too big, and lies in wrinkles under its chin. The flukes stand up at the back.",
+   "box": [
+    -60,
+    130,
+    430,
+    350
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole whale, fixed on the floor. dy<0 jumps. sy squashes and stretches it like a full sack.",
+     "at": [
+      140,
+      446
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-hip": {
+     "what": "Everything. deg<0 leans to the left, deg>0 to the right. The bottom stays on the floor.",
+     "ids": [
+      "baby-tail-hold",
+      "baby-fin-far-hold",
+      "baby-body-hold",
+      "baby-head-hold",
+      "baby-fin-near-hold",
+      "baby-headback-hold"
+     ],
+     "at": [
+      140,
+      446
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The whole body with the stuffed corduroy throat, that it sits on. It breathes with sx and sy. sy<1 together with sx>1 sinks down with a sigh: head and flippers sink with it.",
+     "at": [
+      140,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.87,
+      "sx": 1.05
+     }
+    },
+    "baby-head-sink": {
+     "follows": {
+      "joint": "baby-body",
+      "dy": {
+       "sy": -200.0
+      }
+     },
+     "at": [
+      140,
+      246.0
+     ]
+    },
+    "baby-fin-far-sink": {
+     "follows": {
+      "joint": "baby-body",
+      "dy": {
+       "sy": -46
+      }
+     },
+     "at": [
+      140,
+      400
+     ]
+    },
+    "baby-fin-near-sink": {
+     "follows": {
+      "joint": "baby-body",
+      "dy": {
+       "sy": -60
+      }
+     },
+     "at": [
+      140,
+      386
+     ]
+    },
+    "baby-headback-sink": {
+     "follows": {
+      "joint": "baby-body",
+      "dy": {
+       "sy": -200.0
+      }
+     },
+     "at": [
+      140,
+      246.0
+     ]
+    },
+    "baby-head": {
+     "what": "The upper jaw with the face. deg<0 lowers the nose (left), deg>0 lifts it. dy>0 sinks its chin into the corduroy.",
+     "ids": [
+      "baby-head",
+      "baby-headback"
+     ],
+     "at": [
+      173.2,
+      246.0
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ],
+      "dx": [
+       -2,
+       2
+      ],
+      "dy": [
+       -1,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 0,
+      "deg": -4
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with the flukes. It sways slowly.",
+     "at": [
+      228,
+      430
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-fluke": {
+     "what": "The flukes at the end of the tail. They wag, and sy<1 folds them.",
+     "at": [
+      270.5,
+      354
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.75,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "sy": 0.85
+     }
+    },
+    "baby-fin-far": {
+     "what": "The far (left) flipper. deg>0 lifts it outward to the left, deg<0 pulls it in.",
+     "at": [
+      76,
+      400
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "baby-fin-near": {
+     "what": "The near (right) flipper, which lies on the belly and pats it. deg>0 lifts it off to the left, deg<0 lets it hang.",
+     "at": [
+      212,
+      386
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 6
+     }
+    },
+    "baby-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      142.0,
+      320.4
+     ],
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      142.0,
+      295.6
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open",
+     "show": [
+      "baby-eyes-glad"
+     ],
+     "hide": [
+      "baby-eyes-awake",
+      "baby-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-fin-far": {
+     "deg": 100,
+     "dx": -14,
+     "dy": -52,
+     "sx": 1.7,
+     "sy": 1.7
+    },
+    "baby-head": {
+     "deg": 3
+    }
+   },
+   "ideas": {
+    "stuck": "Flat on its back or side, belly up, flippers flung out. Its eyes stay OPEN and dazed.",
+    "idle": "It breathes, looks up at you, wags its flukes twice, and pats the floor with its near flipper.",
+    "needs-you": "It holds its far flipper high up next to its head and looks at you with a calm face.",
+    "celebrating": "It squashes down and hops, with mouth-open and eyes-glad on during the whole jump (0.1 s to 1.3 s), flukes wagging, and flops down flat.",
+    "sleeping": "The head has sunk down on the slack throat, the flukes hang. Slow breaths."
+   },
+   "fallen": {
+    "turn": 172,
+    "pose": {
+     "baby-body": {
+      "sy": 0.9,
+      "sx": 1.04
+     },
+     "baby-fin-far": {
+      "deg": 40
+     },
+     "baby-fin-near": {
+      "deg": -50,
+      "dx": 14
+     },
+     "baby-fluke": {
+      "deg": 14
+     }
+    }
+   }
+  },
+  "grown": {
+   "about": "It sits upright on its half stuffed belly, with its nose up, and proudly pats it with one flipper. The tail curls up behind it on the right.",
+   "box": [
+    210,
+    -50,
+    600,
+    530
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole whale, fixed on the floor. dy<0 jumps. sy squashes and stretches it like a full sack.",
+     "at": [
+      480,
+      447
+     ],
+     "range": {
+      "dy": [
+       -34,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything. deg<0 leans to the left, deg>0 to the right. The bottom stays on the floor.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-fin-far-hold",
+      "grown-body-hold",
+      "grown-head-hold",
+      "grown-fin-near-hold",
+      "grown-headback-hold",
+      "grown-rump-hold"
+     ],
+     "at": [
+      480,
+      447
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "grown-body": {
+     "what": "The whole body with the stuffed corduroy throat, that it sits on. It breathes with sx and sy. sy<1 together with sx>1 sinks down with a sigh: head and flippers sink with it.",
+     "at": [
+      480,
+      447
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.82,
+      "sx": 1.06
+     }
+    },
+    "grown-head-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -332.5
+      }
+     },
+     "at": [
+      480,
+      114.5
+     ]
+    },
+    "grown-fin-far-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -137
+      }
+     },
+     "at": [
+      480,
+      310
+     ]
+    },
+    "grown-fin-near-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -144
+      }
+     },
+     "at": [
+      480,
+      303
+     ]
+    },
+    "grown-headback-sink": {
+     "follows": {
+      "joint": "grown-body",
+      "dy": {
+       "sy": -332.5
+      }
+     },
+     "at": [
+      480,
+      114.5
+     ]
+    },
+    "grown-head": {
+     "what": "The upper jaw with the face. deg<0 lowers the nose (left), deg>0 lifts it. dy>0 sinks its chin into the corduroy.",
+     "ids": [
+      "grown-head",
+      "grown-headback"
+     ],
+     "at": [
+      511.8,
+      114.5
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ],
+      "dx": [
+       -2,
+       2
+      ],
+      "dy": [
+       -1,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 0,
+      "deg": -6
+     }
+    },
+    "grown-tail": {
+     "what": "The tail with the flukes. It sways slowly.",
+     "at": [
+      640,
+      418
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-fluke": {
+     "what": "The flukes at the end of the tail. They wag, and sy<1 folds them.",
+     "at": [
+      696,
+      336
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.75,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "sy": 0.85
+     }
+    },
+    "grown-fin-far": {
+     "what": "The far (left) flipper. deg>0 lifts it outward to the left, deg<0 pulls it in.",
+     "at": [
+      353.5,
+      310.3
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "grown-fin-near": {
+     "what": "The near (right) flipper, which lies on the belly and pats it. deg>0 lifts it off to the left, deg<0 lets it hang.",
+     "at": [
+      587.9,
+      302.9
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "grown-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      471.6,
+      172.7
+     ],
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      475.8,
+      145.9
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "grown-rump": {
+     "what": "Never move it. The end of the body behind the belly, hidden. It only shows when it has fallen over.",
+     "at": [
+      600,
+      418
+     ],
+     "range": {
+      "dx": [
+       -1,
+       1
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open",
+     "show": [
+      "grown-eyes-glad"
+     ],
+     "hide": [
+      "grown-eyes-awake",
+      "grown-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "grown-fin-near": {
+     "deg": 146,
+     "dx": 44,
+     "dy": -52,
+     "sx": 1.12,
+     "sy": 1.12
+    },
+    "grown-head": {
+     "deg": -3
+    }
+   },
+   "ideas": {
+    "stuck": "Flat on its back or side, belly up, flippers flung out. Its eyes stay OPEN and dazed.",
+    "idle": "It pats its belly twice with the near flipper, the belly wobbles, and it sinks down a little with a sigh. The flukes sway.",
+    "working": "It hums: the belly swells and sinks, the near flipper beats time on it, the eyes follow the work from left to right.",
+    "needs-you": "It holds its near flipper high up next to its head and looks at you with a calm face.",
+    "celebrating": "It squashes down and gives a heavy hop with mouth-open and eyes-glad on during the whole jump (0.1 s to 1.3 s). The far flipper swings out to the left. The near flipper stays on the belly the whole time (deg between -10 and 10), because it would hit its own face on the way up. It lands wide, and the belly wobbles twice.",
+    "sleeping": "It has sunk into its belly, nose down, flippers slack. Slow, deep breaths."
+   },
+   "fallen": {
+    "turn": 100,
+    "pose": {
+     "grown-body": {
+      "sx": 0.84,
+      "sy": 1.02
+     },
+     "grown-tail": {
+      "deg": 128,
+      "dx": -68,
+      "dy": -6
+     },
+     "grown-fin-far": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "grown-fin-near": {
+      "deg": 40
+     },
+     "grown-head": {
+      "deg": 4
+     },
+     "grown-rump": {
+      "dx": 16
+     },
+     "grown-fluke": {
+      "deg": -10
+     }
+    }
+   }
+  },
+  "last": {
+   "about": "A huge, blissful whale that lies in its own belly like in an armchair, wide and low. The corduroy is full to bursting, and its chin has sunk into it. One flipper rests on the belly, and the flukes stand up at the right.",
+   "box": [
+    570,
+    -90,
+    730,
+    570
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole whale, fixed on the floor. dy<0 jumps. sy squashes and stretches it like a full sack.",
+     "at": [
+      900,
+      447
+     ],
+     "range": {
+      "dy": [
+       -24,
+       0
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "Everything. deg<0 leans to the left, deg>0 to the right. The bottom stays on the floor.",
+     "ids": [
+      "last-tail-hold",
+      "last-fin-far-hold",
+      "last-body-hold",
+      "last-head-hold",
+      "last-fin-near-hold",
+      "last-headback-hold"
+     ],
+     "at": [
+      900,
+      447
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ],
+      "dy": [
+       -3,
+       2
+      ]
+     }
+    },
+    "last-body": {
+     "what": "The whole body with the stuffed corduroy throat, that it sits on. It breathes with sx and sy. sy<1 together with sx>1 sinks down with a sigh: head and flippers sink with it.",
+     "at": [
+      900,
+      447
+     ],
+     "range": {
+      "sx": [
+       0.97,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sy": 0.84,
+      "sx": 1.04
+     }
+    },
+    "last-head-sink": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -332.6
+      }
+     },
+     "at": [
+      900,
+      114.4
+     ]
+    },
+    "last-fin-far-sink": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -147
+      }
+     },
+     "at": [
+      900,
+      300
+     ]
+    },
+    "last-fin-near-sink": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -179
+      }
+     },
+     "at": [
+      900,
+      268
+     ]
+    },
+    "last-headback-sink": {
+     "follows": {
+      "joint": "last-body",
+      "dy": {
+       "sy": -332.6
+      }
+     },
+     "at": [
+      900,
+      114.4
+     ]
+    },
+    "last-head": {
+     "what": "The upper jaw with the face. deg<0 lowers the nose (left), deg>0 lifts it. dy>0 sinks its chin into the corduroy.",
+     "ids": [
+      "last-head",
+      "last-headback"
+     ],
+     "at": [
+      892.8,
+      114.4
+     ],
+     "range": {
+      "deg": [
+       -6,
+       5
+      ],
+      "dx": [
+       -2,
+       2
+      ],
+      "dy": [
+       -1,
+       3
+      ]
+     },
+     "sleep": {
+      "dy": 0,
+      "deg": -5
+     }
+    },
+    "last-tail": {
+     "what": "The tail with the flukes. It sways slowly.",
+     "at": [
+      1090,
+      425
+     ],
+     "range": {
+      "deg": [
+       -5,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-fluke": {
+     "what": "The flukes at the end of the tail. They wag, and sy<1 folds them.",
+     "at": [
+      1145,
+      325
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "sy": [
+       0.75,
+       1.1
+      ]
+     },
+     "sleep": {
+      "deg": 8,
+      "sy": 0.85
+     }
+    },
+    "last-fin-far": {
+     "what": "The far (left) flipper. deg>0 lifts it outward to the left, deg<0 pulls it in.",
+     "at": [
+      742,
+      300
+     ],
+     "range": {
+      "deg": [
+       -6,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-fin-near": {
+     "what": "The near (right) flipper, which lies on the belly and pats it. deg>0 lifts it off to the left, deg<0 lets it hang.",
+     "at": [
+      1012,
+      268
+     ],
+     "range": {
+      "deg": [
+       -14,
+       18
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "deg": 0
+     }
+    },
+    "last-pupils": {
+     "what": "Both pupils. dx looks left and right, dy up and down.",
+     "at": [
+      860.5,
+      183.0
+     ],
+     "ids": [
+      "last-pupil-far",
+      "last-pupil-near"
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "last-brows": {
+     "what": "Both brows. dy<0 raises them.",
+     "at": [
+      859.5,
+      153.6
+     ],
+     "range": {
+      "dy": [
+       -6,
+       2
+      ]
+     }
+    },
+    "last-lids": {
+     "what": "The heavy upper lids. dy<0 opens the eyes wide, dy>0 lets them droop.",
+     "ids": [
+      "last-lid-far",
+      "last-lid-near"
+     ],
+     "at": [
+      860.5,
+      183.0
+     ],
+     "range": {
+      "dy": [
+       -14,
+       5
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes, for blinking and sleeping",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "eyes-glad": {
+     "what": "laughing, bent eyes. On during the whole jump of the celebration, together with mouth-open",
+     "show": [
+      "last-eyes-glad"
+     ],
+     "hide": [
+      "last-eyes-awake",
+      "last-eyes-shut"
+     ]
+    },
+    "mouth-open": {
+     "what": "a big laugh, for celebrating. While talking, it opens and shuts a few times. Never when something fails",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-fin-near": {
+     "deg": 160,
+     "dx": 46,
+     "dy": -62
+    },
+    "last-head": {
+     "deg": -2
+    },
+    "last-lids": {
+     "dy": -7
+    }
+   },
+   "ideas": {
+    "stuck": "Flat on its back or side, belly up, flippers flung out. Its eyes stay OPEN and dazed.",
+    "idle": "It breathes slowly, pats its belly once with the near flipper, and everything sinks a bit deeper with a sigh. The flukes swing.",
+    "working": "It hums very low: the belly swells and sinks in slow waves, the near flipper drums on it, the eyes go from left to right.",
+    "needs-you": "It holds its near flipper high up above its back next to its head and looks at you with a calm face, the lids a bit higher.",
+    "celebrating": "The belly squashes down and throws the whole whale up a little, with mouth-open and eyes-glad on during the whole jump (0.1 s to 1.3 s), the far flipper out to the left, the near one on its belly the whole time (deg between -10 and 10). It lands wide and wobbles twice.",
+    "sleeping": "It has sunk deep into its belly, chin down, flippers and flukes slack. Very slow, very deep breaths."
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-body": {
+      "sy": 0.84,
+      "sx": 1.04
+     },
+     "last-fin-near": {
+      "deg": -60,
+      "dx": 10
+     },
+     "last-fin-far": {
+      "deg": 60
+     },
+     "last-lids": {
+      "dy": -14
+     },
+     "last-fluke": {
+      "deg": 20
+     }
+    }
+   }
+  }
+ }
+}

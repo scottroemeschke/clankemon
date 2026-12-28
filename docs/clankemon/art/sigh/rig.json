@@ -1,0 +1,944 @@
+{
+ "about": "A slim creature, half kangaroo and half macaw, with a hooked beak, long ears, small wing-arms, a pouch, strong hind legs and a thick tail with a fan of feathers. It weighs little for its size. It moves softly and a bit slowly, like something in the wind, and only its jumps are quick.",
+ "forms": {
+  "baby": {
+   "about": "Sits on its bottom with both big feet out in front, and looks at you. Its small wing-arms rest on its belly. One ear stands up, the other one hangs. A little curl of warm wind looks out of its pouch.",
+   "box": [
+    25,
+    150,
+    300,
+    310
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole creature, fixed at the bottom. dy<0 jumps. sy squashes and stretches. deg rocks it.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.9,
+       1.05
+      ],
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The belly with the pouch, for breathing.",
+     "at": [
+      165,
+      443
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.04,
+      "sy": 0.96
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and antlers. deg<0 tilts it to the left, deg>0 to the right. dy>0 lowers it.",
+     "at": [
+      163,
+      372
+     ],
+     "range": {
+      "deg": [
+       -9,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 20
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear, which stands up. deg<0 lowers it.",
+     "at": [
+      118,
+      280
+     ],
+     "range": {
+      "deg": [
+       -22,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear, which hangs. deg<0 lifts it, deg>0 lets it hang lower.",
+     "at": [
+      210,
+      300
+     ],
+     "range": {
+      "deg": [
+       -22,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 14
+     }
+    },
+    "baby-antlers": {
+     "what": "Both small curled antlers. They sway in the wind.",
+     "at": [
+      160,
+      275
+     ],
+     "range": {
+      "deg": [
+       -7,
+       7
+      ]
+     }
+    },
+    "baby-tail": {
+     "what": "The tail with three small feathers. It wags.",
+     "at": [
+      195,
+      420
+     ],
+     "range": {
+      "deg": [
+       -9,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "baby-arm-far": {
+     "what": "The left little arm. deg>0 lifts the hand to the left.",
+     "at": [
+      138,
+      378
+     ],
+     "range": {
+      "deg": [
+       -10,
+       42
+      ]
+     }
+    },
+    "baby-arm-near": {
+     "what": "The right little arm. deg<0 lifts the hand to the right.",
+     "at": [
+      190,
+      378
+     ],
+     "range": {
+      "deg": [
+       -42,
+       10
+      ]
+     }
+    },
+    "baby-wisp": {
+     "what": "The curl of wind in the pouch. dy<0 looks out farther, dy>0 hides.",
+     "at": [
+      158,
+      418
+     ],
+     "range": {
+      "dy": [
+       -7,
+       14
+      ],
+      "deg": [
+       -10,
+       10
+      ]
+     },
+     "sleep": {
+      "dy": 12
+     }
+    },
+    "baby-pupils": {
+     "what": "Where it looks. dx<0 is left.",
+     "at": [
+      150,
+      328
+     ],
+     "range": {
+      "dx": [
+       -3,
+       4
+      ],
+      "dy": [
+       -4,
+       3
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "The brows. dy<0 looks surprised or pleading.",
+     "at": [
+      153,
+      290
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open beak: a sigh, a call or a laugh",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "baby-arm-far": {
+     "deg": 105,
+     "dx": -38,
+     "dy": -35,
+     "sx": 1.7,
+     "sy": 1.7
+    }
+   },
+   "ideas": {
+    "idle": "baby-body breathes, baby-ear-near lifts and falls back, and baby-wisp peeks out and hides again.",
+    "needs-you": "baby-head tilts, baby-brows go up, baby-pupils look at you, and baby-arm-near reaches out.",
+    "celebrating": "baby-all hops, both arms go up, baby-tail wags and the beak is open.",
+    "sleeping": "baby-head sinks onto the belly, both ears hang, baby-wisp hides in the pouch and baby-body breathes slowly."
+   }
+  },
+  "grown": {
+   "about": "Stands upright on two long kangaroo feet, chest out, and faces left. Its near wing is swept back along the body, and its far hand is in front of the chest. The thick tail curves up behind it and holds a brush of five feathers, with two strokes of warm wind that it has just painted. A curl of wind lives in its pouch.",
+   "box": [
+    312,
+    -40,
+    500,
+    500
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      530,
+      445
+     ],
+     "range": {
+      "dy": [
+       -32,
+       0
+      ],
+      "sx": [
+       0.96,
+       1.05
+      ],
+      "sy": [
+       0.92,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the feet. dy>0 crouches, deg<0 leans forward (left), deg>0 leans back.",
+     "ids": [
+      "grown-tail-hold",
+      "grown-thigh-far",
+      "grown-arm-far-hold",
+      "grown-body-hold",
+      "grown-thigh-near",
+      "grown-head-hold",
+      "grown-arm-near-hold"
+     ],
+     "at": [
+      575,
+      385
+     ],
+     "range": {
+      "dy": [
+       -3,
+       24
+      ],
+      "deg": [
+       -7,
+       6
+      ]
+     },
+     "sleep": {
+      "dy": 33,
+      "deg": -4
+     }
+    },
+    "grown-body": {
+     "what": "The body with the pouch, for breathing.",
+     "at": [
+      550,
+      392
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears and antlers. deg>0 lifts the beak, deg<0 lowers it. dy>0 pulls it in.",
+     "at": [
+      492,
+      236
+     ],
+     "range": {
+      "deg": [
+       -12,
+       10
+      ],
+      "dy": [
+       -4,
+       10
+      ],
+      "dx": [
+       -5,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -17,
+      "dy": 24
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear, which stands up. deg<0 lowers it.",
+     "at": [
+      442,
+      155
+     ],
+     "range": {
+      "deg": [
+       -24,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-ear-near": {
+     "what": "The right ear, which hangs back. deg<0 lifts it, deg>0 lets it hang.",
+     "at": [
+      518,
+      182
+     ],
+     "range": {
+      "deg": [
+       -20,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "grown-antler-far": {
+     "what": "The left antler. It sways in the wind.",
+     "at": [
+      458,
+      150
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-antler-near": {
+     "what": "The right antler. It sways in the wind.",
+     "at": [
+      492,
+      150
+     ],
+     "range": {
+      "deg": [
+       -5,
+       5
+      ]
+     }
+    },
+    "grown-arm-far": {
+     "what": "The far arm in front of the chest. deg>0 lifts the hand, deg<0 lowers it.",
+     "at": [
+      466,
+      272
+     ],
+     "range": {
+      "deg": [
+       -18,
+       40
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "grown-arm-near": {
+     "what": "The near wing, swept back. deg<0 lifts it up behind the back, deg>0 lays it against the body.",
+     "at": [
+      508,
+      262
+     ],
+     "range": {
+      "deg": [
+       -34,
+       12
+      ]
+     },
+     "sleep": {
+      "deg": 8
+     }
+    },
+    "grown-tail": {
+     "what": "The whole tail with its brush. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      585,
+      365
+     ],
+     "range": {
+      "deg": [
+       -9,
+       5
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-brush": {
+     "what": "The end of the tail with the feathers, and the two strokes that it paints. It swings left and right.",
+     "at": [
+      700,
+      342
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 15
+     }
+    },
+    "grown-wisp": {
+     "what": "The curl of wind in the pouch. dy<0 looks out farther, dy>0 hides.",
+     "at": [
+      504,
+      366
+     ],
+     "range": {
+      "dy": [
+       -5,
+       14
+      ],
+      "deg": [
+       -7,
+       7
+      ]
+     },
+     "sleep": {
+      "dy": 13
+     }
+    },
+    "grown-pupils": {
+     "what": "Where it looks. dx<0 is left.",
+     "at": [
+      455,
+      192
+     ],
+     "range": {
+      "dx": [
+       -2.5,
+       4
+      ],
+      "dy": [
+       -3,
+       3
+      ]
+     }
+    },
+    "grown-brows": {
+     "what": "The brows. dy<0 looks surprised or pleading.",
+     "at": [
+      460,
+      155
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open beak: a sigh, a call or a laugh",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "paint-gone": {
+     "what": "the two painted strokes in the air are gone. Without it, they are there",
+     "show": [],
+     "hide": [
+      "grown-paint"
+     ]
+    }
+   },
+   "asleep": [
+    "paint-gone"
+   ],
+   "raise": {
+    "grown-arm-far": {
+     "deg": 58,
+     "dx": -20,
+     "dy": -25,
+     "sx": 1.5,
+     "sy": 1.5
+    }
+   },
+   "ideas": {
+    "idle": "grown-body breathes, grown-ear-near sinks a little, the antlers sway, and now and then it sighs with an open beak while grown-head lowers.",
+    "working": "It paints with its tail: grown-brush swings left and right, grown-tail goes up and down with it, and grown-pupils look back at it.",
+    "needs-you": "grown-head comes forward, grown-brows go up, grown-pupils look at you, grown-arm-far reaches out, and grown-wisp peeks out of the pouch.",
+    "startled": "grown-all makes a small jump, both ears fly up, grown-arm-near opens and grown-wisp hides in the pouch.",
+    "celebrating": "grown-all makes a big kangaroo jump, grown-arm-near beats, grown-brush paints wildly and the beak is open.",
+    "sleeping": "grown-hip goes down onto the feet, grown-head sinks to the chest, both ears hang, and only grown-body breathes."
+   }
+  },
+  "last": {
+   "about": "Floats upright just above the ground, calm, and looks straight at you. The near wing is folded over its back, the far wing is stretched out to the left with long hanging feathers. Its legs hang down with pointed feet, and the tail streams out to the right like a fan. A small cyclone with a glowing eye turns between its huge antlers.",
+   "box": [
+    715,
+    -60,
+    500,
+    525
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature. It floats: dy<0 rises, dy>0 sinks. deg tilts it.",
+     "at": [
+      930,
+      340
+     ],
+     "range": {
+      "dy": [
+       -36,
+       4
+      ],
+      "dx": [
+       -10,
+       10
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 46
+     }
+    },
+    "last-body": {
+     "what": "The body with the pouch, for breathing.",
+     "at": [
+      950,
+      350
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-head": {
+     "what": "The head with ears, antlers and cyclone. deg<0 tilts it to the left, deg>0 to the right. dy>0 bows it.",
+     "at": [
+      892,
+      240
+     ],
+     "range": {
+      "deg": [
+       -8,
+       8
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -11,
+      "dy": 22
+     }
+    },
+    "last-storm": {
+     "what": "The cyclone between the antlers. deg turns it around its glowing eye, as far as you like. It can grow a little.",
+     "at": [
+      890,
+      90
+     ],
+     "range": {
+      "deg": [
+       -40,
+       40
+      ],
+      "sx": [
+       0.8,
+       1.08
+      ],
+      "sy": [
+       0.8,
+       1.08
+      ]
+     },
+     "sleep": {
+      "sx": 0.7,
+      "sy": 0.7
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear. deg<0 lowers it, deg>0 lifts it.",
+     "at": [
+      866,
+      184
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear. deg>0 lowers it, deg<0 lifts it.",
+     "at": [
+      914,
+      184
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-ruff": {
+     "what": "The feathers around the neck. They puff up.",
+     "at": [
+      895,
+      234
+     ],
+     "range": {
+      "sx": [
+       0.95,
+       1.15
+      ],
+      "sy": [
+       0.92,
+       1.15
+      ]
+     }
+    },
+    "last-arm-far": {
+     "what": "The outstretched left wing, from the shoulder. deg>0 lifts it, deg<0 lowers it.",
+     "at": [
+      912,
+      290
+     ],
+     "range": {
+      "deg": [
+       -10,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -8
+     }
+    },
+    "last-fore-far": {
+     "what": "The left forearm with the hand and the long feathers. deg>0 lifts the hand.",
+     "at": [
+      850,
+      328
+     ],
+     "range": {
+      "deg": [
+       -14,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 13
+     }
+    },
+    "last-arm-near": {
+     "what": "The folded near wing. deg<0 opens it to the right, deg>0 lays it against the body.",
+     "at": [
+      940,
+      286
+     ],
+     "range": {
+      "deg": [
+       -32,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": 4
+     }
+    },
+    "last-tail": {
+     "what": "The whole tail. deg<0 lifts it, deg>0 lowers it.",
+     "at": [
+      985,
+      350
+     ],
+     "range": {
+      "deg": [
+       -14,
+       7
+      ]
+     },
+     "sleep": {
+      "deg": -12
+     }
+    },
+    "last-brush": {
+     "what": "The fan of feathers at the end of the tail. It sweeps up and down and paints with it.",
+     "at": [
+      1062,
+      382
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 12
+     }
+    },
+    "last-leg-far": {
+     "what": "The far leg, from the hip. deg>0 pulls the knee up, deg<0 lets it hang.",
+     "at": [
+      960,
+      335
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ]
+     }
+    },
+    "last-leg-near": {
+     "what": "The near leg, from the hip. deg>0 pulls the knee up, deg<0 lets it hang.",
+     "at": [
+      988,
+      350
+     ],
+     "range": {
+      "deg": [
+       -7,
+       9
+      ]
+     }
+    },
+    "last-shin-far": {
+     "what": "The far lower leg and foot. deg<0 swings the foot back, deg>0 forward.",
+     "at": [
+      894,
+      354
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "last-shin-near": {
+     "what": "The near lower leg and foot. deg<0 swings the foot back, deg>0 forward.",
+     "at": [
+      920,
+      368
+     ],
+     "range": {
+      "deg": [
+       -14,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -40
+     }
+    },
+    "last-foot-far": {
+     "follows": {
+      "joint": "last-shin-far",
+      "deg": {
+       "deg": -0.4
+      }
+     },
+     "at": [
+      932,
+      390
+     ],
+     "sleep": {
+      "deg": 74
+     }
+    },
+    "last-foot-near": {
+     "follows": {
+      "joint": "last-shin-near",
+      "deg": {
+       "deg": -0.4
+      }
+     },
+     "at": [
+      958,
+      404
+     ],
+     "sleep": {
+      "deg": 74
+     }
+    },
+    "last-brows": {
+     "what": "The brows. dy<0 looks surprised.",
+     "at": [
+      890,
+      168
+     ],
+     "range": {
+      "dy": [
+       -5,
+       3
+      ]
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open"
+     ]
+    },
+    "mouth-open": {
+     "what": "an open beak: a sigh, a call or a laugh",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    }
+   },
+   "raise": {
+    "last-arm-far": {
+     "deg": 40,
+     "dx": -10,
+     "dy": -10
+    },
+    "last-fore-far": {
+     "deg": 20
+    }
+   },
+   "ideas": {
+    "idle": "last-all drifts slowly up and down, last-storm turns all the time, and last-brush sweeps.",
+    "working": "last-storm turns faster and grows, last-fore-far moves as if it conducts, and last-brush paints wide strokes.",
+    "needs-you": "last-head tilts slowly, last-ear-near lifts, last-arm-far reaches out, and last-storm stops.",
+    "startled": "last-ruff puffs up, both ears lift, last-arm-near opens and last-storm jerks around.",
+    "celebrating": "last-all rises, last-arm-far and last-arm-near open wide, last-tail lifts and last-storm spins.",
+    "sleeping": "last-all sinks to the ground, the legs fold under it, last-head bows to the side, the ears hang, and last-storm shrinks and turns very slowly."
+   }
+  }
+ }
+}

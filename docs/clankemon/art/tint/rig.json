@@ -1,0 +1,1333 @@
+{
+ "about": "A small war elephant with the eight legs and round abdomen of a spider, made of stained glass with dark lead between the panes. A fire burns in a window in its chest. It's heavy, but steps precisely, and its glass throws coloured light.",
+ "forms": {
+  "baby": {
+   "about": "Sits on the ground, facing the viewer and a bit to the left. Big head with two big round ears, a short curled trunk on the left, a tiny fire in a window in its chest. Four small feet in front, and two thin legs on each side.",
+   "box": [
+    5,
+    170,
+    320,
+    300
+   ],
+   "joints": {
+    "baby-all": {
+     "what": "The whole baby, fixed at the ground. dy<0 jumps. sy<1 squashes.",
+     "at": [
+      165,
+      445
+     ],
+     "range": {
+      "dy": [
+       -45,
+       0
+      ],
+      "deg": [
+       -5,
+       5
+      ],
+      "sx": [
+       0.95,
+       1.06
+      ],
+      "sy": [
+       0.9,
+       1.06
+      ]
+     }
+    },
+    "baby-body": {
+     "what": "The small round body with the fire. Use sx and sy for breathing.",
+     "at": [
+      165,
+      446
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "sx": 1.03,
+      "sy": 0.94
+     }
+    },
+    "baby-head": {
+     "what": "The big head with ears and trunk. deg<0 tilts to the left, deg>0 to the right. dy>0 sinks down.",
+     "at": [
+      166,
+      372
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ],
+      "dy": [
+       -5,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "dy": 27
+     }
+    },
+    "baby-ear-far": {
+     "what": "The left ear. deg<0 lets it droop, deg>0 lifts it.",
+     "at": [
+      112,
+      315
+     ],
+     "range": {
+      "deg": [
+       -14,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -20
+     }
+    },
+    "baby-ear-near": {
+     "what": "The right ear. deg>0 lets it droop, deg<0 lifts it.",
+     "at": [
+      212,
+      312
+     ],
+     "range": {
+      "deg": [
+       -16,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "baby-trunk": {
+     "what": "The whole short trunk. deg>0 lifts it up to the left, deg<0 lowers it.",
+     "at": [
+      147.0,
+      341.0
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "baby-trunk-tip": {
+     "what": "The outer half of the trunk, for waving and curling. deg>0 curls it in, to the face, deg<0 stretches it out to the left.",
+     "at": [
+      122.2,
+      368.2
+     ],
+     "range": {
+      "deg": [
+       -28,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -14
+     }
+    },
+    "baby-leg1": {
+     "what": "The outer thin leg on the left. deg>0 lifts the foot off the ground, to wave or kick.",
+     "at": [
+      134,
+      396
+     ],
+     "range": {
+      "deg": [
+       0,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "baby-leg8": {
+     "what": "The outer thin leg on the right. deg<0 lifts the foot off the ground, to wave or kick.",
+     "at": [
+      196,
+      396
+     ],
+     "range": {
+      "deg": [
+       -26,
+       0
+      ]
+     },
+     "sleep": {
+      "deg": -3
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "baby-eyes-closed"
+     ],
+     "hide": [
+      "baby-eyes-open",
+      "baby-gems"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide open, happy mouth",
+     "show": [
+      "baby-mouth-open"
+     ],
+     "hide": [
+      "baby-mouth-smile"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "one ear flaps, trunk-tip curls a little, head tilts slowly.",
+    "needs-you": "trunk and trunk-tip stretch out and wave at the human, head tilts, both ears lift, then it waits with its head tilted.",
+    "celebrating": "all crouches and jumps, both ears flap wide, leg1 and leg8 kick out, mouth-open.",
+    "sleeping": "The head has sunk down onto the body, the ears hang, and the body breathes slowly."
+   },
+   "raise": {
+    "baby-trunk": {
+     "deg": 30,
+     "dx": -32,
+     "dy": -2,
+     "sx": 1.3,
+     "sy": 1.3
+    },
+    "baby-trunk-tip": {
+     "deg": -25
+    }
+   }
+  },
+  "grown": {
+   "about": "Marches to the left, looking at the viewer. Six legs stand on the ground, the two front legs are raised. The trunk is raised at the left, the ears are spread wide. The round spider's abdomen is behind, on the right.",
+   "box": [
+    250,
+    -10,
+    530,
+    480
+   ],
+   "joints": {
+    "grown-all": {
+     "what": "The whole creature, fixed at the feet. dy<0 jumps. sy squashes and stretches.",
+     "at": [
+      560,
+      445
+     ],
+     "range": {
+      "dy": [
+       -55,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.04
+      ],
+      "sy": [
+       0.93,
+       1.05
+      ]
+     }
+    },
+    "grown-hip": {
+     "what": "Everything above the legs: body, head, abdomen, and the two raised front legs. dy>0 crouches, with all knees bending. deg<0 leans forward (left), deg>0 rears up.",
+     "ids": [
+      "grown-abdomen-hold",
+      "grown-body-hold",
+      "grown-leg-n1-hold",
+      "grown-leg-f1-hold",
+      "grown-head-hold"
+     ],
+     "at": [
+      560,
+      360
+     ],
+     "range": {
+      "dy": [
+       -3,
+       22
+      ],
+      "deg": [
+       -3,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 58
+     }
+    },
+    "grown-body": {
+     "what": "The chest with the fire in its window. Use sx and sy for breathing.",
+     "at": [
+      530,
+      330
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.03
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "grown-abdomen": {
+     "what": "The round back part, like a spider's. deg<0 lifts it, deg>0 lowers it. sx and sy pulse.",
+     "at": [
+      580,
+      290
+     ],
+     "range": {
+      "deg": [
+       -9,
+       7
+      ],
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.04
+      ]
+     },
+     "sleep": {
+      "deg": 3
+     }
+    },
+    "grown-head": {
+     "what": "The head with ears, tusks and trunk. deg>0 lifts the face, deg<0 lowers it to the left.",
+     "at": [
+      500,
+      240
+     ],
+     "range": {
+      "deg": [
+       -10,
+       9
+      ],
+      "dy": [
+       -6,
+       8
+      ]
+     },
+     "sleep": {
+      "deg": -9,
+      "dy": 32
+     }
+    },
+    "grown-ear-near": {
+     "what": "The big right ear. deg>0 folds it down, deg<0 lifts it. sx<1 turns it away, for flapping.",
+     "at": [
+      522,
+      205
+     ],
+     "range": {
+      "deg": [
+       -9,
+       14
+      ],
+      "sx": [
+       0.75,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": 36,
+      "sx": 0.86
+     }
+    },
+    "grown-ear-far": {
+     "what": "The left ear, a bit behind the head. deg<0 folds it down, deg>0 lifts it. sx<1 for flapping.",
+     "at": [
+      414,
+      195
+     ],
+     "range": {
+      "deg": [
+       -12,
+       9
+      ],
+      "sx": [
+       0.75,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -26,
+      "sx": 0.88
+     }
+    },
+    "grown-brows": {
+     "what": "Both brows. dy<0 raises them, dy>0 makes it look grim.",
+     "at": [
+      455,
+      185
+     ],
+     "range": {
+      "dy": [
+       -7,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": -2
+     }
+    },
+    "grown-trunk": {
+     "what": "The whole raised trunk, from the face. deg>0 lifts it high, deg<0 lowers it to the ground.",
+     "at": [
+      446.0,
+      228.0
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": 2
+     }
+    },
+    "grown-trunk-mid": {
+     "what": "The outer two thirds of the trunk. deg>0 curls it up, deg<0 stretches it out to the left.",
+     "at": [
+      408.2,
+      269.8
+     ],
+     "range": {
+      "deg": [
+       -20,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -24
+     }
+    },
+    "grown-trunk-tip": {
+     "what": "The end of the trunk, like a hand. deg>0 curls it in, deg<0 opens it.",
+     "at": [
+      342.8,
+      262.9
+     ],
+     "range": {
+      "deg": [
+       -30,
+       22
+      ]
+     },
+     "sleep": {
+      "deg": -34
+     }
+    },
+    "grown-leg-n1-thigh": {
+     "what": "The raised near front leg, from the shoulder. deg>0 lifts the knee, deg<0 lowers it.",
+     "at": [
+      466,
+      340
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": -4
+     }
+    },
+    "grown-leg-n1-shin": {
+     "what": "The foot of the raised near front leg, from the knee. deg>0 kicks forward, deg<0 pulls it in.",
+     "at": [
+      404,
+      336
+     ],
+     "range": {
+      "deg": [
+       -24,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 50
+     }
+    },
+    "grown-leg-f1-thigh": {
+     "what": "The raised far front leg, from the shoulder. deg>0 lifts the knee, deg<0 lowers it.",
+     "at": [
+      470,
+      315
+     ],
+     "range": {
+      "deg": [
+       -12,
+       14
+      ]
+     },
+     "sleep": {
+      "deg": -6
+     }
+    },
+    "grown-leg-f1-shin": {
+     "what": "The foot of the raised far front leg, from the knee. deg>0 kicks forward, deg<0 pulls it in.",
+     "at": [
+      398,
+      312
+     ],
+     "range": {
+      "deg": [
+       -24,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": -126
+     }
+    },
+    "grown-leg-f4-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.809
+      }
+     },
+     "at": [
+      585,
+      335
+     ],
+     "sleep": {
+      "dy": 58,
+      "deg": -49.28
+     }
+    },
+    "grown-leg-f4-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -0.241
+      }
+     },
+     "at": [
+      666,
+      425.4
+     ],
+     "sleep": {
+      "deg": -22.2
+     }
+    },
+    "grown-leg-f3-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -3.619
+      }
+     },
+     "at": [
+      556,
+      345
+     ],
+     "sleep": {
+      "dy": 58,
+      "deg": -173.21
+     }
+    },
+    "grown-leg-f3-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.664
+      }
+     },
+     "at": [
+      558,
+      425.4
+     ],
+     "sleep": {
+      "deg": -6.97
+     }
+    },
+    "grown-leg-f2-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 1.908
+      }
+     },
+     "at": [
+      500,
+      345
+     ],
+     "sleep": {
+      "dy": 58,
+      "deg": 158.14
+     }
+    },
+    "grown-leg-f2-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.107
+      }
+     },
+     "at": [
+      468,
+      425.4
+     ],
+     "sleep": {
+      "deg": 53.45
+     }
+    },
+    "grown-leg-n4-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.525
+      }
+     },
+     "at": [
+      600,
+      334
+     ],
+     "sleep": {
+      "dy": 58,
+      "deg": -31.35
+     }
+    },
+    "grown-leg-n4-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -0.26
+      }
+     },
+     "at": [
+      720,
+      429.0
+     ],
+     "sleep": {
+      "deg": -18.75
+     }
+    },
+    "grown-leg-n3-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -1.308
+      }
+     },
+     "at": [
+      576,
+      345
+     ],
+     "sleep": {
+      "dy": 58,
+      "deg": -84.03
+     }
+    },
+    "grown-leg-n3-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": 0.171
+      }
+     },
+     "at": [
+      612,
+      428.2
+     ],
+     "sleep": {
+      "deg": -15.18
+     }
+    },
+    "grown-leg-n2-thigh": {
+     "follows": {
+      "joint": "grown-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 2.147
+      }
+     },
+     "at": [
+      526,
+      362
+     ],
+     "sleep": {
+      "dy": 58,
+      "deg": 167.53
+     }
+    },
+    "grown-leg-n2-shin": {
+     "follows": {
+      "joint": "grown-hip",
+      "deg": {
+       "dy": -0.62
+      }
+     },
+     "at": [
+      510,
+      428.2
+     ],
+     "sleep": {
+      "deg": 43.24
+     }
+    }
+   },
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "grown-eyes-closed"
+     ],
+     "hide": [
+      "grown-eyes-open",
+      "grown-gems"
+     ]
+    },
+    "mouth-open": {
+     "what": "a wide open, happy mouth",
+     "show": [
+      "grown-mouth-open"
+     ],
+     "hide": [
+      "grown-mouth-smile"
+     ]
+    },
+    "light": {
+     "what": "Light shines through the glass and throws spots of coloured light all around. Off is normal. On for short moments.",
+     "show": [
+      "grown-light"
+     ],
+     "hide": []
+    }
+   },
+   "ideas": {
+    "idle": "body breathes, trunk-tip curls, one ear flaps once.",
+    "working": "It drums a war march: leg-n1 and leg-f1 stomp by turns with thigh and shin, hip bounces in the same beat, trunk-mid and trunk-tip conduct.",
+    "needs-you": "trunk goes up high and trunk-tip waves, both ears spread, light goes on for a moment, then head tilts and brows go up.",
+    "startled": "hip crouches, ears snap wide, trunk curls in.",
+    "celebrating": "hip crouches, all jumps, trunk trumpets high with mouth-open, light flashes on and off a few times, both front legs kick.",
+    "sleeping": "It lies on its belly with folded legs, the head is down, ears and trunk hang, and body breathes slowly."
+   },
+   "raise": {
+    "grown-trunk": {
+     "deg": 22,
+     "dx": -12,
+     "dy": -12,
+     "sx": 1.25,
+     "sy": 1.25
+    },
+    "grown-trunk-mid": {
+     "deg": -12
+    },
+    "grown-trunk-tip": {
+     "deg": -8
+    }
+   }
+  },
+  "last": {
+   "about": "Faces the viewer. A small, slender body hangs high between eight very long, thin glass legs, with the knees far above its head and feet as sharp as needles. The ears hang at its sides like a cape, the trunk hangs down in front.",
+   "box": [
+    620,
+    -60,
+    640,
+    540
+   ],
+   "joints": {
+    "last-all": {
+     "what": "The whole creature, fixed at the points of its feet. dy<0 jumps. Keep it slow and graceful.",
+     "at": [
+      940,
+      445
+     ],
+     "range": {
+      "dy": [
+       -40,
+       0
+      ],
+      "sx": [
+       0.97,
+       1.03
+      ],
+      "sy": [
+       0.95,
+       1.04
+      ]
+     }
+    },
+    "last-hip": {
+     "what": "The body with head and abdomen, hanging high between its legs. dy>0 lowers it, dy<0 lifts it, with all knees moving. dx sways to the side.",
+     "ids": [
+      "last-abdomen-hold",
+      "last-body-hold",
+      "last-head-hold"
+     ],
+     "at": [
+      940,
+      290
+     ],
+     "range": {
+      "dy": [
+       -10,
+       15
+      ],
+      "dx": [
+       -6,
+       6
+      ],
+      "deg": [
+       -4,
+       4
+      ]
+     },
+     "sleep": {
+      "dy": 84
+     }
+    },
+    "last-body": {
+     "what": "The narrow chest with the fire. Use sx and sy for breathing.",
+     "at": [
+      940,
+      285
+     ],
+     "range": {
+      "sx": [
+       0.98,
+       1.04
+      ],
+      "sy": [
+       0.98,
+       1.03
+      ]
+     }
+    },
+    "last-abdomen": {
+     "what": "The pointed abdomen, hanging down like a drop. deg swings it like a pendulum: deg>0 to the left, deg<0 to the right.",
+     "at": [
+      940,
+      320
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ],
+      "sy": [
+       0.97,
+       1.05
+      ]
+     },
+     "sleep": {
+      "deg": -76
+     }
+    },
+    "last-head": {
+     "what": "The head with ears, tusks and trunk. deg tilts it: deg<0 to the left, deg>0 to the right. dy>0 bows it.",
+     "at": [
+      940,
+      222
+     ],
+     "range": {
+      "deg": [
+       -12,
+       12
+      ],
+      "dy": [
+       -5,
+       10
+      ]
+     },
+     "sleep": {
+      "deg": -6,
+      "dy": 12
+     }
+    },
+    "last-ear-far": {
+     "what": "The left ear, like a cape. deg>0 opens it wide and up, deg<0 closes it.",
+     "at": [
+      912,
+      185
+     ],
+     "range": {
+      "deg": [
+       -6,
+       20
+      ],
+      "sx": [
+       0.85,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": -7,
+      "sx": 0.88
+     }
+    },
+    "last-ear-near": {
+     "what": "The right ear, like a cape. deg<0 opens it wide and up, deg>0 closes it.",
+     "at": [
+      968,
+      185
+     ],
+     "range": {
+      "deg": [
+       -20,
+       6
+      ],
+      "sx": [
+       0.85,
+       1.08
+      ]
+     },
+     "sleep": {
+      "deg": 7,
+      "sx": 0.88
+     }
+    },
+    "last-tusk-far": {
+     "what": "The left tusk. deg>0 spreads it outward.",
+     "at": [
+      917,
+      210
+     ],
+     "range": {
+      "deg": [
+       -6,
+       16
+      ]
+     },
+     "sleep": {
+      "deg": 10
+     }
+    },
+    "last-tusk-near": {
+     "what": "The right tusk. deg<0 spreads it outward.",
+     "at": [
+      959,
+      210
+     ],
+     "range": {
+      "deg": [
+       -16,
+       6
+      ]
+     },
+     "sleep": {
+      "deg": -10
+     }
+    },
+    "last-trunk": {
+     "what": "The whole long trunk, hanging from the face. deg>0 swings it out to the left, deg<0 to the right, in front of the fire.",
+     "at": [
+      939.0,
+      206.0
+     ],
+     "range": {
+      "deg": [
+       -8,
+       24
+      ]
+     },
+     "sleep": {
+      "deg": 16
+     }
+    },
+    "last-trunk-mid": {
+     "what": "The lower three quarters of the trunk. deg>0 swings to the left.",
+     "at": [
+      929.8,
+      252.7
+     ],
+     "range": {
+      "deg": [
+       -12,
+       26
+      ]
+     },
+     "sleep": {
+      "deg": 24
+     }
+    },
+    "last-trunk-low": {
+     "what": "The lower half of the trunk. deg>0 swings to the left and up.",
+     "at": [
+      900.2,
+      310.8
+     ],
+     "range": {
+      "deg": [
+       -16,
+       34
+      ]
+     },
+     "sleep": {
+      "deg": 38
+     }
+    },
+    "last-trunk-tip": {
+     "what": "The end of the trunk, like a finger that beckons. deg>0 curls it up.",
+     "at": [
+      904.5,
+      373.6
+     ],
+     "range": {
+      "deg": [
+       -34,
+       38
+      ]
+     },
+     "sleep": {
+      "deg": 20
+     }
+    },
+    "last-leg-f1-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.691
+      }
+     },
+     "at": [
+      925,
+      270
+     ],
+     "sleep": {
+      "dy": 15,
+      "deg": 10.37
+     }
+    },
+    "last-leg-f1-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.422
+      }
+     },
+     "at": [
+      826,
+      432
+     ],
+     "sleep": {
+      "deg": 6.33
+     }
+    },
+    "last-leg-f2-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.643
+      }
+     },
+     "at": [
+      955,
+      270
+     ],
+     "sleep": {
+      "dy": 15,
+      "deg": -9.64
+     }
+    },
+    "last-leg-f2-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.395
+      }
+     },
+     "at": [
+      1062,
+      432
+     ],
+     "sleep": {
+      "deg": -5.92
+     }
+    },
+    "last-leg-f3-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 1.0
+      }
+     },
+     "at": [
+      926,
+      300
+     ],
+     "sleep": {
+      "dy": 15,
+      "deg": 15.0
+     }
+    },
+    "last-leg-f3-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.134
+      }
+     },
+     "at": [
+      878,
+      432
+     ],
+     "sleep": {
+      "deg": -2.01
+     }
+    },
+    "last-leg-f4-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -1.004
+      }
+     },
+     "at": [
+      954,
+      300
+     ],
+     "sleep": {
+      "dy": 15,
+      "deg": -15.07
+     }
+    },
+    "last-leg-f4-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.134
+      }
+     },
+     "at": [
+      1004,
+      432
+     ],
+     "sleep": {
+      "deg": 2.01
+     }
+    },
+    "last-leg-n1-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.392
+      }
+     },
+     "at": [
+      925,
+      282
+     ],
+     "sleep": {
+      "dy": 15,
+      "deg": 5.88
+     }
+    },
+    "last-leg-n1-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.219
+      }
+     },
+     "at": [
+      764,
+      445
+     ],
+     "sleep": {
+      "deg": 3.29
+     }
+    },
+    "last-leg-n2-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.378
+      }
+     },
+     "at": [
+      955,
+      282
+     ],
+     "sleep": {
+      "dy": 15,
+      "deg": -5.67
+     }
+    },
+    "last-leg-n2-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.213
+      }
+     },
+     "at": [
+      1124,
+      445
+     ],
+     "sleep": {
+      "deg": -3.19
+     }
+    },
+    "last-leg-n3-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": 0.286
+      }
+     },
+     "at": [
+      925,
+      294
+     ],
+     "sleep": {
+      "dy": 84,
+      "deg": 24.6
+     }
+    },
+    "last-leg-n3-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": 0.133
+      }
+     },
+     "at": [
+      706,
+      445
+     ],
+     "sleep": {
+      "deg": 14.47
+     }
+    },
+    "last-leg-n4-thigh": {
+     "follows": {
+      "joint": "last-hip",
+      "dy": 1,
+      "deg": {
+       "dy": -0.281
+      }
+     },
+     "at": [
+      955,
+      294
+     ],
+     "sleep": {
+      "dy": 84,
+      "deg": -24.18
+     }
+    },
+    "last-leg-n4-shin": {
+     "follows": {
+      "joint": "last-hip",
+      "deg": {
+       "dy": -0.133
+      }
+     },
+     "at": [
+      1178,
+      445
+     ],
+     "sleep": {
+      "deg": -14.36
+     }
+    },
+    "last-leg-n1-lift": {
+     "what": "The lower part of the near leg on the left, from the knee. deg>0 lifts the foot out and up.",
+     "at": [
+      788,
+      92
+     ],
+     "range": {
+      "deg": [
+       -3,
+       3
+      ]
+     }
+    }
+   },
+   "asleep": [
+    "legs-folded"
+   ],
+   "switches": {
+    "eyes-closed": {
+     "what": "closed eyes",
+     "show": [
+      "last-eyes-closed"
+     ],
+     "hide": [
+      "last-eyes-open",
+      "last-gems"
+     ]
+    },
+    "mouth-open": {
+     "what": "the mouth opens, dark and wide",
+     "show": [
+      "last-mouth-open"
+     ],
+     "hide": [
+      "last-mouth-smile"
+     ]
+    },
+    "light": {
+     "what": "Light shines through the glass and throws spots of coloured light all around. Off is normal. On for short moments.",
+     "show": [
+      "last-light"
+     ],
+     "hide": []
+    },
+    "legs-folded": {
+     "what": "Six of the legs are folded up small. Only while it sleeps, never while it is awake.",
+     "show": [
+      "last-legs-folded"
+     ],
+     "hide": [
+      "last-legs-up"
+     ]
+    }
+   },
+   "ideas": {
+    "idle": "hip sinks and rises very slowly, abdomen swings a little, trunk-tip curls.",
+    "working": "It lowers and lifts hip in a slow dance, trunk, trunk-mid and trunk-low draw circles, abdomen swings against it, light goes on in the rhythm.",
+    "needs-you": "hip comes down to the human, head tilts far, trunk reaches out and trunk-tip beckons twice, then it holds still and looks.",
+    "startled": "hip jerks up, both ears snap open, tusks spread, then everything sinks back slowly.",
+    "celebrating": "hip goes down deep like a curtsy, then up high, ears open wide, light flashes, mouth-open.",
+    "sleeping": "The body has sunk to the ground between its folded legs, the abdomen lies to the side, the eyes are closed and body breathes slowly."
+   },
+   "raise": {
+    "last-leg-n1-lift": {
+     "deg": 130,
+     "sx": 1.2,
+     "sy": 0.35
+    }
+   }
+  }
+ }
+}
