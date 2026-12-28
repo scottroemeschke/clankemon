@@ -8,7 +8,7 @@
 
 ![The window with Home, and an egg on the desktop behind it](../images/linux-home.png)
 
-**Nobody has started it on a real Linux desktop yet.** We develop in WSL, which shows Linux windows on Windows. That's not GNOME and not KDE. [What we saw there](#what-we-saw-ourselves) is in a table of its own. Everything else is only *Built*: it's written, it compiles, and its tests pass.
+**On a real Linux desktop, only the demo was started:** on NixOS 25.11 with Hyprland 0.52. The creature stood above the other windows, but in [a blurred box](#good-to-know) until Hyprland got a rule for it. Nobody has gone through [the whole list](#what-only-a-real-linux-desktop-can-show). We develop in WSL, which shows Linux windows on Windows. That's not GNOME and not KDE. [What we saw there](#what-we-saw-ourselves) is in a table of its own. Everything else is only *Built*: it's written, it compiles, and its tests pass.
 
 ## What works where
 
@@ -17,7 +17,7 @@
 | | GNOME 46 to 50 | KDE Plasma 6 | Sway, Hyprland | A desktop with X11: Xfce, Cinnamon, MATE, i3 |
 |---|---|---|---|---|
 | **How it gets on your screen** | XWayland | XWayland | XWayland, if it's on. It is unless you turned it off | X11 |
-| **See-through, without a frame** | Yes | Yes | Yes | Yes. i3 and other bare ones need a compositor such as picom, or it stands in a black box |
+| **See-through, without a frame** | Yes | Yes | Yes. If Hyprland blurs, it may need [a rule](#good-to-know) | Yes. i3 and other bare ones need a compositor such as picom, or it stands in a black box |
 | **Above all windows** | Yes | Yes | Yes | Yes |
 | **Clicks only on the creature** | Yes | Yes | Yes | Yes |
 | **Dragging, and it remembers where** | Yes | Yes | Yes | Yes |
@@ -155,6 +155,7 @@ It quits the one that runs, and starts the new one. With `--no-open`, it starts 
 ## Good to know
 
 - **A desktop that tiles** leaves the creature alone, because it doesn't manage such windows.
+- **On Hyprland, a blurred box around the creature** comes from `decoration:blur` with `ignore_opacity = true`. This line in `hyprland.conf` takes it away: `windowrule = noblur, class:^$, title:^$, xwayland:1, floating:1`. It means every floating X11 window without a name, because the creature's has none. We tried it with Hyprland 0.52, and other versions may write rules differently. If the box is still there, start Clankemon again.
 - **If the creature is in the way,** *Show or hide* is in its menu and in the tray. Without a tray, start Clankemon again to get it back.
 - **`CLANKEMON_WAYLAND=1`** makes it use Wayland even where X11 is there. That's for trying, and for whoever wants a sharp window more than a creature on the desktop.
 - **A new sound device** is found when the next sound starts.
