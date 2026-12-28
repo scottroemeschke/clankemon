@@ -129,6 +129,19 @@ scripts/linux-install.sh
 
 - **To remove it,** run `scripts/linux-install.sh --remove`. It disconnects your agents first, so that they don't call a program that's gone. Your clankemon stay in `~/.clankemon`.
 
+### With Nix
+
+**NixOS needs its own way, so there's a flake.** It brings the right Rust and all libraries:
+
+```bash
+nix run github:scottroemeschke/clankemon -- --demo 40   # try it: it pretends, and saves nothing
+nix profile install github:scottroemeschke/clankemon    # install it
+```
+
+- **In your own flake,** it's `packages.x86_64-linux.default`.
+- **Install it before you connect an agent.** The agent then gets the link in your profile, which stays the same after an update. With `nix run` alone, it gets a path that Nix deletes one day.
+- **To remove it,** run `clankemon --leave` first. It disconnects your agents.
+
 ### Updating it
 
 **In the folder `clankemon`, run this:**
@@ -181,7 +194,7 @@ It quits the one that runs, and starts the new one. With `--no-open`, it starts 
 | **Sound** | `play.rs` in `clankemon-sound`. It opens the libraries while it runs, so building needs none of them |
 | **The running programs** | `processes.rs` in `clankemon-events` |
 | **The script, the icon and the entry** | `scripts/linux-install.sh` |
-| **GitHub** | `.github/workflows/checks.yml` checks and tests it on Ubuntu, and `linux.yml` runs the script there, [with each pull request](releasing.md#what-happens-when). It installs what the script asks for, with the line that the script prints. Then it takes pictures on an X11 screen without a monitor |
+| **GitHub** | `.github/workflows/checks.yml` checks and tests it on Ubuntu, and `linux.yml` runs the script there, [with each pull request](releasing.md#what-happens-when). It installs what the script asks for, with the line that the script prints. Then it takes pictures on an X11 screen without a monitor. `nix.yml` builds the flake |
 
 **New parts from others:** `ksni` for the tray, `x11rb` for X11, `zbus` for D-Bus, `oo7` for the keyring, `libloading` for the sound libraries. GPUI already brought all of them except `ksni`.
 

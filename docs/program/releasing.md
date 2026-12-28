@@ -7,7 +7,7 @@
 | When | What runs |
 |---|---|
 | **A push to `main`** | [The checks](#the-checks) |
-| **A pull request** | The checks, and the builds on a Mac and on Linux, with pictures |
+| **A pull request** | The checks, and the builds on a Mac and on Linux, with pictures. If it changes the flake or what that depends on, also the build with Nix |
 | **A tag** | Nothing yet |
 
 ### The checks
