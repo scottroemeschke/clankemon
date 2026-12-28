@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit reads each pull request and says what looks wrong. It only reviews: it can't approve, and what would let it
+# write code is off. The rules of the project are in AGENTS.md, which it reads by itself.
+language: en-US
+tone_instructions: Short and plain. Say what breaks, for whom, and how to see it. No praise, and nothing that's only a matter of taste.
+reviews:
+  profile: chill
+  auto_approvals:
+    enabled: false
+  poem: false
+  in_progress_fortune: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  suggested_labels: false
+  suggested_reviewers: false
+  related_issues: false
+  related_prs: false
+  # Everything here is made with AI, and that's fine.
+  slop_detection:
+    enabled: false
+  auto_review:
+    enabled: true
+    drafts: false
+  # Thousands of drawings, and what a program made.
+  path_filters:
+    - "!docs/clankemon/art/**"
+    - "!docs/clankemon.md"
+    - "!crates/clankemon-art/data/**"
+    - "!crates/clankemon-art/eggs/**"
+    - "!crates/clankemon-sound/recipes/**"
+    - "!site/art/**"
+    - "!**/*.svg"
+    - "!**/*.lock"
+    - "!**/pnpm-lock.yaml"
+  path_instructions:
+    - path: ".github/**"
+      instructions: >-
+        Security comes first. Only website.yml may use a secret, and only in the environment production. Report any
+        pull_request_target or workflow_run, any permission beyond contents: read outside of the last job in release.yml,
+        any action that isn't pinned to a full commit, and any text from outside that gets into a command.
+    - path: "server/**"
+      instructions: >-
+        It runs on Cloudflare and gets data from strangers. Report anything that stores or logs an IP address or a text
+        that isn't on the list in src/messages.ts, and anything that lets one sender fill the database.
+    - path: "crates/clankemon-hook/**"
+      instructions: >-
+        A coding agent runs this on every event. It must never print, fail, or take longer than a second in the command hook.
+    - path: "crates/clankemon-events/**"
+      instructions: >-
+        Everybody may read a log: only fixed words and numbers, never a text, path or name from the user, an agent or a
+        service. Hooks arrive in the wrong order, so a change in Sessions needs a test.
+    - path: "crates/clankemon-mind/**"
+      instructions: >-
+        Each text that's sent to a model has to go through secrets::remove. What's sent, and when, has to fit
+        docs/program/privacy.md.
+    - path: "crates/clankemon-desktop/**"
+      instructions: >-
+        windows.rs, mac.rs and linux.rs have the same functions. Say so if a change is missing in one of them.
+    - path: "scripts/**"
+      instructions: >-
+        People run these on their own computer. mac-app.sh has to work with Bash 3.2. Report anything that could delete
+        or overwrite something that isn't ours, or that needs sudo.
+  # It reviews. It doesn't write.
+  finishing_touches:
+    unit_tests:
+      enabled: false
+    simplify:
+      enabled: false
+    autofix:
+      enabled: false
+    fix_ci:
+      enabled: false
+    resolve_merge_conflict:
+      enabled: false
+  tools:
+    # Our own checks run them, or our texts are meant to be like that.
+    clippy:
+      enabled: false
+    markdownlint:
+      enabled: false
+    languagetool:
+      enabled: false
+chat:
+  art: false
+issue_enrichment:
+  auto_enrich:
+    enabled: false
+  planning:
+    enabled: false
