@@ -4,7 +4,19 @@
 name: Linux
 
 on:
+  # Only for what goes into the program here. checks.yml looks at everything, always.
   pull_request:
+    paths:
+      - crates/**
+      - "!crates/clankemon-desktop/src/*mac.rs"
+      - "!crates/clankemon-desktop/src/windows.rs"
+      - "!crates/clankemon-desktop/src/start_menu.rs"
+      - mods/**
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain.toml
+      - scripts/linux-install.sh
+      - .github/workflows/linux.yml
   workflow_dispatch:
 
 permissions:
