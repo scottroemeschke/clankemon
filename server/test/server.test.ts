@@ -2,9 +2,11 @@ import { createExecutionContext, createScheduledController, waitOnExecutionConte
 import { env } from 'cloudflare:workers'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import examples from '../../crates/clankemon-counts/examples.json'
+import { A_DAY } from '../src/a-day.ts'
+import { fake } from '../src/fake.ts'
 import server from '../src/index.ts'
 import type { Numbers } from '../src/sums.ts'
-import { weekOf } from '../src/week.ts'
+import { startOf, weekOf } from '../src/week.ts'
 
 type Sent = Record<string, unknown>
 
@@ -15,8 +17,11 @@ const [started, firstEgg, week, fromSource, fromDownload] = examples as unknown 
 let sender = 0
 const once = () => crypto.randomUUID().replaceAll('-', '')
 
-async function call(path: string, init: RequestInit = {}, settings: object = {}) {
-  const context = createExecutionContext()
+/** Somebody who came through Cloudflare's login. */
+const access = { aud: 'ours', getIdentity: async () => undefined }
+
+async function call(path: string, init: RequestInit = {}, settings: object = {}, by: object = { access }) {
+  const context = Object.defineProperties(createExecutionContext(), Object.getOwnPropertyDescriptors(by))
   const request = new Request(`https://counts.test${path}`, init) as Request<unknown, IncomingRequestCfProperties>
   const answer = await server.fetch(request, { ...env, ...settings }, context)
   await waitOnExecutionContext(context)
@@ -217,13 +222,14 @@ describe('the numbers', () => {
       crashes: { '1.0.0': 2 }
     })
     const text = await (await call('/')).text()
-    expect(text).toContain('<b>3</b> people used it')
+    expect(text).toContain('<p class="big">3</p>')
+    expect(text).toContain('Linux, GNOME')
     expect(text).not.toContain('game.rs')
   })
 
   it('starts with nothing', async () => {
     expect(await numbers()).toEqual({})
-    expect(await (await call('/')).text()).toContain('nothing yet')
+    expect(await (await call('/')).text()).toContain('Nothing yet')
   })
 
   it('knows in which week a day is', () => {
@@ -231,6 +237,106 @@ describe('the numbers', () => {
     for (const [day, name] of Object.entries(weeks)) {
       expect([day, weekOf(Date.parse(day)), weekOf(Date.parse(day) + DAY - 1)]).toEqual([day, name, name])
     }
+  })
+})
+
+describe('the dashboard', () => {
+  it('is only there after the login, and sending works without it', async () => {
+    const stranger = {}
+    for (const path of ['/', '/?fake', '/numbers', '/send/../', '//', '/admin']) {
+      const answer = await call(path, {}, {}, stranger)
+      expect([path, answer.status, await answer.text()]).toEqual([path, 404, ''])
+    }
+    // Whoever only claims it, isn't in.
+    const headers = { 'cf-access-jwt-assertion': 'a.b.c', cookie: 'CF_Authorization=a.b.c', host: 'localhost' }
+    expect((await call('/', { headers }, {}, stranger)).status).toBe(404)
+    const body = JSON.stringify(started)
+    const sent = { method: 'POST', body, headers: { 'content-length': String(body.length) } }
+    expect((await call('/send', sent, {}, stranger)).status).toBe(204)
+  })
+
+  it('isn’t kept anywhere, and runs no script', async () => {
+    const answer = await call('/?fake')
+    expect(answer.headers.get('cache-control')).toBe('private, no-store')
+    expect(answer.headers.get('content-security-policy')).toContain("default-src 'none'")
+    expect(answer.headers.has('access-control-allow-origin')).toBe(false)
+    expect(await answer.text()).not.toMatch(/<script|https?:|NaN|undefined|Infinity/)
+  })
+
+  it('shows fake data only when asked, and says so', async () => {
+    await send(started)
+    await nextHour()
+    const [real, made] = await Promise.all(['/', '/?fake'].map(async (path) => (await call(path)).text()))
+    expect(real).toContain('<p class="big">1</p>')
+    expect(real).not.toContain('This is fake data')
+    expect(real).toContain('aria-checked="false" href="/?fake"')
+    expect(made).toContain('This is fake data')
+    expect(made).toContain('aria-checked="true" href="/"')
+    expect(await numbers(), 'it saves nothing').toEqual({ [weekOf(Date.now())]: expect.anything() })
+  })
+
+  it('has fake data that fits together', () => {
+    for (const now of [Date.UTC(2026, 11, 29), Date.UTC(2027, 0, 4), Date.UTC(2027, 7, 1)]) {
+      const { weeks } = fake(now)
+      expect(Object.keys(weeks).at(-1)).toBe(weekOf(now))
+      for (const [name, all] of Object.entries(weeks)) {
+        const sum = (what: string) => Object.values(all[what] ?? {}).reduce((a, b) => a + b, 0)
+        const people = all.messages!.started! + all.messages!.week!
+        expect([sum('system'), sum('version'), sum('build'), sum('ai')], name).toEqual(Array(4).fill(people))
+        expect([sum('started_in'), sum('eggs')], name).toEqual(Array(2).fill(all.messages!.week))
+        expect(sum('crashes')).toBe(all.messages!.crash)
+        for (const [from, count] of Object.entries(all.started_in!)) {
+          expect(count).toBeLessThanOrEqual(weeks[from]!.messages!.started!)
+        }
+      }
+    }
+  })
+
+  it('works with every number of weeks, and with strange addresses', async () => {
+    for (const path of ['/?weeks=8', '/?weeks=26', '/?weeks=0', '/?weeks=-1', '/?weeks=abc', '/?weeks=1e9', '/?fake=%3Cscript%3E&weeks=%22']) {
+      const answer = await call(`${path}&fake`)
+      expect([path, answer.status]).toEqual([path, 200])
+      expect(await answer.text()).not.toMatch(/<script|NaN|undefined|Infinity/)
+    }
+  })
+
+  it('knows when a week starts', () => {
+    for (const day of ['2026-01-01', '2026-12-28', '2027-01-03', '2027-01-04', '2028-02-29', '2020-12-31']) {
+      const start = startOf(weekOf(Date.parse(day)))
+      expect(new Date(start).getUTCDay(), day).toBe(1)
+      expect(Date.parse(day) - start, day).toBeGreaterThanOrEqual(0)
+      expect(Date.parse(day) - start, day).toBeLessThan(7 * DAY)
+    }
+  })
+})
+
+describe('a flood', () => {
+  const rows = async () => (await env.DB.prepare('SELECT count(*) AS n FROM messages').first<number>('n'))!
+  const isFull = (day: string, what: string, count: number) =>
+    env.DB.prepare('INSERT INTO today (day, what, count) VALUES (?, ?, ?)').bind(day, what, count).run()
+
+  it('ends when the day is full, for everybody, and the next day it goes on', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 1, 1, 12) })
+    await isFull('2027-02-01', 'all', A_DAY.all - 1)
+    expect((await send({ ...started, once: once() })).status).toBe(204)
+    for (let i = 0; i < 3; i++) expect((await send({ ...started, once: once() })).status).toBe(429)
+    expect(await rows()).toBe(1)
+    vi.setSystemTime(Date.UTC(2027, 1, 2, 0, 1))
+    expect((await send({ ...started, once: once() })).status).toBe(204)
+    await nextHour()
+    const days = await env.DB.prepare('SELECT DISTINCT day FROM today').all<Sent>()
+    expect(days.results).toEqual([{ day: '2027-02-02' }])
+  })
+
+  it('of crashes doesn’t stop the rest', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 1, 3, 12) })
+    await isFull('2027-02-03', 'crash', A_DAY.crash)
+    expect((await send(fromSource)).status).toBe(429)
+    expect((await send(fromDownload)).status).toBe(429)
+    expect((await send(started)).status).toBe(204)
+    expect(await rows()).toBe(1)
   })
 })
 

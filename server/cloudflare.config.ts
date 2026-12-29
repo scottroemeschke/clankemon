@@ -7,11 +7,14 @@ export default defineConfig({
     name: 'clankemon-counts',
     entrypoint: 'src/index.ts',
     compatibilityDate: '2026-12-26',
-    // Its address. The domain is in the same account, and the first release connects it.
-    domains: ['counts.clankemon.dev'],
+    // The program sends to the first one. The dashboard is on the second one, behind Cloudflare's login. The domain is in
+    // the same account, and the first release connects both.
+    domains: ['counts.clankemon.dev', 'stats.clankemon.dev'],
     workersDev: false,
     // A preview would be a second address that writes into the same database.
     previewUrls: false,
+    // One message takes a few. More is a mistake, or somebody who wants us to pay.
+    limits: { cpuMs: 100 },
     env: {
       DB: bindings.d1({
         name: 'clankemon-counts',

@@ -14,7 +14,15 @@ CREATE TABLE messages (
 CREATE INDEX by_week ON messages (week, kind);
 CREATE INDEX waiting ON messages (waits) WHERE waits = 1;
 
--- What stays after three months, and what everybody can see.
+-- How much came today, of everybody together. It's only there so that a flood of messages ends. Older days are deleted.
+CREATE TABLE today (
+  day TEXT NOT NULL,
+  what TEXT NOT NULL,
+  count INTEGER NOT NULL,
+  PRIMARY KEY (day, what)
+) STRICT, WITHOUT ROWID;
+
+-- What stays after three months, and what the dashboard shows.
 CREATE TABLE sums (
   week TEXT NOT NULL,
   what TEXT NOT NULL,

@@ -4,7 +4,7 @@
   "description": "Counts how many people use Clankemon, and hands crashes on to Sentry",
   "type": "module",
   "scripts": {
-    "dev": "cf d1 migrations apply $(node database.ts) --local && cf dev -- --port 8790",
+    "dev": "cf d1 migrations apply $(node database.ts) --local && cf dev -- --port 8790 --local-upstream localhost:8790",
     "site": "wrangler dev --assets ../site --port 8791 --compatibility-date 2026-12-26",
     "test": "vitest run",
     "types": "cf workers types",

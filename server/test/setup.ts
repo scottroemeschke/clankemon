@@ -6,5 +6,5 @@ const { DB, MIGRATIONS } = env as typeof env & { MIGRATIONS: Parameters<typeof a
 
 beforeEach(async () => {
   await applyD1Migrations(DB, MIGRATIONS)
-  await DB.batch([DB.prepare('DELETE FROM messages'), DB.prepare('DELETE FROM sums')])
+  await DB.batch([DB.prepare('DELETE FROM messages'), DB.prepare('DELETE FROM sums'), DB.prepare('DELETE FROM today')])
 })

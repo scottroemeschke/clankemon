@@ -42,7 +42,10 @@ async function count(db: D1Database, week: string) {
 export async function tidyUp(db: D1Database, now: number) {
   await count(db, weekOf(now - WEEK))
   await count(db, weekOf(now))
-  await db.prepare('DELETE FROM messages WHERE week < ?').bind(weekOf(now - KEEPS * WEEK)).run()
+  await db.batch([
+    db.prepare('DELETE FROM messages WHERE week < ?').bind(weekOf(now - KEEPS * WEEK)),
+    db.prepare('DELETE FROM today WHERE day < ?').bind(new Date(now).toISOString().slice(0, 10))
+  ])
 }
 
 export type Numbers = { weeks: Record<string, Record<string, Record<string, number>>> }
