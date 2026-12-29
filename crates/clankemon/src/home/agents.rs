@@ -1,6 +1,11 @@
 //! The agents that you connect, and the folders where nobody looks. The same page is step 2 of the first start.
 
-use std::{collections::HashMap, path::PathBuf, time::Duration};
+use std::{
+    collections::HashMap,
+    ffi::OsStr,
+    path::{Path, PathBuf},
+    time::Duration,
+};
 
 use clankemon_desktop::autostart;
 use clankemon_events::{
@@ -560,12 +565,38 @@ pub fn hook_program() -> anyhow::Result<PathBuf> {
     let program = std::env::current_exe()?.with_file_name(&name);
     clankemon_desktop::stays(&program)?;
     anyhow::ensure!(program.is_file(), "{name} is missing. It should be here: {}", program.display());
-    Ok(program)
+    Ok(on_path(&program, &std::env::var_os("PATH").unwrap_or_default()).unwrap_or(program))
+}
+
+/// The same program as a link in a folder of `PATH`. With Nix, our own folder has another name after each update, and
+/// the old one is deleted later. The link stays, so that's what an agent should call.
+fn on_path(program: &Path, folders: &OsStr) -> Option<PathBuf> {
+    let (name, real) = (program.file_name()?, program.canonicalize().ok()?);
+    let mut links = std::env::split_paths(folders).filter(|f| f.is_absolute()).map(|f| f.join(name));
+    links.find(|link| link.canonicalize().is_ok_and(|to| to == real))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(unix)]
+    #[test]
+    fn an_agent_calls_the_link_that_stays() {
+        let home = std::env::temp_dir().join(format!("clankemon-on-path-{}", std::process::id()));
+        let [real, link, other] = ["store", "profile", "other"].map(|name| home.join(name));
+        for folder in [&real, &link, &other] {
+            std::fs::create_dir_all(folder).unwrap();
+        }
+        let program = real.join("clankemon-hook");
+        std::fs::write(&program, "").unwrap();
+        std::fs::write(other.join("clankemon-hook"), "").unwrap();
+        std::os::unix::fs::symlink(&program, link.join("clankemon-hook")).unwrap();
+        let folders = |all: &[&PathBuf]| std::env::join_paths(all).unwrap();
+        assert_eq!(on_path(&program, &folders(&[&other, &link])), Some(link.join("clankemon-hook")));
+        assert_eq!(on_path(&program, &folders(&[&other])), None);
+        std::fs::remove_dir_all(home).unwrap();
+    }
 
     #[test]
     fn a_folder_in_linux_is_short() {
