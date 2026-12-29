@@ -8,7 +8,8 @@ desktop='crates/clankemon-desktop/src'
 program='^(crates/|mods/|Cargo\.toml$|Cargo\.lock$|rust-toolchain\.toml$)'
 # $1: the system. $2: the files that only the others have. $3: what else belongs to it.
 says() {
-  if grep -E "$program" <<< "$files" | grep -qvE "^$desktop/($2)\.rs$" || grep -qE "^($3)$" <<< "$files"; then
+  # Not -q after the pipe: it stops at the first line, and with many files, the grep before it then fails.
+  if grep -E "$program" <<< "$files" | grep -vE "^$desktop/($2)\.rs$" > /dev/null || grep -qE "^($3)$" <<< "$files"; then
     echo "$1=true"
   else
     echo "$1=false"
