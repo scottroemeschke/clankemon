@@ -6,6 +6,7 @@ use std::{
     fs,
     io::Write as _,
     path::{Path, PathBuf},
+    time::{Duration, Instant},
 };
 
 use anyhow::Result;
@@ -21,6 +22,9 @@ const FILE: &str = "counts.json";
 const SENT: &str = "sent.jsonl";
 /// The server may be gone forever.
 const MOST: usize = 10;
+/// How long nobody tries again when the server can't be reached: first this long, then twice as long each time, up to
+/// the second one. Your agent does something every second, and each time would be another try.
+const PAUSE: (Duration, Duration) = (Duration::from_mins(10), Duration::from_hours(12));
 /// An agent ran with `DO_NOT_TRACK`. We only see that while it works, so it counts for a while.
 const REMEMBERS: i64 = 7;
 
@@ -91,6 +95,8 @@ pub struct Counts {
     is_forbidden: bool,
     /// Those that are on their way right now.
     on_the_way: HashSet<String>,
+    /// Until when nobody tries again, and how long this pause is. A new start tries at once.
+    pause: Option<(Instant, Duration)>,
 }
 
 /// `today` always counts the days from January 1, 1970.
@@ -103,6 +109,7 @@ impl Counts {
             kept: kept.unwrap_or_default(),
             is_forbidden,
             on_the_way: HashSet::new(),
+            pause: None,
         };
         counts.change(today, |kept, sends| {
             let before = kept.runs.take();
@@ -156,6 +163,7 @@ impl Counts {
     }
 
     pub fn choose(&mut self, sends: bool, is_connected: bool, ai: Ai, today: i64) {
+        self.pause = None;
         self.change(today, |kept, _| {
             kept.choice = Some(Choice { sends, list: LIST });
             kept.asked = LIST;
@@ -226,16 +234,20 @@ impl Counts {
     /// What should go out now: its number, and the text for [`crate::send`]. First, each one is written into the file
     /// that you can look into. If that doesn't work, it isn't sent.
     pub fn take(&mut self, today: i64) -> Vec<(String, String)> {
-        if !self.sends(today) {
+        self.take_at(today, Instant::now())
+    }
+
+    fn take_at(&mut self, today: i64, now: Instant) -> Vec<(String, String)> {
+        if !self.sends(today) || self.pause.is_some_and(|(until, _)| now < until) {
             return Vec::new();
         }
         let list = self.kept.choice.map_or(0, |choice| choice.list);
-        let now = week::of(today);
+        let this_week = week::of(today);
         let (mut ready, home, on_the_way) = (Vec::new(), self.home.clone(), self.on_the_way.clone());
         self.change(today, |kept, _| {
             // A week that's over isn't sent later: it would count for the wrong one.
             let is_over = |w: &Waiting| {
-                w.week != now && matches!(w.message.what, What::Week { .. } | What::Started { .. })
+                w.week != this_week && matches!(w.message.what, What::Week { .. } | What::Started { .. })
             };
             kept.waiting.retain(|w| !is_over(w) && w.message.body(list).is_some());
             for waiting in kept.waiting.iter_mut().filter(|w| !on_the_way.contains(&w.message.once)) {
@@ -252,9 +264,18 @@ impl Counts {
 
     /// What came of the message with this number.
     pub fn answered(&mut self, once: &str, answer: Answer, today: i64) {
+        self.answered_at(once, answer, today, Instant::now());
+    }
+
+    fn answered_at(&mut self, once: &str, answer: Answer, today: i64, now: Instant) {
         self.on_the_way.remove(once);
         if answer != Answer::Later {
+            self.pause = None;
             self.change(today, |kept, _| kept.waiting.retain(|w| w.message.once != once));
+        } else if self.pause.is_none_or(|(until, _)| until <= now) {
+            // The others that didn't arrive together with it don't make it longer.
+            let long = self.pause.map_or(PAUSE.0, |(_, long)| (long * 2).min(PAUSE.1));
+            self.pause = Some((now + long, long));
         }
     }
 

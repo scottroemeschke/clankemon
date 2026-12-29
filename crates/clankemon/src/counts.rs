@@ -3,7 +3,7 @@
 
 use std::path::PathBuf;
 
-use clankemon_counts::{Ai, Counts, State, address, send};
+use clankemon_counts::{Ai, Answer, Counts, State, address, send};
 use clankemon_mind::{Settings, Uses};
 use gpui::{App, AppContext as _, BorrowAppContext as _, Global};
 
@@ -114,7 +114,7 @@ fn way(ai: &Settings) -> Ai {
     }
 }
 
-/// Whatever still waits. What doesn't arrive now is sent with the next message, or at the next start.
+/// Whatever still waits. What doesn't arrive now is sent after a pause, or at the next start.
 fn send_all(cx: &mut App) {
     let mut ready = Vec::new();
     change(cx, |counts, today| ready = counts.take(today));
@@ -122,8 +122,14 @@ fn send_all(cx: &mut App) {
         return;
     }
     cx.spawn(async move |cx| {
+        let mut is_there = true;
         for (once, body) in ready {
-            let answer = cx.background_spawn(async move { send(address(), &body) }).await;
+            // If the first one can't get through, the others can't either.
+            let answer = match is_there {
+                true => cx.background_spawn(async move { send(address(), &body) }).await,
+                false => Answer::Later,
+            };
+            is_there = answer != Answer::Later;
             cx.update(|cx| change(cx, |counts, today| counts.answered(&once, answer, today)));
         }
     })

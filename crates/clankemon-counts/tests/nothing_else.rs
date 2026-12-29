@@ -97,6 +97,44 @@ fn nothing_else_gets_out() {
     assert!(everything.contains("\"part\":\"unknown\""), "a thread with a strange name");
 }
 
+/// Our server may not exist yet, or not anymore. Then nothing crashes, and it's only tried again later.
+#[test]
+fn a_server_that_isnt_there_is_no_problem() {
+    let closed = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap();
+    assert_eq!(send(&format!("http://{closed}/send"), "{}"), Answer::Later, "nobody listens");
+    assert_eq!(send("https://counts.clankemon.invalid/send", "{}"), Answer::Later, "no such name");
+    assert_eq!(send("", "{}"), Answer::Later, "no address");
+
+    for (says, answer) in [
+        ("HTTP/1.1 503 Busy\r\ncontent-length: 0\r\n\r\n", Answer::Later),
+        ("HTTP/1.1 530 No such site\r\ncontent-length: 4\r\n\r\n1016", Answer::Later),
+        ("HTTP/1.1 302 Log in\r\nlocation: http://127.0.0.1:1/\r\ncontent-length: 0\r\n\r\n", Answer::Later),
+        ("HTTP/1.1 404 Gone\r\ncontent-length: 13\r\n\r\n<html></html>", Answer::Refused),
+        ("this isn't even HTTP\r\n\r\n", Answer::Later),
+        ("", Answer::Later),
+    ] {
+        let server = TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = format!("http://{}/send", server.local_addr().unwrap());
+        std::thread::scope(|scope| {
+            scope.spawn(|| {
+                let (mut stream, _) = server.accept().unwrap();
+                _ = stream.read(&mut [0; 4096]);
+                _ = stream.write_all(says.as_bytes());
+            });
+            assert_eq!(send(&address, "{}"), answer, "{says:?}");
+        });
+    }
+}
+
+#[test]
+#[ignore = "it takes 15 seconds"]
+fn a_server_that_says_nothing_is_given_up() {
+    let server = TcpListener::bind("127.0.0.1:0").unwrap();
+    let start = std::time::Instant::now();
+    assert_eq!(send(&format!("http://{}/send", server.local_addr().unwrap()), "{}"), Answer::Later);
+    assert!((14..20).contains(&start.elapsed().as_secs()), "{:?}", start.elapsed());
+}
+
 /// A week with everything that could go wrong.
 #[test]
 #[ignore = "only for the test above"]

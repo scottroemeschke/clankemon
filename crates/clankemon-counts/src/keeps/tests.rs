@@ -161,6 +161,31 @@ fn what_didnt_arrive_is_sent_again_but_not_a_week_thats_over() {
 }
 
 #[test]
+fn while_the_server_is_gone_it_hardly_ever_tries() {
+    let folder = Folder::new("gone");
+    let mut counts = folder.open(MONDAY);
+    counts.choose(true, true, Ai::Off, MONDAY);
+    counts.hatched(MONDAY);
+    // An agent that does something every second for two days.
+    let (start, mut tries) = (Instant::now(), Vec::new());
+    for second in 0..2 * 24 * 60 * 60 {
+        let now = start + Duration::from_secs(second);
+        let ready = counts.take_at(MONDAY, now);
+        if !ready.is_empty() {
+            assert_eq!(ready.len(), 2);
+            tries.push(second / 60);
+            ready.iter().for_each(|(once, _)| counts.answered_at(once, Answer::Later, MONDAY, now));
+        }
+    }
+    assert_eq!(tries, [0, 10, 30, 70, 150, 310, 630, 1270, 1990, 2710]);
+    // It's back.
+    let now = start + Duration::from_hours(72);
+    let ready = counts.take_at(MONDAY, now);
+    ready.iter().for_each(|(once, _)| counts.answered_at(once, Answer::Arrived, MONDAY, now));
+    assert!(ready.len() == 2 && counts.pause.is_none() && counts.take_at(MONDAY, now).is_empty());
+}
+
+#[test]
 fn without_the_file_that_shows_it_nothing_is_sent() {
     let folder = Folder::new("unseen");
     let mut counts = folder.open(MONDAY);

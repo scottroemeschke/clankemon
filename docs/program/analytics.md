@@ -83,7 +83,7 @@ This is a whole message:
 | **`--demo`,** a debug build, tests | Never, and there's no switch |
 | **Built with `--no-default-features`** | The code isn't in there. The step and the switch are gone |
 | **No address for the server** | The same as in the demo. That's how it is today |
-| **No internet** | It tries again with the next message, and at the next start. A week that's over isn't sent later |
+| **No internet, or our server is gone** | You notice nothing. It tries again after 10 minutes, then after 20, and so on up to 12 hours, and at the next start. A week that's over isn't sent later |
 
 ## Crash reports
 
