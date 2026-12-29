@@ -165,13 +165,15 @@ impl Project {
     fn make(&self, version: Version) -> Result<()> {
         let (tag, now) = (format!("v{version}"), self.version()?);
         let is_final = version.stage == Stage::Final;
-        ensure!(version >= now, "{version} is older than {now}");
         ensure!(self.git(&["branch", "--show-current"])? == "main", "releases are made on main");
         ensure!(self.git(&["status", "--porcelain"])?.is_empty(), "there are changes that aren't committed");
         self.git(&["fetch", "--quiet", "--tags", "origin", "main"])?;
         let (has_all, _) = self.asked_git(&["merge-base", "--is-ancestor", "origin/main", "HEAD"])?;
         ensure!(has_all, "GitHub has something that you don't: git pull");
         ensure!(self.git(&["tag", "--list", &tag])?.is_empty(), "{tag} is there already");
+        // Before the first version, Cargo.toml already says which one it'll be, and nobody has that yet.
+        let is_out = !self.git(&["tag", "--list", &format!("v{now}")])?.is_empty();
+        ensure!(version >= now || !is_out, "{version} is older than {now}");
         ensure!(
             !is_final || !self.read("README.md")?.contains("<address>"),
             "README.md still has <address> in it: docs/program/releasing.md says what goes there"
@@ -342,6 +344,8 @@ mod tests {
         here.git(&["clone", "--quiet", "--bare", ".", origin.to_str().unwrap()]).unwrap();
         here.git(&["remote", "add", "origin", origin.to_str().unwrap()]).unwrap();
 
+        here.make("0.1.0-prealpha.1".parse().unwrap()).expect("nobody has 0.1.0 yet");
+        assert_eq!(here.version().unwrap().to_string(), "0.1.0-prealpha.1");
         here.make("0.2.0-rc.1".parse().unwrap()).unwrap();
         assert!(!here.read("CHANGELOG.md").unwrap().contains("0.2.0"));
         assert!(here.make("0.1.0".parse().unwrap()).is_err(), "older");
