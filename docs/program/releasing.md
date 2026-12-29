@@ -1,40 +1,71 @@
 # Releasing
 
-**GitHub only checks. It publishes nothing, and has no secrets.** There's no version to download yet. This page says what the checks do, how the maintainer makes a version and publishes the website, and how both are kept safe.
+**The maintainer makes a version with `just release 1.2.0` and pushes its tag. GitHub builds it for each system and puts it online.** This page says what happens then, how the website gets online, and why nobody else can do either.
 
 ## What happens when
 
 | When | What runs |
 |---|---|
-| **A push to `main`** | [The checks](#the-checks) |
-| **A pull request** | The checks, and the builds on a Mac and on Linux, with pictures. If it changes the flake or what that depends on, also the build with Nix |
-| **A tag** | Nothing yet |
+| **A push to `main`** | [The checks](#the-checks). If `site` changed, also [the website](#the-website) |
+| **A pull request** | The checks. If it changes what goes into the program, also the builds on a Mac and on Linux, with pictures: a change in `docs`, `site` or `server` alone doesn't start them, and one only in `linux.rs` starts no Mac. If it changes how a version is packed, also all three files for downloading. If it changes the flake or what that depends on, also the build with Nix |
+| **A tag `v1.2.0-prealpha.1`,** or `-alpha.1`, `-beta.1`, `-rc.1` | [The release](#a-release), as a prerelease. *Latest* stays as it is |
+| **A tag `v1.2.0`** | The release, as *Latest* |
+| ***Run workflow*** on *Website* | The website, as it is on `main` |
+| ***Run workflow*** on *Release* | Only the files for downloading, for trying them. Nothing is released |
+
+### A release
+
+**It goes through these steps, and stops at the first one that fails:**
+
+1. **Is it a version?** It has to be on `main`, be the one in `Cargo.toml`, and have its text in `CHANGELOG.md`.
+2. **The checks.**
+3. **The files,** each built and tried on its own system, with [the licenses of others](#the-licenses-of-others):
+
+   | System | File |
+   |---|---|
+   | **Windows** | `Clankemon-Setup-1.2.0.exe`, an installer |
+   | **Linux,** x86-64 | `Clankemon-1.2.0-linux-x86_64.tar.gz`, with `install.sh` in it. It's built on Ubuntu 22.04, so that older systems can start it too |
+   | **Mac,** Apple's chips | `Clankemon-1.2.0-mac-arm64.zip`, with `Clankemon.app` in it |
+
+4. **The page of the version,** with the files, a proof that GitHub made them from this code, and the text. GitHub adds the source code by itself.
+
+- **The website comes before the program.** If a version does something else than [the texts about privacy](analytics.md#what-changes-with-the-address) say, put the new texts online before you push the tag.
+- **If something fails,** fix it and make the next version. For a problem that isn't ours, such as a service that's down, press *Re-run failed jobs*.
+- **The text comes from `cargo run -p clankemon-tools -- release --notes v1.2.0`:** how finished it is, which file is for whom, and what's new from `CHANGELOG.md`. Look at it before you push the tag.
+
+### The website
+
+**When something in `site` changed on `main`, `website.yml` puts it online, and waits until the maintainer says yes on the page of the run.** So a text about something new belongs on `main` when people can have it. If a newer change comes before the yes, only that one waits. *Run workflow* does the same without a change. Until [there's a key](#the-key-for-the-website), it does nothing. By hand, it's `just publish-website`.
+
+**The server for the counts isn't in it.** It needs more rights, so only the maintainer publishes that, with `just publish`.
 
 ### The checks
 
 **One job on Linux:** format, clippy, all tests, the server's tests, and whether both Workers could be published. It keeps what it built, so it should take a few minutes, and about 20 the first time. On your computer, that's `just check` and `just check-server`.
 
-### Why nobody gets in through them
+### Why nobody else gets in
 
-- **There's nothing to steal.** The project has no secret at GitHub, above all no token for Cloudflare. Whoever takes over a workflow only gets a computer that's deleted afterwards.
-- **A workflow can only read the project,** and only what everybody can read anyway. `permissions` says so in each file, and it's the default in the settings.
+- **There's one secret, and it can do one thing:** update the website. It can't touch another Worker, a domain, the server or the database, and it ends after 90 days.
+- **Only `website.yml` gets it,** only from `main`, and only after the maintainer said yes. A pull request never does.
+- **Everything else can only read the project.** `permissions` says so in each file, and it's the default in the settings. Only the last job of a release may write, and it runs no code by others.
 - **They start with `pull_request`,** never with `pull_request_target` or `workflow_run`, which would run a stranger's code with our rights.
 - **Someone from outside waits for a yes** before their pull request runs anything.
 - **Each action is pinned to one exact commit,** and GitHub refuses any that isn't. Only those by GitHub and `Swatinem/rust-cache` are allowed. Dependabot says once a month if there's a newer one.
 - **No text from outside gets into a command,** such as the title of a pull request or the name of a branch.
 
-**If you change a workflow, all of that has to stay true.** Anything that needs a secret doesn't belong into it.
+**If you change a workflow, all of that has to stay true.**
 
 ### The licenses of others
 
-**About 400 crates by others are in the program for Windows, and Rust's own library. Most of their licenses ask that their text comes along.** So `clankemon-tools licenses` writes `THIRD-PARTY-LICENSES.txt`, 400 KB, and the installer puts it beside the program. *Open the licenses*, under *Settings*, *Program*, shows it.
+**About 400 crates by others are in each program, and Rust's own library. Most of their licenses ask that their text comes along.** So `clankemon-tools licenses` writes `THIRD-PARTY-LICENSES.txt`, 400 KB, and it's in each file for downloading. *Open the licenses*, under *Settings*, *Program*, shows it.
 
 - **It's made for each version** and never committed, so it always fits what's in the program.
 - **It stops if a license isn't fine for a program under MIT,** such as the GPL, or if a crate doesn't say its license. The checks ask for that too. Which ones are fine is the list `FINE` in the script.
 - **It takes everything from the sources of the crates,** also from comments in the code. Some only say MIT, Apache or MPL and forgot the text. Then it takes the one in `crates/clankemon-tools/licenses/`.
 - **Nothing has the GPL.** GPUI and its parts are under Apache 2.0, in what they say, in their files and in their code.
+- **On Linux, one crate has parts under the LGPL:** `wayland-protocols-plasma`, KDE's descriptions of what its desktop can do. GPUI needs it. The LGPL allows that as long as people can build the program again with another version of it, and everybody has our whole source.
 - **`symphonia`, which plays the music, is under the MPL 2.0.** That's fine as long as we don't change it and say where its source is, which the file does.
-- **It's only about Windows.** On a Mac and on Linux, people build the program themselves. If we offer a download there one day, it needs its own file.
+- **Each system has its own,** because each needs other crates. `licenses --check` looks at all three.
 
 ## Making a version
 
@@ -44,9 +75,9 @@
 just release 1.2.0
 ```
 
-It only works on `main`, with everything committed and nothing newer at GitHub. It changes the version in `Cargo.toml`, `Cargo.lock` and `CHANGELOG.md`, commits that, and makes the tag. **It doesn't push:** it prints the line that does, and one that takes it all back. Then `just publish` puts the server and the website online.
+It only works on `main`, with everything committed and nothing newer at GitHub. It changes the version in `Cargo.toml`, `Cargo.lock` and `CHANGELOG.md`, commits that, and makes the tag. **It doesn't push:** it prints the line that does, and one that takes it all back. 
 
-**With `-rc.1`,** the text stays under *Unreleased*, for the real version later.
+**To try it early,** in this order: `1.2.0-prealpha.1`, `-alpha.1`, `-beta.1`, `-rc.1`, and then `1.2.0`. You can leave out any of them, but not go back. The text stays under *Unreleased*, for the real version later. Nobody is told about these in the program: only a real version shows up on *Home*.
 
 ## Versions
 
@@ -54,7 +85,7 @@ It only works on `main`, with everything committed and nothing newer at GitHub. 
 - **Patch, 1.0.1:** something works again. Nothing new, and nothing is saved differently.
 - **Minor, 1.1.0:** something new, such as creatures or an agent. Everything from before still opens. Going back to an older version may not work.
 - **Major, 2.0.0:** something from before doesn't open anymore, or somebody has to do something by hand. We try to never need it.
-- **`-rc.1`:** to try the next version before everybody gets it.
+- **`-prealpha`:** it starts, and much is untested. **`-alpha`:** things are missing. **`-beta`:** everything is there, and we look for what's broken. **`-rc`:** it becomes the version if nobody finds anything.
 
 ## Setting it up
 
@@ -66,8 +97,8 @@ It only works on `main`, with everything committed and nothing newer at GitHub. 
 | **2** | **Create the database for the counts, in the EU.** That can't be changed later | `just cf d1 create --name clankemon-counts --jurisdiction eu`. Put the `uuid` that it says into `server/cloudflare.config.ts`, as `id` |
 | **3** | **The addresses** | [Below](#the-addresses) |
 | **4** | **Turn on the counts, or leave them off** | [Analytics](analytics.md#turning-it-on) has the list |
-| **5** | **Set up GitHub** | [Below](#github) |
-| **6** | **Try it with a prerelease** | `just release 1.0.0-rc.1`, then the line that it prints |
+| **5** | **Set up GitHub,** with a key for the website | [Below](#github) |
+| **6** | **Try it with a prerelease** | `just release 0.1.0-prealpha.1`, then the line that it prints |
 | **7** | **Sentry, for crashes** | The list is in `server/README.md`. It works after the first release, because the Worker has to be there |
 
 ### The addresses
@@ -86,14 +117,30 @@ It only works on `main`, with everything committed and nothing newer at GitHub. 
 
 | Where, under *Settings* | What |
 |---|---|
+| ***Environments*** | `production`: *Required reviewers* is the maintainer, administrators can't go around it, and only the branch `main` gets in |
 | ***Rules*,** *Rulesets*, a new one for **tags** | Target `v*`. *Restrict creations*, *updates* and *deletions*, and only the role *Repository admin* may bypass it. So nobody else can make a version, and none ever changes |
 | ***Rules*,** *Rulesets*, a new one for **branches** | Target the default branch. *Restrict deletions*, *Block force pushes*, *Require a pull request* and *Require status checks*: `checks`. The role *Repository admin* may bypass it, because `just release` commits to `main` |
 | ***Actions*,** *General* | *Read repository contents* as the default for workflows, and they may not approve pull requests. Only actions by GitHub and `Swatinem/rust-cache@*`, and *Require actions to be pinned to a full-length commit SHA*. For pull requests from forks: *Require approval for all external contributors* |
 | ***Advanced Security*** | *Private vulnerability reporting*, which `SECURITY.md` promises, and *Secret Protection* with *Push protection* |
 
-### No token for Cloudflare
+### The key for the website
 
-**The maintainer publishes from their own computer, with `just publish`,** after `just cf auth login`. So the login never leaves it. A token at GitHub would save one command, but then everything that runs in a release could reach the Cloudflare account.
+**In Cloudflare's dashboard, under *Manage account*, *Account API tokens*, create a token from scratch:**
+
+| What | Choose |
+|---|---|
+| **Scope** | *Specified Workers*, and there only `clankemon` |
+| **Role** | *Editor*. It can update this Worker, and not delete it |
+| **Expiration** | 90 days |
+
+Nothing else, and no zone: the domain is connected already. **Then give it to GitHub.** The first line asks for the key, and only `website.yml` can read it afterwards. The second is only the number of the account, which isn't secret, and it turns the workflow on:
+
+```sh
+gh secret set CLOUDFLARE_API_TOKEN --env production --repo scottroemeschke/clankemon
+gh variable set CLOUDFLARE_ACCOUNT_ID --repo scottroemeschke/clankemon   # just cf accounts list
+```
+
+**When it ends, make a new one the same way.** Never use the login on your computer for this: it can do everything.
 
 ## Cloudflare's command
 
@@ -104,5 +151,6 @@ It only works on `main`, with everything committed and nothing newer at GitHub. 
 | **Look at the website** | `just site`, then `localhost:8791` |
 | **Look at the server** | `just server`, then `localhost:8790` |
 | **Check both, and publish nothing** | `just check-server` |
+| **Publish only the website,** as it is here | `just publish-website` |
 | **Publish both** | `just publish`. It refuses anything that isn't a version with a tag, or isn't on `main` at GitHub |
 | **Anything else** | `just cf …`, such as `just cf d1 list` |

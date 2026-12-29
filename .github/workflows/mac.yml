@@ -3,7 +3,19 @@
 name: Mac
 
 on:
+  # Only for what goes into the program here. checks.yml looks at everything, always.
   pull_request:
+    paths:
+      - crates/**
+      - "!crates/clankemon-desktop/src/*linux*.rs"
+      - "!crates/clankemon-desktop/src/windows.rs"
+      - "!crates/clankemon-desktop/src/start_menu.rs"
+      - mods/**
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain.toml
+      - scripts/mac-app.sh
+      - .github/workflows/mac.yml
   workflow_dispatch:
 
 permissions:

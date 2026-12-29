@@ -15,8 +15,8 @@ export default defineConfig({
     env: {
       DB: bindings.d1({
         name: 'clankemon-counts',
-        // `cf d1 create` says which one. It's no secret. As long as it's this one with only zeros, `publish.sh` skips the server.
-        id: '00000000-0000-4000-8000-000000000000'
+        // `cf d1 create` says which one. It's no secret. It's empty until `just publish` brings the server, by hand.
+        id: '61ed0dd2-37cf-4a72-bd59-3c91aba2733c'
       }),
       // Whoever sends more than this in a minute has to wait. Many people can share one address, such as in an office.
       SLOWLY: bindings.rateLimit({ namespace: '7301', simple: { limit: 30, period: 60 } })

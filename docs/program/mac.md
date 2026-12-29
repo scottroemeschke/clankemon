@@ -81,9 +81,21 @@ scripts/mac-app.sh
 
 **`cargo install` also works,** [as on Windows](installing.md#build-it-yourself). But then it has no icon, and you start it in the terminal.
 
+### Downloading it
+
+**[Each version at GitHub](https://github.com/scottroemeschke/clankemon/releases) has a `.zip` for Macs with Apple's chip,** M1 or newer. Nobody has tried it on a real Mac yet. With an Intel chip, build it.
+
+1. **Open the `.zip`, and move `Clankemon.app` into *Applications*,** before you start it. Otherwise macOS runs it from a hidden place that changes each time, and your agents wouldn't find it anymore.
+2. **Open it.** macOS says that it can't check it, because we don't pay Apple for a signature. Click *Done*.
+3. **Allow it:** in the system's settings, under *Privacy & Security*, scroll down and click *Open Anyway*.
+
+**To remove it,** disconnect your agents under *Settings*, *Agents*, quit it, and put it into the trash.
+
 ### Updating it
 
-**In the folder `clankemon`, run this:**
+**If you downloaded it,** quit it, and put [the new one](https://github.com/scottroemeschke/clankemon/releases) in its place. You have to [allow it](#downloading-it) again.
+
+**If you built it,** run this in the folder `clankemon`:
 
 ```bash
 git pull

@@ -579,10 +579,8 @@ impl Home {
             ),
             explained(MORE, "To find a problem that happens again and again", more, cx),
         ]);
-        // Only the installer puts it there. Whoever built it has the sources.
-        let licenses =
-            std::env::current_exe().map(|program| program.with_file_name("THIRD-PARTY-LICENSES.txt"));
-        all.extend(licenses.ok().filter(|file| file.is_file()).map(|file| {
+        // Only a download has it. Whoever built it has the sources.
+        all.extend(licenses().map(|file| {
             let open = button("licenses", "Open the licenses").outline();
             row("The work of others in it", open.on_click(move |_, _, cx| cx.open_with_system(&file)))
         }));
@@ -590,6 +588,14 @@ impl Home {
         all.push(row("Start again with your first one", start_over));
         rows(all, cx)
     }
+}
+
+/// Beside the program on Windows. A Mac wants only programs there, and on Linux it's a folder for all programs.
+fn licenses() -> Option<std::path::PathBuf> {
+    let program = std::env::current_exe().ok()?;
+    let folder = program.parent()?;
+    let places = [folder.to_owned(), folder.join("../Resources"), folder.join("../share/clankemon")];
+    places.map(|place| place.join("THIRD-PARTY-LICENSES.txt")).into_iter().find(|file| file.is_file())
 }
 
 /// Which variables of WSL our program gets.

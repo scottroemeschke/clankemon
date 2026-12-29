@@ -18,7 +18,9 @@ The code, the drawings, the movements and the chirps come from AI agents. One pe
 
 ## Install it
 
-**Windows.** There's no installer to download yet. Until then, build it with [Rust and Microsoft's build tools](docs/program/installing.md#build-it-yourself):
+**Download it** for Windows, a Mac with Apple's chip, or Linux: [all versions](https://github.com/scottroemeschke/clankemon/releases). They're early ones, and [your system warns you](docs/program/installing.md#download-it), because we don't pay for a signature.
+
+**Or build it yourself. Windows,** with [Rust and Microsoft's build tools](docs/program/installing.md#build-it-yourself):
 
 ```powershell
 cargo install --locked --git https://github.com/scottroemeschke/clankemon clankemon clankemon-hook

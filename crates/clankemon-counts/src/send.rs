@@ -19,8 +19,8 @@ pub fn send(address: &str, body: &str) -> Answer {
     match AGENT.post(address).header("content-type", "application/json").send(body) {
         Ok(answer) => match answer.status().as_u16() {
             200..300 => Answer::Arrived,
-            // It's too busy, or we send too much.
-            429 | 500.. => Answer::Later,
+            // It's too busy, or we send too much. Or it's not our server, but the page of a hotel where you log in.
+            300..400 | 429 | 500.. => Answer::Later,
             _ => Answer::Refused,
         },
         Err(_) => Answer::Later,

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Publishes the server for counts, then the website, to Cloudflare. Only the maintainer runs this, by hand.
+# Publishes the server for counts, then the website, to Cloudflare. Only the maintainer runs this, by hand, except for --website.
 #   server/publish.sh --check   build both, and publish nothing. It needs no account
+#   server/publish.sh --website only the website, as it is in this folder. GitHub does that once the maintainer says yes
 #   server/publish.sh           publish both. Only from a tag such as v1.2.0, and never a prerelease
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -12,6 +13,12 @@ cf="$PWD/node_modules/.bin/cf"
 if [ "${1:-}" = --check ]; then
   "$cf" deploy --dry-run --no-provision
   cd website && "$cf" deploy ../../site --dry-run
+  exit
+fi
+
+if [ "${1:-}" = --website ]; then
+  version=$(git describe --exact-match --tags --match 'v*' 2> /dev/null) || version=$(git rev-parse --short HEAD)
+  cd website && "$cf" deploy ../../site --tag "$version"
   exit
 fi
 

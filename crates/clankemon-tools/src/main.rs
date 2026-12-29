@@ -60,7 +60,7 @@ cargo run -p clankemon-tools -- <what>
 
   music clean <file.mp3> ...            takes out everything that isn't sound, such as a title or a cover
 
-  licenses <file>                       whose work is in the program for Windows, for the file beside it
+  licenses <system> <file>              whose work is in the program for windows, linux or mac, for the file beside it
   licenses --check                      only see if there's a crate whose license isn't fine
 
   release 1.2.0                         change the version everywhere, commit, and make the tag. Also 1.2.0-rc.1

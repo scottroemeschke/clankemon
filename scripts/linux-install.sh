@@ -4,12 +4,17 @@
 #   scripts/linux-install.sh             build it, install it, and start it
 #   scripts/linux-install.sh --no-open   the same, but don't start it
 #   scripts/linux-install.sh --remove    disconnect your agents, and take it away. Your clankemon stay
+#   scripts/linux-install.sh --pack DIR  only build it, and make the file for downloading in DIR
+#
+# In that file, this script is called install.sh and lies next to the finished programs. Then it builds nothing.
 #
 # It never asks for your password. If something is missing, it says what, and how to get it.
 # For tests: CLANKEMON_PREFIX is another folder than ~/.local, CARGO another way to run cargo, and CARGO_TARGET_DIR the
 # folder that it builds in.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")"
+finished=
+if [ -x ./clankemon ] && [ -x ./clankemon-hook ]; then finished=1; else cd ..; fi
 
 name=Clankemon
 prefix=${CLANKEMON_PREFIX:-$HOME/.local}
@@ -17,10 +22,14 @@ program="$prefix/bin/clankemon"
 hook="$prefix/bin/clankemon-hook"
 entry="$prefix/share/applications/clankemon.desktop"
 icons="$prefix/share/icons/hicolor"
+licenses="$prefix/share/clankemon/THIRD-PARTY-LICENSES.txt"
+drawings=crates/clankemon/icon
+[ -z "$finished" ] || drawings=icon
 # The program itself, and not the hook next to it.
 running="^$program( |\$)"
 target=${CARGO_TARGET_DIR:-target}
 needs_gb=5
+itself=https://github.com/scottroemeschke/clankemon/blob/main/docs/program/linux.md
 
 say() { printf '%s\n' "$@"; }
 stop() { { echo; say "$@"; } >&2; exit 1; }
@@ -47,7 +56,7 @@ remove() {
   "$program" --leave ||
     stop "One of your agents couldn't be disconnected, so Clankemon is still there." \
       "Open it and disconnect them under Settings, Agents. Then run this again."
-  rm -f "$program" "$hook" "$entry" "$icons"/*/apps/clankemon.png "$icons/scalable/apps/clankemon.svg"
+  rm -f "$program" "$hook" "$entry" "$icons"/*/apps/clankemon.png "$icons/scalable/apps/clankemon.svg" "$licenses"
   refresh
   say "Clankemon is gone, and your agents are disconnected." \
     "Your clankemon are still in ~/.clankemon. Delete that folder if you don't want them anymore."
@@ -178,9 +187,9 @@ EOF
 copy_icons() {
   local size
   for size in 16 32 192; do
-    install -D -m 644 "crates/clankemon/icon/favicon-$size.png" "$icons/${size}x$size/apps/clankemon.png"
+    install -D -m 644 "$drawings/favicon-$size.png" "$icons/${size}x$size/apps/clankemon.png"
   done
-  install -D -m 644 crates/clankemon/icon/icon.svg "$icons/scalable/apps/clankemon.svg"
+  install -D -m 644 "$drawings/icon.svg" "$icons/scalable/apps/clankemon.svg"
 }
 
 # Some desktops only look at these folders when somebody tells them. If the tools aren't there, they look by themselves.
@@ -195,19 +204,71 @@ put() {
   mv "$2.new" "$2"
 }
 
-build_and_install() {
-  check_linux
+build() {
   check_tools
   check_rust
   check_room
   say "Building Clankemon. The first time, that takes about 10 minutes."
   # You may have another folder in your own settings, and then this wouldn't find the programs.
   ${CARGO:-cargo} build --locked --release --target-dir "$target" -p clankemon -p clankemon-hook
-  local was_there=
+}
+
+# A finished program needs five libraries that every desktop has, and a Linux that isn't older than the one it was
+# built on.
+check_libraries() {
+  [ "$(uname -m)" = x86_64 ] ||
+    stop "This download is for x86-64, and your computer is $(uname -m)." "You can build it yourself: $itself"
+  local said missing
+  said=$(ldd ./clankemon ./clankemon-hook 2>&1) || true
+  case "$said" in
+    *GLIBC_*"not found"*)
+      stop "Your Linux is older than what this download needs, which is about Ubuntu 22.04 or Debian 12." \
+        "You can build it yourself: $itself" ;;
+  esac
+  missing=$(awk '/not found/ { print "    " $1 }' <<< "$said" | sort -u)
+  [ -z "$missing" ] || stop "Your Linux doesn't have these libraries:" "$missing" \
+    "On Debian and Ubuntu, this gets them:" \
+    "    sudo apt install libxkbcommon0 libxkbcommon-x11-0 libxcb1 libfontconfig1 libfreetype6" \
+    "On Fedora: sudo dnf install libxkbcommon libxkbcommon-x11 libxcb fontconfig freetype" \
+    "Then run this script again."
+}
+
+# One folder with everything in it, as a .tar.gz. Its name says the version and the processor.
+pack() {
+  local out="$1" version name folder
+  [ -z "$finished" ] || stop "This is a download already."
+  check_linux
+  build
+  version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+  name="Clankemon-$version-linux-$(uname -m)"
+  folder="$target/$name"
+  rm -rf "$folder"
+  mkdir -p "$folder/icon" "$out"
+  cp "$target/release/clankemon" "$target/release/clankemon-hook" LICENSE "$folder/"
+  cp "$drawings"/favicon-{16,32,192}.png "$drawings/icon.svg" "$folder/icon/"
+  install -m 755 scripts/linux-install.sh "$folder/install.sh"
+  ${CARGO:-cargo} run --quiet --locked --target-dir "$target" -p clankemon-tools -- \
+    licenses linux "$folder/THIRD-PARTY-LICENSES.txt"
+  tar -C "$target" --owner=0 --group=0 --numeric-owner -czf "$out/$name.tar.gz" "$name"
+  rm -rf "$folder"
+  say "It's in $out/$name.tar.gz"
+}
+
+install_it() {
+  local from=. was_there=
+  check_linux
+  if [ -n "$finished" ]; then
+    check_libraries
+  else
+    # Alone in its line: before a `&&`, the script would go on without a program.
+    build
+    from="$target/release"
+  fi
   [ ! -x "$program" ] || was_there=1
   quit || [ -z "$was_there" ] || opens=
-  put "$target/release/clankemon-hook" "$hook"
-  put "$target/release/clankemon" "$program"
+  put "$from/clankemon-hook" "$hook"
+  put "$from/clankemon" "$program"
+  [ -z "$finished" ] || install -D -m 644 THIRD-PARTY-LICENSES.txt "$licenses"
   copy_icons
   write_entry
   refresh
@@ -226,8 +287,9 @@ build_and_install() {
 
 opens=1
 case "${1:-}" in
-  "") build_and_install ;;
-  --no-open) opens= && build_and_install ;;
+  "") install_it ;;
+  --no-open) opens= && install_it ;;
+  --pack) pack "${2:?a folder for the file}" ;;
   --remove) check_linux && remove ;;
-  *) stop "I only know --no-open and --remove." ;;
+  *) stop "I only know --no-open, --remove and --pack." ;;
 esac

@@ -11,25 +11,44 @@ pub fn run(args: &[&str]) -> Result<()> {
     match args {
         ["--check", tag] => it.check(tag),
         ["--notes", tag] => {
-            println!("{}", it.notes(tag.trim_start_matches('v').parse()?)?);
+            println!("{}", it.page(tag.trim_start_matches('v').parse()?)?);
             Ok(())
         }
         [version] if !version.starts_with('-') => it.make(version.trim_start_matches('v').parse()?),
-        _ => anyhow::bail!("a version such as 1.2.0 or 1.2.0-rc.1, or --check or --notes with a tag"),
+        _ => anyhow::bail!("a version such as 1.2.0 or 1.2.0-beta.1, or --check or --notes with a tag"),
     }
 }
 
-/// 1.2.0, or 1.2.0-rc.1, which comes before it.
+/// 1.2.0, or 1.2.0-beta.1, which comes before it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 struct Version {
     numbers: [u32; 3],
-    candidate: Candidate,
+    stage: Stage,
 }
 
+/// In the order in which they come. By the alphabet, a prealpha would be newer than a beta.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-enum Candidate {
-    Number(u32),
+enum Stage {
+    Prealpha(u32),
+    Alpha(u32),
+    Beta(u32),
+    /// A release candidate: the version itself, if nobody finds something.
+    Rc(u32),
     Final,
+}
+
+impl Stage {
+    fn read(text: &str) -> Option<Self> {
+        let (name, number) = text.split_once('.')?;
+        let number = number.parse().ok().filter(|it| *it > 0)?;
+        Some(match name {
+            "prealpha" => Self::Prealpha(number),
+            "alpha" => Self::Alpha(number),
+            "beta" => Self::Beta(number),
+            "rc" => Self::Rc(number),
+            _ => return None,
+        })
+    }
 }
 
 impl FromStr for Version {
@@ -37,18 +56,18 @@ impl FromStr for Version {
 
     fn from_str(text: &str) -> Result<Self> {
         let read = || {
-            let (numbers, candidate) = match text.split_once("-rc.") {
-                Some((numbers, candidate)) => {
-                    (numbers, Candidate::Number(candidate.parse().ok().filter(|it| *it > 0)?))
-                }
-                None => (text, Candidate::Final),
+            let (numbers, stage) = match text.split_once('-') {
+                Some((numbers, stage)) => (numbers, Stage::read(stage)?),
+                None => (text, Stage::Final),
             };
             let numbers: Vec<_> = numbers.split('.').map(|it| it.parse().ok()).collect::<Option<_>>()?;
-            let version = Self { numbers: numbers.try_into().ok()?, candidate };
+            let version = Self { numbers: numbers.try_into().ok()?, stage };
             // Not `01.2.0`, for example.
             (version.to_string() == text).then_some(version)
         };
-        read().with_context(|| format!("\"{text}\" has to look like 1.2.0 or 1.2.0-rc.1"))
+        read().with_context(|| {
+            format!("\"{text}\" has to look like 1.2.0, or like 1.2.0-prealpha.1, -alpha.1, -beta.1 or -rc.1")
+        })
     }
 }
 
@@ -56,9 +75,12 @@ impl fmt::Display for Version {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         let [large, middle, small] = self.numbers;
         write!(f, "{large}.{middle}.{small}")?;
-        match self.candidate {
-            Candidate::Number(number) => write!(f, "-rc.{number}"),
-            Candidate::Final => Ok(()),
+        match self.stage {
+            Stage::Prealpha(number) => write!(f, "-prealpha.{number}"),
+            Stage::Alpha(number) => write!(f, "-alpha.{number}"),
+            Stage::Beta(number) => write!(f, "-beta.{number}"),
+            Stage::Rc(number) => write!(f, "-rc.{number}"),
+            Stage::Final => Ok(()),
         }
     }
 }
@@ -97,12 +119,38 @@ impl Project {
 
     /// What CHANGELOG.md says about it. A prerelease has what's collected so far.
     fn notes(&self, version: Version) -> Result<String> {
-        let name = match version.candidate {
-            Candidate::Final => version.to_string(),
-            Candidate::Number(_) => "Unreleased".into(),
+        let name = match version.stage {
+            Stage::Final => version.to_string(),
+            _ => "Unreleased".into(),
         };
         section(&self.read("CHANGELOG.md")?, &name)
             .with_context(|| format!("CHANGELOG.md says nothing under \"{name}\""))
+    }
+
+    /// The whole text of its page at GitHub: how finished it is, which file is for whom, and what's new.
+    fn page(&self, version: Version) -> Result<String> {
+        let early = match version.stage {
+            Stage::Prealpha(_) => {
+                "**A prealpha: the very first ones to try, for the brave.** Much of it has only been seen on one computer, \
+                 so expect things that break. [Tell us what does](ISSUES)."
+            }
+            Stage::Alpha(_) => {
+                "**An alpha, for trying it early.** Things are missing, and some will break. [Tell us](ISSUES)."
+            }
+            Stage::Beta(_) => {
+                "**A beta.** Everything should be there. Help us find what doesn't work: [tell us](ISSUES)."
+            }
+            Stage::Rc(_) => {
+                "**A release candidate.** If nobody finds something, this becomes the version. [Did you?](ISSUES)"
+            }
+            Stage::Final => "",
+        };
+        let page = PAGE.replace("EARLY", early);
+        let page = page.replace("ISSUES", &format!("{AT_GITHUB}/issues"));
+        let page = page.replace("DOCS", &format!("{AT_GITHUB}/blob/v{version}/docs/program"));
+        let page = page.replace("VERSION", &version.to_string());
+        // Last, so that nothing in them gets replaced.
+        Ok(page.replace("NEW", &self.notes(version)?).trim().to_owned())
     }
 
     fn check(&self, tag: &str) -> Result<()> {
@@ -118,14 +166,16 @@ impl Project {
 
     fn make(&self, version: Version) -> Result<()> {
         let (tag, now) = (format!("v{version}"), self.version()?);
-        let is_final = version.candidate == Candidate::Final;
-        ensure!(version >= now, "{version} is older than {now}");
+        let is_final = version.stage == Stage::Final;
         ensure!(self.git(&["branch", "--show-current"])? == "main", "releases are made on main");
         ensure!(self.git(&["status", "--porcelain"])?.is_empty(), "there are changes that aren't committed");
         self.git(&["fetch", "--quiet", "--tags", "origin", "main"])?;
         let (has_all, _) = self.asked_git(&["merge-base", "--is-ancestor", "origin/main", "HEAD"])?;
         ensure!(has_all, "GitHub has something that you don't: git pull");
         ensure!(self.git(&["tag", "--list", &tag])?.is_empty(), "{tag} is there already");
+        // Before the first version, Cargo.toml already says which one it'll be, and nobody has that yet.
+        let is_out = !self.git(&["tag", "--list", &format!("v{now}")])?.is_empty();
+        ensure!(version >= now || !is_out, "{version} is older than {now}");
         ensure!(
             !is_final || !self.read("README.md")?.contains("<address>"),
             "README.md still has <address> in it: docs/program/releasing.md says what goes there"
@@ -167,6 +217,29 @@ And this takes it back, as long as you haven't pushed:
     }
 }
 
+const AT_GITHUB: &str = "https://github.com/scottroemeschke/clankemon";
+
+/// The names of the files are those that .github/workflows/release.yml makes.
+const PAGE: &str = "EARLY
+
+## Which file is for you
+
+| Your computer | File | The first start |
+|---|---|---|
+| **Windows 10 or 11** | `Clankemon-Setup-VERSION.exe` | Run it. Windows doesn't know us: *More info*, then *Run anyway* |
+| **Mac with Apple's chip,** macOS 13 or newer | `Clankemon-VERSION-mac-arm64.zip` | [Move it to *Applications* first](DOCS/mac.md#downloading-it), then allow it in the settings |
+| **Linux,** x86-64, with X11 or XWayland | `Clankemon-VERSION-linux-x86_64.tar.gz` | Unpack it, and run `./install.sh` in it |
+| **Anything else** | *Source code* | [Build it yourself](DOCS/installing.md), with one command |
+
+**None of them has a paid signature,** so your system warns you. GitHub built each one from the code of this version, \
+and you can check that: `gh attestation verify <file> --repo scottroemeschke/clankemon`
+
+**Then connect your coding agent** in the first start. Your clankemon stay when you update.
+
+## What's new
+
+NEW";
+
 const IN_CARGO: &str = "[workspace.package]\nversion = \"";
 
 /// The new version for each of our own crates. They're in there as `name = "…"`, and then `version = "…"`.
@@ -204,9 +277,29 @@ mod tests {
 
     #[test]
     fn a_prerelease_comes_before_its_version() {
-        let all = ["1.2.0-rc.2", "1.2.0-rc.10", "1.2.0", "1.10.0"].map(|it| it.parse::<Version>().unwrap());
+        let all = [
+            "1.2.0-prealpha.1",
+            "1.2.0-alpha.1",
+            "1.2.0-beta.3",
+            "1.2.0-rc.2",
+            "1.2.0-rc.10",
+            "1.2.0",
+            "1.10.0-prealpha.1",
+        ]
+        .map(|it| it.parse::<Version>().unwrap());
         assert!(all.is_sorted());
-        for wrong in ["1.2", "01.2.0", "1.2.0-rc.0", "1.2.0-beta", "v1.2.0", "1.2.0.1", "+1.2.0", ""] {
+        for wrong in [
+            "1.2",
+            "01.2.0",
+            "1.2.0-rc.0",
+            "1.2.0-beta",
+            "1.2.0-gamma.1",
+            "1.2.0-beta.01",
+            "v1.2.0",
+            "1.2.0.1",
+            "+1.2.0",
+            "",
+        ] {
             assert!(wrong.parse::<Version>().is_err(), "{wrong}");
         }
     }
@@ -236,7 +329,7 @@ mod tests {
         let write = |name: &str, text: &str| fs::write(here.file(name), text).unwrap();
         write("Cargo.toml", "[workspace.package]\nversion = \"0.1.0\"\n");
         write("Cargo.lock", "name = \"ours\"\nversion = \"0.1.0\"\n");
-        write("CHANGELOG.md", "# Log\n\n## Unreleased\n\n- New\n");
+        write("CHANGELOG.md", "# Log\n\n## Unreleased\n\n- New `DOCS_VERSION`\n");
         write("README.md", "Hello\n");
         write("crates/ours/it", "");
         here.git(&["init", "--quiet", "--initial-branch", "main"]).unwrap();
@@ -253,13 +346,24 @@ mod tests {
         here.git(&["clone", "--quiet", "--bare", ".", origin.to_str().unwrap()]).unwrap();
         here.git(&["remote", "add", "origin", origin.to_str().unwrap()]).unwrap();
 
+        here.make("0.1.0-prealpha.1".parse().unwrap()).expect("nobody has 0.1.0 yet");
+        assert_eq!(here.version().unwrap().to_string(), "0.1.0-prealpha.1");
         here.make("0.2.0-rc.1".parse().unwrap()).unwrap();
         assert!(!here.read("CHANGELOG.md").unwrap().contains("0.2.0"));
         assert!(here.make("0.1.0".parse().unwrap()).is_err(), "older");
+        assert!(here.make("0.2.0-beta.4".parse().unwrap()).is_err(), "a beta comes before");
+        let page = here.page("0.2.0-rc.1".parse().unwrap()).unwrap();
+        assert!(
+            page.starts_with("**A release candidate.**")
+                && page.ends_with("## What's new\n\n- New `DOCS_VERSION`"),
+            "{page}"
+        );
+        assert!(page.contains("`Clankemon-Setup-0.2.0-rc.1.exe`"), "{page}");
         here.make("0.2.0".parse().unwrap()).unwrap();
         assert_eq!(here.version().unwrap().to_string(), "0.2.0");
         assert!(here.read("Cargo.lock").unwrap().contains("0.2.0"));
-        assert_eq!(here.notes("0.2.0".parse().unwrap()).unwrap(), "- New");
+        assert_eq!(here.notes("0.2.0".parse().unwrap()).unwrap(), "- New `DOCS_VERSION`");
+        assert!(here.page("0.2.0".parse().unwrap()).unwrap().starts_with("## Which file"));
         assert!(here.check("v0.2.0").unwrap_err().to_string().contains("isn't on main"));
         here.git(&["push", "--quiet", "origin", "main"]).unwrap();
         here.git(&["fetch", "--quiet", "origin"]).unwrap();

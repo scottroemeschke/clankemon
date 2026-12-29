@@ -55,7 +55,7 @@ cargo run --release -p clankemon -- --demo 40  # look at it. It pretends 40 days
 - **A line in [CHANGELOG.md](CHANGELOG.md)** under *Unreleased*, if people notice it. In their words, not in ours.
 - **The systems you tried it on.** If it's about a window, the tray or the system, the other two matter too: say that you couldn't try them, and somebody else will.
 
-**Only the maintainer makes versions and publishes the website.** GitHub only runs the checks: [how that works](docs/program/releasing.md).
+**Only the maintainer makes versions and publishes the website.** [How that works](docs/program/releasing.md)
 
 ## Reporting a problem, without private things
 

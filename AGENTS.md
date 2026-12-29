@@ -50,7 +50,7 @@ A harness is a coding agent's program, such as Claude Code. Each one has a plugi
 - **`Sessions` in `clankemon-events` decides what each session is doing,** without AI. Hooks arrive in the wrong order and don't say when the user answered, so a change there needs a test.
 - **It runs on Windows, Mac and Linux with X11.** After a change to a window or the system, look at all three files in `clankemon-desktop`, and run `scripts/check-mac.sh`. What's different is in `docs/program/mac.md` and `linux.md`.
 - **Nothing is ever lost, and nothing is sold.** No creature starves, no egg goes bad, no streak breaks, and no dream needs work at night or on weekends.
-- **GitHub only checks, and publishes nothing.** So it has no secrets, and no workflow may ever need one. Versions, the website and the server are up to the maintainer.
+- **Only the maintainer publishes.** A tag `vX.Y.Z` or `vX.Y.Z-prealpha.1` makes a version. A change in `site/` on `main` updates the website, after their yes. The key for it is in `website.yml` and nowhere else: no other workflow may ever need a secret.
 - **The docs say how it is now,** in plain, short English. No history, and no "the app": name the part.
 
 ## Finishing a change

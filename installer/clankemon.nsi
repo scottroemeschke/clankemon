@@ -34,7 +34,7 @@ VIAddVersionKey LegalCopyright "MIT"
 !macro Replace NAME
   Delete "$INSTDIR\${NAME}.old"
   Rename "$INSTDIR\${NAME}" "$INSTDIR\${NAME}.old"
-  File "${FROM}/${NAME}"
+  File "${FROM}\${NAME}"
   Delete "$INSTDIR\${NAME}.old"
 !macroend
 
