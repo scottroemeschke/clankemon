@@ -145,10 +145,12 @@ impl Project {
             }
             Stage::Final => "",
         };
-        let page = PAGE.replace("EARLY", early).replace("NEW", &self.notes(version)?);
+        let page = PAGE.replace("EARLY", early);
         let page = page.replace("ISSUES", &format!("{AT_GITHUB}/issues"));
         let page = page.replace("DOCS", &format!("{AT_GITHUB}/blob/v{version}/docs/program"));
-        Ok(page.replace("VERSION", &version.to_string()).trim().to_owned())
+        let page = page.replace("VERSION", &version.to_string());
+        // Last, so that nothing in them gets replaced.
+        Ok(page.replace("NEW", &self.notes(version)?).trim().to_owned())
     }
 
     fn check(&self, tag: &str) -> Result<()> {
@@ -327,7 +329,7 @@ mod tests {
         let write = |name: &str, text: &str| fs::write(here.file(name), text).unwrap();
         write("Cargo.toml", "[workspace.package]\nversion = \"0.1.0\"\n");
         write("Cargo.lock", "name = \"ours\"\nversion = \"0.1.0\"\n");
-        write("CHANGELOG.md", "# Log\n\n## Unreleased\n\n- New\n");
+        write("CHANGELOG.md", "# Log\n\n## Unreleased\n\n- New `DOCS_VERSION`\n");
         write("README.md", "Hello\n");
         write("crates/ours/it", "");
         here.git(&["init", "--quiet", "--initial-branch", "main"]).unwrap();
@@ -352,14 +354,15 @@ mod tests {
         assert!(here.make("0.2.0-beta.4".parse().unwrap()).is_err(), "a beta comes before");
         let page = here.page("0.2.0-rc.1".parse().unwrap()).unwrap();
         assert!(
-            page.starts_with("**A release candidate.**") && page.ends_with("## What's new\n\n- New"),
+            page.starts_with("**A release candidate.**")
+                && page.ends_with("## What's new\n\n- New `DOCS_VERSION`"),
             "{page}"
         );
         assert!(page.contains("`Clankemon-Setup-0.2.0-rc.1.exe`"), "{page}");
         here.make("0.2.0".parse().unwrap()).unwrap();
         assert_eq!(here.version().unwrap().to_string(), "0.2.0");
         assert!(here.read("Cargo.lock").unwrap().contains("0.2.0"));
-        assert_eq!(here.notes("0.2.0".parse().unwrap()).unwrap(), "- New");
+        assert_eq!(here.notes("0.2.0".parse().unwrap()).unwrap(), "- New `DOCS_VERSION`");
         assert!(here.page("0.2.0".parse().unwrap()).unwrap().starts_with("## Which file"));
         assert!(here.check("v0.2.0").unwrap_err().to_string().contains("isn't on main"));
         here.git(&["push", "--quiet", "origin", "main"]).unwrap();

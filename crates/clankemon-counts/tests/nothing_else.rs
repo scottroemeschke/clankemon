@@ -6,6 +6,7 @@ use std::{
     net::TcpListener,
     panic,
     process::Command,
+    time::{Duration, Instant},
 };
 
 use clankemon_counts::{Ai, Answer, Counts, crashed, send};
@@ -21,18 +22,29 @@ const SECRETS: [&str; 7] = [
     "gpt-of-ada",
 ];
 
-/// Hears one request, and answers it.
-fn hear(server: &TcpListener) -> String {
-    let (mut stream, _) = server.accept().unwrap();
+/// Hears one whole request, and answers it. If something of it was left, Windows would throw the answer away.
+fn hear(server: &TcpListener, says: &str) -> String {
+    server.set_nonblocking(true).unwrap();
+    let start = Instant::now();
+    let mut stream = loop {
+        match server.accept() {
+            Ok((stream, _)) => break stream,
+            Err(_) if start.elapsed().as_secs() < 10 => std::thread::sleep(Duration::from_millis(1)),
+            Err(error) => panic!("nobody came: {error}"),
+        }
+    };
+    stream.set_nonblocking(false).unwrap();
+    stream.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
     let (mut heard, mut some) = (Vec::new(), [0; 4096]);
     loop {
         let n = stream.read(&mut some).unwrap();
+        assert!(n > 0, "it hung up in the middle");
         heard.extend_from_slice(&some[..n]);
         let text = String::from_utf8_lossy(&heard);
         let Some((head, body)) = text.split_once("\r\n\r\n") else { continue };
         let long = head.lines().find_map(|l| l.to_lowercase().strip_prefix("content-length: ")?.parse().ok());
         if body.len() >= long.unwrap_or(0) {
-            stream.write_all(b"HTTP/1.1 204 No Content\r\nconnection: close\r\n\r\n").unwrap();
+            stream.write_all(says.as_bytes()).unwrap();
             return text.into_owned();
         }
     }
@@ -60,7 +72,10 @@ fn nothing_else_gets_out() {
     counts.worked("claude-code", Ai::Other, DAY + 7);
     let ready = counts.take(DAY + 7);
     let heard: Vec<_> = std::thread::scope(|scope| {
-        let hears = scope.spawn(|| ready.iter().map(|_| hear(&server)).collect());
+        let hears = scope.spawn(|| {
+            let says = "HTTP/1.1 204 No Content\r\nconnection: close\r\n\r\n";
+            ready.iter().map(|_| hear(&server, says)).collect()
+        });
         for (_, body) in &ready {
             assert_eq!(send(&address, body), Answer::Arrived);
         }
@@ -116,11 +131,7 @@ fn a_server_that_isnt_there_is_no_problem() {
         let server = TcpListener::bind("127.0.0.1:0").unwrap();
         let address = format!("http://{}/send", server.local_addr().unwrap());
         std::thread::scope(|scope| {
-            scope.spawn(|| {
-                let (mut stream, _) = server.accept().unwrap();
-                _ = stream.read(&mut [0; 4096]);
-                _ = stream.write_all(says.as_bytes());
-            });
+            scope.spawn(|| hear(&server, says));
             assert_eq!(send(&address, "{}"), answer, "{says:?}");
         });
     }
@@ -130,7 +141,7 @@ fn a_server_that_isnt_there_is_no_problem() {
 #[ignore = "it takes 15 seconds"]
 fn a_server_that_says_nothing_is_given_up() {
     let server = TcpListener::bind("127.0.0.1:0").unwrap();
-    let start = std::time::Instant::now();
+    let start = Instant::now();
     assert_eq!(send(&format!("http://{}/send", server.local_addr().unwrap()), "{}"), Answer::Later);
     assert!((14..20).contains(&start.elapsed().as_secs()), "{:?}", start.elapsed());
 }
