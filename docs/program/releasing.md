@@ -47,6 +47,8 @@
 - **The environment `counts`,** with the same rules as `production`.
 - **The variable that turns it on:** `COUNTS_DATABASE`, the newest file in `server/migrations` that the database has. `just publish-counts` says the line for it at its end.
 
+**The addresses only change by hand too,** with `just publish-website` or `just publish-counts`. GitHub's keys can't see a domain, so on GitHub `cloudflare.config.ts` doesn't name any, and Cloudflare keeps the ones that are there.
+
 **The database only changes by hand.** If `server/migrations` has a newer file than that variable says, the workflow stops and says so. Then it's `just publish-counts`, and its line at the end.
 
 ### The dashboard and its login
