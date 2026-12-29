@@ -1,11 +1,15 @@
-# Publishes the website, clankemon.dev: by hand from main, and with each finished version. It's the only workflow with a
-# key for Cloudflare, and it waits until the maintainer says yes. That key can only update this one Worker.
+# Publishes the website, clankemon.dev, when it changed on main, or by hand. It's the only workflow with a key for
+# Cloudflare, and it waits until the maintainer says yes. That key can only update this one Worker.
 # How it's set up is in docs/program/releasing.md.
 name: Website
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - server/website/**
   workflow_dispatch:
-  workflow_call:
 
 permissions:
   contents: read
@@ -13,8 +17,10 @@ permissions:
 # It keeps nothing for later, and reads nothing from before.
 cache-mode: none
 
+# Only the newest one waits for a yes. If one is stopped in the middle, the old website stays.
 concurrency:
   group: website
+  cancel-in-progress: true
 
 jobs:
   website:
@@ -22,7 +28,7 @@ jobs:
     if: vars.CLOUDFLARE_ACCOUNT_ID != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    # Only main and the tags of versions get in, and only after a yes.
+    # Only main gets in, and only after a yes.
     environment:
       name: production
       url: https://clankemon.dev

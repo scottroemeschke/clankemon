@@ -1,6 +1,6 @@
 # Releases a version, with a file for each system. It starts when the maintainer pushes a tag, which `just release` makes:
-#   v1.2.0-prealpha.1, -alpha.1, -beta.1, -rc.1   to try it early. GitHub calls it a prerelease, and the website stays
-#   v1.2.0                                        for everybody, together with the website
+#   v1.2.0-prealpha.1, -alpha.1, -beta.1, -rc.1   to try it early. GitHub calls it a prerelease
+#   v1.2.0                                        for everybody
 # Without a tag, it only builds the files, for trying them. Then it releases nothing.
 name: Release
 
@@ -175,16 +175,10 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
-  # Before the release, so that nobody has a program that does something else than the website says.
-  website:
-    needs: [windows, linux, mac]
-    if: ${{ github.ref_type == 'tag' && !contains(github.ref_name, '-') && vars.CLOUDFLARE_ACCOUNT_ID != '' && !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.mac.result == 'success' }}
-    uses: ./.github/workflows/website.yml
-
   # Not a draft: the tag is the decision already.
   release:
-    needs: [windows, linux, mac, website]
-    if: ${{ github.ref_type == 'tag' && !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.mac.result == 'success' && (needs.website.result == 'success' || needs.website.result == 'skipped') }}
+    needs: [windows, linux, mac]
+    if: ${{ github.ref_type == 'tag' && !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.mac.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

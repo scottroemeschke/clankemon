@@ -6,10 +6,10 @@
 
 | When | What runs |
 |---|---|
-| **A push to `main`** | [The checks](#the-checks) |
+| **A push to `main`** | [The checks](#the-checks). If `site` changed, also [the website](#the-website) |
 | **A pull request** | The checks. If it changes what goes into the program, also the builds on a Mac and on Linux, with pictures: a change in `docs`, `site` or `server` alone doesn't start them, and one only in `linux.rs` starts no Mac. If it changes how a version is packed, also all three files for downloading. If it changes the flake or what that depends on, also the build with Nix |
-| **A tag `v1.2.0-prealpha.1`,** or `-alpha.1`, `-beta.1`, `-rc.1` | [The release](#a-release), as a prerelease. *Latest* and the website stay as they are |
-| **A tag `v1.2.0`** | The release, and [the website](#the-website) |
+| **A tag `v1.2.0-prealpha.1`,** or `-alpha.1`, `-beta.1`, `-rc.1` | [The release](#a-release), as a prerelease. *Latest* stays as it is |
+| **A tag `v1.2.0`** | The release, as *Latest* |
 | ***Run workflow*** on *Website* | The website, as it is on `main` |
 | ***Run workflow*** on *Release* | Only the files for downloading, for trying them. Nothing is released |
 
@@ -27,16 +27,15 @@
    | **Linux,** x86-64 | `Clankemon-1.2.0-linux-x86_64.tar.gz`, with `install.sh` in it. It's built on Ubuntu 22.04, so that older systems can start it too |
    | **Mac,** Apple's chips | `Clankemon-1.2.0-mac-arm64.zip`, with `Clankemon.app` in it |
 
-4. **The website,** but only for a version without `-`. It waits for a yes.
-5. **The page of the version,** with the files, a proof that GitHub made them from this code, and the text. GitHub adds the source code by itself.
+4. **The page of the version,** with the files, a proof that GitHub made them from this code, and the text. GitHub adds the source code by itself.
 
-- **The website comes before the program,** so that nobody has a program that does something else than [the texts about privacy](analytics.md#what-changes-with-the-address) say.
+- **The website comes before the program.** If a version does something else than [the texts about privacy](analytics.md#what-changes-with-the-address) say, put the new texts online before you push the tag.
 - **If something fails,** fix it and make the next version. For a problem that isn't ours, such as a service that's down, press *Re-run failed jobs*.
 - **The text comes from `clankemon-tools release --notes`:** how finished it is, which file is for whom, and what's new from `CHANGELOG.md`. Look at it before you push the tag.
 
 ### The website
 
-**`website.yml` puts it online, and waits until the maintainer says yes on the page of the run.** Until [there's a key](#the-key-for-the-website), it does nothing. By hand, it's `just publish-website`.
+**When something in `site` changed on `main`, `website.yml` puts it online, and waits until the maintainer says yes on the page of the run.** So a text about something new belongs on `main` when people can have it. If a newer change comes before the yes, only that one waits. *Run workflow* does the same without a change. Until [there's a key](#the-key-for-the-website), it does nothing. By hand, it's `just publish-website`.
 
 **The server for the counts isn't in it.** It needs more rights, so only the maintainer publishes that, with `just publish`.
 
@@ -47,7 +46,7 @@
 ### Why nobody else gets in
 
 - **There's one secret, and it can do one thing:** update the website. It can't touch another Worker, a domain, the server or the database, and it ends after 90 days.
-- **Only `website.yml` gets it,** only from `main` or the tag of a version, and only after the maintainer said yes. A pull request never does.
+- **Only `website.yml` gets it,** only from `main`, and only after the maintainer said yes. A pull request never does.
 - **Everything else can only read the project.** `permissions` says so in each file, and it's the default in the settings. Only the last job of a release may write, and it runs no code by others.
 - **They start with `pull_request`,** never with `pull_request_target` or `workflow_run`, which would run a stranger's code with our rights.
 - **Someone from outside waits for a yes** before their pull request runs anything.
@@ -118,7 +117,7 @@ It only works on `main`, with everything committed and nothing newer at GitHub. 
 
 | Where, under *Settings* | What |
 |---|---|
-| ***Environments*** | `production`: *Required reviewers* is the maintainer, administrators can't go around it, and only the branch `main` and the tags `v*` get in |
+| ***Environments*** | `production`: *Required reviewers* is the maintainer, administrators can't go around it, and only the branch `main` gets in |
 | ***Rules*,** *Rulesets*, a new one for **tags** | Target `v*`. *Restrict creations*, *updates* and *deletions*, and only the role *Repository admin* may bypass it. So nobody else can make a version, and none ever changes |
 | ***Rules*,** *Rulesets*, a new one for **branches** | Target the default branch. *Restrict deletions*, *Block force pushes*, *Require a pull request* and *Require status checks*: `checks`. The role *Repository admin* may bypass it, because `just release` commits to `main` |
 | ***Actions*,** *General* | *Read repository contents* as the default for workflows, and they may not approve pull requests. Only actions by GitHub and `Swatinem/rust-cache@*`, and *Require actions to be pinned to a full-length commit SHA*. For pull requests from forks: *Require approval for all external contributors* |
