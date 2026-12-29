@@ -351,8 +351,8 @@ describe('the downloads', () => {
     await send(started)
     await nextHour()
     const text = await (await call('/')).text()
-    expect(text).toContain('<b>4 downloads</b><span>1 new person said yes</span>')
-    expect(text).toContain('<b>1 of 4</b><span>Said yes to counting</span>')
+    expect(text).toContain('<b>4 downloads</b><span>1 new person with statistics on</span>')
+    expect(text).toContain('<b>1 of 4</b><span>Turned statistics on</span>')
     expect((await (await call('/numbers')).json<Numbers>()).downloads).toEqual({
       '2027-W09': { windows: 12, linux: 3, mac: 2 },
       '2027-W10': { windows: 16, linux: 3, mac: 2 }

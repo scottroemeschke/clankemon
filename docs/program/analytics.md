@@ -1,6 +1,6 @@
 # Analytics and crash reports
 
-**If you say yes, Clankemon sends one short message a week, and one after each crash. If you don't, it sends nothing.** They go to a small server of our own, which counts them, and hands crashes on to Sentry. It never says who you are.
+**Usage statistics and crash reports are off by default. If you turn them on, Clankemon sends one short message a week, and one after each crash.** They go to a small server of our own, which counts them, and hands crashes on to Sentry. It never says who you are.
 
 **It's built and tested, but it isn't on.** The program has no address for the server yet. Until it has one, nobody is asked, nothing is counted, and there's no switch. [What that takes](#turning-it-on) is below.
 
@@ -27,7 +27,7 @@
 
 | Message | When | What's in it |
 |---|---|---|
-| **`started`** | Once, right after you said yes | If an agent is connected, and the way you use AI |
+| **`started`** | Once, right after you turned it on | If an agent is connected, and the way you use AI |
 | **`first-egg`** | Once, when your first egg hatches | Nothing more |
 | **`week`** | Once in each later week, when your agent first works | The week you started in. Since the last message: which agents worked, how many eggs hatched (0, 1–2, 3–5, or more), and how often it was gone without a goodbye. The way you use AI |
 | **`crash`** | At the next start, at most three a day | [The crash report](#crash-reports) |
@@ -52,7 +52,7 @@ This is a whole message:
 
 **Nothing else can get in, because it's checked twice.** Almost every value is a word from a fixed list or a number. The program checks each message right before it goes out, and the server refuses any field that it doesn't know. A test sends made-up keys, paths, names and prompts through the whole program, and looks at every byte that comes out.
 
-**What our server keeps:** the message and the week it came in. It looks at your IP address for a moment, to slow down whoever sends too much, and doesn't save it. It also counts how many messages came today from everybody together, and stops when it's far too many. After three months at the latest, single messages are deleted, and only the sums stay.
+**What our server keeps:** the message and the week it came in. It looks at your IP address for a moment, to slow down whoever sends too much, and doesn't save it. It also counts how many messages came today from everybody together, and stops when it's far too many. After three months at the latest, single messages are deleted, and only the sums stay. Cloudflare can [restore an older state of the database](https://developers.cloudflare.com/d1/reference/time-travel/) for 30 more days, and that can't be turned off.
 
 ### Why nobody gets a number
 
@@ -64,16 +64,16 @@ This is a whole message:
 
 **The fourth step, after the AI model and before the last page:**
 
-![The question "May we count you?", two short paragraphs about what's sent, a link that shows it, and two buttons of the same size: "Don't send" and "Send them"](../images/program-counting.png)
+![The question "Send anonymous usage statistics?", two short paragraphs about what's sent, a link that shows it, and two buttons of the same size: "Don't send" and "Send"](../images/program-counting.png)
 
 - **Nothing is sent before you press a button.** Closing the window means no.
 - ***See exactly what's sent*** shows every message, with your values.
 - **Whoever has never seen the step is asked once,** with one quiet line on *Home*. That's so if you close the first start earlier. Once you've opened it, nobody asks again.
 - **Later,** there's a switch in [the settings](setup.md#the-tab-program), under *Program*. *Show what was sent* shows `~/.clankemon/sent.jsonl`. Each message is written there **before** it's sent. If that doesn't work, it isn't sent.
 - **Turning it off counts at once,** and deletes what's still waiting. Not even "turned off" is sent.
-- **If a message gets a new field later,** it asks again. Until you say yes, the new field stays at home, and the old message goes on.
+- **If a message gets a new field later,** it asks again. Until you turn that on, the new field stays at home, and the old message goes on.
 
-![The settings: "Count me, and send crashes" with a switch, and a button that shows what was sent](../images/program-counting-settings.png)
+![The settings: "Send usage statistics and crash reports" with a switch, and a button that shows what was sent](../images/program-counting-settings.png)
 
 ### When it never sends
 
@@ -151,10 +151,10 @@ This is a whole message:
 
 | Where | What it says today | What it should say then |
 |---|---|---|
-| **`site/index.html`** | **We have no server.** The program doesn't count users or report crashes. | **It only counts you if you say yes.** Then it sends your system, your agents, and where it crashed, once a week and after a crash. It never says who you are, and you see all it sent. *The sentence about GitHub stays* |
-| **`site/index.html`** | This page loads nothing from other servers, and counts nobody. | This page loads nothing from other servers, and sets no cookies. *Next to it, links to the numbers and to who's responsible* |
-| **[Privacy](privacy.md),** at the top | We don't have a server, so we never see anything. | If you say yes, we get [a short message once a week and after a crash](analytics.md). |
-| **[Privacy](privacy.md),** *Nothing else* | It doesn't count users, doesn't report crashes, and only asks GitHub […] | It only counts you and reports crashes [if you say yes](analytics.md), and asks GitHub […] |
+| **`site/index.html`** | **We have no server.** The program doesn't count users or report crashes. | **Usage statistics and crash reports are off by default.** *And what's sent if you turn them on, with a link to `site/privacy.html`* |
+| **`site/index.html`** | This page loads nothing from other servers, and counts nobody. | This website uses no cookies and no tracking. *The sentence about GitHub stays* |
+| **[Privacy](privacy.md),** at the top | We don't have a server, so we never see anything. | Usage statistics and crash reports are off by default. If you turn them on, we get [a short message once a week and after a crash](analytics.md). |
+| **[Privacy](privacy.md),** *Nothing else* | It doesn't count users, doesn't report crashes, and only asks GitHub […] | Usage statistics and crash reports are [off unless you turn them on](analytics.md). It asks GitHub […] |
 | **`AGENTS.md`** | The only other thing is a question to GitHub once a day | *Also what's in `docs/program/analytics.md`* |
 
 **[The first start](first-start.md) and [the window](window.md#the-first-start)** need four steps instead of three. **[The settings](setup.md#the-tab-program)** need a line for the switch.
@@ -176,7 +176,7 @@ This is a whole message:
 
 **That's why it's two buttons, and nothing is chosen before.** We do the same everywhere, because then nobody has to find out where somebody lives.
 
-**The website needs a page that says who's responsible,** with a name and a way to reach them.
+**The website needs a page that says who's responsible,** with a name and a way to reach them. That's `site/privacy.html`. If Sentry gets the crashes, it has to say so too.
 
 ## What developers say
 

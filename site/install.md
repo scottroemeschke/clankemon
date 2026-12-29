@@ -71,6 +71,6 @@ Start-Process "$env:USERPROFILE\.cargo\bin\clankemon.exe"
 ## 4. Tell me at the end
 
 - **What you installed, and where,** also Rust and other tools. And how it's used: a right click on the creature opens its menu, and a double click opens the window.
-- **What it sends:** nothing about my work, unless I choose an AI model in the settings. Then a few messages go to that model. Counting and crash reports only happen if I say yes. It asks GitHub once a day for a newer version, and I can turn that off.
+- **What it sends:** nothing about my work, unless I choose an AI model in the settings. Then a few messages go to that model. Usage statistics and crash reports are off unless I turn them on. It asks GitHub once a day for a newer version, and I can turn that off.
 - **How to update it:** on Windows, the same way again, after quitting it if it was built from source. On Mac and Linux, `git -C ~/clankemon pull`, then the script again.
 - **How to remove it.** Each way disconnects my agents first. My creatures stay in `~/.clankemon` until I delete that folder. On Windows, it's under *Apps* in the settings. If it was built there, I quit it, then run `Start-Process -Wait clankemon --leave` and `cargo uninstall clankemon clankemon-hook`. On Mac and Linux, it's the script with `--remove`, and then I delete `~/clankemon`.
