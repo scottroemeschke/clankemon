@@ -7,7 +7,7 @@
 | When | What runs |
 |---|---|
 | **A push to `main`** | [The checks](#the-checks) |
-| **A pull request** | The checks, and the builds on a Mac and on Linux, with pictures. If it changes how a version is packed, also all three files for downloading |
+| **A pull request** | The checks, and the builds on a Mac and on Linux, with pictures. If it changes how a version is packed, also all three files for downloading. If it changes the flake or what that depends on, also the build with Nix |
 | **A tag `v1.2.0-prealpha.1`,** or `-alpha.1`, `-beta.1`, `-rc.1` | [The release](#a-release), as a prerelease. *Latest* and the website stay as they are |
 | **A tag `v1.2.0`** | The release, and [the website](#the-website) |
 | ***Run workflow*** on *Website* | The website, as it is on `main` |

@@ -62,7 +62,7 @@ Get-FileHash .\Clankemon-Setup-*.exe
 | **Seeing which version you have** | `cargo install --list` | In the settings of Windows | Works. It's also in the program, under *Settings*, *Program* |
 | **Removing it** | [Two commands](#removing-it) | Like any program | Works with the installer |
 | **[Mac](mac.md#building-it)** | One script | [A `.zip`](mac.md#downloading-it), for Apple's chips | Built. It starts on a Mac at GitHub, but nobody has used it yet |
-| **[Linux](linux.md#getting-it)** | One script | [A `.tar.gz`](linux.md#downloading-it), for x86-64 | Built. Seen in WSL, and on no real desktop yet |
+| **[Linux](linux.md#getting-it)** | One script | [A `.tar.gz`](linux.md#downloading-it), for x86-64 | Built. Seen in WSL, and the demo on one real desktop |
 | **A website** | [clankemon.dev](https://clankemon.dev) | The same | Works |
 
 ## Updating

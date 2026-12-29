@@ -16,5 +16,6 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 - **For Claude Code, Codex, OpenCode, GitHub Copilot CLI, Antigravity, pi and Qwen Code,** also in WSL. The last four are new. The desktop apps of Claude, ChatGPT (for Codex), OpenCode, Antigravity and Qwen Code should work too, but hardly anybody has tried them yet.
 - **Beside your prompt in Claude Code too,** typed with symbols, if you turn it on in the settings. It costs no tokens, and `/clankemon` hides it.
 - **A download for Windows, for a Mac with Apple's chip, and for Linux.** Or you build it yourself, with one script.
+- **A flake for NixOS,** and for everybody else who uses Nix on Linux.
 - **It tells you about a newer version,** with one quiet line in the window. For that, it asks GitHub once a day, and you can turn it off.
 - **Free and open source,** under the MIT license.

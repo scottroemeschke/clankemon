@@ -1,0 +1,55 @@
+# Builds the flake, when something changed that it depends on. The Rust code itself is checked in checks.yml. Nix comes
+# from Ubuntu, because only actions by GitHub are allowed here.
+name: Nix
+
+on:
+  pull_request:
+    paths:
+      - flake.nix
+      - flake.lock
+      - nix/**
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain.toml
+      - .github/workflows/nix.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# It keeps nothing for later, and reads nothing from before.
+cache-mode: none
+
+# Only the newest one counts.
+concurrency:
+  group: nix-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # While the project is private, only by hand: its free minutes are few.
+    if: github.event_name != 'pull_request' || !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get Nix
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes nix-bin nix-setup-systemd
+
+      # As root, because Ubuntu lets nobody else use Nix right away. `path:` because Git doesn't trust a folder of
+      # somebody else.
+      - name: Build it
+        run: |
+          sudo nix --extra-experimental-features 'nix-command flakes' build "path:$PWD" \
+            --no-update-lock-file --print-build-logs --out-link /tmp/clankemon
+
+      - name: Look at what was built
+        run: |
+          test -x /tmp/clankemon/bin/clankemon -a -x /tmp/clankemon/bin/clankemon-hook
+          find -L /tmp/clankemon/share -name 'clankemon.*'
+          if ldd /tmp/clankemon/bin/clankemon | grep 'not found'; then exit 1; fi
