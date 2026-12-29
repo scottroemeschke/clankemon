@@ -175,10 +175,10 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
-  # Not a draft: the tag is the decision already.
+  # Not a draft: pushing the tag is the decision already. Started by hand, it only builds, also from a tag.
   release:
     needs: [windows, linux, mac]
-    if: ${{ github.ref_type == 'tag' && !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.mac.result == 'success' }}
+    if: ${{ github.event_name == 'push' && github.ref_type == 'tag' && !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' && needs.mac.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

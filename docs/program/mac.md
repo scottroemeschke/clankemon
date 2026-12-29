@@ -89,11 +89,13 @@ scripts/mac-app.sh
 2. **Open it.** macOS says that it can't check it, because we don't pay Apple for a signature. Click *Done*.
 3. **Allow it:** in the system's settings, under *Privacy & Security*, scroll down and click *Open Anyway*.
 
-**To update it,** quit it, and put the new one in its place. You have to allow it again. **To remove it,** disconnect your agents under *Settings*, *Agents*, quit it, and put it into the trash.
+**To remove it,** disconnect your agents under *Settings*, *Agents*, quit it, and put it into the trash.
 
 ### Updating it
 
-**In the folder `clankemon`, run this:**
+**If you downloaded it,** quit it, and put [the new one](https://github.com/scottroemeschke/clankemon/releases) in its place. You have to [allow it](#downloading-it) again.
+
+**If you built it,** run this in the folder `clankemon`:
 
 ```bash
 git pull
