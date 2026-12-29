@@ -623,26 +623,43 @@ mod tests {
 
     use super::speakers;
 
-    /// Silence, so nobody hears the test.
-    fn play(format: (u32, u16), mut parts: u32) -> Option<f32> {
-        let start = Instant::now();
-        speakers::play(format, |out| {
-            out.fill(0);
-            parts = parts.saturating_sub(1);
-            parts > 0
-        })?;
-        Some(start.elapsed().as_secs_f32())
+    /// When one of them began and ended.
+    struct Played {
+        start: Instant,
+        /// When it wanted its fifth part. The speakers take four in advance, so by then the first was played.
+        heard: Instant,
+        end: Instant,
     }
 
+    /// Silence, so nobody hears the test.
+    fn play(format: (u32, u16), parts: u32) -> Option<Played> {
+        let start = Instant::now();
+        let (mut asked, mut heard) = (0, None);
+        speakers::play(format, |out| {
+            out.fill(0);
+            asked += 1;
+            if asked == 5 {
+                heard = Some(Instant::now());
+            }
+            asked < parts
+        })?;
+        Some(Played { start, heard: heard.expect("it has more than five parts"), end: Instant::now() })
+    }
+
+    /// A busy computer can take much longer, so there's only a shortest time.
     #[test]
     fn two_play_at_the_same_time() {
         let music = thread::spawn(|| play((44_100, 2), 34));
         let cry = play((22_050, 1), 17);
         let music = music.join().unwrap();
         // A computer without speakers can't play anything, and that's fine.
-        println!("cry: {cry:?}, music: {music:?}");
         assert_eq!(cry.is_some(), music.is_some());
-        assert!(cry.is_none_or(|seconds| (0.4..0.95).contains(&seconds)), "{cry:?}");
-        assert!(music.is_none_or(|seconds| (0.9..1.6).contains(&seconds)), "{music:?}");
+        let (Some(cry), Some(music)) = (cry, music) else { return };
+        let [cry_took, music_took] = [&cry, &music].map(|played| (played.end - played.start).as_secs_f32());
+        println!("cry: {cry_took}, music: {music_took}");
+        assert!(cry_took >= 0.4, "{cry_took}");
+        assert!(music_took >= 0.9, "{music_took}");
+        // Neither waits until the other is over.
+        assert!(cry.heard < music.end && music.heard < cry.end, "one after the other");
     }
 }
