@@ -13,6 +13,7 @@
 | **Start with Windows** | On or off |
 | **Version** | Says which one you have |
 | **Look for updates** | On at first. [What it asks, and whom](privacy.md#looking-for-updates). With `DO_NOT_TRACK`, it's off, and says why. |
+| **Send usage statistics and crash reports** | Off at first. [What's sent, and when](analytics.md#everything-thats-sent). *Show what was sent* opens the file with every message. With `DO_NOT_TRACK`, it's off, and says why. |
 | **Your clankemon and your settings** | *Open the folder* shows [your files](saving.md) |
 | **Something's wrong?** | *Copy details for a report* puts [everything that helps us](problems.md#the-logs) on your clipboard, without anything about your work. *Open the folder with the logs* shows the files. *Report a problem* opens our page at GitHub for that |
 | **Write more into the logs** | [To find a problem](problems.md#to-see-more) that happens again and again |

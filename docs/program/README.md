@@ -30,7 +30,7 @@
 | [Connecting your agents](agents.md) | Which ones, from which version, and what each one doesn't tell us |
 | [The AI model](ai-model.md) | What it's asked, what it costs, and what happens without one |
 | [Privacy, keys and cost](privacy.md) | What's sent, what's saved, and what's in the logs |
-| [Analytics and crash reports](analytics.md) | What would be sent if you turn it on. There's no server yet |
+| [Analytics and crash reports](analytics.md) | Off until you turn it on. What's sent then, and what never is |
 | [Saving](saving.md) | Your files, their copies, and starting over |
 | [When something goes wrong](problems.md) | What you see then, and the logs |
 | [Releasing](releasing.md) | How a version is made, and what has to be set up for that |

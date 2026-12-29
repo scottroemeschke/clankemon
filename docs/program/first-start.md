@@ -1,6 +1,6 @@
 # The first start
 
-**You choose one of three clankemon, then connect your agent and an AI model.** It takes about two minutes, and you can skip the last two steps. [How it looks](window.md#the-first-start)
+**You choose one of three clankemon, then connect your agent and an AI model.** It takes about two minutes, and you can skip both of these. The last step asks if you want to send [usage statistics and crash reports](analytics.md#the-step-in-the-first-start). Nothing is sent unless you say yes. [How it looks](window.md#the-first-start)
 
 ![Three cards with Lugg, Purrrl and Doodel, and a button below each one](../images/program-start.png)
 

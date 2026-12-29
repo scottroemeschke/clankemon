@@ -39,7 +39,7 @@
 
 ### The server for the counts
 
-**It isn't online yet.** The first time, the maintainer publishes it by hand with `just publish-counts`, because a key for only this Worker can't create it.
+**The first time, the maintainer published it by hand** with `just publish-counts`, because a key for only this Worker can't create it. For about two minutes after that, some requests got Cloudflare's error 1104. That goes away by itself.
 
 **From then on, `counts.yml` does the same as for the website:** when something in `server` changed on `main`, it waits for a yes, and publishes it. It needs three things, once:
 

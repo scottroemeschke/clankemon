@@ -1,6 +1,6 @@
 # Privacy, keys and cost
 
-**With AI turned off, nothing about your work leaves your computer. With an AI model, it gets a few texts from some of your turns, and nobody else gets anything.** We don't have a server, so we never see anything.
+**With AI turned off, nothing about your work leaves your computer. With an AI model, it gets a few texts from some of your turns, and nobody else gets anything.** Usage statistics and crash reports are off by default. If you turn them on, we get [a short message once a week and after a crash](analytics.md).
 
 ## What's sent, and when
 
@@ -12,7 +12,7 @@
 | **The active one [dreams](dreams.md) of a certain kind of work** | The same, once after each turn, until the dream comes true. That's so for most dreams | The same |
 | **If that answer is very short, or you stopped the agent** | Also its last 12 steps, with at most 200 characters each. These can be commands and errors | The same |
 
-**Nothing else about you or your work.** It doesn't count users, doesn't report crashes, and only [asks GitHub once a day](#looking-for-updates) which version is the newest.
+**Nothing else about you or your work.** Usage statistics and crash reports are [off unless you turn them on](analytics.md). It also [asks GitHub once a day](#looking-for-updates) which version is the newest.
 
 - **With OpenRouter and Clef Flash,** your messages go to OpenRouter, and from there to Cloudflare or Prime Intellect. Those two run the model, and OpenRouter picks one each time. With Jev, it's TypeSafe.
 - **Only services are used that keep nothing.** Both of them are on [OpenRouter's list of those](https://openrouter.ai/docs/guides/features/zdr). You can turn that off in [a file](setup.md), `ai.toml`.

@@ -2,7 +2,7 @@
 
 **Usage statistics and crash reports are off by default. If you turn them on, Clankemon sends one short message a week, and one after each crash.** They go to a small server of our own, which counts them, and hands crashes on to Sentry. It never says who you are.
 
-**It's built and tested, but it isn't on.** The program has no address for the server yet. Until it has one, nobody is asked, nothing is counted, and there's no switch. [What that takes](#turning-it-on) is below.
+**The server is online since December 29, 2026.** A version without its address asks nobody, counts nothing, and has no switch. [What turning it on took](#turning-it-on) is below.
 
 ## What we want to know
 
@@ -82,7 +82,7 @@ This is a whole message:
 | **`DO_NOT_TRACK=1`** or `true` | It's off, there's no step, and the switch says why. A program from the start menu doesn't see what's only set in a terminal. So `clankemon-hook` tells it, and it remembers that for a week after your agent last worked there |
 | **`--demo`,** a debug build, tests | Never, and there's no switch |
 | **Built with `--no-default-features`** | The code isn't in there. The step and the switch are gone |
-| **No address for the server** | The same as in the demo. That's how it is today |
+| **No address for the server** | The same as in the demo. That's so in every version from before the server was online |
 | **No internet, or our server is gone** | You notice nothing. It waits at least 10 minutes, then 20, and so on up to 12 hours. After that, it tries again when your agent works or an egg hatches, and always at the next start. A week that's over isn't sent later |
 
 ## Crash reports
@@ -114,7 +114,7 @@ This is a whole message:
 | Feature | Used? | Why |
 |---|---|---|
 | **[D1](https://developers.cloudflare.com/d1/)** | Yes | Keeps the messages and the sums. The data [stays in the EU](https://developers.cloudflare.com/d1/configuration/data-location/) because we say so when we create it |
-| **[Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)** | Yes | Slows down whoever sends more than 30 messages a minute. It's a line in the settings, and saves no address |
+| **[Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)** | Yes | Slows down whoever sends more than about 30 messages a minute. Cloudflare counts on each of its machines and with a delay, so more get through. It's a line in the settings, and saves no address |
 | **[Access](https://developers.cloudflare.com/cloudflare-one/access-controls/)** | Yes, for the dashboard | Only the maintainers see it, after a code by email. Sending needs no login |
 | **[Cron triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)** | Yes, every hour | Counts the sums, tries Sentry again, and deletes what's too old |
 | **[Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)** | Only our own lines | They say if something breaks. The ones about each request are off, because they'd have IP addresses |
@@ -142,22 +142,23 @@ This is a whole message:
 
 ## What changes with the address
 
-**As long as there's no server, today's texts are true.** In the program, they change by themselves:
+**With a server, some texts say something else.** In the program, they change by themselves:
 
 - **The first page:** "Nothing leaves this computer before you've said so", instead of "until you turn on AI in step 3".
 - **The AI model:** "nothing about your work leaves this computer", instead of "nothing leaves this computer".
 
-**These have to be changed by hand, together with the address:**
+**These were changed by hand, together with the address.** If the address is ever taken out again, they have to go back:
 
-| Where | What it says today | What it should say then |
+| Where | Without a server | With one |
 |---|---|---|
 | **`site/index.html`** | **We have no server.** The program doesn't count users or report crashes. | **Usage statistics and crash reports are off by default.** *And what's sent if you turn them on, with a link to `site/privacy.html`* |
 | **`site/index.html`** | This page loads nothing from other servers, and counts nobody. | This website uses no cookies and no tracking. *The sentence about GitHub stays* |
+| **`site/llms.txt`** | **We have no server.** The program doesn't count users or report crashes. | **Usage statistics and crash reports are off by default.** *With the address of the page about privacy* |
 | **[Privacy](privacy.md),** at the top | We don't have a server, so we never see anything. | Usage statistics and crash reports are off by default. If you turn them on, we get [a short message once a week and after a crash](analytics.md). |
 | **[Privacy](privacy.md),** *Nothing else* | It doesn't count users, doesn't report crashes, and only asks GitHub […] | Usage statistics and crash reports are [off unless you turn them on](analytics.md). It asks GitHub […] |
 | **`AGENTS.md`** | The only other thing is a question to GitHub once a day | *Also what's in `docs/program/analytics.md`* |
 
-**[The first start](first-start.md) and [the window](window.md#the-first-start)** need four steps instead of three. **[The settings](setup.md#the-tab-program)** need a line for the switch.
+**[The first start](first-start.md) and [the window](window.md#the-first-start)** have four steps instead of three, and [the settings](setup.md#the-tab-program) have a switch.
 
 ## Why not somebody else's server for the counts
 

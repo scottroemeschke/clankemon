@@ -43,7 +43,7 @@ A harness is a coding agent's program, such as Claude Code. Each one has a plugi
 
 ## Rules
 
-- **Nothing about your work leaves the computer unless AI is on.** The only other thing is a question to GitHub once a day, in `updates.rs`. Every text that's sent goes through `secrets::remove`. What's sent, and when, is in `docs/program/privacy.md`: if you change one, change the other.
+- **Nothing about your work leaves the computer unless AI is on.** There are two other things: a question to GitHub once a day, in `updates.rs`, and what's in `docs/program/analytics.md`, only if somebody turned it on. Every text that's sent goes through `secrets::remove`. What's sent, and when, is in `docs/program/privacy.md`: if you change one, change the other.
 - **Never put a key into the project.** Yours is in `~/.clankemon`.
 - **Everybody may read a log.** What goes wrong is written with `log` from `clankemon-events`, in fixed words and numbers, never with a text, a path or a name that comes from the user, an agent or a service. An error goes through `log::why`. What a log looks like is in `docs/program/problems.md`.
 - **A hook must never disturb the agent.** `clankemon-hook hook` prints nothing, always succeeds, and gives up after a second.
