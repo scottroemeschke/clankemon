@@ -159,6 +159,9 @@ fn many_at_once_dont_disturb_each_other_or_the_agent() {
     let took = began.elapsed();
     let log = home.log();
     let says = |line: &str, what: &str| line.contains(&format!("  WARN   hook      claude-code: {what}"));
+    // Whoever says the same as the line before is counted there. Around midnight, that can happen once.
+    let texts: Vec<_> = log.lines().map(|line| line[23..].split(" (×").next()).collect();
+    assert!(texts.windows(2).filter(|two| two[0] == two[1]).count() <= 1, "{log}");
     if took < Duration::from_secs(1) {
         // All say the same. Around midnight, that can be two lines.
         assert!((1..=2).contains(&log.lines().count()), "{log}");
