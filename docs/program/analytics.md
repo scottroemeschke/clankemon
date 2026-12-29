@@ -19,7 +19,7 @@
 | **Who uses an AI model, and which way?** | `week` |
 | **Do updates reach people, and who builds it themselves?** | `week` |
 
-**What we still won't know:** how many people close the window before that step, and how many said no. GitHub counts the downloads, so we can compare. All our numbers are too low.
+**What we still won't know:** how many people close the window before that step, and how many said no. GitHub counts the downloads, so the dashboard shows both next to each other. That's only a hint, because an update is a download too. And we never learn who turned it off later, because not even that is sent. All our numbers are too low.
 
 ## Everything that's sent
 
@@ -52,7 +52,7 @@ This is a whole message:
 
 **Nothing else can get in, because it's checked twice.** Almost every value is a word from a fixed list or a number. The program checks each message right before it goes out, and the server refuses any field that it doesn't know. A test sends made-up keys, paths, names and prompts through the whole program, and looks at every byte that comes out.
 
-**What our server keeps:** the message and the week it came in. It looks at your IP address for a moment, to slow down whoever sends too much, and doesn't save it. After three months at the latest, single messages are deleted, and only the sums stay.
+**What our server keeps:** the message and the week it came in. It looks at your IP address for a moment, to slow down whoever sends too much, and doesn't save it. It also counts how many messages came today from everybody together, and stops when it's far too many. After three months at the latest, single messages are deleted, and only the sums stay.
 
 ### Why nobody gets a number
 
@@ -115,6 +115,7 @@ This is a whole message:
 |---|---|---|
 | **[D1](https://developers.cloudflare.com/d1/)** | Yes | Keeps the messages and the sums. The data [stays in the EU](https://developers.cloudflare.com/d1/configuration/data-location/) because we say so when we create it |
 | **[Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)** | Yes | Slows down whoever sends more than 30 messages a minute. It's a line in the settings, and saves no address |
+| **[Access](https://developers.cloudflare.com/cloudflare-one/access-controls/)** | Yes, for the dashboard | Only the maintainers see it, after a code by email. Sending needs no login |
 | **[Cron triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)** | Yes, every hour | Counts the sums, tries Sentry again, and deletes what's too old |
 | **[Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)** | Only our own lines | They say if something breaks. The ones about each request are off, because they'd have IP addresses |
 | **[Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/limits/)** | No | It forgets everything after three months, and we want the sums for longer. It can't tell if a message comes twice, and we'd still need D1 for the crashes |
@@ -123,7 +124,7 @@ This is a whole message:
 
 **What it costs:** nothing on top of Cloudflare's paid plan. With 100,000 people a week, it would be about 500,000 requests a month, and [10 million are included](https://developers.cloudflare.com/workers/platform/pricing/).
 
-**Anybody can send us false numbers,** because the address is in the open code. That's so with every tool here. We can only make it slow.
+**Anybody can send us false numbers,** because the address is in the open code. That's so with every tool here. We can only make it slow, and [keep it from costing much](releasing.md#what-a-flood-can-cost).
 
 ## Turning it on
 

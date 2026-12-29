@@ -35,6 +35,10 @@ publish: _server
 publish-website: _server
     server/publish.sh --website
 
+# publish only the server for the counts by hand, with its database, as it is in this folder
+publish-counts: _server
+    server/publish.sh --counts
+
 # Cloudflare's own command, in the version that we use: `just cf auth login`
 cf *arguments: _server
     cd server && pnpm --silent cf {{arguments}}

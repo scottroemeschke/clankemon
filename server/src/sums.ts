@@ -42,10 +42,20 @@ async function count(db: D1Database, week: string) {
 export async function tidyUp(db: D1Database, now: number) {
   await count(db, weekOf(now - WEEK))
   await count(db, weekOf(now))
-  await db.prepare('DELETE FROM messages WHERE week < ?').bind(weekOf(now - KEEPS * WEEK)).run()
+  await db.batch([
+    db.prepare('DELETE FROM messages WHERE week < ?').bind(weekOf(now - KEEPS * WEEK)),
+    db.prepare('DELETE FROM today WHERE day < ?').bind(new Date(now).toISOString().slice(0, 10))
+  ])
 }
 
-export type Numbers = { weeks: Record<string, Record<string, Record<string, number>>> }
+/** How often somebody downloaded it, by system. */
+export type Downloads = Record<string, number>
+
+export type Numbers = {
+  weeks: Record<string, Record<string, Record<string, number>>>
+  /** Until the end of each week, so it only grows. */
+  downloads: Record<string, Downloads>
+}
 
 /** The newest week first: `weeks['2027-W01'].system['windows-11']`. */
 export async function numbers(db: D1Database): Promise<Numbers> {
@@ -54,5 +64,10 @@ export async function numbers(db: D1Database): Promise<Numbers> {
     .all<{ week: string; what: string; value: string; count: number }>()
   const weeks: Numbers['weeks'] = {}
   for (const { week, what, value, count } of results) ((weeks[week] ??= {})[what] ??= {})[value] = count
-  return { weeks }
+  const { results: counted } = await db
+    .prepare('SELECT week, system, count FROM downloads ORDER BY week DESC, system')
+    .all<{ week: string; system: string; count: number }>()
+  const downloads: Numbers['downloads'] = {}
+  for (const { week, system, count } of counted) (downloads[week] ??= {})[system] = count
+  return { weeks, downloads }
 }

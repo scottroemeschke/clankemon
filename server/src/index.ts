@@ -1,11 +1,14 @@
 // What Clankemon sends arrives here, if somebody said yes. See docs/program/analytics.md.
 //
-// POST /send     one message
-// GET  /numbers  the sums, for everybody
-// GET  /         the same as a page
+// POST /send     one message, from anybody
+// GET  /         the dashboard, only after Cloudflare's login. With /?fake, it shows made-up numbers
+// GET  /numbers  the same as data
 
+import { A_DAY } from './a-day.ts'
+import { dashboard, viewOf } from './dashboard.ts'
+import { askGitHub } from './downloads.ts'
+import { fake } from './fake.ts'
 import { type Crash, check, type Message } from './messages.ts'
-import { page } from './page.ts'
 import { handOver } from './sentry.ts'
 import { numbers, tidyUp } from './sums.ts'
 import { weekOf } from './week.ts'
@@ -22,21 +25,31 @@ type Settings = Env & { SENTRY_DSN?: string }
 export default {
   async fetch(request, env, context): Promise<Response> {
     try {
-      const { pathname } = new URL(request.url)
+      const address = new URL(request.url)
+      const { pathname, hostname } = address
       if (pathname === '/send') {
         return request.method === 'POST' ? await receive(request, env, context) : no(405)
       }
-      if (request.method !== 'GET') return no(pathname === '/' || pathname === '/numbers' ? 405 : 404)
-      const headers = { 'cache-control': 'public, max-age=600', 'x-content-type-options': 'nosniff' }
+      // Cloudflare's login is in front of it, and says so here. Without that, there's nothing to see, also if somebody
+      // forgets to turn it on. On your own computer, there's no login.
+      if (!context.access && hostname !== 'localhost') return no(404)
+      if (pathname !== '/' && pathname !== '/numbers') return no(404)
+      if (request.method !== 'GET') return no(405)
+      const headers = {
+        'cache-control': 'private, no-store',
+        'x-content-type-options': 'nosniff',
+        'x-robots-tag': 'noindex',
+        'referrer-policy': 'no-referrer'
+      }
       if (pathname === '/numbers') {
-        return Response.json(await numbers(env.DB), { headers: { ...headers, 'access-control-allow-origin': '*' } })
+        return Response.json(await numbers(env.DB), { headers })
       }
-      if (pathname === '/') {
-        const policy = { 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" }
-        const html = { ...headers, ...policy, 'content-type': 'text/html; charset=utf-8' }
-        return new Response(page(await numbers(env.DB)), { headers: html })
-      }
-      return no(404)
+      const now = Date.now()
+      const view = viewOf(address, now)
+      const policy = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      return new Response(dashboard(view.fake ? fake(now) : await numbers(env.DB), view), {
+        headers: { ...headers, 'content-security-policy': policy, 'content-type': 'text/html; charset=utf-8' }
+      })
     } catch (error) {
       say('it broke', error)
       return no(503)
@@ -45,6 +58,11 @@ export default {
 
   async scheduled(event, env): Promise<void> {
     await tidyUp(env.DB, event.scheduledTime)
+    try {
+      await askGitHub(env.DB, event.scheduledTime)
+    } catch (error) {
+      say('GitHub can’t be reached', error)
+    }
     if (!env.SENTRY_DSN) return
     const { results } = await env.DB.prepare('SELECT body FROM messages WHERE waits = 1 LIMIT ?')
       .bind(AT_ONCE)
@@ -67,8 +85,32 @@ async function receive(request: Request, env: Settings, context: ExecutionContex
   const checked = check(sent)
   if ('wrong' in checked) return Response.json(checked, { status: 400 })
   const { message } = checked
+  if (!(await hasRoom(message, env))) return no(429, { 'retry-after': '3600' })
   if ((await save(message, env)) && isCrash(message)) context.waitUntil(toSentry(message, env))
   return new Response(null, { status: 204 })
+}
+
+/** The day that's full, so that a flood doesn't even reach the database anymore. */
+const full: Partial<Record<keyof typeof A_DAY, string>> = {}
+
+/** Counts it, or says that there's no room anymore today. The program keeps the message and tries again later. */
+async function hasRoom(message: Message, env: Settings): Promise<boolean> {
+  const day = new Date().toISOString().slice(0, 10)
+  for (const what of isCrash(message) ? (['crash', 'all'] as const) : (['all'] as const)) {
+    if (full[what] === day) return false
+    const count = await env.DB.prepare(
+      `INSERT INTO today (day, what, count) VALUES (?1, ?2, 1)
+       ON CONFLICT DO UPDATE SET count = count + 1 WHERE count < ?3 RETURNING count`
+    )
+      .bind(day, what, A_DAY[what])
+      .first<number>('count')
+    if (count === null) {
+      full[what] = day
+      console.error(`no more room today: ${what}`)
+      return false
+    }
+  }
+  return true
 }
 
 /** Says if it's new. If the answer to the first try got lost, the program sends it again. */

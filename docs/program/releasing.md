@@ -6,7 +6,7 @@
 
 | When | What runs |
 |---|---|
-| **A push to `main`** | [The checks](#the-checks). If `site` changed, also [the website](#the-website) |
+| **A push to `main`** | [The checks](#the-checks). If `site` changed, also [the website](#the-website), and if `server` changed, [the server for the counts](#the-server-for-the-counts) |
 | **A pull request** | The checks. Then, if it changes what goes into the program, Linux, Windows and the Mac, **one after the other:** if one doesn't pass, the ones after it don't start. `scripts/what-changed.sh` says which of them it's about: a change in `docs`, `site` or `server` alone starts none, and one only in `linux.rs` starts no Mac. If it changes how a version is packed, also all three files for downloading. If it changes the flake or what that depends on, also the build with Nix |
 | **A tag `v1.2.0-prealpha.1`,** or `-alpha.1`, `-beta.1`, `-rc.1` | [The release](#a-release), as a prerelease. *Latest* stays as it is |
 | **A tag `v1.2.0`** | The release, as *Latest* |
@@ -37,7 +37,45 @@
 
 **When something in `site` changed on `main`, `website.yml` puts it online, and waits until the maintainer says yes on the page of the run.** So a text about something new belongs on `main` when people can have it. If a newer change comes before the yes, only that one waits. *Run workflow* does the same without a change. Until [there's a key](#the-key-for-the-website), it does nothing. By hand, it's `just publish-website`.
 
-**The server for the counts isn't in it.** It needs more rights, so only the maintainer publishes that, with `just publish`.
+### The server for the counts
+
+**It isn't online yet.** The first time, the maintainer publishes it by hand with `just publish-counts`, because a key for only this Worker can't create it.
+
+**From then on, `counts.yml` does the same as for the website:** when something in `server` changed on `main`, it waits for a yes, and publishes it. It needs three things, once:
+
+- **A key of its own,** made like [the one for the website](#the-key-for-the-website), but only for the Worker `clankemon-counts`: `gh secret set CLOUDFLARE_API_TOKEN --env counts --repo scottroemeschke/clankemon`
+- **The environment `counts`,** with the same rules as `production`.
+- **The variable that turns it on:** `COUNTS_DATABASE`, the newest file in `server/migrations` that the database has. `just publish-counts` says the line for it at its end.
+
+**The database only changes by hand.** If `server/migrations` has a newer file than that variable says, the workflow stops and says so. Then it's `just publish-counts`, and its line at the end.
+
+### The dashboard and its login
+
+**`stats.clankemon.dev` shows the numbers, and only to people on a list.** They type in their email address and get a code. The list is only at Cloudflare, because this project is public.
+
+**Without the login, nobody sees anything.** The server asks Cloudflare if somebody came through it, and if not, it says that there's no such page. So a mistake in the settings closes it, and doesn't open it. The switch *Fake data* shows made-up numbers.
+
+**To set it up once,** in the dashboard of Cloudflare, under *Zero Trust*:
+
+1. **The code by email:** *Integrations*, *Identity providers*, add *One-time PIN*.
+2. **The application:** *Access controls*, *Applications*, a self-hosted one for `stats.clankemon.dev`, with that way to log in and nothing else.
+3. **Its only policy:** *Allow*, *Emails*, and each address by itself. Never *Everyone*, and never a whole domain.
+
+`counts.clankemon.dev` gets no login, because the program can't log in.
+
+### What a flood can cost
+
+**Anybody can send to the server, so it has to be cheap when somebody sends a lot:**
+
+| What | Where | What it stops |
+|---|---|---|
+| **20,000 messages a day,** of them 500 crashes | `server/src/a-day.ts` | What's written and read in the database. After that, the program tries again later |
+| **30 messages a minute** from one network | `cloudflare.config.ts` | One computer that sends too much |
+| **16 KB a message, and 100 ms** | `index.ts`, `cloudflare.config.ts` | Big or slow ones |
+| **A rate limiting rule for `/send`** | The domain at Cloudflare, *Security* | The same, but before it gets to the server. The free plan has one such rule |
+| **A [spending limit](https://developers.cloudflare.com/workers/platform/spend-management/) for Workers** | The account at Cloudflare, *Billing* | Everything else. **It's for the whole account:** when it's reached, all Workers there stop until the next month. The website stays, because it's only files |
+
+A million requests more than the 10 million that are included cost [$0.30](https://developers.cloudflare.com/workers/platform/pricing/).
 
 ### The checks
 
@@ -45,8 +83,8 @@
 
 ### Why nobody else gets in
 
-- **There's one secret, and it can do one thing:** update the website. It can't touch another Worker, a domain, the server or the database, and it ends after 90 days.
-- **Only `website.yml` gets it,** only from `main`, and only after the maintainer said yes. A pull request never does.
+- **There are two secrets, and each can do one thing:** update the website, or update the server for the counts. They can't touch another Worker, a domain or a database, and they end after 90 days.
+- **Only `website.yml` and `counts.yml` get theirs,** only from `main`, and only after the maintainer said yes. A pull request never does.
 - **Everything else can only read the project.** `permissions` says so in each file, and it's the default in the settings. Only the last job of a release may write, and it runs no code by others.
 - **They start with `pull_request`,** never with `pull_request_target` or `workflow_run`, which would run a stranger's code with our rights.
 - **Someone from outside waits for a yes** before their pull request runs anything.
@@ -107,7 +145,7 @@ It only works on `main`, with everything committed and nothing newer at GitHub. 
 |---|---|
 | **The project on GitHub** | `PROJECT` in `crates/clankemon/src/updates.rs`. Without it, [looking for updates](privacy.md#looking-for-updates) and *Report a problem* are off. Also in `README.md`, `installing.md`, `mac.md`, `linux.md` and `site/install.md`, and as `github` and `download` in `site/index.html` |
 | **The website,** `clankemon.dev` | `server/website/cloudflare.config.ts`, and the address at the top of `site/index.html` for search engines and for the picture that people see when they share it |
-| **The server for the counts,** `counts.clankemon.dev` | `server/cloudflare.config.ts`. The program only gets it [once the counts are turned on](analytics.md#turning-it-on) |
+| **The server for the counts,** `counts.clankemon.dev`, and its dashboard, `stats.clankemon.dev` | `server/cloudflare.config.ts`. The program only gets it [once the counts are turned on](analytics.md#turning-it-on) |
 
 **Leave Cloudflare's *Bot Fight Mode* off once the counts are on:** it can stop programs that aren't a browser, which ours is, and it has no exception for one address.
 
@@ -117,7 +155,7 @@ It only works on `main`, with everything committed and nothing newer at GitHub. 
 
 | Where, under *Settings* | What |
 |---|---|
-| ***Environments*** | `production`: *Required reviewers* is the maintainer, administrators can't go around it, and only the branch `main` gets in |
+| ***Environments*** | `production` and `counts`: *Required reviewers* is the maintainer, administrators can't go around it, and only the branch `main` gets in |
 | ***Rules*,** *Rulesets*, a new one for **tags** | Target `v*`. *Restrict creations*, *updates* and *deletions*, and only the role *Repository admin* may bypass it. So nobody else can make a version, and none ever changes |
 | ***Rules*,** *Rulesets*, a new one for **branches** | Target the default branch. *Restrict deletions*, *Block force pushes*, *Require a pull request* and *Require status checks*: `checks`. The role *Repository admin* may bypass it, because `just release` commits to `main` |
 | ***Actions*,** *General* | *Read repository contents* as the default for workflows, and they may not approve pull requests. Only actions by GitHub and `Swatinem/rust-cache@*`, and *Require actions to be pinned to a full-length commit SHA*. For pull requests from forks: *Require approval for all external contributors* |
