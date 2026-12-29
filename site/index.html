@@ -634,7 +634,34 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   .tv-time{grid-area:time;justify-self:start;font-size:.8rem;padding:.6em .5em}.tv-time b{min-width:0}#tv-seek{grid-area:bar}.tv-led{grid-area:led}.tv-key.play{grid-area:play;width:52px}[data-key=mute]{grid-area:mute}#tv-vol{display:none}[data-key=theater]{grid-area:theater}[data-key=full]{grid-area:full}
   .tv-key{width:46px}
 }
-@media (max-height:520px) and (orientation:landscape){.tv{--high:max(240px,100svh - 20px);--grille:0px}.tv-grille{display:none}}
+/* On a narrow phone, only how far it is. */
+@media (max-width:379px){.tv:not([data-theater]) .tv-time span{display:none}}
+/* In theater on a phone that's upright, the phone is the set: the picture above, large keys, and the speaker below. */
+@media (max-width:620px) and (orientation:portrait){
+  .tv[data-theater]:not([data-full]){--gap:5px;--side:9px;--top:12px;--chin:12px;--lip:5px;--round:22px;--foot:0px;align-content:stretch;overflow:hidden;
+    .tv-set{width:100%;height:100%;margin:0;grid-template-rows:auto auto minmax(0,1fr)}
+    .tv-body .foot,.tv-body .floor{display:none}
+    .tv-keys{grid-row:2;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"led time time time" "bar bar bar bar" "play play play play" "mute mute theater full";gap:clamp(5px,1.8svh,12px) 10px;margin:6px 0 clamp(6px,2svh,14px);padding:clamp(6px,2svh,14px) 12px clamp(9px,2.4svh,16px)}
+    .tv-time{font-size:1.15rem;justify-self:end}.tv-key{width:100%;height:clamp(44px,9svh,60px)}.tv-key.play{width:100%;height:clamp(46px,11.5svh,76px)}.tv-key svg{width:28px;height:28px}.tv-key.play svg{width:36px;height:36px}
+    .tv-grille{display:grid;grid-row:3;height:auto;min-height:0;margin-bottom:14px}.tv-grille::before,.tv-grille rect:nth-child(n+3){display:none}.tv-grille rect{width:100%}
+  }
+}
+/* Sideways there's little height. So the picture gets all of it, and the speaker and the keys stand next to it, as on an
+   old set. That's so in the page and in theater. */
+@media (max-height:520px) and (orientation:landscape){
+  .tv:not([data-full]){--keys:0px;--grille:0px;--side:10px;--top:10px;--chin:10px;--lip:5px;--round:18px;--high:max(244px,100svh - 104px);
+    --pic:calc((var(--high) - var(--top) - var(--chin) - var(--foot) - 14px)*14/9);
+    .tv-set{grid-template-columns:minmax(0,var(--pic)) minmax(152px,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:14px;width:min(100%,var(--pic) + 2*var(--side) + 14px + 210px)}
+    .tv-face{grid-row:1/3}
+    .tv-grille{display:grid;grid-area:1/2;height:auto;min-height:0;margin-bottom:8px}.tv-grille::before,.tv-grille rect:nth-child(n+3){display:none}.tv-grille rect{width:100%}
+    .tv-keys{grid-area:2/2;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"led time time time" "bar bar bar bar" "play play play play" "mute mute theater full";gap:6px;margin:0 0 var(--chin);padding:8px 8px 10px}
+    .tv-time{grid-area:time;justify-self:end;font-size:.8rem;padding:.55em .6em}.tv-time b{min-width:0}.tv-led{grid-area:led}#tv-seek{grid-area:bar;height:36px}#tv-vol{display:none}
+    .tv-key{width:100%;height:42px}.tv-key.play{grid-area:play;width:100%;height:46px}[data-key=mute]{grid-area:mute}[data-key=theater]{grid-area:theater}[data-key=full]{grid-area:full}
+  }
+  .tv[data-theater]:not([data-full]){--gap:4px;--foot:0px;--high:calc(100svh - 2*var(--gap) + 14px);overflow:hidden;
+    .tv-set{margin:0}.tv-body .foot,.tv-body .floor{display:none}
+  }
+}
 
 /* Out of sight, nothing moves. */
 [data-out] svg *{animation-play-state:paused!important}
@@ -1409,10 +1436,11 @@ try {
     const root = document.documentElement, at = slot.getBoundingClientRect().top
     if (on) {
       slot.style.height = `${slot.offsetHeight}px`; tv.dataset.theater = ''; root.style.overflow = 'hidden'
+      root.style.background = '#04030a'   // what a phone shows next to its camera and behind its bars
       for (let el = tv; el !== document.body; el = el.parentElement) for (const next of el.parentElement.children) if (next !== el && !next.inert && next.id !== 'said') { next.inert = true; others.push(next) }
       were = Object.values(clips).filter((c) => c.playing); for (const c of were) c.pause()
     } else {
-      delete tv.dataset.theater; slot.style.height = ''; root.style.overflow = ''
+      delete tv.dataset.theater; slot.style.height = ''; root.style.overflow = root.style.background = ''
       for (const el of others) el.inert = false
       for (const c of were) c.play()
       others = []; were = []
@@ -1442,6 +1470,8 @@ try {
   for (const what of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(what, () => {
     const on = whole() === tv
     tv.toggleAttribute('data-full', on); key('full').setAttribute('aria-pressed', on); key('full').setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); stir()
+    // The film is wide, so a phone turns it, also if it's held upright. Where that can't be done, it stays as it is.
+    if (on && matchMedia('(pointer:coarse)').matches) window.screen.orientation?.lock?.('landscape').catch(() => {})
   })
   for (const what of ['pointermove', 'pointerdown', 'keydown', 'focusin']) tv.addEventListener(what, stir)
 

@@ -8,8 +8,8 @@ export default defineConfig({
     entrypoint: 'src/index.ts',
     compatibilityDate: '2026-12-26',
     // The program sends to the first one. The dashboard is on the second one, behind Cloudflare's login. The domain is in
-    // the same account, and the first release connects both.
-    domains: ['counts.clankemon.dev', 'stats.clankemon.dev'],
+    // the same account. GitHub's key can't change them, so there they aren't named and stay as they are.
+    domains: process.env.GITHUB_ACTIONS ? [] : ['counts.clankemon.dev', 'stats.clankemon.dev'],
     workersDev: false,
     // A preview would be a second address that writes into the same database.
     previewUrls: false,

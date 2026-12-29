@@ -185,6 +185,7 @@ pub mod tests {
     #[cfg(unix)]
     use std::process::Command;
 
+    #[cfg(unix)]
     use super::*;
 
     pub fn folder(name: &str) -> PathBuf {
