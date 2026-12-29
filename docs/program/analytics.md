@@ -19,7 +19,7 @@
 | **Who uses an AI model, and which way?** | `week` |
 | **Do updates reach people, and who builds it themselves?** | `week` |
 
-**What we still won't know:** how many people close the window before that step, and how many said no. GitHub counts the downloads, so we can compare. All our numbers are too low.
+**What we still won't know:** how many people close the window before that step, and how many said no. GitHub counts the downloads, so the dashboard shows both next to each other. That's only a hint, because an update is a download too. And we never learn who turned it off later, because not even that is sent. All our numbers are too low.
 
 ## Everything that's sent
 

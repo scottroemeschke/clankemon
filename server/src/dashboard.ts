@@ -1,10 +1,12 @@
 // The dashboard with the numbers. It needs no script: the charts are plain boxes, what you point at says more, and the
 // buttons at the top are links. Every name on it is from our own list, see messages.ts.
 
-import type { Numbers } from './sums.ts'
+import type { Downloads, Numbers } from './sums.ts'
 import { startOf, weekOf } from './week.ts'
 
 const WEEK = 7 * 86_400_000
+/** Only the maintainers can open it. */
+const TRAFFIC = 'https://github.com/scottroemeschke/clankemon/graphs/traffic'
 /** How many weeks you can look at. The last one is everything. */
 const RANGES = [8, 12, 26, 0]
 const DEFAULT = 12
@@ -13,7 +15,7 @@ const LATER = 8
 
 type View = { now: number; fake: boolean; weeks: number }
 type Row = { name: string; count: number }
-type Week = { week: string; from: string; isOver: boolean; new: number; back: number; people: number; crashes: number }
+type Week = { week: string; from: string; isOver: boolean; new: number; back: number; people: number; crashes: number; downloads?: number }
 
 /** From the address: `/?fake&weeks=26`. */
 export function viewOf(address: URL, now: number): View {
@@ -22,6 +24,7 @@ export function viewOf(address: URL, now: number): View {
 }
 
 const safe = (text: string) => text.replace(/[&<>"]/g, (sign) => `&#${sign.charCodeAt(0)};`)
+const sum = (rows: Record<string, number>) => Object.values(rows).reduce((a, b) => a + b, 0)
 const whole = (count: number) => Math.round(count).toLocaleString('en-US')
 const percent = (part: number, all: number) => (all > 0 ? `${Math.round((100 * part) / all)}%` : '–')
 const plural = (count: number, one: string, more: string) => `${whole(count)} ${count === 1 ? one : more}`
@@ -40,6 +43,9 @@ const NAMES: Record<string, string> = {
   local: 'On their computer',
   other: 'Another address',
   off: 'Off',
+  windows: 'Windows',
+  linux: 'Linux',
+  mac: 'Mac',
   download: 'Downloaded',
   source: 'Built it themselves',
   '0': 'None',
@@ -57,16 +63,21 @@ function systemName(system: string): string {
   return `Linux, ${desktops[more] ?? more.charAt(0).toUpperCase() + more.slice(1)}`
 }
 
-export function dashboard({ weeks: all }: Numbers, view: View): string {
+export function dashboard({ weeks: all, downloads }: Numbers, view: View): string {
   const current = weekOf(view.now)
-  const known = Object.keys(all).filter((week) => week <= current)
+  const known = [...Object.keys(all), ...Object.keys(downloads)].filter((week) => week <= current)
   const oldest = known.length > 0 ? startOf(known.reduce((a, b) => (a < b ? a : b))) : view.now
   const every: Week[] = []
+  let until: number | undefined
   for (let at = oldest; at <= view.now; at += WEEK) {
     const week = weekOf(at)
     const { messages = {} } = all[week] ?? {}
     const [fresh, back] = [messages.started ?? 0, messages.week ?? 0]
     const crashes = messages.crash ?? 0
+    // The first time, nobody knows in which week they were. A week without an answer from GitHub is in the next one.
+    const now = downloads[week] ? sum(downloads[week]) : undefined
+    const more = now !== undefined && until !== undefined ? Math.max(now - until, 0) : undefined
+    until = now ?? until
     every.push({
       week,
       from: day(startOf(week)),
@@ -74,15 +85,16 @@ export function dashboard({ weeks: all }: Numbers, view: View): string {
       new: fresh,
       back,
       people: fresh + back,
-      crashes
+      crashes,
+      downloads: more
     })
   }
   const shown = view.weeks > 0 ? every.slice(-view.weeks) : every
-  const body = known.length === 0 ? nothing(view) : charts(all, every, shown)
+  const body = known.length === 0 ? nothing(view) : charts(all, every, shown, downloads[Object.keys(downloads).sort().at(-1) ?? ''] ?? {})
   return html(view, body)
 }
 
-function charts(all: Numbers['weeks'], every: Week[], shown: Week[]): string {
+function charts(all: Numbers['weeks'], every: Week[], shown: Week[], everGot: Downloads): string {
   // The week that still runs has only a part of its people. So the numbers are from the last whole one, if there is one.
   const last = every.filter((week) => week.isOver).at(-1) ?? every.at(-1)!
   const before = every[every.indexOf(last) - 1]
@@ -100,6 +112,10 @@ function charts(all: Numbers['weeks'], every: Week[], shown: Week[]): string {
       .sort((a, b) => b.count - a.count)
   const eggs = ['0', '1-2', '3-5', 'more'].map((value) => ({ name: NAMES[value]!, count: sums.eggs?.[value] ?? 0 }))
   const perHundred = (week: Week) => (week.people > 0 ? (100 * week.crashes) / week.people : 0)
+  // Only the weeks for which we know both.
+  const both = shown.filter((week) => week.downloads !== undefined)
+  const got = both.reduce((count, week) => count + week.downloads!, 0)
+  const saidYes = both.reduce((count, week) => count + week.new, 0)
   const badly = sums.ended_badly?.yes ?? 0
 
   return `
@@ -150,6 +166,50 @@ function charts(all: Numbers['weeks'], every: Week[], shown: Week[]): string {
   ${card('Versions', when, bars(ranked('version', (version) => version), last.people))}
   ${card('Where they got it', when, bars(ranked('build'), last.people))}
   ${card(
+    'Downloads by system',
+    'All of them until now, from GitHub.',
+    bars(
+      Object.entries(everGot)
+        .map(([system, count]) => ({ name: NAMES[system] ?? system, count }))
+        .sort((a, b) => b.count - a.count),
+      sum(everGot),
+      'Downloads'
+    )
+  )}
+  ${card(
+    'Who said yes',
+    'New people, for all downloads in these weeks.',
+    bars(
+      [
+        { name: 'Downloads', count: got },
+        { name: 'Said yes to counting', count: saidYes }
+      ],
+      got,
+      'Number'
+    ),
+    `<p class="note">Only a hint: an update is a download too, and so is a robot. Whoever builds it or uses Nix isn’t one. <a href="${TRAFFIC}">Clones are at GitHub</a>, but most of them are our own checks.</p>`
+  )}
+  ${card(
+    'Downloads each week',
+    'From GitHub, also updates.',
+    both.length === 0
+      ? '<p class="empty">This needs two weeks.</p>'
+      : columns(
+          shown.map((week) => ({
+            week,
+            parts: [week.downloads ?? 0],
+            says: `<b>${week.downloads === undefined ? 'Nobody knows' : plural(week.downloads, 'download', 'downloads')}</b><span>${plural(week.new, 'new person', 'new people')} said yes</span>`
+          })),
+          whole
+        ),
+    table(
+      ['Week of', 'Downloads', 'Said yes'],
+      shown.map((week) => [week.from, week.downloads === undefined ? '–' : whole(week.downloads), whole(week.new)])
+    ),
+    '',
+    'wide'
+  )}
+  ${card(
     'Crashes each week',
     'For every 100 people, so that more people don’t look like more problems.',
     columns(
@@ -163,7 +223,9 @@ function charts(all: Numbers['weeks'], every: Week[], shown: Week[]): string {
     table(
       ['Week of', 'Crashes', 'Per 100 people'],
       shown.map((week) => [week.from, whole(week.crashes), perHundred(week).toFixed(1)])
-    )
+    ),
+    '',
+    'wide'
   )}
 </section>`
 }
@@ -224,14 +286,14 @@ function nice(most: number): number {
   return [1, 2, 4, 6, 8, 10].map((step) => step * power).find((end) => end >= most)!
 }
 
-function bars(rows: Row[], of: number): string {
+function bars(rows: Row[], of: number, what = 'People'): string {
   if (of === 0 || rows.length === 0) return '<p class="empty">Nothing yet.</p>'
   const items = rows.map(
     ({ name, count }) =>
       `<li tabindex="0"><span class="name">${safe(name)}</span><span class="bar"><s style="width:${Math.min((100 * count) / of, 100).toFixed(2)}%"></s></span><span class="value">${percent(count, of)}</span><span class="tip"><b>${whole(count)} of ${whole(of)}</b><span>${safe(name)}</span></span>`
   )
   const more = table(
-    ['', 'People', 'Share'],
+    ['', what, 'Share'],
     rows.map(({ name, count }) => [safe(name), whole(count), percent(count, of)])
   )
   return `<ul class="bars">${items.join('')}</ul>${more}`
@@ -307,7 +369,7 @@ nav a[aria-current]{background:var(--panel);color:var(--ink)}
 .top-row{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:14px}.label{font-weight:600}.big{font-size:clamp(3.2rem,7vw,4.4rem);font-weight:700;line-height:1.05;letter-spacing:-.03em}
 .tile{display:flex;flex-direction:column}.value{font-weight:700}.tile .value{font-size:2rem;line-height:1.2;letter-spacing:-.02em;margin-top:6px}.tile .label{min-height:2.9em;line-height:1.45}.tile .when{margin-top:auto;padding-top:4px}.when,.delta,figcaption p,.note,footer,.empty{color:var(--soft);font-size:.875rem}
 .delta.good{color:var(--good);font-weight:700}.delta.bad{color:var(--bad);font-weight:700}.delta span{color:var(--soft);font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:14px}.grid .card{grid-column:span 2;display:flex;flex-direction:column;gap:14px}.grid .wide{grid-column:span 3}.grid .card:last-child{grid-column:span 4}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:14px}.grid .card{grid-column:span 2;display:flex;flex-direction:column;gap:14px}.grid .wide{grid-column:span 3}
 .legend{display:flex;gap:16px;margin-top:6px!important}.key{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}.key::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--back)}.key.new::before{background:var(--new)}
 .plot{position:relative;margin-left:38px;flex:1;min-height:230px}.lines{position:absolute;inset:8px 0 26px}.lines i{position:absolute;left:0;right:0;border-top:1px solid var(--line)}.lines span{position:absolute;right:calc(100% + 8px);top:-.7em;font:400 .8rem/1.4 inherit;font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
 .cols{position:absolute;inset:8px 0 0;display:flex}.col{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center}.stack{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-height:0}
@@ -323,6 +385,6 @@ table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:
 details{margin-top:auto;font-size:.88rem}summary{cursor:pointer;color:var(--soft);min-height:32px;align-content:center;width:max-content}.scrolls{overflow-x:auto}.stays{min-width:440px}
 @media (hover:hover) and (min-width:700px){.wide .scrolls:has(.stays){overflow:visible}}
 .none{padding:48px 24px;text-align:center;display:grid;gap:8px}footer{padding-block:28px 40px}
-@media (max-width:1000px){.top-row{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}.grid .card,.grid .card:last-child{grid-column:span 3}.grid .wide{grid-column:1/-1}}
-@media (max-width:620px){.plot{margin-left:34px}.grid .card,.grid .card:last-child{grid-column:1/-1}.card{padding:16px}.top-row,.grid{gap:10px}.tile .value{font-size:1.7rem}h1{gap:8px}h1 svg{width:32px;height:32px}}
+@media (max-width:1000px){.top-row{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}.grid .card{grid-column:span 3}.grid .wide{grid-column:1/-1}}
+@media (max-width:620px){.plot{margin-left:34px}.grid .card{grid-column:1/-1}.card{padding:16px}.top-row,.grid{gap:10px}.tile .value{font-size:1.7rem}h1{gap:8px}h1 svg{width:32px;height:32px}}
 @media (forced-colors:active){.stack s,.bars s,.key::before{forced-color-adjust:none}}`

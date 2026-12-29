@@ -8,6 +8,7 @@
 | `src/sentry.ts` | Turns a crash into an event for Sentry |
 | `src/sums.ts` | Counts, and deletes single messages after three months |
 | `src/dashboard.ts` | The dashboard, only behind [Cloudflare's login](../docs/program/releasing.md#the-dashboard-and-its-login) |
+| `src/downloads.ts` | Asks GitHub each hour how often somebody downloaded it. That's public, and needs no key |
 | `src/fake.ts` | Made-up numbers for its switch *Fake data* |
 | `src/a-day.ts` | How many messages it takes in one day, so that a flood can't cost much |
 | `cloudflare.config.ts` | What it needs at Cloudflare. The one of the website is in `website/` |

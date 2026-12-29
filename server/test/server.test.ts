@@ -3,6 +3,7 @@ import { env } from 'cloudflare:workers'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import examples from '../../crates/clankemon-counts/examples.json'
 import { A_DAY } from '../src/a-day.ts'
+import { countedIn } from '../src/downloads.ts'
 import { fake } from '../src/fake.ts'
 import server from '../src/index.ts'
 import type { Numbers } from '../src/sums.ts'
@@ -36,6 +37,8 @@ async function send(message: unknown, settings: object = {}, from = `10.0.0.${++
 }
 
 async function nextHour(at = Date.now(), settings: object = {}) {
+  // No test asks the real GitHub.
+  if (!vi.isMockFunction(globalThis.fetch)) vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('', { status: 403 }))
   await server.scheduled(createScheduledController({ scheduledTime: new Date(at), cron: '7 * * * *' }), {
     ...env,
     ...settings
@@ -49,6 +52,7 @@ const numbers = async () => (await (await call('/numbers')).json<Numbers>()).wee
 function pretendSentry(status = 200) {
   const requests: { url: string; headers: Headers; event: any; text: string }[] = []
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
+    if (String(url).startsWith('https://api.github.com/')) return new Response('', { status: 403 })
     const text = String(init?.body)
     requests.push({ url: String(url), headers: new Headers(init?.headers), event: JSON.parse(text.split('\n')[2]!), text })
     return new Response('{}', { status })
@@ -260,7 +264,7 @@ describe('the dashboard', () => {
     expect(answer.headers.get('cache-control')).toBe('private, no-store')
     expect(answer.headers.get('content-security-policy')).toContain("default-src 'none'")
     expect(answer.headers.has('access-control-allow-origin')).toBe(false)
-    expect(await answer.text()).not.toMatch(/<script|https?:|NaN|undefined|Infinity/)
+    expect(await answer.text()).not.toMatch(/<script|<link|<img|src=|NaN|undefined|Infinity/)
   })
 
   it('shows fake data only when asked, and says so', async () => {
@@ -307,6 +311,63 @@ describe('the dashboard', () => {
       expect(Date.parse(day) - start, day).toBeGreaterThanOrEqual(0)
       expect(Date.parse(day) - start, day).toBeLessThan(7 * DAY)
     }
+  })
+})
+
+describe('the downloads', () => {
+  const file = (name: string, download_count: unknown) => ({ name, download_count })
+  const releases = [
+    {
+      assets: [
+        file('Clankemon-Setup-0.2.0.exe', 5),
+        file('Clankemon-0.2.0-linux-x86_64.tar.gz', 3),
+        file('Clankemon-0.2.0-mac-arm64.zip', 2),
+        file('something-else.txt', 900)
+      ]
+    },
+    { assets: [file('Clankemon-Setup-0.1.0-prealpha.1.exe', 7), file('Clankemon-Setup-0.0.9.exe', 'many'), {}] },
+    {}
+  ]
+  const says = (answer: unknown, status = 200) =>
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json(answer, { status }))
+
+  it('are counted by system, whatever GitHub says', () => {
+    expect(countedIn(releases)).toEqual({ windows: 12, linux: 3, mac: 2 })
+    expect(countedIn([])).toEqual({ windows: 0, linux: 0, mac: 0 })
+    for (const strange of [null, 'no', { message: 'too often' }]) expect(countedIn(strange)).toBeUndefined()
+  })
+
+  it('come once an hour, without anything about us, and next to who said yes', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 2, 2, 9) })
+    const asked = says(releases)
+    await nextHour()
+    const [address, init] = asked.mock.calls[0]!
+    expect(String(address)).toBe('https://api.github.com/repos/scottroemeschke/clankemon/releases?per_page=100')
+    expect(Object.keys(init!.headers!)).toEqual(['accept', 'user-agent'])
+    expect(await (await call('/')).text(), 'nobody knows when those were').toContain('This needs two weeks')
+
+    vi.setSystemTime(Date.UTC(2027, 2, 9, 9))
+    says([...releases, { assets: [file('Clankemon-Setup-0.3.0.exe', 4)] }])
+    await send(started)
+    await nextHour()
+    const text = await (await call('/')).text()
+    expect(text).toContain('<b>4 downloads</b><span>1 new person said yes</span>')
+    expect(text).toContain('<b>1 of 4</b><span>Said yes to counting</span>')
+    expect((await (await call('/numbers')).json<Numbers>()).downloads).toEqual({
+      '2027-W09': { windows: 12, linux: 3, mac: 2 },
+      '2027-W10': { windows: 16, linux: 3, mac: 2 }
+    })
+  })
+
+  it('never stop the rest when GitHub says no, or nothing', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    await send(started)
+    says({ message: 'rate limit' }, 403)
+    await nextHour()
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('gone'))
+    await nextHour()
+    expect((await numbers())[weekOf(Date.now())]).toMatchObject({ messages: { started: 1 } })
+    expect((await (await call('/numbers')).json<Numbers>()).downloads).toEqual({})
   })
 })
 

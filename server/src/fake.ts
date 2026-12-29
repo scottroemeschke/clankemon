@@ -20,6 +20,8 @@ export function fake(now: number): Numbers {
     return Math.round((14 + 3.1 * i) * news * about())
   })
   const weeks: Numbers['weeks'] = {}
+  const downloads: Numbers['downloads'] = {}
+  const all = { windows: 0, linux: 0, mac: 0 }
   names.forEach((name, i) => {
     // The last week still runs.
     const part = i === HOW_MANY - 1 ? 0.45 : 1
@@ -46,6 +48,11 @@ export function fake(now: number): Numbers {
       return out
     }
     const of = (all: number, share: number) => Math.round(all * share * about())
+    const got = fresh / (0.3 + 0.003 * i)
+    all.windows += of(got, 0.52)
+    all.mac += of(got, 0.29)
+    all.linux += of(got, 0.19)
+    downloads[name] = { ...all }
     const crashes = Math.round(people * (0.075 - 0.0019 * i) * about() * (i === 21 ? 2.2 : 1))
     const version: Record<string, number> = i < 10 ? { '0.1.0': 1 } : i < 21 ? { '0.2.0': 0.72, '0.1.0': 0.28 } : { '0.3.0': 0.66, '0.2.0': 0.27, '0.1.0': 0.07 }
     weeks[name] = {
@@ -69,5 +76,5 @@ export function fake(now: number): Numbers {
       crashes: split(crashes, version)
     }
   })
-  return { weeks }
+  return { weeks, downloads }
 }

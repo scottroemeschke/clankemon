@@ -6,6 +6,7 @@
 
 import { A_DAY } from './a-day.ts'
 import { dashboard, viewOf } from './dashboard.ts'
+import { askGitHub } from './downloads.ts'
 import { fake } from './fake.ts'
 import { type Crash, check, type Message } from './messages.ts'
 import { handOver } from './sentry.ts'
@@ -57,6 +58,11 @@ export default {
 
   async scheduled(event, env): Promise<void> {
     await tidyUp(env.DB, event.scheduledTime)
+    try {
+      await askGitHub(env.DB, event.scheduledTime)
+    } catch (error) {
+      say('GitHub can’t be reached', error)
+    }
     if (!env.SENTRY_DSN) return
     const { results } = await env.DB.prepare('SELECT body FROM messages WHERE waits = 1 LIMIT ?')
       .bind(AT_ONCE)

@@ -22,6 +22,14 @@ CREATE TABLE today (
   PRIMARY KEY (day, what)
 ) STRICT, WITHOUT ROWID;
 
+-- What GitHub says at the end of each week: all downloads until then.
+CREATE TABLE downloads (
+  week TEXT NOT NULL,
+  system TEXT NOT NULL,
+  count INTEGER NOT NULL,
+  PRIMARY KEY (week, system)
+) STRICT, WITHOUT ROWID;
+
 -- What stays after three months, and what the dashboard shows.
 CREATE TABLE sums (
   week TEXT NOT NULL,
