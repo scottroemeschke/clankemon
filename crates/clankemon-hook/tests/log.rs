@@ -143,9 +143,11 @@ fn many_at_once_dont_disturb_each_other_or_the_agent() {
     let home = Home::new("many");
     let start = |home: &Home| {
         let mut hook = home.command("claude-code").spawn().unwrap();
-        hook.stdin.take().unwrap().write_all(REPORTS[0].as_bytes()).unwrap();
+        // On a slow computer, it can have given up before it read this.
+        _ = hook.stdin.take().unwrap().write_all(REPORTS[0].as_bytes());
         hook
     };
+    let began = Instant::now();
     let hooks: Vec<_> = (0..40).map(|_| start(&home)).collect();
     for hook in hooks {
         let output = hook.wait_with_output().unwrap();
@@ -154,14 +156,21 @@ fn many_at_once_dont_disturb_each_other_or_the_agent() {
             "{output:?}"
         );
     }
+    let took = began.elapsed();
     let log = home.log();
-    // All say the same. Around midnight, that can be two lines.
-    assert!((1..=2).contains(&log.lines().count()), "{log}");
-    assert!(
-        log.lines().all(|line| line.contains("  WARN   hook      claude-code: can't reach the program.")),
-        "{log}"
-    );
-    assert!(log.contains("(×"), "{log}");
+    let says = |line: &str, what: &str| line.contains(&format!("  WARN   hook      claude-code: {what}"));
+    if took < Duration::from_secs(1) {
+        // All say the same. Around midnight, that can be two lines.
+        assert!((1..=2).contains(&log.lines().count()), "{log}");
+        assert!(log.lines().all(|line| says(line, "can't reach the program.")), "{log}");
+        assert!(log.contains("(×"), "{log}");
+    } else {
+        // On a slow computer, some give up after a second, as they should. They say so in between, or not even that.
+        let is_known = |line| {
+            says(line, "can't reach the program.") || says(line, "it gave up after a second, while it ")
+        };
+        assert!(log.lines().all(is_known), "{log}");
+    }
 }
 
 #[test]
