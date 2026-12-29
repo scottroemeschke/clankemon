@@ -3,19 +3,8 @@
 name: Mac
 
 on:
-  # Only for what goes into the program here. checks.yml looks at everything, always.
-  pull_request:
-    paths:
-      - crates/**
-      - "!crates/clankemon-desktop/src/*linux*.rs"
-      - "!crates/clankemon-desktop/src/windows.rs"
-      - "!crates/clankemon-desktop/src/start_menu.rs"
-      - mods/**
-      - Cargo.toml
-      - Cargo.lock
-      - rust-toolchain.toml
-      - scripts/mac-app.sh
-      - .github/workflows/mac.yml
+  # checks.yml starts it, once everything before it passed. scripts/what-changed.sh says when it has to.
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -31,8 +20,6 @@ concurrency:
 
 jobs:
   mac:
-    # While the project is private, only by hand: Mac minutes count ten times.
-    if: github.event_name != 'pull_request' || !github.event.repository.private
     runs-on: macos-26
     timeout-minutes: 90
     env:

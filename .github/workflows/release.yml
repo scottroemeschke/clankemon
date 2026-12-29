@@ -23,13 +23,15 @@ permissions:
 # What people download is built from nothing but the code.
 cache-mode: none
 
-# One after the other, and never stopped in the middle.
+# A release is never stopped in the middle. When it's only for trying, only the newest one counts.
 concurrency:
   group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
 
+# The three systems come one after the other, and the Mac last, because GitHub has few of them.
 jobs:
   version:
     if: github.ref_type == 'tag'
@@ -57,9 +59,9 @@ jobs:
     uses: ./.github/workflows/checks.yml
 
   windows:
-    needs: checks
+    needs: [checks, linux]
     # Without a tag, there are no checks to wait for.
-    if: ${{ !cancelled() && (needs.checks.result == 'success' || github.ref_type != 'tag') }}
+    if: ${{ !cancelled() && (needs.checks.result == 'success' || github.ref_type != 'tag') && needs.linux.result == 'success' }}
     # The 2025 one doesn't have NSIS, which makes the installer.
     runs-on: windows-2022
     timeout-minutes: 90
@@ -146,8 +148,8 @@ jobs:
           if-no-files-found: error
 
   mac:
-    needs: checks
-    if: ${{ !cancelled() && (needs.checks.result == 'success' || github.ref_type != 'tag') }}
+    needs: [checks, linux, windows]
+    if: ${{ !cancelled() && (needs.checks.result == 'success' || github.ref_type != 'tag') && needs.linux.result == 'success' && needs.windows.result == 'success' }}
     runs-on: macos-26
     timeout-minutes: 90
     steps:

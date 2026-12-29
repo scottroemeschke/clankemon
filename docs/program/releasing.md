@@ -7,7 +7,7 @@
 | When | What runs |
 |---|---|
 | **A push to `main`** | [The checks](#the-checks). If `site` changed, also [the website](#the-website) |
-| **A pull request** | The checks. If it changes what goes into the program, also the builds on a Mac and on Linux, with pictures: a change in `docs`, `site` or `server` alone doesn't start them, and one only in `linux.rs` starts no Mac. If it changes how a version is packed, also all three files for downloading. If it changes the flake or what that depends on, also the build with Nix |
+| **A pull request** | The checks. Then, if it changes what goes into the program, Linux, Windows and the Mac, **one after the other:** if one doesn't pass, the ones after it don't start. `scripts/what-changed.sh` says which of them it's about: a change in `docs`, `site` or `server` alone starts none, and one only in `linux.rs` starts no Mac. If it changes how a version is packed, also all three files for downloading. If it changes the flake or what that depends on, also the build with Nix |
 | **A tag `v1.2.0-prealpha.1`,** or `-alpha.1`, `-beta.1`, `-rc.1` | [The release](#a-release), as a prerelease. *Latest* stays as it is |
 | **A tag `v1.2.0`** | The release, as *Latest* |
 | ***Run workflow*** on *Website* | The website, as it is on `main` |
@@ -19,7 +19,7 @@
 
 1. **Is it a version?** It has to be on `main`, be the one in `Cargo.toml`, and have its text in `CHANGELOG.md`.
 2. **The checks.**
-3. **The files,** each built and tried on its own system, with [the licenses of others](#the-licenses-of-others):
+3. **The files,** each built and tried on its own system, first Linux, then Windows, then the Mac, with [the licenses of others](#the-licenses-of-others):
 
    | System | File |
    |---|---|

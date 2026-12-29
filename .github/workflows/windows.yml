@@ -1,0 +1,43 @@
+# Checks and tests everything on a real Windows. The installer is made in release.yml.
+name: Windows
+
+on:
+  # checks.yml starts it, once everything before it passed. scripts/what-changed.sh says when it has to.
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# It keeps nothing for later, and reads nothing from before.
+cache-mode: none
+
+# Only the newest one counts.
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_TERM_COLOR: always
+      # Smaller, or the disk gets full.
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # rust-toolchain.toml says which Rust, and rustup gets it.
+      - name: Check
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: |
+          cargo test --locked -p clankemon-core -p clankemon-art -p clankemon-mind -p clankemon-sound \
+            -p clankemon-counts -p clankemon-hook
