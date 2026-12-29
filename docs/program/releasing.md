@@ -31,7 +31,7 @@
 
 - **The website comes before the program.** If a version does something else than [the texts about privacy](analytics.md#what-changes-with-the-address) say, put the new texts online before you push the tag.
 - **If something fails,** fix it and make the next version. For a problem that isn't ours, such as a service that's down, press *Re-run failed jobs*.
-- **The text comes from `clankemon-tools release --notes`:** how finished it is, which file is for whom, and what's new from `CHANGELOG.md`. Look at it before you push the tag.
+- **The text comes from `cargo run -p clankemon-tools -- release --notes v1.2.0`:** how finished it is, which file is for whom, and what's new from `CHANGELOG.md`. Look at it before you push the tag.
 
 ### The website
 

@@ -134,12 +134,13 @@ scripts/linux-install.sh
 **[Each version at GitHub](https://github.com/scottroemeschke/clankemon/releases) has a `.tar.gz` for x86-64.** It needs a Linux that's about as new as Ubuntu 22.04 or Debian 12. Nobody has tried it on a real desktop yet.
 
 ```bash
-tar -xzf Clankemon-*-linux-x86_64.tar.gz
-cd Clankemon-*-linux-x86_64
+version=0.1.0-prealpha.1   # the one that you downloaded
+tar -xzf Clankemon-$version-linux-x86_64.tar.gz
+cd Clankemon-$version-linux-x86_64
 ./install.sh
 ```
 
-It puts everything into the same places, and says which library is missing, if one is. **To update it,** do the same with the new file. **To remove it,** run `./install.sh --remove`.
+It puts everything into the same places, and says which library is missing, if one is. **To remove it,** run `./install.sh --remove`.
 
 ### With Nix
 
@@ -156,14 +157,16 @@ nix profile install github:scottroemeschke/clankemon    # install it
 
 ### Updating it
 
-**In the folder `clankemon`, run this:**
+**If you downloaded it,** [download the new one](https://github.com/scottroemeschke/clankemon/releases), and run its `./install.sh` [as the first time](#downloading-it).
+
+**If you built it,** run this in the folder `clankemon`:
 
 ```bash
 git pull
 scripts/linux-install.sh
 ```
 
-It quits the one that runs, and starts the new one. With `--no-open`, it starts nothing.
+Both quit the one that runs, and start the new one. With `--no-open`, they start nothing.
 
 ### What it needs for building
 

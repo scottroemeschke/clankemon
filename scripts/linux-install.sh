@@ -257,7 +257,13 @@ pack() {
 install_it() {
   local from=. was_there=
   check_linux
-  if [ -n "$finished" ]; then check_libraries; else build && from="$target/release"; fi
+  if [ -n "$finished" ]; then
+    check_libraries
+  else
+    # Alone in its line: before a `&&`, the script would go on without a program.
+    build
+    from="$target/release"
+  fi
   [ ! -x "$program" ] || was_there=1
   quit || [ -z "$was_there" ] || opens=
   put "$from/clankemon-hook" "$hook"
