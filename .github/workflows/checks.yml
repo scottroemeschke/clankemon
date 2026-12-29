@@ -1,5 +1,7 @@
 # What has to pass before anything is merged: the code, the server, and both parts at Cloudflare, without
 # publishing anything. It gets no secrets, so it's also safe for a pull request from a stranger.
+# With a pull request, the other systems come afterwards, one after the other: what's quick first, and the Mac last. If
+# one doesn't pass, the ones after it don't start.
 name: Checks
 
 on:
@@ -25,6 +27,10 @@ jobs:
     if: github.event_name != 'push' || github.ref_type == 'tag' || !github.event.repository.private
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      linux: ${{ steps.changed.outputs.linux }}
+      windows: ${{ steps.changed.outputs.windows }}
+      mac: ${{ steps.changed.outputs.mac }}
     env:
       CARGO_TERM_COLOR: always
       # Smaller, or the disk gets full.
@@ -34,6 +40,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The pull request, and what it changes.
+          fetch-depth: 2
+
+      - name: Which systems it's about
+        id: changed
+        if: github.event_name == 'pull_request'
+        run: git diff --name-only HEAD^1 HEAD | scripts/what-changed.sh | tee -a "$GITHUB_OUTPUT"
 
       # The quick ones first.
       - name: Format
@@ -72,3 +85,19 @@ jobs:
 
       - name: Test
         run: cargo test --locked --workspace
+
+  linux:
+    needs: checks
+    if: needs.checks.outputs.linux == 'true'
+    uses: ./.github/workflows/linux.yml
+
+  # One that wasn't needed doesn't stop the next one.
+  windows:
+    needs: [checks, linux]
+    if: ${{ !cancelled() && needs.checks.result == 'success' && needs.linux.result != 'failure' && needs.checks.outputs.windows == 'true' }}
+    uses: ./.github/workflows/windows.yml
+
+  mac:
+    needs: [checks, linux, windows]
+    if: ${{ !cancelled() && needs.checks.result == 'success' && needs.linux.result != 'failure' && needs.windows.result != 'failure' && needs.checks.outputs.mac == 'true' }}
+    uses: ./.github/workflows/mac.yml
