@@ -279,11 +279,11 @@
 
 ![The first start: three cards with Lugg, Purrrl and Doodel, and a button below each one to take it](../images/program-start.png)
 
-**73. Three steps, with their names at the top.** Steps 2 and 3 are the tabs *Agents* and *AI model* from the settings, so there's only one of each.
+**73. Four steps, with their names at the top.** Steps 2 and 3 are the tabs *Agents* and *AI model* from the settings, so there's only one of each. Step 4 asks about [usage statistics and crash reports](analytics.md#the-step-in-the-first-start).
 
 **74. No sentence says anything about a starter.** You choose by looks. The small speaker next to *Take it* plays [its chirp](talking.md).
 
-**75. After step 3, one page says three things:** it's on your desktop now, a right click opens its menu, and a double click opens this window.
+**75. After step 4, one page says three things:** it's on your desktop now, a right click opens its menu, and a double click opens this window.
 
 ## The chooser
 

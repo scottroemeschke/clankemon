@@ -15,9 +15,9 @@ pub use keeps::{Answer, Counts, State, examples};
 pub use message::{Ai, LIST, Message};
 pub use send::send;
 
-/// Our server, with `/send` at its end. **As long as it's empty, nobody is asked, nothing is counted and nothing is
-/// sent.** Once it isn't, a test here says which texts are wrong. How to start it is in `docs/program/releasing.md`.
-const ADDRESS: &str = "";
+/// Our server, with `/send` at its end. **If it's empty, nobody is asked, nothing is counted and nothing is sent.** A test
+/// here says which texts are wrong then. How to start the server is in `docs/program/releasing.md`.
+const ADDRESS: &str = "https://counts.clankemon.dev/send";
 
 /// To try it with a server on this computer, build it with `CLANKEMON_COUNTS=http://localhost:8790/send`.
 pub fn address() -> &'static str {
@@ -35,11 +35,12 @@ mod tests {
 
     use super::*;
 
-    /// What our pages and windows say as long as nothing is counted. Then they're wrong, and `docs/program/analytics.md`
-    /// has the new ones. The window changes by itself.
-    const UNTIL_THEN: [(&str, &str); 5] = [
+    /// What our pages may only say while there's no address. `docs/program/analytics.md` has both versions. The window
+    /// changes by itself.
+    const WITHOUT: [(&str, &str); 6] = [
         ("site/index.html", "We have no server"),
         ("site/index.html", "counts nobody"),
+        ("site/llms.txt", "We have no server"),
         ("docs/program/privacy.md", "We don't have a server, so we never see anything."),
         ("docs/program/privacy.md", "It doesn't count users, doesn't report crashes"),
         ("AGENTS.md", "The only other thing is a question to GitHub"),
@@ -48,7 +49,7 @@ mod tests {
     #[test]
     fn the_texts_are_true() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-        for (file, text) in UNTIL_THEN {
+        for (file, text) in WITHOUT {
             // On Windows, only the code is there.
             let Ok(page) = std::fs::read_to_string(root.join(file)) else { continue };
             let says_so = page.contains(text);

@@ -1,4 +1,4 @@
-//! The first start: you choose one of three, connect your agent, choose an AI model, and say if we may count you.
+//! The first start: you choose one of three, connect your agent, choose an AI model, and turn usage statistics on or off.
 
 use clankemon_art::{Form, looks::Look};
 use clankemon_mind::Uses;
@@ -29,7 +29,7 @@ pub enum Step {
     Done,
 }
 
-const STEPS: [&str; 4] = ["Your first one", "Your agent", "AI model", "Counting"];
+const STEPS: [&str; 4] = ["Your first one", "Your agent", "AI model", "Statistics"];
 
 impl Home {
     pub(super) fn start(&mut self, window: &Window, cx: &mut Context<Self>) -> AnyElement {

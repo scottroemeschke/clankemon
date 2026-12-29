@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Clankemon privacy: usage statistics and crash reports</title>
+<meta name="description" content="Clankemon sends anonymous usage statistics and crash reports only if you turn them on. What is sent, how long it is kept, and who to contact.">
+<link rel="canonical" href="https://clankemon.dev/privacy">
+<link rel="icon" type="image/png" sizes="32x32" href="art/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="art/favicon-192.png">
+<script>try { const mode = localStorage.getItem('clankemon-mode'); if (mode === 'light' || mode === 'dark') document.documentElement.dataset.mode = mode } catch {}</script>
+<style>
+/* The font and the colors are the ones of index.html. */
+@font-face{font-family:"Bricolage Grotesque";src:url(font/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--paper:light-dark(#eceaf8,#17142f);--panel:light-dark(#f8f7fe,#25214b);--ink:light-dark(#2d2748,#f1efff);--soft:light-dark(#575175,#b9b4dc);--line:light-dark(#2d274826,#ffffff26);--pink:light-dark(#e0468a,#ff7fb2)}
+:root[data-mode=light]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 "Bricolage Grotesque",ui-rounded,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,40px) clamp(48px,7vw,96px)}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.02;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.6em 0 .5em}
+h2{font-size:1.6rem;margin:2em 0 .5em}
+p,ul,dl{margin:0 0 .9em}
+ul{padding-left:1.2em}li{margin-bottom:.3em}
+a{color:inherit;text-underline-offset:.15em}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
+.lead{font-size:1.3rem;line-height:1.45}
+.card{background:var(--panel);border-radius:18px;padding:22px 24px}
+.card p:last-child{margin:0}
+dl{border-top:1.5px solid var(--line)}
+dl div{display:grid;grid-template-columns:11rem 1fr;gap:4px 20px;padding:12px 0;border-bottom:1.5px solid var(--line)}
+dt{font-weight:700}dd{margin:0}
+.soft{color:var(--soft);font-size:1rem;margin-top:2em}
+@media (max-width:560px){dl div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <a href="/">Back to Clankemon</a>
+  <h1>Privacy</h1>
+  <p class="lead"><b>Clankemon can send anonymous usage statistics and crash reports. This is off by default.</b> The program asks you once during setup. If you choose “Don’t send”, or close the window, none are sent.</p>
+
+  <h2>What is sent if you turn it on</h2>
+  <dl>
+    <div><dt>When you turn it on</dt><dd>Whether a coding agent is connected, and your AI setting: OpenRouter, local model, custom address, or off.</dd></div>
+    <div><dt>First egg hatched</dt><dd>That it happened. Sent once.</dd></div>
+    <div><dt>Once a week</dt><dd>The week you started using Clankemon, which coding agents you used, how many eggs hatched (0, 1–2, 3–5, or more), how many times the program quit unexpectedly, and your AI setting.</dd></div>
+    <div><dt>After a crash</dt><dd>The file, line and function names in Clankemon’s code where it crashed, and the error if it’s a fixed text. At most three reports a day.</dd></div>
+    <div><dt>With every message</dt><dd>The Clankemon version, whether it’s a download or built from source, your operating system (for example <i>windows-11</i>), and a random ID that is new for each message and only prevents double counting.</dd></div>
+  </dl>
+  <p><b>Never sent:</b> your prompts, your code, your agent’s output, file, folder or project names, API keys, your name, user name or email address.</p>
+  <p><b>What it’s used for:</b> seeing how many people use Clankemon and keep using it, and fixing crashes.</p>
+
+  <h2>Where it’s stored, and for how long</h2>
+  <ul>
+    <li><b>Where:</b> on our server at Cloudflare. The database is in the EU.</li>
+    <li><b>How long:</b> each message is deleted after three months at the latest. Cloudflare’s backups keep it for up to 30 more days. Weekly totals are kept.</li>
+    <li><b>IP address:</b> used to limit how many messages one network can send. It isn’t stored in our database.</li>
+    <li><b>Who has access:</b> the Clankemon maintainers. The data isn’t sold or shared.</li>
+  </ul>
+
+  <h2>Turning it off</h2>
+  <p>Open Settings, then <i>Program</i>, and turn off the switch. Sending stops immediately. “Show what was sent” in the same place opens the folder with a file that lists every message.</p>
+  <p><b>Messages that were already sent can’t be deleted individually.</b> They contain no user ID, so we can’t tell which ones are yours. They’re deleted after three months like all others.</p>
+
+  <h2>Other connections</h2>
+  <ul>
+    <li><b>AI model:</b> if you set one up, some of your messages are sent to the provider you chose. With AI turned off, none are.</li>
+    <li><b>Updates:</b> the program asks GitHub once a day for the newest version number. You can turn this off.</li>
+    <li><b>This website:</b> no cookies. Your light or dark mode, sound setting and film volume are saved in your browser only. The site is hosted by Cloudflare, which processes your IP address to deliver it.</li>
+  </ul>
+  <p>Details are in the <a href="https://github.com/scottroemeschke/clankemon/blob/main/docs/program/privacy.md" rel="noopener">privacy documentation</a> and in the source code.</p>
+
+  <h2>Contact</h2>
+  <div class="card">
+    <p><b>Scott Roemeschke</b> is responsible for this data.</p>
+    <p>Public questions: <a href="https://github.com/scottroemeschke/clankemon/issues" rel="noopener">open an issue on GitHub</a>.<br>Private questions: <a href="https://github.com/scottroemeschke/clankemon/security/advisories/new" rel="noopener">send a private report on GitHub</a>. Both need a GitHub account.</p>
+    <p>You can also complain to the data protection authority where you live.</p>
+  </div>
+  <p class="soft">Last updated: December 29, 2026</p>
+</main>
+</body>
+</html>

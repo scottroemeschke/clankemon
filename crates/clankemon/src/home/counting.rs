@@ -15,7 +15,7 @@ use super::{
 };
 use crate::counts;
 
-pub(super) const QUESTION: &str = "May we count you?";
+pub(super) const QUESTION: &str = "Send anonymous usage statistics?";
 const SHOW: &str = "See exactly what\u{2019}s sent";
 /// Both are the same size, and none of them looks like the right one.
 const WIDE: f32 = 150.;
@@ -37,15 +37,15 @@ impl Home {
                 v_flex()
                     .gap(px(12.))
                     .child(line(
-                        "Once a week and after a crash, Clankemon would send us a few facts: your system, your \
-                         agents, how many eggs hatched, and what broke.",
+                        "Once a week and after a crash, Clankemon sends your operating system, which coding agents \
+                         you use, how many eggs hatched, and crash details.",
                     ))
                     .child(line(
-                        "It never sends your messages, your code, or what you work on. We don\u{2019}t know who \
-                         you are, and everybody can see the numbers.",
+                        "It never sends your prompts, your code, file or project names, or anything that identifies \
+                         you. Only the maintainers can see the data.",
                     ))
                     .child(
-                        note("You can change it at any time, in the settings under Program.", cx)
+                        note("You can change this at any time in the settings, under Program.", cx)
                             .text_size(px(13.)),
                     ),
             )
@@ -55,7 +55,7 @@ impl Home {
 
     /// Both answers, instead of *Next*.
     pub(super) fn answers(&self, cx: &mut Context<Self>) -> [gpui::AnyElement; 2] {
-        [("dont-send", "Don\u{2019}t send", false), ("send", "Send them", true)].map(|(id, label, sends)| {
+        [("dont-send", "Don\u{2019}t send", false), ("send", "Send", true)].map(|(id, label, sends)| {
             button(id, label)
                 .outline()
                 .w(px(WIDE))
@@ -107,9 +107,9 @@ impl Home {
             .flex_col()
             .gap(px(16.))
             .children(all)
-            .child(note("There\u{2019}s one more, when your first egg hatches. It only says that.", cx))
+            .child(note("One more message is sent when your first egg hatches. It contains nothing else.", cx))
             .child(note(
-                "\u{201C}once\u{201D} is a new random number each time, so that no message counts twice.",
+                "\u{201C}once\u{201D} is a random ID that is new for each message. It only prevents double counting.",
                 cx,
             ))
     }
@@ -119,13 +119,11 @@ impl Home {
         if !counts::should_ask(cx) {
             return None;
         }
-        let open = button("counting", "See what it\u{2019}s about").secondary().h(px(30.)).on_click(
+        let open = button("counting", "See details").secondary().h(px(30.)).on_click(
             cx.listener(|this, _, window, cx| this.visit(Page::Welcome(Step::Counting), window, cx)),
         );
         let line = h_flex().min_h(px(44.)).py(px(5.)).pl(px(16.)).pr(px(8.)).gap(px(12.)).child(
-            text_of("May we count how many people use Clankemon? Until you say yes, nothing is sent.", 13.)
-                .flex_1()
-                .min_w_0(),
+            text_of("Send anonymous usage statistics? Off until you turn it on.", 13.).flex_1().min_w_0(),
         );
         Some(gpui::div().pb(px(24.)).child(card(cx).child(line.child(open))))
     }
@@ -136,10 +134,10 @@ impl Home {
             return None;
         }
         let is_forbidden = counts::is_forbidden(cx);
-        let label = "Count me, and send crashes";
+        let label = "Send usage statistics and crash reports";
         let line = match is_forbidden {
-            true => "DO_NOT_TRACK is set, here or where your agent runs. So nothing is sent.",
-            false => "Once a week and after a crash. Never your messages, your code, or who you are",
+            true => "Off, because DO_NOT_TRACK is set here or where your agent runs.",
+            false => "Once a week and after a crash. Never your prompts, your code, or your name",
         };
         let switch = Switch::new("counting")
             .accessibility_label(label)

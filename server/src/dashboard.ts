@@ -152,7 +152,7 @@ function charts(all: Numbers['weeks'], every: Week[], shown: Week[], everGot: Do
     'Everybody who started in these weeks.',
     bars(
       [
-        { name: 'Said yes to counting', count: started },
+        { name: 'Turned statistics on', count: started },
         { name: 'Had an agent connected', count: connected },
         { name: 'Hatched the first egg', count: hatched }
       ],
@@ -177,12 +177,12 @@ function charts(all: Numbers['weeks'], every: Week[], shown: Week[], everGot: Do
     )
   )}
   ${card(
-    'Who said yes',
+    'Statistics turned on',
     'New people, for all downloads in these weeks.',
     bars(
       [
         { name: 'Downloads', count: got },
-        { name: 'Said yes to counting', count: saidYes }
+        { name: 'Turned statistics on', count: saidYes }
       ],
       got,
       'Number'
@@ -198,12 +198,12 @@ function charts(all: Numbers['weeks'], every: Week[], shown: Week[], everGot: Do
           shown.map((week) => ({
             week,
             parts: [week.downloads ?? 0],
-            says: `<b>${week.downloads === undefined ? 'Nobody knows' : plural(week.downloads, 'download', 'downloads')}</b><span>${plural(week.new, 'new person', 'new people')} said yes</span>`
+            says: `<b>${week.downloads === undefined ? 'Nobody knows' : plural(week.downloads, 'download', 'downloads')}</b><span>${plural(week.new, 'new person', 'new people')} with statistics on</span>`
           })),
           whole
         ),
     table(
-      ['Week of', 'Downloads', 'Said yes'],
+      ['Week of', 'Downloads', 'Turned on'],
       shown.map((week) => [week.from, week.downloads === undefined ? '–' : whole(week.downloads), whole(week.new)])
     ),
     '',
@@ -323,7 +323,7 @@ function change(now: number, before: number | undefined, good: 'up' | 'down'): s
 }
 
 const nothing = (view: View) =>
-  `<section class="card none"><h2>Nothing yet</h2><p>As soon as somebody says yes to counting, it shows up here within an hour.</p><p><a href="${address(view, { fake: true })}">See how it looks with fake data</a></p></section>`
+  `<section class="card none"><h2>Nothing yet</h2><p>Data appears here within an hour after somebody turns statistics on.</p><p><a href="${address(view, { fake: true })}">See how it looks with fake data</a></p></section>`
 
 function address(view: View, but: Partial<View>): string {
   const { fake, weeks } = { ...view, ...but }
@@ -344,7 +344,7 @@ function html(view: View, body: string): string {
 <a class="switch" role="switch" aria-checked="${view.fake}" href="${address(view, { fake: !view.fake })}">Fake data<i></i></a></header>
 ${view.fake ? '<p class="fake"><b>This is fake data.</b> None of it happened. It only shows how the page looks.</p>' : ''}
 <main><nav aria-label="How many weeks">${ranges.join('')}</nav>${body}</main>
-<footer>Only people who said yes are counted, so there are more. We don’t know who they are. It’s counted again every hour.</footer>
+<footer>Only includes people who turned statistics on, so the real numbers are higher. Updated every hour.</footer>
 </body></html>`
 }
 
