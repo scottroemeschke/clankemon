@@ -7,9 +7,11 @@
 | `src/messages.ts` | The whole list of what may arrive. Anything else is refused |
 | `src/sentry.ts` | Turns a crash into an event for Sentry |
 | `src/sums.ts` | Counts, and deletes single messages after three months |
-| `src/page.ts` | The page with the numbers |
+| `src/dashboard.ts` | The dashboard, only behind [Cloudflare's login](../docs/program/releasing.md#the-dashboard-and-its-login) |
+| `src/fake.ts` | Made-up numbers for its switch *Fake data* |
+| `src/a-day.ts` | How many messages it takes in one day, so that a flood can't cost much |
 | `cloudflare.config.ts` | What it needs at Cloudflare. The one of the website is in `website/` |
-| `publish.sh` | Publishes both. Only the maintainer runs it, by hand |
+| `publish.sh` | Publishes both. The maintainer runs it by hand, or [GitHub does after their yes](../docs/program/releasing.md#the-server-for-the-counts) |
 
 ## Try it on this computer
 
@@ -21,6 +23,7 @@ just server                                   # http://localhost:8790
 curl -i localhost:8790/send -d '{"message":"first-egg","once":"00000000000000000000000000000001","version":"1.0.0","build":"source","system":"other"}'
 curl localhost:8790/cdn-cgi/handler/scheduled # what happens every hour
 curl localhost:8790/numbers
+# http://localhost:8790/?fake is the dashboard with made-up numbers
 ```
 
 **To see what would go to Sentry,** write `SENTRY_DSN=http://key@localhost:9000/1` into `.dev.vars`, and let something listen on port 9000.
@@ -53,7 +56,7 @@ just cf d1 query DATABASE --sql "SELECT * FROM messages ORDER BY week DESC LIMIT
 
 - **DATABASE** is the `id` in `cloudflare.config.ts`.
 - **204** means that it has it. **400** says which field is wrong.
-- **The sums** are counted seven minutes after each full hour. Then they're at `/numbers`, and as a page at `/`.
+- **The sums** are counted seven minutes after each full hour. Then they're on the dashboard, `https://stats.clankemon.dev`, and as data at `/numbers` there.
 - **Crashes that still wait for Sentry:** `SELECT count(*) FROM messages WHERE waits = 1`
 - **Crashes without Sentry,** the most common first: `SELECT json_extract(body, '$.place') AS place, json_extract(body, '$.reason') AS reason, count(*) AS n FROM messages WHERE kind = 'crash' GROUP BY 1, 2 ORDER BY n DESC`
 - **Delete the test again:** `DELETE FROM messages WHERE once = '00000000000000000000000000000001'`
@@ -62,7 +65,7 @@ just cf d1 query DATABASE --sql "SELECT * FROM messages ORDER BY week DESC LIMIT
 ## Stop or change something
 
 - **Stop one message:** delete it from `LIST` in `src/messages.ts`, and release. The program gets a 400, throws that message away, and goes on.
-- **Slow everybody down:** a lower `limit` in `cloudflare.config.ts`. Whoever gets a 429 tries again at the next start.
+- **Slow everybody down:** a lower `limit` in `cloudflare.config.ts`. Whoever gets a 429 tries again after 10 minutes, and then less and less often.
 - **A new field:** first here, then in the program. The program [asks everybody again](../docs/program/analytics.md#the-step-in-the-first-start) before it sends it.
 
 ## Delete everything
@@ -72,4 +75,4 @@ just cf workers delete clankemon-counts
 just cf d1 delete DATABASE
 ```
 
-In Sentry, delete the project. Programs that are out there get no answer, try again at each start, and never bother anybody with it.
+In Sentry, delete the project. Programs that are out there get no answer, try again less and less often, and never bother anybody with it.

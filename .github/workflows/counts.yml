@@ -1,0 +1,68 @@
+# Publishes the server for the counts, counts.clankemon.dev, when it changed on main, or by hand. Like the website, it
+# waits until the maintainer says yes. It has a key of its own, which can only update this one Worker, and not the
+# database. How it's set up is in docs/program/releasing.md.
+name: Counts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - server/**
+      - "!server/website/**"
+      - "!server/test/**"
+      - "!server/**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# It keeps nothing for later, and reads nothing from before.
+cache-mode: none
+
+# Only the newest one waits for a yes. If one is stopped in the middle, the old server stays.
+concurrency:
+  group: counts
+  cancel-in-progress: true
+
+jobs:
+  counts:
+    # The last change of the database that the maintainer made at Cloudflare. Until it's online, there's none.
+    if: vars.CLOUDFLARE_ACCOUNT_ID != '' && vars.COUNTS_DATABASE != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Only main gets in, and only after a yes.
+    environment:
+      name: counts
+      url: https://counts.clankemon.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # What runs here by others is in the lock file, with its checksum. None of these steps has the key.
+      - name: Install
+        working-directory: server
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      # The key can't change the database. So the maintainer does that first, by hand.
+      - name: The database is ready for it
+        env:
+          THERE: ${{ vars.COUNTS_DATABASE }}
+        run: |
+          newest=$(basename "$(ls server/migrations/*.sql | sort | tail -n 1)")
+          if [ "$newest" != "$THERE" ]; then
+            echo "::error::The database needs $newest first. Run 'just publish-counts' on your computer instead."
+            exit 1
+          fi
+
+      - name: Publish the server
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: server/publish.sh --counts
