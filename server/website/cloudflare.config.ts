@@ -7,8 +7,9 @@ export default defineConfig({
     // The working name. Change it together with SITE.name in site/index.html.
     name: 'clankemon',
     compatibilityDate: '2026-12-26',
-    // Its address. The domain is in the same account.
-    domains: ['clankemon.dev'],
+    // Its address. The domain is in the same account. GitHub's key can't change it, so there it isn't named and stays
+    // as it is.
+    domains: process.env.GITHUB_ACTIONS ? [] : ['clankemon.dev'],
     workersDev: false
   }
 })
