@@ -6,6 +6,13 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 
 **The first version.** Your coding agent's work hatches creatures on your desktop.
 
+**New since 0.1.0-prealpha.1:**
+
+- **Every dream is a clear goal,** such as "Finish 24 code review tasks". Reach it, and your clankemon turns into a holo. Some goals have changed. The holos you have stay.
+- **Usage statistics and crash reports, only if you turn them on.** It asks you once. They're anonymous, and never contain your prompts, your code or names of projects. [What's sent](https://clankemon.dev/privacy)
+
+**Everything in it:**
+
 - **More than 1,100 creatures** to find, with everything they grow into and their children. Each kind has its own work, egg, movements, chirp and dream.
 - **A website, clankemon.dev,** where you see them hatch, evolve and breed before you download anything, and watch the anime episode on an old television.
 - **Every form gets a name of its own,** such as Lugg, Lugger and Luggernaut, and the search finds all three.
