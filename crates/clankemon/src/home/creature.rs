@@ -550,7 +550,7 @@ fn dream(it: &Creature, cx: &Context<Home>) -> Option<Div> {
         Some(day) => format!("It came true on {}, and now it\u{2019}s a holo", days::long(day)),
         None => "When it comes true, it turns into a holo".into(),
     };
-    let dream = text_of(format!("\u{201c}{}\u{201d}", dream.of), 13.);
+    let dream = text_of(dream.of.clone(), 13.);
     Some(fact("Dream", cx).child(v_flex().flex_1().min_w_0().child(dream).child(note(text, cx))))
 }
 

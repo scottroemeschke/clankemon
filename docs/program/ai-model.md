@@ -23,7 +23,7 @@
 | **The egg is there** | Is this work delicate? Then the folder isn't saved |
 | **The active one dreams of a certain kind of work** | Which category was this turn about? After each turn, until [the dream](dreams.md) comes true |
 
-**The last one is the biggest part.** 350 of the 386 dreams need the category. A baby has no dream yet, and one whose dream came true doesn't need it anymore.
+**The last one is the biggest part.** 382 of the 386 dreams need the category. A baby has no dream yet, and one whose dream came true doesn't need it anymore.
 
 ## With AI turned off
 

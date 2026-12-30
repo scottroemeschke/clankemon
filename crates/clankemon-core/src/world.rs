@@ -4,10 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     Catalog, Creature, Egg, Form, Grew, Happened, Harmony, How, Id, Kind, Moment, Now, Origin, Rarity, Shell,
-    Species,
-    dream::{self, Happens},
-    random::Random,
-    traits,
+    Species, dream, random::Random, traits,
 };
 
 /// Bigger when older programs can't read it anymore. A new field with `#[serde(default)]` doesn't need that.
@@ -455,7 +452,7 @@ impl World {
         for c in self.creatures.iter_mut().filter(|c| self.companions.contains(&c.id)) {
             c.tasks += 1;
         }
-        self.dream(&Happens::Task(task), now, &mut news);
+        self.dream(task, now, &mut news);
 
         if is_first && let Some(kind) = self.look_for_starter(catalog) {
             news.push(self.find(kind, How::Starter, task, now));
@@ -492,16 +489,15 @@ impl World {
         if self.today.breaks <= BREAKS_A_DAY {
             self.learn(BREAK, &mut news);
         }
-        self.dream(&Happens::Break, now, &mut news);
         news
     }
 
     /// Only those on your desktop see it happen. So you choose whom you help.
-    fn dream(&mut self, happens: &Happens, now: Now, news: &mut Vec<News>) {
+    fn dream(&mut self, task: &Task, now: Now, news: &mut Vec<News>) {
         let mut came_true = Vec::new();
         for c in self.creatures.iter_mut().filter(|c| self.companions.contains(&c.id) && !c.is_holo()) {
             let Some(dream) = c.dream() else { continue };
-            if dream.wish.step(&mut c.wish, happens, now.day) {
+            if dream.wish.step(&mut c.wish, task, now.day) {
                 c.dream_came_true = Some(now.day);
                 came_true.push(c.id);
             }
@@ -1221,6 +1217,23 @@ mod tests {
         assert_eq!(world.creatures[0].dream_came_true, Some(2));
         assert!(!row(&mut world).contains(&true_now), "only once");
         assert_eq!(world.new_moment(on(2)).unwrap().what, Happened::DreamCameTrue);
+    }
+
+    #[test]
+    fn a_dream_only_counts_its_own_kind_of_work() {
+        let (catalog, mut world) = started(1);
+        // It dreams of 24 turns about architecture.
+        (world.creatures[0].species, world.creatures[0].form) = (Species::pure("pangmoo"), Form::Last);
+        let id = world.companions()[0];
+        let mut turn = |category: Option<&str>| {
+            let task = Task { category: category.map(Into::into), ..Task::default() };
+            world.finish_task(&catalog, &task, on(2)).contains(&News::DreamCameTrue { creature: id })
+        };
+        let ours = Some("architecture-and-technical-planning");
+        for _ in 0..23 {
+            assert!(!turn(ours) && !turn(Some("bugs")) && !turn(None));
+        }
+        assert!(turn(ours));
     }
 
     #[test]

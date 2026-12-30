@@ -1021,7 +1021,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 <section class="wrap duo">
   <article aria-labelledby="h-dream">
     <h2 id="h-dream">Earn holo versions!</h2>
-    <p>Every adult has a dream. <b>Make it come true, and it turns holo.</b> You see the dream, but not how to reach it.</p>
+    <p>Every adult dreams of one goal. <b>Reach it, and it turns holo.</b> It has to be on your desktop while you work.</p>
     <div class="scene">
       <div class="stage card" id="dream" role="img">
         <div class="actor" style="--x:50%;--h:60"><div class="fx"><canvas></canvas><i class="sh"></i></div></div>
@@ -1121,7 +1121,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   <form method="dialog"><button class="btn main" autofocus>Close</button></form>
 </dialog>
 
-<script src="art/h/core.b0486ca793.js"></script>
+<script src="art/h/core.93f4310b1f.js"></script>
 <script>
 'use strict'
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)]
@@ -1721,7 +1721,7 @@ const less = (text) => text[0].toLowerCase() + text.slice(1).replace(/\.$/, '')
   breed.setAttribute('aria-label', `${a.name}, ${less(a.what)}, and ${b.name}, ${less(b.what)}, look at each other. The whole screen gets dark, and for a moment you only see two pairs of eyes. When the light comes back, an egg lies between them, and both look away.`)
 
   const d = ART.dream
-  $('#dream').setAttribute('aria-label', `${d.name}, ${less(d.what)}, dreams of this: ${d.of}. Then the dream comes true: light runs up over ${d.name}, and from then on it shimmers in all colors of the rainbow.`)
+  $('#dream').setAttribute('aria-label', `${d.name}, ${less(d.what)}, has this dream: ${d.of}. Then the dream comes true: light runs up over ${d.name}, and from then on it shimmers in all colors of the rainbow.`)
 }
 $('#three').innerHTML = ART.starters.map((s) => `<button type="button" data-pick="${s.id}" aria-pressed="false" style="--c1:${s.colors[0]}"><span class="pose"></span><span class="nm">${s.small}</span></button>`).join('')
 const poses = () => { for (const b of $$('#three button')) { const name = `${b.dataset.pick}-baby`, pose = $('.pose', b); if (ART.svg[name] && !pose.firstChild) put(pose, name) } }
@@ -2220,7 +2220,7 @@ const startDream = async () => {
     each((t) => {
       const was = risen
       risen = part(t, STARTS, STARTS + D.rises)
-      const says = risen >= 1 ? 'Its dream came true:' : `${D.name} dreams of:`
+      const says = risen >= 1 ? 'Its dream came true:' : `${D.name}’s dream:`
       if (small.textContent !== says) small.textContent = says
       if (calm || was !== risen) { if (calm) shimmer = D.quiet; draw() }
     })

@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::Task;
 
-/// What it dreams of, such as "A day when nothing gets lost". You see that, but not what has to happen.
+/// `of` is what you see: the goal in plain words, such as "Finish 24 code review tasks". It says the same as `wish`.
 #[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Dream {
@@ -20,10 +20,9 @@ pub struct Dream {
 pub(crate) enum Wish {
     Tasks { many: u32, category: Option<String> },
     Days { many: u32, category: Option<String> },
-    Row { many: u32, category: Option<String> },
+    Row { many: u32 },
     Stubborn { many: u32 },
     Mixed { many: u32 },
-    Breaks { many: u32 },
     After { first: String, then: String, many: u32 },
     Calm { after: String, without: String, days: u32 },
 }
@@ -39,11 +38,6 @@ pub(crate) struct Progress {
     seen: Vec<String>,
 }
 
-pub(crate) enum Happens<'a> {
-    Task(&'a Task),
-    Break,
-}
-
 static ALL: LazyLock<HashMap<String, Dream>> =
     LazyLock::new(|| toml::from_str(include_str!("../data/dreams.toml")).expect("a test reads this file"));
 
@@ -57,64 +51,43 @@ impl Wish {
     /// Whether it depends on what your work is about.
     pub fn needs_a_category(&self) -> bool {
         match self {
-            Self::Tasks { category, .. } | Self::Days { category, .. } | Self::Row { category, .. } => {
-                category.is_some()
-            }
+            Self::Tasks { category, .. } | Self::Days { category, .. } => category.is_some(),
             Self::Mixed { .. } | Self::After { .. } | Self::Calm { .. } => true,
-            Self::Stubborn { .. } | Self::Breaks { .. } => false,
+            Self::Row { .. } | Self::Stubborn { .. } => false,
         }
     }
 
     /// Says if it just came true.
-    pub fn step(&self, p: &mut Progress, happens: &Happens, day: i64) -> bool {
+    pub fn step(&self, p: &mut Progress, task: &Task, day: i64) -> bool {
         let is_new_day = p.day != Some(day);
-        let category = match happens {
-            Happens::Task(task) => task.category.as_deref(),
-            Happens::Break => None,
-        };
-        let fits = |wanted: &Option<String>| match happens {
-            Happens::Task(_) => wanted.is_none() || wanted.as_deref() == category,
-            Happens::Break => false,
-        };
+        let category = task.category.as_deref();
+        let fits = |wanted: &Option<String>| wanted.is_none() || wanted.as_deref() == category;
         let count = |p: &mut Progress, counts: bool| {
             if counts {
                 p.count += 1;
                 p.day = Some(day);
             }
         };
-        match (self, happens) {
-            (Self::Tasks { many, category }, _) => {
+        match self {
+            Self::Tasks { many, category } => {
                 count(p, fits(category));
                 p.count >= *many
             }
-            (Self::Days { many, category }, _) => {
+            Self::Days { many, category } => {
                 count(p, is_new_day && fits(category));
                 p.count >= *many
             }
-            (Self::Stubborn { many }, _) => {
-                count(p, matches!(happens, Happens::Task(task) if task.was_stubborn));
+            Self::Stubborn { many } => {
+                count(p, task.was_stubborn);
                 p.count >= *many
             }
-            (Self::Breaks { many }, _) => {
-                count(p, is_new_day && matches!(happens, Happens::Break));
-                p.count >= *many
-            }
-            (_, Happens::Break) => false,
-            (Self::Row { many, category: Some(_) }, Happens::Task(_)) if category.is_none() => {
-                // We don't know what it was about, so it doesn't break the row either.
-                p.count >= *many
-            }
-            (Self::Row { many, category: Some(wanted) }, Happens::Task(_)) => {
-                p.count = if category == Some(wanted) { p.count + 1 } else { 0 };
-                p.count >= *many
-            }
-            (Self::Row { many, category: None }, Happens::Task(task)) => {
+            Self::Row { many } => {
                 let Some(folder) = &task.folder else { return false };
                 p.count = if p.seen.first() == Some(folder) { p.count + 1 } else { 1 };
                 p.seen = vec![folder.clone()];
                 p.count >= *many
             }
-            (Self::Mixed { many }, _) => {
+            Self::Mixed { many } => {
                 if is_new_day {
                     (p.day, p.seen) = (Some(day), Vec::new());
                 }
@@ -123,7 +96,7 @@ impl Wish {
                 }
                 p.seen.len() >= *many as usize
             }
-            (Self::After { first, then, many }, _) => {
+            Self::After { first, then, many } => {
                 if is_new_day {
                     (p.day, p.seen) = (Some(day), Vec::new());
                 }
@@ -136,7 +109,7 @@ impl Wish {
                 }
                 p.count >= *many
             }
-            (Self::Calm { after, without, days }, _) => {
+            Self::Calm { after, without, days } => {
                 let is_waiting = p.day.is_some();
                 if is_waiting && category == Some(without) {
                     // It starts again. When both are the same, this one is also the new start.
@@ -173,7 +146,7 @@ mod tests {
         }
         let wish = toml::from_str::<File>(&format!("wish = {wish}")).unwrap().wish;
         let mut progress = Progress::default();
-        tasks.iter().position(|(day, task)| wish.step(&mut progress, &Happens::Task(task), *day))
+        tasks.iter().position(|(day, task)| wish.step(&mut progress, task, *day))
     }
 
     #[test]
@@ -182,9 +155,7 @@ mod tests {
         for (kind, dream) in ALL.iter() {
             assert!(!dream.of.ends_with('.') && dream.of.len() < 90, "{kind}: {}", dream.of);
             let known: Vec<&String> = match &dream.wish {
-                Wish::Tasks { category, .. } | Wish::Days { category, .. } | Wish::Row { category, .. } => {
-                    category.iter().collect()
-                }
+                Wish::Tasks { category, .. } | Wish::Days { category, .. } => category.iter().collect(),
                 Wish::After { first, then, .. } => vec![first, then],
                 Wish::Calm { after, without, .. } => vec![after, without],
                 _ => vec![],
@@ -194,19 +165,13 @@ mod tests {
             let mut progress = Progress::default();
             let mut is_true = false;
             for day in 0..28 {
-                is_true |= dream.wish.step(&mut progress, &Happens::Break, day);
                 for category in categories.iter().chain(&categories) {
                     let folder = Some("shop".to_string());
                     let one = Task { was_stubborn: true, folder, ..task(category) };
                     // For the calm ones: the other kind only comes in the first week.
                     let is_loud =
                         matches!(&dream.wish, Wish::Calm { without, .. } if without == category && day > 7);
-                    // For the rows: one day with nothing else.
-                    let is_wanted =
-                        matches!(&dream.wish, Wish::Row { category: Some(c), .. } if c == category);
-                    for _ in 0..if is_wanted { 20 } else { 1 } {
-                        is_true |= !is_loud && dream.wish.step(&mut progress, &Happens::Task(&one), day);
-                    }
+                    is_true |= !is_loud && dream.wish.step(&mut progress, &one, day);
                 }
             }
             assert!(is_true, "{kind} waits forever: {:?}", dream.wish);
@@ -214,13 +179,23 @@ mod tests {
     }
 
     #[test]
-    fn a_row_ends_with_something_else() {
-        let row = [(1, task("bugs")), (1, task("bugs")), (1, task("product")), (2, task("bugs"))];
-        assert_eq!(plays("{ row = { many = 2, category = \"bugs\" } }", &row), Some(1));
-        assert_eq!(plays("{ row = { many = 3, category = \"bugs\" } }", &row), None);
+    fn every_dream_says_its_number() {
+        for (kind, Dream { of, wish }) in ALL.iter() {
+            let many = match wish {
+                Wish::Tasks { many, .. } | Wish::Days { many, .. } | Wish::Row { many } => many,
+                Wish::Stubborn { many } | Wish::Mixed { many } | Wish::After { many, .. } => many,
+                Wish::Calm { days, .. } => days,
+            };
+            let says_it = of.split(' ').any(|word| word == many.to_string());
+            assert!(says_it || *many == 2 && of.ends_with(" twice"), "{kind}: {of}, but {wish:?}");
+        }
+    }
+
+    #[test]
+    fn a_row_ends_in_another_folder() {
+        let row = [(1, task("shop")), (1, task("shop")), (1, task("game")), (2, task("shop"))];
         assert_eq!(plays("{ row = { many = 2 } }", &row), Some(1));
-        let unknown = [(1, task("bugs")), (1, Task::default()), (1, task("bugs"))];
-        assert_eq!(plays("{ row = { many = 2, category = \"bugs\" } }", &unknown), Some(2));
+        assert_eq!(plays("{ row = { many = 3 } }", &row), None);
     }
 
     #[test]
