@@ -1,1181 +1,1183 @@
 # What each one dreams of, and what has to happen while it's on your desktop. Then it turns into a holo.
 #
+# `of` says it in plain words with the number, as a goal in its own kind of work. The starters have none.
+# Change both together.
+#
 # tasks = { many, category }     finished turns. Without a category, any kind counts
 # days = { many, category }      turns on that many different days
-# row = { many, category }       that many turns in a row in this category. Without one: in the same folder
+# row = { many }                 that many turns in a row in the same folder
 # stubborn = { many }            turns that only worked after they had failed several times
 # mixed = { many }               that many different kinds of work on one day
-# breaks = { many }              days on which you took a break
 # after = { first, then, many }  on the same day, a task from `first` and later one from `then`. That many days
 # calm = { after, without, days }  a task from `after`, and then that many working days without the other
 #
 # It takes days or weeks, never months. Nothing here needs nights, weekends or work without a break.
 
 [tugg]
-of = "A day when nothing gets lost"
+of = "Finish 30 tasks in a row in the same folder"
 wish = { row = { many = 30 } }
 [purrrl]
-of = "Being admired by all kinds of work on the same day"
+of = "Do 5 different kinds of work in one day"
 wish = { mixed = { many = 5 } }
 [clay]
-of = "Something that falls down four times, and then stands"
+of = "Finish 4 tasks that failed several times first"
 wish = { stubborn = { many = 4 } }
 
 [krakka]
-of = "A bug that looks it in the eye and leaves by itself"
-wish = { stubborn = { many = 3 } }
+of = "Finish 24 bug-fixing tasks"
+wish = { tasks = { many = 24, category = "bugs" } }
 [gigg]
-of = "Ten bugs that weren't funny, and one that was"
+of = "Finish 33 bug-fixing tasks"
 wish = { tasks = { many = 33, category = "bugs" } }
 [fulgo]
-of = "A table that is still in order when it wakes up"
+of = "Work on a database on 5 different days"
 wish = { days = { many = 5, category = "databases" } }
 [clatter]
-of = "A warm-up, a run, and a table at the finish"
-wish = { row = { many = 9, category = "databases" } }
+of = "Finish 24 database tasks"
+wish = { tasks = { many = 24, category = "databases" } }
 [cindra]
-of = "A dance floor with exactly the right shade of dark"
+of = "Finish 24 design tasks"
 wish = { tasks = { many = 24, category = "ui-and-visual-design" } }
 [nappo]
-of = "Something so beautiful that it can turn off its light"
+of = "Work on a design on 4 different days"
 wish = { days = { many = 4, category = "ui-and-visual-design" } }
 [brumo]
-of = "One leg that stays warm"
+of = "Finish 21 container tasks"
 wish = { tasks = { many = 21, category = "containers" } }
 [goatee]
-of = "A bubble that everything fits in, and that doesn't pop"
+of = "Work on containers, then go 5 workdays without an incident"
 wish = { calm = { after = "containers", without = "incidents", days = 5 } }
 [pando]
-of = "Watching one thing grow from a leaf to a forest"
-wish = { row = { many = 36 } }
+of = "Finish 30 new feature tasks"
+wish = { tasks = { many = 30, category = "new-features" } }
 [posey]
-of = "A wave that carries something new to the beach every day"
+of = "Work on a new feature on 8 different days"
 wish = { days = { many = 8, category = "new-features" } }
 [twist]
-of = "A test that waits for it"
+of = "Work on tests on 5 different days"
 wish = { days = { many = 5, category = "testing" } }
 [sal]
-of = "One morning without anything to complain about"
-wish = { calm = { after = "testing", without = "bugs", days = 3 } }
+of = "Work on tests on 4 different days"
+wish = { days = { many = 4, category = "testing" } }
 [toot]
-of = "A review that is so quiet that you hear the flute"
+of = "Finish 24 code review tasks"
 wish = { tasks = { many = 24, category = "code-review" } }
 [nom]
-of = "A review with dessert"
+of = "Review code, then work on a new feature on the same day, 3 times"
 wish = { after = { first = "code-review", then = "new-features", many = 3 } }
 [stomp]
-of = "An empty room that used to be full"
+of = "Finish 24 refactoring or cleanup tasks"
 wish = { tasks = { many = 24, category = "refactoring-and-cleanup" } }
 [pollo]
-of = "Rising from its ashes, but with better structure"
+of = "Fix a bug, then refactor or clean up code on the same day, 3 times"
 wish = { after = { first = "bugs", then = "refactoring-and-cleanup", many = 3 } }
 [swirl]
-of = "A river that never has to be merged"
-wish = { row = { many = 9, category = "git-and-version-control" } }
+of = "Finish 21 Git tasks"
+wish = { tasks = { many = 21, category = "git-and-version-control" } }
 [merri]
-of = "Going back to the start, just once, and doing it all again"
+of = "Do a Git task on 4 different days"
 wish = { days = { many = 4, category = "git-and-version-control" } }
 [glassy]
-of = "A bubble with somebody in it who knows what to do"
+of = "Finish 21 agent setup tasks"
 wish = { tasks = { many = 21, category = "agents-and-agent-setup" } }
 [moona]
-of = "Something that works while it sleeps"
-wish = { breaks = { many = 6 } }
+of = "Finish 24 agent setup tasks"
+wish = { tasks = { many = 24, category = "agents-and-agent-setup" } }
 [drizz]
-of = "Rain that falls exactly in the middle"
+of = "Finish 30 web frontend tasks"
 wish = { tasks = { many = 30, category = "web-frontends" } }
 [brravo]
-of = "A standing ovation from people who came for something else"
+of = "Work on a web frontend, then work on marketing on the same day, twice"
 wish = { after = { first = "web-frontends", then = "marketing", many = 2 } }
 [mycel]
-of = "A thousand little threads, and all of them answer"
+of = "Finish 36 backend or API tasks"
 wish = { tasks = { many = 36, category = "backends-and-apis" } }
 [zodi]
-of = "A night without any falling objects"
+of = "Work on a backend or an API, then go 6 workdays without an incident"
 wish = { calm = { after = "backends-and-apis", without = "incidents", days = 6 } }
 [gibba]
-of = "Somebody who reads it to the end"
+of = "Write documentation on 5 different days"
 wish = { days = { many = 5, category = "technical-writing" } }
 [cent]
-of = "A page for each of its feet"
+of = "Finish 42 documentation tasks"
 wish = { tasks = { many = 42, category = "technical-writing" } }
 [strum]
-of = "One second that takes only half a second"
+of = "Finish 15 performance tasks"
 wish = { tasks = { many = 15, category = "performance" } }
 [strut]
-of = "Overtaking itself"
+of = "Improve performance on 4 different days"
 wish = { days = { many = 4, category = "performance" } }
 [zigg]
-of = "A question that leads to a bigger one, five days in a row"
+of = "Research or learn something on 5 different days"
 wish = { days = { many = 5, category = "research-and-learning" } }
 [breachy]
-of = "Something that is harder to lift than itself"
+of = "Research or learn something, then work on a new feature on the same day, 4 times"
 wish = { after = { first = "research-and-learning", then = "new-features", many = 4 } }
 [polly]
-of = "Saying one word, and everything happens"
+of = "Finish 21 command-line tool tasks"
 wish = { tasks = { many = 21, category = "command-line-tools" } }
 [yawna]
-of = "Being done early enough for a second nap"
-wish = { breaks = { many = 8 } }
+of = "Finish 18 command-line tool tasks"
+wish = { tasks = { many = 18, category = "command-line-tools" } }
 [axel]
-of = "A whole week in green"
-wish = { calm = { after = "ci-pipelines", without = "bugs", days = 5 } }
+of = "Work on a CI pipeline on 4 different days"
+wish = { days = { many = 4, category = "ci-pipelines" } }
 [amber]
-of = "Rolling through a whole autumn without losing one leaf"
+of = "Work on a CI pipeline, then go 5 workdays without doing it again"
 wish = { calm = { after = "ci-pipelines", without = "ci-pipelines", days = 5 } }
 [grin]
-of = "A plan that still fits after it met the world"
+of = "Work on a technical plan, then work on a new feature on the same day, 4 times"
 wish = { after = { first = "architecture-and-technical-planning", then = "new-features", many = 4 } }
 [belly]
-of = "Being asked first"
+of = "Work on a technical plan on 5 different days"
 wish = { days = { many = 5, category = "architecture-and-technical-planning" } }
 [chime]
-of = "A door that only opens for friends"
+of = "Finish 15 security tasks"
 wish = { tasks = { many = 15, category = "security" } }
 [carat]
-of = "Armor that nobody ever has to test"
+of = "Work on security, then go 8 workdays without an incident"
 wish = { calm = { after = "security", without = "incidents", days = 8 } }
 [spiffy]
-of = "Something that was a joke on Monday and is real on Friday"
+of = "Work on a new project on 5 different days"
 wish = { days = { many = 5, category = "new-projects-and-prototypes" } }
 [glamm]
-of = "Crying at a premiere, this time for real"
+of = "Finish 24 new project tasks"
 wish = { tasks = { many = 24, category = "new-projects-and-prototypes" } }
 [ava]
-of = "Fitting on every screen without holding its breath"
+of = "Finish 27 mobile or desktop app tasks"
 wish = { tasks = { many = 27, category = "mobile-and-desktop-apps" } }
 [cali]
-of = "Carrying the whole sea home in one go"
-wish = { row = { many = 15, category = "mobile-and-desktop-apps" } }
+of = "Finish 18 mobile or desktop app tasks"
+wish = { tasks = { many = 18, category = "mobile-and-desktop-apps" } }
 [moli]
-of = "Digging a tunnel and meeting somebody in the middle"
+of = "Finish 21 integration tasks"
 wish = { tasks = { many = 21, category = "integrations-with-other-services" } }
 [halley]
-of = "Coming back in 76 years and still being compatible"
+of = "Work on an integration on 5 different days"
 wish = { days = { many = 5, category = "integrations-with-other-services" } }
 [doze]
-of = "Walking through a shop, all the way to the exit"
-wish = { calm = { after = "libraries-and-packages", without = "bugs", days = 4 } }
+of = "Work on a library or package on 6 different days"
+wish = { days = { many = 6, category = "libraries-and-packages" } }
 [humph]
-of = "Being needed by something that is needed by everything"
+of = "Finish 21 library or package tasks"
 wish = { tasks = { many = 21, category = "libraries-and-packages" } }
 [sapper]
-of = "Doing nothing, and it still gets done"
+of = "Finish 24 automation or script tasks"
 wish = { tasks = { many = 24, category = "automation-and-scripts" } }
 [oozy]
-of = "One coat that covers everything"
+of = "Work on a script or an automation on 5 different days"
 wish = { days = { many = 5, category = "automation-and-scripts" } }
 [curl]
-of = "The last boss, and then the lights from the north"
-wish = { stubborn = { many = 3 } }
+of = "Work on a game or on graphics on 5 different days"
+wish = { days = { many = 5, category = "games-and-graphics" } }
 [cawn]
-of = "A secret level that nobody has found yet"
+of = "Finish 24 game or graphics tasks"
 wish = { tasks = { many = 24, category = "games-and-graphics" } }
 [murk]
-of = "A light that goes on, off, and on again when it wants it to"
+of = "Finish 15 hardware or firmware tasks"
 wish = { tasks = { many = 15, category = "hardware-and-embedded" } }
 [knox]
-of = "Being told that it can't, by the thing that it then does"
-wish = { stubborn = { many = 5 } }
+of = "Work on hardware or firmware on 6 different days"
+wish = { days = { many = 6, category = "hardware-and-embedded" } }
 [swoon]
-of = "An emergency that turns out to be somebody's birthday"
+of = "Handle an incident, then go 7 workdays without another one"
 wish = { calm = { after = "incidents", without = "incidents", days = 7 } }
 [shramp]
-of = "Being there first, and it's already over"
+of = "Handle an incident, then work on monitoring or logs on the same day, twice"
 wish = { after = { first = "incidents", then = "monitoring-and-logging", many = 2 } }
 [finny]
-of = "A smile without any warnings"
+of = "Finish 21 upgrade tasks"
 wish = { tasks = { many = 21, category = "dependencies-and-upgrades" } }
 [coily]
-of = "A loud noise, and nothing happened"
-wish = { calm = { after = "dependencies-and-upgrades", without = "bugs", days = 4 } }
+of = "Upgrade a dependency on 5 different days"
+wish = { days = { many = 5, category = "dependencies-and-upgrades" } }
 [gala]
-of = "Arriving somewhere new with all of its stars"
+of = "Work on a port or a migration on 6 different days"
 wish = { days = { many = 6, category = "porting-and-migrations" } }
 [lolla]
-of = "Letting go at exactly the right moment"
-wish = { row = { many = 12, category = "porting-and-migrations" } }
+of = "Finish 24 porting or migration tasks"
+wish = { tasks = { many = 24, category = "porting-and-migrations" } }
 [vinci]
-of = "Somebody who remembers their password"
+of = "Finish 15 login or permission tasks"
 wish = { tasks = { many = 15, category = "logins-and-permissions" } }
 [antic]
-of = "Being let in everywhere, because everybody knows it"
+of = "Work on logins or permissions on 4 different days"
 wish = { days = { many = 4, category = "logins-and-permissions" } }
 [sigh]
-of = "A place where nobody has to ask for help"
+of = "Finish 15 accessibility tasks"
 wish = { tasks = { many = 15, category = "accessibility" } }
 [pomp]
-of = "A door that it fits through with its head on"
+of = "Work on accessibility on 4 different days"
 wish = { days = { many = 4, category = "accessibility" } }
 [lulla]
-of = "A new computer that already knows how you like it"
+of = "Finish 15 computer setup tasks"
 wish = { tasks = { many = 15, category = "computer-and-environment-setup" } }
 [snort]
-of = "Running through something that says \"permission denied\""
-wish = { stubborn = { many = 4 } }
+of = "Set something up on your computer on 4 different days"
+wish = { days = { many = 4, category = "computer-and-environment-setup" } }
 [ferro]
-of = "A file that nobody has to open again"
+of = "Work on a build or its configuration, then go 5 workdays without doing it again"
 wish = { calm = { after = "builds-and-project-configuration", without = "builds-and-project-configuration", days = 5 } }
 [gandel]
-of = "Being right, in writing"
+of = "Finish 24 build or configuration tasks"
 wish = { tasks = { many = 24, category = "builds-and-project-configuration" } }
 [rebel]
-of = "A sign that says \"no splashing\", and a very long run-up"
+of = "Work on a build or its configuration, then work on a new feature on the same day, 3 times"
 wish = { after = { first = "builds-and-project-configuration", then = "new-features", many = 3 } }
 [haz]
-of = "A thousand files, and none of them is called \"final-2\""
+of = "Finish 21 file conversion tasks"
 wish = { tasks = { many = 21, category = "converting-and-processing-files" } }
 [tint]
-of = "Light that comes in as one color and leaves as twelve"
-wish = { mixed = { many = 6 } }
+of = "Finish 18 file conversion tasks"
+wish = { tasks = { many = 18, category = "converting-and-processing-files" } }
 [earl]
-of = "A sky without a single cloud, and everything still runs"
+of = "Work on cloud or infrastructure, then go 6 workdays without an incident"
 wish = { calm = { after = "cloud-and-infrastructure", without = "incidents", days = 6 } }
 [narva]
-of = "Breaking the ice, just once, at a party"
+of = "Finish 21 cloud or infrastructure tasks"
 wish = { tasks = { many = 21, category = "cloud-and-infrastructure" } }
 [panthem]
-of = "A Friday release, and then a quiet weekend"
-wish = { calm = { after = "releases-and-deployments", without = "bugs", days = 3 } }
+of = "Release or deploy something on 6 different days"
+wish = { days = { many = 6, category = "releases-and-deployments" } }
 [riff]
-of = "An encore"
+of = "Finish 18 release or deployment tasks"
 wish = { tasks = { many = 18, category = "releases-and-deployments" } }
 [hailo]
-of = "Hearing it before it breaks"
+of = "Work on monitoring or logs on 5 different days"
 wish = { days = { many = 5, category = "monitoring-and-logging" } }
 [corny]
-of = "A star that is where the chart says it is"
+of = "Finish 21 monitoring or logging tasks"
 wish = { tasks = { many = 21, category = "monitoring-and-logging" } }
 [neigh]
-of = "Swallowing something in one piece"
+of = "Finish 21 data pipeline or scraping tasks"
 wish = { tasks = { many = 21, category = "data-pipelines-and-scraping" } }
 [magni]
-of = "Being petted without anybody getting stuck"
+of = "Work on a data pipeline or a scraper on 4 different days"
 wish = { days = { many = 4, category = "data-pipelines-and-scraping" } }
 [rexplo]
-of = "A line that goes up for the right reasons"
+of = "Finish 21 data analysis tasks"
 wish = { tasks = { many = 21, category = "data-analysis-and-charts" } }
 [dozzle]
-of = "Following one trail for so long that it finds dinner"
+of = "Analyze data, then fix a bug on the same day, twice"
 wish = { after = { first = "data-analysis-and-charts", then = "bugs", many = 2 } }
 [nod]
-of = "Learning something in its sleep"
+of = "Work on machine learning on 5 different days"
 wish = { days = { many = 5, category = "machine-learning" } }
 [scenti]
-of = "The smell of something that finally makes sense"
+of = "Finish 21 machine learning tasks"
 wish = { tasks = { many = 21, category = "machine-learning" } }
 [watt]
-of = "An answer that glows"
+of = "Finish 24 AI feature or prompt tasks"
 wish = { tasks = { many = 24, category = "ai-features-and-prompts" } }
 [razz]
-of = "Being asked nicely"
+of = "Work on an AI feature or a prompt on 5 different days"
 wish = { days = { many = 5, category = "ai-features-and-prompts" } }
 [clamp]
-of = "Opening an old shell and finding a pearl"
+of = "Read and explain code, then refactor or clean up code on the same day, 3 times"
 wish = { after = { first = "understanding-code", then = "refactoring-and-cleanup", many = 3 } }
 [kiln]
-of = "Standing in front of something huge, on one leg, and getting it"
+of = "Read and explain code on 6 different days"
 wish = { days = { many = 6, category = "understanding-code" } }
 [yawni]
-of = "A yawn so big that the whole room joins in"
+of = "Finish 21 product tasks"
 wish = { tasks = { many = 21, category = "product" } }
 [glum]
-of = "A customer who is happy. It doesn't expect it"
+of = "Work on product planning, then work on a new feature on the same day, 3 times"
 wish = { after = { first = "product", then = "new-features", many = 3 } }
 [hart]
-of = "A list that ends"
+of = "Finish 24 project management tasks"
 wish = { tasks = { many = 24, category = "project-management" } }
 [bossa]
-of = "Lying under one thing for a week without being moved"
+of = "Work on project management on 5 different days"
 wish = { days = { many = 5, category = "project-management" } }
 [tune]
-of = "Everybody in the room hums the same thing"
+of = "Finish 15 leadership tasks"
 wish = { tasks = { many = 15, category = "leading-people" } }
 [monk]
-of = "Saying nothing, and everybody feels better"
-wish = { breaks = { many = 7 } }
+of = "Finish 21 leadership tasks"
+wish = { tasks = { many = 21, category = "leading-people" } }
 [revel]
-of = "A crowd that came because of one sentence"
+of = "Finish 21 marketing tasks"
 wish = { tasks = { many = 21, category = "marketing" } }
 [sneel]
-of = "Being looked at from every side"
+of = "Work on marketing on 4 different days"
 wish = { days = { many = 4, category = "marketing" } }
 [zar]
-of = "A treasure that is also right in the books"
+of = "Finish 21 business or finance tasks"
 wish = { tasks = { many = 21, category = "business-and-finances" } }
 [perma]
-of = "A number at the bottom that is exactly the one at the top"
+of = "Work on business or finances on 4 different days"
 wish = { days = { many = 4, category = "business-and-finances" } }
 [thredd]
-of = "A story that holds, whichever thread you pull"
+of = "Finish 21 writing or presenting tasks"
 wish = { tasks = { many = 21, category = "writing-and-presenting" } }
 [crow]
-of = "Waking somebody up with a speech, not the other way round"
+of = "Write or present something on 4 different days"
 wish = { days = { many = 4, category = "writing-and-presenting" } }
 [chill]
-of = "A joke that works in every language"
+of = "Finish 15 translation tasks"
 wish = { tasks = { many = 15, category = "translation-and-localization" } }
 [coilo]
-of = "One long thread that says the same in ten languages"
+of = "Translate or localize something on 4 different days"
 wish = { days = { many = 4, category = "translation-and-localization" } }
 [nimbull]
-of = "One clear morning, and everybody asks where it is"
+of = "Work on a CI pipeline, then go 6 workdays without an incident"
 wish = { calm = { after = "ci-pipelines", without = "incidents", days = 6 } }
 [gami]
-of = "A fold that solves everything"
+of = "Work on product planning, then work on a technical plan on the same day, twice"
 wish = { after = { first = "product", then = "architecture-and-technical-planning", many = 2 } }
 
 # The 50 that came after the first ones, in the order of their page.
 
 [sprucy]
-of = "A hug from somebody who doesn't mind"
+of = "Finish 36 new feature tasks"
 wish = { tasks = { many = 36, category = "new-features" } }
 [kiwee]
-of = "Looking over a fence for the first time"
+of = "Work on a new project on 4 different days"
 wish = { days = { many = 4, category = "new-projects-and-prototypes" } }
 [flossie]
-of = "A day without rain and without a comb"
+of = "Work on a web frontend on 6 different days"
 wish = { days = { many = 6, category = "web-frontends" } }
 [roofus]
-of = "Guests who stay for dinner"
+of = "Finish 24 mobile or desktop app tasks"
 wish = { tasks = { many = 24, category = "mobile-and-desktop-apps" } }
 [brolly]
-of = "Rain at last, and everybody comes to stand under it"
+of = "Work on a command-line tool on 5 different days"
 wish = { days = { many = 5, category = "command-line-tools" } }
 [starch]
-of = "A full house, and not a single spot"
-wish = { calm = { after = "backends-and-apis", without = "bugs", days = 3 } }
+of = "Work on a backend or an API on 5 different days"
+wish = { days = { many = 5, category = "backends-and-apis" } }
 [humblebee]
-of = "A garden where every flower knows every other"
+of = "Finish 24 integration tasks"
 wish = { tasks = { many = 24, category = "integrations-with-other-services" } }
 [cubby]
-of = "A wall that others build on"
+of = "Work on a library or package on 4 different days"
 wish = { days = { many = 4, category = "libraries-and-packages" } }
 [vane]
-of = "A wind that asks for the way"
+of = "Finish 24 automation or script tasks"
 wish = { tasks = { many = 24, category = "automation-and-scripts" } }
 [pip]
-of = "One small push, and everything falls into place"
-wish = { row = { many = 9, category = "games-and-graphics" } }
+of = "Finish 21 game or graphics tasks"
+wish = { tasks = { many = 21, category = "games-and-graphics" } }
 [rivet]
-of = "Something small that holds something huge"
-wish = { stubborn = { many = 2 } }
+of = "Finish 12 hardware or firmware tasks"
+wish = { tasks = { many = 12, category = "hardware-and-embedded" } }
 [whittle]
-of = "A tree that says thank you"
+of = "Fix a bug on 6 different days"
 wish = { days = { many = 6, category = "bugs" } }
 [flurry]
-of = "A winter in which nobody gets lost"
+of = "Handle an incident, then go 6 workdays without another one"
 wish = { calm = { after = "incidents", without = "incidents", days = 6 } }
 [fleetah]
-of = "Arriving before it left"
+of = "Finish 18 performance tasks"
 wish = { tasks = { many = 18, category = "performance" } }
 [boxwoof]
-of = "One leaf that may stay as it is"
+of = "Refactor or clean up code on 5 different days"
 wish = { days = { many = 5, category = "refactoring-and-cleanup" } }
 [hermie]
-of = "A house that still fits next year"
-wish = { calm = { after = "dependencies-and-upgrades", without = "bugs", days = 3 } }
+of = "Upgrade a dependency on 4 different days"
+wish = { days = { many = 4, category = "dependencies-and-upgrades" } }
 [jib]
-of = "Putting something heavy down so softly that nobody wakes up"
+of = "Finish 15 porting or migration tasks"
 wish = { tasks = { many = 15, category = "porting-and-migrations" } }
 [pucker]
-of = "Something so good that it forgets to be sour"
+of = "Finish 24 testing tasks"
 wish = { tasks = { many = 24, category = "testing" } }
 [glower]
-of = "Blinking, because there's nothing left to find"
+of = "Review code on 5 different days"
 wish = { days = { many = 5, category = "code-review" } }
 [squire]
-of = "A gate that nobody has to guard"
+of = "Work on security, then go 5 workdays without an incident"
 wish = { calm = { after = "security", without = "incidents", days = 5 } }
 [signet]
-of = "Recognizing everybody by their flippers"
+of = "Finish 15 login or permission tasks"
 wish = { tasks = { many = 15, category = "logins-and-permissions" } }
 [cobble]
-of = "A path that even the smallest one can walk"
+of = "Work on accessibility on 3 different days"
 wish = { days = { many = 3, category = "accessibility" } }
 [tangle]
-of = "Pulling one end, and it's all undone"
+of = "Finish 24 Git tasks"
 wish = { tasks = { many = 24, category = "git-and-version-control" } }
 [harvey]
-of = "A nest where everything is within reach"
+of = "Finish 18 computer setup tasks"
 wish = { tasks = { many = 18, category = "computer-and-environment-setup" } }
 [kneady]
-of = "A warm oven, and somebody who scratches its crust"
+of = "Finish 21 build or configuration tasks"
 wish = { tasks = { many = 21, category = "builds-and-project-configuration" } }
 [erm]
-of = "A white coat, and snow on the same day"
+of = "Convert or process files on 4 different days"
 wish = { days = { many = 4, category = "converting-and-processing-files" } }
 [squeaky]
-of = "Everything so clean that it squeaks"
+of = "Work on a CI pipeline, then go 5 workdays without an incident"
 wish = { calm = { after = "ci-pipelines", without = "incidents", days = 5 } }
 [dammit]
-of = "A lake with its name on it"
+of = "Finish 24 cloud or infrastructure tasks"
 wish = { tasks = { many = 24, category = "cloud-and-infrastructure" } }
 [babu]
-of = "Finding out who's in the smallest one"
+of = "Finish 21 container tasks"
 wish = { tasks = { many = 21, category = "containers" } }
 [pat]
-of = "A slice of toast as big as a meadow"
+of = "Release or deploy something on 4 different days"
 wish = { days = { many = 4, category = "releases-and-deployments" } }
 [pinion]
-of = "A night so quiet that it hears the seeds fall"
+of = "Work on monitoring or logs, then go 5 workdays without an incident"
 wish = { calm = { after = "monitoring-and-logging", without = "incidents", days = 5 } }
 [muddle]
-of = "Remembering where it left the puddle"
+of = "Finish 30 database tasks"
 wish = { tasks = { many = 30, category = "databases" } }
 [hamlet]
-of = "Cheeks that are full, and still room for one more"
+of = "Finish 24 data pipeline or scraping tasks"
 wish = { tasks = { many = 24, category = "data-pipelines-and-scraping" } }
 [pi]
-of = "A slice for everybody, and all of them the same size"
+of = "Finish 21 data analysis tasks"
 wish = { tasks = { many = 21, category = "data-analysis-and-charts" } }
 [pebble]
-of = "Being so smooth that the river says sorry"
+of = "Work on machine learning on 5 different days"
 wish = { days = { many = 5, category = "machine-learning" } }
 [hanky]
-of = "A trick that it doesn't understand either"
+of = "Finish 24 AI feature or prompt tasks"
 wish = { tasks = { many = 24, category = "ai-features-and-prompts" } }
 [ace]
-of = "A throw that never lands"
+of = "Build or set up an agent on 5 different days"
 wish = { days = { many = 5, category = "agents-and-agent-setup" } }
 [bob]
-of = "Somebody who says \"never mind, I got it\" five days in a row"
+of = "Read and explain code on 5 different days"
 wish = { days = { many = 5, category = "understanding-code" } }
 [blub]
-of = "A chair by the fire, and one more chapter"
+of = "Finish 30 research or learning tasks"
 wish = { tasks = { many = 30, category = "research-and-learning" } }
 [archie]
-of = "Building the second floor first"
+of = "Work on a technical plan, then work on a new project on the same day, twice"
 wish = { after = { first = "architecture-and-technical-planning", then = "new-projects-and-prototypes", many = 2 } }
 [lilby]
-of = "Hearing what nobody has said yet"
+of = "Work on product planning, then work on a new feature on the same day, 3 times"
 wish = { after = { first = "product", then = "new-features", many = 3 } }
 [melly]
-of = "A summer that is long enough for everything"
+of = "Work on project management on 5 different days"
 wish = { days = { many = 5, category = "project-management" } }
 [sunny]
-of = "Everybody turning to the sun by themselves"
+of = "Work on leading people on 5 different days"
 wish = { days = { many = 5, category = "leading-people" } }
 [fleece]
-of = "Being invited by the sheep, as itself"
+of = "Finish 21 marketing tasks"
 wish = { tasks = { many = 21, category = "marketing" } }
 [koin]
-of = "A tree that pays for its own water"
+of = "Finish 18 business or finance tasks"
 wish = { tasks = { many = 18, category = "business-and-finances" } }
 [scribble]
-of = "Coloring outside of the lines, on purpose"
-wish = { row = { many = 9, category = "ui-and-visual-design" } }
+of = "Finish 21 design tasks"
+wish = { tasks = { many = 21, category = "ui-and-visual-design" } }
 [jot]
-of = "A full stop that is really the end"
+of = "Finish 30 documentation tasks"
 wish = { tasks = { many = 30, category = "technical-writing" } }
 [curtis]
-of = "Staying on the stage until the applause is over"
+of = "Write or present something on 5 different days"
 wish = { days = { many = 5, category = "writing-and-presenting" } }
 [spud]
-of = "The same joke, and they laugh in every country"
+of = "Finish 15 translation tasks"
 wish = { tasks = { many = 15, category = "translation-and-localization" } }
 [pep]
-of = "Getting angry, and finding out that it's only hungry"
-wish = { stubborn = { many = 5 } }
+of = "Finish 18 hardware or firmware tasks"
+wish = { tasks = { many = 18, category = "hardware-and-embedded" } }
 
 # The next 50, in the order of their page.
 
 [zippuff]
-of = "Being zipped up to the nose, so that nothing gets in"
-wish = { calm = { after = "logins-and-permissions", without = "bugs", days = 4 } }
+of = "Work on logins or permissions on 6 different days"
+wish = { days = { many = 6, category = "logins-and-permissions" } }
 [starise]
-of = "A new ray before breakfast, every morning"
+of = "Work on a new feature on 7 different days"
 wish = { days = { many = 7, category = "new-features" } }
 [patchypus]
-of = "More patches than platypus"
+of = "Finish 24 upgrade tasks"
 wish = { tasks = { many = 24, category = "dependencies-and-upgrades" } }
 [dinflate]
-of = "One deep breath that never ends in a bang"
-wish = { calm = { after = "new-projects-and-prototypes", without = "bugs", days = 3 } }
+of = "Work on a new project on 7 different days"
+wish = { days = { many = 7, category = "new-projects-and-prototypes" } }
 [cushybara]
-of = "A friend who always sits down in the same dent"
+of = "Work on cloud or infrastructure on 5 different days"
 wish = { days = { many = 5, category = "cloud-and-infrastructure" } }
 [burrchin]
-of = "Opening up a bit more each time that you look in"
+of = "Finish 24 code reading tasks"
 wish = { tasks = { many = 24, category = "understanding-code" } }
 [moppup]
-of = "A floor that you could eat from, right after a terrible mess"
+of = "Handle an incident, then refactor or clean up code on the same day, twice"
 wish = { after = { first = "incidents", then = "refactoring-and-cleanup", many = 2 } }
 [tooshay]
-of = "A polite duel every morning, with tea afterwards"
+of = "Work on security on 4 different days"
 wish = { days = { many = 4, category = "security" } }
 [pangmoo]
-of = "Moving a continent, one mouthful at a time"
+of = "Finish 24 architecture or planning tasks"
 wish = { tasks = { many = 24, category = "architecture-and-technical-planning" } }
 [pronkle]
-of = "Holding it in, holding it in, and then the highest jump ever"
+of = "Work on a new feature, then release or deploy something on the same day, twice"
 wish = { after = { first = "new-features", then = "releases-and-deployments", many = 2 } }
 [quizkit]
-of = "The last piece, which was under the sofa the whole time"
+of = "Finish 27 project management tasks"
 wish = { tasks = { many = 27, category = "project-management" } }
 [sharpet]
-of = "Being walked on from Monday to Thursday, and flying on Friday"
+of = "Work on product planning on 5 different days"
 wish = { days = { many = 5, category = "product" } }
 [soggle]
-of = "Getting wet once, and then staying dry for days"
+of = "Convert or process files, then go 5 workdays without doing it again"
 wish = { calm = { after = "converting-and-processing-files", without = "converting-and-processing-files", days = 5 } }
 [dippurr]
-of = "One paw first, and then all four"
+of = "Work on tests, then work on a new feature on the same day, 3 times"
 wish = { after = { first = "testing", then = "new-features", many = 3 } }
 [lemurch]
-of = "A parade that's longer than its tail"
+of = "Finish 18 leadership tasks"
 wish = { tasks = { many = 18, category = "leading-people" } }
 [moundle]
-of = "Its little hill taking your breath away every time"
+of = "Analyze data on 5 different days"
 wish = { days = { many = 5, category = "data-analysis-and-charts" } }
 [mosslet]
-of = "A nap, a drop of water, and a brand-new bear"
-wish = { breaks = { many = 6 } }
+of = "Set something up on your computer on 5 different days"
+wish = { days = { many = 5, category = "computer-and-environment-setup" } }
 [spoutling]
-of = "Gurgling its way through the biggest storm of the year"
+of = "Finish 21 CI pipeline tasks"
 wish = { tasks = { many = 21, category = "ci-pipelines" } }
 [jabbit]
-of = "So many friends that it needs more arms"
+of = "Finish 27 integration tasks"
 wish = { tasks = { many = 27, category = "integrations-with-other-services" } }
 [dunoh]
-of = "Another dune behind the last dune"
+of = "Finish 27 machine learning tasks"
 wish = { tasks = { many = 27, category = "machine-learning" } }
 [simmian]
-of = "Warm water, wrinkly fingers, and nowhere to be"
-wish = { breaks = { many = 8 } }
+of = "Finish 9 incident tasks"
+wish = { tasks = { many = 9, category = "incidents" } }
 [snurl]
-of = "A long look at one leaf, and tomorrow the next one"
+of = "Research or learn something on 7 different days"
 wish = { days = { many = 7, category = "research-and-learning" } }
 [bubblegs]
-of = "All week under water, with eight dry socks"
+of = "Work on containers on 5 different days"
 wish = { days = { many = 5, category = "containers" } }
 [lickmus]
-of = "Licking its way through every alphabet there is"
+of = "Finish 18 translation tasks"
 wish = { tasks = { many = 18, category = "translation-and-localization" } }
 [blinkle]
-of = "Blinking at a dark field, and the whole field blinks back"
+of = "Finish 24 marketing tasks"
 wish = { tasks = { many = 24, category = "marketing" } }
 [turnkee]
-of = "Dropping all of its leaves and still looking fantastic"
+of = "Finish 27 refactoring or cleanup tasks"
 wish = { tasks = { many = 27, category = "refactoring-and-cleanup" } }
 [mufflurr]
-of = "A scarf that's long enough for you, too"
+of = "Finish 24 library or package tasks"
 wish = { tasks = { many = 24, category = "libraries-and-packages" } }
 [shufflet]
-of = "Swapping every card in its hand while nobody looks"
+of = "Finish 18 porting or migration tasks"
 wish = { tasks = { many = 18, category = "porting-and-migrations" } }
 [dodown]
-of = "Still being around next week"
+of = "Work on a database, then go 6 workdays without an incident"
 wish = { calm = { after = "databases", without = "incidents", days = 6 } }
 [sedimeh]
-of = "One thin layer a day, and suddenly it's a mountain"
+of = "Work on a build or its configuration on 6 different days"
 wish = { days = { many = 6, category = "builds-and-project-configuration" } }
 [mistery]
-of = "Standing so still that the water turns clear"
-wish = { calm = { after = "monitoring-and-logging", without = "bugs", days = 4 } }
+of = "Work on monitoring or logs on 4 different days"
+wish = { days = { many = 4, category = "monitoring-and-logging" } }
 [kiltle]
-of = "A hem that finally gives in and hangs straight"
-wish = { stubborn = { many = 3 } }
+of = "Work on a design on 5 different days"
+wish = { days = { many = 5, category = "ui-and-visual-design" } }
 [beakon]
-of = "Every ship home in time for dinner, day after day"
+of = "Work on a backend or an API on 6 different days"
 wish = { days = { many = 6, category = "backends-and-apis" } }
 [swanity]
-of = "Finding absolutely nothing to fix in the mirror"
-wish = { calm = { after = "ai-features-and-prompts", without = "bugs", days = 3 } }
+of = "Work on an AI feature or a prompt on 4 different days"
+wish = { days = { many = 4, category = "ai-features-and-prompts" } }
 [shivvit]
-of = "Thawing out again and again, and never with a cold"
+of = "Work on hardware or firmware on 4 different days"
 wish = { days = { many = 4, category = "hardware-and-embedded" } }
 [quaggle]
-of = "Enough paint for its other half"
+of = "Finish 18 accessibility tasks"
 wish = { tasks = { many = 18, category = "accessibility" } }
 [joeans]
-of = "Going soft at the knees, one day after another"
+of = "Do a Git task on 6 different days"
 wish = { days = { many = 6, category = "git-and-version-control" } }
 [lumpaw]
-of = "So many gentle pats that it turns into a bear"
+of = "Finish 24 writing or presenting tasks"
 wish = { tasks = { many = 24, category = "writing-and-presenting" } }
 [acorny]
-of = "An acorn a day, and knowing where each of them is"
+of = "Work on a data pipeline or a scraper on 5 different days"
 wish = { days = { many = 5, category = "data-pipelines-and-scraping" } }
 [pompaw]
-of = "Welcoming you every day as if you'd been gone for a year"
+of = "Work on a web frontend on 7 different days"
 wish = { days = { many = 7, category = "web-frontends" } }
 [skimmit]
-of = "Never stopping, because that's when it gets wet"
-wish = { row = { many = 6, category = "performance" } }
+of = "Finish 12 performance tasks"
+wish = { tasks = { many = 12, category = "performance" } }
 [spottit]
-of = "Running out of room for new spots"
+of = "Finish 30 code review tasks"
 wish = { tasks = { many = 30, category = "code-review" } }
 [lintle]
-of = "Never going to sleep without being tucked in, ears too"
+of = "Work on a mobile or desktop app on 5 different days"
 wish = { days = { many = 5, category = "mobile-and-desktop-apps" } }
 [birdee]
-of = "A rally so long that it feels a bit sick afterwards"
-wish = { row = { many = 12, category = "games-and-graphics" } }
+of = "Finish 18 game or graphics tasks"
+wish = { tasks = { many = 18, category = "games-and-graphics" } }
 [blurbit]
-of = "Playing hide and seek, and nobody ever finds it"
-wish = { stubborn = { many = 4 } }
+of = "Fix a bug on 5 different days"
+wish = { days = { many = 5, category = "bugs" } }
 [tuskoot]
-of = "A long road without a stop, except for ducklings"
-wish = { row = { many = 9, category = "command-line-tools" } }
+of = "Finish 15 command-line tool tasks"
+wish = { tasks = { many = 15, category = "command-line-tools" } }
 [tickory]
-of = "Running and running on one turn of the key"
+of = "Work on a script or an automation, then go 5 workdays without doing it again"
 wish = { calm = { after = "automation-and-scripts", without = "automation-and-scripts", days = 5 } }
 [kiteling]
-of = "More string, and then a bit more string"
+of = "Finish 27 agent setup tasks"
 wish = { tasks = { many = 27, category = "agents-and-agent-setup" } }
 [aurochre]
-of = "One painting that still says it all 20,000 years later"
+of = "Write documentation, then go 5 workdays without doing it again"
 wish = { calm = { after = "technical-writing", without = "technical-writing", days = 5 } }
 [karrot]
-of = "Winning a staring contest with a mountain"
-wish = { stubborn = { many = 4 } }
+of = "Work on business or finances on 5 different days"
+wish = { days = { many = 5, category = "business-and-finances" } }
 
 # The children. Each dream is made from those of both parents.
 
 ["clay+purrrl"]
-of = "Gossip about everything in one day, without dropping a pearl"
+of = "Do 6 different kinds of work in one day"
 wish = { mixed = { many = 6 } }
 ["clay+tugg"]
-of = "Breaking again and again, and still having all of its pieces"
+of = "Finish 5 tasks that failed several times first"
 wish = { stubborn = { many = 5 } }
 ["purrrl+tugg"]
-of = "Staying at your side, whoever else comes to admire it"
+of = "Finish 33 tasks in a row in the same folder"
 wish = { row = { many = 33 } }
 ["razz+watt"]
-of = "A sweater that glows, because it asked the wool nicely"
+of = "Work on an AI feature or a prompt, then work on a new feature on the same day, 3 times"
 wish = { after = { first = "ai-features-and-prompts", then = "new-features", many = 3 } }
 ["pomp+sigh"]
-of = "Sighing at every step, until there are no steps"
+of = "Finish 21 accessibility tasks"
 wish = { tasks = { many = 21, category = "accessibility" } }
 ["glassy+moona"]
-of = "Forgetting every day what it wanted, because it's already done"
+of = "Build or set up an agent on 6 different days"
 wish = { days = { many = 6, category = "agents-and-agent-setup" } }
 ["mycel+zodi"]
-of = "A thousand threads, and not one of them rings"
+of = "Work on a backend or an API, then go 7 workdays without an incident"
 wish = { calm = { after = "backends-and-apis", without = "incidents", days = 7 } }
 ["gigg+krakka"]
-of = "Not one giggle in front of a whole crowd of bugs"
+of = "Finish 36 bug-fixing tasks"
 wish = { tasks = { many = 36, category = "bugs" } }
 ["ferro+gandel"]
-of = "Saying \"I told you so\" to a shirt that stays smooth"
-wish = { calm = { after = "builds-and-project-configuration", without = "bugs", days = 4 } }
+of = "Work on a build or its configuration on 5 different days"
+wish = { days = { many = 5, category = "builds-and-project-configuration" } }
 ["perma+zar"]
-of = "A whole train car to itself, every single time"
+of = "Finish 24 business or finance tasks"
 wish = { tasks = { many = 24, category = "business-and-finances" } }
 ["axel+nimbull"]
-of = "Chasing a storm all week, right into a blue sky"
+of = "Work on a CI pipeline on 5 different days"
 wish = { days = { many = 5, category = "ci-pipelines" } }
 ["earl+narva"]
-of = "Bossing everybody through the ice and into the sun"
+of = "Finish 27 cloud or infrastructure tasks"
 wish = { tasks = { many = 27, category = "cloud-and-infrastructure" } }
 ["nom+toot"]
-of = "Keeping so quiet that dessert walks in by itself"
+of = "Finish 27 code review tasks"
 wish = { tasks = { many = 27, category = "code-review" } }
 ["lulla+snort"]
-of = "Making a scene until everybody knows how it takes its tea"
+of = "Finish 21 computer setup tasks"
 wish = { tasks = { many = 21, category = "computer-and-environment-setup" } }
 ["haz+tint"]
-of = "Having its glass in order each time the sun comes in"
+of = "Convert or process files on 5 different days"
 wish = { days = { many = 5, category = "converting-and-processing-files" } }
 ["dozzle+rexplo"]
-of = "Following its nose, all the way up"
+of = "Finish 27 data analysis tasks"
 wish = { tasks = { many = 27, category = "data-analysis-and-charts" } }
 ["magni+neigh"]
-of = "Pulling in a whole train, and letting it go in one piece"
+of = "Finish 27 data pipeline or scraping tasks"
 wish = { tasks = { many = 27, category = "data-pipelines-and-scraping" } }
 ["clatter+fulgo"]
-of = "A daily walk around the pyramid, back to a table that's set"
+of = "Work on a database on 6 different days"
 wish = { days = { many = 6, category = "databases" } }
 ["coily+finny"]
-of = "One big pop, and a week later everybody still smiles"
+of = "Upgrade a dependency, then go 5 workdays without an incident"
 wish = { calm = { after = "dependencies-and-upgrades", without = "incidents", days = 5 } }
 ["cawn+curl"]
-of = "Keeping its beak shut through all the levels, and then one bright burp"
+of = "Finish 30 game or graphics tasks"
 wish = { tasks = { many = 30, category = "games-and-graphics" } }
 ["merri+swirl"]
-of = "Going back up the river so often that nobody knows the first plan"
+of = "Finish 27 Git tasks"
 wish = { tasks = { many = 27, category = "git-and-version-control" } }
 ["knox+murk"]
-of = "A lid that says no, no, no, and was open all along"
-wish = { stubborn = { many = 4 } }
+of = "Work on hardware or firmware on 7 different days"
+wish = { days = { many = 7, category = "hardware-and-embedded" } }
 ["shramp+swoon"]
-of = "Running over with its gloves up, and staying for cake"
+of = "Handle an incident, then work on a new feature on the same day, twice"
 wish = { after = { first = "incidents", then = "new-features", many = 2 } }
 ["halley+moli"]
-of = "An enormous entrance at the end of a very quiet tunnel"
+of = "Work on an integration, then work on a new feature on the same day, 3 times"
 wish = { after = { first = "integrations-with-other-services", then = "new-features", many = 3 } }
 ["monk+tune"]
-of = "One nod a day, and they all go home humming"
+of = "Work on leading people on 4 different days"
 wish = { days = { many = 4, category = "leading-people" } }
 ["doze+humph"]
-of = "Being passed around by everybody without getting a crack"
-wish = { calm = { after = "libraries-and-packages", without = "bugs", days = 5 } }
+of = "Work on a library or package on 7 different days"
+wish = { days = { many = 7, category = "libraries-and-packages" } }
 ["antic+vinci"]
-of = "Asking for the password, although it knows everybody at the gate"
+of = "Finish 18 login or permission tasks"
 wish = { tasks = { many = 18, category = "logins-and-permissions" } }
 ["nod+scenti"]
-of = "Waking up among roses, a bit smarter every time"
+of = "Work on machine learning on 6 different days"
 wish = { days = { many = 6, category = "machine-learning" } }
 ["revel+sneel"]
-of = "A crowd that comes back every day for one quick look"
+of = "Work on marketing on 5 different days"
 wish = { days = { many = 5, category = "marketing" } }
 ["ava+cali"]
-of = "Swimming across the sea without taking off its wig"
-wish = { row = { many = 12, category = "mobile-and-desktop-apps" } }
+of = "Finish 15 mobile or desktop app tasks"
+wish = { tasks = { many = 15, category = "mobile-and-desktop-apps" } }
 ["corny+hailo"]
-of = "Seeing the stars before it bumps into anything"
+of = "Finish 24 monitoring or logging tasks"
 wish = { tasks = { many = 24, category = "monitoring-and-logging" } }
 ["pando+posey"]
-of = "A forest of rice, one fresh wave, and not a drop spilled"
-wish = { calm = { after = "new-features", without = "bugs", days = 3 } }
+of = "Work on a new feature on 5 different days"
+wish = { days = { many = 5, category = "new-features" } }
 ["glamm+spiffy"]
-of = "Real flowers, after a week of fainting as a joke"
+of = "Work on a new project on 6 different days"
 wish = { days = { many = 6, category = "new-projects-and-prototypes" } }
 ["strum+strut"]
-of = "The same song every day, finished a little earlier each time"
+of = "Improve performance on 5 different days"
 wish = { days = { many = 5, category = "performance" } }
 ["gala+lolla"]
-of = "A laugh that it only lets out once everybody has arrived"
+of = "Finish 21 porting or migration tasks"
 wish = { tasks = { many = 21, category = "porting-and-migrations" } }
 ["gami+glum"]
-of = "Folding it once more, because the pillow looked unhappy"
+of = "Finish 24 product tasks"
 wish = { tasks = { many = 24, category = "product" } }
 ["bossa+hart"]
-of = "A bath so long that the whole list floats away"
+of = "Finish 30 project management tasks"
 wish = { tasks = { many = 30, category = "project-management" } }
 ["pollo+stomp"]
-of = "Throwing everything out, and rising rounder than before"
+of = "Finish 30 refactoring or cleanup tasks"
 wish = { tasks = { many = 30, category = "refactoring-and-cleanup" } }
 ["panthem+riff"]
-of = "Everybody across, once more for the applause, and then silence"
+of = "Finish 21 release or deployment tasks"
 wish = { tasks = { many = 21, category = "releases-and-deployments" } }
 ["breachy+zigg"]
-of = "Taking a deep breath for a song that's bigger than itself"
+of = "Research or learn something, then work on a new feature on the same day, 3 times"
 wish = { after = { first = "research-and-learning", then = "new-features", many = 3 } }
 ["cent+gibba"]
-of = "A carpet as long as a novel, and they walk it to the end"
+of = "Finish 36 documentation tasks"
 wish = { tasks = { many = 36, category = "technical-writing" } }
 ["cindra+nappo"]
-of = "So many paper lanterns that nobody needs the light on"
+of = "Finish 27 design tasks"
 wish = { tasks = { many = 27, category = "ui-and-visual-design" } }
 ["clamp+kiln"]
-of = "A very long look, followed by one snap"
+of = "Read and explain code, then fix a bug on the same day, 3 times"
 wish = { after = { first = "understanding-code", then = "bugs", many = 3 } }
 ["crow+thredd"]
-of = "A speech that warms up slowly and wakes up the last row"
+of = "Finish 27 writing or presenting tasks"
 wish = { tasks = { many = 27, category = "writing-and-presenting" } }
 ["ace+moona"]
-of = "Both halves asleep, just once, and nothing goes wrong"
+of = "Build or set up an agent, then go 5 workdays without an incident"
 wish = { calm = { after = "agents-and-agent-setup", without = "incidents", days = 5 } }
 ["drizz+flossie"]
-of = "Giving a compliment, and almost meaning it"
+of = "Work on a web frontend, then review code on the same day, 3 times"
 wish = { after = { first = "web-frontends", then = "code-review", many = 3 } }
 ["brumo+goatee"]
-of = "A heat wave, and it doesn't even drip"
-wish = { calm = { after = "containers", without = "bugs", days = 4 } }
+of = "Work on containers on 4 different days"
+wish = { days = { many = 4, category = "containers" } }
 ["oozy+sapper"]
-of = "A postman who comes back, just to look at it"
+of = "Work on a script or an automation on 6 different days"
 wish = { days = { many = 6, category = "automation-and-scripts" } }
 ["bob+kiln"]
-of = "Finding out who it was, and then forgiving them"
+of = "Fix a bug, then read and explain code on the same day, 3 times"
 wish = { after = { first = "bugs", then = "understanding-code", many = 3 } }
 ["boxwoof+stomp"]
-of = "One more stripe every night, and always around the daisy"
+of = "Refactor or clean up code on 6 different days"
 wish = { days = { many = 6, category = "refactoring-and-cleanup" } }
 ["brolly+polly"]
-of = "Tapping once, and the whole forest says aye aye"
+of = "Finish 24 command-line tool tasks"
 wish = { tasks = { many = 24, category = "command-line-tools" } }
 ["dammit+narva"]
-of = "A door that opens before it gets there"
+of = "Finish 30 cloud or infrastructure tasks"
 wish = { tasks = { many = 30, category = "cloud-and-infrastructure" } }
 ["cubby+doze"]
-of = "A friend who's worth leaving a gap in the wall"
+of = "Work on a library or package on 5 different days"
 wish = { days = { many = 5, category = "libraries-and-packages" } }
 ["harvey+snort"]
-of = "Waiting a whole week for a waffle, without one slap"
+of = "Set something up on your computer, then go 5 workdays without doing it again"
 wish = { calm = { after = "computer-and-environment-setup", without = "computer-and-environment-setup", days = 5 } }
 ["hamlet+neigh"]
-of = "One last jump, with all the beans on board"
+of = "Finish 30 data pipeline or scraping tasks"
 wish = { tasks = { many = 30, category = "data-pipelines-and-scraping" } }
 ["antic+signet"]
-of = "A new secret every day, and none slips out"
+of = "Work on logins or permissions on 5 different days"
 wish = { days = { many = 5, category = "logins-and-permissions" } }
 ["ava+roofus"]
-of = "One stamp, and the whole street shouts olé"
+of = "Finish 21 mobile or desktop app tasks"
 wish = { tasks = { many = 21, category = "mobile-and-desktop-apps" } }
 ["axel+squeaky"]
-of = "Six close shaves, and not one hair out of place"
-wish = { stubborn = { many = 6 } }
+of = "Finish 18 CI pipeline tasks"
+wish = { tasks = { many = 18, category = "ci-pipelines" } }
 ["babu+brumo"]
-of = "Being brushed until there's a second dog to play with"
+of = "Finish 27 container tasks"
 wish = { tasks = { many = 27, category = "containers" } }
 ["cawn+pip"]
-of = "Looking sinister for one whole minute without falling over"
-wish = { row = { many = 15, category = "games-and-graphics" } }
+of = "Work on a game or on graphics on 4 different days"
+wish = { days = { many = 4, category = "games-and-graphics" } }
 ["chime+squire"]
-of = "One good night for one good knight"
-wish = { breaks = { many = 5 } }
+of = "Work on security on 5 different days"
+wish = { days = { many = 5, category = "security" } }
 ["clatter+muddle"]
-of = "The first drop of rain, right on its nose"
+of = "Finish 27 database tasks"
 wish = { tasks = { many = 27, category = "databases" } }
 ["cobble+pomp"]
-of = "Everybody safe on the island, and nobody touched the floor"
+of = "Finish 24 accessibility tasks"
 wish = { tasks = { many = 24, category = "accessibility" } }
 ["coily+hermie"]
-of = "The attack that finally comes, and it's only a hug"
+of = "Finish 27 upgrade tasks"
 wish = { tasks = { many = 27, category = "dependencies-and-upgrades" } }
 ["corny+pinion"]
-of = "An eighth star, and somebody who salutes back"
+of = "Work on monitoring or logs on 8 different days"
 wish = { days = { many = 8, category = "monitoring-and-logging" } }
 ["dozzle+pi"]
-of = "A table for one, and somebody who says there's plenty left"
+of = "Finish 24 data analysis tasks"
 wish = { tasks = { many = 24, category = "data-analysis-and-charts" } }
 ["erm+haz"]
-of = "A morning that starts in the afternoon"
-wish = { breaks = { many = 6 } }
+of = "Finish 15 file conversion tasks"
+wish = { tasks = { many = 15, category = "converting-and-processing-files" } }
 ["ferro+kneady"]
-of = "Sitting down very slowly, and it's only a cushion"
+of = "Work on a build or its configuration, then work on tests on the same day, 3 times"
 wish = { after = { first = "builds-and-project-configuration", then = "testing", many = 3 } }
 ["fleetah+strum"]
-of = "A song so fast that it ends before it starts"
-wish = { row = { many = 12, category = "performance" } }
+of = "Finish 21 performance tasks"
+wish = { tasks = { many = 21, category = "performance" } }
 ["gala+jib"]
-of = "The top of the hill, both wings up, and no brakes"
+of = "Finish 28 porting or migration tasks"
 wish = { tasks = { many = 28, category = "porting-and-migrations" } }
 ["gigg+whittle"]
-of = "A loud noise, and it's already looking the other way"
-wish = { stubborn = { many = 7 } }
+of = "Finish 39 bug-fixing tasks"
+wish = { tasks = { many = 39, category = "bugs" } }
 ["glower+nom"]
-of = "Somebody sees it smile, and promises to tell nobody"
+of = "Review code on 7 different days"
 wish = { days = { many = 7, category = "code-review" } }
 ["halley+humblebee"]
-of = "A field full of flowers, and somebody who says bless you"
+of = "Work on an integration on 5 different days"
 wish = { days = { many = 5, category = "integrations-with-other-services" } }
 ["hanky+razz"]
-of = "The audience claps, and then looks for its wallets"
-wish = { mixed = { many = 6 } }
+of = "Work on an AI feature or a prompt on 6 different days"
+wish = { days = { many = 6, category = "ai-features-and-prompts" } }
 ["knox+rivet"]
-of = "A very long story, and everybody stays until the end"
-wish = { row = { many = 22 } }
+of = "Finish 21 hardware or firmware tasks"
+wish = { tasks = { many = 21, category = "hardware-and-embedded" } }
 ["mycel+starch"]
-of = "One pinch of salt, and for once it's enough"
-wish = { stubborn = { many = 8 } }
+of = "Finish 30 backend or API tasks"
+wish = { tasks = { many = 30, category = "backends-and-apis" } }
 ["flurry+shramp"]
-of = "Snow in July, and nobody has to go in for dinner"
-wish = { mixed = { many = 7 } }
+of = "Finish 12 incident tasks"
+wish = { tasks = { many = 12, category = "incidents" } }
 ["ace+glassy"]
-of = "A whole street of windows, and a ball that misses them all"
-wish = { calm = { after = "agents-and-agent-setup", without = "bugs", days = 4 } }
+of = "Build or set up an agent on 4 different days"
+wish = { days = { many = 4, category = "agents-and-agent-setup" } }
 ["babu+goatee"]
-of = "Gossip that still has some taste left after a week"
+of = "Work on containers on 5 different days"
 wish = { days = { many = 5, category = "containers" } }
 ["bob+clamp"]
-of = "Somebody who asks a serious question about its feet"
+of = "Finish 24 code reading tasks"
 wish = { tasks = { many = 24, category = "understanding-code" } }
 ["boxwoof+pollo"]
-of = "A friend with long arms, for the spot on its back"
+of = "Finish 27 refactoring or cleanup tasks"
 wish = { tasks = { many = 27, category = "refactoring-and-cleanup" } }
 ["cali+roofus"]
-of = "Eating the whole roof, and waking up under a new one"
+of = "Work on a mobile or desktop app on 5 different days"
 wish = { days = { many = 5, category = "mobile-and-desktop-apps" } }
 ["cobble+sigh"]
-of = "An escalator, all the way up the cliff"
+of = "Work on accessibility on 5 different days"
 wish = { days = { many = 5, category = "accessibility" } }
 ["cubby+humph"]
-of = "The whole town moving a bit to the left, so that it doesn't have to"
+of = "Work on a library or package, then go 5 workdays without doing it again"
 wish = { calm = { after = "libraries-and-packages", without = "libraries-and-packages", days = 5 } }
 ["curl+pip"]
-of = "A feather that lands right next to the first domino"
-wish = { row = { many = 14, category = "games-and-graphics" } }
+of = "Work on a game or on graphics on 6 different days"
+wish = { days = { many = 6, category = "games-and-graphics" } }
 ["erm+tint"]
-of = "A photo of it in the snow, and nobody can find it"
+of = "Finish 24 file conversion tasks"
 wish = { tasks = { many = 24, category = "converting-and-processing-files" } }
 ["finny+hermie"]
-of = "Five minutes late, and the world is still there"
+of = "Upgrade a dependency, then go 6 workdays without an incident"
 wish = { calm = { after = "dependencies-and-upgrades", without = "incidents", days = 6 } }
 ["fleetah+strut"]
-of = "Cheering for itself from the finish line"
-wish = { row = { many = 13, category = "performance" } }
+of = "Finish 24 performance tasks"
+wish = { tasks = { many = 24, category = "performance" } }
 ["flurry+swoon"]
-of = "Somebody who runs away screaming, and comes back with a blanket"
+of = "Handle an incident, then fix a bug on the same day, twice"
 wish = { after = { first = "incidents", then = "bugs", many = 2 } }
 ["fulgo+muddle"]
-of = "Getting the joke from last Tuesday, and it's still good"
+of = "Work on a database on 7 different days"
 wish = { days = { many = 7, category = "databases" } }
 ["gandel+kneady"]
-of = "Somebody who makes a wish, but asks before blowing"
+of = "Finish 24 build or configuration tasks"
 wish = { tasks = { many = 24, category = "builds-and-project-configuration" } }
 ["glower+toot"]
-of = "A match so fair that it gets to sit down"
-wish = { calm = { after = "code-review", without = "bugs", days = 4 } }
+of = "Review code on 4 different days"
+wish = { days = { many = 4, category = "code-review" } }
 ["hailo+pinion"]
-of = "Four woolen socks from somebody who doesn't mention it"
+of = "Work on monitoring or logs on 6 different days"
 wish = { days = { many = 6, category = "monitoring-and-logging" } }
 ["hanky+watt"]
-of = "A balloon sticks to it, and everybody is too polite to say so"
+of = "Finish 30 AI feature or prompt tasks"
 wish = { tasks = { many = 30, category = "ai-features-and-prompts" } }
 ["harvey+lulla"]
-of = "One crumb on a clean floor, just for it"
+of = "Finish 21 computer setup tasks"
 wish = { tasks = { many = 21, category = "computer-and-environment-setup" } }
 ["humblebee+moli"]
-of = "Roses after the last note, with the pollen still in them"
+of = "Finish 30 integration tasks"
 wish = { tasks = { many = 30, category = "integrations-with-other-services" } }
 ["jib+lolla"]
-of = "A carousel with only one screw, and it has the screwdriver"
+of = "Work on a port or a migration, then work on tests on the same day, 3 times"
 wish = { after = { first = "porting-and-migrations", then = "testing", many = 3 } }
 ["krakka+whittle"]
-of = "A mountain of pancakes, and it's allowed to use the ax"
-wish = { stubborn = { many = 5 } }
+of = "Fix a bug on 7 different days"
+wish = { days = { many = 7, category = "bugs" } }
 ["murk+rivet"]
-of = "A meadow, right where the rails end"
+of = "Work on hardware or firmware on 5 different days"
 wish = { days = { many = 5, category = "hardware-and-embedded" } }
 ["nimbull+squeaky"]
-of = "Hot water that lasts for all three acts"
+of = "Work on a CI pipeline on 6 different days"
 wish = { days = { many = 6, category = "ci-pipelines" } }
 ["nod+pebble"]
-of = "A morning that waits until it's warm"
-wish = { breaks = { many = 7 } }
+of = "Work on machine learning on 7 different days"
+wish = { days = { many = 7, category = "machine-learning" } }
 ["oozy+vane"]
-of = "Its first day at work, all over again"
+of = "Work on a script or an automation on 7 different days"
 wish = { days = { many = 7, category = "automation-and-scripts" } }
 ["panthem+pat"]
-of = "A day off, and somebody else brings the tea"
-wish = { breaks = { many = 6 } }
+of = "Release or deploy something on 5 different days"
+wish = { days = { many = 5, category = "releases-and-deployments" } }
 ["pat+riff"]
-of = "Playing with all the doors open, by accident"
+of = "Finish 24 release or deployment tasks"
 wish = { tasks = { many = 24, category = "releases-and-deployments" } }
 ["pebble+scenti"]
-of = "Somebody who comes closer, and sniffs twice"
+of = "Finish 24 machine learning tasks"
 wish = { tasks = { many = 24, category = "machine-learning" } }
 ["pi+rexplo"]
-of = "An egg that hatches, and tells everybody that it was innocent"
+of = "Analyze data, then write or present something on the same day, twice"
 wish = { after = { first = "data-analysis-and-charts", then = "writing-and-presenting", many = 2 } }
 ["pucker+twist"]
-of = "Everybody guesses how it ends, and they're all wrong"
+of = "Work on tests, then fix a bug on the same day, 3 times"
 wish = { after = { first = "testing", then = "bugs", many = 3 } }
 ["sapper+vane"]
-of = "Taking off its glasses, and somebody just says hi"
-wish = { calm = { after = "automation-and-scripts", without = "bugs", days = 5 } }
+of = "Work on a script or an automation on 4 different days"
+wish = { days = { many = 4, category = "automation-and-scripts" } }
 ["signet+vinci"]
-of = "A whole hour with both eyes shut, without peeking once"
+of = "Work on logins or permissions, then go 6 workdays without an incident"
 wish = { calm = { after = "logins-and-permissions", without = "incidents", days = 6 } }
 ["starch+zodi"]
-of = "Everybody says sorry on the same day, even those who did nothing"
-wish = { mixed = { many = 6 } }
+of = "Finish 33 backend or API tasks"
+wish = { tasks = { many = 33, category = "backends-and-apis" } }
 ["dammit+earl"]
-of = "An empty valley, and nobody who asks if it's fine"
-wish = { stubborn = { many = 6 } }
+of = "Work on cloud or infrastructure on 6 different days"
+wish = { days = { many = 6, category = "cloud-and-infrastructure" } }
 ["hamlet+magni"]
-of = "Somebody who takes the seat next to it, and falls asleep"
+of = "Work on a data pipeline or a scraper on 6 different days"
 wish = { days = { many = 6, category = "data-pipelines-and-scraping" } }
 ["ace+kiteling"]
-of = "Being thrown so far that it needs a snack on the way back"
+of = "Build or set up an agent on 6 different days"
 wish = { days = { many = 6, category = "agents-and-agent-setup" } }
 ["acorny+hamlet"]
-of = "A landing so soft that it counts as flying"
+of = "Work on a data pipeline or a scraper, then work on a database on the same day, 3 times"
 wish = { after = { first = "data-pipelines-and-scraping", then = "databases", many = 3 } }
 ["archie+belly"]
-of = "A beach, a bucket, and nobody who says where to stop"
+of = "Finish 27 architecture or planning tasks"
 wish = { tasks = { many = 27, category = "architecture-and-technical-planning" } }
 ["beakon+mycel"]
-of = "A knock late at night, and everybody still fits in"
-wish = { calm = { after = "backends-and-apis", without = "bugs", days = 4 } }
+of = "Work on a backend or an API on 4 different days"
+wish = { days = { many = 4, category = "backends-and-apis" } }
 ["blurbit+gigg"]
-of = "Hiding for so long that the others have to giggle first"
-wish = { stubborn = { many = 5 } }
+of = "Finish 30 bug-fixing tasks"
+wish = { tasks = { many = 30, category = "bugs" } }
 ["clatter+dodown"]
-of = "A very long hug, and nobody says ouch"
-wish = { calm = { after = "databases", without = "bugs", days = 5 } }
+of = "Work on a database on 4 different days"
+wish = { days = { many = 4, category = "databases" } }
 ["cobble+quaggle"]
-of = "Crossing over itself for once, and finding out why"
+of = "Work on accessibility on 6 different days"
 wish = { days = { many = 6, category = "accessibility" } }
 ["cushybara+dammit"]
-of = "The whole house asleep, and nobody asks for one more glass of water"
-wish = { breaks = { many = 6 } }
+of = "Work on cloud or infrastructure on 7 different days"
+wish = { days = { many = 7, category = "cloud-and-infrastructure" } }
 ["dozzle+moundle"]
-of = "Being petted very carefully, once every hundred years"
+of = "Finish 27 data analysis tasks"
 wish = { tasks = { many = 27, category = "data-analysis-and-charts" } }
 ["grin+pangmoo"]
-of = "A joke so quiet that only the teacups shake"
+of = "Work on a technical plan, then refactor or clean up code on the same day, 3 times"
 wish = { after = { first = "architecture-and-technical-planning", then = "refactoring-and-cleanup", many = 3 } }
 ["hanky+swanity"]
-of = "Walking right past everybody to the cake, and back again"
-wish = { row = { many = 14, category = "ai-features-and-prompts" } }
+of = "Finish 27 AI feature or prompt tasks"
+wish = { tasks = { many = 27, category = "ai-features-and-prompts" } }
 ["joeans+tangle"]
-of = "A rope that keeps turning while it has lunch"
+of = "Do a Git task on 7 different days"
 wish = { days = { many = 7, category = "git-and-version-control" } }
 ["karrot+koin"]
-of = "Somebody who asks how it is, and doesn't look at the gold"
+of = "Finish 27 business or finance tasks"
 wish = { tasks = { many = 27, category = "business-and-finances" } }
 ["moppup+simmian"]
-of = "Muddy boots that stop right at the door"
+of = "Handle an incident, then go 6 workdays without another one"
 wish = { calm = { after = "incidents", without = "incidents", days = 6 } }
 ["oozy+tickory"]
-of = "Catching its tail at last, and letting it go again"
+of = "Finish 30 automation or script tasks"
 wish = { tasks = { many = 30, category = "automation-and-scripts" } }
 ["rebel+sedimeh"]
-of = "Somebody who gets scared for a second, just to be nice"
+of = "Finish 30 build or configuration tasks"
 wish = { tasks = { many = 30, category = "builds-and-project-configuration" } }
 ["amber+spoutling"]
-of = "One drop from the very top of the forest, and it was worth the wait"
+of = "Work on a CI pipeline on 7 different days"
 wish = { days = { many = 7, category = "ci-pipelines" } }
 ["babu+bubblegs"]
-of = "Everybody takes pictures of the duck right next to it"
+of = "Work on containers, then go 5 workdays without an incident"
 wish = { calm = { after = "containers", without = "incidents", days = 5 } }
 ["birdee+cawn"]
-of = "A medal for something that it may never tell anybody"
+of = "Finish 27 game or graphics tasks"
 wish = { tasks = { many = 27, category = "games-and-graphics" } }
 ["coily+patchypus"]
-of = "The toaster jumps, and it doesn't"
-wish = { calm = { after = "dependencies-and-upgrades", without = "bugs", days = 5 } }
+of = "Upgrade a dependency on 6 different days"
+wish = { days = { many = 6, category = "dependencies-and-upgrades" } }
 ["erm+soggle"]
-of = "The beach is full, and everybody walks around it"
+of = "Convert or process files on 6 different days"
 wish = { days = { many = 6, category = "converting-and-processing-files" } }
 ["glower+spottit"]
-of = "Somebody who counts its spots, and says that there are none"
+of = "Review code, then refactor or clean up code on the same day, 3 times"
 wish = { after = { first = "code-review", then = "refactoring-and-cleanup", many = 3 } }
 ["halley+jabbit"]
-of = "Saying no, and then being asked a second time"
+of = "Finish 27 integration tasks"
 wish = { tasks = { many = 27, category = "integrations-with-other-services" } }
 ["harvey+mosslet"]
-of = "A lawn where every blade is exactly as long as the first"
+of = "Finish 24 computer setup tasks"
 wish = { tasks = { many = 24, category = "computer-and-environment-setup" } }
 ["pep+shivvit"]
-of = "Somebody calls it cool, and it stays calm until they've left"
-wish = { stubborn = { many = 6 } }
+of = "Finish 24 hardware or firmware tasks"
+wish = { tasks = { many = 24, category = "hardware-and-embedded" } }
 ["tuskoot+yawna"]
-of = "An empty road at midnight, and every light turns green for it"
-wish = { row = { many = 12, category = "command-line-tools" } }
+of = "Finish 12 command-line tool tasks"
+wish = { tasks = { many = 12, category = "command-line-tools" } }
 ["antic+zippuff"]
-of = "A puddle, one brave step, and it floats"
+of = "Work on logins or permissions, then work on tests on the same day, 3 times"
 wish = { after = { first = "logins-and-permissions", then = "testing", many = 3 } }
 ["ava+lintle"]
-of = "Waking up to applause, and going right back to sleep"
-wish = { calm = { after = "mobile-and-desktop-apps", without = "bugs", days = 4 } }
+of = "Work on a mobile or desktop app on 4 different days"
+wish = { days = { many = 4, category = "mobile-and-desktop-apps" } }
 ["blinkle+fleece"]
-of = "The power goes out, and the party goes on around it"
+of = "Work on marketing on 7 different days"
 wish = { days = { many = 7, category = "marketing" } }
 ["corny+mistery"]
-of = "A clear morning, and for once it only toots to say hello"
+of = "Work on monitoring or logs, then go 6 workdays without an incident"
 wish = { calm = { after = "monitoring-and-logging", without = "incidents", days = 6 } }
 ["cubby+mufflurr"]
-of = "The last brick, and one corner of its mouth goes up"
-wish = { row = { many = 12, category = "libraries-and-packages" } }
+of = "Finish 18 library or package tasks"
+wish = { tasks = { many = 18, category = "libraries-and-packages" } }
 ["dinflate+kiwee"]
-of = "One look to see if it worked, and everybody is already up a tree"
+of = "Work on a new project, then work on tests on the same day, 3 times"
 wish = { after = { first = "new-projects-and-prototypes", then = "testing", many = 3 } }
 ["dunoh+nod"]
-of = "Waking up by the sea, and having no idea how it got there"
-wish = { calm = { after = "machine-learning", without = "bugs", days = 5 } }
+of = "Work on machine learning on 4 different days"
+wish = { days = { many = 4, category = "machine-learning" } }
 ["fleetah+skimmit"]
-of = "Passing both of its parents, without getting up"
-wish = { calm = { after = "performance", without = "bugs", days = 5 } }
+of = "Improve performance on 6 different days"
+wish = { days = { many = 6, category = "performance" } }
 ["lemurch+sunny"]
-of = "Counting its group at sunset, and there's one more than in the morning"
+of = "Work on leading people on 6 different days"
 wish = { days = { many = 6, category = "leading-people" } }
 ["sprucy+starise"]
-of = "So many presents that some have to wait under another tree"
+of = "Finish 33 new feature tasks"
 wish = { tasks = { many = 33, category = "new-features" } }
 ["aurochre+jot"]
-of = "A whole page without one mistake. It checks twice, and then it signs it"
+of = "Review code, then write documentation on the same day, 3 times"
 wish = { after = { first = "code-review", then = "technical-writing", many = 3 } }
 ["gala+shufflet"]
-of = "Winning with the worst hand of the night, because for once it didn't blush"
-wish = { calm = { after = "porting-and-migrations", without = "bugs", days = 4 } }
+of = "Work on a port or a migration on 5 different days"
+wish = { days = { many = 5, category = "porting-and-migrations" } }
 ["carat+tooshay"]
-of = "Somebody who bows even lower than it does"
+of = "Review code, then work on security on the same day, 3 times"
 wish = { after = { first = "code-review", then = "security", many = 3 } }
 ["chill+coilo"]
-of = "Snow in July, and everybody asks where it got that cardigan"
+of = "Translate or localize something on 6 different days"
 wish = { days = { many = 6, category = "translation-and-localization" } }
 ["curtis+lumpaw"]
-of = "The curtain goes up, the house is full, and its knees are perfectly still"
+of = "Work on a new feature, then write or present something on the same day, 3 times"
 wish = { after = { first = "new-features", then = "writing-and-presenting", many = 3 } }
 ["bob+burrchin"]
-of = "One real bark. The whole street hears it, and it never needs another one"
-wish = { row = { many = 9, category = "understanding-code" } }
+of = "Finish 21 code reading tasks"
+wish = { tasks = { many = 21, category = "understanding-code" } }
 ["lilby+sharpet"]
-of = "The best secret of the year, and it takes it to its basket"
+of = "Research or learn something, then work on product planning on the same day, 3 times"
 wish = { after = { first = "research-and-learning", then = "product", many = 3 } }
 ["panthem+pronkle"]
-of = "A big day on which nobody is late, and nobody steps on its lace"
+of = "Release or deploy something, then go 5 workdays without an incident"
 wish = { calm = { after = "releases-and-deployments", without = "incidents", days = 5 } }
 ["boxwoof+turnkee"]
-of = "New neighbors, and they don't have any curtains"
-wish = { row = { many = 12, category = "refactoring-and-cleanup" } }
+of = "Finish 21 refactoring or cleanup tasks"
+wish = { tasks = { many = 21, category = "refactoring-and-cleanup" } }
 ["kiltle+scribble"]
-of = "A day so good that it has to mark all of it"
+of = "Work on a design on 6 different days"
 wish = { days = { many = 6, category = "ui-and-visual-design" } }
 ["blub+snurl"]
-of = "Getting to the point at last, and seeing from there that there's another one"
+of = "Finish 36 research or learning tasks"
 wish = { tasks = { many = 36, category = "research-and-learning" } }
 ["gami+yawni"]
-of = "Being awake for the last page, and everybody in it lives happily ever after"
-wish = { breaks = { many = 9 } }
+of = "Work on product planning on 6 different days"
+wish = { days = { many = 6, category = "product" } }
 ["lickmus+spud"]
-of = "A dinner party where everybody else came in a potato, too"
+of = "Work on a design, then translate or localize something on the same day, twice"
 wish = { after = { first = "ui-and-visual-design", then = "translation-and-localization", many = 2 } }
 ["brravo+pompaw"]
-of = "The band looks down into the front row and says: you, come up here"
-wish = { row = { many = 12, category = "web-frontends" } }
+of = "Finish 27 web frontend tasks"
+wish = { tasks = { many = 27, category = "web-frontends" } }
 ["dippurr+sal"]
-of = "Something that's too good to be true, and it sniffs all around it, and it's true"
+of = "Work on tests, then go 5 workdays without an incident"
 wish = { calm = { after = "testing", without = "incidents", days = 5 } }
 ["melly+quizkit"]
-of = "The lid goes back on the box, and the picture on it is a photo of itself"
+of = "Work on project management on 7 different days"
 wish = { days = { many = 7, category = "project-management" } }
 ["cindra+scribble"]
-of = "A family photo in which all the others look a bit pale"
-wish = { row = { many = 12, category = "ui-and-visual-design" } }
+of = "Finish 18 design tasks"
+wish = { tasks = { many = 18, category = "ui-and-visual-design" } }
 ["sharpet+yawni"]
-of = "Somebody puts their feet up on it, and it puts up its own"
-wish = { calm = { after = "product", without = "bugs", days = 5 } }
+of = "Work on product planning on 4 different days"
+wish = { days = { many = 4, category = "product" } }
 ["karrot+zar"]
-of = "A handshake, and the other hand is still a hand afterwards"
-wish = { stubborn = { many = 5 } }
+of = "Work on business or finances on 6 different days"
+wish = { days = { many = 6, category = "business-and-finances" } }
 ["hart+melly"]
-of = "Saying that all is fine, and its forehead agrees"
+of = "Work on project management, then work on a new feature on the same day, 3 times"
 wish = { after = { first = "project-management", then = "new-features", many = 3 } }
 ["cent+jot"]
-of = "Everybody asks who wrote this, and it asks along"
+of = "Write documentation on 7 different days"
 wish = { days = { many = 7, category = "technical-writing" } }
 ["fleece+revel"]
-of = "The best spot in the toy shop window, and nobody reads the label"
+of = "Finish 27 marketing tasks"
 wish = { tasks = { many = 27, category = "marketing" } }
 ["monk+sunny"]
-of = "Knowing the punchline, and letting somebody else say it"
-wish = { breaks = { many = 8 } }
+of = "Finish 24 leadership tasks"
+wish = { tasks = { many = 24, category = "leading-people" } }
 ["archie+pangmoo"]
-of = "A visitor who got lost on purpose, and waves back"
+of = "Work on a technical plan, then work on a new project on the same day, 3 times"
 wish = { after = { first = "architecture-and-technical-planning", then = "new-projects-and-prototypes", many = 3 } }
 ["glamm+kiwee"]
-of = "A monster under its bed that's just as shy"
-wish = { row = { many = 10, category = "new-projects-and-prototypes" } }
+of = "Finish 21 new project tasks"
+wish = { tasks = { many = 21, category = "new-projects-and-prototypes" } }
 ["squire+tooshay"]
-of = "A villain who holds the door open for it"
+of = "Work on security, then go 6 workdays without an incident"
 wish = { calm = { after = "security", without = "incidents", days = 6 } }
 ["sal+twist"]
-of = "A black cat that crosses the road to wish it good luck"
-wish = { calm = { after = "testing", without = "bugs", days = 4 } }
+of = "Work on tests on 6 different days"
+wish = { days = { many = 6, category = "testing" } }
 ["crow+lumpaw"]
-of = "Somebody who can read its handwriting, and laughs in the right place"
+of = "Write or present something on 6 different days"
 wish = { days = { many = 6, category = "writing-and-presenting" } }
 ["brolly+tuskoot"]
-of = "Overtaking a snail, with the wind in its fringes"
+of = "Work on a command-line tool on 6 different days"
 wish = { days = { many = 6, category = "command-line-tools" } }
 ["chill+lickmus"]
-of = "The right word at last, and they're all still standing there"
+of = "Finish 21 translation tasks"
 wish = { tasks = { many = 21, category = "translation-and-localization" } }
 ["brravo+flossie"]
-of = "A dentist who looks the other way for a second"
+of = "Work on a web frontend, then work on marketing on the same day, 3 times"
 wish = { after = { first = "web-frontends", then = "marketing", many = 3 } }
 ["blub+breachy"]
-of = "Being locked in at the library by mistake, with a lamp"
-wish = { row = { many = 12, category = "research-and-learning" } }
+of = "Finish 33 research or learning tasks"
+wish = { tasks = { many = 33, category = "research-and-learning" } }
 ["pando+sprucy"]
-of = "One new needle, and somebody who notices"
+of = "Work on a new feature on 9 different days"
 wish = { days = { many = 9, category = "new-features" } }
 ["joeans+merri"]
-of = "Finding what it was looking for, and remembering why"
+of = "Finish 24 Git tasks"
 wish = { tasks = { many = 24, category = "git-and-version-control" } }

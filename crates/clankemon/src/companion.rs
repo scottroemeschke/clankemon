@@ -746,7 +746,7 @@ impl Companion {
                 self.stays = Some(Instant::now() + Duration::from_secs_f32(VISIT));
                 self.bubbles.clear();
                 self.say("Its dream came true!");
-                self.say(&format!("\u{201c}{}.\u{201d}", dream.of));
+                self.say(&dream.of);
             }
             // They may have been separated in the meantime.
             Some(ready @ News::ReadyToLay { pair }) => {

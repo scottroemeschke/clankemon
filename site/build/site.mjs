@@ -56,7 +56,7 @@ const CAST = {
   grows: { id: 'moppup', colors: ['#e8a9b0', '#fff8ec'] },
   right: ['coily'],
 }
-// Whose dream comes true on the page, in its last form. Only what it dreams of is taken, never how it comes true.
+// Whose dream comes true on the page, in its last form.
 const DREAM = 'pangmoo'
 // One creature in several looks, as the program's own example `looks` draws them: `-` is as it usually is, `rare`
 // is in rare colors, and everything else is the id of a rare trait that exists already.
@@ -263,7 +263,7 @@ cast.watches.signs = tool('signs_of')(CAST.watches, 'grown').toString().trim().s
 cast.grows.last = named(CAST.grows.id)[2]
 cast.child.egg = keep(`egg-${safe(kid)}.svg`, slim(sheet('mix', ...PAIR)[2 + MIXED]))
 
-// What it dreams of. How it comes true is in the same file, and must never get onto the page.
+// What it dreams of.
 const dreams = fs.readFileSync(`${root}/crates/clankemon-core/data/dreams.toml`, 'utf8')
 const of = dreams.slice(dreams.indexOf(`\n[${DREAM}]\n`)).match(/^of = "(.*)"/m)?.[1]
 if (!dreams.includes(`\n[${DREAM}]\n`) || !of) throw new Error(`${DREAM} has no dream`)
