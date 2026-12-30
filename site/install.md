@@ -23,10 +23,12 @@ Clankemon is a free, open source desktop program (MIT). It watches my coding age
 
 **Ask me which way I want:** the download (35 MB), or building it from source (about 10 minutes, and up to 6 GB with the tools). These blocks are for PowerShell. From WSL or Git Bash, run each one as a single command: `powershell.exe -NoProfile -Command '<block>'`.
 
-**The download.** This gets the newest installer and compares its checksum:
+**The download.** This gets the newest finished version, or the newest early one if none is finished yet, and compares its checksum:
 ```powershell
 $ProgressPreference = "SilentlyContinue"
-$release = Invoke-RestMethod https://api.github.com/repos/scottroemeschke/clankemon/releases/latest
+$all = Invoke-RestMethod https://api.github.com/repos/scottroemeschke/clankemon/releases
+$release = @($all | Where-Object prerelease -eq $false) + @($all) | Select-Object -First 1
+"Version: " + $release.tag_name
 $asset = $release.assets | Where-Object name -like "Clankemon-Setup-*.exe"
 $file = "$env:TEMP\Clankemon-Setup.exe"
 Invoke-WebRequest $asset.browser_download_url -OutFile $file -UseBasicParsing
