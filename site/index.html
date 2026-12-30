@@ -36,7 +36,8 @@ const SITE = {
   many: 'clankemon',   // several
   ready: 'January 1, 2027',
   readyShort: 'January 1',
-  download: 'https://github.com/scottroemeschke/clankemon/releases/latest',        // the installer for Windows, on GitHub
+  version: '0.1.0-prealpha.1',   // the one that the buttons download. `just release` changes it
+  download: 'https://github.com/scottroemeschke/clankemon/releases',        // all versions, on GitHub
   github: 'https://github.com/scottroemeschke/clankemon',          // the project on GitHub
 }
 </script>
@@ -44,13 +45,11 @@ const SITE = {
 // Light or dark: the system decides, unless you've chosen here before. This runs before anything is painted.
 try { const mode = localStorage.getItem('clankemon-mode'); if (mode === 'light' || mode === 'dark') document.documentElement.dataset.mode = mode } catch {}
 // Which system this is, so that the button for the download can name it before anything is painted. An iPad says that
-// it's a Mac, and has touch. On a phone, a tablet or something unknown, it's nothing. Once there's a download, it's
-// only for Windows, so on a Mac and on Linux the button says "Get it", and leads to how it's built.
+// it's a Mac, and has touch. On a phone, a tablet or something unknown, it's nothing.
 {
   const ua = navigator.userAgent, said = navigator.userAgentData?.platform || ua, touch = navigator.maxTouchPoints > 1
   const os = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || navigator.userAgentData?.mobile ? '' : /Win/i.test(said) ? 'Windows' : /Mac/i.test(said) ? (touch ? '' : 'Mac') : /Linux|X11|CrOS/i.test(said) ? 'Linux' : ''
   if (os) document.documentElement.dataset.os = os
-  if (SITE.download && os && os !== 'Windows') document.documentElement.dataset.way = 'get'
 }
 // The font is asked for right away. Opened as a file, a browser wouldn't allow that.
 if (location.protocol !== 'file:') document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous', href: 'font/bricolage-grotesque.woff2' }))
@@ -101,7 +100,6 @@ a{color:inherit}
 .btn.main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--press,var(--edge))}
 .btn.side{background:transparent}
 [data-os=Windows] .os::after{content:" for Windows"}[data-os=Mac] .os::after{content:" for Mac"}[data-os=Linux] .os::after{content:" for Linux"}
-[data-way=get] .os>span{display:none}[data-way=get] .os::before{content:"Get it"}
 .os:not(:root[data-os] *)::after{content:""}
 .btn small{font-size:.78em;font-weight:600;padding:.25em .6em;border-radius:99px;background:var(--on-yolk);color:#fff}
 .btn.side small{background:transparent;border:1.5px solid currentColor;color:inherit}
@@ -530,7 +528,13 @@ svg[data-who]>g{transition:translate .3s var(--out)}
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:clamp(36px,5vw,64px)}
 .way{border-top:2.5px solid var(--get-ink);padding-top:22px;display:grid;gap:14px;align-content:start;justify-items:start}
 .way h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.way p{color:var(--soft);font-size:1rem}
+.way p{color:var(--soft);font-size:1rem}.way p a{color:#fff;font-weight:600}
+/* Which system the download is for. Without JavaScript, the steps for all three are there. */
+.which{display:flex;gap:4px;padding:4px;border-radius:999px;background:#ffffff14}
+.which button{min-height:44px;padding:0 1.1em;border:0;border-radius:999px;background:none;color:var(--soft);font:inherit;font-weight:600;cursor:pointer;transition:background var(--quick),color var(--quick)}
+.which button:hover{color:#fff}.which button[aria-pressed=true]{background:#ffffff26;color:#fff}
+.steps{display:grid;gap:10px}.which[hidden],.steps[hidden]{display:none}.steps h4{margin:0;font-size:1.06rem;font-weight:700}
+#load{scroll-margin-top:96px}#load[data-for] .sys{display:none!important}#load[data-for=Windows] .sys.windows,#load[data-for=Mac] .sys.mac,#load[data-for=Linux] .sys.lin{display:block!important}
 .way p b{color:#fff;font-weight:600}
 .get .btn.side{border-color:var(--get-ink)}
 .get .btn.main{border-color:var(--yolk);min-height:56px;font-size:1.1rem;padding-inline:1.4em}
@@ -760,7 +764,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 </style>
 </head>
 <body>
-<a class="skip" href="#get">Skip to the download</a>
+<a class="skip" href="#load">Skip to the download</a>
 
 <div class="bar-top night"><header class="top wrap">
   <a class="brand" href="#top"><svg id="logo" viewBox="0 0 256 256" aria-hidden="true"><defs><path id="lg-egg" d="M128 22C178 22 220 96 220 156C220 210 180 240 128 240C76 240 36 210 36 156C36 96 78 22 128 22Z"/><linearGradient id="lg-shell" gradientUnits="userSpaceOnUse" x1="70" y1="30" x2="190" y2="240"><stop offset="0" stop-color="#b3a6ff"/><stop offset=".55" stop-color="#8f7cf8"/><stop offset="1" stop-color="#7a64ee"/></linearGradient><clipPath id="lg-in"><use href="#lg-egg"/></clipPath><path id="lg-low" d="M0 256V172H56L76 190L100 166L128 190L158 164L184 188L202 170H256V256Z"/><path id="lg-top" d="M0 -40V84L72 116L96 94L126 114L156 88L184 104L256 72V-40Z"/><clipPath id="lg-lowc"><use href="#lg-low" y="12"/></clipPath><clipPath id="lg-topc"><use href="#lg-top" y="-12"/></clipPath><g id="lg-eye"><ellipse cx="93" cy="152" rx="26" ry="29" fill="#ffc533"/><path d="M67 152C67 136 79 123 93 123C107 123 119 136 119 152C105 142 81 142 67 152Z" fill="#f08a1a"/><path d="M72 166C79 178 107 178 114 166C110 176 102 181 93 181C84 181 76 176 72 166Z" fill="#fff0a0"/></g><g id="lg-pupil"><ellipse cx="95" cy="152" rx="14" ry="18" fill="#160e3a"/><circle cx="89" cy="143" r="6.5" fill="#fff"/><circle cx="101" cy="160" r="3" fill="#fff" opacity=".85"/></g></defs><use href="#lg-egg" fill="none" stroke="#efeaff" stroke-width="23"/><use href="#lg-egg" fill="#160e3a"/><g clip-path="url(#lg-in)"><path d="M52 256V170C52 128 86 104 128 104C170 104 204 128 204 170V256Z" fill="#2d1e78"/><path d="M68 152C74 132 90 120 108 116" fill="none" stroke="#4634a6" stroke-width="7" stroke-linecap="round"/><g class="looks-out"><use href="#lg-eye"/><use href="#lg-eye" x="70" y="-2"/><g class="pupil"><use href="#lg-pupil"/><use href="#lg-pupil" x="70" y="-2"/></g></g><use href="#lg-low" fill="#efeaff"/><g clip-path="url(#lg-lowc)"><rect width="256" height="256" fill="url(#lg-shell)"/><path d="M0 256V214C70 242 170 236 256 150V256Z" fill="#6a52e0"/><path d="M66 200C68 210 74 218 83 224" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/></g><use href="#lg-top" fill="#efeaff"/><g clip-path="url(#lg-topc)"><rect width="256" height="256" fill="url(#lg-shell)"/><path d="M146 0C196 30 214 70 230 120H190C190 76 176 36 146 0Z" fill="#7a64ee"/><path d="M74 80C80 60 94 46 112 40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g></g><use href="#lg-egg" fill="none" stroke="#2a1a6e" stroke-width="11"/></svg><span data-w="name">Clankemon</span></a>
@@ -769,7 +773,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
     <button class="icon" id="sound" type="button" aria-pressed="false" aria-label="Sound" title="Sound" hidden><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
     <button class="icon" id="mode" type="button" aria-label="Switch to dark mode" title="Light or dark" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
     <a class="quiet" href="#get" data-link="github"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
-    <a class="btn main" href="#get" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span>Download</span></a>
+    <a class="btn main" href="#load" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span>Download</span></a>
   </nav>
 </header></div>
 <p class="skip" id="said" aria-live="polite"></p>
@@ -780,7 +784,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
     <h1 id="headline"><span class="name">Clankemon</span><span class="unseen"> - </span><span class="pitch">Hatch, collect, and breed animated digital pets with just the right blend of cute, cool, and jank as you work in your coding harness of choice.</span></h1>
     <p class="many"><b>More than <span data-n="all">1,100</span> creatures with their own unique concepts, visuals, animations, sounds and eggs.</b> Small-batch slop, untouched by human hands.</p>
     <div class="cta">
-      <a class="btn main" href="#get" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span class="os"><span>Download</span></span></a>
+      <a class="btn main" href="#load" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span class="os"><span>Download</span></span></a>
       <a class="btn side" href="#get" data-link="github"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Grab the code on GitHub</span></a>
       <button class="btn plain" type="button" id="copy-agent" aria-haspopup="dialog">Copy agent install instructions</button>
     </div>
@@ -1009,8 +1013,8 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
       <thead><tr><th scope="col">System</th><th scope="col"><span class="unseen">Works</span></th><th scope="col"><span class="unseen">How you get it</span></th></tr></thead>
       <tbody>
         <tr><th scope="row">Windows</th><td class="yes"><span class="unseen">Works</span></td><td>Download or build from source, supports WSL too.</td></tr>
-        <tr><th scope="row">Mac</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td>macOS 13+, build from source</td></tr>
-        <tr><th scope="row">Linux</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td>X11 or XWayland, build from source</td></tr>
+        <tr><th scope="row">Mac</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td>macOS 13+. Download (Apple's chip) or build from source.</td></tr>
+        <tr><th scope="row">Linux</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td>X11 or XWayland. Download (x86-64) or build from source.</td></tr>
       </tbody>
     </table>
     <p class="key"><small>New</small> Should work, but we still need to test it more, to confirm it and fix edge cases.</p>
@@ -1056,12 +1060,29 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   </div>
   <div class="deep"><div class="wrap">
     <div class="ways">
-      <div class="way">
+      <div class="way" id="load">
         <h3>Download it</h3>
-        <a class="btn main" href="#get" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span class="os"><span>Download</span></span></a>
-        <p data-if="!download">It's ready on <b data-w="ready">January 1, 2027</b>. For Windows, it's one small file.</p>
-        <p data-if="download" hidden>For Windows, it's one small file. It installs in a few seconds, and needs no administrator rights.</p>
-        <p>Windows will warn you, because we don't pay to have it signed. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+        <div class="which" role="group" aria-label="Your system" hidden><button type="button" data-for="Windows">Windows</button><button type="button" data-for="Mac">Mac</button><button type="button" data-for="Linux">Linux</button></div>
+        <a class="btn main" href="https://github.com/scottroemeschke/clankemon/releases" data-link="file"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span>Download</span></a>
+        <p data-if="!download">It's ready on <b data-w="ready">January 1, 2027</b>.</p>
+        <div class="steps" data-for="Windows">
+          <h4>Windows 10 or 11</h4>
+          <p>Open the file. It needs no administrator rights.</p>
+          <p>Windows will warn you, because we don't pay to have it signed. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+        </div>
+        <div class="steps" data-for="Mac">
+          <h4>Mac with Apple's chip, macOS 13 or newer</h4>
+          <p>Open the file, and move <b>Clankemon</b> to <b>Applications</b> before you start it.</p>
+          <p>Your Mac will block it, because we don't pay to have it signed. Click <b>Done</b>. Then open the system's settings, <b>Privacy &amp; Security</b>, and click <b>Open Anyway</b>.</p>
+          <p>With an Intel chip, <a href="#build">build it yourself</a>.</p>
+        </div>
+        <div class="steps" data-for="Linux">
+          <h4>Linux on x86-64, about as new as Ubuntu 22.04</h4>
+          <p>Unpack the file, and run this in its folder:</p>
+          <pre>./install.sh</pre>
+          <p>It needs X11 or XWayland.</p>
+        </div>
+        <p><a href="https://github.com/scottroemeschke/clankemon/releases">All versions</a></p>
       </div>
       <div class="way" id="build">
         <h3>Or build it yourself</h3>
@@ -1132,18 +1153,32 @@ for (const el of $$('[data-w]')) el.textContent = SITE[el.dataset.w]
 document.title = document.title.replace('Clankemon', SITE.name)
 for (const el of $$('[data-n]')) el.textContent = ART.counts[el.dataset.n].toLocaleString('en-US')
 
-// The two addresses. While one is empty, its buttons open a small window that says so. With both, the download is a
-// link on Windows, and on a Mac and on Linux it leads to how it's built, with that system's lines first.
+// The addresses. While one is empty, its buttons open a small window that says so. The download is the file for this
+// system, and the page goes to what comes after it. On a phone, it only goes there.
 {
-  const os = document.documentElement.dataset.os ?? '', soon = $('#soon')
-  for (const which of ['download', 'github']) {
-    const to = SITE[which]
-    for (const el of $$(`[data-link=${which}]`)) {
-      if (!to) el.onclick = (e) => { e.preventDefault(); soon.showModal() }
-      else el.href = which === 'github' ? to : os === 'Windows' ? to : os ? '#build' : '#get'
-    }
-    for (const el of $$(`[data-if="${which}"]`)) el.hidden = !to
-    for (const el of $$(`[data-if="!${which}"]`)) el.hidden = !!to
+  const os = document.documentElement.dataset.os ?? '', soon = $('#soon'), load = $('#load')
+  const file = { Windows: `Clankemon-Setup-${SITE.version}.exe`, Mac: `Clankemon-${SITE.version}-mac-arm64.zip`, Linux: `Clankemon-${SITE.version}-linux-x86_64.tar.gz` }
+  const address = (system) => `${SITE.download}/download/v${SITE.version}/${file[system]}`
+  const choose = (system) => {
+    load.dataset.for = system
+    for (const el of $$('.which button', load)) el.setAttribute('aria-pressed', el.dataset.for === system)
+    for (const el of $$('.steps', load)) el.hidden = el.dataset.for !== system
+    const button = $('[data-link=file]', load)
+    $('span', button).textContent = `Download for ${system}`
+    if (SITE.download) button.href = address(system)
+  }
+  for (const el of $$('.which button', load)) el.onclick = () => choose(el.dataset.for)
+  $('.which', load).hidden = false
+  choose(os || 'Windows')
+  for (const el of $$('[data-link=download]')) {
+    el.href = os ? address(os) : '#load'
+    if (os) el.onclick = () => { choose(os); load.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) }
+  }
+  for (const el of $$('[data-link=github]')) el.href = SITE.github
+  for (const [which, links] of [['download', '[data-link=download],[data-link=file]'], ['github', '[data-link=github]']]) {
+    if (!SITE[which]) for (const el of $$(links)) el.onclick = (e) => { e.preventDefault(); soon.showModal() }
+    for (const el of $$(`[data-if="${which}"]`)) el.hidden = !SITE[which]
+    for (const el of $$(`[data-if="!${which}"]`)) el.hidden = !!SITE[which]
   }
   // A click next to it closes it. Escape does that by itself, and the focus goes back to the button.
   soon.onclick = (e) => { if (e.target === soon) soon.close() }

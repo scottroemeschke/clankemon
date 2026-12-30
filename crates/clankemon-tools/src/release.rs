@@ -187,6 +187,11 @@ impl Project {
         let changed = cargo.replacen(&format!("{IN_CARGO}{now}\""), &format!("{IN_CARGO}{version}\""), 1);
         fs::write(self.file("Cargo.toml"), changed)?;
         fs::write(self.file("Cargo.lock"), locked(&self.read("Cargo.lock")?, &self.crates()?, version))?;
+        let site = self.read(SITE)?;
+        let (before, rest) = site.split_once(IN_SITE).with_context(|| format!("{SITE} has no version"))?;
+        let (_, after) =
+            rest.split_once('\'').with_context(|| format!("the version in {SITE} has no end"))?;
+        fs::write(self.file(SITE), format!("{before}{IN_SITE}{version}'{after}"))?;
         if is_final {
             let today = jiff::ZonedDateTime::now().strftime("%B %-d, %Y").to_string();
             let head = format!("\n## Unreleased\n\n## {version} ({today})\n");
@@ -241,6 +246,10 @@ and you can check that: `gh attestation verify <file> --repo scottroemeschke/cla
 NEW";
 
 const IN_CARGO: &str = "[workspace.package]\nversion = \"";
+
+/// The website's buttons download this version.
+const SITE: &str = "site/index.html";
+const IN_SITE: &str = "\n  version: '";
 
 /// The new version for each of our own crates. They're in there as `name = "…"`, and then `version = "…"`.
 fn locked(lock: &str, ours: &[String], version: Version) -> String {
@@ -321,6 +330,17 @@ mod tests {
     }
 
     #[test]
+    fn the_website_downloads_the_files_of_a_release() {
+        let site = Project(project()).read(SITE).unwrap();
+        assert_eq!(site.matches(IN_SITE).count(), 1);
+        let names: Vec<_> = PAGE.split('`').filter(|it| it.starts_with("Clankemon-")).collect();
+        assert_eq!(names.len(), 3);
+        for name in names {
+            assert!(site.contains(&name.replace("VERSION", "${SITE.version}")), "{SITE} doesn't have {name}");
+        }
+    }
+
+    #[test]
     fn a_release_only_changes_what_it_should() {
         let folder = std::env::temp_dir().join(format!("clankemon-release-{}", std::process::id()));
         let (origin, here) = (folder.join("origin"), Project(folder.join("here")));
@@ -332,6 +352,8 @@ mod tests {
         write("CHANGELOG.md", "# Log\n\n## Unreleased\n\n- New `DOCS_VERSION`\n");
         write("README.md", "Hello\n");
         write("crates/ours/it", "");
+        fs::create_dir_all(here.file("site")).unwrap();
+        write(SITE, "{\n  version: '0.0.9',   // this one\n}\n");
         here.git(&["init", "--quiet", "--initial-branch", "main"]).unwrap();
         for (key, value) in [
             ("user.name", "Somebody"),
@@ -362,6 +384,7 @@ mod tests {
         here.make("0.2.0".parse().unwrap()).unwrap();
         assert_eq!(here.version().unwrap().to_string(), "0.2.0");
         assert!(here.read("Cargo.lock").unwrap().contains("0.2.0"));
+        assert_eq!(here.read(SITE).unwrap(), "{\n  version: '0.2.0',   // this one\n}\n");
         assert_eq!(here.notes("0.2.0".parse().unwrap()).unwrap(), "- New `DOCS_VERSION`");
         assert!(here.page("0.2.0".parse().unwrap()).unwrap().starts_with("## Which file"));
         assert!(here.check("v0.2.0").unwrap_err().to_string().contains("isn't on main"));
