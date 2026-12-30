@@ -38,7 +38,6 @@ const SITE = {
   readyShort: 'January 1',
   download: 'https://github.com/scottroemeschke/clankemon/releases/latest',        // the installer for Windows, on GitHub
   github: 'https://github.com/scottroemeschke/clankemon',          // the project on GitHub
-  install: false,      // true: "Copy agent install instructions" copies install.md. Until then it only says that it's to do
 }
 </script>
 <script>
@@ -165,8 +164,6 @@ h1 .pitch{display:block;font-size:clamp(1.3rem,2.25vw,2.05rem);line-height:1.14;
 .picker button{box-shadow:0 3px 0 var(--edge)}.picker button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
 .picker svg{width:20px;height:20px}
 .who.ask{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;color:var(--soft)}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;max-width:calc(100vw - 32px);padding:.7em 1.2em;border-radius:99px;background:#17142f;color:#fff;border:2px solid #a79fe0;font-weight:700;pointer-events:none;opacity:0;transform:translate(-50%,12px);transition:opacity var(--quick),transform var(--soft-time) var(--out)}
-#toast[data-on]{opacity:1;transform:translate(-50%,0)}
 /* The egg waits, and wobbles now and then as if somebody's inside. The button below it rocks along, and is the
    warmest thing on the first screen. Pressed, it says "Hatching…" and then "Hatched", in the same place, and is
    then clearly nothing to press anymore. */
@@ -449,6 +446,31 @@ svg[data-who]>g{transition:translate .3s var(--out)}
 #soon p{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:20px}
 .builds h4{margin:12px 0 4px;font-size:.95rem;font-weight:700}
 
+/* The instructions for an agent. The text scrolls, and the button to copy it always stays in sight. */
+#agent{border:2.5px solid var(--edge);border-radius:26px;background:var(--panel);color:var(--ink);padding:clamp(18px,3vw,30px);width:min(94vw,780px);max-width:none;height:min(88vh,800px);height:min(88svh,800px);max-height:none;overflow:hidden;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(14px,2vw,20px);opacity:0;transform:translateY(12px) scale(.96);transition:opacity var(--quick),transform var(--soft-time) var(--out),overlay var(--soft-time) allow-discrete,display var(--soft-time) allow-discrete}
+#agent[open]{display:grid;opacity:1;transform:none}
+@starting-style{#agent[open]{opacity:0;transform:translateY(12px) scale(.96)}}
+#agent::backdrop{background:#0c0b1c8c}
+#agent h3{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin-bottom:8px;text-wrap:balance}
+.agent-top p{color:var(--soft);font-size:1rem;line-height:1.4;max-width:36em;text-wrap:pretty}
+#agent-text{overflow:auto;overscroll-behavior:contain;border-radius:16px;background:var(--term);color:#c9c4e8;padding:clamp(14px,2.4vw,24px);font:400 .875rem/1.6 ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#5d5690 transparent;scrollbar-width:thin}
+#agent-text .in-head{color:var(--yolk);font-weight:700}#agent-text b{color:#fff;font-weight:600}#agent-text code,#agent-text .in-code{font:inherit;color:#8fe6d8}
+#agent-text .in-fence{color:#7a73ad}#agent-text .in-list{padding-left:var(--in);text-indent:calc(-1*var(--in))}
+#agent-text:focus-visible{outline-offset:-3px;border-radius:16px}
+.agent-do{display:flex;align-items:center;gap:12px 20px}.agent-do form{margin-left:auto}.agent-do a{color:var(--soft);font-weight:700;font-size:.95rem;text-underline-offset:.25em;padding-block:.6em}
+#agent-copy{cursor:pointer;min-width:9.5em;justify-content:center}#agent-copy svg{width:20px;height:20px}#agent-copy .tick,#agent-copy[data-done] .sheets{display:none}#agent-copy[data-done] .tick{display:inline}.agent-do .side{cursor:pointer;color:inherit;font-family:inherit}
+@media (max-width:620px){
+  #agent{width:calc(100% - 16px);height:calc(100vh - 16px);height:calc(100svh - 16px);border-radius:22px;padding:18px 14px 14px;gap:12px}
+  .agent-top{padding-inline:4px}.agent-top p{font-size:.95rem}#agent-text{font-size:.8rem;line-height:1.55;padding:14px 12px}
+  .agent-do{display:grid;grid-template-columns:1fr auto;gap:4px 10px}.agent-do a{grid-row:2;grid-column:1/-1;justify-self:center;padding-block:.5em}
+}
+/* On a phone that lies on its side, the text gets the whole height, and the rest is next to it. */
+@media (max-height:520px) and (orientation:landscape){
+  #agent{width:calc(100% - 16px);height:calc(100vh - 16px);height:calc(100svh - 16px);border-radius:20px;padding:12px;grid-template:auto 1fr/minmax(0,1fr) minmax(190px,15em);gap:10px 16px}
+  #agent-text{grid-row:1/3;font-size:.8rem;line-height:1.5;padding:12px}#agent h3{font-size:1.25rem}.agent-top{padding-top:6px}.agent-top p{font-size:.9rem}
+  .agent-do{display:grid;grid-template-columns:1fr;align-content:end;gap:8px}.agent-do a{grid-row:auto;grid-column:auto;justify-self:center;padding-block:.2em;order:3}.agent-do form{margin:0}.agent-do .btn{width:100%;justify-content:center;min-height:44px}
+}
+
 /* What it reads. */
 .reads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(32px,6vw,96px);align-items:start}
 .reads .text{display:grid;gap:20px}.reads .text p{color:var(--soft);max-width:28rem}
@@ -669,7 +691,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   html{scroll-behavior:auto}
   .stage svg *,.nest .baby svg *,.forms svg *,.three svg *,.book svg *{animation-play-state:paused!important;animation-delay:-1.1s!important}
   .three button,.three button::after,.plates figure,.book,.lore .of{transition:none!important}
-  .btn,.ctl button,.picker button,.icon,.look,svg[data-who]>g,.legend::before,.asks i,#soon,.cap{transition:none}
+  .btn,.ctl button,.picker button,.icon,.look,svg[data-who]>g,.legend::before,.asks i,#soon,#agent,.cap{transition:none}
 }
 
 @media (max-width:1220px) and (min-width:901px){.forms{--z:.75}}
@@ -760,8 +782,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
     <div class="cta">
       <a class="btn main" href="#get" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span class="os"><span>Download</span></span></a>
       <a class="btn side" href="#get" data-link="github"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Grab the code on GitHub</span></a>
-      <!-- This one does nothing yet. Later it copies the instructions that an agent installs Clankemon with: see `#copy-agent` in the script. -->
-      <button class="btn plain" type="button" id="copy-agent">Copy agent install instructions</button>
+      <button class="btn plain" type="button" id="copy-agent" aria-haspopup="dialog">Copy agent install instructions</button>
     </div>
   </div>
   <div class="mine">
@@ -844,7 +865,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
         <span class="tv-time" aria-hidden="true"><b id="tv-now">0:00</b><span> / 2:28</span></span>
         <input class="tv-bar" id="tv-seek" type="range" min="0" max="148.17" step="0.01" value="0" aria-label="Where in the film">
         <button class="tv-key" type="button" data-key="mute" aria-pressed="false" aria-label="Mute" title="Mute (m)"><svg class="loud" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><svg class="hushed" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg></button>
-        <input class="tv-bar" id="tv-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <input class="tv-bar" id="tv-vol" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
         <button class="tv-key" type="button" data-key="theater" aria-pressed="false" aria-label="Theater mode" title="Theater mode (t)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path class="out" d="M9.5 9.5 7 12l2.5 2.5M14.5 9.5 17 12l-2.5 2.5"/><path class="in" d="M7 9.5 9.5 12 7 14.5M17 9.5 14.5 12l2.5 2.5"/></svg></button>
         <button class="tv-key" type="button" data-key="full" aria-label="Full screen" title="Full screen (f)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="out" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="in" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
       </div>
@@ -999,8 +1020,8 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 
 <section class="wrap duo">
   <article aria-labelledby="h-dream">
-    <h2 id="h-dream">Every adult has a dream</h2>
-    <p>You can see what it dreams of. You're never told how to make it come true. <b>When it does, it turns holographic,</b> and that's the only way to get a holo.</p>
+    <h2 id="h-dream">Earn holo versions!</h2>
+    <p>Every adult has a dream. <b>Make it come true, and it turns holo.</b> You see the dream, but not how to reach it.</p>
     <div class="scene">
       <div class="stage card" id="dream" role="img">
         <div class="actor" style="--x:50%;--h:60"><div class="fx"><canvas></canvas><i class="sh"></i></div></div>
@@ -1010,8 +1031,8 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
     </div>
   </article>
   <article aria-labelledby="h-looks">
-    <h2 id="h-looks">Some come out weird</h2>
-    <p>Some hatch in rare colors, some with a rare trait. <b>There are more than <span data-n="traits">150</span> traits,</b> and parents can pass theirs on.</p>
+    <h2 id="h-looks">Rare traits!</h2>
+    <p><b>More than <span data-n="traits">150</span> traits, plus rare colors.</b> Parents can pass their traits on.</p>
     <div class="scene">
       <div class="stage card" id="looks">
         <button class="actor" type="button" style="--x:50%;--h:72;background:none;border:0;padding:0" aria-label="Hear it, and see its next look"><div class="fx"><div class="look"></div><i class="sh"></i></div></button>
@@ -1081,7 +1102,19 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   <p><b>AI Free mode</b> looks for words in your message. If none fits, any egg can turn up. Everything else works the same, and nothing about your work leaves the computer.</p>
   <form method="dialog"><button class="btn main">Close</button></form>
 </dialog>
-<p id="toast" role="status"></p>
+<!-- What an agent installs Clankemon with. The text is install.md. -->
+<dialog id="agent" aria-labelledby="agent-says">
+  <div class="agent-top">
+    <h3 id="agent-says">Let your agent install it</h3>
+    <p>Paste this into Claude Code, Codex or another coding agent. It checks if Clankemon works on your computer, and asks before it installs anything.</p>
+  </div>
+  <div id="agent-text" tabindex="0" role="region" aria-label="The instructions"></div>
+  <div class="agent-do">
+    <button class="btn main" type="button" id="agent-copy" autofocus><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sheets"><rect x="7" y="7" width="10.5" height="10.5" rx="2.5"/><path d="M4 12.6A2 2 0 0 1 2.5 10.7V4.7a2.2 2.2 0 0 1 2.2-2.2h6A2 2 0 0 1 12.6 4"/></g><path class="tick" d="M3.5 10.5 8 15l8.5-9.5"/></svg><span aria-live="polite">Copy</span></button>
+    <a href="install.md">Open as a file</a>
+    <form method="dialog"><button class="btn side">Close</button></form>
+  </div>
+</dialog>
 <dialog id="soon" aria-labelledby="soon-says">
   <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#logo"/></svg>
   <p id="soon-says">Scott's finishing up. Soon™</p>
@@ -1416,12 +1449,15 @@ try {
     vol.value = quiet ? 0 : v.volume; vol.style.setProperty('--f', vol.value); vol.setAttribute('aria-valuetext', `${Math.round(vol.value * 100)}%`)
   }
   const louder = (by) => { v.muted = false; v.volume = Math.max(0, Math.min(1, Math.round((v.volume + by) * 20) / 20)) }
-  v.volume = 0.5; vol.hidden = v.volume !== 0.5; v.volume = 1
+  const FIRST = 0.7
+  v.volume = 0.5; vol.hidden = v.volume !== 0.5; v.volume = FIRST
   if (vol.hidden) tv.dataset.fixed = ''
-  { const [level, muted] = (keeps.get('clankemon-film') ?? '').split(' '); if (level && +level >= 0 && +level <= 1) v.volume = +level; v.muted = muted === 'muted' }
+  { const [level, muted] = (keeps.get('clankemon-film-volume') ?? '').split(' '); if (level && +level >= 0 && +level <= 1) v.volume = +level; v.muted = muted === 'muted' }
   loud()
   v.addEventListener('volumechange', () => {
-    loud(); keeps.set('clankemon-film', `${v.volume}${v.muted ? ' muted' : ''}`)
+    loud()
+    // Only what somebody chose is kept, so that everybody else gets our own.
+    if (v.volume !== FIRST || v.muted || keeps.get('clankemon-film-volume')) keeps.set('clankemon-film-volume', `${v.volume}${v.muted ? ' muted' : ''}`)
     if (began) write(v.muted || v.volume === 0 ? 'MUTE' : `VOLUME <i style="--n:${Math.round(v.volume * 10)}"></i>`)
   })
   vol.addEventListener('input', () => { v.volume = +vol.value; v.muted = +vol.value === 0 })
@@ -1813,21 +1849,52 @@ const runs = (page, on) => { page.moves ??= $$('svg', page).flatMap((svg) => svg
 
 // The other three are asked for when there's nothing else to do, so that an arrow finds them there.
 idle(() => { for (const t of ART.top) need(`top-${t.id}`) })
-// "Copy agent install instructions": with SITE.install, it copies all of install.md, which is fetched as soon as
-// somebody points at the button, so that the copy happens within the click (Safari insists on that). If it can't
-// copy, it opens the file. Without SITE.install, it copies nothing and says that it's to do.
+// "Copy agent install instructions" copies all of install.md, and opens a window that shows it and can copy it again.
+// The file is fetched as soon as somebody points at the button. The copy starts within the click, with a promise for
+// the text, because Safari insists on that.
 {
-  const button = $('#copy-agent'), toast = $('#toast')
-  let text = null, hide = 0
-  const tell = (says) => { toast.textContent = says; toast.dataset.on = '1'; clearTimeout(hide); hide = setTimeout(() => { delete toast.dataset.on }, 3000) }
-  const get = () => { if (SITE.install) text ??= fetch('install.md').then((r) => (r.ok ? r.text() : Promise.reject())) }
-  for (const what of ['pointerenter', 'focus', 'pointerdown']) button.addEventListener(what, get)
-  button.onclick = () => {
-    if (!SITE.install) return tell('Scott, do this! todo')
-    get()
-    const copied = navigator.clipboard && window.ClipboardItem ? navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then((t) => new Blob([t], { type: 'text/plain' })) })]) : text.then((t) => navigator.clipboard.writeText(t))
-    copied.then(() => tell('Copied! Paste into your agent.'), () => { location.href = 'install.md' })
+  const button = $('#copy-agent'), agent = $('#agent'), copy = $('#agent-copy'), says = $('span', copy), page = $('#agent-text')
+  let text = null, back = 0
+  const get = () => text ??= fetch('install.md').then((r) => (r.ok ? r.text() : Promise.reject(r.status))).catch((e) => { text = null; throw e })
+  for (const what of ['pointerenter', 'focus', 'pointerdown']) button.addEventListener(what, () => get().catch(() => {}))
+  const tell = (what, done) => { says.textContent = what; copy.toggleAttribute('data-done', done); clearTimeout(back); back = setTimeout(() => { says.textContent = 'Copy'; copy.removeAttribute('data-done') }, 4000) }
+  const put = async () => {
+    try {
+      const said = get()
+      if (window.ClipboardItem && navigator.clipboard?.write) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': said.then((t) => new Blob([t], { type: 'text/plain' })) })])
+      else await navigator.clipboard.writeText(await said)
+      tell('Copied', true)
+    } catch {
+      // Some browsers inside of other programs only know the old way.
+      const t = await get().catch(() => null), old = (e) => { e.preventDefault(); e.clipboardData.setData('text/plain', t) }
+      agent.addEventListener('copy', old)
+      const worked = t !== null && document.execCommand('copy')
+      agent.removeEventListener('copy', old)
+      tell(worked ? 'Copied' : 'Couldn\u2019t copy', worked)
+    }
   }
+  // The same text as in the file, with its marks, only in colors. One line is one element, so that a list can hang.
+  const draw = (t) => {
+    let code = false
+    page.replaceChildren(...t.trimEnd().split('\n').map((line) => {
+      const el = document.createElement('div'), fence = /^```/.test(line)
+      if (fence) code = !code
+      el.className = fence ? 'in-fence' : code ? 'in-code' : /^#/.test(line) ? 'in-head' : /^\s*(-|\d+\.) /.test(line) ? 'in-list' : ''
+      if (fence || code || el.className === 'in-head') el.textContent = line || '\n'
+      else el.append(...(line || '\n').split(/(\*\*.+?\*\*|`[^`]+`)/).map((part) => {
+        const kind = part.startsWith('**') ? 'b' : part.startsWith('`') ? 'code' : ''
+        return kind ? Object.assign(document.createElement(kind), { textContent: part }) : part
+      }))
+      if (el.className === 'in-list') el.style.setProperty('--in', `${line.search(/\S/) + 2}ch`)
+      return el
+    }))
+  }
+  button.onclick = () => {
+    put(); agent.showModal(); page.scrollTop = 0
+    if (!page.childElementCount) get().then(draw, () => { page.textContent = 'This didn\u2019t load. \u201cOpen as a file\u201d below has the same text.' })
+  }
+  copy.onclick = put
+  agent.onclick = (e) => { if (e.target === agent) agent.close() }
 }
 {
   const step = (by) => { const all = ART.top, at = all.findIndex((s) => s.id === mine); pick(all[(at + by + all.length) % all.length].id, by) }
