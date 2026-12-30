@@ -30,6 +30,7 @@
 4. **The page of the version,** with the files, a proof that GitHub made them from this code, and the text. GitHub adds the source code by itself.
 
 - **The website comes before the program.** If a version does something else than [the texts about privacy](analytics.md#what-changes-with-the-address) say, put the new texts online before you push the tag.
+- **The website's buttons download this version.** `just release` writes it into `site/index.html`, so the website waits for a yes too. Say yes once the files are there, or the buttons lead nowhere.
 - **If something fails,** fix it and make the next version. For a problem that isn't ours, such as a service that's down, press *Re-run failed jobs*.
 - **The text comes from `cargo run -p clankemon-tools -- release --notes v1.2.0`:** how finished it is, which file is for whom, and what's new from `CHANGELOG.md`. Look at it before you push the tag.
 
