@@ -389,7 +389,7 @@ fn darkness(seconds: f32, back: f32, only_fades: bool) -> f32 {
 }
 
 /// Any whole number below `most`. What the rules decide has its own dice, in `clankemon-core`.
-fn random(most: u64) -> u64 {
+pub fn random(most: u64) -> u64 {
     RandomState::new().build_hasher().finish() % most
 }
 

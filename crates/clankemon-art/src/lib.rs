@@ -5,6 +5,7 @@ pub mod grow;
 pub mod looks;
 pub mod pack;
 pub mod signs;
+pub mod summon;
 pub mod typed;
 
 pub use grow::Growing;

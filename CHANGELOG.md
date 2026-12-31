@@ -12,6 +12,7 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 - **Usage statistics and crash reports, only if you turn them on.** It asks you once. They're anonymous, and never contain your prompts, your code or names of projects. [What's sent](https://clankemon.dev/privacy)
 - **A corner for your clankemon.** Choose the display, the corner and the margin in the settings. The display you choose gets a green outline.
 - **It hides while no agent is running,** and comes back when one starts. You can turn that off.
+- **An orb brings your clankemon to the desktop.** It flies in, bounces and breaks open. Now and then, it comes in a rarer way.
 - **New typefaces:** Lilita One for names and titles, Figtree for the rest. They look the same on every system.
 - **A shorter, clearer setup,** and plain words in the whole program.
 - **Two that are together have five ranks with hearts.** Each couple has its own, such as *Oddly Magnetic* and *Polar Soulmates*.

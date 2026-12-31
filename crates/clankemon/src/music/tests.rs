@@ -121,6 +121,24 @@ fn every_cut_has_its_length_and_soft_ends() {
 }
 
 #[test]
+fn a_summon_sounds_as_long_as_you_see_it_and_hits_the_ground_with_the_orb() {
+    for throw in Throw::ALL {
+        let (tune, cut) = (summon(throw), summon(throw).cut().unwrap());
+        let (mono, rate) = (mono(&cut), cut.rate);
+        let seconds = mono.len() as f32 / rate as f32;
+        assert!((seconds - tune.lasts).abs() < 0.01, "{} lasts {seconds}", tune.name);
+        assert!(tune.lasts > throw.seconds() + 0.5, "{} is over too early", tune.name);
+        assert!(level(&mono, rate, seconds - 0.05, seconds) < -50.0, "{} ends with a click", tune.name);
+        let loudest = cut.samples.iter().map(|x| x.unsigned_abs()).max().unwrap();
+        assert!((6_000..30_000).contains(&loudest), "{}: {loudest}", tune.name);
+        // The heavy one is on the ground from the beginning.
+        if throw != Throw::Heavy {
+            is_attack(&mono, rate, throw.hits(), tune.name);
+        }
+    }
+}
+
+#[test]
 fn they_are_equally_loud_for_the_ear() {
     let loud: Vec<(&str, f64)> = DARK.iter().map(|d| (d.tune.name, lufs(&d.tune.cut().unwrap()))).collect();
     for (name, lufs) in &loud {

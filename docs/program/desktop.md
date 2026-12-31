@@ -23,6 +23,27 @@
 | **Another form** | Right click, [*Evolution*](growing.md#its-appearance) | Works |
 | **Two clankemon at once** | Only for [breeding](breeding.md#two-on-your-desktop) | Works |
 
+## How it comes to your desktop
+
+**An orb flies in, bounces once on a ground that you don't see, and breaks open.** Out comes a shape that glows in its own colors, and from its feet up, the shape turns into the real one. That takes two seconds.
+
+**You see it** when Clankemon starts, when you choose another one or put a second one next to it, and when it comes back after it was hidden. While [an egg](eggs.md) is there instead, nobody comes.
+
+**Now and then, one comes in another way:**
+
+| Which | How often | What happens |
+|---|---|---|
+| **Normal** | 84% | The orb flies in, bounces, and opens in the air |
+| **Heavy** | 5% | An iron ball rolls in on the ground, swings until it lies still, and blows its lid off |
+| **Dud** | 5% | It lands, and nothing happens. It blinks, coughs and hops, and only then opens |
+| **Comet** | 3% | It falls down in flames, and somebody gets up out of the fire |
+| **Glitch** | 2% | The picture is broken. It comes in as big squares, and they get smaller |
+| **Gold** | 1% | A golden orb floats in and shines. The shape is gold too, before it gets its colors |
+
+It's only for show: which way it comes changes nothing about it. None of it is a drawing. The program works out every picture, in [`summon.rs`](../../crates/clankemon-art/src/summon.rs). To see one, start it with `--show ace --summon gold`.
+
+**You hear it** when you choose somebody: a whoosh, a bounce and a sparkle, and then [its chirp](talking.md). At the start and when it comes back by itself, it's silent.
+
 ## A corner of your screen
 
 **In [the settings](window.md#settings), under *Desktop and sound*, you choose where it stands:**
@@ -69,6 +90,7 @@
 | **An egg** | It doesn't rock, hop or shake |
 | **Hatching** | The egg fades away, and the baby fades in |
 | **[Growing up](growing.md)** | One form fades into the other |
+| **[Coming to your desktop](#how-it-comes-to-your-desktop)** | It fades in, without an orb |
 | **[A dream comes true](dreams.md)** | The colors of the rainbow fade in. The light of a holo doesn't move |
 | **[Lights out](breeding.md#lights-out)** | It gets dark and slowly bright again, without the flicker. Both stand still |
 | **In the window** | The large ones stand still too |

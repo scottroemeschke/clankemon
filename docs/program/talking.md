@@ -8,7 +8,7 @@
 |---|---|
 | **It hatches** | Works |
 | **It grows up.** You only hear its new form, once it has landed and has its colors | Works |
-| **You put it on your desktop.** Also your first one | Works |
+| **You put it on your desktop.** Also your first one. Before that, you hear [the orb](desktop.md#how-it-comes-to-your-desktop) | Works |
 | **You click on a speaker,** in the window | Works |
 | **Two are together,** and one answers the other | [Works](breeding.md#two-on-your-desktop) |
 
@@ -33,7 +33,7 @@
 |---|---|
 | **All sounds** | Off means that nothing makes a sound. The rest keeps its values for later. *Mute all sounds* in [the menu and the tray](menu-and-tray.md) is the same setting |
 | **Music** | A switch, and a volume. It plays when an egg hatches, when one grows up, and when two make an egg |
-| **Chirps** | A switch, and a volume. The switch is for those that come by themselves |
+| **Chirps** | A switch, and a volume. The switch is for those that come by themselves. The orb belongs to them too |
 
 - **The speaker in a profile also plays when chirps are off,** because you clicked on it. The one in the settings is greyed out then.
 - **If all sounds are off,** the button says *Turn on sounds and play*, and does both.
