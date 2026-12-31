@@ -800,7 +800,13 @@ impl Companion {
         self.moments.retain(|m| *m != ready);
         self.moments.push_front(ready);
         self.is_wanted_now = true;
+        self.show_it();
+    }
+
+    /// You want to see it, whether you hid it or no agent runs.
+    fn show_it(&mut self) {
         self.is_called = true;
+        self.desktop.rest(false);
         if self.desktop.is_hidden_by_you() {
             self.desktop.toggle_hidden();
         }
@@ -1127,8 +1133,11 @@ impl Companion {
         }
         // Before the first agent, it would never come back.
         let had_agent = game.world.creatures().iter().any(|it| it.xp > 0.0);
-        let is_busy =
-            self.is_wanted_now || !matches!(self.guest, Guest::Nobody) || self.options.show.is_some();
+        let is_busy = self.is_wanted_now
+            || !matches!(self.guest, Guest::Nobody)
+            || self.egg.as_ref().is_some_and(EggOnDesk::is_hatching)
+            || self.is_dark()
+            || self.options.show.is_some();
         self.kept.only_with_agents
             && self.kept.setup.is_none()
             && !self.is_called
@@ -1144,24 +1153,31 @@ impl Companion {
             self.was_held |= self.spring.is_held;
             return;
         }
-        let was_held = std::mem::take(&mut self.was_held);
-        if !was_held && self.looked_at_corner.elapsed() < LOOKS_AT_CORNER {
+        if !self.was_held && self.looked_at_corner.elapsed() < LOOKS_AT_CORNER {
             return;
         }
         self.looked_at_corner = Instant::now();
         let (Some((size, ground)), Some(area)) = (self.fits, self.desktop.area()) else { return };
         let screens = screens();
-        let Some(here) = screens.iter().find(|screen| screen.area.contains(&area.center())) else { return };
+        let anchor = self.kept.anchor.as_ref().filter(|_| matches!(self.guest, Guest::Nobody));
+        let anchor = anchor.and_then(|it| Some((it, &screens[it.screen(&screens)?])));
+        let stands_on = screens.iter().find(|screen| screen.area.contains(&area.center()));
+        // Without its screen, such as one that you unplugged, it comes back to the one with its corner.
+        let Some(here) = stands_on.or(anchor.map(|(_, on)| on)) else {
+            self.was_held = false;
+            return;
+        };
         // Its new size isn't there yet.
-        if (area.size.height as f32 - f32::from(size.height) * here.scale).abs() > 3.0 {
+        if stands_on.is_some() && (area.size.height as f32 - f32::from(size.height) * here.scale).abs() > 3.0
+        {
             return;
         }
+        let was_held = std::mem::take(&mut self.was_held);
         let below = f32::from(size.height) - ground;
         let feet = point(area.center().x, area.bottom() - (below * here.scale).round() as i32);
         let around = Around { has_background: self.kept.behind != Behind::Nothing, ..Around::default() };
         let (alone, head) = (layout(self.group(), self.height, &around), self.place().head);
-        let anchor = self.kept.anchor.as_ref().filter(|_| matches!(self.guest, Guest::Nobody));
-        if let Some((anchor, on)) = anchor.and_then(|it| Some((it, &screens[it.screen(&screens)?]))) {
+        if let Some((anchor, on)) = anchor {
             let (half, sign) = (f32::from(alone.window.width) / 2.0, self.height * SIGN + 4.0);
             let needs = match self.kept.behind {
                 Behind::Nothing => Needs { half, head, sign, foot: 0.0 },
@@ -1208,9 +1224,7 @@ impl Companion {
     fn tell_where_it_is(&mut self, cx: &mut Context<Self>) {
         if cx.try_global::<Seen>().is_some_and(|seen| seen.comes_back) {
             cx.default_global::<Seen>().comes_back = false;
-            if self.desktop.is_hidden_by_you() {
-                self.desktop.toggle_hidden();
-            }
+            self.show_it();
         }
         let now = match (self.desktop.is_visible(), self.shown.0) {
             (false, _) if self.desktop.is_hidden_by_you() => Whereabouts::HiddenByYou,
@@ -1267,7 +1281,9 @@ impl Companion {
                 crate::log::will_stop("you chose Quit");
                 return cx.quit();
             }
-            Some(Choice::ShowOrHide) if self.desktop.rests() => self.is_called = true,
+            Some(Choice::ShowOrHide) if self.desktop.rests() || self.desktop.is_hidden_by_you() => {
+                self.show_it();
+            }
             Some(Choice::ShowOrHide) => self.desktop.toggle_hidden(),
             Some(Choice::Open) => home::open(self.game.clone(), Page::Home, cx),
             Some(Choice::ItsPage) => {

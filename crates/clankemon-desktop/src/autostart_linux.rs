@@ -33,6 +33,20 @@ pub fn turn(name: &str, on: bool) -> Result<()> {
     set(&file(name)?, on.then(|| text(name, &program)))
 }
 
+/// One that starts this program, from before there was [`AT_LOGIN`], gets it. Any other stays as it is.
+pub fn renew(name: &str) -> Result<()> {
+    let file = file(name)?;
+    let Ok(old) = fs::read_to_string(&file) else { return Ok(()) };
+    renewed(&old, &std::env::current_exe()?).map_or(Ok(()), |new| set(&file, Some(new)))
+}
+
+/// Only that line changes, because some desktops write into the file that you turned it off.
+fn renewed(old: &str, program: &Path) -> Option<String> {
+    let exec = format!("Exec={}", quoted(program));
+    let new = |line| if line == exec { format!("{line} {AT_LOGIN}\n") } else { format!("{line}\n") };
+    old.lines().any(|line| line == exec).then(|| old.lines().map(new).collect())
+}
+
 /// Without a text, it takes the file away.
 fn set(file: &Path, text: Option<String>) -> Result<()> {
     let done = match text {
@@ -86,6 +100,16 @@ mod tests {
         assert!(text.starts_with("[Desktop Entry]\nType=Application\nName=Clankemon\n"), "{text}");
         assert!(text.contains("\nExec=\"/home/me/.local/bin/clankemon\" --at-login\n"), "{text}");
         assert!(text.contains("\nIcon=clankemon\n"), "{text}");
+    }
+
+    #[test]
+    fn only_an_old_one_of_ours_is_renewed() {
+        let program = Path::new("/home/me/clankemon");
+        let new = text("Clankemon", program) + "Hidden=true\n";
+        let old = new.replace(" --at-login", "");
+        assert_eq!(renewed(&old, program).as_ref(), Some(&new));
+        assert_eq!(renewed(&new, program), None);
+        assert_eq!(renewed(&old, Path::new("/home/me/other")), None);
     }
 
     #[test]

@@ -31,6 +31,7 @@ x11rb::atom_manager! {
         _NET_WM_PID,
         _NET_WM_STATE,
         _NET_WM_STATE_FULLSCREEN,
+        _NET_WORKAREA,
     }
 }
 
@@ -146,19 +147,40 @@ impl X {
         self.send();
     }
 
-    /// All screens, the main one first. Without RandR, it's one big screen.
+    /// All screens, the main one first.
     pub fn screens(&self) -> Vec<Bounds<i32>> {
+        self.named_screens().into_iter().map(|(_, area)| area).collect()
+    }
+
+    /// The same, with the name of where each one is plugged in, such as "DP-1". It stays when its size or its place
+    /// changes. Without RandR, it's one big screen without a name.
+    pub fn named_screens(&self) -> Vec<(String, Bounds<i32>)> {
+        let name = |atom: Atom| Some(self.connection.get_atom_name(atom).ok()?.reply().ok()?.name);
         let monitors = self.connection.randr_get_monitors(self.root, true).ok().and_then(|c| c.reply().ok());
         let mut screens: Vec<_> = monitors.map(|m| m.monitors).unwrap_or_default();
         screens.sort_by_key(|screen| !screen.primary);
         let screens: Vec<_> = screens
             .iter()
-            .map(|s| Bounds {
-                origin: point(s.x.into(), s.y.into()),
-                size: size(s.width.into(), s.height.into()),
+            .map(|s| {
+                let area = Bounds {
+                    origin: point(s.x.into(), s.y.into()),
+                    size: size(s.width.into(), s.height.into()),
+                };
+                (String::from_utf8_lossy(&name(s.name).unwrap_or_default()).into_owned(), area)
             })
             .collect();
-        if screens.is_empty() { self.area(self.root).into_iter().collect() } else { screens }
+        match screens.is_empty() {
+            true => self.area(self.root).map(|area| (String::new(), area)).into_iter().collect(),
+            false => screens,
+        }
+    }
+
+    /// What the panels leave free, of all screens together. There's one for each virtual desktop, and we take the
+    /// first, because they usually have the same panels.
+    pub fn free_area(&self) -> Option<Bounds<i32>> {
+        let all = self.numbers(self.root, self.atoms._NET_WORKAREA, AtomEnum::CARDINAL);
+        let [x, y, width, height] = all.first_chunk()?.map(|n| n as i32);
+        Some(Bounds { origin: point(x, y), size: size(width, height) })
     }
 
     /// Something changes here whenever the desktop puts another window on top.
@@ -237,9 +259,31 @@ pub fn screen_at(screens: &[Bounds<i32>], at: Point<i32>) -> Option<Bounds<i32>>
     screens.iter().find(|screen| screen.contains(&at)).or(screens.first()).copied()
 }
 
+/// This screen without its panels. If hardly anything of it would be left, `free` isn't about this screen.
+pub fn without_panels(screen: Bounds<i32>, free: Option<Bounds<i32>>) -> Bounds<i32> {
+    let rest = free.map_or(screen, |free| screen.intersect(&free));
+    let is_most = rest.size.width > screen.size.width / 2 && rest.size.height > screen.size.height / 2;
+    if is_most { rest } else { screen }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_panel_isnt_free() {
+        let area = |x, y, width, height| Bounds { origin: point(x, y), size: size(width, height) };
+        let (first, second) = (area(0, 0, 1920, 1080), area(1920, 0, 1280, 1024));
+        let free = Some(area(0, 30, 3200, 1010));
+        assert_eq!(without_panels(first, free), area(0, 30, 1920, 1010));
+        assert_eq!(without_panels(second, free), area(1920, 30, 1280, 994));
+        assert_eq!(
+            without_panels(second, Some(area(0, 30, 1920, 1050))),
+            second,
+            "that's only the first one"
+        );
+        assert_eq!(without_panels(first, None), first);
+    }
 
     #[test]
     fn clicks_only_go_where_something_is() {

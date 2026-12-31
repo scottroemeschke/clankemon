@@ -164,8 +164,8 @@ impl Home {
         let forward = button("next", label)
             .map(|b| if is_done { b.primary() } else { b.outline() })
             .on_click(cx.listener(move |this, _, window, cx| {
-                if step == Step::Counting {
-                    this.choose_preferences(!is_alone, cx);
+                if step == Step::Counting && !this.choose_preferences(!is_alone, cx) {
+                    return;
                 }
                 match is_alone {
                     true => this.back(window, cx),

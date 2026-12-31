@@ -682,8 +682,7 @@ fn line_of_points(reached: &[bool], now: Option<usize>, gap: f32, back: gpui::Hs
 
 /// "No. 0572 · Level 15"
 fn about_line(it: &Creature) -> String {
-    let number =
-        names::number(&it.species, it.look()).map(|n| format!("No. {n} \u{b7} ")).unwrap_or_default();
+    let number = names::number(&it.species, it.form).map(|n| format!("No. {n} \u{b7} ")).unwrap_or_default();
     format!("{number}Level {}", it.level())
 }
 

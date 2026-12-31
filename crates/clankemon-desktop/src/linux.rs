@@ -18,7 +18,7 @@ use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use crate::{
     Entry, Monitor, Near, Spot, TRAY_ICON, linux_settings,
     linux_tray::Tray,
-    linux_x11::{Mouse, Part, screen_at, solid_parts, x},
+    linux_x11::{Mouse, Part, screen_at, solid_parts, without_panels, x},
 };
 
 /// How often it looks what the other windows do.
@@ -341,14 +341,11 @@ pub fn spot(at: Option<Point<i32>>) -> Option<Spot> {
 /// All of your screens, the main one first. Nothing without X11.
 pub fn screens() -> Vec<Monitor> {
     let (Some(x), Some(scale)) = (x(), scale()) else { return Vec::new() };
-    let all = x.screens().into_iter().enumerate();
-    // X11 doesn't tell us what's covered by a panel.
-    all.map(|(i, area)| Monitor { name: by_place(area), area, free: area, scale, is_main: i == 0 }).collect()
-}
-
-/// A name for a screen that has none: its size and where it is.
-fn by_place(area: Bounds<i32>) -> String {
-    format!("{}x{} at {}, {}", area.size.width, area.size.height, area.origin.x, area.origin.y)
+    let free = x.free_area();
+    let all = x.named_screens().into_iter().enumerate();
+    let about =
+        |(i, (name, area))| Monitor { name, area, free: without_panels(area, free), scale, is_main: i == 0 };
+    all.map(about).collect()
 }
 
 /// Whether the desktop shows animations.
@@ -403,7 +400,14 @@ impl Popup {
         Some(Near { mouse: mouse.at - area.origin, clicked, left })
     }
 
-    /// Clicks never go through it. This only hears if your mouse is away from the menu.
+    /// For one that's only there to be seen: every click goes to whatever is below it.
+    pub fn never_takes_clicks(&self) {
+        if let (Some(x), Some(window)) = (x(), self.window) {
+            x.take_clicks(window, &[]);
+        }
+    }
+
+    /// Clicks don't go through it. This only hears if your mouse is away from the menu.
     pub fn let_clicks_through(&mut self, through: bool) {
         self.away = through.then(|| self.away.unwrap_or_else(Instant::now));
     }

@@ -28,7 +28,7 @@
 
 ### During the first start
 
-**Until [the first start](first-start.md) is done, only a few lines work:** *Continue setup*, *Size*, *Background*, *Always on top*, *Hide in screenshots and screen sharing*, *Mute all sounds*, *Show or hide* and *Quit*. The others are greyed out, and there are no sessions. A double click opens the step where you were.
+**Until [the first start](first-start.md) is done, only a few lines work:** *Continue setup*, *Size*, *Background*, *Always on top*, *Hide in screenshots and screen sharing*, *Mute all sounds*, *Show or hide* and *Quit*. The others are greyed out, and there are no sessions. Linux has no *Always on top* and no *Hide in screenshots and screen sharing*. A double click opens the step where you were.
 
 ## The icon next to the clock
 

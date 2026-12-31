@@ -27,7 +27,7 @@ use super::{
     Home,
     parts::{self, Sign, button, dot, heading, note, strong, text_of},
 };
-use crate::{log, look, menu::PROGRAM};
+use crate::{log, look, menu::PROGRAM, separate::is_separate};
 
 /// Somebody can connect one outside of our window, too.
 const LOOK: Duration = Duration::from_secs(5);
@@ -135,7 +135,7 @@ impl Home {
 
     /// Looks for agents in a Linux inside of Windows, in the background. That takes a moment.
     pub(super) fn look_into_linux(&mut self, cx: &mut Context<Self>) {
-        let updates = !cx.global::<crate::Chosen>().0.saves_nothing();
+        let updates = !cx.global::<crate::Chosen>().0.saves_nothing() && !is_separate();
         let found = cx.background_spawn(async move {
             let Ok(program) = hook_program() else { return Vec::new() };
             let all = wsl::running(&program).into_iter();

@@ -62,7 +62,7 @@ This is a whole message:
 
 ## The step in the first start
 
-**The fourth step, after the AI model and before the last page:**
+**In the fourth step, *Preferences*, below the two switches for your desktop:**
 
 ![The step "Share anonymous statistics": a switch that's off, a list of what is shared, a list of what is never shared, and a link that shows the exact data](../images/program-counting.png)
 
@@ -79,9 +79,9 @@ This is a whole message:
 
 | When | What happens |
 |---|---|
-| **`DO_NOT_TRACK=1`** or `true` | It's off, there's no step, and the switch says why. A program from the start menu doesn't see what's only set in a terminal. So `clankemon-hook` tells it, and it remembers that for a week after your agent last worked there |
+| **`DO_NOT_TRACK=1`** or `true` | It's off, the first start doesn't ask, and the switch says why. A program from the start menu doesn't see what's only set in a terminal. So `clankemon-hook` tells it, and it remembers that for a week after your agent last worked there |
 | **`--demo`,** a debug build, tests | Never, and there's no switch |
-| **Built with `--no-default-features`** | The code isn't in there. The step and the switch are gone |
+| **Built with `--no-default-features`** | The code isn't in there. The question and the switch are gone |
 | **No address for the server** | The same as in the demo. That's so in every version from before the server was online |
 | **No internet, or our server is gone** | You notice nothing. It waits at least 10 minutes, then 20, and so on up to 12 hours. After that, it tries again when your agent works or an egg hatches, and always at the next start. A week that's over isn't sent later |
 
@@ -142,7 +142,7 @@ This is a whole message:
 
 ## What changes with the address
 
-**With a server, the program has one more step and one more switch.** They appear by themselves.
+**With a server, *Preferences* in the first start also asks about statistics, and the settings have one more switch.** They appear by themselves. *Preferences* is there either way.
 
 **These texts were changed by hand, together with the address.** If the address is ever taken out again, they have to go back:
 
@@ -155,7 +155,7 @@ This is a whole message:
 | **[Privacy](privacy.md),** *Nothing else* | It doesn't count users, doesn't report crashes, and only asks GitHub […] | Usage statistics and crash reports are [off unless you turn them on](analytics.md). It asks GitHub […] |
 | **`AGENTS.md`** | The only other thing is a question to GitHub once a day | *Also what's in `docs/program/analytics.md`* |
 
-**[The first start](first-start.md) and [the window](window.md#the-first-start)** have four steps instead of three, and [the settings](setup.md#the-tab-program) have a switch.
+**[The first start](first-start.md) and [the window](window.md#the-first-start)** ask in *Preferences*, their fourth step, and [the settings](setup.md#the-tab-program) have a switch.
 
 ## Why not somebody else's server for the counts
 

@@ -25,6 +25,11 @@ pub fn turn(name: &str, on: bool) -> Result<()> {
     set(name, if on { Some(command()?) } else { None })
 }
 
+/// One that starts this program, from before there was [`crate::AT_LOGIN`], gets it. Any other stays as it is.
+pub fn renew(name: &str) -> Result<()> {
+    if read(name) == Some(program()?) { turn(name, true) } else { Ok(()) }
+}
+
 /// In quotes, because the path can have spaces.
 fn program() -> Result<String> {
     Ok(format!("\"{}\"", std::env::current_exe()?.display()))
@@ -79,6 +84,23 @@ mod tests {
         assert_eq!(read(name).as_deref(), Some("\"C:\\a b\\x.exe\""));
         set(name, None).unwrap();
         assert_eq!(read(name), None);
+        set(name, None).unwrap();
+    }
+
+    #[test]
+    fn only_an_old_one_of_ours_is_renewed() {
+        let name = "Clankemon test of an old one";
+        let renewed = |before: Option<String>| {
+            set(name, before).unwrap();
+            renew(name).unwrap();
+            read(name)
+        };
+        let ours = Some(command().unwrap());
+        assert_eq!(renewed(Some(program().unwrap())), ours);
+        assert_eq!(renewed(ours.clone()), ours);
+        let other = Some("\"C:\\a b\\x.exe\"".to_string());
+        assert_eq!(renewed(other.clone()), other);
+        assert_eq!(renewed(None), None, "you turned it off");
         set(name, None).unwrap();
     }
 }

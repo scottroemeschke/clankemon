@@ -67,6 +67,9 @@ pub fn show(screen: &Monitor, label: String, cx: &mut App) {
     let (area, name) = (screen.area, label.clone());
     let opened = cx.open_window(options, move |window, cx| {
         let popup = Popup::new(window, false);
+        // The other systems do it with `let_clicks_through`.
+        #[cfg(target_os = "linux")]
+        popup.never_takes_clicks();
         cx.new(|_| Outline { label, popup })
     });
     cx.spawn(async move |cx| {

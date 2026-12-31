@@ -12,7 +12,7 @@
 |---|---|
 | **Card** | A picture on a dark card, with its name and level |
 | **Image only** | Only the creature, with nothing behind it |
-| **Text** | One line with its name, number and level |
+| **Text** | Two lines: its name, then its number and level |
 
 It has the form that you see, and its rare colors and traits.
 

@@ -162,6 +162,9 @@ pub mod autostart {
     pub fn turn(_: &str, _: bool) -> anyhow::Result<()> {
         Ok(())
     }
+    pub fn renew(_: &str) -> anyhow::Result<()> {
+        Ok(())
+    }
 }
 
 #[cfg(test)]

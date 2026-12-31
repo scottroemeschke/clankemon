@@ -32,6 +32,19 @@ pub fn turn(name: &str, on: bool) -> Result<()> {
     set(&file(name)?, on.then(|| text(name, &program)))
 }
 
+/// One that starts this program, from before there was [`AT_LOGIN`], gets it. Any other stays as it is.
+pub fn renew(name: &str) -> Result<()> {
+    let file = file(name)?;
+    let Ok(old) = fs::read_to_string(&file) else { return Ok(()) };
+    renewed(&old, &std::env::current_exe()?).map_or(Ok(()), |new| set(&file, Some(new)))
+}
+
+fn renewed(old: &str, at: &Path) -> Option<String> {
+    let program = program(at);
+    let is_old = old.contains(&program) && !old.contains(AT_LOGIN);
+    is_old.then(|| old.replacen(&program, &format!("{program}\n        <string>{AT_LOGIN}</string>"), 1))
+}
+
 /// Without a text, it takes the file away.
 fn set(file: &Path, text: Option<String>) -> Result<()> {
     let done = match text {
@@ -107,5 +120,16 @@ mod tests {
         assert!(!file.exists());
         set(&file, None).unwrap();
         fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn only_an_old_one_of_ours_is_renewed() {
+        let at = Path::new("/Applications/Clankemon.app/Contents/MacOS/clankemon");
+        let new = text("Clankemon", at);
+        let old = new.replace("        <string>--at-login</string>\n", "");
+        assert_ne!(old, new);
+        assert_eq!(renewed(&old, at).as_ref(), Some(&new));
+        assert_eq!(renewed(&new, at), None);
+        assert_eq!(renewed(&old, Path::new("/other/clankemon")), None);
     }
 }

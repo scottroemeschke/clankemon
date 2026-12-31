@@ -82,19 +82,26 @@ impl Home {
             .when(has_question || !is_setup, |page| page.child(self.question(cx)))
     }
 
-    pub(super) fn choose_preferences(&mut self, is_setup: bool, cx: &mut Context<Self>) {
+    /// Whether it worked. If not, the page says why, and nothing else has changed.
+    pub(super) fn choose_preferences(&mut self, is_setup: bool, cx: &mut Context<Self>) -> bool {
+        if is_setup {
+            // The demo changes nothing on your computer.
+            let is_yours = !self.game.read(cx).is_demo() && !is_separate();
+            if is_yours
+                && self.starts != autostart::is_on(PROGRAM)
+                && let Err(error) = start_with_windows(self.starts)
+            {
+                self.problem = Some(format!("{error:#}"));
+                cx.notify();
+                return false;
+            }
+            let only = self.only_with_agents;
+            kept::change(cx, |kept| kept.only_with_agents = only);
+        }
         if Self::has_question(cx) {
             self.choose_counting(self.shares, cx);
         }
-        if is_setup {
-            let only = self.only_with_agents;
-            kept::change(cx, |kept| kept.only_with_agents = only);
-            // The demo changes nothing on your computer.
-            let is_yours = !self.game.read(cx).is_demo() && !is_separate();
-            if is_yours && self.starts != autostart::is_on(PROGRAM) {
-                self.problem = start_with_windows(self.starts).err().map(|error| format!("{error:#}"));
-            }
-        }
+        true
     }
 
     fn question(&self, cx: &mut Context<Self>) -> Div {

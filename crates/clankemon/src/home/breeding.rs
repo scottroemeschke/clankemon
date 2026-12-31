@@ -26,6 +26,8 @@ pub struct Breeding {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Problem {
     Baby,
+    /// It has the level, and grows up soon.
+    Growing,
     Family,
     /// Their kinds can't have one, or not yet. So it isn't offered at all.
     NeverFits,
@@ -35,6 +37,7 @@ impl Problem {
     pub fn text(self) -> &'static str {
         match self {
             Self::Baby => "Below level 10",
+            Self::Growing => "About to evolve",
             Self::Family => "Related",
             Self::NeverFits => "Not compatible",
         }
@@ -165,7 +168,7 @@ impl Home {
         if !kinds_fit {
             Err(Problem::NeverFits)
         } else if it.form == Reached::Baby {
-            Err(Problem::Baby)
+            Err(if it.will_grow() { Problem::Growing } else { Problem::Baby })
         } else if other.is_some_and(|other| it.is_related_to(other)) {
             Err(Problem::Family)
         } else {
@@ -208,15 +211,18 @@ impl Home {
             let place = missing.map(|i| game.catalog.kind(&kinds[i]).and_then(|k| k.category.clone()));
             let grows = |it: &Creature| {
                 let name = names::of(it, &game.catalog);
-                format!("{name} must reach level 10 (now {})", it.level())
+                match it.will_grow() {
+                    true => format!("{name} is about to evolve"),
+                    false => format!("{name} must reach level 10 (now {})", it.level()),
+                }
             };
-            let why = match (&place, babies.first()) {
+            let why = match (&place, babies.iter().min_by_key(|it| it.level())) {
                 (None, Some(baby)) => grows(baby),
-                (Some(_), Some(baby)) => {
+                (Some(_), Some(baby)) if !baby.will_grow() => {
                     let name = names::of(baby, &game.catalog);
                     format!("One is missing, and {name} must reach level 10")
                 }
-                (Some(_), None) => "Missing one.".into(),
+                (Some(_), _) => "Missing one.".into(),
                 (None, None) => continue,
             };
             let score = babies.iter().map(|it| 10 - it.level().min(10)).sum::<u32>();

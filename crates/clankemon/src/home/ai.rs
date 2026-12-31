@@ -305,6 +305,9 @@ impl Home {
                     },
                 );
                 input.update(cx, |input, cx| input.set_value(key, window, cx));
+                // Saving does nothing if it's the key that you have already.
+                this.ai.test = Test::No;
+                cx.notify();
                 match uses {
                     Uses::OpenRouter => this.test(window, cx),
                     _ => this.save_ai(|_| {}, window, cx),

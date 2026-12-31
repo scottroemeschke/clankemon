@@ -51,7 +51,7 @@ const FILTERS: [Filter; 5] = [
     ("Holo", Creature::is_holo),
     ("Rare colors", |it| it.has_rare_colors),
     ("Rare traits", |it| !it.traits.is_empty()),
-    ("Hybrids", |it| it.parents().is_some()),
+    ("Hybrids", |it| it.species.is_hybrid()),
 ];
 
 /// How wide one kind is on its card, at least. The cards fill the page, so it's often more.

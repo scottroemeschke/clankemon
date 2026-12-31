@@ -35,8 +35,8 @@
 | **Music** | A switch, and a volume. It plays when an egg hatches, when one grows up, and when two make an egg |
 | **Chirps** | A switch, and a volume. The switch is for those that come by themselves |
 
-- **The speaker also plays when chirps are off,** because you clicked on it.
-- **If all sounds are off,** the button says *Turn sounds on and hear it*, and does both.
+- **The speaker in a profile also plays when chirps are off,** because you clicked on it. The one in the settings is greyed out then.
+- **If all sounds are off,** the button says *Turn on sounds and play*, and does both.
 - **The speaker next to each volume** plays a chirp of yours, or four seconds of music. You also hear it while you move the slider.
 - **Both are equally loud at the same number.** Music is made 2 dB quieter for that. We compared the loudest second of all seven tunes with the one of ten chirps.
 - **A new volume counts at once,** also for what's playing right now.
