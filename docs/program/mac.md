@@ -37,7 +37,7 @@
 | **The Dock** | A button in the taskbar while the window is open | An icon while the window is open, with a small menu. Otherwise only the icon in the menu bar | Built |
 | **Opening it again** | The window opens | The same, from the Finder, Spotlight or the Dock | Built |
 | **Start with the computer** | *Start with Windows* | *Start with your Mac*. It's also in the system's settings, under *Login Items* | Built |
-| **Less motion** | *Like Windows* | *Like your Mac*, which is *Reduce motion* | Built |
+| **Less motion** | *System setting* | *System setting*, which is *Reduce motion* | Built |
 | **Bigger text** | Follows Windows | macOS has no such setting for all programs | |
 | **[Your key](#your-key)** | Encrypted by Windows | Encrypted with a secret in the Keychain | Built |
 | **Sound** | `waveOut` | An audio queue of Apple, which also follows you to other headphones | Built |
@@ -143,7 +143,7 @@ It ends the old one, and opens the new one. If something goes wrong while it bui
 8. **Swipe to another Space:** is it there? Put a program in full screen: is it gone, and does it come back?
 9. **A double click on it:** does the window come to the front, with an icon in the Dock? Close it with Cmd+W: is that icon gone, and the creature still there?
 10. **Open Clankemon again** in Spotlight: does the window come?
-11. **Sound:** *Hear it* on its page. Is the start or the end cut off? Then try it with other headphones.
+11. **Sound:** the speaker on its page. Is the start or the end cut off? Then try it with other headphones.
 12. **Connect Claude Code,** and ask it something. Does the creature work along? Click *Open* when it needs you: does your terminal come to the front?
 13. **The key:** enter one, quit, start. Does *Test it* work, and does macOS ask for something?
 14. ***Start with your Mac*:** turn it on, then log out and in.

@@ -1,8 +1,9 @@
-//! The question if you want to be counted, and the switch for it in the settings. What's sent, and why two buttons and
-//! not a switch that's already on: `docs/program/analytics.md`.
+//! The step for usage statistics, and the switch for it in the settings. What's sent, and why the switch starts off:
+//! `docs/program/analytics.md`.
 
+use clankemon_desktop::autostart;
 use gpui::{
-    Context, Div, IntoElement as _, ParentElement as _, StatefulInteractiveElement as _, Styled as _, Window,
+    Context, Div, ParentElement as _, StatefulInteractiveElement as _, Styled as _,
     prelude::FluentBuilder as _, px,
 };
 use gpui_kit::component::{
@@ -12,68 +13,137 @@ use gpui_kit::component::{
 use super::{
     Home, Page, Step,
     parts::{self, button, card, note, strong, text_of},
+    settings::ONLY_WITH_AGENTS,
 };
-use crate::counts;
+use crate::{
+    counts, kept,
+    menu::{PROGRAM, STARTS, start_with_windows},
+    separate::is_separate,
+};
 
-pub(super) const QUESTION: &str = "Send anonymous usage statistics?";
-const SHOW: &str = "See exactly what\u{2019}s sent";
-/// Both are the same size, and none of them looks like the right one.
-const WIDE: f32 = 150.;
+const LABEL: &str = "Share anonymous statistics and crash reports";
+const SHARED: [&str; 4] = [
+    "Operating system and Clankemon version",
+    "Coding agents and type of AI model you use",
+    "Number of eggs that hatched",
+    "Crash details",
+];
+const NEVER: [&str; 4] = [
+    "Prompts, replies or code",
+    "File, folder or project names",
+    "Your name or email address",
+    "An ID that could be linked to you",
+];
+const SHOW: &str = "Show the exact data";
 
 impl Home {
-    /// Whether this step is part of the first start. If `DO_NOT_TRACK` is set, you've answered already.
+    /// Whether there's something to ask about statistics. If `DO_NOT_TRACK` is set, you've answered already.
     pub(super) fn has_question(cx: &gpui::App) -> bool {
         counts::is_there(cx) && !counts::is_forbidden(cx)
     }
 
-    pub(super) fn question(&self, cx: &mut Context<Self>) -> Div {
-        let line = |text: &'static str| text_of(text, 14.).line_height(px(23.));
+    /// When it starts and when you see it. Nothing of it counts before you go on.
+    pub(super) fn preferences(&self, is_setup: bool, cx: &mut Context<Self>) -> Div {
+        let row = |label: &'static str, about: &'static str, switch: Switch, cx: &Context<Self>| {
+            let words = v_flex().flex_1().min_w_0().gap(px(2.));
+            let words = words.child(strong(label).text_size(px(14.))).child(note(about, cx));
+            h_flex().gap(px(14.)).child(words).child(switch)
+        };
+        let starts = Switch::new("starts").accessibility_label(STARTS).checked(self.starts).on_change(
+            cx.listener(|this, on: &bool, _, cx| {
+                this.starts = *on;
+                cx.notify();
+            }),
+        );
+        let only = Switch::new("only").accessibility_label(ONLY_WITH_AGENTS).checked(self.only_with_agents);
+        let only = only.on_change(cx.listener(|this, on: &bool, _, cx| {
+            this.only_with_agents = *on;
+            cx.notify();
+        }));
+        let own = card(cx)
+            .p(px(20.))
+            .flex()
+            .flex_col()
+            .gap(px(18.))
+            .child(row(STARTS, "Clankemon runs in the system tray.", starts, cx))
+            .child(row(ONLY_WITH_AGENTS, "Hides when no agent has run for 5 minutes.", only, cx));
+        let has_question = Self::has_question(cx);
+        let title = (is_setup && has_question).then(|| {
+            let title = strong("Anonymous statistics").text_size(px(15.));
+            v_flex().pt(px(12.)).child(title).child(note("Optional", cx))
+        });
         v_flex()
             .w_full()
             .max_w(px(600.))
             .mx_auto()
             .gap(px(14.))
+            .when(is_setup, |page| page.child(own))
+            .children(title)
+            .when(has_question || !is_setup, |page| page.child(self.question(cx)))
+    }
+
+    /// Whether it worked. If not, the page says why, and nothing else has changed.
+    pub(super) fn choose_preferences(&mut self, is_setup: bool, cx: &mut Context<Self>) -> bool {
+        if is_setup {
+            // The demo changes nothing on your computer.
+            let is_yours = !self.game.read(cx).is_demo() && !is_separate();
+            if is_yours
+                && self.starts != autostart::is_on(PROGRAM)
+                && let Err(error) = start_with_windows(self.starts)
+            {
+                self.problem = Some(format!("{error:#}"));
+                cx.notify();
+                return false;
+            }
+            let only = self.only_with_agents;
+            kept::change(cx, |kept| kept.only_with_agents = only);
+        }
+        if Self::has_question(cx) {
+            self.choose_counting(self.shares, cx);
+        }
+        true
+    }
+
+    fn question(&self, cx: &mut Context<Self>) -> Div {
+        let switch = Switch::new("share")
+            .accessibility_label(LABEL)
+            .checked(self.shares)
+            // It only counts when you go on, so that you can change your mind before anything is sent.
+            .on_change(cx.listener(|this, on: &bool, _, cx| {
+                this.shares = *on;
+                cx.notify();
+            }));
+        let row =
+            h_flex().gap(px(14.)).child(strong(LABEL).text_size(px(14.)).flex_1().min_w_0()).child(switch);
+        let list = |title: &'static str, lines: [&'static str; 4]| {
+            let lines = lines.map(|line| note(line, cx).text_size(px(13.)).line_height(px(22.)));
+            v_flex().flex_1().min_w(px(220.)).gap(px(2.)).child(strong(title).pb(px(4.))).children(lines)
+        };
+        let lists = h_flex()
+            .items_start()
+            .flex_wrap()
+            .gap(px(20.))
+            .child(list("What is shared", SHARED))
+            .child(list("What is never shared", NEVER));
+        v_flex()
+            .w_full()
+            .max_w(px(600.))
+            .mx_auto()
+            .gap(px(14.))
+            .child(card(cx).p(px(20.)).child(row))
+            .child(card(cx).p(px(20.)).child(lists))
             .child(
-                v_flex()
-                    .gap(px(12.))
-                    .child(line(
-                        "Once a week and after a crash, Clankemon sends your operating system, which coding agents \
-                         you use, how many eggs hatched, and crash details.",
-                    ))
-                    .child(line(
-                        "It never sends your prompts, your code, file or project names, or anything that identifies \
-                         you. Only the maintainers can see the data.",
-                    ))
-                    .child(
-                        note("You can change this at any time in the settings, under Program.", cx)
-                            .text_size(px(13.)),
-                    ),
+                note(
+                    "Sent once a week and after a crash. You can change this in Settings, under Program.",
+                    cx,
+                )
+                .text_size(px(13.)),
             )
             .child(h_flex().child(self.show_messages(cx)))
             .when(self.shows_messages, |page| page.child(self.messages(cx)))
     }
 
-    /// Both answers, instead of *Next*.
-    pub(super) fn answers(&self, cx: &mut Context<Self>) -> [gpui::AnyElement; 2] {
-        [("dont-send", "Don\u{2019}t send", false), ("send", "Send", true)].map(|(id, label, sends)| {
-            button(id, label)
-                .outline()
-                .w(px(WIDE))
-                .on_click(cx.listener(move |this, _, window, cx| this.answer(sends, window, cx)))
-                .into_any_element()
-        })
-    }
-
-    fn answer(&mut self, sends: bool, window: &mut Window, cx: &mut Context<Self>) {
-        self.choose_counting(sends, cx);
-        // Whoever came from *Home* goes on there.
-        match self.before.is_empty() {
-            true => self.go(Page::Welcome(Step::Done), window, cx),
-            false => self.back(window, cx),
-        }
-    }
-
-    fn choose_counting(&mut self, sends: bool, cx: &mut Context<Self>) {
+    pub(super) fn choose_counting(&mut self, sends: bool, cx: &mut Context<Self>) {
         let ai = self.game.read(cx).ai().clone();
         counts::choose(sends, self.has_agent() == Some(true), &ai, cx);
         cx.notify();
@@ -81,7 +151,7 @@ impl Home {
 
     /// Opens and closes the list below it.
     fn show_messages(&self, cx: &Context<Self>) -> impl gpui::IntoElement + use<> {
-        let label = if self.shows_messages { "Hide what\u{2019}s sent" } else { SHOW };
+        let label = if self.shows_messages { "Hide the exact data" } else { SHOW };
         parts::link("show-messages", label, cx).text_size(px(13.)).on_click(cx.listener(|this, _, _, cx| {
             this.shows_messages = !this.shows_messages;
             cx.notify();
@@ -123,7 +193,12 @@ impl Home {
             cx.listener(|this, _, window, cx| this.visit(Page::Welcome(Step::Counting), window, cx)),
         );
         let line = h_flex().min_h(px(44.)).py(px(5.)).pl(px(16.)).pr(px(8.)).gap(px(12.)).child(
-            text_of("Send anonymous usage statistics? Off until you turn it on.", 13.).flex_1().min_w_0(),
+            text_of(
+                "Anonymous usage statistics are off. You can turn them on to help improve Clankemon.",
+                13.,
+            )
+            .flex_1()
+            .min_w_0(),
         );
         Some(gpui::div().pb(px(24.)).child(card(cx).child(line.child(open))))
     }
@@ -134,20 +209,19 @@ impl Home {
             return None;
         }
         let is_forbidden = counts::is_forbidden(cx);
-        let label = "Send usage statistics and crash reports";
         let line = match is_forbidden {
-            true => "Off, because DO_NOT_TRACK is set here or where your agent runs.",
-            false => "Once a week and after a crash. Never your prompts, your code, or your name",
+            true => "Off because DO_NOT_TRACK is set on this computer.",
+            false => "Sent once a week and after a crash. Never includes prompts, code or file names.",
         };
         let switch = Switch::new("counting")
-            .accessibility_label(label)
+            .accessibility_label(LABEL)
             .checked(counts::is_on(cx))
             .disabled(is_forbidden)
             .on_change(cx.listener(|this, on: &bool, _, cx| this.choose_counting(*on, cx)));
         let sent = counts::sent(cx).map(|file| {
             button("sent", "Show what was sent").outline().on_click(move |_, _, cx| cx.reveal_path(&file))
         });
-        let words = v_flex().gap(px(2.)).child(text_of(label, 13.5)).child(note(line, cx));
+        let words = v_flex().gap(px(2.)).child(text_of(LABEL, 13.5)).child(note(line, cx));
         let words = words.child(self.show_messages(cx));
         let control = h_flex().gap(px(12.)).children(sent).child(switch);
         let row = super::settings::wide_row(words, control);

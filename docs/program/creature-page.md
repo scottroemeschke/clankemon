@@ -4,9 +4,17 @@
 
 ![The page of Scribbanda, number 0572: a large picture, its three forms with their numbers, the last one still a black shape, five rows about it, and its story as a line](../images/program-creature.png)
 
-## A picture to share
+## Copy
 
-***Copy picture* puts a picture of it on the clipboard:** on a dark card, with its name. You can paste it into any chat. It has the form that you see, and its rare colors and traits.
+***Copy* opens a small window with three things to choose from.** You can paste them into any chat.
+
+| | What's on the clipboard |
+|---|---|
+| **Card** | A picture on a dark card, with its name and level |
+| **Image only** | Only the creature, with nothing behind it |
+| **Text** | Two lines: its name, then its number and level |
+
+It has the form that you see, and its rare colors and traits.
 
 ## Where it's from
 
@@ -18,7 +26,7 @@
 
 ## Its numbers
 
-**Each of its three forms has its own number, below its picture.** The one next to its name belongs to the form that it has reached. [All about the numbers](collection.md#the-numbers)
+**Each of its three forms has its own number, next to its picture.** The one next to its name belongs to the form that it has reached. [All about the numbers](collection.md#the-numbers)
 
 ## Its file
 

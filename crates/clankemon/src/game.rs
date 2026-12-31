@@ -10,7 +10,7 @@ use std::{
 
 use anyhow::{Context as _, Result};
 use clankemon_art::Pack;
-use clankemon_core::{Breeding, Catalog, Id, News, Now, Pair, Species, Store, Task, World};
+use clankemon_core::{Breeding, Catalog, Id, News, Now, Pair, RANKS, Species, Store, Task, World};
 use clankemon_events::{
     Clock, Event, Kind, Sessions,
     pipe::{Door, Message},
@@ -123,10 +123,6 @@ impl EventEmitter<HatchNow> for Game {}
 pub struct ShowWindow;
 
 impl EventEmitter<ShowWindow> for Game {}
-
-/// The five steps of two that are together. After the last one, there's an egg.
-pub const CLOSENESS: [&str; 5] =
-    ["Strangers", "They notice each other", "They argue, and like it", "A team", "Close"];
 
 impl Game {
     /// Your clankemon. With `demo`, it pretends that you already have some, and saves nothing. What your agents do
@@ -575,9 +571,19 @@ impl Game {
         self.world.together()
     }
 
-    /// Which of the steps in [`CLOSENESS`] they've reached.
+    /// The names of their ranks.
+    pub fn ranks(&self, pair: &Pair) -> &'static [String; RANKS] {
+        let [a, b] = pair.who.map(|id| self.world.creature(id).map(|it| &it.species));
+        match (a, b) {
+            (Some(a), Some(b)) => clankemon_core::ranks(a, b),
+            // It isn't there anymore.
+            _ => clankemon_core::ranks(&Species::pure(""), &Species::pure("")),
+        }
+    }
+
+    /// Which of the ranks they've reached.
     pub fn closeness(pair: &Pair) -> usize {
-        (pair.step() as usize).min(CLOSENESS.len() - 1)
+        (pair.step() as usize).min(RANKS - 1)
     }
 }
 
@@ -701,6 +707,17 @@ mod tests {
     }
 
     /// Everything that a child needs: an egg from both, a hint, a name, and all of its movements.
+    #[test]
+    fn every_couple_with_a_drawn_child_has_its_own_ranks() {
+        let catalog = catalog().unwrap();
+        let missing = catalog.pairs().into_iter().filter(|(a, b)| {
+            let [a, b] = [a, b].map(|kind| Species::pure(&kind.id));
+            is_drawn(&Species::of(a.kinds()[0], b.kinds()[0])) && clankemon_core::own_ranks(&a, &b).is_none()
+        });
+        let missing: Vec<_> = missing.map(|(a, b)| format!("{}+{}", a.id, b.id)).collect();
+        assert!(missing.is_empty(), "write them in romance.toml, the rules are at the top: {missing:?}");
+    }
+
     #[test]
     fn every_child_that_somebody_can_have_can_be_shown() {
         let catalog = catalog().unwrap();

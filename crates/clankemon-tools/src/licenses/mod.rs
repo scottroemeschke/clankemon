@@ -35,6 +35,9 @@ const FINE: [(&str, &str); 15] = [
     ("MPL-2.0", "mozilla public license version 2.0"),
 ];
 
+/// They aren't crates, so nothing would find them.
+const FONTS: [(&str, &str); 2] = [("Lilita One", "LilitaOne-OFL.txt"), ("Figtree", "Figtree-OFL.txt")];
+
 /// The only crate with something under the LGPL, and why it's fine: KDE's descriptions of what its desktop can do on
 /// Wayland, which GPUI needs on Linux. The LGPL asks that people can build the program again with another version of
 /// it, and everybody has our whole source for that. Its text comes along like all others.
@@ -191,6 +194,11 @@ This software is based in part on the work of the Independent JPEG Group."
     parts.extend(ours.iter().map(listed));
     parts.push(title("RUST'S OWN LIBRARY, AND WHAT IT'S MADE FROM ON ALL SYSTEMS"));
     parts.extend(rusts.iter().map(listed));
+    parts.push(title("THE FONTS IN THE WINDOWS"));
+    for (font, file) in FONTS {
+        let text = text::read(&project().join("crates/clankemon/fonts").join(file))?;
+        parts.push(format!("{font}, unchanged, under the SIL Open Font License 1.1\n\n{}", text.trim()));
+    }
     parts.push(title("THE TEXTS"));
     let line = "-".repeat(80);
     for (index, Shared { text, names }) in texts.iter().enumerate() {

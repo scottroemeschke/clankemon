@@ -72,7 +72,7 @@ pub const SIZES: [(u32, &str); 4] = [(150, "Small"), (210, "Normal"), (280, "Lar
 pub const BEHINDS: [(Behind, &str); 3] =
     [(Behind::Nothing, "None"), (Behind::Light, "Light"), (Behind::Dark, "Dark")];
 
-const FORMS: [(Form, &str); 3] = [(Form::Baby, "Baby"), (Form::Grown, "Grown up"), (Form::Last, "Last form")];
+const FORMS: [(Form, &str); 3] = [(Form::Baby, "Baby"), (Form::Grown, "Evolved"), (Form::Last, "Final form")];
 
 const QUIETS: [(Quiet, &str); 3] =
     [(Quiet::ForAnHour, "hour"), (Quiet::UntilTomorrow, "tomorrow"), (Quiet::End, "end")];
@@ -88,7 +88,7 @@ pub fn small(kept: &Kept, now: &Clock) -> Vec<Entry> {
 /// A break from it, or its end.
 fn quiet(kept: &Kept, now: &Clock) -> Vec<Entry> {
     match quiet::ends_at(kept, now) {
-        Some(time) => vec![Entry::item(format!("{QUIET}:end"), format!("Quiet until {time}. End it"))],
+        Some(time) => vec![Entry::item(format!("{QUIET}:end"), format!("Quiet until {time}. Turn off"))],
         None => vec![
             Entry::item(format!("{QUIET}:hour"), "Quiet for an hour"),
             Entry::item(format!("{QUIET}:tomorrow"), "Quiet until tomorrow"),
@@ -110,12 +110,15 @@ pub fn all(
     kept: &Kept,
     now: &Clock,
 ) -> Vec<Entry> {
+    if kept.setup.is_some() {
+        return during_setup(height, kept);
+    }
     let mut menu: Vec<_> = sessions.into_iter().map(|(id, text)| Entry::item(session(&id), text)).collect();
     if !menu.is_empty() {
         menu.push(Entry::Line);
     }
     if forms.is_some() {
-        menu.push(Entry::item(PAGE, "Its page"));
+        menu.push(Entry::item(PAGE, "View profile"));
         menu.push(Entry::item(CHANGE, "Change"));
         menu.push(Entry::Line);
     }
@@ -124,20 +127,16 @@ pub fn all(
     };
     menu.push(Entry::group(
         "On your desktop",
-        vec![who(false, "The egg, while one is maturing".into()), who(true, format!("Always {name}"))],
+        vec![who(false, "Show the egg while it matures".into()), who(true, format!("Always {name}"))],
     ));
     if let Some((reached, look)) = forms {
         let form = |(form, name): &(Form, &str)| match *form <= reached {
             true => Entry::check(format!("{APPEARANCE}:{name}"), *name, *form == look),
             false => Entry::grey(*name),
         };
-        menu.push(Entry::group("Appearance", FORMS.iter().map(form).collect()));
+        menu.push(Entry::group("Evolution", FORMS.iter().map(form).collect()));
     }
-    let size = |(h, name): &(u32, &str)| Entry::check(format!("{SIZE}:{h}"), *name, *h == height);
-    menu.push(Entry::group("Size", SIZES.iter().map(size).collect()));
-    let behind =
-        |(b, name): &(Behind, &str)| Entry::check(format!("{BEHIND}:{name}"), *name, *b == kept.behind);
-    menu.push(Entry::group("Background", BEHINDS.iter().map(behind).collect()));
+    menu.extend(looks(height, kept));
     menu.push(Entry::Line);
     menu.extend(quiet(kept, now));
     menu.push(Entry::Line);
@@ -154,8 +153,41 @@ pub fn all(
     menu
 }
 
+/// Its size, and what's behind it.
+fn looks(height: u32, kept: &Kept) -> [Entry; 2] {
+    let size = |(h, name): &(u32, &str)| Entry::check(format!("{SIZE}:{h}"), *name, *h == height);
+    let behind =
+        |(b, name): &(Behind, &str)| Entry::check(format!("{BEHIND}:{name}"), *name, *b == kept.behind);
+    [
+        Entry::group("Size", SIZES.iter().map(size).collect()),
+        Entry::group("Background", BEHINDS.iter().map(behind).collect()),
+    ]
+}
+
+/// The same lines in the same places, but whatever needs a finished setup is grey.
+fn during_setup(height: u32, kept: &Kept) -> Vec<Entry> {
+    let mut menu = vec![Entry::item(OPEN, "Continue setup"), Entry::Line];
+    menu.extend(["View profile", "Change", "On your desktop", "Evolution"].map(Entry::grey));
+    menu.extend(looks(height, kept));
+    menu.extend([
+        Entry::Line,
+        Entry::grey("Quiet for an hour"),
+        Entry::grey("Quiet until tomorrow"),
+        Entry::Line,
+    ]);
+    if !ON_LINUX {
+        menu.push(Entry::check(ON_TOP, "Always on top", kept.on_top));
+        menu.push(Entry::check(CAPTURES, HIDES, kept.hides_from_captures));
+    }
+    menu.extend([mute(kept), Entry::grey(STARTS), Entry::Line]);
+    menu.extend([Entry::item(SHOW_OR_HIDE, "Show or hide"), Entry::item(QUIT, "Quit")]);
+    menu
+}
+
 /// From the menu, and from the settings.
 pub fn start_with_windows(on: bool) -> Result<()> {
+    // The real one would lose its place.
+    anyhow::ensure!(!crate::separate::is_separate(), "A test copy can\u{2019}t do that.");
     autostart::turn(PROGRAM, on).inspect_err(|error| {
         log::failed("desktop", format_args!("can't change if it starts with {SYSTEM}"), error)
     })
@@ -228,8 +260,29 @@ mod tests {
         ];
         assert_eq!(lines(&Kept::default()), [begins.clone(), begins]);
         let kept = Kept { quiet_until: Quiet::ForAnHour.until(&now), ..Kept::default() };
-        let ends = vec![("Quiet until 15:40. End it".into(), Some(Choice::Quiet(Quiet::End)))];
+        let ends = vec![("Quiet until 15:40. Turn off".into(), Some(Choice::Quiet(Quiet::End)))];
         assert_eq!(lines(&kept), [ends.clone(), ends]);
+    }
+
+    #[test]
+    fn during_the_setup_only_its_looks_and_the_basics_work() {
+        let kept = Kept { setup: Some(crate::home::Step::Ai), ..Kept::default() };
+        let forms = Some((Form::Baby, Form::Baby));
+        let menu = all(vec![("1".into(), "a session".into())], "Lugg", forms, 210, &kept, &Clock::now());
+        let works = |entry: &Entry| match entry {
+            Entry::Item { text, .. } | Entry::Check { text, .. } | Entry::Group { text, .. } => {
+                Some(text.clone())
+            }
+            Entry::Grey { .. } | Entry::Line => None,
+        };
+        let works: Vec<_> = menu.iter().filter_map(works).collect();
+        let mut expected = vec!["Continue setup", "Size", "Background"];
+        if !ON_LINUX {
+            expected.extend(["Always on top", HIDES]);
+        }
+        expected.extend(["Mute all sounds", "Show or hide", "Quit"]);
+        assert_eq!(works, expected);
+        assert_eq!(choice(OPEN.into()), Some(Choice::Open));
     }
 
     #[test]
@@ -237,14 +290,14 @@ mod tests {
         let forms = Some((Form::Grown, Form::Baby));
         let menu = all(vec![], "Your clankemon", forms, 210, &Kept::default(), &Clock::now());
         let Some(Entry::Group { entries, .. }) =
-            menu.iter().find(|e| matches!(e, Entry::Group { text, .. } if text == "Appearance"))
+            menu.iter().find(|e| matches!(e, Entry::Group { text, .. } if text == "Evolution"))
         else {
             panic!("{menu:?}")
         };
         let expected = [
             Entry::check("appearance:Baby", "Baby", true),
-            Entry::check("appearance:Grown up", "Grown up", false),
-            Entry::grey("Last form"),
+            Entry::check("appearance:Evolved", "Evolved", false),
+            Entry::grey("Final form"),
         ];
         assert_eq!(entries, &expected);
         assert_eq!(choice("appearance:Baby".into()), Some(Choice::Appearance(Form::Baby)));

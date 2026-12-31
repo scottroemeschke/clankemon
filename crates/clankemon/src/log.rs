@@ -359,7 +359,13 @@ pub fn about_settings(kept: &Kept) {
 
 fn differences(kept: &Kept) -> Vec<String> {
     let all = |kept: &Kept| match serde_json::to_value(kept) {
-        Ok(serde_json::Value::Object(all)) => all,
+        Ok(serde_json::Value::Object(mut all)) => {
+            // The name of a screen says which one you have.
+            if let Some(anchor) = all.get_mut("anchor").and_then(|anchor| anchor.as_object_mut()) {
+                anchor.remove("screen");
+            }
+            all
+        }
         _ => serde_json::Map::new(),
     };
     let usual = all(&Kept::default());

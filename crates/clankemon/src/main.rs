@@ -7,11 +7,13 @@ mod actor;
 mod asking;
 mod bubbles;
 mod companion;
+mod corner;
 #[cfg_attr(not(feature = "counts"), path = "counts_off.rs")]
 mod counts;
 mod days;
 #[cfg(target_os = "macos")]
 mod dock;
+mod fonts;
 mod game;
 mod home;
 mod kept;
@@ -26,10 +28,12 @@ mod moved;
 mod music;
 mod names;
 mod options;
+mod outline;
 mod picture;
 mod pictures;
 mod quiet;
 mod saving;
+mod separate;
 mod share;
 mod sound;
 mod stage;
@@ -66,7 +70,14 @@ fn main() {
             std::process::exit(2);
         }
     };
-    let has_moved = !options.saves_nothing()
+    if let Some(folder) = &options.separate
+        && let Err(error) = separate::set_up(folder)
+    {
+        eprintln!("--separate: {error:#}");
+        std::process::exit(2);
+    }
+    let is_yours = !options.saves_nothing() && options.separate.is_none();
+    let has_moved = is_yours
         && moved::folder().unwrap_or_else(|error| {
             // Without your folder, it would look as if everything was gone.
             clankemon_desktop::tell(menu::PROGRAM, &format!("{error:#}"));
@@ -91,8 +102,11 @@ fn main() {
     if has_moved {
         moved::the_rest(home::hook_program());
     }
-    if !options.saves_nothing() {
+    if is_yours {
         std::thread::spawn(|| home::update_beside_prompt(None));
+        if let Err(error) = clankemon_desktop::autostart::renew(menu::PROGRAM) {
+            log::failed("desktop", "can't renew how it starts with the system", &error);
+        }
     }
     // Our windows need a few icons.
     let program = platform().with_assets(menu_window::Icons);

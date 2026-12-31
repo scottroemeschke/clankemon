@@ -10,7 +10,10 @@ use windows::{
 const KEY: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Run");
 
 pub fn is_on(name: &str) -> bool {
-    command().is_ok_and(|command| read(name) == Some(command))
+    // Before the program could tell who started it, there was only its path.
+    let ours =
+        |now: String| program().is_ok_and(|program| now == program || Ok(now) == command().map_err(|_| ()));
+    read(name).is_some_and(ours)
 }
 
 /// Whether there's one with this name, for whatever program. For `moved.rs`.
@@ -22,9 +25,18 @@ pub fn turn(name: &str, on: bool) -> Result<()> {
     set(name, if on { Some(command()?) } else { None })
 }
 
+/// One that starts this program, from before there was [`crate::AT_LOGIN`], gets it. Any other stays as it is.
+pub fn renew(name: &str) -> Result<()> {
+    if read(name) == Some(program()?) { turn(name, true) } else { Ok(()) }
+}
+
 /// In quotes, because the path can have spaces.
-fn command() -> Result<String> {
+fn program() -> Result<String> {
     Ok(format!("\"{}\"", std::env::current_exe()?.display()))
+}
+
+fn command() -> Result<String> {
+    Ok(format!("{} {}", program()?, crate::AT_LOGIN))
 }
 
 fn read(name: &str) -> Option<String> {
@@ -72,6 +84,23 @@ mod tests {
         assert_eq!(read(name).as_deref(), Some("\"C:\\a b\\x.exe\""));
         set(name, None).unwrap();
         assert_eq!(read(name), None);
+        set(name, None).unwrap();
+    }
+
+    #[test]
+    fn only_an_old_one_of_ours_is_renewed() {
+        let name = "Clankemon test of an old one";
+        let renewed = |before: Option<String>| {
+            set(name, before).unwrap();
+            renew(name).unwrap();
+            read(name)
+        };
+        let ours = Some(command().unwrap());
+        assert_eq!(renewed(Some(program().unwrap())), ours);
+        assert_eq!(renewed(ours.clone()), ours);
+        let other = Some("\"C:\\a b\\x.exe\"".to_string());
+        assert_eq!(renewed(other.clone()), other);
+        assert_eq!(renewed(None), None, "you turned it off");
         set(name, None).unwrap();
     }
 }

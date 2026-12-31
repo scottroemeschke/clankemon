@@ -9,22 +9,26 @@
 | Line | What it does | Status |
 |---|---|---|
 | **One line for each session,** such as *checkout-api needs you* | Brings the window of that session to the front. With two in the same project, it adds the start of your first message | Works. If it can't find the window, it says "I can't find that window." |
-| **Its page** | Opens [its page](creature-page.md) in the window | Works |
+| **View profile** | Opens [its page](creature-page.md) in the window | Works |
 | **Change** | Opens [the chooser](window.md#the-chooser), to take another clankemon | Works |
-| **On your desktop** | *The egg, while one is maturing*, or always your clankemon | Works |
-| **Appearance** | Baby, Grown up or Last form. What it hasn't reached is greyed out | Works |
+| **On your desktop** | *Show the egg while it matures*, or always your clankemon | Works |
+| **Evolution** | Baby, Evolved or Final form. What it hasn't reached is greyed out | Works |
 | **Size** | Small, Normal, Large or Very large | Works |
 | **Background** | None, Light or Dark | Works |
-| **Quiet for an hour,** or **Quiet until tomorrow** | [A break from it](#quiet-for-a-while). While it's quiet, there's one line instead: *Quiet until 15:40. End it* | Works. We tried it on Windows |
+| **Quiet for an hour,** or **Quiet until tomorrow** | [A break from it](#quiet-for-a-while). While it's quiet, there's one line instead: *Quiet until 15:40. Turn off* | Works. We tried it on Windows |
 | **Always on top** | On at first | Works |
 | **Hide in screenshots and screen sharing** | Off at first. When it's on, only you see it | Works |
 | **Mute all sounds** | Has a check mark while nothing makes a sound. [The settings](talking.md#what-you-can-turn-off) also have music and chirps on their own | Works |
 | **Start with Windows** | On or off | Works |
 | **Open Clankemon** | Opens [the window](window.md) | Works |
-| **Show or hide** | Hides it, or shows it again | Works |
+| **Show or hide** | Hides it, or shows it again, also [while no agent runs](desktop.md#while-no-agent-runs) | Works |
 | **Quit** | Ends the program | Works |
 
-**What you choose here is also in [the settings](window.md#settings).** Only *Appearance* is on [its page](creature-page.md).
+**What you choose here is also in [the settings](window.md#settings).** Only *Evolution* is on [its page](creature-page.md).
+
+### During the first start
+
+**Until [the first start](first-start.md) is done, only a few lines work:** *Continue setup*, *Size*, *Background*, *Always on top*, *Hide in screenshots and screen sharing*, *Mute all sounds*, *Show or hide* and *Quit*. The others are greyed out, and there are no sessions. Linux has no *Always on top* and no *Hide in screenshots and screen sharing*. A double click opens the step where you were.
 
 ## The icon next to the clock
 
@@ -48,7 +52,7 @@
 | **An agent needs you** | It raises its hand, with the "!" and the orange dot in the tray. There's no bubble and no sound |
 
 - **One kind of bubble still comes:** when [your clankemon can't be saved](saving.md#when-it-cant-save), or [are from a copy](saving.md#when-it-had-to-take-a-copy). It has no sound.
-- **What you click on still works:** *Hear it* plays, and *Hatch it now* hatches the egg, without a sound or a bubble. If it can't find the window of a session, it says so.
+- **What you click on still works:** the speaker plays, and *Hatch now* hatches the egg, without a sound or a bubble. If it can't find the window of a session, it says so.
 - **It goes on after a restart.**
 - **After midnight, *until tomorrow* is the same morning.** After 5, it's the next one, because nobody wants a break of a few minutes.
 

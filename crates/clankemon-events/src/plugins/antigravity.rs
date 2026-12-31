@@ -18,11 +18,11 @@ pub const HARNESS: Harness = Harness {
     id: ROW.id,
     name: "Antigravity",
     update: "agy update",
-    how: "adds a few lines to its hooks",
-    waits: "Antigravity waits until our program is done. That takes a few thousandths of a second, and never longer than \
-            a second. It wants an answer, so our program says {}, which means that it has nothing to say.",
-    after_connecting: "Sessions that are already open need a restart.",
-    limits: "It tells us when it has a question for you, but not when it needs your permission, or when you stop it.",
+    how: "Adds hooks to Antigravity",
+    waits: "Antigravity waits for the hooks, usually a few milliseconds and never more than a second. They answer \
+            with {}, which changes nothing.",
+    after_connecting: "Restart open sessions.",
+    limits: "Clankemon can tell when Antigravity asks you a question, but not when it needs permission or when you stop it.",
     answer: "{}",
     command: "agy",
     // The first version whose reports say which event they're about.

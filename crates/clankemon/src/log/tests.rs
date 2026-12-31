@@ -334,6 +334,9 @@ fn only_what_you_changed_is_in_it() {
     assert_eq!(differences(&Kept::default()), Vec::<String>::new());
     let kept = Kept { on_top: false, music_volume: 0.7, screen: Some("x".into()), ..Kept::default() };
     assert_eq!(differences(&kept), ["on_top false", "music_volume 0.7"]);
+    let anchor = crate::corner::Anchor { screen: Some("DELL".into()), ..Default::default() };
+    let kept = Kept { anchor: Some(anchor), ..Kept::default() };
+    assert_eq!(differences(&kept), ["anchor {corner:bottom_right,margin:medium}"]);
 }
 
 #[test]

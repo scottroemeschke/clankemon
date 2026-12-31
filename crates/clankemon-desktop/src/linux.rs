@@ -16,9 +16,9 @@ use gpui::{Bounds, Point, Window, point, size};
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 
 use crate::{
-    Entry, Near, Spot, TRAY_ICON, linux_settings,
+    Entry, Monitor, Near, Spot, TRAY_ICON, linux_settings,
     linux_tray::Tray,
-    linux_x11::{Mouse, Part, screen_at, solid_parts, x},
+    linux_x11::{Mouse, Part, screen_at, solid_parts, without_panels, x},
 };
 
 /// How often it looks what the other windows do.
@@ -65,6 +65,7 @@ pub struct Desktop {
     tray: Tray,
     cell: i32,
     hidden_by_you: bool,
+    rests: bool,
     something_is_fullscreen: bool,
     shown: bool,
     looked: Instant,
@@ -102,6 +103,7 @@ impl Desktop {
             tray: Tray::new(name, tray_menu),
             cell: ((CELL * window.scale_factor()).round() as i32).max(2),
             hidden_by_you: false,
+            rests: false,
             something_is_fullscreen: false,
             shown: true,
             looked: Instant::now(),
@@ -142,6 +144,30 @@ impl Desktop {
         self.tray.set_picture(picture);
     }
 
+    /// Hides it while nothing happens, without changing what you chose.
+    pub fn rest(&mut self, rests: bool) {
+        self.rests = rests;
+    }
+
+    pub fn rests(&self) -> bool {
+        self.rests
+    }
+
+    /// Where the window is, in the pixels of [`screens`].
+    pub fn area(&self) -> Option<Bounds<i32>> {
+        x()?.area(self.window?)
+    }
+
+    /// Puts it there, in the pixels of [`screens`]. When you call what you get is the same as for `resize`.
+    pub fn move_to(&self, to: Bounds<i32>) -> impl FnOnce() + 'static {
+        self.place(to)
+    }
+
+    /// You chose *Show or hide*, and not something else that hides it for a while.
+    pub fn is_hidden_by_you(&self) -> bool {
+        self.hidden_by_you
+    }
+
     pub fn toggle_hidden(&mut self) {
         self.hidden_by_you = !self.hidden_by_you;
     }
@@ -154,13 +180,13 @@ impl Desktop {
     /// Hides or shows the window when needed, and says if it can be seen now. It hides while an X11 program is in
     /// full screen.
     pub fn is_visible(&mut self) -> bool {
-        let (Some(x), Some(window)) = (x(), self.window) else { return !self.hidden_by_you };
+        let (Some(x), Some(window)) = (x(), self.window) else { return !self.hidden_by_you && !self.rests };
         let looks = self.looked.elapsed() > LOOKS;
         if looks {
             self.looked = Instant::now();
             self.something_is_fullscreen = x.something_is_fullscreen();
         }
-        let show = !self.hidden_by_you && !self.something_is_fullscreen;
+        let show = !self.hidden_by_you && !self.rests && !self.something_is_fullscreen;
         if show != self.shown {
             self.shown = show;
             x.show(window, show);
@@ -312,6 +338,16 @@ pub fn spot(at: Option<Point<i32>>) -> Option<Spot> {
     Some(Spot { at, screen: screen_at(&x.screens(), at)?, scale, text: 1.0 })
 }
 
+/// All of your screens, the main one first. Nothing without X11.
+pub fn screens() -> Vec<Monitor> {
+    let (Some(x), Some(scale)) = (x(), scale()) else { return Vec::new() };
+    let free = x.free_area();
+    let all = x.named_screens().into_iter().enumerate();
+    let about =
+        |(i, (name, area))| Monitor { name, area, free: without_panels(area, free), scale, is_main: i == 0 };
+    all.map(about).collect()
+}
+
 /// Whether the desktop shows animations.
 pub fn has_animations() -> bool {
     linux_settings::has_animations()
@@ -364,7 +400,14 @@ impl Popup {
         Some(Near { mouse: mouse.at - area.origin, clicked, left })
     }
 
-    /// Clicks never go through it. This only hears if your mouse is away from the menu.
+    /// For one that's only there to be seen: every click goes to whatever is below it.
+    pub fn never_takes_clicks(&self) {
+        if let (Some(x), Some(window)) = (x(), self.window) {
+            x.take_clicks(window, &[]);
+        }
+    }
+
+    /// Clicks don't go through it. This only hears if your mouse is away from the menu.
     pub fn let_clicks_through(&mut self, through: bool) {
         self.away = through.then(|| self.away.unwrap_or_else(Instant::now));
     }

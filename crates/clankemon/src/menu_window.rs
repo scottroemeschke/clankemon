@@ -88,9 +88,9 @@ impl AssetSource for Icons {
 fn icon(text: &str) -> Option<&'static str> {
     const ICONS: [(&str, &str); 14] = [
         ("On your desktop", "egg"),
-        ("Its page", "paw-print"),
+        ("View profile", "paw-print"),
         ("Change", "arrow-left-right"),
-        ("Appearance", "sprout"),
+        ("Evolution", "sprout"),
         ("Size", "scaling"),
         ("Background", "palette"),
         ("Quiet", "moon"),
@@ -753,6 +753,7 @@ impl Render for MenuWindow {
             .relative()
             .track_focus(&self.focus)
             .on_key_down(cx.listener(Self::key))
+            .font_family(crate::fonts::TEXT)
             .text_size(px(TEXT * self.spot.text))
             .children(panels)
     }
@@ -853,7 +854,7 @@ mod tests {
 
     #[test]
     fn all_its_icons_are_there() {
-        for name in ["Size", "Quit", "Its page", "Mute all sounds", "Appearance", STARTS, HIDES] {
+        for name in ["Size", "Quit", "View profile", "Mute all sounds", "Evolution", STARTS, HIDES] {
             let path = format!("icons/{}.svg", icon(name).unwrap());
             assert!(matches!(Icons.load(&path), Ok(Some(_))), "{path}");
         }

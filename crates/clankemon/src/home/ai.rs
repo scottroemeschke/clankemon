@@ -3,8 +3,7 @@
 use clankemon_mind::{Key, Model, OpenRouter, Per, Problem, Settings, Uses, dollars_for_1000_turns};
 use gpui::{
     AnyElement, App, AppContext as _, Context, Div, Entity, FontWeight, IntoElement, ParentElement as _,
-    SharedString, StatefulInteractiveElement as _, Styled as _, Subscription, Window, div,
-    prelude::FluentBuilder as _, px, rgb,
+    SharedString, StatefulInteractiveElement as _, Styled as _, Subscription, Window, div, px, rgb,
 };
 use gpui_kit::component::{
     ActiveTheme as _, Disableable as _, IndexPath,
@@ -19,7 +18,7 @@ use super::{
     Home,
     parts::{self, button, card, note, strong, text_of},
 };
-use crate::{counts, game::Game, log, look, updates};
+use crate::{game::Game, log, look};
 
 const WAYS: [(Uses, &str); 4] = [
     (Uses::OpenRouter, "OpenRouter"),
@@ -29,12 +28,13 @@ const WAYS: [(Uses, &str); 4] = [
 ];
 /// What needs AI. All of it is in `docs/program/ai-model.md`.
 const MISSED: [&str; 3] = [
-    "Eggs that fit your work. It guesses from words, and that\u{2019}s right about 6 times out of 10.",
-    "Dreams about a kind of work. They use the same guess, so some of your work doesn\u{2019}t count.",
-    "Where an egg is from. It only says the day, and not the kind of work or the folder.",
+    "Eggs are chosen by keywords in your messages. This matches your work about 60% of the time.",
+    "Dreams about a kind of work may miss some of your work.",
+    "Eggs only show the date you found them, not the kind of work or the folder.",
 ];
-const STAYS: &str = "Everything else. You find just as many eggs, and growing up, breeding and your desktop stay \
-                     the same.";
+const STAYS: &str = "Everything else works the same, and you find just as many eggs.";
+const WHY: &str = "It identifies the kind of work you do, which decides the eggs you find. Without one, Clankemon \
+                   guesses from keywords and is right about 60% of the time.";
 const FIELD: f32 = 520.;
 /// Nobody ever sees a key again, only that there is one.
 const HIDDEN: &str =
@@ -105,6 +105,8 @@ enum Test {
     Running,
     Works,
     Failed(Problem),
+    /// What's in the clipboard isn't a key, so nothing was tried.
+    NoKeyToPaste(&'static str),
 }
 
 impl Ai {
@@ -164,7 +166,8 @@ impl Ai {
 }
 
 impl Home {
-    pub(super) fn ai(&self, cx: &mut Context<Self>) -> Div {
+    /// During the setup, it also says why, and there are no costs yet.
+    pub(super) fn ai(&self, is_setup: bool, cx: &mut Context<Self>) -> Div {
         let game = self.game.read(cx);
         let ai = game.ai().clone();
         let problem = match &self.ai.test {
@@ -180,6 +183,7 @@ impl Home {
         let ways = parts::segments("ways", &WAYS.map(|(_, name)| name), chosen, choose, cx);
         let result = match (&self.ai.test, &problem) {
             (Test::Works, _) => Some(text_of("It works.", 12.5).text_color(rgb(look::GOOD))),
+            (Test::NoKeyToPaste(text), _) => Some(text_of(*text, 12.5).text_color(rgb(look::BAD))),
             (_, Some(problem)) => Some(text_of(says(problem, ai.uses), 12.5).text_color(rgb(look::BAD))),
             _ => None,
         };
@@ -194,11 +198,12 @@ impl Home {
             Uses::Nothing => None,
             Uses::OpenRouter => {
                 let key = Input::new(&own.openrouter_key).mask_toggle();
+                let paste = self.paste(Uses::OpenRouter, cx);
                 let get = parts::link("get-a-key", "Get a key", cx)
                     .on_click(|_, _, cx| cx.open_url("https://openrouter.ai/keys"));
                 let is_ours = ai.openrouter.decides == OpenRouter::default().decides;
                 let ours = (!is_ours).then(|| {
-                    parts::link("ours", "Take ours again", cx).on_click(cx.listener(|this, _, window, cx| {
+                    parts::link("ours", "Use the default", cx).on_click(cx.listener(|this, _, window, cx| {
                         let ours = OpenRouter::default().decides;
                         this.save_ai(|new| new.openrouter.decides = ours, window, cx);
                         this.show_models(window, cx);
@@ -210,10 +215,10 @@ impl Home {
                 let model = Combobox::new(&own.decides).search_placeholder("Search");
                 Some(vec![
                     field(
-                        "Your key",
+                        "API key",
                         key,
                         has_wrong_key,
-                        vec![test.into_any_element(), get.into_any_element()],
+                        vec![paste.into_any_element(), test.into_any_element(), get.into_any_element()],
                         cx,
                     )
                     .children(result),
@@ -233,31 +238,40 @@ impl Home {
             ]),
             Uses::Compatible => {
                 let key = Input::new(&own.compatible_key).mask_toggle();
+                let paste = self.paste(Uses::Compatible, cx);
                 Some(vec![
                     field("Address", Input::new(&own.url), false, vec![], cx),
                     field("Model", Input::new(&own.model), false, vec![], cx),
-                    field("Key", key, has_wrong_key, vec![test.into_any_element()], cx).children(result),
+                    field(
+                        "API key",
+                        key,
+                        has_wrong_key,
+                        vec![paste.into_any_element(), test.into_any_element()],
+                        cx,
+                    )
+                    .children(result),
                 ])
             }
         };
         let fields = fields
             .map(|fields| card(cx).p(px(20.)).pb(px(24.)).flex().flex_col().gap(px(20.)).children(fields));
-        let costs = matches!(ai.uses, Uses::OpenRouter | Uses::Compatible).then(|| self.costs(cx));
+        let costs = matches!(ai.uses, Uses::OpenRouter | Uses::Compatible).then(|| self.costs(is_setup, cx));
+        let why = is_setup.then(|| {
+            card(cx).p(px(20.)).child(strong("Why do you need an AI model?")).child(plain(WHY).pt(px(6.)))
+        });
         v_flex()
             .gap(px(16.))
-            .child(
-                note("It finds out what you worked on. That decides which eggs you find.", cx)
-                    .text_size(px(13.)),
-            )
+            .children(why)
+            .children((!is_setup).then(|| {
+                note("Identifies the kind of work you do, which decides the eggs you find.", cx)
+                    .text_size(px(13.))
+            }))
             .child(h_flex().child(ways))
+            .children(how_it_works(ai.uses).map(|text| note(text, cx).text_size(px(13.)).max_w(px(700.))))
             .children(fields)
             .children((ai.uses == Uses::Nothing).then(|| without_ai(cx)))
             .children(costs)
-            .child(
-                note(what_leaves(ai.uses, counts::is_there(cx) || updates::is_there(cx)), cx)
-                    .max_w(px(700.))
-                    .pt(px(2.)),
-            )
+            .child(note(what_leaves(ai.uses), cx).max_w(px(700.)).pt(px(2.)))
     }
 
     /// In dollars, for one agent and 40 hours a week.
@@ -269,8 +283,41 @@ impl Home {
         }
     }
 
+    /// Takes the key from the clipboard, so that nobody has to see it. One for OpenRouter is tried out right away.
+    fn paste(&self, uses: Uses, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+        button("paste", "Paste").outline().accessibility_label("Paste the API key").on_click(cx.listener(
+            move |this, _, window, cx| {
+                let text = cx.read_from_clipboard().and_then(|item| item.text()).unwrap_or_default();
+                let Some(key) = key_in(&text, uses) else {
+                    this.ai.test = Test::NoKeyToPaste(match uses {
+                        Uses::OpenRouter => {
+                            "There\u{2019}s no OpenRouter key in the clipboard. It starts with sk-or-."
+                        }
+                        _ => "There\u{2019}s no API key in the clipboard.",
+                    });
+                    return cx.notify();
+                };
+                let (key, input) = (
+                    key.to_string(),
+                    match uses {
+                        Uses::OpenRouter => this.ai.openrouter_key.clone(),
+                        _ => this.ai.compatible_key.clone(),
+                    },
+                );
+                input.update(cx, |input, cx| input.set_value(key, window, cx));
+                // Saving does nothing if it's the key that you have already.
+                this.ai.test = Test::No;
+                cx.notify();
+                match uses {
+                    Uses::OpenRouter => this.test(window, cx),
+                    _ => this.save_ai(|_| {}, window, cx),
+                }
+            },
+        ))
+    }
+
     /// What it has cost, and when it stops.
-    fn costs(&self, cx: &mut Context<Self>) -> Div {
+    fn costs(&self, is_setup: bool, cx: &mut Context<Self>) -> Div {
         let game = self.game.read(cx);
         let (uses, limit, today) = (game.ai().uses, game.ai().limit, crate::game::now().day);
         let is_over = game.is_over_limit();
@@ -284,27 +331,31 @@ impl Home {
         let chosen = Per::ALL.iter().position(|per| *per == limit.per);
         let pers = parts::segments("per", &["a day", "a week", "a month", "a year"], chosen, choose, cx);
         let dollars = Input::new(&self.ai.limit).prefix(text_of("$", 13.));
-        let then = match is_over {
-            true => format!("You\u{2019}ve reached it, so it guesses until the next {}", limit.per.name()),
-            false => "After that, it guesses".into(),
-        };
-        let then = note(then, cx).when(is_over, |d| d.text_color(rgb(look::WARN)));
+        let dollars = div().w(px(if limit.dollars.is_some() { 80. } else { 110. })).child(dollars);
+        let question = parts::link("at-the-limit", "What happens if I hit the limit?", cx).text_size(px(13.));
+        let question = question.on_click(cx.listener(|this, _, _, cx| {
+            this.shows_limit = !this.shows_limit;
+            cx.notify();
+        }));
+        let answer = self.shows_limit.then(|| note(at_the_limit(uses, limit.per), cx).pt(px(10.)));
+        let row = h_flex().flex_wrap().gap(px(12.)).child(strong("Limit")).child(dollars);
+        if is_setup {
+            let per = text_of(format!("a {}", limit.per.name()), 13.);
+            let row = row.child(per).child(div().flex_1()).child(question);
+            return card(cx).px(px(20.)).py(px(16.)).child(row).children(answer);
+        }
+        let reached = is_over.then(|| {
+            note(format!("Limit reached. Guessing from keywords until the next {}.", limit.per.name()), cx)
+                .text_color(rgb(look::WARN))
+                .pt(px(10.))
+        });
         card(cx)
             .p(px(20.))
-            .child(strong("Cost and limit"))
+            .child(strong("Cost so far"))
             .child(h_flex().pt(px(10.)).flex_wrap().gap_y(px(8.)).children(so_far))
-            .child(
-                h_flex()
-                    .pt(px(18.))
-                    .flex_wrap()
-                    .gap(px(12.))
-                    .child(text_of("Stop asking after", 13.))
-                    .child(div().w(px(if limit.dollars.is_some() { 80. } else { 110. })).child(dollars))
-                    .child(pers)
-                    .child(div().flex_1())
-                    .child(then),
-            )
-            .child(note(what_counts(uses), cx).pt(px(12.)))
+            .child(row.pt(px(18.)).child(pers).child(div().flex_1()).child(question))
+            .children(reached)
+            .children(answer)
     }
 
     /// Saves what's in the fields now, and what `change` does on top.
@@ -457,49 +508,73 @@ fn says(problem: &Problem, uses: Uses) -> String {
         Problem::WrongKey => format!("{who} doesn\u{2019}t accept this key."),
         _ => problem.to_string(),
     };
-    format!("{what} Until it works, your eggs are guessed.")
+    format!("{what} Until this works, Clankemon guesses from keywords.")
 }
 
-/// The limit is only as good as what the service says about its costs.
-fn what_counts(uses: Uses) -> &'static str {
+fn at_the_limit(uses: Uses, per: Per) -> String {
+    let text = format!(
+        "Clankemon stops using the AI model until the next {} and guesses from keywords. You still find eggs.",
+        per.name()
+    );
     match uses {
-        Uses::OpenRouter => "It can only count what the service reports. OpenRouter does report its costs.",
-        _ => {
-            "It can only count what the service reports. If yours reports no cost, the limit may never be \
-             reached."
+        Uses::OpenRouter => text,
+        // The limit is only as good as what the service says about its costs.
+        _ => text + " If your service doesn\u{2019}t report costs, the limit is never reached.",
+    }
+}
+
+fn how_it_works(uses: Uses) -> Option<&'static str> {
+    Some(match uses {
+        Uses::OpenRouter => {
+            "OpenRouter offers many AI models with one account. Create an account, add credit, then create a key and \
+             paste it here."
         }
+        Uses::Local => {
+            "Runs a model on your computer with Ollama, LM Studio or a similar program. It\u{2019}s free. Start the \
+             program, then enter its address and the model\u{2019}s name."
+        }
+        Uses::Compatible => {
+            "Works with any service that has an OpenAI-compatible API. Enter its address, the model\u{2019}s name \
+             and your key."
+        }
+        Uses::Nothing => return None,
+    })
+}
+
+fn what_leaves(uses: Uses) -> &'static str {
+    match uses {
+        Uses::OpenRouter => {
+            "Sends parts of your messages and replies to OpenRouter and the model\u{2019}s provider. Detected keys and \
+             passwords are removed."
+        }
+        Uses::Compatible => {
+            "Sends parts of your messages and replies to this address. Detected keys and passwords are removed."
+        }
+        Uses::Local | Uses::Nothing => "Your messages stay on this computer.",
     }
 }
 
-/// Once we may count or look for updates, "nothing" isn't true anymore. What that sends is explained next to its switch.
-fn what_leaves(uses: Uses, sends_else: bool) -> String {
-    let nothing = if sends_else { "nothing about your work" } else { "nothing" };
-    let to = |whom: &str| {
-        format!(
-            "Your messages and your agent\u{2019}s answers go to {whom}, without keys and passwords. With AI off, \
-             {nothing} leaves this computer."
-        )
-    };
-    match uses {
-        Uses::OpenRouter => to("OpenRouter, and from there to whoever runs your model"),
-        Uses::Compatible => to("this address"),
-        Uses::Local => format!("N{} leaves this computer, and it costs nothing.", &nothing[1..]),
-        Uses::Nothing => format!("N{} leaves this computer.", &nothing[1..]),
-    }
+/// The key in this text, if it can be one. Whatever else is in the clipboard isn't sent anywhere.
+fn key_in(text: &str, uses: Uses) -> Option<&str> {
+    let text = text.trim();
+    let is_one = (8..=300).contains(&text.len()) && text.chars().all(|c| c.is_ascii_graphic());
+    (is_one && (uses != Uses::OpenRouter || text.starts_with("sk-or-"))).then_some(text)
+}
+
+fn plain(text: &'static str) -> Div {
+    text_of(text, 13.).line_height(px(20.))
 }
 
 /// What you miss when it's off, and what you don't.
 fn without_ai(cx: &App) -> Div {
-    let line = |text: &'static str| text_of(text, 13.).line_height(px(20.));
     card(cx)
         .p(px(20.))
         .flex()
         .flex_col()
         .gap(px(8.))
-        .child(strong("What you miss without AI"))
-        .children(MISSED.map(line))
-        .child(strong("What still works").pt(px(10.)))
-        .child(line(STAYS))
+        .child(strong("Without an AI model"))
+        .children(MISSED.map(plain))
+        .child(plain(STAYS))
 }
 
 /// For an estimate, so without exact numbers.
@@ -518,5 +593,20 @@ fn money(dollars: f64) -> String {
         d if d < 0.001 => "Under 0.1 cents".into(),
         d if d < 1.0 => format!("{:.1} cents", d * 100.0),
         d => format!("${d:.2}"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_key_is_taken_from_the_clipboard() {
+        assert_eq!(key_in("  sk-or-v1-0123456789\n", Uses::OpenRouter), Some("sk-or-v1-0123456789"));
+        for text in ["", "sk-or-", "sk-ant-0123456789", "sk-or-v1 my secret diary", "sk-or-v1-0123\n456789"] {
+            assert_eq!(key_in(text, Uses::OpenRouter), None, "{text}");
+        }
+        assert_eq!(key_in("any-0123456789", Uses::Compatible), Some("any-0123456789"));
+        assert_eq!(key_in("two words", Uses::Compatible), None);
     }
 }

@@ -39,8 +39,8 @@ pub use system::has_x11;
 pub use system::on_reopen;
 
 pub use system::{
-    Desktop, Menu, Popup, bring_to_front, darken_title_bar, has_animations, let_others_come_to_front, spot,
-    tell, tray_size,
+    Desktop, Menu, Popup, bring_to_front, darken_title_bar, has_animations, let_others_come_to_front,
+    screens, spot, tell, tray_size,
 };
 
 /// What people call the system that this runs on.
@@ -65,6 +65,9 @@ pub fn stays(program: &Path) -> anyhow::Result<()> {
 fn is_in_passing(program: &Path) -> bool {
     program.starts_with("/Volumes") || program.components().any(|part| part.as_os_str() == "AppTranslocation")
 }
+
+/// The program gets this when the system starts it, and not you.
+pub const AT_LOGIN: &str = "--at-login";
 
 /// How wide and high the tray icon is, if nobody asks [`tray_size`].
 pub const TRAY_ICON: u32 = 32;
@@ -123,6 +126,19 @@ pub struct Spot {
     pub text: f32,
 }
 
+/// One of your screens, in the same pixels as [`Spot`].
+#[derive(Clone, Debug, PartialEq)]
+pub struct Monitor {
+    /// It stays the same after a restart.
+    pub name: String,
+    pub area: Bounds<i32>,
+    /// Without the taskbar or the Dock.
+    pub free: Bounds<i32>,
+    /// How many of these pixels a logical one has on this screen.
+    pub scale: f32,
+    pub is_main: bool,
+}
+
 /// What the mouse does near a [`Popup`].
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Near {
@@ -144,6 +160,9 @@ pub mod autostart {
         false
     }
     pub fn turn(_: &str, _: bool) -> anyhow::Result<()> {
+        Ok(())
+    }
+    pub fn renew(_: &str) -> anyhow::Result<()> {
         Ok(())
     }
 }

@@ -26,7 +26,7 @@ use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use tray_icon::menu::{ContextMenu as _, Menu as NativeMenu};
 
 use crate::{
-    Entry, Near, Spot,
+    Entry, Monitor, Near, Spot,
     native::{self, POINTS, Tray},
 };
 
@@ -35,6 +35,7 @@ pub struct Desktop {
     tray: Tray,
     clicks_go_through: bool,
     hidden_by_you: bool,
+    rests: bool,
     shown: bool,
 }
 
@@ -77,6 +78,7 @@ impl Desktop {
             tray: Tray::new(name, tray_menu),
             clicks_go_through: false,
             hidden_by_you: false,
+            rests: false,
             shown: true,
         };
         it.hide_from_captures(!show_in_captures);
@@ -122,6 +124,38 @@ impl Desktop {
         self.tray.set_picture(picture);
     }
 
+    /// Hides it while nothing happens, without changing what you chose.
+    pub fn rest(&mut self, rests: bool) {
+        self.rests = rests;
+    }
+
+    pub fn rests(&self) -> bool {
+        self.rests
+    }
+
+    /// Where the window is, in the pixels of [`screens`].
+    pub fn area(&self) -> Option<Bounds<i32>> {
+        let high = main_height(&NSScreen::screens(main_thread()).to_vec());
+        Some(from_top(self.window.frame(), high))
+    }
+
+    /// Puts it there, in the pixels of [`screens`]. When you call what you get is the same as for `resize`.
+    pub fn move_to(&self, to: Bounds<i32>) -> impl FnOnce() + 'static {
+        let window = self.window.clone();
+        move || {
+            let high = main_height(&NSScreen::screens(main_thread()).to_vec());
+            let [x, y, width, height] =
+                [to.origin.x, to.origin.y, to.size.width, to.size.height].map(f64::from);
+            let to = NSRect::new(NSPoint::new(x, high - y - height), NSSize::new(width, height));
+            window.setFrame_display(to, true);
+        }
+    }
+
+    /// You chose *Show or hide*, and not something else that hides it for a while.
+    pub fn is_hidden_by_you(&self) -> bool {
+        self.hidden_by_you
+    }
+
     pub fn toggle_hidden(&mut self) {
         self.hidden_by_you = !self.hidden_by_you;
     }
@@ -129,7 +163,7 @@ impl Desktop {
     /// Hides or shows the window when needed, and says if it can be seen now. It can't while a program is in full
     /// screen, while your screen is locked, or when other windows cover all of it.
     pub fn is_visible(&mut self) -> bool {
-        let show = !self.hidden_by_you;
+        let show = !self.hidden_by_you && !self.rests;
         if show != self.shown {
             self.shown = show;
             later(&self.window, move |window| match show {
@@ -309,6 +343,32 @@ pub fn spot(at: Option<Point<i32>>) -> Option<Spot> {
         scale: 1.0,
         text: 1.0,
     })
+}
+
+/// From how macOS counts to how we count: from the upper left corner of the main screen, which is this `high`.
+fn from_top(it: NSRect, high: f64) -> Bounds<i32> {
+    let top = high - it.origin.y - it.size.height;
+    Bounds {
+        origin: point(it.origin.x.round() as i32, top.round() as i32),
+        size: size(it.size.width.round() as i32, it.size.height.round() as i32),
+    }
+}
+
+/// All of your screens, the main one first.
+pub fn screens() -> Vec<Monitor> {
+    let screens = NSScreen::screens(main_thread()).to_vec();
+    let high = main_height(&screens);
+    let about = |(i, screen): (usize, &Retained<NSScreen>)| {
+        let area = from_top(screen.frame(), high);
+        Monitor {
+            name: format!("{}x{} at {}, {}", area.size.width, area.size.height, area.origin.x, area.origin.y),
+            area,
+            free: from_top(screen.visibleFrame(), high),
+            scale: 1.0,
+            is_main: i == 0,
+        }
+    };
+    screens.iter().enumerate().map(about).collect()
 }
 
 /// Whether macOS shows animations. In its settings, that's under *Accessibility*, *Reduce motion*.

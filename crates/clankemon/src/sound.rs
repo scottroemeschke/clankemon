@@ -73,7 +73,7 @@ fn volume_of_music(kept: &Kept) -> f32 {
 
 /// What a button says that plays one. It never turns all sounds on without saying so.
 pub fn hear_it(cx: &App) -> &'static str {
-    if kept::get(cx).sounds { "Hear it" } else { "Turn sounds on and hear it" }
+    if kept::get(cx).sounds { "Play sound" } else { "Turn on sounds and play" }
 }
 
 /// You clicked on a button with [`hear_it`], so it always plays. It replaces the cry before it.

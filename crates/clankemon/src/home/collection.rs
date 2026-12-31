@@ -47,11 +47,11 @@ pub const ORDERS: [(Order, &str); 4] =
 type Filter = (&'static str, fn(&Creature) -> bool);
 
 const FILTERS: [Filter; 5] = [
-    ("Grown up", |it| it.form != Reached::Baby),
+    ("Evolved", |it| it.form != Reached::Baby),
     ("Holo", Creature::is_holo),
     ("Rare colors", |it| it.has_rare_colors),
-    ("Has a trait", |it| !it.traits.is_empty()),
-    ("Children", |it| it.parents().is_some()),
+    ("Rare traits", |it| !it.traits.is_empty()),
+    ("Hybrids", |it| it.species.is_hybrid()),
 ];
 
 /// How wide one kind is on its card, at least. The cards fill the page, so it's often more.
@@ -149,14 +149,15 @@ impl Home {
         let (have, all) = (known_kinds(game), game.catalog.kinds.len());
         let mine = game.world.creatures().len();
         let mut tabs = vec![Tab::Kinds, Tab::Yours];
-        let mut labels = vec![format!("Kinds  {have} of {all}"), format!("Yours  {mine}")];
+        let mut labels = vec![("All", format!("{have} of {all}")), ("Collected", mine.to_string())];
         if game.catalog.breeding >= Breeding::SameGroup {
             let children = game.world.creatures().iter().filter(|it| it.species.is_hybrid()).count();
             tabs.push(Tab::Children);
-            labels.push(format!("Children  {children}"));
+            labels.push(("Hybrids", children.to_string()));
         }
         let chosen = tabs.iter().position(|t| *t == tab).unwrap_or_default();
-        let labels = labels.into_iter().map(|label| (label.into(), false)).collect();
+        let labels =
+            labels.into_iter().map(|(label, count)| (label.into(), Some(count.into()), false)).collect();
         let choose = cx.listener(move |this: &mut Self, i: &usize, window, cx| {
             this.show(Page::Collection(tabs[*i]), window, cx);
         });
@@ -167,7 +168,7 @@ impl Home {
             .child(
                 h_flex().justify_between().child(title("Collection")).child(div().w(px(240.)).child(search)),
             )
-            .child(parts::tabs("collection", labels, chosen, choose).pt(px(12.)));
+            .child(parts::tabs("collection", labels, chosen, choose, cx).pt(px(12.)));
         let list = match tab {
             Tab::Kinds => self.kinds(have, all, window, cx).into_any_element(),
             tab => self.mine(tab, cx).into_any_element(),
@@ -199,7 +200,7 @@ impl Home {
         let number = names::searched_number(&text);
         let mut all = vec![Shelf {
             category: None,
-            title: "The first three".into(),
+            title: "Starter Clankemon".into(),
             group: Some("Starters".into()),
             kinds: catalog.starters().cloned().collect(),
         }];
@@ -248,7 +249,7 @@ impl Home {
             let (have, all) = game.world.progress(&game.catalog, &c.id);
             all > 0 && have == all
         });
-        let text = format!("{} of {} categories are complete", full.count(), categories.len());
+        let text = format!("{} of {} categories complete", full.count(), categories.len());
         let choose = cx.listener(|this: &mut Self, i: &usize, _, cx| {
             this.collection.only_missing = *i == 1;
             this.collection.kinds.scroll_to_item(0, ScrollStrategy::Top);
@@ -354,7 +355,7 @@ impl Home {
             .children(children.map(|d| d.absolute().bottom_0().left(px(14.)).right(px(14.))));
         let heading = has_heading.then(|| {
             let group = shelf.group.clone().unwrap_or_default();
-            div().h(px(HEADING)).child(text_of(group, 14.).font_weight(FontWeight::SEMIBOLD))
+            div().h(px(HEADING)).child(parts::heading(group))
         });
         v_flex().flex_none().children(heading).child(card)
     }
@@ -386,12 +387,10 @@ impl Home {
             .child(note("?", cx))
             .when(is_rare, |d| d.child(rare(cx)));
         let how = match &shelf.category {
-            Some(category) => format!(
-                "You find its egg with {}:\nwhen you\u{2019}re {}.",
-                shelf.title,
-                ready_made(category)
-            ),
-            None => "Its egg can turn up at any time, but not often.".into(),
+            Some(category) => {
+                format!("Found with {}:\nwhen you\u{2019}re {}.", shelf.title, ready_made(category))
+            }
+            None => "Rare. Can be found with any kind of work.".into(),
         };
         // The small card lies on top of the one below the shape.
         let number = names::number(&Species::pure(&kind.id), Reached::Grown);
@@ -422,7 +421,7 @@ impl Home {
         if pairs.is_empty() {
             return None;
         }
-        let label = if pairs.len() == 1 { "Their child" } else { "Their children" };
+        let label = if pairs.len() == 1 { "Hybrid" } else { "Hybrids" };
         let places: Vec<_> = pairs.iter().map(|pair| self.child_place(pair, cx)).collect();
         Some(
             h_flex()
@@ -465,7 +464,7 @@ impl Home {
             _ => String::new(),
         };
         let key = format!("{a}+{b}");
-        let face = parts::clickable(div(), SharedString::from(key.clone()), "A child", cx)
+        let face = parts::clickable(div(), SharedString::from(key.clone()), "Hybrid", cx)
             .rounded(px(9.))
             .child(parts::unknown(18., cx));
         let home = cx.entity().downgrade();
@@ -481,10 +480,10 @@ impl Home {
                 .child(
                     h_flex()
                         .justify_between()
-                        .child(text_of("Not born yet", 15.).font_weight(FontWeight::SEMIBOLD))
+                        .child(text_of("Not bred yet", 15.).font_weight(FontWeight::SEMIBOLD))
                         .child(parts::number(numbers.clone(), 12., cx)),
                 )
-                .child(note(format!("The child of {parents}."), cx))
+                .child(note(format!("Hybrid of {parents}."), cx))
                 .child(h_flex().pt(px(4.)).child(go))
         })
     }
@@ -705,7 +704,7 @@ fn has_number(shelf: &Shelf, number: u32, game: &Game) -> bool {
 }
 
 fn nothing(cx: &App) -> Div {
-    note("Nobody like that is here.", cx).text_size(px(13.)).px(px(AROUND)).pt(px(24.))
+    note("No matches", cx).text_size(px(13.)).px(px(AROUND)).pt(px(24.))
 }
 
 /// How many kinds most categories have.

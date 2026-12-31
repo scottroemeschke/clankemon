@@ -10,10 +10,10 @@
 
 | Line | What it does |
 |---|---|
-| **Start with Windows** | On or off |
+| **Start with Windows** | On or off. The first start turns it on, unless you say no |
 | **Version** | Says which one you have |
 | **Look for updates** | On at first. [What it asks, and whom](privacy.md#looking-for-updates). With `DO_NOT_TRACK`, it's off, and says why. |
-| **Send usage statistics and crash reports** | Off at first. [What's sent, and when](analytics.md#everything-thats-sent). *Show what was sent* opens the file with every message. With `DO_NOT_TRACK`, it's off, and says why. |
+| **Share anonymous statistics and crash reports** | Off at first. [What's sent, and when](analytics.md#everything-thats-sent). *Show what was sent* opens the file with every message. With `DO_NOT_TRACK`, it's off, and says why. |
 | **Your clankemon and your settings** | *Open the folder* shows [your files](saving.md) |
 | **Something's wrong?** | *Copy details for a report* puts [everything that helps us](problems.md#the-logs) on your clipboard, without anything about your work. *Open the folder with the logs* shows the files. *Report a problem* opens our page at GitHub for that |
 | **Write more into the logs** | [To find a problem](problems.md#to-see-more) that happens again and again |
@@ -32,4 +32,4 @@
 | Allowing services that keep what you send. Normally, only those that keep nothing are used | `ai.toml` |
 | Tools, commands and files that it never reads | `config.toml` |
 
-**Folders that it never looks at** are in the window, under *Agents*.
+**The folder blacklist** is in the window, under *Agents*. Nothing in those folders is read.

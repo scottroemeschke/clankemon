@@ -17,6 +17,14 @@
 
 **To watch it now,** run `just clankemon --lights-out`. Or run `just clankemon --demo 40`, open the page *Demo*, and click *Two make an egg*.
 
+## The ranks
+
+**Each couple has five ranks of its own, from the day they meet to the day there's an egg.** Luggernaut and Purrleviathan start as *Oddly Magnetic* and end as *Polar Soulmates*. A rank that they haven't reached yet is *???*.
+
+- **They're all in `crates/clankemon-core/data/romance.toml`,** with the rules at the top: always the same five steps, at least two about these two, a tease and never mean, for all ages, and 28 letters at most.
+- **Claude wrote them.** For a new couple, give it these rules, what both of them are, and three couples as examples. A test says which couples still need some.
+- **Hybrids, and couples whose child isn't drawn yet,** have five general ones, from *Awkward Eye Contact* to *Insufferable Together*.
+
 ## Two on your desktop
 
 - **The first one never moves for the second one.** The second one stands to its left, or to its right if there's no room.

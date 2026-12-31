@@ -68,6 +68,9 @@ const HOOK_IS_OVER: u64 = 5000;
 /// How long a session that crashed is still there, if you don't say that you've seen it.
 const CRASHED: u64 = 10 * 60_000;
 
+/// How long a session counts as running when we can't see its program.
+const UNKNOWN: u64 = 30 * 60_000;
+
 #[derive(Default)]
 pub struct Sessions {
     all: HashMap<String, Session>,
@@ -110,10 +113,9 @@ impl Sessions {
             match s.agent {
                 Some(agent) if !is_running(agent) => {
                     let mut around = s.processes.iter().skip_while(|p| **p != agent).skip(1);
-                    let has_crashed = matches!(s.state, State::Stuck { reason: StuckReason::Crashed, .. });
                     let kind = match s.state {
                         // You should have a chance to notice it.
-                        _ if has_crashed && now < s.since + CRASHED => continue,
+                        _ if s.has_crashed() && now < s.since + CRASHED => continue,
                         State::Working { .. } if around.next().is_some_and(|p| is_running(*p)) => {
                             Kind::ErrorOccurred { reason: StuckReason::Crashed, message: String::new() }
                         }
@@ -149,6 +151,16 @@ impl Sessions {
 impl Session {
     pub fn last_event(&self) -> u64 {
         self.last_event
+    }
+
+    /// Whether its agent still runs. Of some we can't know that, and those count for a while after their last event.
+    /// One that crashed doesn't, although it's still in the list.
+    pub fn is_running(&self, now: u64) -> bool {
+        !self.has_crashed() && (self.agent.is_some() || now < self.last_event + UNKNOWN)
+    }
+
+    fn has_crashed(&self) -> bool {
+        matches!(self.state, State::Stuck { reason: StuckReason::Crashed, .. })
     }
 
     fn apply(&mut self, event: &Event) -> bool {
@@ -411,9 +423,11 @@ mod tests {
         // 3 is the agent, and 4 its terminal.
         sessions.apply(&Event { processes: vec![2, 3, 4], ..say(0) });
         assert!(sessions.ended(|p| p >= 3, 6000).is_empty());
+        assert!(sessions.list()[0].is_running(8000));
         let crashed = sessions.ended(|p| p >= 4, 9000);
         assert!(sessions.apply(&crashed[0]));
         assert!(matches!(sessions.list()[0].state, State::Stuck { reason: StuckReason::Crashed, .. }));
+        assert!(!sessions.list()[0].is_running(9000), "you still see it, but it doesn't run");
         assert!(sessions.ended(|p| p >= 4, 20_000).is_empty(), "it's only said once");
         sessions.apply(&event(21_000, Kind::SessionSeen));
         let ended = sessions.ended(|p| p >= 4, 24_000);

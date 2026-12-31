@@ -77,7 +77,7 @@
 - **The jingle decides these moments.**
 - **Without music, it's the same scene.**
 - **It waits until you can see it:** no agent needs you, nothing is in full screen, Windows isn't on "do not disturb", and you don't want it to be [quiet](menu-and-tray.md#quiet-for-a-while).
-- **If you want it right away,** press *Hatch it now* in [the window](window.md#an-egg-is-ready-and-something-is-wrong).
+- **If you want it right away,** press *Hatch now* in [the window](window.md#an-egg-is-ready-and-something-is-wrong).
 - **If you missed it,** [the window](window.md#a-new-one-arrived) shows you who's new, until you've looked.
 - **To watch it now,** run `just clankemon --demo 40`, open the page *Demo*, and click *An egg hatches*.
 

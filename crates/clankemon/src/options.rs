@@ -69,6 +69,10 @@ pub struct Options {
     pub frames_per_second: f32,
     /// Lets screenshots and screen sharing see it.
     pub show_in_captures: bool,
+    /// The system started it, and not you.
+    pub at_login: bool,
+    /// A second one next to yours, with its data in this folder, see [`crate::separate`].
+    pub separate: Option<std::path::PathBuf>,
     /// Stops by itself, and prints how much memory and CPU it used.
     pub measure: Option<Duration>,
 }
@@ -105,6 +109,8 @@ impl Options {
             height: None,
             frames_per_second: 20.0,
             show_in_captures: false,
+            at_login: false,
+            separate: None,
             measure: None,
         };
         while let Some(arg) = args.next() {
@@ -190,15 +196,18 @@ impl Options {
                         ("demo", _) => (Page::Demo, None),
                         ("welcome-agent", _) => (Page::Welcome(Step::Agent), Some(Scene::FirstDay)),
                         ("welcome-ai", _) => (Page::Welcome(Step::Ai), Some(Scene::FirstDay)),
+                        ("welcome-counting", _) => (Page::Welcome(Step::Counting), Some(Scene::FirstDay)),
                         ("welcome-done", _) => (Page::Welcome(Step::Done), Some(Scene::FirstDay)),
                         (_, Ok(id)) => (Page::Creature(Id(id)), None),
                         _ => return Err(format!("there's no page `{page}`")),
                     };
                     (o.open, o.scene) = (Some(page), scene);
                 }
+                clankemon_desktop::AT_LOGIN => o.at_login = true,
                 "--muted" => o.muted = true,
                 "--less-motion" => o.less_motion = true,
                 "--do-not-disturb" => o.do_not_disturb = true,
+                "--separate" => o.separate = Some(next()?.into()),
                 "--window" => {
                     let size = next()?;
                     let (width, height) =

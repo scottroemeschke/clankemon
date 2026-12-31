@@ -8,6 +8,7 @@ mod lately;
 mod numbers;
 mod pretend;
 mod random;
+mod romance;
 mod species;
 mod store;
 #[cfg(test)]
@@ -19,6 +20,7 @@ pub use catalog::{Breeding, Catalog, Category, Harmony, Kind, Rarity};
 pub use creature::{Creature, Egg, Form, How, Id, Now, Origin, Shell, xp_for};
 pub use dream::Dream;
 pub use lately::{Grew, Happened, Moment};
+pub use romance::{RANKS, own_ranks, ranks};
 pub use species::Species;
 pub use store::{Backup, Opened, Store, Unreadable};
 pub use traits::Trait;

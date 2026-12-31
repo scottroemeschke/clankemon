@@ -1,6 +1,6 @@
 # Window: Collection
 
-**Every kind that there is, and every clankemon that you have.** It's one page with two tabs, *Kinds* and *Yours*. [What's on it](window.md#collection)
+**Every kind that there is, and every clankemon that you have.** It's one page with two tabs, *All* and *Collected*. [What's on it](window.md#collection)
 
 ![The tab with every kind: the starters and the first categories. The complete ones have a golden edge, and what's missing is a black shape](../images/program-collection.png)
 
@@ -14,8 +14,8 @@
 
 **Every form has its own number, from `0001` to `1158`.** A kind has three in a row: its baby, the grown-up and the last form. So Lugg is `0001`, Lugger `0002`, and Luggernaut `0003`.
 
-- **In *Kinds*,** each place shows the number of the form in the picture. A black shape is a grown-up, and shows its number too, so you see what's missing.
-- **In *Yours*,** they're sorted by number at first. Newest, level and name are still there.
+- **In *All*,** each place shows the number of the form in the picture. A black shape is a grown-up, and shows its number too, so you see what's missing.
+- **In *Collected*,** they're sorted by number at first. Newest, level and name are still there.
 - **On [its page](creature-page.md),** all three forms have theirs, also those that it hasn't reached.
 - **When it's news:** next to the name on the golden card on *Home*, when a new kind hatches and when one grows up.
 - **Searching** for a name finds all three forms: with "Lugg", "Lugger" or "Luggernaut", you find yours, whatever it is now.
@@ -28,7 +28,7 @@
 ### Their order
 
 1. **The three starters:** Lugger, Purrlure and Doodeldoo, `0001` to `0009`.
-2. **Everybody else that you find,** category by category like in *Kinds*. So the ones of a category are neighbors.
+2. **Everybody else that you find,** category by category like in *All*. So the ones of a category are neighbors.
 3. **The children,** in the order of their parents: first by the parent with the lower number, then by the other one.
 
 New ones come at the end, whatever they are.

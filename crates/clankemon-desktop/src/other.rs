@@ -21,6 +21,21 @@ impl Desktop {
     pub fn choice(&self) -> Option<String> {
         None
     }
+    /// You chose *Show or hide*, and not something else that hides it for a while.
+    pub fn is_hidden_by_you(&self) -> bool {
+        false
+    }
+    pub fn rest(&mut self, _: bool) {}
+    pub fn rests(&self) -> bool {
+        false
+    }
+    pub fn area(&self) -> Option<Bounds<i32>> {
+        None
+    }
+    pub fn move_to(&self, _: Bounds<i32>) -> impl FnOnce() + 'static {
+        || {}
+    }
+
     pub fn toggle_hidden(&mut self) {}
     pub fn is_visible(&mut self) -> bool {
         true
@@ -60,6 +75,10 @@ pub fn tell(_: &str, _: &str) {}
 
 pub fn spot(_: Option<Point<i32>>) -> Option<Spot> {
     None
+}
+
+pub fn screens() -> Vec<crate::Monitor> {
+    Vec::new()
 }
 
 pub fn has_animations() -> bool {

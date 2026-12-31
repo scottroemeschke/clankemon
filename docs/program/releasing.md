@@ -106,6 +106,7 @@ A million requests more than the 10 million that are included cost [$0.30](https
 - **Nothing has the GPL.** GPUI and its parts are under Apache 2.0, in what they say, in their files and in their code.
 - **On Linux, one crate has parts under the LGPL:** `wayland-protocols-plasma`, KDE's descriptions of what its desktop can do. GPUI needs it. The LGPL allows that as long as people can build the program again with another version of it, and everybody has our whole source.
 - **`symphonia`, which plays the music, is under the MPL 2.0.** That's fine as long as we don't change it and say where its source is, which the file does.
+- **The two fonts are in it too:** Lilita One and Figtree, both under the SIL Open Font License. They're in `crates/clankemon/fonts/`, unchanged. A changed Lilita One would need another name.
 - **Each system has its own,** because each needs other crates. `licenses --check` looks at all three.
 
 ## Making a version
