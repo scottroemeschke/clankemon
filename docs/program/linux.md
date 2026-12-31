@@ -89,7 +89,7 @@
 | **Its menu** | Our own | Our own. It closes with a click next to it. On a desktop with Wayland, also when your mouse was away for 2.5 seconds, because we can't see a click on a Wayland program. No keyboard | Seen in WSL: it opens at the right place. Nobody clicked |
 | **Opening it again** | The window opens | The same, from the menu of programs | Built |
 | **Start with your computer** | *Start with Windows* | *Start with your computer*: a file in `~/.config/autostart` | Built |
-| **Less motion** | *Like Windows* | *Like your desktop*: the portal's `reduced-motion`, or else GNOME's switch for animations, or KDE's speed of 0 | Built |
+| **Less motion** | *System setting* | *System setting*: the portal's `reduced-motion`, or else GNOME's switch for animations, or KDE's speed of 0 | Built |
 | **The bar at the top of our window** | Always dark | We ask the desktop for a dark one. Some don't listen | Built |
 | **[Your key](#your-key)** | Encrypted by Windows | Encrypted with a secret in your keyring (Secret Service) | Built. Seen in WSL: without a keyring, it doesn't wait |
 | **Sound** | `waveOut` | PulseAudio's library, which PipeWire also answers. Without it, ALSA | Seen in WSL: two at once, in time. Nobody listened |
@@ -251,7 +251,7 @@ Both quit the one that runs, and start the new one. With `--no-open`, they start
 10. ***Show or hide* in the menu.** Then start Clankemon again from the menu of programs: is it back?
 11. **Full screen:** a film in a browser. Is it gone? If not, [that's the known gap](#what-linux-cant-do), and the browser is a Wayland program.
 12. **Its eyes:** do they follow your mouse over the creature? Over other windows, [only over X11 programs](#what-linux-cant-do).
-13. **Sound:** *Hear it* on its page. Is the start or the end cut off?
+13. **Sound:** the speaker on its page. Is the start or the end cut off?
 14. **Connect Claude Code,** and ask it something. Does the creature work along? Click *Open* when it needs you: does your terminal come to the front, or does it say that it can't find the window?
 15. **The key:** enter one, quit, start. Does *Test it* work, and did your keyring ask for something? Is `~/.clankemon/.env` without the key?
 16. ***Start with your computer*:** turn it on, then log out and in.

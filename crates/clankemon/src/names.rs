@@ -38,7 +38,7 @@ pub fn all_of(kind: &str, catalog: &Catalog) -> Option<[String; 3]> {
 fn of_parents(species: &str, catalog: &Catalog) -> String {
     let name = |id: &str| catalog.kind(id).map_or(id.to_string(), |k| k.name.clone());
     match species.split_once('+') {
-        Some((a, b)) => format!("Child of {} and {}", name(a), name(b)),
+        Some((a, b)) => format!("Hybrid of {} and {}", name(a), name(b)),
         None => species.into(),
     }
 }
@@ -101,7 +101,7 @@ mod tests {
         let mut catalog = Catalog::new(vec![]);
         catalog.kinds = Pack::get().kinds(&catalog.categories).unwrap();
         let grown = of_kind("tugg", Form::Grown, &catalog);
-        assert_eq!(of_kind("nobody+tugg", Form::Baby, &catalog), format!("Child of nobody and {grown}"));
+        assert_eq!(of_kind("nobody+tugg", Form::Baby, &catalog), format!("Hybrid of nobody and {grown}"));
     }
 
     #[test]

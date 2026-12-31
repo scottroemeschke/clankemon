@@ -3,11 +3,12 @@
 use std::time::Duration;
 
 use clankemon_art::Form;
-use clankemon_desktop::autostart;
+use clankemon_desktop::{Monitor, autostart, screens};
 use clankemon_mind::{Per, Problem, Uses};
 use gpui::{
-    App, AppContext as _, ClipboardItem, Context, Div, Entity, FontWeight, IntoElement, ParentElement as _,
-    SharedString, Styled as _, Subscription, Task, Window, div, prelude::FluentBuilder as _, px,
+    App, AppContext as _, ClipboardItem, Context, Div, Entity, FontWeight, Hsla, InteractiveElement as _,
+    IntoElement, ParentElement as _, SharedString, StatefulInteractiveElement as _, Styled as _,
+    Subscription, Task, Window, div, prelude::FluentBuilder as _, px, rgb,
 };
 use gpui_kit::component::{
     ActiveTheme as _, Disableable as _, WindowExt as _,
@@ -26,34 +27,31 @@ use super::{
 };
 use crate::{
     companion,
+    corner::{CORNERS, MARGINS},
     kept::{self, Kept},
-    log,
+    log, look,
     menu::{self, BEHINDS, PROGRAM, SIZES, STARTS, start_with_windows},
     motion::LessMotion,
     music::{self, Music},
     options::Scene,
+    outline,
     saving::{TookCopy, Why},
     sound, updates,
 };
 
 /// Here, there's more room than in the menu.
 const HIDES: &str =
-    if cfg!(target_os = "macos") { menu::HIDES } else { "Hide it in screenshots and screen sharing" };
+    if cfg!(target_os = "macos") { menu::HIDES } else { "Hide in screenshots and screen sharing" };
+pub(super) const ONLY_WITH_AGENTS: &str = "Only show while an agent is running";
 /// The first choice of less motion.
-const LIKE: &str = if cfg!(target_os = "macos") {
-    "Like your Mac"
-} else if menu::ON_LINUX {
-    "Like your desktop"
-} else {
-    "Like Windows"
-};
+const LIKE: &str = "System setting";
 
 const LESS_MOTION: [(LessMotion, &str); 3] =
     [(LessMotion::LikeWindows, LIKE), (LessMotion::Always, "Always"), (LessMotion::Never, "Never")];
 
 /// Also in the small window that says why it can't start.
-pub(super) const COPY_DETAILS: &str = "Copy details for a report";
-const MORE: &str = "Write more into the logs";
+pub(super) const COPY_DETAILS: &str = "Copy diagnostic info";
+const MORE: &str = "Detailed logging";
 
 /// How much you see of what's greyed out.
 const OFF: f32 = 0.5;
@@ -106,25 +104,25 @@ impl Trouble {
         match self {
             Self::CantSave(why) => {
                 format!(
-                    "Your clankemon can\u{2019}t be saved, {} Don\u{2019}t quit until this line is gone.",
+                    "Your Clankemon can\u{2019}t be saved {} Don\u{2019}t quit until this is fixed.",
                     why.text()
                 )
             }
             Self::TookCopy(copy) => copy.text(),
-            Self::NoAgent => "No agent is connected yet, so nothing counts.".into(),
+            Self::NoAgent => "No agent connected. Connect one to start finding eggs.".into(),
             Self::WrongKey => {
-                "The key for the AI model doesn\u{2019}t work. Until it does, your eggs are guessed.".into()
+                "The API key for the AI model doesn\u{2019}t work. Until this is fixed, eggs are chosen by keywords.".into()
             }
             Self::NoMoney => {
-                "There\u{2019}s no money left for the AI model. Until there is, your eggs are guessed.".into()
+                "Your AI model account is out of credit. Until this is fixed, eggs are chosen by keywords.".into()
             }
             Self::NoAnswer => {
-                "The AI model doesn\u{2019}t answer. Until it does, your eggs are guessed.".into()
+                "The AI model isn\u{2019}t responding. Until this is fixed, eggs are chosen by keywords.".into()
             }
-            Self::NoAi => "There\u{2019}s no AI model yet, so your eggs are guessed.".into(),
+            Self::NoAi => "No AI model set up. Eggs are chosen by keywords, which is less accurate.".into(),
             Self::OverLimit(per) => {
                 format!(
-                    "You\u{2019}ve reached your limit, so your eggs are guessed until the next {}.",
+                    "AI limit reached. Eggs are chosen by keywords until the next {}.",
                     per.name()
                 )
             }
@@ -133,12 +131,12 @@ impl Trouble {
 
     pub fn action(&self) -> &'static str {
         match self {
-            Self::TookCopy(TookCopy { broken: Some(_), .. }) => "Show it",
-            Self::CantSave(_) | Self::TookCopy(_) => "Open the folder",
-            Self::NoAgent => "Connect one",
-            Self::NoAi => "Choose one",
-            Self::OverLimit(_) => "Change it",
-            _ => "Fix it",
+            Self::TookCopy(TookCopy { broken: Some(_), .. }) => "Show file",
+            Self::CantSave(_) | Self::TookCopy(_) => "Open folder",
+            Self::NoAgent => "Connect",
+            Self::NoAi => "Set up",
+            Self::OverLimit(_) => "Change limit",
+            _ => "Fix",
         }
     }
 }
@@ -258,24 +256,24 @@ impl Home {
     fn open_folder(&mut self, cx: &mut Context<Self>) {
         match kept::home() {
             Ok(folder) if folder.is_dir() => cx.open_with_system(&folder),
-            _ => self.problem = Some("There\u{2019}s nothing saved yet.".into()),
+            _ => self.problem = Some("Nothing has been saved yet.".into()),
         }
         cx.notify();
     }
 
     pub(super) fn settings(&mut self, tab: Tab, cx: &mut Context<Self>) -> Div {
         let trouble = self.trouble(cx).and_then(|trouble| trouble.tab());
-        let labels = TABS.map(|t| (SharedString::from(t.name()), trouble == Some(t))).to_vec();
+        let labels = TABS.map(|t| (SharedString::from(t.name()), None, trouble == Some(t))).to_vec();
         let chosen = TABS.iter().position(|t| *t == tab).unwrap_or_default();
         let choose = cx.listener(|this: &mut Self, i: &usize, window, cx| {
             this.show(Page::Settings(TABS[*i]), window, cx);
         });
         v_flex()
             .child(title("Settings"))
-            .child(parts::tabs("settings", labels, chosen, choose).pt(px(12.)).pb(px(22.)))
+            .child(parts::tabs("settings", labels, chosen, choose, cx).pt(px(12.)).pb(px(22.)))
             .child(match tab {
-                Tab::Agents => v_flex().child(self.agents(cx)).child(self.folders(cx).pt(px(36.))),
-                Tab::Ai => self.ai(cx),
+                Tab::Agents => v_flex().child(self.agents(false, cx)).child(self.folders(cx).pt(px(36.))),
+                Tab::Ai => self.ai(false, cx),
                 Tab::Desktop => self.desktop(cx),
                 Tab::Program => self.program(cx),
             })
@@ -295,7 +293,7 @@ impl Home {
         );
         let who = parts::segments(
             "who",
-            &["Show the egg", "Show your clankemon"],
+            &["Show the egg", "Show your Clankemon"],
             Some(usize::from(kept.always_clankemon)),
             |i, _, cx| kept::change(cx, |kept| kept.always_clankemon = *i == 1),
             cx,
@@ -322,12 +320,18 @@ impl Home {
             .accessibility_label(HIDES)
             .checked(kept.hides_from_captures)
             .on_change(|on, _, cx| kept::change(cx, |kept| kept.hides_from_captures = *on));
-        let mut desktop = vec![
+        let only = Switch::new("only-with-agents")
+            .accessibility_label(ONLY_WITH_AGENTS)
+            .checked(kept.only_with_agents)
+            .on_change(|on, _, cx| kept::change(cx, |kept| kept.only_with_agents = *on));
+        let mut desktop = self.position(&kept, cx);
+        desktop.extend([
             row("Size", sizes),
             row("While an egg matures", who),
             row("Background", behind),
-            row("Less motion", less_motion),
-        ];
+            row("Reduce motion", less_motion),
+            row(ONLY_WITH_AGENTS, only),
+        ]);
         if !menu::ON_LINUX {
             desktop.extend([row("Always on top", on_top), row(HIDES, hides)]);
         }
@@ -340,6 +344,49 @@ impl Home {
             .child(self.in_terminal(cx))
             .child(heading("Sound").pt(px(12.)))
             .child(self.sounds(&kept, cx))
+    }
+
+    /// Which screen, which corner, and how far from the edges. Nothing where we can't move a window.
+    fn position(&self, kept: &Kept, cx: &mut Context<Self>) -> Vec<Div> {
+        let screens = screens();
+        if screens.is_empty() {
+            return vec![];
+        }
+        let anchor = kept.anchor.clone();
+        let mut corners = vec!["Custom"];
+        corners.extend(CORNERS.map(|(_, name)| name));
+        let corner = anchor.as_ref().and_then(|a| CORNERS.iter().position(|(c, _)| *c == a.corner));
+        let corners = parts::segments(
+            "corner",
+            &corners,
+            Some(corner.map_or(0, |i| i + 1)),
+            |i, _, cx| {
+                kept::change(cx, |kept| match i.checked_sub(1) {
+                    Some(i) => kept.anchor.get_or_insert_default().corner = CORNERS[i].0,
+                    None => kept.anchor = None,
+                });
+            },
+            cx,
+        );
+        let mut rows = Vec::new();
+        if screens.len() > 1 {
+            let chosen = anchor.as_ref().and_then(|a| a.screen(&screens));
+            rows.push(row("Display", displays(&screens, chosen, cx)));
+        }
+        rows.push(row("Position", corners));
+        if let Some(anchor) = anchor {
+            let margins = parts::segments(
+                "margin",
+                &MARGINS.map(|(_, name)| name),
+                MARGINS.iter().position(|(m, _)| *m == anchor.margin),
+                |i, _, cx| {
+                    kept::change(cx, |kept| kept.anchor.get_or_insert_default().margin = MARGINS[*i].0);
+                },
+                cx,
+            );
+            rows.push(row("Corner margin", margins));
+        }
+        rows
     }
 
     /// How to see it next to your agent. A Linux inside of Windows has another path to the same program.
@@ -367,8 +414,8 @@ impl Home {
             }))
         });
         let buttons = h_flex().flex_wrap().gap(px(8.)).children(buttons.collect::<Vec<_>>());
-        let line = "Paste this command into it, and your clankemon shows up in a small pane beside you";
-        rows(vec![explained("Next to your agent", line, buttons, cx)], cx)
+        let line = "Run this command to show your Clankemon in a small pane";
+        rows(vec![explained("Terminal pane", line, buttons, cx)], cx)
     }
 
     fn copy_command(&mut self, i: usize, text: String, cx: &mut Context<Self>) {
@@ -402,13 +449,13 @@ impl Home {
             .on_change(|on, _, cx| kept::change(cx, |kept| kept.chirps = *on));
         let plays = self.settings.sample.is_some();
         let hear_music =
-            parts::small_button(Sign::Sound, "hear-music", if plays { "Stop" } else { "Hear some music" })
+            parts::small_button(Sign::Sound, "hear-music", if plays { "Stop" } else { "Play music" })
                 .on_click(cx.listener(|this, _, _, cx| match this.settings.sample.take() {
                     Some(_) => cx.notify(),
                     None => this.play_sample(cx),
                 }));
         let (kind, form, is_holo) = self.example(cx);
-        let hear_chirp = parts::small_button(Sign::Sound, "hear-chirp", "Hear a chirp")
+        let hear_chirp = parts::small_button(Sign::Sound, "hear-chirp", "Play chirp")
             .on_click(move |_, _, cx| sound::play(&kind, form, is_holo, cx));
         let volume = |slider, label, value: f32, hear: Button, has_volume: bool, switch, cx: &App| {
             let percent = note(format!("{:.0}%", value * 100.), cx).w(px(36.)).text_right();
@@ -444,13 +491,13 @@ impl Home {
                 row("All sounds", all),
                 explained(
                     "Music",
-                    "When an egg hatches, when one grows up, and when two make an egg",
+                    "Plays when an egg hatches, a Clankemon evolves, or breeding makes an egg",
                     of_music,
                     cx,
                 ),
                 explained(
                     "Chirps",
-                    "When one hatches, grows up or comes to your desktop, and when two are together",
+                    "Plays when a Clankemon hatches, evolves or comes to your desktop, and while breeding",
                     of_chirps,
                     cx,
                 ),
@@ -509,7 +556,7 @@ impl Home {
                 this.problem = done.err().map(|error| format!("{error:#}"));
                 cx.notify();
             }));
-        let folder = button("folder", "Open the folder")
+        let folder = button("folder", "Open folder")
             .outline()
             .on_click(cx.listener(|this, _, _, cx| this.open_folder(cx)));
         let copied =
@@ -517,12 +564,13 @@ impl Home {
         let details = button_with(copied.0, "details", copied.1)
             .outline()
             .on_click(cx.listener(|this, _, _, cx| this.copy_details(cx)));
-        let logs = button("logs", "Open the folder with the logs").outline().on_click(cx.listener(
-            |this, _, _, cx| match log::file() {
-                Some(file) => cx.reveal_path(&file),
-                None => this.open_folder(cx),
-            },
-        ));
+        let logs =
+            button("logs", "Open log folder").outline().on_click(cx.listener(
+                |this, _, _, cx| match log::file() {
+                    Some(file) => cx.reveal_path(&file),
+                    None => this.open_folder(cx),
+                },
+            ));
         let more = Switch::new("more-log").accessibility_label(MORE).checked(log::shows_more()).on_change(
             cx.listener(|this, on: &bool, _, cx| {
                 this.problem = log::show_more(*on).err().map(|error| format!("{error:#}"));
@@ -544,14 +592,13 @@ impl Home {
                         .confirm()
                         .title("Start over?")
                         .description(
-                            "You choose your first one again, and all your clankemon are gone. Their files \
-                             move into a folder next to them, so you can still get them back.",
+                            "This removes all your Clankemon and eggs, and you choose a new starter. A backup is kept in the data folder.",
                         )
                         .button_props(
                             DialogButtonProps::default()
                                 .ok_text("Start over")
                                 .ok_variant(ButtonVariant::Danger)
-                                .cancel_text("Keep them"),
+                                .cancel_text("Cancel"),
                         )
                         .on_ok(move |_, window, cx| {
                             _ = home.update(cx, |home, cx| {
@@ -570,22 +617,22 @@ impl Home {
         let mut all = vec![row(STARTS, starts), row("Version", version)];
         all.extend(self.updates_row(cx));
         all.extend([
-            row("Your clankemon and your settings", folder),
+            row("Data and settings", folder),
             explained(
                 "Something\u{2019}s wrong?",
-                "The details have your version, your system and the last lines of the logs. Nothing about your work",
+                "Includes your version, system and recent log lines. Nothing about your work.",
                 problem,
                 cx,
             ),
-            explained(MORE, "To find a problem that happens again and again", more, cx),
+            explained(MORE, "For finding recurring problems", more, cx),
         ]);
         // Only a download has it. Whoever built it has the sources.
         all.extend(licenses().map(|file| {
-            let open = button("licenses", "Open the licenses").outline();
-            row("The work of others in it", open.on_click(move |_, _, cx| cx.open_with_system(&file)))
+            let open = button("licenses", "Open").outline();
+            row("Licenses", open.on_click(move |_, _, cx| cx.open_with_system(&file)))
         }));
         all.extend(self.counting_row(cx));
-        all.push(row("Start again with your first one", start_over));
+        all.push(row("Reset everything", start_over));
         rows(all, cx)
     }
 }
@@ -619,6 +666,48 @@ fn words(label: &'static str, line: &'static str, cx: &App) -> Div {
 
 pub(super) fn explained(label: &'static str, line: &'static str, control: impl IntoElement, cx: &App) -> Div {
     wide_row(words(label, line, cx).flex_1().min_w(px(240.)), control)
+}
+
+/// Your screens as they stand next to each other. With your mouse on one, the real one gets a green line.
+fn displays(screens: &[Monitor], chosen: Option<usize>, cx: &App) -> Div {
+    let all = screens.iter().map(|s| s.area).reduce(|a, b| a.union(&b)).unwrap_or_default();
+    let scale = (260. / all.size.width as f32).min(96. / all.size.height as f32);
+    let real = |length: i32| px(length as f32 * scale);
+    let tiles = screens.iter().cloned().enumerate().map(|(i, screen)| {
+        let (area, name) = (screen.area, format!("Display {}", i + 1));
+        let is_chosen = chosen == Some(i);
+        let (hovered, hovered_name) = (screen.clone(), name.clone());
+        let tile = h_flex()
+            .justify_center()
+            .size_full()
+            .rounded(px(5.))
+            .border_2()
+            .border_color(rgb(if is_chosen { look::GOOD } else { look::EDGE }))
+            .bg(if is_chosen { Hsla::from(rgb(look::GOOD)).opacity(0.14) } else { cx.theme().secondary })
+            .child(text_of(format!("{}", i + 1), 15.).font_weight(FontWeight::SEMIBOLD));
+        let tile = parts::clickable(tile, ("display", i), name.clone(), cx)
+            .hover(|tile| tile.border_color(rgb(look::GOOD)))
+            .on_hover(move |is_there, _, cx| {
+                if *is_there {
+                    outline::show(&hovered, hovered_name.clone(), cx);
+                }
+            })
+            .on_click(move |_, _, cx| {
+                outline::show(&screen, name.clone(), cx);
+                kept::change(cx, |kept| {
+                    kept.anchor.get_or_insert_default().screen = Some(screen.name.clone());
+                });
+            });
+        div()
+            .absolute()
+            .left(real(area.left() - all.left()))
+            .top(real(area.top() - all.top()))
+            .w(real(area.size.width))
+            .h(real(area.size.height))
+            .p(px(1.))
+            .child(tile)
+    });
+    div().relative().flex_none().w(real(all.size.width)).h(real(all.size.height)).children(tiles)
 }
 
 fn row(label: &'static str, control: impl IntoElement) -> Div {

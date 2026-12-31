@@ -20,11 +20,10 @@ pub const HARNESS: Harness = Harness {
     id: ROW.id,
     name: "GitHub Copilot",
     update: "copilot update",
-    how: "puts one small file next to its hooks",
-    waits: "Copilot waits until our program is done. That takes a few thousandths of a second, and never longer than a \
-            second.",
-    after_connecting: "Sessions that are already open need a restart.",
-    limits: "It doesn\u{2019}t tell us when you stop it. Until your next message, it looks as if it still works.",
+    how: "Adds a hooks file to Copilot",
+    waits: "Copilot waits for the hooks, usually a few milliseconds and never more than a second.",
+    after_connecting: "Restart open sessions.",
+    limits: "Clankemon can\u{2019}t tell when you stop Copilot. It shows as working until your next message.",
     answer: "",
     command: "copilot",
     // The first version where a tool goes on if a hook takes too long, and that we tried.

@@ -10,9 +10,12 @@ use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use tray_icon::menu::{ContextMenu as _, Menu as NativeMenu};
 use windows::{
     Win32::{
-        Foundation::{FILETIME, HWND, LPARAM, POINT, RECT, WPARAM},
-        Graphics::Dwm::{DWMWA_USE_IMMERSIVE_DARK_MODE, DwmSetWindowAttribute},
-        Graphics::Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromPoint},
+        Foundation::{FILETIME, HWND, LPARAM, POINT, RECT},
+        Graphics::Dwm::{DWMWA_USE_IMMERSIVE_DARK_MODE, DwmFlush, DwmSetWindowAttribute},
+        Graphics::Gdi::{
+            DISPLAY_DEVICEW, EnumDisplayDevicesW, EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR,
+            MONITOR_DEFAULTTONEAREST, MONITORINFO, MONITORINFOEXW, MonitorFromPoint,
+        },
         System::{
             ProcessStatus::{GetProcessMemoryInfo, PROCESS_MEMORY_COUNTERS, PROCESS_MEMORY_COUNTERS_EX2},
             Registry::{HKEY_CURRENT_USER, RRF_RT_REG_DWORD, RegGetValueW},
@@ -21,18 +24,18 @@ use windows::{
         UI::{
             Accessibility::{HCF_HIGHCONTRASTON, HIGHCONTRASTW},
             HiDpi::{GetDpiForMonitor, GetDpiForWindow, GetSystemMetricsForDpi, MDT_EFFECTIVE_DPI},
-            Input::KeyboardAndMouse::{GetAsyncKeyState, ReleaseCapture, VK_LBUTTON, VK_MBUTTON, VK_RBUTTON},
+            Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_MBUTTON, VK_RBUTTON},
             Shell::{
                 QUNS_BUSY, QUNS_PRESENTATION_MODE, QUNS_RUNNING_D3D_FULL_SCREEN, SHQueryUserNotificationState,
             },
             WindowsAndMessaging::*,
         },
     },
-    core::{BOOL, HSTRING, w},
+    core::{BOOL, HSTRING, PCWSTR, w},
 };
 
 use crate::{
-    Entry, Near, Spot, TRAY_ICON,
+    Entry, Monitor, Near, Spot, TRAY_ICON,
     native::{self, Tray},
 };
 
@@ -41,6 +44,7 @@ pub struct Desktop {
     tray: Tray,
     clicks_go_through: bool,
     hidden_by_you: bool,
+    rests: bool,
     something_is_fullscreen: bool,
     do_not_disturb: bool,
     shown: bool,
@@ -70,6 +74,7 @@ impl Desktop {
             tray: Tray::new(name, tray_menu),
             clicks_go_through: false,
             hidden_by_you: false,
+            rests: false,
             something_is_fullscreen: false,
             do_not_disturb: do_not_disturb(),
             shown: true,
@@ -121,6 +126,33 @@ impl Desktop {
         self.tray.set_picture(picture);
     }
 
+    /// Hides it while nothing happens, without changing what you chose.
+    pub fn rest(&mut self, rests: bool) {
+        self.rests = rests;
+    }
+
+    pub fn rests(&self) -> bool {
+        self.rests
+    }
+
+    /// Where the window is, in the pixels of [`screens`].
+    pub fn area(&self) -> Option<Bounds<i32>> {
+        let mut area = RECT::default();
+        // SAFETY: Windows only fills it in. If the window is gone, it's an error.
+        unsafe { GetWindowRect(self.window, &mut area).ok()? };
+        Some(bounds(area))
+    }
+
+    /// Puts it there, in the pixels of [`screens`]. When you call what you get is the same as for `resize`.
+    pub fn move_to(&self, to: Bounds<i32>) -> impl FnOnce() + 'static {
+        self.place(to)
+    }
+
+    /// You chose *Show or hide*, and not something else that hides it for a while.
+    pub fn is_hidden_by_you(&self) -> bool {
+        self.hidden_by_you
+    }
+
     pub fn toggle_hidden(&mut self) {
         self.hidden_by_you = !self.hidden_by_you;
     }
@@ -135,7 +167,7 @@ impl Desktop {
                 [QUNS_BUSY, QUNS_PRESENTATION_MODE, QUNS_RUNNING_D3D_FULL_SCREEN].contains(&s)
             });
         }
-        let show = !self.hidden_by_you && !self.something_is_fullscreen;
+        let show = !self.hidden_by_you && !self.rests && !self.something_is_fullscreen;
         if show != self.shown {
             self.shown = show;
             _ = unsafe { ShowWindow(self.window, if show { SW_SHOWNOACTIVATE } else { SW_HIDE }) };
@@ -149,17 +181,24 @@ impl Desktop {
     }
 
     pub fn is_dragging(&self) -> bool {
-        // The highest bit says that the button is down right now.
-        unsafe { GetAsyncKeyState(VK_LBUTTON.0 as i32) < 0 }
+        is_button_down()
     }
 
-    /// Tells Windows that you grabbed a title bar. It then moves the window along with the mouse.
+    /// Moves the window along with the mouse until you let go. Windows can do that too, but it draws a frame around the
+    /// whole window instead if you turned off "Show window contents while dragging", and ours is mostly empty.
     pub fn start_drag(&self) {
-        unsafe {
-            _ = ReleaseCapture();
-            // Sending instead of posting would run the whole drag inside this call.
-            _ = PostMessageW(Some(self.window), WM_NCLBUTTONDOWN, WPARAM(HTCAPTION as usize), LPARAM(0));
+        let (mut mouse, mut area) = (POINT::default(), RECT::default());
+        // SAFETY: Windows only fills in both.
+        let is_known =
+            unsafe { GetCursorPos(&mut mouse).is_ok() && GetWindowRect(self.window, &mut area).is_ok() };
+        if !is_known || area.right <= area.left || area.bottom <= area.top {
+            return;
         }
+        // Where you grabbed it, as a part of its size: a screen with another zoom level gives it another size.
+        let part = |at: i32, from: i32, to: i32| (at - from) as f32 / (to - from) as f32;
+        let grabbed = (part(mouse.x, area.left, area.right), part(mouse.y, area.top, area.bottom));
+        let window = self.window.0 as isize;
+        std::thread::spawn(move || follow_mouse(HWND(window as _), grabbed, mouse));
     }
 
     /// Lets clicks through where the drawing is empty. Windows can only do that for a whole window,
@@ -245,6 +284,42 @@ impl Desktop {
     }
 }
 
+fn is_button_down() -> bool {
+    // SAFETY: both only read something. The highest bit says that the button is down right now, and it means the button
+    // itself, so for a left-handed mouse it's the other one.
+    unsafe {
+        let main = if GetSystemMetrics(SM_SWAPBUTTON) != 0 { VK_RBUTTON } else { VK_LBUTTON };
+        GetAsyncKeyState(main.0 as i32) < 0
+    }
+}
+
+/// Runs in a thread of its own, once for each picture on the screen. That's smoother than our own pictures.
+fn follow_mouse(window: HWND, grabbed: (f32, f32), start: POINT) {
+    let mut last = start;
+    while is_button_down() {
+        // SAFETY: if the window is gone, all of these only return an error.
+        unsafe {
+            if DwmFlush().is_err() {
+                std::thread::sleep(Duration::from_millis(8));
+            }
+            let (mut mouse, mut area) = (POINT::default(), RECT::default());
+            if GetCursorPos(&mut mouse).is_err() || mouse == last {
+                continue;
+            }
+            if GetWindowRect(window, &mut area).is_err() {
+                return;
+            }
+            last = mouse;
+            let part = |part: f32, size: i32| (part * size as f32).round() as i32;
+            let left = mouse.x - part(grabbed.0, area.right - area.left);
+            let top = mouse.y - part(grabbed.1, area.bottom - area.top);
+            // The thread of the window does it when it has time, so nobody waits for the other.
+            let quietly = SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS;
+            _ = SetWindowPos(window, None, left, top, 0, 0, quietly);
+        }
+    }
+}
+
 fn handle(window: &Window) -> HWND {
     let Ok(RawWindowHandle::Win32(handle)) = HasWindowHandle::window_handle(window).map(|h| h.as_raw())
     else {
@@ -315,6 +390,54 @@ pub fn spot(at: Option<Point<i32>>) -> Option<Spot> {
         scale: dpi as f32 / 96.0,
         text: text_size(),
     })
+}
+
+fn bounds(area: RECT) -> Bounds<i32> {
+    Bounds { origin: point(area.left, area.top), size: size(area.right - area.left, area.bottom - area.top) }
+}
+
+/// All of your screens, in the order in which Windows numbers them.
+pub fn screens() -> Vec<Monitor> {
+    unsafe extern "system" fn add(monitor: HMONITOR, _: HDC, _: *mut RECT, all: LPARAM) -> BOOL {
+        // SAFETY: `EnumDisplayMonitors` hands us back our own pointer, while `all` still exists.
+        unsafe { &mut *(all.0 as *mut Vec<HMONITOR>) }.push(monitor);
+        true.into()
+    }
+    let mut all: Vec<HMONITOR> = Vec::new();
+    // SAFETY: the call is over before `all` is gone.
+    _ = unsafe { EnumDisplayMonitors(None, None, Some(add), LPARAM(&raw mut all as isize)) };
+    let mut all: Vec<_> = all.into_iter().filter_map(about).collect();
+    // The tenth one comes after the second one.
+    all.sort_by_key(|(device, _)| (device.len(), device.clone()));
+    all.into_iter().map(|(_, monitor)| monitor).collect()
+}
+
+/// The name that Windows gives it for now, and everything else.
+fn about(monitor: HMONITOR) -> Option<(String, Monitor)> {
+    let text = |letters: &[u16]| {
+        String::from_utf16_lossy(letters.split(|letter| *letter == 0).next().unwrap_or_default())
+    };
+    let mut info = MONITORINFOEXW::default();
+    info.monitorInfo.cbSize = size_of::<MONITORINFOEXW>() as u32;
+    let mut device = DISPLAY_DEVICEW { cb: size_of::<DISPLAY_DEVICEW>() as u32, ..Default::default() };
+    let (mut dpi, mut same) = (96, 96);
+    // SAFETY: Windows only fills in these values, and each one says how big it is.
+    unsafe {
+        GetMonitorInfoW(monitor, (&raw mut info).cast()).ok().ok()?;
+        _ = GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &mut dpi, &mut same);
+        // The last number asks for the name of the screen itself. The other one can change when you plug in another.
+        _ = EnumDisplayDevicesW(PCWSTR(info.szDevice.as_ptr()), 0, &mut device, 1);
+    }
+    let (now, own) = (text(&info.szDevice), text(&device.DeviceID));
+    let monitor = Monitor {
+        name: if own.is_empty() { now.clone() } else { own },
+        area: bounds(info.monitorInfo.rcMonitor),
+        free: bounds(info.monitorInfo.rcWork),
+        scale: dpi as f32 / 96.0,
+        // MONITORINFOF_PRIMARY
+        is_main: info.monitorInfo.dwFlags & 1 != 0,
+    };
+    Some((now, monitor))
 }
 
 /// "Make text bigger", from the settings of Windows.

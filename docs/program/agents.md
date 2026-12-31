@@ -2,7 +2,7 @@
 
 **Clankemon watches the agent that you already use.** You press *Connect* once, and from then on the agent tells it what it does. It only watches: it can't change anything that your agent does.
 
-![The settings: Claude Code, which isn't connected yet, with the button Connect. Below it, you can add folders that it never looks at](../images/program-agents.png)
+![The settings: Claude Code, which isn't connected yet, with the button Connect. Below it is the folder blacklist](../images/program-agents.png)
 
 | Agent | Oldest version | After you connect it | Status |
 |---|---|---|---|
@@ -67,41 +67,43 @@
 
 - **Connect** adds our part to the agent's own settings, and leaves everything else as it was.
 - **Disconnect** takes out only our part.
-- **Claude Code can also show your clankemon beside its prompt.** The switch for it is right below, and [how it looks](terminal.md#in-claude-code) is on its own page.
+- **Claude Code can also show your clankemon beside its prompt.** The switch for it is right below in the settings, and [how it looks](terminal.md#in-claude-code) is on its own page.
 - **You can connect several.** They all feed the same collection.
-- **You can name folders that it never looks at.** The list is [below your agents](window.md#settings), and it counts at once.
+- **You can name folders that it never looks at.** The *Folder blacklist* is [below your agents](window.md#settings), and it counts at once.
 - **The "i" next to each one** explains what connecting does, before you press the button.
 
-![Claude Code with its explanation open: what connecting changes, what Clankemon sees, what it never does, and how to undo it](../images/program-explained.png)
+![Claude Code with its explanation open: what changes, what Clankemon reads, what it can't do, and how to undo it](../images/program-explained.png)
 
-It has four parts, with the real paths on your computer:
+It has these parts, with the real paths on your computer:
 
 | Part | What it says |
 |---|---|
-| **What it changes** | The one file that we add our part to |
-| **What it sees** | Your messages, the commands and files that the agent works with, errors, and its answers |
-| **What it doesn't do** | It can't change or stop anything. If the agent waits for our program, it says so. It adds nothing to what the model reads, and uses none of your tokens |
+| **What changes** | The one file that we add our part to |
+| **What Clankemon reads** | Your messages, the commands and files that the agent works with, errors, and its answers |
+| **What Clankemon can't do** | It can't change or stop anything. If the agent waits for our program, it says so. It adds nothing to what the model reads, and uses none of your tokens |
 | **How to undo it** | *Disconnect* takes out only our part. Uninstalling does that too |
+
+Copilot and Antigravity have a fifth one, *Limitations*: what they don't tell us.
 
 ## What you see when you connect
 
 | When | What it says |
 |---|---|
-| **Before** | *Not connected*, and the button *Connect* |
-| **While it connects** | The button turns. It takes a second or two |
-| **Right after** | "Connected. Send it a message, and you'll see here if it works." Below it is what you still have to do in that agent |
-| **After its first message** | "It works. It last told us something 2 minutes ago." |
+| **Before** | A gray dot, and the button *Connect* |
+| **While it connects** | The dot is yellow, and the button turns. It takes a second or two |
+| **Right after** | The dot is green. Below the name is what you still have to do in that agent, such as "Open sessions may need a restart." |
+| **After its first message** | "Last activity: 2 minutes ago" |
 | **It's too old** | Which version you have, and the command that updates it |
 | **It didn't work** | "Claude Code wasn't changed", right there at the agent, and the reason. Your settings are as before |
 
-**If the first message never arrives,** the line stays at "Send it a message". Then your company may block hooks, or the session has to be restarted.
+**If the first message never arrives,** "Last activity" doesn't appear. Then your company may block hooks, or the session has to be restarted.
 
 ## Good to know
 
 - **The list only shows what's installed.** If it finds nothing, it shows all that we know.
 - **An agent in WSL is only listed while that Linux runs.** It looks once, when the window opens.
 - **Only work that it sees counts.** What you do while the program is closed is lost, and after a start it only knows a session once something happens in it.
-- **If your company only allows its own hooks,** connecting has no effect. You only notice because "It works" never appears.
+- **If your company only allows its own hooks,** connecting has no effect. You only notice because "Last activity" never appears.
 - **Grok Build runs the hook that we put into Claude Code's settings,** all by itself. There, our hook does nothing, so its work isn't counted as Claude Code's. The same goes for Copilot, when you work right in your home folder.
 - **`claude -p`,** so Claude Code in scripts, often ends before it can report that it's done. So these turns may not count.
 - **What each agent reports** becomes one of the events in `crates/clankemon-events/src/event.rs`, which are the same for all.

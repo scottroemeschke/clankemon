@@ -52,7 +52,7 @@
 
 ### Turn it on
 
-**In the settings of Clankemon, below Claude Code, there's a switch: *Also beside your prompt*.** It's off until you click it, and only there once Claude Code is connected.
+**In the settings of Clankemon, below Claude Code, there's a switch: *Show next to the Claude Code prompt*.** It's off until you click it, and only there once Claude Code is connected.
 
 - **You see it in every new session.** In one that's already open, type `/reload-plugins`.
 - **`/clankemon` hides it and shows it again,** and that choice stays. `/clankemon on` and `/clankemon off` work too. If you don't see it, the command says why.

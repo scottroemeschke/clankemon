@@ -15,7 +15,7 @@ use clankemon_art::{
     signs::Sign,
 };
 use clankemon_core::{Creature, Id, News};
-use clankemon_desktop::{Desktop, bring_to_front, tray_size};
+use clankemon_desktop::{Desktop, bring_to_front, screens, tray_size};
 use clankemon_events::{Clock, Session, Sessions, State, event::StuckReason, plugins, project};
 use gpui::{
     AppContext as _, Bounds, Context, DisplayId, Entity, InteractiveElement as _, IntoElement, MouseButton,
@@ -31,6 +31,7 @@ use gpui_kit::component::{
 use crate::{
     actor::{Clankemon, EggOnDesk, GrowingUp, Place, SignOnDesk},
     bubbles::Bubbles,
+    corner::Needs,
     game::{Game, HatchNow},
     home::{self, Page},
     kept::{self, Behind, Kept},
@@ -52,8 +53,10 @@ use crate::{
 
 /// You can grab it where it's at least this solid, from 0 to 255.
 const SOLID: u8 = 40;
-/// Room for the speech bubble above it, and a little below its feet.
+/// Room for the speech bubble above it, while there is one, and a little below its feet.
 const BUBBLE: f32 = 100.0;
+/// How much longer it gets when you lift it quickly.
+const STRETCHES: f32 = 1.34;
 const BELOW: f32 = 14.0;
 /// How wide and high a sign is, when a grown-up is one pixel high.
 const SIGN: f32 = 0.27;
@@ -69,8 +72,55 @@ pub const NORMAL: f32 = 210.0;
 const LOOKS: Duration = Duration::from_millis(100);
 /// How often it looks how big the icon in the tray has to be.
 const LOOKS_AT_TRAY: Duration = Duration::from_secs(2);
+/// How often it looks if it's still in its corner.
+const LOOKS_AT_CORNER: Duration = Duration::from_millis(300);
+/// How long it stays after the last agent has ended.
+const LINGERS: Duration = Duration::from_secs(5 * 60);
 /// This far away from its head, it looks as far to the side as it can. When a grown-up is one pixel high.
 const FAR: f32 = 1.6;
+
+/// Whether you can see your clankemon right now, for the window.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Whereabouts {
+    #[default]
+    Out,
+    /// The egg has its place.
+    Egg,
+    HiddenByYou,
+    /// No agent runs.
+    Rests,
+    FullScreen,
+}
+
+/// The window asks for it with `comes_back`, and the one on your desktop does it with its next picture.
+#[derive(Default)]
+struct Seen {
+    now: Whereabouts,
+    comes_back: bool,
+}
+
+impl gpui::Global for Seen {}
+
+pub fn whereabouts(cx: &gpui::App) -> Whereabouts {
+    cx.try_global::<Seen>().map(|seen| seen.now).unwrap_or_default()
+}
+
+/// Shows it again, whatever hides it. Only another program in full screen is stronger.
+pub fn come_back(cx: &mut gpui::App) {
+    match whereabouts(cx) {
+        Whereabouts::Egg => kept::change(cx, |kept| kept.always_clankemon = true),
+        Whereabouts::Rests => kept::change(cx, |kept| kept.only_with_agents = false),
+        _ => cx.default_global::<Seen>().comes_back = true,
+    }
+}
+
+/// Calls you when that changes.
+pub fn on_whereabouts<V: 'static>(
+    cx: &mut Context<V>,
+    changed: impl FnMut(&mut V, &mut Context<V>) + 'static,
+) -> gpui::Subscription {
+    cx.observe_global::<Seen>(changed)
+}
 
 /// Somebody who's only here for a moment, instead of your clankemon and the egg.
 enum Guest {
@@ -147,6 +197,10 @@ struct Layout {
     dark: Option<Bounds<f32>>,
     /// How wide a bubble can be.
     bubble: f32,
+    /// How far its middle is from the middle of whoever is there.
+    aside: f32,
+    /// Where it starts, if it's below the feet.
+    under: Option<f32>,
     /// How far down the ground is.
     ground: f32,
     /// What's behind it, if you want that.
@@ -159,15 +213,57 @@ impl From<Place> for Group {
     }
 }
 
-fn layout(group: impl Into<Group>, height: f32) -> Layout {
+/// What else needs room right now. Without any of it, the window is as small as the drawing.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+struct Around {
+    /// A bubble, the light of a big moment, or somebody who's just here for a visit.
+    is_wide: bool,
+    /// How far above the ground a sign goes.
+    sign: Option<f32>,
+    has_background: bool,
+    edges: Edges,
+}
+
+/// How much of the screen is left around it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Edges {
+    /// From its middle to the left and the right edge of the screen.
+    left: f32,
+    right: f32,
+    /// Above its head, there's no room for a bubble. So that goes below its feet.
+    is_at_top: bool,
+}
+
+impl Default for Edges {
+    fn default() -> Self {
+        Self { left: f32::MAX, right: f32::MAX, is_at_top: false }
+    }
+}
+
+fn layout(group: impl Into<Group>, height: f32, around: &Around) -> Layout {
     let Group { it, beside } = group.into();
     let second = beside.map(|b| b.place);
     let highest = |of: fn(&Place) -> f32| second.as_ref().map_or(0.0, of).max(of(&it));
     let (above, head) = (highest(|p| p.above), highest(|p| p.head));
-    let bubble = it.width.max(it.room).max(NARROWEST);
-    let half = beside.map_or(0.0, |b| b.at_most + b.place.width / 2.0).max(bubble / 2.0);
+    let bubble = if around.is_wide { it.width.max(it.room).max(NARROWEST) } else { it.width };
+    // Near an edge of the screen, a bubble goes to the side, so that you can still read it.
+    let (left, right) = (bubble / 2.0 - around.edges.left, bubble / 2.0 - around.edges.right);
+    let aside = if around.is_wide { left.max(0.0) - right.max(0.0) } else { 0.0 };
+    let half = beside.map_or(0.0, |b| b.at_most + b.place.width / 2.0).max(bubble / 2.0 + aside.abs());
     let mut below = highest(|p| p.height - p.above).max(BELOW);
-    let mut ground = BUBBLE + above;
+    let under = (around.is_wide && around.edges.is_at_top).then_some(below);
+    if under.is_some() {
+        below += BUBBLE;
+    }
+    // The background always has room for a sign, so that it stays the same when one comes.
+    let background = head + height * SIGN + 16.0;
+    let mut ground = above.max(head * STRETCHES).max(around.sign.unwrap_or(0.0));
+    if around.has_background {
+        ground = ground.max(background);
+    }
+    if around.is_wide && under.is_none() {
+        ground = ground.max(BUBBLE + above);
+    }
     let dark = beside.and_then(|b| b.dark).map(|(left, right)| {
         // Its edge is soft, so it has to be bigger than both.
         let (wide, high) = ((right - left) * 1.3 + 0.2 * height, head * 1.55);
@@ -185,18 +281,20 @@ fn layout(group: impl Into<Group>, height: f32) -> Layout {
         origin: point(middle - place.width / 2.0, ground - place.above),
         size: size(place.width, place.height),
     };
-    let top = (ground - head - height * SIGN - 16.0).max(0.0);
+    let top = (ground - background).max(0.0);
     let (left, right) = beside.map_or((0.0, 0.0), |b| {
         let end = b.away + b.place.width / 2.0 * b.away.signum();
         (end.min(0.0), end.max(0.0))
     });
-    let (left, right) = (half + left.min(-bubble / 2.0), half + right.max(bubble / 2.0));
+    let (left, right) = (half + left.min(-it.width / 2.0), half + right.max(it.width / 2.0));
     Layout {
         window: size(px(half * 2.0), px(ground + below)),
         it: at(&it, half),
         beside: beside.map(|b| at(&b.place, half + b.away)),
         dark,
         bubble,
+        aside,
+        under: under.map(|below| ground + below),
         ground,
         behind: Bounds { origin: point(left, top), size: size(right - left, ground + below - top) },
     }
@@ -204,7 +302,7 @@ fn layout(group: impl Into<Group>, height: f32) -> Layout {
 
 /// How big the window has to be for this clankemon alone, and how much of that is below its feet.
 pub fn window_size(clankemon: &Clankemon, height: f32) -> (Size<Pixels>, f32) {
-    let layout = layout(clankemon.place(height), height);
+    let layout = layout(clankemon.place(height), height, &Around::default());
     (layout.window, f32::from(layout.window.height) - layout.ground)
 }
 
@@ -355,6 +453,16 @@ pub struct Companion {
     does: Move,
     /// The size that the window has, for whoever is there, and how far down the ground is in it.
     fits: Option<(Size<Pixels>, f32)>,
+    edges: Edges,
+    looked_at_corner: Instant,
+    /// You hold it, or just let go.
+    was_held: bool,
+    /// Where it should go, and how many times we've tried.
+    goes_to: (Point<i32>, u32),
+    /// When we last saw an agent.
+    last_agent: Option<Instant>,
+    /// You want to see it, although no agent runs.
+    is_called: bool,
     /// A light in the colors of the egg, while it hatches, and how long it stays once the new one is there.
     glow: Option<Arc<RenderImage>>,
     glow_stays: f32,
@@ -436,6 +544,7 @@ impl Companion {
         // Not every Linux desktop shows a tray icon. So whoever hid it gets it back by starting the program again.
         #[cfg(target_os = "linux")]
         cx.subscribe(&game, |it, _, _: &crate::game::ShowWindow, _| it.desktop.show_again()).detach();
+        cx.subscribe(&game, |it, _, _: &crate::game::ShowWindow, _| it.is_called = true).detach();
         let moments = game.read(cx).world.waiting(&game.read(cx).catalog).into();
         let mut it = Self {
             game,
@@ -451,6 +560,12 @@ impl Companion {
             shown: (Shown::Clankemon, Instant::now()),
             does: Move::Idle,
             fits: None,
+            edges: Edges::default(),
+            looked_at_corner: Instant::now(),
+            was_held: false,
+            goes_to: (point(0, 0), 0),
+            last_agent: None,
+            is_called: !options.at_login,
             glow: None,
             glow_stays: 0.0,
             dark: None,
@@ -500,8 +615,8 @@ impl Companion {
                 self.say(match (is_first, is_special) {
                     (true, false) => "You found an egg!",
                     (true, true) => "You found a special egg!",
-                    (false, false) => "Another egg! It waits for its turn.",
-                    (false, true) => "A special egg! It waits for its turn.",
+                    (false, false) => "You found another egg! It\u{2019}s in your queue.",
+                    (false, true) => "You found a special egg! It\u{2019}s in your queue.",
                 });
                 self.look_for_egg(cx);
             }
@@ -527,7 +642,7 @@ impl Companion {
                     lights.egg = Some(egg);
                 }
                 self.bubbles.clear();
-                self.say("Look, an egg!");
+                self.say("New egg from breeding!");
             }
             News::Hatched { creature } => {
                 let Some(it) = game.world.creature(*creature) else { return };
@@ -538,12 +653,12 @@ impl Companion {
                 let category = it.origin.category.as_ref().and_then(|c| game.catalog.category(c));
                 let parents = it.parents().map(|both| both.map(|id| game.world.creature(id)));
                 let text = match category {
-                    Some(c) => format!("It's {name}! You found it with: {}.", c.name),
-                    None => format!("It's {name}!"),
+                    Some(c) => format!("{name} hatched! Found with {}.", c.name),
+                    None => format!("{name} hatched!"),
                 };
                 let parents = parents.and_then(|[a, b]| {
                     let [a, b] = [a?, b?].map(|parent| names::of(parent, &game.catalog));
-                    Some(format!("Its parents are {a} and {b}."))
+                    Some(format!("Parents: {a} and {b}."))
                 });
                 if game.world.companions().contains(creature) {
                     return;
@@ -567,7 +682,7 @@ impl Companion {
             News::LevelUp { creature, level } => self.levels.reached(*creature, *level),
             News::CategoryComplete { category } => {
                 let name = game.catalog.category(category).map(|c| c.name.clone());
-                self.say(&format!("You have all of {}!", name.unwrap_or_default()));
+                self.say(&format!("{} complete!", name.unwrap_or_default()));
             }
             News::ChangedCompanions | News::ChangedLook { .. } if self.options.show.is_none() => {
                 let is_first_new = self.change(cx);
@@ -685,7 +800,8 @@ impl Companion {
         self.moments.retain(|m| *m != ready);
         self.moments.push_front(ready);
         self.is_wanted_now = true;
-        if !self.desktop.is_visible() {
+        self.is_called = true;
+        if self.desktop.is_hidden_by_you() {
             self.desktop.toggle_hidden();
         }
     }
@@ -745,7 +861,7 @@ impl Companion {
                 }
                 self.stays = Some(Instant::now() + Duration::from_secs_f32(VISIT));
                 self.bubbles.clear();
-                self.say("Its dream came true!");
+                self.say("Dream completed!");
                 self.say(&dream.of);
             }
             // They may have been separated in the meantime.
@@ -893,7 +1009,7 @@ impl Companion {
         self.jingle = Some(jingle);
         self.bubbles.clear();
         self.guest = Guest::Growing { it: Box::new(growing), is_yours };
-        self.say(&format!("{name} is growing!"));
+        self.say(&format!("{name} is evolving!"));
         Ok(())
     }
 
@@ -913,7 +1029,7 @@ impl Companion {
         self.look_for_second(cx);
         let game = self.game.read(cx);
         if let Some(it) = game.world.creature(id) {
-            let text = format!("This is {} now!", names::of(it, &game.catalog));
+            let text = format!("It evolved into {}!", names::of(it, &game.catalog));
             self.bubbles.clear();
             self.say(&text);
         }
@@ -969,6 +1085,23 @@ impl Companion {
         }
     }
 
+    fn layout_is_wide(&self) -> bool {
+        let is_calm = matches!(self.guest, Guest::Nobody) && self.glow.is_none();
+        let is_dark = self.both().is_some_and(|t| t.lights.is_some());
+        !is_calm || is_dark || self.ask.is_some() || self.bubbles.text().is_some()
+    }
+
+    fn layout(&self) -> Layout {
+        let has_sign = self.sign.picture.is_some() || self.sign.is_shown();
+        let around = Around {
+            is_wide: self.layout_is_wide(),
+            sign: has_sign.then(|| self.sign_above() + self.height * SIGN + 2.0),
+            has_background: self.kept.behind != Behind::Nothing,
+            edges: self.edges,
+        };
+        layout(self.group(), self.height, &around)
+    }
+
     fn group(&self) -> Group {
         let beside = self.both().map(|t| Beside {
             place: t.second.place(self.height),
@@ -984,11 +1117,120 @@ impl Companion {
         self.egg.as_ref().filter(|_| self.shown.0 == Shown::Egg).map_or(0.0, |egg| egg.lift(self.height))
     }
 
+    /// Whether it hides, because no agent runs. Not during the setup, and not in the middle of something.
+    fn may_rest(&mut self, cx: &Context<Self>) -> bool {
+        let game = self.game.read(cx);
+        let now = Clock::now().now;
+        if game.sessions.list().iter().any(|session| session.is_running(now)) {
+            (self.last_agent, self.is_called) = (Some(Instant::now()), false);
+            return false;
+        }
+        // Before the first agent, it would never come back.
+        let had_agent = game.world.creatures().iter().any(|it| it.xp > 0.0);
+        let is_busy =
+            self.is_wanted_now || !matches!(self.guest, Guest::Nobody) || self.options.show.is_some();
+        self.kept.only_with_agents
+            && self.kept.setup.is_none()
+            && !self.is_called
+            && !is_busy
+            && !game.is_demo()
+            && had_agent
+            && self.last_agent.is_none_or(|at| at.elapsed() > LINGERS)
+    }
+
+    /// Moves it into the corner that you chose, and finds out how much room there is around it.
+    fn keep_in_corner(&mut self, window: &Window, cx: &mut Context<Self>) {
+        if self.desktop.is_dragging() {
+            self.was_held |= self.spring.is_held;
+            return;
+        }
+        let was_held = std::mem::take(&mut self.was_held);
+        if !was_held && self.looked_at_corner.elapsed() < LOOKS_AT_CORNER {
+            return;
+        }
+        self.looked_at_corner = Instant::now();
+        let (Some((size, ground)), Some(area)) = (self.fits, self.desktop.area()) else { return };
+        let screens = screens();
+        let Some(here) = screens.iter().find(|screen| screen.area.contains(&area.center())) else { return };
+        // Its new size isn't there yet.
+        if (area.size.height as f32 - f32::from(size.height) * here.scale).abs() > 3.0 {
+            return;
+        }
+        let below = f32::from(size.height) - ground;
+        let feet = point(area.center().x, area.bottom() - (below * here.scale).round() as i32);
+        let around = Around { has_background: self.kept.behind != Behind::Nothing, ..Around::default() };
+        let (alone, head) = (layout(self.group(), self.height, &around), self.place().head);
+        let anchor = self.kept.anchor.as_ref().filter(|_| matches!(self.guest, Guest::Nobody));
+        if let Some((anchor, on)) = anchor.and_then(|it| Some((it, &screens[it.screen(&screens)?]))) {
+            let (half, sign) = (f32::from(alone.window.width) / 2.0, self.height * SIGN + 4.0);
+            let needs = match self.kept.behind {
+                Behind::Nothing => Needs { half, head, sign, foot: 0.0 },
+                // Then you see the whole window, and that has the margin.
+                _ => {
+                    let foot = f32::from(alone.window.height) - alone.ground;
+                    Needs { half, head: alone.ground, sign: 0.0, foot }
+                }
+            };
+            let to = anchor.feet(on, needs);
+            let far = (to.x - feet.x).abs().max((to.y - feet.y).abs());
+            // You dragged it somewhere else, so that's where it stays.
+            if was_held && far as f32 > 8.0 * here.scale {
+                return kept::change(cx, |kept| kept.anchor = None);
+            }
+            if self.goes_to.0 != to {
+                self.goes_to = (to, 0);
+            }
+            if far > 1 && self.goes_to.1 < 8 {
+                self.goes_to.1 += 1;
+                let real = |length: f32| (length * on.scale).round() as i32;
+                let (width, height) = (real(size.width.into()), real(size.height.into()));
+                let origin = point(to.x - width / 2, to.y + real(below) - height);
+                let place = self.desktop.move_to(Bounds { origin, size: gpui::size(width, height) });
+                cx.spawn_in(window, async move |_, _| place()).detach();
+                return;
+            }
+            if far <= 1 {
+                self.goes_to.1 = 0;
+            }
+        }
+        // While there's a bubble, it doesn't jump to the other side.
+        if !self.layout_is_wide() {
+            let (left, right) = (feet.x - here.free.left(), here.free.right() - feet.x);
+            let above = (feet.y - here.free.top()) as f32 / here.scale;
+            self.edges = Edges {
+                left: left as f32 / here.scale - 4.0,
+                right: right as f32 / here.scale - 4.0,
+                is_at_top: above < alone.ground + BUBBLE * 0.7,
+            };
+        }
+    }
+
+    fn tell_where_it_is(&mut self, cx: &mut Context<Self>) {
+        if cx.try_global::<Seen>().is_some_and(|seen| seen.comes_back) {
+            cx.default_global::<Seen>().comes_back = false;
+            if self.desktop.is_hidden_by_you() {
+                self.desktop.toggle_hidden();
+            }
+        }
+        let now = match (self.desktop.is_visible(), self.shown.0) {
+            (false, _) if self.desktop.is_hidden_by_you() => Whereabouts::HiddenByYou,
+            (false, _) if self.desktop.rests() => Whereabouts::Rests,
+            (false, _) => Whereabouts::FullScreen,
+            (true, Shown::Egg) => Whereabouts::Egg,
+            (true, _) => Whereabouts::Out,
+        };
+        // Whoever shows it only has to know when it changes.
+        if whereabouts(cx) != now {
+            cx.default_global::<Seen>().now = now;
+        }
+    }
+
     /// Gives the window the size that it needs. Its feet stay where they are.
     fn fit(&mut self, window: &Window, cx: &Context<Self>) {
-        let (new, scale) = (layout(self.group(), self.height), window.scale_factor());
+        let (new, scale) = (self.layout(), window.scale_factor());
         let needs = (new.window, new.ground);
-        if self.fits == Some(needs) || self.desktop.is_dragging() {
+        // While you hold it, it follows the mouse with the size that it has.
+        if self.fits == Some(needs) || (self.spring.is_held && self.desktop.is_dragging()) {
             return;
         }
         let below = |(size, ground): (Size<Pixels>, f32)| f32::from(size.height) - ground;
@@ -1008,7 +1250,7 @@ impl Companion {
         }
         // At the start, the window has room for the clankemon.
         let before = self.fits.unwrap_or_else(|| {
-            let alone = layout(self.clankemon.place(self.height), self.height);
+            let alone = layout(self.clankemon.place(self.height), self.height, &Around::default());
             (alone.window, alone.ground)
         });
         let lower = (below(needs) - below(before)) * scale;
@@ -1025,6 +1267,7 @@ impl Companion {
                 crate::log::will_stop("you chose Quit");
                 return cx.quit();
             }
+            Some(Choice::ShowOrHide) if self.desktop.rests() => self.is_called = true,
             Some(Choice::ShowOrHide) => self.desktop.toggle_hidden(),
             Some(Choice::Open) => home::open(self.game.clone(), Page::Home, cx),
             Some(Choice::ItsPage) => {
@@ -1084,6 +1327,9 @@ impl Companion {
         }
         terminal::show(shows, cx);
         self.remember(window, cx);
+        let rests = self.may_rest(cx);
+        self.desktop.rest(rests);
+        self.tell_where_it_is(cx);
         if !self.desktop.is_visible() {
             if let Some(lights) = self.together.as_mut().and_then(|t| t.lights.as_mut()) {
                 lights.music = None;
@@ -1103,6 +1349,7 @@ impl Companion {
             self.choose_side(window, cx);
         }
         self.fit(window, cx);
+        self.keep_in_corner(window, cx);
         // Until then, a test can pretend that there are sessions.
         if self.started.elapsed() > Duration::from_secs(3)
             && let Some(submenu) = self.options.menu.take()
@@ -1180,7 +1427,7 @@ impl Companion {
         }
         self.draw(window);
 
-        let layout = layout(self.group(), self.height);
+        let layout = self.layout();
         let scale = window.scale_factor();
         let pixels = |x: f32| (x * scale).round() as i32;
         let (left, top) = (pixels(layout.it.origin.x), pixels(layout.it.origin.y - self.lift()));
@@ -1412,7 +1659,7 @@ impl Companion {
 
     /// Whom you clicked, if two are there.
     fn ask_who(&mut self, at: Point<Pixels>) {
-        let layout = layout(self.group(), self.height);
+        let layout = self.layout();
         let middle = |b: Bounds<f32>| b.origin.x + b.size.width / 2.0;
         let far = |b: Bounds<f32>| (middle(b) - f32::from(at.x)).abs();
         let is_second = layout.beside.is_some_and(|b| far(b) < far(layout.it));
@@ -1424,7 +1671,7 @@ impl Companion {
         let sessions = &self.game.read(cx).sessions;
         let Some(session) = sessions.list().into_iter().find(|s| s.id == id) else { return };
         if !bring_to_front(&session.processes) {
-            self.answer("I can't find that window.");
+            self.answer("That window can\u{2019}t be found.");
         }
         self.game.update(cx, |game, cx| game.seen(id, cx));
     }
@@ -1485,7 +1732,7 @@ impl Companion {
         let sessions = &self.game.read(cx).sessions;
         let entries = menu::all(
             menu_lines(sessions),
-            &name.unwrap_or("your clankemon".into()),
+            &name.unwrap_or("your Clankemon".into()),
             it.map(|it| (it.form, it.look())),
             self.height as u32,
             &self.kept,
@@ -1516,6 +1763,7 @@ impl Render for Companion {
                 .border_color(rgb(0x4a4e66))
                 .text_sm()
                 .text_color(rgb(0xf2f3fa))
+                .font_family(crate::fonts::TEXT)
                 .child(text.clone())
         });
         let ask = self.ask.clone().map(|ask| {
@@ -1535,6 +1783,7 @@ impl Render for Companion {
                 .border_color(rgb(0x4a4e66))
                 .text_sm()
                 .text_color(rgb(0xf2f3fa))
+                .font_family(crate::fonts::TEXT)
                 .child(canvas(move |b, _, _| is_at.set(b), |_, (), _, _| {}).absolute().inset_0())
                 .child(
                     div()
@@ -1555,7 +1804,7 @@ impl Render for Companion {
                 .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
         });
         let place = self.place();
-        let layout = layout(self.group(), self.height);
+        let layout = self.layout();
         let now = Instant::now();
         let put = |picture: Arc<RenderImage>, b: Bounds<f32>| {
             img(picture)
@@ -1653,6 +1902,14 @@ impl Render for Companion {
                 .border_1()
                 .border_color(rgb(edge))
         });
+        // Until the window has the size that it needs, everybody still stands at the right place in it.
+        let real = window.viewport_size();
+        let inside = div()
+            .absolute()
+            .left((real.width - layout.window.width) / 2.0)
+            .top(real.height - layout.window.height)
+            .w(layout.window.width)
+            .h(layout.window.height);
         div()
             .size_full()
             .relative()
@@ -1674,29 +1931,33 @@ impl Render for Companion {
                     it.open_menu(None, cx);
                 }),
             )
-            .children(behind)
-            .children(glow)
-            .children(second)
-            .children(below)
-            .children(it)
-            .children(laid)
-            .children(sign)
-            .children(dark)
             .child(
-                div()
-                    .absolute()
-                    .top_0()
-                    .left(px(middle - layout.bubble / 2.0))
-                    .w(px(layout.bubble))
-                    .h(px(bubble_ends.max(34.0)))
-                    .flex()
-                    .flex_col()
-                    .justify_end()
-                    .items_center()
-                    .map(|d| match ask {
-                        Some(ask) => d.child(ask),
-                        None => d.children(bubble),
-                    }),
+                inside
+                    .children(behind)
+                    .children(glow)
+                    .children(second)
+                    .children(below)
+                    .children(it)
+                    .children(laid)
+                    .children(sign)
+                    .children(dark)
+                    .child(
+                        div()
+                            .absolute()
+                            .left(px(middle + layout.aside - layout.bubble / 2.0))
+                            .w(px(layout.bubble))
+                            .flex()
+                            .flex_col()
+                            .map(|d| match layout.under {
+                                Some(top) => d.top(px(top)).h(px(BUBBLE)),
+                                None => d.top_0().h(px(bubble_ends.max(34.0))).justify_end(),
+                            })
+                            .items_center()
+                            .map(|d| match ask {
+                                Some(ask) => d.child(ask),
+                                None => d.children(bubble),
+                            }),
+                    ),
             )
     }
 }
@@ -1713,9 +1974,9 @@ fn asks(sessions: &[&Session], stage: &Stage) -> Option<Ask> {
     let name = plugins::find(&first.harness).map_or("Your agent", |h| h.name);
     let text = match &first.state {
         State::Stuck { reason, .. } => match reason {
-            StuckReason::UsageLimit => format!("{name} has no usage left"),
-            StuckReason::Billing => format!("{name} has a problem with a bill"),
-            StuckReason::SignIn => format!("{name} wants you to sign in"),
+            StuckReason::UsageLimit => format!("{name} reached its usage limit"),
+            StuckReason::Billing => format!("{name} has a billing problem"),
+            StuckReason::SignIn => format!("{name} needs you to sign in"),
             StuckReason::ServiceDown => format!("{name} can't reach its service"),
             StuckReason::Crashed => format!("{name} crashed"),
             StuckReason::Other => format!("{name} stopped with an error"),
@@ -1785,6 +2046,23 @@ mod tests {
     }
 
     #[test]
+    fn a_bubble_stays_on_the_screen() {
+        let it = Place { width: 160.0, height: 220.0, above: 200.0, head: 190.0, room: 160.0 };
+        let near = |left, right, is_at_top| {
+            let edges = Edges { left, right, is_at_top };
+            layout(it, 210.0, &Around { is_wide: true, edges, ..Around::default() })
+        };
+        let free = near(500.0, 500.0, false);
+        assert_eq!((free.aside, free.under), (0.0, None));
+        let corner = near(100.0, 1800.0, true);
+        assert_eq!(corner.aside, corner.bubble / 2.0 - 100.0, "it starts where the screen does");
+        assert!(f32::from(corner.window.width) / 2.0 >= corner.aside + corner.bubble / 2.0, "it fits in");
+        assert!(corner.under.unwrap() > corner.ground, "above, there's no room");
+        assert!(corner.ground < free.ground);
+        assert!(near(1800.0, 100.0, false).aside < 0.0);
+    }
+
+    #[test]
     fn it_starts_on_the_screen_where_you_put_it() {
         let screen = |id: u64, left: f32, wide: f32| Screen {
             id: DisplayId::new(id),
@@ -1846,7 +2124,12 @@ mod tests {
         let it = Place { width: 200.0, height: 220.0, above: 200.0, head: 150.0, room: 200.0 };
         let egg = Place { width: 80.0, height: 104.0, above: 96.0, head: 90.0, room: 300.0 };
         for (place, width) in [(it, NARROWEST), (egg, 300.0)] {
-            let layout = layout(place, 210.0);
+            let calm = layout(place, 210.0, &Around::default());
+            assert_eq!(f32::from(calm.window.width), place.width, "nothing around it");
+            assert!(calm.ground < 1.4 * place.head, "and nothing above it");
+            assert_eq!(calm.it.origin.y + place.above, calm.ground);
+            let around = Around { is_wide: true, has_background: true, ..Around::default() };
+            let layout = layout(place, 210.0, &around);
             assert_eq!(f32::from(layout.window.width), width, "with room for the bubble and its light");
             assert_eq!(layout.it.origin.x + place.width / 2.0, width / 2.0, "its feet are in the middle");
             assert_eq!(layout.it.origin.y + place.above, layout.ground);
@@ -1862,7 +2145,8 @@ mod tests {
         for away in [-160.0, 160.0] {
             let beside = Beside { place: big, away, at_most: 220.0, dark: None };
             let group = Group { it, beside: Some(beside) };
-            let both = layout(group, 210.0);
+            let around = Around { is_wide: true, has_background: true, ..Around::default() };
+            let both = layout(group, 210.0, &around);
             let width = f32::from(both.window.width);
             let second = both.beside.unwrap();
             assert_eq!(both.it.origin.x + 100.0, width / 2.0);
@@ -1872,7 +2156,8 @@ mod tests {
             assert!(both.behind.origin.x <= second.origin.x && both.behind.right() >= second.right());
             // The dark is around both, and there's room for its soft edge.
             let ends = (away.min(0.0) - 90.0, away.max(0.0) + 90.0);
-            let out = layout(Group { it, beside: Some(Beside { dark: Some(ends), ..beside }) }, 210.0);
+            let group = Group { it, beside: Some(Beside { dark: Some(ends), ..beside }) };
+            let out = layout(group, 210.0, &around);
             let dark = out.dark.unwrap();
             assert!(dark.origin.x <= out.it.origin.x.min(width / 2.0 + ends.0));
             assert!(dark.origin.x >= 0.0 && dark.right() <= f32::from(out.window.width));

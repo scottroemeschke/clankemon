@@ -9,7 +9,7 @@
 | **It hatches** | Works |
 | **It grows up.** You only hear its new form, once it has landed and has its colors | Works |
 | **You put it on your desktop.** Also your first one | Works |
-| **You click on *Hear it*,** in the window | Works |
+| **You click on a speaker,** in the window | Works |
 | **Two are together,** and one answers the other | [Works](breeding.md#two-on-your-desktop) |
 
 - **It's never for what your agent does.** So it doesn't disturb you while you work, and you don't have to listen for anything.
@@ -21,7 +21,7 @@
 
 - **You choose what you hear,** and [how loud](#what-you-can-turn-off).
 - **It's silent for the first ten seconds** after the program starts, because it may have started with Windows.
-- **Never two chirps at once.** If one is playing, nobody else calls. If you click on *Hear it*, that one replaces it. Only music goes on next to a chirp.
+- **Never two chirps at once.** If one is playing, nobody else calls. If you click on a speaker, that one replaces it. Only music goes on next to a chirp.
 - **You can have [a break from all of it](menu-and-tray.md#quiet-for-a-while),** for an hour or until tomorrow.
 - **It's silent while you can't see it,** such as when you've hidden it or something is in full screen.
 
@@ -35,7 +35,7 @@
 | **Music** | A switch, and a volume. It plays when an egg hatches, when one grows up, and when two make an egg |
 | **Chirps** | A switch, and a volume. The switch is for those that come by themselves |
 
-- ***Hear it* also plays when chirps are off,** because you clicked on it.
+- **The speaker also plays when chirps are off,** because you clicked on it.
 - **If all sounds are off,** the button says *Turn sounds on and hear it*, and does both.
 - **The speaker next to each volume** plays a chirp of yours, or four seconds of music. You also hear it while you move the slider.
 - **Both are equally loud at the same number.** Music is made 2 dB quieter for that. We compared the loudest second of all seven tunes with the one of ten chirps.

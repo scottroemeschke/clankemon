@@ -68,6 +68,9 @@ const HOOK_IS_OVER: u64 = 5000;
 /// How long a session that crashed is still there, if you don't say that you've seen it.
 const CRASHED: u64 = 10 * 60_000;
 
+/// How long a session counts as running when we can't see its program.
+const UNKNOWN: u64 = 30 * 60_000;
+
 #[derive(Default)]
 pub struct Sessions {
     all: HashMap<String, Session>,
@@ -149,6 +152,11 @@ impl Sessions {
 impl Session {
     pub fn last_event(&self) -> u64 {
         self.last_event
+    }
+
+    /// Whether its agent still runs. Of some we can't know that, and those count for a while after their last event.
+    pub fn is_running(&self, now: u64) -> bool {
+        self.agent.is_some() || now < self.last_event + UNKNOWN
     }
 
     fn apply(&mut self, event: &Event) -> bool {

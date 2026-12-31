@@ -72,8 +72,8 @@ impl From<Backup> for TookCopy {
 
 impl TookCopy {
     fn what(&self) -> String {
-        let was = if self.broken.is_some() { "broken" } else { "gone" };
-        format!("The file with your clankemon was {was}, so this is the copy from {}.", days::long(self.day))
+        let was = if self.broken.is_some() { "damaged" } else { "missing" };
+        format!("The save file was {was}, so the backup from {} was loaded.", days::long(self.day))
     }
 
     /// In the bubble.
@@ -84,13 +84,13 @@ impl TookCopy {
     /// In the window.
     pub fn text(&self) -> String {
         let name = self.broken.as_ref().and_then(|file| Some(file.file_name()?.to_string_lossy()));
-        let broken = name.map(|name| format!(" The broken one is still in your folder: {name}."));
+        let broken = name.map(|name| format!(" The damaged file was kept: {name}."));
         self.what() + &broken.unwrap_or_default()
     }
 }
 
 /// In the bubble. The window says why.
-pub const CANT_SAVE: &str = "I can't save your clankemon! Open the window to see why.";
+pub const CANT_SAVE: &str = "Your Clankemon can\u{2019}t be saved. Open the window for details.";
 
 pub struct Saving {
     store: Store,
@@ -249,13 +249,13 @@ mod tests {
         let took: TookCopy = Store::open(&folder.0).unwrap().1.unwrap().from_backup.unwrap().into();
         assert_eq!(
             took.text(),
-            "The file with your clankemon was broken, so this is the copy from December 24, 2026. The broken one \
-             is still in your folder: clankemon-broken.json."
+            "The save file was damaged, so the backup from December 24, 2026 was loaded. The damaged \
+             file was kept: clankemon-broken.json."
         );
         assert!(took.broken.is_some_and(|file| file.is_file()));
 
         let gone = TookCopy { day: 20_812, broken: None };
-        let expected = "The file with your clankemon was gone, so this is the copy from December 25, 2026.";
+        let expected = "The save file was missing, so the backup from December 25, 2026 was loaded.";
         assert_eq!((gone.text(), gone.short()), (expected.into(), expected.into()));
     }
 }

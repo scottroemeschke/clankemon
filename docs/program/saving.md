@@ -10,7 +10,7 @@
 | `before-<time>` | A folder with your old clankemon, if you [started over](#starting-over) |
 | `window.json` | Where your clankemon stands, its size, what else you chose in its menu, the sounds, and where the window was |
 | `ai.toml` | Your AI model and your limit |
-| `config.toml` | Folders that it never looks at, if it [writes more into the logs](problems.md#to-see-more), and [what else it never reads](setup.md#only-in-a-file) |
+| `config.toml` | The folder blacklist, if it [writes more into the logs](problems.md#to-see-more), and [what else it never reads](setup.md#only-in-a-file) |
 | `keys.toml` | [Your keys](privacy.md#your-keys), encrypted |
 | `.env` | Only if you wrote a key there yourself |
 | `spent.json` | What the AI model has cost |

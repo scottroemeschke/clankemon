@@ -34,9 +34,8 @@ impl Words {
         match error.downcast_ref() {
             Some(Unreadable::NoBackupWorks { .. }) => {
                 return Self {
-                    title: "Your clankemon can\u{2019}t be read",
-                    what: "The file with your clankemon is broken, and there\u{2019}s no copy that works. Nothing was \
-                           changed or deleted."
+                    title: "Your Clankemon can\u{2019}t be loaded",
+                    what: "The save file is damaged, and no backup works. Nothing was changed or deleted."
                         .into(),
                     then: "If you have an older clankemon.json somewhere, put it into the folder, and start Clankemon \
                            again. To begin a new collection, move all files that start with \u{201c}clankemon\u{201d} \
@@ -46,10 +45,10 @@ impl Words {
             }
             Some(Unreadable::IsNewer { .. }) => {
                 return Self {
-                    title: "Your clankemon are from a newer version",
-                    what: "This version of Clankemon can\u{2019}t read them. Nothing was changed or deleted."
+                    title: "Your save is from a newer version",
+                    what: "This version of Clankemon can\u{2019}t read it. Nothing was changed or deleted."
                         .into(),
-                    then: "Install the newest version, and they\u{2019}re all there.".into(),
+                    then: "Install the newest version of Clankemon.".into(),
                 };
             }
             None => {}
@@ -57,8 +56,7 @@ impl Words {
         if error.is::<Taken>() {
             return Self {
                 title: cant_start,
-                what: "It can\u{2019}t hear your agents. Maybe another Clankemon is still running, but doesn\u{2019}t \
-                       answer."
+                what: "Clankemon can\u{2019}t connect to your agents. Another Clankemon may still be running and not responding."
                     .into(),
                 then: "End it in the Task Manager, or restart your computer.".into(),
             };
@@ -66,15 +64,13 @@ impl Words {
         if error.chain().any(|e| e.is::<std::io::Error>()) {
             return Self {
                 title: cant_start,
-                what: format!("It can\u{2019}t open your clankemon, {}", Why::of(error).text()),
-                then: "Once that\u{2019}s solved, start Clankemon again. Nothing was changed or deleted."
-                    .into(),
+                what: format!("Your Clankemon can\u{2019}t be loaded {}", Why::of(error).text()),
+                then: "After fixing this, start Clankemon again. Nothing was changed or deleted.".into(),
             };
         }
         Self {
             title: cant_start,
-            what: "Something in the program doesn\u{2019}t work. Your clankemon are still in their folder."
-                .into(),
+            what: "Clankemon had an unexpected error. Your save is not affected.".into(),
             then: "Restart your computer. If that doesn\u{2019}t help, install Clankemon again.".into(),
         }
     }
@@ -136,7 +132,7 @@ impl Render for CantStart {
             .gap(px(8.))
             .when_some(self.folder.clone(), |row, folder| {
                 row.child(
-                    button("folder", "Open the folder")
+                    button("folder", "Open folder")
                         .outline()
                         .on_click(move |_, _, cx| cx.open_with_system(&folder)),
                 )
@@ -193,12 +189,12 @@ mod tests {
             assert_eq!(fs::read_dir(&folder).unwrap().count(), 1);
             words
         };
-        assert_eq!(words("half of").title, "Your clankemon can\u{2019}t be read");
-        assert_eq!(words(r#"{"version":999}"#).title, "Your clankemon are from a newer version");
+        assert_eq!(words("half of").title, "Your Clankemon can\u{2019}t be loaded");
+        assert_eq!(words(r#"{"version":999}"#).title, "Your save is from a newer version");
         // A file where the folder should be.
         let error = Store::open(&folder.join("clankemon.json")).unwrap_err();
         fs::remove_dir_all(&folder).unwrap();
-        assert!(Words::of(&error).what.starts_with("It can\u{2019}t open your clankemon, "), "{error:#}");
+        assert!(Words::of(&error).what.starts_with("Your Clankemon can\u{2019}t be loaded "), "{error:#}");
 
         let not_allowed = anyhow::Error::new(io::Error::from(io::ErrorKind::PermissionDenied));
         let what = Words::of(&not_allowed.context("can't read it")).what;
@@ -206,7 +202,9 @@ mod tests {
         assert!(what.contains(&expected), "{what}");
         // That one is about the connection, and not about a file.
         let taken = anyhow::Error::new(io::Error::from(io::ErrorKind::PermissionDenied)).context(Taken);
-        assert!(Words::of(&taken).what.contains("another Clankemon"));
-        assert!(Words::of(&anyhow::anyhow!("no picture")).what.starts_with("Something in the program"));
+        assert!(Words::of(&taken).what.contains("Another Clankemon"));
+        assert!(
+            Words::of(&anyhow::anyhow!("no picture")).what.starts_with("Clankemon had an unexpected error")
+        );
     }
 }

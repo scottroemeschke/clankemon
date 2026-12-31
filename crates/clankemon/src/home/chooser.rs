@@ -54,11 +54,11 @@ impl Chooser {
 
 impl Home {
     pub(super) fn choose_for_desktop(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.choose(What::Desktop, "Who comes to your desktop?", window, cx);
+        self.choose(What::Desktop, "Choose a Clankemon for your desktop", window, cx);
     }
 
     pub(super) fn choose_for_breeding(&mut self, place: usize, window: &mut Window, cx: &mut Context<Self>) {
-        self.choose(What::Breeding(place), "Who gets a child?", window, cx);
+        self.choose(What::Breeding(place), "Choose a Clankemon to breed", window, cx);
     }
 
     fn choose(&mut self, what: What, title: &'static str, window: &mut Window, cx: &mut Context<Self>) {
@@ -97,7 +97,7 @@ impl Home {
         };
         let all = self.sorted(self.chooser.order, &text, keep, cx);
         let list = match all.is_empty() {
-            true => note("Nobody like that is here.", cx).text_size(px(13.)).pt(px(16.)),
+            true => note("No matches", cx).text_size(px(13.)).pt(px(16.)),
             false => {
                 let scroll = self.chooser.scroll.clone();
                 self.cards("chooser", all, WIDE - 14., 118., &scroll, cx, |this, id, wide, cx| {

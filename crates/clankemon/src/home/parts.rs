@@ -13,11 +13,12 @@ use gpui_kit::component::{
     ActiveTheme as _, Icon, Selectable, Sizable as _,
     button::{Button, ButtonVariants as _},
     h_flex,
+    popover::Popover,
     progress::Progress,
     tab::{Tab, TabBar},
 };
 
-use crate::look;
+use crate::{fonts, look};
 
 /// Our own icons, so that they all have the same thin lines.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -63,22 +64,82 @@ impl Sign {
     }
 
     pub fn icon(self) -> Icon {
+        self.drawn(1.4)
+    }
+
+    /// With thicker lines, for the pages on the left.
+    pub fn heavy(self) -> Icon {
+        self.drawn(1.8)
+    }
+
+    fn drawn(self, wide: f32) -> Icon {
         let svg = format!(
-            r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="{}" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>"##,
+            r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="{}" fill="none" stroke="#000" stroke-width="{wide}" stroke-linecap="round" stroke-linejoin="round"/></svg>"##,
             self.path()
         );
         Icon::default().data(svg.as_bytes()).size(px(16.))
     }
 }
 
+/// The outline of a heart, in a square of 16.
+const HEART: &str = "M8 14C3 10.4 1.6 8 1.6 5.6C1.6 3.6 3.1 2.2 4.8 2.2c1.3 0 2.5.7 3.2 1.9c.7-1.2 1.9-1.9 3.2-1.9c1.7 0 3.2 \
+                     1.4 3.2 3.4c0 2.4-1.4 4.8-6.4 8.4z";
+
+/// "4/5", for how far a couple is.
+pub fn rank_of(step: usize) -> Div {
+    text_of(format!("{}/{}", step + 1, clankemon_core::RANKS), 12.)
+        .font_weight(FontWeight::SEMIBOLD)
+        .text_color(rgb(look::LOVE))
+}
+
+/// One for each rank of a couple: empty, half full, full, with an arrow, and two of them.
+pub fn heart(rank: usize) -> Icon {
+    let line =
+        r##"fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round""##;
+    let outline = format!(r#"<path d="{HEART}" {line}/>"#);
+    let full = format!(
+        r##"<path d="{HEART}" fill="#000" stroke="#000" stroke-width="1.5" stroke-linejoin="round""##
+    );
+    // A gap around what's in front, so that it can be told apart in one color.
+    let without = |cut: &str| {
+        format!(
+            r##"<mask id="m" maskUnits="userSpaceOnUse" x="-4" y="-4" width="24" height="24"><path d="M-4-4h24v24h-24z" fill="#fff"/>{cut}</mask>"##
+        )
+    };
+    let inside = match rank {
+        0 => outline,
+        1 => format!(
+            r#"<clipPath id="c"><path d="M-4 7.6h24v12h-24z"/></clipPath>{outline}{full} clip-path="url(#c)"/>"#
+        ),
+        2 => format!("{full}/>"),
+        3 => {
+            let cut = without(r##"<path d="M-2 14.6L18 2.4" stroke="#000" stroke-width="4.2"/>"##);
+            format!(
+                r#"{cut}{full} mask="url(#m)"/><path d="M-2 14.6L18 2.4M13.7 1.9l4.3.5l-1.7 4M-2 14.6l-.6-2.6M-2 14.6l2.5 1M.6 13l-.6-2.6M.6 13l2.5 1" {line}/>"#
+            )
+        }
+        _ => {
+            let small = "translate(6.6 6.2) scale(.72)";
+            let cut = without(&format!(
+                r##"<path d="{HEART}" transform="{small}" fill="#000" stroke="#000" stroke-width="5"/>"##
+            ));
+            format!(
+                r#"{cut}<g mask="url(#m)">{full} transform="translate(-3.2 -2.6)"/></g>{full} transform="{small}"/>"#
+            )
+        }
+    };
+    let svg = format!(r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 24 24">{inside}</svg>"#);
+    Icon::default().data(svg.as_bytes())
+}
+
 /// The name of a page.
 pub fn title(text: impl Into<SharedString>) -> Div {
-    text_of(text, 24.).font_weight(FontWeight::SEMIBOLD).line_height(px(32.))
+    headline(text, 24.).line_height(px(32.))
 }
 
 /// Above a group of cards.
 pub fn heading(text: impl Into<SharedString>) -> Div {
-    text_of(text, 15.).font_weight(FontWeight::SEMIBOLD)
+    headline(text, 15.5)
 }
 
 /// A quiet word above a part of a page.
@@ -93,6 +154,11 @@ pub fn strong(text: impl Into<SharedString>) -> Div {
 
 pub fn note(text: impl Into<SharedString>, cx: &App) -> Div {
     text_of(text, 12.5).text_color(cx.theme().muted_foreground)
+}
+
+/// For names and titles.
+pub fn headline(text: impl Into<SharedString>, size: f32) -> Div {
+    text_of(text, size).font_family(fonts::HEADING).font_weight(FontWeight::NORMAL)
 }
 
 /// The number of a clankemon. All digits have the same width, so they don't jump from one to the next.
@@ -176,6 +242,18 @@ fn words(text: SharedString) -> Div {
 pub fn golden_button(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Button {
     // Our look makes this one golden. Nothing else uses it.
     button(id, label).warning()
+}
+
+/// Only an icon, as high as the buttons next to it.
+pub fn icon_button(sign: Sign, id: impl Into<ElementId>, name: impl Into<SharedString>) -> Button {
+    let name = name.into();
+    Button::new(id)
+        .outline()
+        .w(px(34.))
+        .h(px(34.))
+        .icon(sign.icon())
+        .tooltip(name.clone())
+        .accessibility_label(name)
 }
 
 /// Only an icon.
@@ -281,23 +359,55 @@ pub fn segments(
     )
 }
 
-/// The tabs of a page. One with a dot has a problem.
+/// The tabs of a page: the name, how many there are, and if it has a problem. The open one is one piece with the page.
 pub fn tabs(
     id: &'static str,
-    labels: Vec<(SharedString, bool)>,
+    labels: Vec<(SharedString, Option<SharedString>, bool)>,
     chosen: usize,
     choose: impl Fn(&usize, &mut Window, &mut App) + 'static,
+    cx: &App,
 ) -> Div {
-    let tabs = labels.into_iter().enumerate().map(|(i, (label, has_dot))| {
-        let weight = if i == chosen { FontWeight::SEMIBOLD } else { FontWeight::NORMAL };
-        Tab::new()
-            .aria_label(label.clone())
-            .mr(px(12.))
-            .child(text_of(label, 14.).font_weight(weight))
-            .when(has_dot, |tab| tab.suffix(dot(look::WARN).ml(px(6.)).mb(px(8.))))
+    let theme = cx.theme();
+    let (border, back, muted, hover) =
+        (theme.border, theme.background, theme.muted_foreground, theme.list_hover);
+    let choose = std::rc::Rc::new(choose);
+    let tabs = labels.into_iter().enumerate().map(|(i, (label, count, has_dot))| {
+        let (is_open, choose) = (i == chosen, choose.clone());
+        let count = count.map(|count| {
+            text_of(count, 11.5).px(px(7.)).rounded(px(9.)).line_height(px(18.)).bg(if is_open {
+                rgb(look::EDGE).into()
+            } else {
+                cx.theme().secondary
+            })
+        });
+        let tab = h_flex()
+            .h(px(38.))
+            .px(px(18.))
+            .gap(px(8.))
+            .rounded_t(px(9.))
+            .border_t_1()
+            .border_l_1()
+            .border_r_1()
+            .child(text_of(label.clone(), 14.).font_weight(FontWeight::SEMIBOLD))
+            .children(count)
+            .when(has_dot, |tab| tab.child(dot(look::WARN)));
+        clickable(tab, (id, i), label, cx)
+            .role(gpui::Role::Tab)
+            .aria_selected(is_open)
+            .map(|tab| match is_open {
+                true => tab.bg(back).border_color(border),
+                false => tab
+                    .bg(cx.theme().sidebar)
+                    .border_color(border)
+                    .text_color(muted)
+                    .hover(move |tab| tab.bg(hover)),
+            })
+            .on_click(move |_, window, cx| choose(&i, window, cx))
     });
-    let bar = TabBar::new(id).underline().children(tabs).selected_index(chosen).on_click(choose);
-    div().w_full().child(bar)
+    let tabs = h_flex().gap(px(4.)).px(px(8.)).items_end().children(tabs);
+    // The open one covers its part of the line.
+    let line = div().absolute().left_0().right_0().bottom_0().h(px(1.)).bg(border);
+    div().w_full().child(div().relative().child(line).child(tabs))
 }
 
 /// A filter, on or off.
@@ -324,6 +434,18 @@ pub fn rainbow_edge(rainbow: Arc<RenderImage>, cx: &App) -> AnyElement {
         .child(img(rainbow).absolute().size_full().rounded(px(10.)).object_fit(ObjectFit::Fill))
         .child(div().absolute().inset(px(1.5)).rounded(px(8.5)).bg(cx.theme().muted))
         .into_any_element()
+}
+
+/// An "i" that opens a few sentences.
+pub fn info(id: &'static str, text: &'static str, cx: &App) -> Popover {
+    let sign = small_button(Sign::Info, SharedString::from(format!("{id}-sign")), "More info")
+        .text_color(cx.theme().muted_foreground);
+    Popover::new(id)
+        .anchor(gpui::Anchor::TopCenter)
+        .trigger(sign)
+        .p(px(14.))
+        .rounded(px(10.))
+        .content(move |_, _, _| text_of(text, 13.).line_height(px(20.)).w(px(300.)))
 }
 
 /// Anything can open a small card next to it.

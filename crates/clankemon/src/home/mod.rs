@@ -14,6 +14,7 @@ mod overview;
 mod parts;
 mod settings;
 mod start;
+mod title_bar;
 mod updating;
 
 use std::{collections::HashMap, sync::Arc};
@@ -23,8 +24,7 @@ use gpui::{
     AnyElement, AnyWindowHandle, App, AppContext as _, Bounds, Context, Div, Entity, FontWeight, Global,
     InteractiveElement as _, IntoElement, MouseButton, NavigationDirection, ObjectFit, ParentElement as _,
     Render, SharedString, StatefulInteractiveElement as _, Styled as _, StyledImage as _, Subscription,
-    TitlebarOptions, WeakEntity, Window, WindowBounds, WindowOptions, div, img, point,
-    prelude::FluentBuilder as _, px, size,
+    WeakEntity, Window, WindowBounds, WindowOptions, div, img, point, prelude::FluentBuilder as _, px, size,
 };
 use gpui_kit::component::{ActiveTheme as _, alert::Alert, h_flex, scroll::ScrollableElement as _, v_flex};
 
@@ -92,6 +92,13 @@ pub struct Home {
     scale: f32,
     /// You want to see what would be sent to us.
     shows_messages: bool,
+    /// The switch in the step for statistics, before you go on.
+    shares: bool,
+    /// The other two switches in the same step.
+    starts: bool,
+    only_with_agents: bool,
+    /// The answers in the step for the AI model that are open.
+    shows_limit: bool,
     /// How much room a page has from left to right.
     wide: f32,
     _subscriptions: Vec<Subscription>,
@@ -129,8 +136,10 @@ fn keep_title_bar_dark(window: &Window) {
     follow.detach();
 }
 
-/// Opens the window at this page. If it's already open, it comes to the front.
+/// Opens the window at this page. If it's already open, it comes to the front. During the setup, it's always the step
+/// where you were.
 pub fn open(game: Entity<Game>, page: Page, cx: &mut App) {
+    let page = kept::get(cx).setup.map_or(page, Page::Welcome);
     #[cfg(target_os = "macos")]
     crate::dock::appear(cx);
     if let Some(Opened(window, home)) = cx.try_global::<Opened>() {
@@ -170,7 +179,8 @@ pub fn open(game: Entity<Game>, page: Page, cx: &mut App) {
             bounds.unwrap_or_else(|| WindowBounds::centered(None, size(px(wide), px(high)), cx)),
         ),
         window_min_size: Some(size(px(SMALLEST.0), px(SMALLEST.1))),
-        titlebar: Some(TitlebarOptions { title: Some("Clankemon".into()), ..Default::default() }),
+        titlebar: Some(title_bar::options()),
+        app_owns_titlebar_drag: title_bar::IS_OURS,
         // By this, a Linux desktop finds our entry in its menu of programs, and with it the icon. Others ignore it.
         app_id: Some("clankemon".into()),
         ..Default::default()
@@ -204,6 +214,7 @@ impl Home {
         let mut subscriptions = vec![
             cx.observe(&game, |_, _, cx| cx.notify()),
             kept::on_change(cx, |_, cx| cx.notify()),
+            crate::companion::on_whereabouts(cx, |_, cx| cx.notify()),
             cx.observe_window_bounds(window, |_, window, cx| {
                 if let WindowBounds::Windowed(b) = window.window_bounds() {
                     let b = [b.origin.x, b.origin.y, b.size.width, b.size.height].map(f32::from);
@@ -230,10 +241,18 @@ impl Home {
             problem: None,
             scale: window.scale_factor(),
             shows_messages: false,
+            shares: false,
+            starts: true,
+            only_with_agents: true,
+            shows_limit: false,
             wide: WIDEST,
             _subscriptions: subscriptions,
         };
-        home.visit(page, window, cx);
+        match page {
+            // There's no way back out of the setup.
+            Page::Welcome(_) => home.go(page, window, cx),
+            _ => home.visit(page, window, cx),
+        }
         home.look_into_linux(cx);
         home.keep_looking_for_agents(cx);
         home
@@ -274,8 +293,21 @@ impl Home {
                 self.choose_for_desktop(window, cx);
             }
             Page::Settings(_) => self.look_for_agents(cx),
-            Page::Welcome(Step::Counting) => crate::counts::asks(cx),
+            Page::Welcome(Step::Counting) => {
+                self.shares = crate::counts::is_on(cx);
+                if Self::has_question(cx) {
+                    crate::counts::asks(cx);
+                }
+            }
             _ => {}
+        }
+        if let Page::Welcome(step) = page {
+            kept::change(cx, |kept| {
+                // Without one, the setup is over, and you only came back to a step.
+                if kept.setup.is_some() {
+                    kept.setup = Some(step).filter(|step| *step != Step::Done);
+                }
+            });
         }
         cx.notify();
     }
@@ -458,10 +490,12 @@ impl Home {
                 .rounded(px(6.))
                 .text_size(px(13.5))
                 .map(|d| match is_open {
-                    true => d.bg(secondary).font_weight(FontWeight::MEDIUM),
-                    false => d.text_color(quiet).hover(move |d| d.bg(hover)),
+                    true => d.bg(secondary).font_weight(FontWeight::BOLD),
+                    false => {
+                        d.font_weight(FontWeight::SEMIBOLD).text_color(quiet).hover(move |d| d.bg(hover))
+                    }
                 })
-                .child(sign.icon())
+                .child(sign.heavy())
                 .child(div().flex_1().child(label))
                 .when(has_dot, |d| d.child(parts::dot(look::WARN)))
                 .on_click(cx.listener(move |this, _, window, cx| this.go(page, window, cx)))
@@ -491,6 +525,18 @@ impl Home {
 
 impl Render for Home {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let content = self.content(window, cx);
+        v_flex()
+            .size_full()
+            .bg(cx.theme().background)
+            .children(title_bar::title_bar(cx))
+            .child(div().flex_1().min_h_0().w_full().child(content))
+    }
+}
+
+impl Home {
+    /// Everything below the bar at the top.
+    fn content(&mut self, window: &mut Window, cx: &mut Context<Self>) -> Div {
         self.scale = window.scale_factor();
         // Whoever wasn't shown the last time isn't needed anymore.
         self.live.retain(|_, (_, is_shown)| std::mem::take(is_shown));

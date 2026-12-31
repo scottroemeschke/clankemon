@@ -2,8 +2,8 @@
 
 **The window answers three questions, and each one gets a page:** what's going on, what do I have and what's missing, and who can have a child. Everything else is in the settings.
 
-- **Home** is what's going on now. It has no day in its name, so nobody asks where tomorrow is.
-- **Collection** is one page. Its first tab has every kind, like a book to fill. The second one has your own clankemon.
+- **Home** is what's going on now. Who's on your desktop, your egg, and what happened.
+- **Collection** is one page. The tab *All* has every kind, like a book to fill. The tab *Collected* has your own clankemon.
 - **Breeding** has its own page.
 - **Settings** are at the bottom, in four tabs.
 - **No sentence explains anything,** unless something is empty or broken.
@@ -16,7 +16,7 @@
 |---|---|---|
 | **Home** | Who's on your desktop, your egg, and what's new | Every day |
 | **Collection** | Every kind and every clankemon, and what's missing | Every few days |
-| **A clankemon's page** | One of them: how it looks, where it's from, its family | From the collection |
+| **A clankemon's profile** | One of them: how it looks, where it's from, its family | From the collection |
 | **Breeding** | Choose two, see what can come of it, and wait | Every few days, once you have two grown-ups |
 | **Settings** | Agents, the AI model, the desktop, sound | Once, and when something is wrong |
 
@@ -24,22 +24,24 @@
 
 **2. A double click on your clankemon opens *Home*.** If something new arrived, it's the first thing there. If the window is already open and nothing is new, it comes to the front and stays on its page.
 
-**3. The window remembers its size and place.** It starts on *Home*, and in the demo on the page *Demo*.
+**3. The bar at the top has our colors,** on Windows and on a Mac. You can move the window with it, and its buttons work as everywhere. On Linux, it's the bar of your desktop, because many desktops always draw one.
+
+**The window remembers its size and place.** It starts on *Home*, and in the demo on the page *Demo*.
 
 ### Every link, both ways
 
 | From | To | How |
 |---|---|---|
 | Your desktop | Home | Double click, or *Open Clankemon* in the menu and the tray |
-| Your desktop | A clankemon's page | *Its page* in its menu |
-| Home | A clankemon's page | Click its picture, or *Its page* |
+| Your desktop | A clankemon's page | *View profile* in its menu |
+| Home | A clankemon's page | Click its picture, or *View profile* |
 | Home | Settings | The button in the orange line |
 | Home | Breeding | Click the two, while a pair is together |
-| Collection, *Kinds* | A clankemon's page | Click one that you have |
-| Collection, *Kinds* | How to find it | Click a black shape |
-| Collection, *Kinds* | Breeding, with its parents chosen | Click a child that isn't born yet, then *Breeding* |
-| Collection, *Yours* | A clankemon's page | Click a card |
-| A clankemon's page | Your desktop | *Put it on your desktop* |
+| Collection, *All* | A clankemon's page | Click one that you have |
+| Collection, *All* | How to find it | Click a black shape |
+| Collection, *All* | Breeding, with its parents chosen | Click a child that isn't born yet, then *Breeding* |
+| Collection, *Collected* | A clankemon's page | Click a card |
+| A clankemon's page | Your desktop | *Show on desktop* |
 | A clankemon's page | Collection, at its category | Click the category |
 | A clankemon's page | Its parents, children, and others of its kind | Click them |
 | A clankemon's page | Breeding, with this one chosen | *Breeding* |
@@ -51,7 +53,7 @@
 
 ## Home
 
-![Home on a normal day: Luggernaut at level 38, an egg with three hints, three eggs that wait, and four things that happened lately](../images/program-home.png)
+![Home on a normal day: Luggernaut at level 38, an egg with three hints, three eggs that wait, and the last four things that happened](../images/program-home.png)
 
 **What's on it, the most important first:**
 
@@ -60,9 +62,9 @@
 | **5** | **One orange line** with one button | Only when your clankemon aren't safe, nothing counts, or the eggs are guessed |
 | **5a** | **One quiet line** about [a newer version](installing.md#how-you-hear-about-it) | Until you hide it or have it |
 | **6** | **What's new,** with a golden edge | Until you've looked at it, for a week at most |
-| **7** | **Who's on your desktop:** picture, name, level, and when it grows | Always |
-| **8** | **Your egg:** what you found it with, how far it is, its hints, and the ones that wait | Always. Empty, it says how you find one |
-| **9** | **Lately:** the last four things that happened: chosen, found, hatched, grew up, last form, or a dream | From the first day |
+| **7** | **Who's on your desktop:** picture, name, level, and *Next Evolution: Level 10*. The circle behind it is green while you can see it on your desktop. If not, it's red, and a small (i) says why, with a button that brings it back | Always |
+| **8** | **Your egg:** what you found it with, how far it is, its hints, and the *Egg queue* | Always. Empty, it says *No egg yet* |
+| **9** | **Recent activity:** the last four things that happened: chosen, found, hatched, grew up, last form, or a dream | From the first day |
 
 **What isn't there:**
 
@@ -74,11 +76,11 @@
 
 | Click | What happens |
 |---|---|
-| The picture, or *Its page* | Opens [its page](#a-clankemons-page) |
+| The picture, or *View profile* | Opens [its page](#a-clankemons-page) |
 | *Change* | Opens [the chooser](#the-chooser). The one you take is on your desktop at once |
-| *Hatch it now* | [It hatches](#an-egg-is-ready-and-something-is-wrong) on your desktop |
-| *Make it next* | That egg matures after this one |
-| A card under *Lately* | Opens the page of that clankemon. An egg that hasn't hatched has none |
+| *Hatch now* | [It hatches](#an-egg-is-ready-and-something-is-wrong) on your desktop |
+| *Hatch next* | That egg matures after this one |
+| A card under *Recent activity* | Opens the page of that clankemon. An egg that hasn't hatched has none |
 | The button in the orange line | Opens the right tab of the settings |
 
 ### On the first day
@@ -93,7 +95,7 @@
 
 ### An egg is ready, and something is wrong
 
-![Home with an orange line about the AI model, and an egg with a golden edge and the button "Hatch it now"](../images/window-home-hatch.svg)
+![Home with an orange line about the AI model, and an egg with a golden edge and the button to hatch it](../images/window-home-hatch.svg)
 
 *This is a drawing.*
 
@@ -105,7 +107,7 @@
 
 ![Home with a golden card at the top: Salkat is new, it's rare, and Testing is complete with 2 of 2](../images/window-home-new.svg)
 
-*This is a drawing. The program has no "Hear it" yet.*
+*This is a drawing, with older texts.*
 
 **17. The golden card is the place for good moments.** There's one for each of these. It stays until you close it, open the page, or put that clankemon on your desktop. After a week, it goes by itself:
 
@@ -124,11 +126,11 @@
 
 ![The collection, sorted by kind: the starters and the first categories, with the ones you have in color. The complete ones have a golden edge. What's missing is a black shape](../images/program-collection.png)
 
-**19. One page with two tabs.** The numbers in the tabs say what each one is: *Kinds 175 of 204*, and *Yours 184*.
+**19. One page with two tabs.** The numbers in the tabs say what each one is: *All 175 of 204*, and *Collected 184*.
 
-**20. *Kinds* always comes first,** also when you have many. It's what you open the page for: what do I have, and what's missing. On the first day it shows 1 of 204, and that's the whole game in one look.
+**20. *All* always comes first,** also when you have many. It's what you open the page for: what do I have, and what's missing. On the first day it shows 1 of 204, and that's the whole game in one look.
 
-**What's on *Kinds*, the most important first:**
+**What's on *All*, the most important first:**
 
 | | What |
 |---|---|
@@ -150,24 +152,24 @@
 
 **28. A click on a black shape says how to find it,** in a small card: the category, what kind of work that is, and if it's rare. A click on a child says who its parents are, with the button *Breeding*. A parent that you don't know yet is only a "?".
 
-### Yours
+### Collected
 
 ![The second tab: cards with clankemon of all ages, six in a row. Three have the golden edge of a holo](../images/program-collection-yours.png)
 
-**What's on *Yours*:**
+**What's on *Collected*:**
 
 | | What |
 |---|---|
 | **29** | **Every clankemon is a card:** picture, number, name, level, and one special thing. Six in a row, so 200 are about 34 rows. In a wider window, it's more |
 | **30** | **Four orders:** number, newest, level, name |
-| **31** | **Five filters:** grown up, holo, rare colors, has a trait, children |
+| **31** | **Filters:** evolved, holo, rare colors, rare traits, hybrids |
 | **32** | **Three marks:** *New* until you've opened it, a violet edge for the one on your desktop, a colored edge for a holo |
 
 **33. Search works on both tabs:** a number, the name of any of its forms, your own name for it, a category, a trait, or "holo". It never tells you the name of one that you don't have.
 
 ### Children
 
-**The third tab comes at the end of January,** when a whole group can have children with each other. Then a category can't hold them all anymore. The tab says how many you have, and they're sorted like in *Yours*.
+**The third tab comes at the end of January,** when a whole group can have children with each other. Then a category can't hold them all anymore. The tab says how many you have, and they're sorted like in *Collected*.
 
 ## A clankemon's page
 
@@ -177,20 +179,20 @@
 
 | | What | What a click does |
 |---|---|---|
-| **34** | **Its picture,** large. It moves like on your desktop | |
-| **35** | **Its number, name and level** | The pencil lets you rename it |
-| **36** | ***Put it on your desktop*** | It changes places with the one that's there. Then the button says *It's on your desktop* |
-| **37** | ***Hear it*,** with a small speaker, like every button that plays a sound | Plays its chirp, in the form that you see. If it has none yet, there's no button. If all sounds are off, it says *Turn sounds on and hear it* |
-| **38** | ***Copy picture*** | Puts a picture of it on the clipboard, to share: on a dark card, with its name |
-| **39** | **Appearance:** baby, grown up, last form | Shows it in that form, here and on your desktop. What it hasn't reached is a black shape with its level. Each form has its number below |
+| **34** | **Its picture,** large, on a card in its own color. It moves like on your desktop | |
+| **35** | **Its number, name and level,** large, with *Holo*, *Rare* and its traits below the name, and how far it is to the next evolution | The pencil lets you rename it |
+| **36** | ***Show on desktop*** | It changes places with the one that's there. Then it says *On your desktop* |
+| **37** | **A speaker** | Plays its chirp, in the form that you see. If it has none yet, there's no button. If all sounds are off, it turns them on first, and says so when your mouse is on it |
+| **38** | ***Copy*** | Opens a small window with [three things to copy](creature-page.md#copy) |
+| **39** | **Evolution:** its three forms | Shows it in that form, here and on your desktop. What it hasn't reached is a black shape with its level. Each form has its number below |
 | **40** | **Found:** the day, the folder, and the kind of work | |
-| **41** | **Kind:** its category, and the others of this kind that you have | The category opens the collection there. A small picture opens that one's page |
-| **42** | **Special:** rare colors and traits. This row is only there if it has some | |
-| **43** | **Dream:** what it dreams of, once it's grown up. Later, the day it came true | |
-| **44** | **Family:** its parents, its children, and who it can have a child with | Each one opens its page. *Breeding* opens that page with this one chosen |
-| **45** | **Its story:** found, hatched, grew up, last form, dream. Only days, no sentences. What's still to come is an empty point | |
+| **41** | **Category:** the one that it's from, and the others of this kind that you have | The category opens the collection there. A small picture opens that one's page |
+| **42** | **Traits:** rare colors and traits. This row is only there if it has some | |
+| **43** | **Dream:** its goal, once it's grown up. Later, the day it was completed | |
+| **44** | **Family:** *Parents*, *Offspring*, and who it can breed with. Without any of them, it's empty | Each one opens its page. *Breeding* opens that page with this one chosen |
+| **45** | **History:** found, hatched, grew up, last form, dream. Only days, no sentences. What's still to come is an empty point | |
 
-**46. Appearance is the same as in the right click on your desktop.** It's remembered for each clankemon.
+**46. The form that you choose is the same as in the right click on your desktop.** It's remembered for each clankemon.
 
 **47. A page for a kind doesn't exist.** A kind is always shown by one of yours, or by a black shape with a small card.
 
@@ -205,7 +207,7 @@
 
 ## Breeding
 
-![Breeding: Luggernaut and Purrleviathan are chosen, then a round place for their child and a button to put them on your desktop. Below are two families, and the pairs you can make now](../images/program-breeding.png)
+![Breeding: Luggernaut and Purrleviathan are chosen, then a round place for their child and the button *Pair up*. Below are the pairs that you've had](../images/program-breeding.png)
 
 **You choose two here, and see who can have a child.** Everything else happens on your desktop: they need time together there, and you watch it. [What works already](breeding.md)
 
@@ -214,23 +216,23 @@
 | | What | What a click does |
 |---|---|---|
 | **52** | **Two places, and then their child** | *Change* opens [the chooser](#the-chooser). For the second place, it only offers kinds that fit the first one. If the other place is empty or doesn't fit, it's filled for you. A picture opens its page |
-| **53** | **How long it takes,** in words: about a day, about two days, two to three days | |
-| **54** | ***Put them on your desktop*** | Both are there at once. The one that was there goes back |
-| **55** | **Pairs you can make now** | Fills both places. While two are together, these two come to your desktop instead |
-| **56** | **Not yet,** with the reason: one has to grow up, or one is missing. If you have neither of them, the pair isn't there | The category opens the collection there |
-| **57** | **How many children you have,** at the top: *Children: 1 of 164* | |
+| **53** | **How long it takes:** *Breeding time: about 1 day of work* | |
+| **54** | ***Pair up*** | Both are there at once. The one that was there goes back |
+| **55** | **Available pairs** | Fills both places. While two are together, these two come to your desktop instead |
+| **56** | **Not available yet,** with the reason: one must reach level 10, or one is missing. If you have neither of them, the pair isn't there | The category opens the collection there |
+| **57** | **How many of the children you know,** at the top: *Hybrids discovered: 1 of 164* | |
 
 **58. The lists only show pairs that are open.** At the launch, that's any two of the same category, and the starters with each other. A pair from the next round isn't listed at all.
 
 ### While two are together
 
-![Breeding while Mopulent and Simmellow are together: a line with five steps shows that they're at the fourth, a team. Below are two families, and more pairs](../images/program-breeding-together.png)
+![Breeding while Mopulent and Simmellow are together: five hearts show that they're at the fourth rank. Below are two families, and more pairs](../images/program-breeding-together.png)
 
 | | What |
 |---|---|
-| **59** | **Five steps, and no number:** strangers, they notice each other, they argue and like it, a team, close. Then there's an egg |
-| **60** | ***Separate them*.** They go on later where they were |
-| **61** | **Families:** each pair that had an egg, with the egg or the children. The egg links to *Home*, where it matures |
+| **59** | **Five ranks, each with a heart:** empty, half full, full, with an arrow, and two hearts. [Each couple has its own names for them](breeding.md#the-ranks), and what comes next is *???*. Below the current one, *4/5* says how far they are. After the last one, there's an egg |
+| **60** | ***Split up*.** Their progress is kept, and an *i* beside it says so |
+| **61** | **Your pairs:** each pair that had an egg, with the egg or the children. The egg links to *Home*, where it matures |
 
 **62. Both are on your desktop,** and *Home* shows both in the place of your clankemon. An egg that matures meanwhile is only on *Home*, and comes out to hatch.
 
@@ -248,16 +250,16 @@
 
 | Tab | What's on it |
 |---|---|
-| **Agents** | Each agent with what it last told us, and the folders it never looks at |
+| **Agents** | Each agent with what it last told us, and the folder blacklist |
 | **AI model** | The four ways, your key, one model, what it costs, your limit |
-| **Desktop and sound** | Size, background and more from the right click, less motion, [your terminal](terminal.md#how-you-see-it), and the sounds |
+| **Desktop and sound** | [Where it stands](desktop.md#a-corner-of-your-screen), size, background and more from the right click, [when it hides](desktop.md#while-no-agent-runs), less motion, [your terminal](terminal.md#how-you-see-it), and the sounds |
 | **Program** | Start with Windows, the version, looking for updates, the folder with [your files](saving.md), *Something's wrong?* with [the details for a report](problems.md#the-logs), and starting over. |
 
-![Settings, the first tab: Claude Code, which isn't connected yet, with the button Connect. Below it, you can add folders that it never looks at](../images/program-agents.png)
+![Settings, the first tab: Claude Code, which isn't connected yet, with the button Connect. Below it is the folder blacklist](../images/program-agents.png)
 
-**65. Each agent has one line that says how it's doing,** and a dot: green when it works, orange when it's too old, and gray until it has told us something.
+**65. Each agent has one line that says how it's doing,** and a dot: gray when it isn't connected, yellow while it connects, green when it is, and orange when it's too old.
 
-**66. *Folders it never looks at*** is a list that you can add to.
+**66. The *Folder blacklist*** is a list that you can add to. The small (i) says what it does: nothing in those folders is read.
 
 ![Settings, the AI model: four ways to choose from, an empty field for the key, the model Clef Flash, what it has cost, and a limit of $1 a month](../images/program-ai.png)
 
@@ -269,27 +271,27 @@
 
 ![Settings, the desktop: size, what you see while an egg matures, background, always on top, and hiding in screenshots. Below it, the command for your terminal, and the switch for all sounds](../images/program-desktop.png)
 
-**70. What's in the right click is also here,** with nearly the same words. Only *Appearance* is on [its page](#a-clankemons-page), and *Start with Windows* is under *Program*.
+**70. What's in the right click is also here,** with nearly the same words. Only *Evolution* is on [its page](#a-clankemons-page), and *Start with Windows* is under *Program*.
 
-**71. *Less motion*** has three choices: *Like Windows*, *Always* and *Never*. [What changes then](desktop.md#less-motion)
+**71. *Reduce motion*** has three choices: *System setting*, *Always* and *Never*. [What changes then](desktop.md#less-motion)
 
 **72. *Sound* has one switch for everything,** and below it music and chirps, each with a volume and a switch. The speaker plays one, so you hear how loud it is. If all sounds are off, the rest is pale and keeps its values. [All about the sounds](talking.md#what-you-can-turn-off)
 
 ## The first start
 
-![The first start: three cards with Lugg, Purrrl and Doodel, and a button below each one to take it](../images/program-start.png)
+![The first start: three cards with Lugg, Purrrl and Doodel, and a button below each one to choose it](../images/program-start.png)
 
-**73. Four steps, with their names at the top.** Steps 2 and 3 are the tabs *Agents* and *AI model* from the settings, so there's only one of each. Step 4 asks about [usage statistics and crash reports](analytics.md#the-step-in-the-first-start).
+**73. Four steps, with their names at the top.** Steps 2 and 3 are the tabs *Agents* and *AI model* from the settings, so there's only one of each. The first start leaves out what nobody needs yet, such as the costs so far. A step that you haven't done has the button *Skip*. Step 4, *Preferences*, has two switches that are on: *Start with Windows*, and *Only show while an agent is running*. Below them are the [anonymous statistics](analytics.md#the-step-in-the-first-start), which are off. Nothing of it counts before you go on.
 
-**74. No sentence says anything about a starter.** You choose by looks. The small speaker next to *Take it* plays [its chirp](talking.md).
+**74. No sentence says anything about a starter.** You choose by looks. The small speaker next to *Choose Lugg* plays [its chirp](talking.md).
 
-**75. After step 4, one page says three things:** it's on your desktop now, a right click opens its menu, and a double click opens this window.
+**75. After step 4, one page says three things:** the setup is complete, a right click opens the menu, and a double click opens this window.
 
 ## The chooser
 
-**76. One small window to choose a clankemon, used in three places:** *Change* on *Home*, the two places on *Breeding*, and *Change* in the right click on your desktop. It's the tab *Yours*, smaller: search, the four orders, and one click to take it.
+**76. One small window to choose a clankemon, used in three places:** *Change* on *Home*, the two places on *Breeding*, and *Change* in the right click on your desktop. It's the tab *Collected*, smaller: search, the four orders, and one click to take it.
 
-- **For breeding,** those that can't are pale, with the reason: "It's still a baby", or "They're family".
+- **For breeding,** those that can't are pale, with the reason.
 
 ## The menu on your desktop
 
@@ -297,15 +299,15 @@
 
 | Line | What it does |
 |---|---|
-| ***Its page*** | Opens the window on that page |
+| ***View profile*** | Opens the window on that page |
 | ***Change*** | Opens the chooser |
-| ***Appearance*** | Baby, grown up, last form. What it hasn't reached is greyed out |
+| ***Evolution*** | Baby, evolved, final form. What it hasn't reached is greyed out |
 | ***Mute all sounds*** | The same as *All sounds* [in the settings](talking.md#what-you-can-turn-off) |
 
 ## Left out on purpose
 
 - **Favorites, and letting one go.** Filters do enough for 200. Duplicates are for breeding.
-- **A diary, a week, a year.** *Lately* has four cards, and each clankemon has its own story.
+- **A diary, a week, a year.** *Recent activity* has four cards, and each clankemon has its own story.
 - **A page for each kind.**
 - **Goals besides the book, children and dreams.**
 - **A light window.**

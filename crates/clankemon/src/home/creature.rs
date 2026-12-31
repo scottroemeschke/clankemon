@@ -2,15 +2,15 @@
 
 use std::time::Duration;
 
-use clankemon_core::{Creature, Form as Reached, How, Id, Trait};
+use clankemon_core::{Creature, Form as Reached, How, Id, Rarity, Trait};
 use gpui::{
     AnyElement, AppContext as _, ClipboardItem, Context, Div, Entity, Focusable as _, FontWeight, Image,
     ImageFormat, InteractiveElement as _, IntoElement, ParentElement as _, SharedString,
-    StatefulInteractiveElement as _, Styled as _, Subscription, Window, div, prelude::FluentBuilder as _, px,
-    rgb,
+    StatefulInteractiveElement as _, Styled as _, Subscription, Window, div, linear_color_stop,
+    linear_gradient, prelude::FluentBuilder as _, px, rgb,
 };
 use gpui_kit::component::{
-    ActiveTheme as _,
+    ActiveTheme as _, WindowExt as _,
     button::ButtonVariants as _,
     h_flex,
     input::{Input, InputEvent, InputState},
@@ -19,37 +19,60 @@ use gpui_kit::component::{
 
 use super::{
     Home, Page,
-    overview::{next_form, number},
+    overview::{next_form, not_out},
     parts::{self, Sign, button, button_with, chip, note, over, text_of},
 };
-use crate::{days, look, names, pictures::Subject, share, sound};
+use crate::{
+    companion::{Whereabouts, whereabouts},
+    days, fonts, look, names,
+    pictures::Subject,
+    share, sound,
+};
 
 /// Under this, its picture is above the rest, and not next to it.
 const NARROW: f32 = 760.;
-const PICTURE: f32 = 290.;
+const PICTURE: f32 = 280.;
 /// How many others are shown in a row.
 const MOST: usize = 5;
 
-/// Its new name, while you write it. And whether a picture was just copied.
+/// What you can copy of one.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum What {
+    Card,
+    Picture,
+    Text,
+}
+
+impl What {
+    fn words(self) -> (&'static str, &'static str) {
+        match self {
+            Self::Card => ("Card", "Image with name, number and level"),
+            Self::Picture => ("Image only", "Transparent background"),
+            Self::Text => ("Text", "Name, number and level"),
+        }
+    }
+}
+
+/// Its new name, while you write it. And what was just copied.
 pub struct Naming {
     name: Entity<InputState>,
     who: Option<Id>,
-    has_copied: bool,
+    copied: Option<What>,
 }
 
 impl Naming {
     pub fn new(window: &mut Window, cx: &mut Context<Home>, subscriptions: &mut Vec<Subscription>) -> Self {
-        let name = cx.new(|cx| InputState::new(window, cx).placeholder("Its name"));
+        let name = cx.new(|cx| InputState::new(window, cx).placeholder("Name"));
         subscriptions.push(cx.subscribe(&name, |home: &mut Home, _, event: &InputEvent, cx| {
             if matches!(event, InputEvent::PressEnter { .. } | InputEvent::Blur) {
                 home.rename(cx);
             }
         }));
-        Self { name, who: None, has_copied: false }
+        Self { name, who: None, copied: None }
     }
 
     pub fn stop(&mut self) {
-        (self.who, self.has_copied) = (None, false);
+        (self.who, self.copied) = (None, None);
     }
 }
 
@@ -66,7 +89,7 @@ impl Home {
 
     pub(super) fn creature(&mut self, id: Id, cx: &mut Context<Self>) -> Div {
         let Some(it) = self.game.read(cx).world.creature(id).cloned() else {
-            return note("It isn\u{2019}t here anymore.", cx);
+            return note("This Clankemon no longer exists.", cx);
         };
         let is_narrow = self.wide < NARROW;
         let back = self.came_from(cx).map(|place| {
@@ -81,35 +104,60 @@ impl Home {
             let row = row.on_click(cx.listener(|this, _, window, cx| this.back(window, cx)));
             h_flex().h(px(20.)).child(row)
         });
-        let picture = self.yours(&it, PICTURE, cx);
-        let left = v_flex()
-            .flex_none()
-            .w(px(PICTURE))
-            .child(div().ml(px(-6.)).child(picture))
-            .children(self.appearance(&it, cx));
-        let right = v_flex()
-            .flex_1()
-            .min_w_0()
-            .child(self.name_and_level(&it, cx))
-            .child(self.actions(&it, cx).pt(px(20.)))
-            .child(self.facts(&it, cx).mt(px(26.)))
-            .child(self.story(&it, is_narrow, cx).pt(px(24.)));
-        v_flex().children(back).map(|d| match is_narrow {
-            true => d.child(v_flex().gap(px(20.)).child(left).child(right)),
-            false => {
-                d.child(h_flex().items_start().gap(px(40.)).child(left.pt(px(6.))).child(right.pt(px(12.))))
-            }
-        })
+        v_flex()
+            .children(back)
+            .child(self.hero(&it, is_narrow, cx).mt(px(12.)))
+            .children(self.evolution(&it, cx).map(|forms| forms.pt(px(26.))))
+            .child(over("Details", cx).pt(px(26.)).pb(px(12.)))
+            .child(self.facts(&it, cx))
+            .child(self.story(&it, cx).pt(px(26.)))
     }
 
-    /// Baby, grown up, last form. What it hasn't reached is a black shape.
-    fn appearance(&mut self, it: &Creature, cx: &mut Context<Self>) -> Option<Div> {
+    /// The large card at the top, in its own color.
+    fn hero(&mut self, it: &Creature, is_narrow: bool, cx: &mut Context<Self>) -> Div {
+        let wide = if is_narrow { 220. } else { PICTURE };
+        let (color, light) = self.pictures.glow(&Subject::of(it));
+        let color = gpui::Hsla::from(rgb(color));
+        let picture = self.yours(it, wide, cx);
+        let stage = div()
+            .relative()
+            .flex_none()
+            .w(px(wide))
+            .h(px(wide))
+            .child(crate::live::lit(light, wide, 0.34).absolute().top_0().left_0())
+            .child(picture);
+        let back = linear_gradient(
+            115.,
+            linear_color_stop(color.opacity(0.17), 0.),
+            linear_color_stop(color.opacity(0.04), 1.),
+        );
+        let about = v_flex()
+            .flex_1()
+            .min_w_0()
+            .child(self.name_and_level(it, color, cx))
+            .child(self.actions(it, cx).pt(px(22.)));
+        div().rounded(px(16.)).bg(cx.theme().muted).overflow_hidden().child(
+            h_flex()
+                .rounded(px(16.))
+                .bg(back)
+                .border_1()
+                .border_color(color.opacity(0.4))
+                .px(px(if is_narrow { 16. } else { 28. }))
+                .py(px(18.))
+                .gap(px(if is_narrow { 18. } else { 36. }))
+                .child(stage)
+                .child(about),
+        )
+    }
+
+    /// Its three forms. What it hasn't reached is a black shape.
+    fn evolution(&mut self, it: &Creature, cx: &mut Context<Self>) -> Option<Div> {
         if !Self::has_picture(it) {
             return None;
         }
-        let catalog_name = |form, this: &Self, cx: &Context<Self>| {
-            names::of_kind(&it.species.to_string(), names::form(form), &this.game.read(cx).catalog)
-        };
+        let gap = 12.;
+        let wide = ((self.wide - 2. * gap) / 3.).floor();
+        let size = if wide < 240. { 72. } else { 104. };
         let tiles: Vec<_> = [Reached::Baby, Reached::Grown, Reached::Last]
             .into_iter()
             .map(|form| {
@@ -119,60 +167,71 @@ impl Home {
                 let picture = match is_there {
                     true => {
                         let look = names::look(it);
-                        let subject = Subject::Clankemon { kind, form: names::form(form), look };
-                        let figure = self.figure(subject, 76., cx);
-                        div().relative().w(px(76.)).h(px(76.)).children(figure)
+                        let subject =
+                            Subject::Clankemon { kind: kind.clone(), form: names::form(form), look };
+                        let figure = self.figure(subject, size, cx);
+                        div().relative().flex_none().w(px(size)).h(px(size)).children(figure)
                     }
-                    false => self.portrait(Subject::Shape { kind, form: names::form(form) }, 76., cx),
+                    false => {
+                        let shape = Subject::Shape { kind: kind.clone(), form: names::form(form) };
+                        self.portrait(shape, size, cx)
+                    }
                 };
-                let label = match is_there {
-                    true => catalog_name(form, self, cx),
-                    false => format!("Level {}", form.level()),
-                };
+                let catalog = &self.game.read(cx).catalog;
+                let label =
+                    if is_there { names::of_kind(&kind, names::form(form), catalog) } else { "???".into() };
+                let level = format!("Level {}", form.level());
+                let about = v_flex()
+                    .flex_1()
+                    .min_w_0()
+                    .gap(px(2.))
+                    .children(names::number(&it.species, form).map(|n| {
+                        parts::number(format!("No. {n}"), 13., cx).font_weight(FontWeight::SEMIBOLD)
+                    }))
+                    .child(text_of(label.clone(), 15.).font_weight(FontWeight::SEMIBOLD))
+                    .child(note(level, cx))
+                    .when(is_chosen, |d| {
+                        let shown = text_of("Shown", 12.).font_weight(FontWeight::MEDIUM);
+                        d.child(shown.text_color(rgb(look::VIOLET)))
+                    });
                 let tile = parts::card(cx)
-                    .w(px(88.))
-                    .h(px(88.))
+                    .w(px(wide))
                     .flex()
                     .items_center()
-                    .justify_center()
                     .overflow_hidden()
-                    .when(is_chosen, |d| d.border_1().border_color(rgb(look::VIOLET)))
-                    .child(picture);
-                let tile = match is_there && !is_chosen {
-                    true => parts::opens(tile, SharedString::from(format!("{form:?}")), label.clone(), cx)
+                    .p(px(12.))
+                    .gap(px(12.))
+                    .border_1()
+                    .border_color(if is_chosen { rgb(look::VIOLET).into() } else { cx.theme().muted })
+                    .child(picture)
+                    .child(about);
+                match is_there && !is_chosen {
+                    true => parts::opens(tile, SharedString::from(format!("{form:?}")), label, cx)
                         .on_click(cx.listener(move |this, _, _, cx| {
                             this.play(cx, |world, _, _| world.choose_look(id, form));
                         }))
                         .into_any_element(),
                     false => tile.into_any_element(),
-                };
-                let label = text_of(label, 12.).text_center().w_full();
-                let label = if is_there { label } else { label.text_color(cx.theme().muted_foreground) };
-                let number = names::number(&it.species, form);
-                let number = number.map(|n| parts::number(n, 11.5, cx).text_center().w_full());
-                let label = v_flex().w_full().child(label).children(number);
-                v_flex().w(px(88.)).gap(px(6.)).child(tile).child(label)
+                }
             })
             .collect();
         Some(
             v_flex()
-                .gap(px(10.))
-                .pt(px(12.))
-                .child(over("Appearance", cx))
-                .child(h_flex().items_start().gap(px(10.)).children(tiles)),
+                .gap(px(12.))
+                .child(over("Evolution", cx))
+                .child(h_flex().items_stretch().gap(px(gap)).children(tiles)),
         )
     }
 
-    fn name_and_level(&mut self, it: &Creature, cx: &mut Context<Self>) -> Div {
+    fn name_and_level(&mut self, it: &Creature, color: gpui::Hsla, cx: &mut Context<Self>) -> Div {
         let name = names::of(it, &self.game.read(cx).catalog);
         let id = it.id;
         let title = match self.creature.who == Some(id) {
-            true => h_flex().h(px(44.)).child(div().w(px(300.)).child(Input::new(&self.creature.name))),
+            true => h_flex().h(px(54.)).child(div().w(px(300.)).child(Input::new(&self.creature.name))),
             false => {
                 let (current, muted) = (name.clone(), cx.theme().muted_foreground);
-                let pen = parts::small_button(Sign::Pen, "rename", "Give it a name")
-                    .text_color(muted)
-                    .on_click(cx.listener(move |this, _, window, cx| {
+                let pen = parts::small_button(Sign::Pen, "rename", "Rename").text_color(muted).on_click(
+                    cx.listener(move |this, _, window, cx| {
                         let current = current.clone();
                         this.creature.who = Some(id);
                         this.creature.name.update(cx, |input, cx| {
@@ -186,34 +245,76 @@ impl Home {
                             });
                         });
                         cx.notify();
-                    }));
+                    }),
+                );
                 h_flex()
-                    .min_h(px(44.))
+                    .min_h(px(54.))
                     .gap(px(10.))
-                    .child(text_of(name, 32.).line_height(px(42.)).font_weight(FontWeight::SEMIBOLD))
+                    .child(parts::headline(name, 46.).line_height(px(54.)))
                     .child(pen)
             }
         };
-        let level = text_of(format!("Level {}", it.level()), 14.).font_weight(FontWeight::SEMIBOLD);
-        let next = next_form(it).map(|text| note(format!("\u{b7}   {text}"), cx).text_size(px(13.)));
-        let number = names::number(&it.species, it.form);
-        let number = number.map(|n| parts::number(format!("No. {n}"), 13., cx));
-        v_flex().children(number).child(title).child(h_flex().gap(px(14.)).child(level).children(next))
+        let level = parts::headline(format!("Level {}", it.level()), 21.);
+        let next =
+            next_form(it).map(|text| text_of(text, 13.).text_color(cx.theme().foreground.opacity(0.75)));
+        let number = names::number(&it.species, it.form)
+            .map(|n| parts::headline(format!("No. {n}"), 23.).text_color(color));
+        let bar = it
+            .progress()
+            .map(|part| div().pt(px(8.)).max_w(px(380.)).child(parts::bar("xp", part, look::VIOLET)));
+        let kind = self.game.read(cx).catalog.kind(&it.species.to_string());
+        let is_rare = kind.is_some_and(|kind| kind.rarity == Rarity::Rare);
+        let traits = it.traits.iter().filter_map(|id| Trait::get(id)).map(|t| t.name.clone());
+        let chips: Vec<_> = is_rare
+            .then(|| "Rare".to_string())
+            .into_iter()
+            .chain(it.has_rare_colors.then(|| "Rare colors".into()))
+            .chain(traits)
+            .map(|text| chip(text, cx))
+            .collect();
+        let holo = it.is_holo().then(|| parts::golden_chip("Holo", false));
+        let has_chips = holo.is_some() || !chips.is_empty();
+        v_flex()
+            .children(number)
+            .child(title)
+            .when(has_chips, |d| {
+                d.child(h_flex().flex_wrap().pt(px(6.)).gap(px(6.)).children(holo).children(chips))
+            })
+            .child(
+                h_flex()
+                    .pt(px(14.))
+                    .max_w(px(380.))
+                    .items_baseline()
+                    .justify_between()
+                    .child(level)
+                    .children(next),
+            )
+            .children(bar)
     }
 
     fn actions(&mut self, it: &Creature, cx: &mut Context<Self>) -> Div {
         let id = it.id;
         let is_here = self.game.read(cx).world.companions().contains(&id);
+        let place = whereabouts(cx);
         let put = match is_here {
+            // It's the one that you chose, but you don't see it now.
+            true if place != Whereabouts::Out => h_flex()
+                .h(px(34.))
+                .gap(px(4.))
+                .pr(px(8.))
+                .text_color(rgb(look::BAD))
+                .child(text_of("Not on your desktop", 13.).font_weight(FontWeight::MEDIUM))
+                .child(not_out(place))
+                .into_any_element(),
             true => h_flex()
                 .h(px(34.))
                 .gap(px(8.))
                 .pr(px(12.))
                 .text_color(rgb(look::VIOLET))
                 .child(Sign::Check.icon())
-                .child(text_of("It\u{2019}s on your desktop", 13.).font_weight(FontWeight::MEDIUM))
+                .child(text_of("On your desktop", 13.).font_weight(FontWeight::MEDIUM))
                 .into_any_element(),
-            false => button("put", "Put it on your desktop")
+            false => button("put", "Show on desktop")
                 .primary()
                 .h(px(34.))
                 .on_click(cx.listener(move |this, _, _, cx| this.put_on_desktop(id, cx)))
@@ -221,38 +322,102 @@ impl Home {
         };
         let (kind, form, is_holo) = (it.species.to_string(), names::form(it.look()), it.is_holo());
         let hear = sound::has_cry(&kind).then(|| {
-            button_with(Sign::Sound, "hear", sound::hear_it(cx))
-                .outline()
-                .h(px(34.))
+            parts::icon_button(Sign::Sound, "hear", sound::hear_it(cx))
                 .on_click(move |_, _, cx| sound::play(&kind, form, is_holo, cx))
         });
         let copy = Self::has_picture(it).then(|| {
-            let (sign, label) = match self.creature.has_copied {
-                true => (Sign::Check, "Copied"),
-                false => (Sign::Copy, "Copy picture"),
-            };
-            let it = it.clone();
-            button_with(sign, "copy", label)
-                .ghost()
+            button_with(Sign::Copy, "copy", "Copy")
+                .outline()
                 .h(px(34.))
-                .text_color(cx.theme().muted_foreground)
-                .on_click(cx.listener(move |this, _, _, cx| this.copy_picture(&it, cx)))
+                .on_click(cx.listener(move |this, _, window, cx| this.choose_copy(id, window, cx)))
         });
         h_flex().flex_wrap().gap(px(8.)).child(put).children(hear).children(copy)
     }
 
-    /// Puts it onto the clipboard, on a dark card with its name.
-    fn copy_picture(&mut self, it: &Creature, cx: &mut Context<Self>) {
+    /// What you can copy, with a picture of each.
+    fn choose_copy(&mut self, id: Id, window: &mut Window, cx: &mut Context<Self>) {
+        self.creature.copied = None;
+        let home = cx.entity();
+        window.open_dialog(cx, move |dialog, _, cx| {
+            let content = home.update(cx, |home, cx| home.copies(id, cx));
+            dialog.title("Copy").w(px(640.)).bg(cx.theme().popover).child(content)
+        });
+    }
+
+    fn copies(&mut self, id: Id, cx: &mut Context<Self>) -> Div {
+        let Some(it) = self.game.read(cx).world.creature(id).cloned() else { return div() };
+        let (name, line) = (names::of(&it, &self.game.read(cx).catalog), about_line(&it));
+        let small = |text: String, size: f32| text_of(text, size).text_center().w_full().truncate();
+        let tiles = [What::Card, What::Picture, What::Text].map(|what| {
+            let face = match what {
+                What::Card => v_flex()
+                    .items_center()
+                    .children(
+                        self.figure(Subject::of(&it), 96., cx)
+                            .map(|f| div().relative().w(px(96.)).h(px(96.)).child(f)),
+                    )
+                    .child(small(name.clone(), 15.).font_family(fonts::HEADING))
+                    .child(small(line.clone(), 10.).text_color(cx.theme().muted_foreground)),
+                What::Picture => {
+                    div().relative().w(px(124.)).h(px(124.)).children(self.figure(Subject::of(&it), 124., cx))
+                }
+                What::Text => v_flex()
+                    .px(px(12.))
+                    .child(small(name.clone(), 14.).font_weight(FontWeight::SEMIBOLD))
+                    .child(small(line.clone(), 12.)),
+            };
+            let is_copied = self.creature.copied == Some(what);
+            let (title, about) = what.words();
+            let back = match what {
+                What::Card => cx.theme().muted,
+                _ => cx.theme().secondary,
+            };
+            let place =
+                h_flex().h(px(150.)).w_full().justify_center().overflow_hidden().rounded(px(8.)).bg(back);
+            let title = match is_copied {
+                true => h_flex()
+                    .gap(px(6.))
+                    .text_color(rgb(look::GOOD))
+                    .child(Sign::Check.icon())
+                    .child(text_of("Copied", 14.).font_weight(FontWeight::SEMIBOLD)),
+                false => text_of(title, 14.).font_weight(FontWeight::SEMIBOLD),
+            };
+            let tile = v_flex()
+                .flex_1()
+                .min_w_0()
+                .gap(px(3.))
+                .p(px(10.))
+                .rounded(px(10.))
+                .border_1()
+                .border_color(if is_copied { rgb(look::GOOD).into() } else { cx.theme().border })
+                .child(place.child(face))
+                .child(title.pt(px(8.)))
+                .child(note(about, cx));
+            let it = it.clone();
+            parts::opens(tile, SharedString::from(format!("copy-{what:?}")), what.words().0, cx)
+                .on_click(cx.listener(move |this, _, _, cx| this.copy(what, &it, cx)))
+        });
+        h_flex().items_stretch().gap(px(12.)).pb(px(6.)).children(tiles)
+    }
+
+    fn copy(&mut self, what: What, it: &Creature, cx: &mut Context<Self>) {
         let (subject, name) = (Subject::of(it), names::of(it, &self.game.read(cx).catalog));
-        let made = cx.background_spawn(async move { share::card(&subject, &name) });
+        let line = about_line(it);
+        let made = cx.background_spawn(async move {
+            let picture = |png| ClipboardItem::new_image(&Image::from_bytes(ImageFormat::Png, png));
+            anyhow::Ok(match what {
+                What::Card => picture(share::card(&subject, &name, &line)?),
+                What::Picture => picture(share::alone(&subject)?),
+                What::Text => ClipboardItem::new_string(format!("{name}\n{line}")),
+            })
+        });
         cx.spawn(async move |this, cx| {
             let made = made.await;
             this.update(cx, |this, cx| {
                 match made {
-                    Ok(png) => {
-                        let image = Image::from_bytes(ImageFormat::Png, png);
-                        cx.write_to_clipboard(ClipboardItem::new_image(&image));
-                        (this.creature.has_copied, this.problem) = (true, None);
+                    Ok(item) => {
+                        cx.write_to_clipboard(item);
+                        (this.creature.copied, this.problem) = (Some(what), None);
                     }
                     Err(error) => {
                         crate::log::failed("draw", "can't copy a picture", &error);
@@ -263,7 +428,7 @@ impl Home {
             })?;
             cx.background_executor().timer(Duration::from_secs(2)).await;
             this.update(cx, |this, cx| {
-                this.creature.has_copied = false;
+                this.creature.copied = None;
                 cx.notify();
             })
         })
@@ -288,9 +453,9 @@ impl Home {
         let day = days::long(it.origin.at.day);
         let place = it.origin.folder.as_ref().map(|f| format!(", in {f}")).unwrap_or_default();
         let how = match it.origin.how {
-            How::Chosen => Some("your first one".to_string()),
-            How::Bred { .. } => Some("from two of yours".into()),
-            _ => it.origin.note.as_ref().map(|n| format!("while {n}")),
+            How::Chosen => Some("Starter".to_string()),
+            How::Bred { .. } => Some("From breeding".into()),
+            _ => it.origin.note.as_ref().map(|n| format!("While {n}")),
         };
         let label = if it.origin.how == How::Chosen { "Chosen" } else { "Found" };
         fact(label, cx).child(
@@ -334,20 +499,17 @@ impl Home {
             None => {
                 let name = |id: &str| catalog.kind(id).map_or(id.to_string(), |k| k.name.clone());
                 let [a, b] = it.species.kinds().map(name);
-                div().child(text_of(format!("A child of {a} and {b}"), 13.))
+                div().child(text_of(format!("Hybrid of {a} and {b}"), 13.))
             }
         };
-        let how_many = match same.len() {
-            1 => "You have one".to_string(),
-            n => format!("You have {} of them", number(n)),
-        };
+        let how_many = (same.len() > 1).then(|| note(format!("You have {} of these", same.len()), cx));
         let others: Vec<_> = match same.len() {
             0 | 1 => vec![],
             _ => same.iter().take(MOST).map(|other| self.other(other, other.id == it.id, cx)).collect(),
         };
-        fact("Kind", cx)
-            .child(v_flex().flex_1().min_w_0().items_start().child(first).child(note(how_many, cx)))
-            .child(h_flex().gap(px(8.)).children(others))
+        fact("Category", cx)
+            .child(v_flex().flex_1().min_w_0().items_start().child(first).children(how_many))
+            .when(!others.is_empty(), |row| row.child(h_flex().gap(px(8.)).children(others)))
     }
 
     fn other(&mut self, other: &Creature, is_this: bool, cx: &mut Context<Self>) -> AnyElement {
@@ -399,27 +561,26 @@ impl Home {
         let line = |text: &'static str, who: Vec<AnyElement>, cx: &Context<Self>| {
             h_flex().flex_wrap().gap(px(8.)).min_h(px(24.)).child(note(text, cx)).children(who)
         };
-        let from = match (parents.is_empty(), it.origin.how) {
-            (false, _) => {
+        let from = match parents.is_empty() {
+            false => {
                 let who = parents.iter().map(|p| self.relative(p, cx)).collect();
-                line("Its parents", who, cx)
+                line("Parents", who, cx)
             }
-            (_, How::Chosen) => div().child(text_of("No parents: you chose it", 13.)),
-            (_, How::Bred { .. }) => div().child(text_of("Its parents aren\u{2019}t here anymore", 13.)),
-            _ => div().child(text_of("No parents: you found it", 13.)),
+            // Nothing to say is better than saying that there's nothing.
+            _ => div(),
         };
         let children = (!children.is_empty()).then(|| {
             let who = children.iter().map(|c| self.relative(c, cx)).collect::<Vec<_>>();
-            line(if who.len() == 1 { "Its child" } else { "Its children" }, who, cx)
+            line("Offspring", who, cx)
         });
         let can = !fitting.is_empty();
         let fitting = can.then(|| {
             let who = fitting.iter().map(|c| self.relative(c, cx)).collect();
-            line("It can have a child with", who, cx)
+            line("Can breed with", who, cx)
         });
         let id = it.id;
         let go = can.then(|| {
-            button("breeding", "Breeding")
+            button("breeding", "Breed")
                 .outline()
                 .h(px(30.))
                 .on_click(cx.listener(move |this, _, window, cx| this.breed(id, window, cx)))
@@ -454,7 +615,7 @@ impl Home {
     }
 
     /// The days that counted, on a line.
-    fn story(&self, it: &Creature, is_narrow: bool, cx: &mut Context<Self>) -> Div {
+    fn story(&self, it: &Creature, cx: &mut Context<Self>) -> Div {
         let grew = |form| it.grew.iter().find(|g| g.form == form).map(|g| g.day);
         let hatched = it.hatched.map(|at| at.day);
         let mut points = match it.origin.how {
@@ -462,15 +623,14 @@ impl Home {
             How::Bred { .. } => vec![("Egg", Some(it.origin.at.day)), ("Hatched", hatched)],
             _ => vec![("Found", Some(it.origin.at.day)), ("Hatched", hatched)],
         };
-        points.push(("Grew up", grew(Reached::Grown)));
-        points.push(("Last form", grew(Reached::Last)));
+        points.push(("Evolved", grew(Reached::Grown)));
+        points.push(("Final form", grew(Reached::Last)));
         if let Some(day) = it.dream_came_true {
             points.push(("Dream", Some(day)));
         }
         // What's still to come is at the end.
         points.sort_by_key(|(_, day)| day.unwrap_or(i64::MAX));
-        let room = if is_narrow { self.wide } else { self.wide - PICTURE - 40. };
-        let gap = ((room - 60.) / (points.len() - 1) as f32).floor().min(150.);
+        let gap = ((self.wide - 90.) / (points.len() - 1) as f32).floor().min(220.);
         let line = line_of_points(
             &points.iter().map(|(_, day)| day.is_some()).collect::<Vec<_>>(),
             None,
@@ -487,14 +647,14 @@ impl Home {
                 .children(day.map(|d| note(days::short(d), cx).text_size(px(12.))))
         });
         v_flex()
-            .child(over("Its story", cx))
+            .child(over("History", cx))
             .child(div().pt(px(12.)).child(line))
             .child(h_flex().pt(px(6.)).items_start().children(labels))
     }
 }
 
 /// Points on a line, `gap` apart. Those that are reached are filled. The one at `now` is larger.
-pub(super) fn line_of_points(reached: &[bool], now: Option<usize>, gap: f32, back: gpui::Hsla) -> Div {
+fn line_of_points(reached: &[bool], now: Option<usize>, gap: f32, back: gpui::Hsla) -> Div {
     const HIGH: f32 = 18.;
     let mut line = div().relative().h(px(HIGH)).w(px(gap * (reached.len() - 1) as f32 + 16.));
     for (i, pair) in reached.windows(2).enumerate() {
@@ -520,6 +680,13 @@ pub(super) fn line_of_points(reached: &[bool], now: Option<usize>, gap: f32, bac
     line
 }
 
+/// "No. 0572 · Level 15"
+fn about_line(it: &Creature) -> String {
+    let number =
+        names::number(&it.species, it.look()).map(|n| format!("No. {n} \u{b7} ")).unwrap_or_default();
+    format!("{number}Level {}", it.level())
+}
+
 fn fact(label: &'static str, cx: &Context<Home>) -> Div {
     h_flex()
         .min_h(px(56.))
@@ -531,7 +698,7 @@ fn fact(label: &'static str, cx: &Context<Home>) -> Div {
 
 fn special(it: &Creature, cx: &Context<Home>) -> Option<Div> {
     let colors =
-        it.has_rare_colors.then(|| ("Rare colors".to_string(), "Hardly anybody looks like this".to_string()));
+        it.has_rare_colors.then(|| ("Rare colors".to_string(), "Alternate color palette".to_string()));
     let traits = it.traits.iter().filter_map(|id| Trait::get(id));
     let traits = traits.map(|t| (t.name.clone(), sentence(&t.see)));
     let all: Vec<_> = colors.into_iter().chain(traits).collect();
@@ -541,14 +708,14 @@ fn special(it: &Creature, cx: &Context<Home>) -> Option<Div> {
     let all = all
         .into_iter()
         .map(|(name, text)| v_flex().items_start().gap(px(4.)).child(chip(name, cx)).child(note(text, cx)));
-    Some(fact("Special", cx).child(v_flex().flex_1().min_w_0().gap(px(8.)).children(all)))
+    Some(fact("Traits", cx).child(v_flex().flex_1().min_w_0().gap(px(8.)).children(all)))
 }
 
 fn dream(it: &Creature, cx: &Context<Home>) -> Option<Div> {
     let dream = it.dream()?;
     let text = match it.dream_came_true {
-        Some(day) => format!("It came true on {}, and now it\u{2019}s a holo", days::long(day)),
-        None => "When it comes true, it turns into a holo".into(),
+        Some(day) => format!("Completed on {}. It\u{2019}s now holo.", days::long(day)),
+        None => "Turns holo when completed".into(),
     };
     let dream = text_of(dream.of.clone(), 13.);
     Some(fact("Dream", cx).child(v_flex().flex_1().min_w_0().child(dream).child(note(text, cx))))

@@ -3,6 +3,8 @@
 use gpui::{App, Hsla, rgb};
 use gpui_kit::component::{Theme, ThemeMode};
 
+use crate::fonts;
+
 /// Only for what's complete, new or ready.
 pub const GOLD: u32 = 0xe0b354;
 pub const ON_GOLD: u32 = 0x1b1608;
@@ -10,7 +12,11 @@ pub const GOLDEN_CARD: u32 = 0x1d1c22;
 pub const WARN: u32 = 0xe8a23d;
 pub const WARN_CARD: u32 = 0x211c14;
 pub const BAD: u32 = 0xf0616d;
+/// The hearts of two that are together.
+pub const LOVE: u32 = 0xff7eb0;
 pub const GOOD: u32 = 0x5fcf8f;
+/// While something is being connected.
+pub const BUSY: u32 = 0xf2d04b;
 /// Quieter than quiet text.
 pub const DIM: u32 = 0x5d6280;
 pub const EDGE: u32 = 0x343950;
@@ -27,8 +33,10 @@ pub fn set_up(cx: &mut App) {
     if !cx.has_global::<Theme>() {
         gpui_kit::init(cx);
     }
+    fonts::set_up(cx);
     Theme::change(ThemeMode::Dark, None, cx);
     Theme::update(cx, |theme| {
+        theme.font_family = fonts::TEXT.into();
         let c = |hex: u32| -> Hsla { rgb(hex).into() };
         theme.background = c(0x11131b);
         theme.foreground = c(0xeceef8);

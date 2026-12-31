@@ -12,24 +12,26 @@ use gpui_kit::component::{
     v_flex,
 };
 
+use serde::{Deserialize, Serialize};
+
 use super::{
     Home, Page,
-    counting::QUESTION,
-    parts::{self, Sign, button, card, note, text_of},
+    parts::{self, Sign, button, card, text_of},
 };
-use crate::{counts, look, names, pictures::Subject, show_companion, sound, updates};
+use crate::{kept, look, names, pictures::Subject, show_companion, sound};
 
 /// What comes after you've chosen. You can do the first two later, too.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Step {
     Agent,
     Ai,
-    /// Only where something could be sent, see [`crate::counts`].
+    /// When it starts and hides, and the statistics where something could be sent, see [`crate::counts`].
     Counting,
     Done,
 }
 
-const STEPS: [&str; 4] = ["Your first one", "Your agent", "AI model", "Statistics"];
+const STEPS: [&str; 4] = ["Choose your starter", "Connect harnesses", "AI model", "Preferences"];
 
 impl Home {
     pub(super) fn start(&mut self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
@@ -45,18 +47,22 @@ impl Home {
                 let picture = self.alive(subject, wide - 48., cx);
                 let (id, hovered) = (kind.id.clone(), kind.id.clone());
                 let is_hovered = self.hovered.as_deref() == Some(&kind.id);
-                let take = button(SharedString::from(format!("take-{}", kind.id)), "Take it")
-                    .accessibility_label(format!("Take {}", kind.baby_name))
-                    .map(|b| if is_hovered { b.primary() } else { b.secondary() })
-                    .h(px(38.))
-                    .flex_1()
-                    .on_click(cx.listener(move |this, _, window, cx| {
-                        let id = id.clone();
-                        this.play(cx, |world, catalog, now| world.choose_starter(catalog, &id, now));
-                        show_companion(&this.game, cx);
-                        _ = sound::play_with(&id, Form::Baby, false, 1.0, cx);
-                        this.go(Page::Welcome(Step::Agent), window, cx);
-                    }));
+                let choose = button(
+                    SharedString::from(format!("choose-{}", kind.id)),
+                    format!("Choose {}", kind.baby_name),
+                )
+                .map(|b| if is_hovered { b.primary() } else { b.secondary() })
+                .h(px(38.))
+                .flex_1()
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    let id = id.clone();
+                    this.play(cx, |world, catalog, now| world.choose_starter(catalog, &id, now));
+                    // Until the last step, its menu is a short one, and the window opens here again.
+                    kept::change(cx, |kept| kept.setup = Some(Step::Agent));
+                    show_companion(&this.game, cx);
+                    _ = sound::play_with(&id, Form::Baby, false, 1.0, cx);
+                    this.go(Page::Welcome(Step::Agent), window, cx);
+                }));
                 let hear = sound::has_cry(&kind.id).then(|| {
                     let kind = kind.id.clone();
                     parts::small_button(Sign::Sound, format!("hear-{}", kind), sound::hear_it(cx))
@@ -86,13 +92,8 @@ impl Home {
                         cx.notify();
                     }))
                     .child(picture)
-                    .child(
-                        text_of(kind.baby_name.clone(), 20.)
-                            .font_weight(FontWeight::SEMIBOLD)
-                            .line_height(px(28.))
-                            .pt(px(6.)),
-                    )
-                    .child(h_flex().w_full().pt(px(22.)).gap(px(8.)).child(take).children(hear))
+                    .child(parts::headline(kind.baby_name.clone(), 21.).line_height(px(28.)).pt(px(6.)))
+                    .child(h_flex().w_full().pt(px(22.)).gap(px(8.)).child(choose).children(hear))
             })
             .collect();
         let page = v_flex()
@@ -102,23 +103,8 @@ impl Home {
             .pt(px(30.))
             .pb(px(32.))
             .child(steps(0, cx))
-            .child(big_title("Who comes with you?").pt(px(26.)))
-            .child(
-                text_of("Choose by looks. The other two can turn up later.", 14.)
-                    .pt(px(8.))
-                    .text_color(cx.theme().muted_foreground),
-            )
-            .child(h_flex().pt(px(28.)).gap(px(gap)).children(cards))
-            .child(
-                note(
-                    match counts::is_there(cx) || updates::is_there(cx) {
-                        true => "Nothing about your work leaves this computer before you\u{2019}ve said so.",
-                        false => "Nothing leaves this computer until you turn on AI in step 3.",
-                    },
-                    cx,
-                )
-                .pt(px(32.)),
-            );
+            .child(big_title("Choose your starter Clankemon").pt(px(26.)))
+            .child(h_flex().pt(px(28.)).gap(px(gap)).children(cards));
         div().size_full().overflow_y_scrollbar().child(page).into_any_element()
     }
 
@@ -129,53 +115,63 @@ impl Home {
         let Some(it) = first else { return div() };
         let name = names::of(&it, &game.catalog);
         let problem = self.problem.clone().map(|text| Alert::error("problem", text));
+        // Only this one can also be opened from *Home*, and then there's nothing before or after it.
+        let is_alone = step == Step::Counting && !self.before.is_empty();
         let (number, title) = match step {
-            Step::Agent => (1, "Which agent do you work with?".to_string()),
-            Step::Ai => (2, "Which AI model may it ask?".into()),
-            Step::Counting => (3, QUESTION.into()),
-            Step::Done => (STEPS.len(), format!("{name} is on your desktop now")),
+            Step::Agent => (1, "Connect your harnesses"),
+            Step::Ai => (2, "Choose AI Model"),
+            Step::Counting if is_alone => (3, "Share anonymous statistics"),
+            Step::Counting => (3, "Preferences"),
+            Step::Done => (STEPS.len(), "Setup complete"),
+        };
+        let line = match step {
+            Step::Agent => {
+                Some("Clankemon uses your agent activity to find new eggs and evolve your active Clankemon.")
+            }
+            Step::Ai => Some("Recommended but optional"),
+            Step::Counting if is_alone => Some("Optional"),
+            _ => None,
         };
         let ai = game.ai();
         let (is_done, before, next) = match step {
             Step::Agent => (self.has_agent() == Some(true), None, Some(Step::Ai)),
             Step::Ai => {
                 let is_done = ai.service().is_some() || ai.uses == Uses::Nothing;
-                let next = if Self::has_question(cx) { Step::Counting } else { Step::Done };
-                (is_done, Some(Step::Agent), Some(next))
+                (is_done, Some(Step::Agent), Some(Step::Counting))
             }
-            Step::Counting => (true, Some(Step::Ai), None),
+            Step::Counting => (true, Some(Step::Ai), Some(Step::Done)),
             Step::Done => (true, None, None),
         };
         let content = match step {
-            Step::Agent => self.agents(cx),
-            Step::Ai => self.ai(cx),
-            Step::Counting => self.question(cx),
+            Step::Agent => self.agents(true, cx),
+            Step::Ai => self.ai(true, cx),
+            Step::Counting => self.preferences(!is_alone, cx),
             Step::Done => {
-                let line = |text: &'static str| text_of(text, 14.).line_height(px(26.));
+                let line = |text: String| text_of(text, 14.).line_height(px(26.));
                 let picture = self.yours(&it, 240., cx);
                 v_flex()
                     .items_center()
                     .child(picture)
-                    .child(line("Right click on it: its menu.").pt(px(12.)))
-                    .child(line("Double click on it: this window."))
+                    .child(line(format!("Right-click {name} for the menu.")).pt(px(12.)))
+                    .child(line(format!("Double-click {name} to open this window.")))
             }
         };
-        let label = match (next, is_done) {
-            (None, _) => "Let\u{2019}s go",
+        let label = match (next.filter(|_| !is_alone), is_done) {
+            (None, _) => "Done",
             (_, true) => "Next",
-            (_, false) => "Do it later",
+            (_, false) => "Skip",
         };
         let forward = button("next", label)
             .map(|b| if is_done { b.primary() } else { b.outline() })
             .on_click(cx.listener(move |this, _, window, cx| {
-                this.go(next.map_or(Page::Home, Page::Welcome), window, cx);
+                if step == Step::Counting {
+                    this.choose_preferences(!is_alone, cx);
+                }
+                match is_alone {
+                    true => this.back(window, cx),
+                    false => this.go(next.map_or(Page::Home, Page::Welcome), window, cx),
+                }
             }));
-        let forward = match step {
-            Step::Counting => self.answers(cx).into(),
-            _ => vec![forward.into_any_element()],
-        };
-        // Only this one can also be opened from *Home*, and then there's nothing before or after it.
-        let is_alone = step == Step::Counting && !self.before.is_empty();
         let before = before.filter(|_| !is_alone);
         let back = before.map(|step| {
             button("back", "Back")
@@ -189,7 +185,11 @@ impl Home {
             .pt(px(30.))
             .pb(px(24.))
             .when(!is_alone, |page| page.child(steps(number, cx)))
-            .child(big_title(title).pt(px(26.)).pb(px(28.)).text_center())
+            .child(big_title(title).pt(px(26.)).text_center())
+            .children(line.map(|line| {
+                text_of(line, 14.).pt(px(8.)).text_center().text_color(cx.theme().muted_foreground)
+            }))
+            .child(div().h(px(28.)))
             .child(v_flex().w_full().max_w(px(780.)).gap(px(16.)).children(problem).child(content));
         let page = div()
             .id(SharedString::from(format!("step-{number}")))
@@ -205,19 +205,18 @@ impl Home {
             .border_t_1()
             .border_color(cx.theme().border)
             .children(back)
-            .children(forward);
+            .child(forward);
         v_flex().flex_1().h_full().child(div().flex_1().min_h_0().child(page)).child(buttons)
     }
 }
 
 fn big_title(text: impl Into<SharedString>) -> Div {
-    text_of(text, 30.).line_height(px(40.)).font_weight(FontWeight::SEMIBOLD)
+    parts::headline(text, 32.).line_height(px(40.))
 }
 
 /// The steps at the top.
 fn steps(current: usize, cx: &Context<Home>) -> Div {
-    let known = if Home::has_question(cx) { &STEPS[..] } else { &STEPS[..3] };
-    let names = known.iter().enumerate().map(|(i, name)| {
+    let names = STEPS.iter().enumerate().map(|(i, name)| {
         let text = text_of(format!("{}  {name}", i + 1), 13.);
         match i == current {
             true => text.font_weight(FontWeight::SEMIBOLD),

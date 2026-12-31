@@ -7,11 +7,13 @@ mod actor;
 mod asking;
 mod bubbles;
 mod companion;
+mod corner;
 #[cfg_attr(not(feature = "counts"), path = "counts_off.rs")]
 mod counts;
 mod days;
 #[cfg(target_os = "macos")]
 mod dock;
+mod fonts;
 mod game;
 mod home;
 mod kept;
@@ -26,10 +28,12 @@ mod moved;
 mod music;
 mod names;
 mod options;
+mod outline;
 mod picture;
 mod pictures;
 mod quiet;
 mod saving;
+mod separate;
 mod share;
 mod sound;
 mod stage;
@@ -66,7 +70,14 @@ fn main() {
             std::process::exit(2);
         }
     };
+    if let Some(folder) = &options.separate
+        && let Err(error) = separate::set_up(folder)
+    {
+        eprintln!("--separate: {error:#}");
+        std::process::exit(2);
+    }
     let has_moved = !options.saves_nothing()
+        && options.separate.is_none()
         && moved::folder().unwrap_or_else(|error| {
             // Without your folder, it would look as if everything was gone.
             clankemon_desktop::tell(menu::PROGRAM, &format!("{error:#}"));

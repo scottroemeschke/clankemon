@@ -10,6 +10,13 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 
 - **Every dream is a clear goal,** such as "Finish 24 code review tasks". Reach it, and your clankemon turns into a holo. Some goals have changed. The holos you have stay.
 - **Usage statistics and crash reports, only if you turn them on.** It asks you once. They're anonymous, and never contain your prompts, your code or names of projects. [What's sent](https://clankemon.dev/privacy)
+- **A corner for your clankemon.** Choose the display, the corner and the margin in the settings. The display you choose gets a green outline.
+- **It hides while no agent is running,** and comes back when one starts. You can turn that off.
+- **New typefaces:** Lilita One for names and titles, Figtree for the rest. They look the same on every system.
+- **A shorter, clearer setup,** and plain words in the whole program.
+- **Two that are together have five ranks with hearts.** Each couple has its own, such as *Oddly Magnetic* and *Polar Soulmates*.
+- **A new profile page,** and a window to copy a card, only the image, or text.
+- **Its window on your desktop is only as big as the creature.**
 
 **Everything in it:**
 

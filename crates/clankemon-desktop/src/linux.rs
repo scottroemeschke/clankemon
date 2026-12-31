@@ -16,7 +16,7 @@ use gpui::{Bounds, Point, Window, point, size};
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 
 use crate::{
-    Entry, Near, Spot, TRAY_ICON, linux_settings,
+    Entry, Monitor, Near, Spot, TRAY_ICON, linux_settings,
     linux_tray::Tray,
     linux_x11::{Mouse, Part, screen_at, solid_parts, x},
 };
@@ -65,6 +65,7 @@ pub struct Desktop {
     tray: Tray,
     cell: i32,
     hidden_by_you: bool,
+    rests: bool,
     something_is_fullscreen: bool,
     shown: bool,
     looked: Instant,
@@ -102,6 +103,7 @@ impl Desktop {
             tray: Tray::new(name, tray_menu),
             cell: ((CELL * window.scale_factor()).round() as i32).max(2),
             hidden_by_you: false,
+            rests: false,
             something_is_fullscreen: false,
             shown: true,
             looked: Instant::now(),
@@ -142,6 +144,30 @@ impl Desktop {
         self.tray.set_picture(picture);
     }
 
+    /// Hides it while nothing happens, without changing what you chose.
+    pub fn rest(&mut self, rests: bool) {
+        self.rests = rests;
+    }
+
+    pub fn rests(&self) -> bool {
+        self.rests
+    }
+
+    /// Where the window is, in the pixels of [`screens`].
+    pub fn area(&self) -> Option<Bounds<i32>> {
+        x()?.area(self.window?)
+    }
+
+    /// Puts it there, in the pixels of [`screens`]. When you call what you get is the same as for `resize`.
+    pub fn move_to(&self, to: Bounds<i32>) -> impl FnOnce() + 'static {
+        self.place(to)
+    }
+
+    /// You chose *Show or hide*, and not something else that hides it for a while.
+    pub fn is_hidden_by_you(&self) -> bool {
+        self.hidden_by_you
+    }
+
     pub fn toggle_hidden(&mut self) {
         self.hidden_by_you = !self.hidden_by_you;
     }
@@ -154,13 +180,13 @@ impl Desktop {
     /// Hides or shows the window when needed, and says if it can be seen now. It hides while an X11 program is in
     /// full screen.
     pub fn is_visible(&mut self) -> bool {
-        let (Some(x), Some(window)) = (x(), self.window) else { return !self.hidden_by_you };
+        let (Some(x), Some(window)) = (x(), self.window) else { return !self.hidden_by_you && !self.rests };
         let looks = self.looked.elapsed() > LOOKS;
         if looks {
             self.looked = Instant::now();
             self.something_is_fullscreen = x.something_is_fullscreen();
         }
-        let show = !self.hidden_by_you && !self.something_is_fullscreen;
+        let show = !self.hidden_by_you && !self.rests && !self.something_is_fullscreen;
         if show != self.shown {
             self.shown = show;
             x.show(window, show);
@@ -310,6 +336,19 @@ pub fn spot(at: Option<Point<i32>>) -> Option<Spot> {
     let (x, scale) = (x()?, scale()?);
     let at = at.or_else(|| Some(x.mouse()?.at))?;
     Some(Spot { at, screen: screen_at(&x.screens(), at)?, scale, text: 1.0 })
+}
+
+/// All of your screens, the main one first. Nothing without X11.
+pub fn screens() -> Vec<Monitor> {
+    let (Some(x), Some(scale)) = (x(), scale()) else { return Vec::new() };
+    let all = x.screens().into_iter().enumerate();
+    // X11 doesn't tell us what's covered by a panel.
+    all.map(|(i, area)| Monitor { name: by_place(area), area, free: area, scale, is_main: i == 0 }).collect()
+}
+
+/// A name for a screen that has none: its size and where it is.
+fn by_place(area: Bounds<i32>) -> String {
+    format!("{}x{} at {}, {}", area.size.width, area.size.height, area.origin.x, area.origin.y)
 }
 
 /// Whether the desktop shows animations.

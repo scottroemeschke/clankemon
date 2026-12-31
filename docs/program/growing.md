@@ -10,7 +10,7 @@
 | **Who gets it** | Only the active one, so the one on your desktop. Nobody in your collection learns or grows | Works |
 | **When it grows** | At level 10 and level 25, with the next turn that your agent finishes | Works |
 | **The scene** | Ten seconds, with its jingle. You can't stop it | Works |
-| **Appearance** | Right click, *Appearance*: baby, grown up or last form. What it hasn't reached is greyed out | Works |
+| **Its form** | Right click, *Evolution*: baby, evolved or final form. What it hasn't reached is greyed out | Works |
 | **A sound** | Once it has landed and has its colors, it plays [the chirp of its new form](talking.md), if it has one. The music gets quieter under it | Works |
 | **Less motion** | One form fades into the other, without any light. It's over on the big note of the jingle. [When that's so](desktop.md#less-motion) | Built. We saw the fading between two poses on Windows, but not this one |
 

@@ -1,5 +1,7 @@
 //! A picture of one of yours on a dark card with its name, to show to others.
 
+use std::borrow::Cow;
+
 use anyhow::{Context as _, Result};
 use clankemon_svg::{
     Pixmap,
@@ -9,22 +11,30 @@ use clankemon_svg::{
     },
 };
 
-use crate::pictures::{Subject, paint};
+use crate::{
+    fonts::{FIGTREE, LILITA},
+    pictures::{Subject, paint},
+};
 
 const WIDE: f32 = 720.0;
 const HIGH: f32 = 820.0;
 /// The square in which it stands.
 const ROOM: f32 = 540.0;
 const TOP: f32 = 70.0;
-/// Windows has the first one since Windows 7. On a Mac, one file has every weight.
+/// For a name of your own with letters that our fonts don't have. On a Mac, one file has every weight.
 #[cfg(not(target_os = "macos"))]
 const FONTS: [&str; 2] = ["seguisb.ttf", "segoeui.ttf"];
 #[cfg(target_os = "macos")]
 const FONTS: [&str; 2] = ["SFNS.ttf", "Supplemental/Arial Bold.ttf"];
 const WEIGHT: f32 = 600.0;
 
-/// As a PNG.
-pub fn card(subject: &Subject, name: &str) -> Result<Vec<u8>> {
+/// Only the picture, as a PNG that you can see through.
+pub fn alone(subject: &Subject) -> Result<Vec<u8>> {
+    paint(subject, 1024)?.encode_png().context("can't make a PNG")
+}
+
+/// With its name, and `line` below it, as a PNG.
+pub fn card(subject: &Subject, name: &str, line: &str) -> Result<Vec<u8>> {
     let mut card = Pixmap::new(WIDE as u32, HIGH as u32).context("the card has no size")?;
     let whole = Rect::from_xywh(0.0, 0.0, WIDE, HIGH).context("the card has no size")?;
     let mut color = Paint::default();
@@ -57,22 +67,32 @@ pub fn card(subject: &Subject, name: &str) -> Result<Vec<u8>> {
     let paint = PixmapPaint::default();
     card.draw_pixmap(left as i32, top as i32, picture.as_ref(), &paint, Transform::identity(), None);
 
-    let font = FONTS.iter().find_map(|name| std::fs::read(fonts()?.join(name)).ok());
-    // Without a font, the picture alone is still nice.
-    if let Some(mut face) = font.as_ref().and_then(|f| ttf_parser::Face::parse(f, 0).ok()) {
+    let has_all = |file: &[u8], text: &str| {
+        let face = ttf_parser::Face::parse(file, 0);
+        face.is_ok_and(|face| text.chars().all(|letter| face.glyph_index(letter).is_some()))
+    };
+    let system = || FONTS.iter().find_map(|name| std::fs::read(fonts()?.join(name)).ok());
+    let font_for = |text: &str, ours: &'static [u8]| match has_all(ours, text) {
+        true => Cow::Borrowed(ours),
+        false => system().map_or(Cow::Borrowed(ours), Cow::Owned),
+    };
+    for (text, size, y, [r, g, b], ours) in [
+        (name, 62.0, 700.0, [0xec, 0xee, 0xf8], LILITA),
+        (line, 28.0, 748.0, [0xc4, 0xc9, 0xe0], FIGTREE),
+        ("Clankemon", 20.0, 792.0, [0x91, 0x97, 0xb3], FIGTREE),
+    ] {
+        let font = font_for(text, ours);
+        // Without a font, the picture alone is still nice.
+        let Ok(mut face) = ttf_parser::Face::parse(&font, 0) else { continue };
         // Only a file with every weight knows this.
         _ = face.set_variation(ttf_parser::Tag::from_bytes(b"wght"), WEIGHT);
-        for (text, size, y, [r, g, b]) in
-            [(name, 54.0, 708.0, [0xec, 0xee, 0xf8]), ("Clankemon", 24.0, 760.0, [0x91, 0x97, 0xb3])]
-        {
-            let Some((path, width)) = letters(&face, text, size) else { continue };
-            // A long name of your own gets smaller.
-            let fits = ((WIDE - 80.0) / width).min(1.0);
-            let place = Transform::from_translate((WIDE - width * fits) / 2.0, y).pre_scale(fits, fits);
-            let mut color = Paint { anti_alias: true, ..Paint::default() };
-            color.set_color_rgba8(r, g, b, 255);
-            card.fill_path(&path, &color, FillRule::Winding, place, None);
-        }
+        let Some((path, width)) = letters(&face, text, size) else { continue };
+        // A long name of your own gets smaller.
+        let fits = ((WIDE - 80.0) / width).min(1.0);
+        let place = Transform::from_translate((WIDE - width * fits) / 2.0, y).pre_scale(fits, fits);
+        let mut color = Paint { anti_alias: true, ..Paint::default() };
+        color.set_color_rgba8(r, g, b, 255);
+        card.fill_path(&path, &color, FillRule::Winding, place, None);
     }
     card.encode_png().context("can't make a PNG")
 }
@@ -137,7 +157,7 @@ mod tests {
     #[test]
     fn it_stands_on_a_card() {
         let subject = Subject::Clankemon { kind: "tugg".into(), form: Form::Grown, look: Look::default() };
-        let png = card(&subject, "Its name").unwrap();
+        let png = card(&subject, "Its name", "No. 0001").unwrap();
         let card = Pixmap::decode_png(&png).unwrap();
         assert_eq!((card.width(), card.height()), (WIDE as u32, HIGH as u32));
         let corner = card.pixel(2, 2).unwrap();

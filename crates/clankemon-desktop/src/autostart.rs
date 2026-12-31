@@ -10,7 +10,10 @@ use windows::{
 const KEY: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Run");
 
 pub fn is_on(name: &str) -> bool {
-    command().is_ok_and(|command| read(name) == Some(command))
+    // Before the program could tell who started it, there was only its path.
+    let ours =
+        |now: String| program().is_ok_and(|program| now == program || Ok(now) == command().map_err(|_| ()));
+    read(name).is_some_and(ours)
 }
 
 /// Whether there's one with this name, for whatever program. For `moved.rs`.
@@ -23,8 +26,12 @@ pub fn turn(name: &str, on: bool) -> Result<()> {
 }
 
 /// In quotes, because the path can have spaces.
-fn command() -> Result<String> {
+fn program() -> Result<String> {
     Ok(format!("\"{}\"", std::env::current_exe()?.display()))
+}
+
+fn command() -> Result<String> {
+    Ok(format!("{} {}", program()?, crate::AT_LOGIN))
 }
 
 fn read(name: &str) -> Option<String> {

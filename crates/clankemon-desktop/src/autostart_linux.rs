@@ -9,10 +9,16 @@ use std::{
 
 use anyhow::{Context as _, Result};
 
+use crate::AT_LOGIN;
+
 pub fn is_on(name: &str) -> bool {
     let is_for_us = || -> Result<bool> {
         let text = fs::read_to_string(file(name)?)?;
-        Ok(text.contains(&format!("Exec={}\n", quoted(&std::env::current_exe()?))))
+        let exec = format!("Exec={}", quoted(&std::env::current_exe()?));
+        // Before the program could tell who started it, there was only its path.
+        let ours =
+            |line: &str| line.strip_prefix(&exec).is_some_and(|rest| ["", AT_LOGIN].contains(&rest.trim()));
+        Ok(text.lines().any(ours))
     };
     is_for_us().unwrap_or_default()
 }
@@ -51,7 +57,7 @@ fn text(name: &str, program: &Path) -> String {
     let exec = quoted(program);
     let icon = name.to_lowercase();
     format!(
-        "[Desktop Entry]\nType=Application\nName={name}\nExec={exec}\nIcon={icon}\nTerminal=false\n\
+        "[Desktop Entry]\nType=Application\nName={name}\nExec={exec} {AT_LOGIN}\nIcon={icon}\nTerminal=false\n\
          X-GNOME-Autostart-enabled=true\n"
     )
 }
@@ -78,7 +84,7 @@ mod tests {
     fn the_file_starts_exactly_this_program() {
         let text = text("Clankemon", Path::new("/home/me/.local/bin/clankemon"));
         assert!(text.starts_with("[Desktop Entry]\nType=Application\nName=Clankemon\n"), "{text}");
-        assert!(text.contains("\nExec=\"/home/me/.local/bin/clankemon\"\n"), "{text}");
+        assert!(text.contains("\nExec=\"/home/me/.local/bin/clankemon\" --at-login\n"), "{text}");
         assert!(text.contains("\nIcon=clankemon\n"), "{text}");
     }
 

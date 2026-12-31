@@ -17,7 +17,7 @@ impl Home {
         let link = |id: &'static str, label: &'static str, address: String, cx: &Context<Self>| {
             parts::link(id, label, cx).text_size(px(13.)).on_click(move |_, _, cx| cx.open_url(&address))
         };
-        let close = small_button(Sign::Close, "hide-update", "Hide it until the next version")
+        let close = small_button(Sign::Close, "hide-update", "Hide until the next version")
             .on_click(move |_, _, cx| updates::hide(version, cx));
         let line = h_flex()
             .min_h(px(44.))
@@ -25,7 +25,7 @@ impl Home {
             .pl(px(16.))
             .pr(px(8.))
             .gap(px(18.))
-            .child(text_of(format!("Clankemon {version} is here."), 13.).flex_1().min_w_0())
+            .child(text_of(format!("Clankemon {version} is available."), 13.).flex_1().min_w_0())
             .child(link("whats-new", "What\u{2019}s new", updates::whats_new(version), cx))
             .child(link("how-to-update", "How to update", updates::how_to_update(version), cx))
             .child(close);
@@ -38,11 +38,11 @@ impl Home {
             return None;
         }
         let is_forbidden = updates::is_forbidden(cx);
-        let label = "Look for updates";
+        let label = "Check for updates";
         let line = match is_forbidden {
-            true => "DO_NOT_TRACK is set, here or where your agent runs. So it doesn\u{2019}t ask.",
+            true => "Off because DO_NOT_TRACK is set on this computer.",
             false => {
-                "Asks GitHub once a day for the newest version. It says nothing about you, and downloads nothing"
+                "Checks GitHub once a day. Sends no data about you, and doesn\u{2019}t download anything."
             }
         };
         let switch = Switch::new("updates")

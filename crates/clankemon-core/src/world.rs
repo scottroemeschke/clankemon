@@ -670,7 +670,16 @@ impl World {
         }
         self.start_day(now);
         let origin = Origin { how: How::Chosen, at: now, category: None, folder: None, note: None };
-        let starter = Creature { hatched: Some(now), ..self.found(kind, origin) };
+        // The three that you choose from look plain, so yours does too. It isn't an egg either, so it changes nothing
+        // about your luck with the next ones.
+        let luck = self.luck.eggs_without_rare_colors;
+        let starter = Creature {
+            hatched: Some(now),
+            traits: vec![],
+            has_rare_colors: false,
+            ..self.found(kind, origin)
+        };
+        self.luck.eggs_without_rare_colors = luck;
         self.companions = vec![starter.id];
         self.creatures.push(starter);
         self.happened(self.companions[0], Happened::Chosen, now);
@@ -927,6 +936,18 @@ mod tests {
             news.extend(world.turn(catalog, on(100 + turn / 60)));
         }
         news
+    }
+
+    #[test]
+    fn a_starter_looks_like_the_one_that_you_chose() {
+        let catalog = testing::catalog();
+        for seed in 0..300 {
+            let mut world = World::new(seed);
+            world.choose_starter(&catalog, "starter-1", on(1));
+            let starter = &world.creatures()[0];
+            assert!(starter.traits.is_empty() && !starter.has_rare_colors, "{starter:?}");
+            assert_eq!(world.luck.eggs_without_rare_colors, 0);
+        }
     }
 
     #[test]

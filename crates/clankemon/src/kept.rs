@@ -9,7 +9,7 @@ use std::{
 use gpui::{App, Global};
 use serde::{Deserialize, Serialize};
 
-use crate::{motion::LessMotion, saving::TookCopy, updates::Updates};
+use crate::{corner::Anchor, home::Step, motion::LessMotion, saving::TookCopy, updates::Updates};
 
 /// While you drag a window, it changes all the time.
 const SAVE: Duration = Duration::from_secs(1);
@@ -32,10 +32,14 @@ pub struct Kept {
     /// The name of the screen that it stands on. When screens have different zoom levels, two can have the same
     /// place.
     pub screen: Option<String>,
+    /// The corner that it stays in, if you chose one. Otherwise, it stays where you put it.
+    pub anchor: Option<Anchor>,
     /// How high a grown-up is, if you chose another size.
     pub height: Option<f32>,
     /// Your clankemon stays there while an egg matures. Otherwise, you see the egg.
     pub always_clankemon: bool,
+    /// It hides while no agent runs.
+    pub only_with_agents: bool,
     pub behind: Behind,
     pub on_top: bool,
     /// In screenshots, recordings and when you share your screen.
@@ -59,6 +63,9 @@ pub struct Kept {
     /// A switch in the settings. Ask [`crate::updates`] about it.
     pub looks_for_updates: bool,
     pub updates: Updates,
+    /// The step of the first start where you are. Nothing once you're through, and for everybody who was before it
+    /// was remembered.
+    pub setup: Option<Step>,
 }
 
 impl Default for Kept {
@@ -66,8 +73,10 @@ impl Default for Kept {
         Self {
             feet: None,
             screen: None,
+            anchor: None,
             height: None,
             always_clankemon: false,
+            only_with_agents: true,
             behind: Behind::Nothing,
             on_top: true,
             hides_from_captures: false,
@@ -82,6 +91,7 @@ impl Default for Kept {
             took_copy: None,
             looks_for_updates: true,
             updates: Updates::default(),
+            setup: None,
         }
     }
 }

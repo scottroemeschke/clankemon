@@ -9,6 +9,8 @@ use std::{
 
 use anyhow::{Context as _, Result};
 
+use crate::AT_LOGIN;
+
 pub fn is_on(name: &str) -> bool {
     let is_for_us = || -> Result<bool> {
         let text = fs::read_to_string(file(name)?)?;
@@ -72,6 +74,7 @@ fn text(name: &str, at: &Path) -> String {
     <key>ProgramArguments</key>
     <array>
         {program}
+        <string>{AT_LOGIN}</string>
     </array>
     <key>RunAtLoad</key>
     <true/>

@@ -54,6 +54,8 @@ pub struct Pictures {
     pub light: Picture,
     pub shape_light: Picture,
     pub rainbow: Picture,
+    /// The color of somebody, and a light in it.
+    glows: HashMap<Subject, (u32, Picture)>,
 }
 
 impl Default for Pictures {
@@ -63,11 +65,32 @@ impl Default for Pictures {
             light: picture::soft_light(0x8f96c8),
             shape_light: picture::soft_light(0xb9bfe6),
             rainbow: picture::rainbow(&look::RAINBOW),
+            glows: HashMap::new(),
         }
     }
 }
 
 impl Pictures {
+    /// The strongest color of somebody, and a light in it, for the place where it stands.
+    pub fn glow(&mut self, subject: &Subject) -> (u32, Picture) {
+        self.glows
+            .entry(subject.clone())
+            .or_insert_with(|| {
+                let drawing = match subject {
+                    Subject::Clankemon { kind, form, look } => {
+                        actor::dressed(kind, *form, Move::Idle, look).and_then(|it| it.drawing()).ok()
+                    }
+                    _ => None,
+                };
+                let color = drawing.map_or(look::VIOLET, |drawing| {
+                    let [r, g, b] = clankemon_art::signs::color_of(&drawing).0;
+                    u32::from_be_bytes([0, r, g, b])
+                });
+                (color, picture::soft_light(color))
+            })
+            .clone()
+    }
+
     /// Fits into a square with this many real pixels. If there's nothing yet, it's drawn, and then the view is
     /// told about it.
     pub fn get<V: 'static>(

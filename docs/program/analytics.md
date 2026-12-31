@@ -64,16 +64,16 @@ This is a whole message:
 
 **The fourth step, after the AI model and before the last page:**
 
-![The question "Send anonymous usage statistics?", two short paragraphs about what's sent, a link that shows it, and two buttons of the same size: "Don't send" and "Send"](../images/program-counting.png)
+![The step "Share anonymous statistics": a switch that's off, a list of what is shared, a list of what is never shared, and a link that shows the exact data](../images/program-counting.png)
 
-- **Nothing is sent before you press a button.** Closing the window means no.
-- ***See exactly what's sent*** shows every message, with your values.
+- **The switch is off, and nothing is sent before you turn it on and press *Next*.** Closing the window means no.
+- ***Show the exact data*** shows every message, with your values.
 - **Whoever has never seen the step is asked once,** with one quiet line on *Home*. That's so if you close the first start earlier. Once you've opened it, nobody asks again.
 - **Later,** there's a switch in [the settings](setup.md#the-tab-program), under *Program*. *Show what was sent* shows `~/.clankemon/sent.jsonl`. Each message is written there **before** it's sent. If that doesn't work, it isn't sent.
 - **Turning it off counts at once,** and deletes what's still waiting. Not even "turned off" is sent.
 - **If a message gets a new field later,** it asks again. Until you turn that on, the new field stays at home, and the old message goes on.
 
-![The settings: "Send usage statistics and crash reports" with a switch, and a button that shows what was sent](../images/program-counting-settings.png)
+![The settings: "Share anonymous statistics and crash reports" with a switch, and a button that shows what was sent](../images/program-counting-settings.png)
 
 ### When it never sends
 
@@ -142,12 +142,9 @@ This is a whole message:
 
 ## What changes with the address
 
-**With a server, some texts say something else.** In the program, they change by themselves:
+**With a server, the program has one more step and one more switch.** They appear by themselves.
 
-- **The first page:** "Nothing leaves this computer before you've said so", instead of "until you turn on AI in step 3".
-- **The AI model:** "nothing about your work leaves this computer", instead of "nothing leaves this computer".
-
-**These were changed by hand, together with the address.** If the address is ever taken out again, they have to go back:
+**These texts were changed by hand, together with the address.** If the address is ever taken out again, they have to go back:
 
 | Where | Without a server | With one |
 |---|---|---|
@@ -175,7 +172,7 @@ This is a whole message:
 - **France makes an exception** for [simple counting](https://www.cnil.fr/en/sheet-ndeg16-use-analytics-your-websites-and-applications), if you say so, people can turn it off, and a few more conditions are met. Other countries can see it differently.
 - **It may get easier.** In October 2026, the EU's governments [agreed that they want such an exception for everybody](https://arktis.so/learning-hub/eu-digital-omnibus-cookies). The Parliament hasn't decided yet, so it isn't a law.
 
-**That's why it's two buttons, and nothing is chosen before.** We do the same everywhere, because then nobody has to find out where somebody lives.
+**That's why the switch is off at first.** We do the same everywhere, because then nobody has to find out where somebody lives.
 
 **The website needs a page that says who's responsible,** with a name and a way to reach them. That's `site/privacy.html`. If Sentry gets the crashes, it has to say so too.
 

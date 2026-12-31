@@ -6,8 +6,9 @@
 
 | What | How it works | Status |
 |---|---|---|
-| **Its place** | At first, the lower right corner of your main screen. After that, where you put it | Works |
-| **Moving it** | Hold it with the left button and drag it | Works |
+| **Its place** | At first, the lower right corner of your main screen. After that, where you put it, or [a corner that you choose](#a-corner-of-your-screen) | Works |
+| **Moving it** | Hold it with the left button and drag it. There's never a frame around it, also if Windows is set to show only a frame while you drag | Works |
+| **Its window** | You can't see it, and it's only as big as the creature with its movements. It gets bigger while there's a bubble or a sign, or for a big moment | Works |
 | **Its size** | Four sizes, in [its menu](menu-and-tray.md) | Works |
 | **One click** | You've seen that an agent needs you, and [it puts its hand down](movements.md#it-needs-you-or-its-stuck) | Works |
 | **A double click** | Opens [the window](window.md) | Works |
@@ -19,8 +20,23 @@
 | **On top** | Always on top of other windows. You can turn that off | Works |
 | **Several screens** | It stays on the one where you put it, and starts there again. If that one is gone at the next start, it goes to the corner of the main one | Works. Not tested: screens with different zoom levels, and unplugging one while it runs |
 | **Its eyes** | They [follow your mouse](movements.md#its-eyes) | Works |
-| **Another form** | Right click, [*Appearance*](growing.md#its-appearance) | Works |
+| **Another form** | Right click, [*Evolution*](growing.md#its-appearance) | Works |
 | **Two clankemon at once** | Only for [breeding](breeding.md#two-on-your-desktop) | Works |
+
+## A corner of your screen
+
+**In [the settings](window.md#settings), under *Desktop and sound*, you choose where it stands:**
+
+| | What |
+|---|---|
+| **Display** | Your screens as they stand next to each other. With your mouse on one, the real screen gets a green line and its number. With only one screen, this row isn't there |
+| **Position** | *Top left*, *Top right*, *Bottom left*, *Bottom right*, or *Custom*: where you dragged it |
+| **Corner margin** | *Small*, *Medium* or *Large*: 2%, 5% or 10% of the shorter side of that screen. So it looks the same on a small and on a large one |
+
+- **It goes back into its corner** when it grows, when you change its size, and when your screens change. If its screen is gone, it goes to the same corner of your main one.
+- **If you drag it somewhere else, it stays there,** and *Position* says *Custom* again.
+- **In a corner, a bubble moves to the side,** and at the top it's below the feet. So you can always read it.
+- **On Linux with Wayland, these rows aren't there,** because a program can't choose its place.
 
 ## When it hides
 
@@ -30,7 +46,16 @@
 | **You share or record your screen, or take a screenshot** | It's there like everything else. If you don't want that, turn on *Hide in screenshots and screen sharing* in its menu. Then only you see it | Works |
 | **[You want it to be quiet](menu-and-tray.md#quiet-for-a-while)** | It stays there and raises its hand, but without sounds and bubbles. Hatching, growing up, dreams and lights out wait | Works. We tried it on Windows |
 | **"Do not disturb" in Windows** | The same as when you want it to be quiet, for as long as it's on | Works. We only tried it with a pretend one, and nobody has turned on the real one yet |
+| **[No agent is running](#while-no-agent-runs)** | It hides, and comes back with the next one | Works |
 | **You hide it** | From the menu or the tray. After a restart, it's back | Works |
+
+### While no agent runs
+
+**It hides 5 minutes after your last agent has ended, and comes back when one starts.** The program stays in the tray. That's on at first, and you can turn it off during the first start or in the settings: *Only show while an agent is running*.
+
+- **An agent counts as long as its program runs,** also while it waits for you. If it crashes, that counts as ended. Where we can't see the program, a session counts for 30 minutes after its last event.
+- **To see it anyway,** click *Show or hide* in the tray, or start Clankemon again. Then it stays until the next agent has come and gone.
+- **It never hides during the first start,** before your first agent has done something, or in the middle of a moment such as hatching.
 
 ## Less motion
 
@@ -56,3 +81,4 @@
 - **There are no marks for each session.** [Its menu](menu-and-tray.md) lists them.
 - **It uses about 6% of one core and 60 MB of memory.** We measured that with the grown-up Lugger, at 20 pictures a second. While it sleeps, it's 10.
 - **If you start the program twice,** the first one opens its window, and the second one ends.
+- **To test a build next to yours,** start it with `--separate FOLDER`. It keeps its data in that folder, and its window says *Clankemon (test)*. Agents only talk to your real one.

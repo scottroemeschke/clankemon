@@ -31,7 +31,7 @@ use crate::{log, look, menu::PROGRAM};
 
 /// Somebody can connect one outside of our window, too.
 const LOOK: Duration = Duration::from_secs(5);
-const BESIDE: &str = "Also beside your prompt";
+const BESIDE: &str = "Show next to the Claude Code prompt";
 
 pub struct Agents {
     /// Those on this computer. `None` until we've looked for the first time.
@@ -180,7 +180,8 @@ impl Home {
     }
 
     /// The agents that this computer has. If there's none, all of them, so that you see what works.
-    pub(super) fn agents(&self, cx: &mut Context<Self>) -> Div {
+    /// During the setup, there's only what you need to connect one.
+    pub(super) fn agents(&self, is_setup: bool, cx: &mut Context<Self>) -> Div {
         let lists = [&self.agents.here, &self.agents.in_linux];
         let mut agents: Vec<_> = lists.into_iter().flatten().flatten().cloned().collect();
         let has = |a: &Agent| a.is_connected || a.is_installed;
@@ -188,11 +189,11 @@ impl Home {
             agents.retain(has);
         }
         let rows: Vec<_> =
-            agents.into_iter().enumerate().map(|(i, agent)| self.agent(i, agent, cx)).collect();
+            agents.into_iter().enumerate().map(|(i, agent)| self.agent(i, agent, is_setup, cx)).collect();
         super::settings::rows(rows, cx).py(px(4.))
     }
 
-    fn agent(&self, i: usize, agent: Agent, cx: &mut Context<Self>) -> Div {
+    fn agent(&self, i: usize, agent: Agent, is_setup: bool, cx: &mut Context<Self>) -> Div {
         let (harness, connected) = (agent.harness, agent.is_connected);
         let version = self.agents.versions.get(&agent.id());
         let asking = matches!(version, Some(Version::Asking));
@@ -208,22 +209,28 @@ impl Home {
                     cx.notify();
                 }));
         let explanation = is_explained.then(|| explanation(&agent, cx));
-        let muted = cx.theme().muted_foreground;
         let heard = self.game.read(cx).heard.get(harness.id).copied();
-        let (color, status) = match (version, connected, heard) {
-            (Some(Version::TooOld(version)), false, _) => {
-                let text = format!("Version {version} is too old. Update it with:  {}", harness.update);
-                (look::WARN, text)
+        let too_old = match version {
+            Some(Version::TooOld(version)) if !connected => {
+                Some(format!("Version {version} is too old. Update it with:  {}", harness.update))
             }
-            (_, true, Some(at)) => (look::GOOD, format!("It works. It last told us something {}.", ago(at))),
-            (_, true, None) => {
-                (look::EDGE, "Connected. Send it a message, and you\u{2019}ll see here if it works.".into())
-            }
-            _ => (look::EDGE, "Not connected".into()),
+            _ => None,
         };
-        let after = (connected && heard.is_none() && !harness.after_connecting.is_empty())
-            .then(|| note(harness.after_connecting, cx));
-        let limits = (!harness.limits.is_empty()).then(|| note(harness.limits, cx));
+        let color = match (&too_old, asking, connected) {
+            (Some(_), ..) => look::WARN,
+            (_, true, _) => look::BUSY,
+            (_, _, true) => look::GOOD,
+            _ => look::EDGE,
+        };
+        // Without a line, it isn't connected. The button says so.
+        let line = match (too_old, connected, heard) {
+            (Some(text), ..) => Some(text_of(text, 12.5).text_color(rgb(look::WARN))),
+            (_, true, Some(at)) => Some(note(format!("Last activity: {}", ago(at)), cx)),
+            (_, true, None) if !harness.after_connecting.is_empty() => {
+                Some(note(harness.after_connecting, cx))
+            }
+            _ => None,
+        };
         let failed = match version {
             Some(Version::Failed(problem)) => {
                 let title = format!("{} wasn\u{2019}t changed", harness.name);
@@ -231,7 +238,7 @@ impl Home {
             }
             _ => None,
         };
-        let beside = agent.is_beside.filter(|_| connected);
+        let beside = agent.is_beside.filter(|_| connected && !is_setup);
         let beside = beside.map(|is_on| self.beside(i, agent.clone(), is_on, cx));
         let label = if connected { "Disconnect" } else { "Connect" };
         let change = button(("change", i), label).accessibility_label(format!("{label} {name}"));
@@ -240,7 +247,6 @@ impl Home {
             .loading(asking)
             .disabled(asking)
             .on_click(cx.listener(move |this, _, _, cx| this.change(agent.clone(), cx)));
-        let status_color = if color == look::WARN { rgb(look::WARN).into() } else { muted };
         v_flex()
             .py(px(12.))
             .gap(px(12.))
@@ -248,7 +254,6 @@ impl Home {
                 h_flex()
                     .min_h(px(40.))
                     .gap(px(14.))
-                    .child(dot(color).self_start().mt(px(7.)))
                     .child(
                         v_flex()
                             .flex_1()
@@ -257,12 +262,11 @@ impl Home {
                                 h_flex()
                                     .h(px(22.))
                                     .gap(px(4.))
+                                    .child(dot(color).mr(px(10.)))
                                     .child(strong(name).text_size(px(14.)))
                                     .child(info),
                             )
-                            .child(text_of(status, 12.5).text_color(status_color))
-                            .children(after)
-                            .children(limits),
+                            .children(line.map(|line| line.pl(px(22.)))),
                     )
                     .child(change),
             )
@@ -282,12 +286,9 @@ impl Home {
             }
             Some(Version::Failed(problem)) => (format!("That didn\u{2019}t work: {problem}"), true),
             _ if is_on => {
-                ("In every new session. There, /clankemon hides it and shows it again.".into(), false)
+                ("Applies to new sessions. Type /clankemon there to hide or show it.".into(), false)
             }
-            _ => (
-                "Typed with symbols. It costs no tokens, and only adds a folder to its skills.".into(),
-                false,
-            ),
+            _ => ("A small text version of your Clankemon. Uses no tokens.".into(), false),
         };
         let switch = Switch::new(("beside", i))
             .accessibility_label(format!("{BESIDE}: {}", agent.name()))
@@ -380,14 +381,13 @@ impl Home {
         let mut rows: Vec<_> = blocked
             .map(|(i, folder)| {
                 let name = shown(folder);
-                let away =
-                    parts::small_button(Sign::Close, ("look-again", i), format!("Look at {name} again"))
-                        .text_color(cx.theme().muted_foreground)
-                        .on_click(cx.listener(move |this, _, _, cx| {
-                            let mut new = this.agents.blocked.clone();
-                            new.remove(i);
-                            this.block(new, cx);
-                        }));
+                let away = parts::small_button(Sign::Close, ("look-again", i), format!("Remove {name}"))
+                    .text_color(cx.theme().muted_foreground)
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        let mut new = this.agents.blocked.clone();
+                        new.remove(i);
+                        this.block(new, cx);
+                    }));
                 h_flex()
                     .h(px(40.))
                     .gap(px(12.))
@@ -413,7 +413,12 @@ impl Home {
         rows.push(h_flex().h(px(40.)).child(add));
         v_flex()
             .gap(px(14.))
-            .child(heading("Folders it never looks at"))
+            .child(h_flex().gap(px(6.)).child(heading("Folder blacklist")).child(parts::info(
+                "about-blacklist",
+                "Clankemon ignores all agent activity in these folders. It doesn\u{2019}t count toward eggs or levels, and \
+                 none of it is sent to an AI model.",
+                cx,
+            )))
             .child(super::settings::rows(rows, cx))
     }
 
@@ -457,38 +462,38 @@ fn explanation(agent: &Agent, cx: &Context<Home>) -> Div {
     let harness = agent.harness;
     let parts = [
         (
-            "What it changes",
+            "What changes",
             format!(
-                "Connecting {}: {}. From then on, {} starts our small program \u{201c}{}\u{201d} when something \
-                 happens, such as a message, a command or an error.",
+                "{}: {}. They run {} on each event, such as a message, a command or an error.",
                 harness.how,
                 harness.place(agent.linux.as_ref()),
-                harness.name,
                 clankemon_events::us().hook
             ),
         ),
         (
-            "What it sees",
-            "Your messages, the commands and files that your agent works with, errors, and its answers. All of \
-             that stays on your computer. Only if you use an AI model, a part of it goes there, to find out what \
-             you worked on."
+            "What Clankemon reads",
+            "Your messages, your agent\u{2019}s replies, commands, files it works with, and errors. This stays on \
+             your computer. If you set up an AI model, parts of your messages and replies are sent to it."
                 .into(),
         ),
         (
-            "What it doesn\u{2019}t do",
+            "What Clankemon can\u{2019}t do",
             format!(
-                "It only listens. It can\u{2019}t change, allow or stop anything, and it adds nothing to what your \
-                 agent reads. So your agent works as before, and it costs no extra tokens. {}",
+                "It can\u{2019}t change, approve or stop anything your agent does. It adds nothing to the context and \
+                 uses no tokens. {}",
                 harness.waits
             ),
         ),
         (
             "How to undo it",
-            "Disconnecting takes out only our part, and leaves everything else. Uninstalling does that too."
-                .into(),
+            "Press Disconnect, or uninstall Clankemon. Your other settings stay as they are.".into(),
         ),
     ];
-    let parts = parts.map(|(label, text)| v_flex().gap(px(2.)).child(strong(label)).child(note(text, cx)));
+    let limits = (!harness.limits.is_empty()).then(|| ("Limitations", harness.limits.to_string()));
+    let parts = parts
+        .into_iter()
+        .chain(limits)
+        .map(|(label, text)| v_flex().gap(px(2.)).child(strong(label)).child(note(text, cx)));
     v_flex().gap(px(12.)).p(px(16.)).rounded(px(8.)).bg(cx.theme().secondary).children(parts)
 }
 
