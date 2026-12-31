@@ -11,6 +11,7 @@ mod corner;
 #[cfg_attr(not(feature = "counts"), path = "counts_off.rs")]
 mod counts;
 mod days;
+mod diary;
 #[cfg(target_os = "macos")]
 mod dock;
 mod fonts;

@@ -66,7 +66,8 @@ impl Home {
             .flex_col()
             .gap(px(18.))
             .child(row(STARTS, "Clankemon runs in the system tray.", starts, cx))
-            .child(row(ONLY_WITH_AGENTS, "Hides when no agent has run for 5 minutes.", only, cx));
+            .child(row(ONLY_WITH_AGENTS, "Hides when no agent has run for 5 minutes.", only, cx))
+            .child(self.diary_card_row(cx));
         let has_question = Self::has_question(cx);
         let title = (is_setup && has_question).then(|| {
             let title = strong("Anonymous statistics").text_size(px(15.));

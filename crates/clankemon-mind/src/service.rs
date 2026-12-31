@@ -17,6 +17,9 @@ static AGENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
     ureq::Agent::config_builder().http_status_as_error(false).user_agent("clankemon").build().into()
 });
 
+/// Cheap, and good enough for one sentence.
+const WRITES: &str = "deepseek/deepseek-v4.1-flash-1214";
+
 /// A key for a service. It's never printed, also not by accident.
 #[derive(Clone, PartialEq, Eq)]
 pub struct Key(String);
@@ -55,6 +58,8 @@ pub struct OpenRouter {
     pub key: Option<Key>,
     pub url: String,
     pub decides: String,
+    /// The model for the sentences in the diary. The other one can't write.
+    pub writes: String,
     /// Only uses services that don't keep what we send.
     pub only_without_storage: bool,
 }
@@ -65,6 +70,7 @@ impl Default for OpenRouter {
             key: None,
             url: "https://openrouter.ai/api/v1".into(),
             decides: "cloudflare/clef-flash".into(),
+            writes: WRITES.into(),
             only_without_storage: true,
         }
     }
@@ -161,7 +167,9 @@ pub fn test(service: &Service) -> Result<(), Problem> {
     let question = Question::yes_no("works", "Is this a test?", "Yes, it is.", "No, it isn't.");
     match service {
         Service::OpenRouter(_) => _ = service.decide("This is a test.".into(), &[question])?,
-        Service::Compatible(_) => _ = service.chat("Answer with one word.", "Say yes.", 0.0, 16)?,
+        Service::Compatible(_) => {
+            _ = service.chat(service.decides(), "Answer with one word.", "Say yes.", 0.0, 16)?
+        }
     }
     Ok(())
 }
@@ -212,28 +220,50 @@ impl Service {
         state: &str,
         questions: &[Question],
     ) -> Result<(Vec<Option<Answer>>, f64), Problem> {
-        let (text, cost) = self.chat(&question::for_chat(questions), state, 0.0, 80)?;
+        let model = self.decides();
+        let (text, cost) = self.chat(model, &question::for_chat(questions), state, 0.0, 80)?;
         Ok((questions.iter().map(|q| q.read_chat(&text, questions.len() == 1)).collect(), cost))
     }
 
-    /// Has something written. Gives back the text and the cost in dollars.
-    pub(crate) fn chat(
+    fn decides(&self) -> &str {
+        match self {
+            Self::OpenRouter(open) => &open.decides,
+            Self::Compatible(own) => &own.model,
+        }
+    }
+
+    /// Has a text written by the model for that. Gives back the text and the cost in dollars.
+    pub(crate) fn write(
         &self,
         system: &str,
         user: &str,
         temperature: f64,
         most: u32,
     ) -> Result<(String, f64), Problem> {
+        let model = match self {
+            Self::OpenRouter(open) => &open.writes,
+            Self::Compatible(own) => &own.model,
+        };
+        self.chat(model, system, user, temperature, most)
+    }
+
+    fn chat(
+        &self,
+        model: &str,
+        system: &str,
+        user: &str,
+        temperature: f64,
+        most: u32,
+    ) -> Result<(String, f64), Problem> {
         let messages = json!([{ "role": "system", "content": system }, { "role": "user", "content": user }]);
-        let (model, plain, more) = match self {
+        let (plain, more) = match self {
             Self::OpenRouter(open) => (
-                &open.decides,
                 json!({ "provider": { "zdr": open.only_without_storage } }),
                 json!({ "reasoning": { "enabled": false }, "max_tokens": most }),
             ),
             // Some models think anyway, and need room for that.
-            Self::Compatible(own) => {
-                (&own.model, json!({}), json!({ "reasoning_effort": "none", "max_tokens": 2_000 + most }))
+            Self::Compatible(_) => {
+                (json!({}), json!({ "reasoning_effort": "none", "max_tokens": 2_000 + most }))
             }
         };
         let plain = merge(json!({ "model": model, "messages": messages }), plain);

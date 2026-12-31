@@ -3,6 +3,7 @@
 
 mod catalog;
 mod creature;
+mod diary;
 mod dream;
 mod lately;
 mod numbers;
@@ -18,6 +19,7 @@ mod world;
 
 pub use catalog::{Breeding, Catalog, Category, Harmony, Kind, Rarity};
 pub use creature::{Creature, Egg, Form, How, Id, Now, Origin, Shell, xp_for};
+pub use diary::{Did, Entry, Work};
 pub use dream::Dream;
 pub use lately::{Grew, Happened, Moment};
 pub use romance::{RANKS, own_ranks, ranks};

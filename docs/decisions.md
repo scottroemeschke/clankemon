@@ -37,7 +37,7 @@
 | **One animal and one idea that belong together** | Dice that mix two animals, an element and an object | A mix of two animals has no reason, and many of them ended up with the same giant tails and wings. [How we do it now](drawing/inventing.md) |
 | **The glossy style** | Bold and flat, ink and brush, or soft | It looks precious, like something you want to collect |
 | **Animated SVG,** where each part is drawn once and then only moved | A new drawing for each frame | About five times faster to make, and it looks the same |
-| **The same seven movements for all** | One more that only this kind does | Nobody would know what it means |
+| **The same six movements for all** | One more that only this kind does | Nobody would know what it means |
 | **They don't walk** | Walking as another movement | It's far too much work |
 | **Stuck means lying flat on its back or side** | Lying on its belly | That looks like sleeping. Only a few that can't lie any other way do it |
 | **It raises a hand and holds it up** when an agent needs you | A short wave | You also see it when you look a minute later |
@@ -63,7 +63,7 @@
 | What | Instead of | Why |
 |---|---|---|
 | **You bring your own AI model,** or turn AI off | A server of ours that pays for it | You choose the price, it can run on your computer, and we never see anybody's work |
-| **Only a model that decides** | A second one that writes | Without talking, nothing has to be written |
+| **Only a model that decides,** unless you turn on summaries | One that always writes | Without talking, the [activity history](program/activity.md) is the only text that needs one |
 | **Clef Flash is the one that's filled in** | Jev, which is right more often | It's open source and costs a bit less, and a mistake only means another egg than you expected. [The tests](model-tests.md) |
 | **It's asked when an egg or a dream needs an answer** | After every turn | What nobody needs isn't sent |
 | **Without a model, it guesses by looking for words** | Fewer eggs, or none | Everybody finds the same number |

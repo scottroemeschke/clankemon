@@ -49,6 +49,9 @@ pub struct Kind {
     /// What its egg says at 25, 50 and 75%. Without them, there are general ones.
     #[serde(default)]
     pub hints: Vec<String>,
+    /// It already has the better drawing and movements, so you find it more often.
+    #[serde(default)]
+    pub is_refined: bool,
 }
 
 /// Who can have a child with whom. It opens step by step, because each pair needs its own drawings.

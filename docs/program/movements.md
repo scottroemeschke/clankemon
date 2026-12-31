@@ -1,8 +1,8 @@
-# The seven movements
+# The six movements
 
-**You see what your agent is doing from how the clankemon moves.** All kinds have the same seven, and each does them in its own way.
+**You see what your agent is doing from how the clankemon moves.** All kinds have the same six, and each does them in its own way.
 
-![The grown-up Lugger seven times: standing, stamping on the spot, holding up a paw, lying upside down with its legs in the air, laughing, asleep, and talking](../images/tugg-grown.svg)
+![The grown-up Lugger: standing, stamping on the spot, holding up a paw, lying upside down with its legs in the air, laughing, and asleep. The last picture is a movement that isn't used anymore](../images/tugg-grown.svg)
 
 **The first one in this list that fits wins:**
 
@@ -11,12 +11,11 @@
 | **Needs you** | An agent has a question or needs a permission, and you haven't looked yet | Works |
 | **Stuck** | An agent can't go on, and you haven't looked yet. It has fallen over and lies there, flat on its back or side | Works |
 | **Celebrates,** once | An agent finished, and it took 45 seconds or longer | Works |
-| **Talks** | A bubble tells you something, such as a hint about your egg, and nothing above is going on | Works |
 | **Works along** | Any agent works | Works |
 | **Sleeps** | Nothing has happened for 10 minutes | Works |
 | **Just is there** | Everything else | Works |
 
-**A baby has six.** While your agent works, it's just there.
+**A baby has five.** While your agent works, it's just there.
 
 **A sign above it says the same,** in its own color: a "!", an "X", "zzz" or a star. [All signs](desktop.md)
 

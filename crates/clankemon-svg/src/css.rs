@@ -17,6 +17,8 @@ struct Keyframe {
     at: f32,
     transform: Option<Vec<Step>>,
     opacity: Option<f32>,
+    /// How it goes on from here to the next one, if that's different from the rest.
+    easing: Option<Easing>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -119,14 +121,14 @@ impl Animation {
         for k in &self.frames {
             let Some(value) = get(k) else { continue };
             if k.at <= t {
-                before = Some((k.at, value));
+                before = Some((k.at, value, k.easing));
                 continue;
             }
-            let (from, a) = before.unwrap_or((k.at, value));
+            let (from, a, easing) = before.unwrap_or((k.at, value, None));
             let u = if k.at > from { (t - from) / (k.at - from) } else { 0.0 };
-            return Some((a, value, self.easing.at(u.clamp(0.0, 1.0))));
+            return Some((a, value, easing.unwrap_or(self.easing).at(u.clamp(0.0, 1.0))));
         }
-        before.map(|(_, v)| (v, v, 0.0))
+        before.map(|(_, v, _)| (v, v, 0.0))
     }
 }
 
@@ -274,6 +276,7 @@ fn parse_keyframes(name: &str, body: &str, warnings: &mut Vec<String>) -> Vec<Ke
         for (property, value) in declarations(&body) {
             match property {
                 "opacity" => frame.opacity = value.parse().ok(),
+                "animation-timing-function" => frame.easing = parse_easing(value),
                 "transform" => match parse_transform(value) {
                     Some(steps) => frame.transform = Some(steps),
                     None => warnings.push(format!(
@@ -282,7 +285,7 @@ fn parse_keyframes(name: &str, body: &str, warnings: &mut Vec<String>) -> Vec<Ke
                     )),
                 },
                 _ => warnings.push(format!(
-                    "@keyframes {name}: `{property}` is ignored. Only `transform` and `opacity` work"
+                    "@keyframes {name}: `{property}` is ignored. Only `transform`, `opacity` and `animation-timing-function` work"
                 )),
             }
         }
@@ -462,6 +465,15 @@ mod tests {
              @keyframes f { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }");
         assert!(w.is_empty(), "{w:?}");
         assert_eq!(a.pose(0.25), Pose { transform: Transform::identity(), opacity: Some(0.5) });
+    }
+
+    #[test]
+    fn each_step_can_have_its_own_easing() {
+        let (a, w) = one("#a { animation: f 1s linear infinite; }
+             @keyframes f { 0% { opacity: 0; animation-timing-function: ease-in } 50% { opacity: 1 } 100% { opacity: 0 } }");
+        assert!(w.is_empty(), "{w:?}");
+        assert!(a.pose(0.25).opacity.unwrap() < 0.4, "it starts slowly");
+        assert!((a.pose(0.75).opacity.unwrap() - 0.5).abs() < 0.01, "the rest is even");
     }
 
     #[test]

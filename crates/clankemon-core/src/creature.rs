@@ -153,6 +153,12 @@ pub struct Creature {
     /// It hatched, and you haven't opened its page yet.
     #[serde(default)]
     pub is_new: bool,
+    /// What you were working on when something happened, the oldest first.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(crate) diary: Vec<crate::Entry>,
+    /// Since its last level.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(crate) lately: Vec<crate::Work>,
     /// How close its [dream](Self::dream) is.
     #[serde(default)]
     pub(crate) wish: dream::Progress,

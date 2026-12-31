@@ -4,13 +4,14 @@
 use std::{
     collections::HashMap,
     path::PathBuf,
+    sync::Arc,
     sync::mpsc::{Receiver, Sender, TryRecvError, channel},
     time::{Duration, Instant},
 };
 
 use anyhow::{Context as _, Result};
 use clankemon_art::Pack;
-use clankemon_core::{Breeding, Catalog, Id, News, Now, Pair, RANKS, Species, Store, Task, World};
+use clankemon_core::{Breeding, Catalog, Did, Id, News, Now, Pair, RANKS, Species, Store, Task, World};
 use clankemon_events::{
     Clock, Event, Kind, Sessions,
     pipe::{Door, Message},
@@ -20,7 +21,9 @@ use gpui::{Context, EventEmitter};
 
 use crate::{
     asking::{Ask, Asking, Found},
-    counts, kept, log,
+    counts,
+    diary::{Diary, Recent},
+    kept, log,
     options::Scene,
     saving::{CANT_SAVE, Saving, TookCopy, Why},
     updates,
@@ -69,6 +72,8 @@ pub struct Game {
     work: Work,
     messages: Receiver<Message>,
     asking: Asking,
+    /// For the sentences in the diary.
+    recent: Recent,
     ask: Sender<(Service, Ask)>,
     answers: Receiver<Result<Found, Problem>>,
 }
@@ -206,6 +211,7 @@ impl Game {
             work: Work::default(),
             messages,
             asking: Asking::default(),
+            recent: Recent::default(),
             ask,
             answers,
         };
@@ -230,6 +236,14 @@ impl Game {
 
     /// Follows your sessions from now on.
     pub fn start(cx: &mut Context<Self>) {
+        cx.spawn(async move |this, cx| {
+            _ = this.update(cx, |game, cx| {
+                if !game.is_demo {
+                    game.follow_diary(cx);
+                }
+            });
+        })
+        .detach();
         cx.on_app_quit(|game, _| {
             if game.asking.how_many() > 0 {
                 game.asking.stop(&mut game.world, &game.catalog, now());
@@ -353,7 +367,11 @@ impl Game {
                     }
                     Happened::Break => self.play(cx, |world, _, now| world.take_break(now)),
                     Happened::Finished(done) => {
-                        self.asking.finished(*done, &self.world, now());
+                        let done = Arc::new(*done);
+                        if kept::get(cx).diary == Diary::Sentences {
+                            self.recent.add(&done, now());
+                        }
+                        self.asking.finished(done, &self.world, now());
                         // What happens next can already be about another egg.
                         self.go_on_asking(cx);
                     }
@@ -448,6 +466,12 @@ impl Game {
         let news = change(&mut self.world, &self.catalog, now());
         self.is_saved = false;
         for news in news {
+            if kept::get(cx).diary == Diary::Sentences
+                && self.service().is_some()
+                && let Some((id, what, story)) = self.recent.story(&news, &self.world)
+            {
+                self.asking.tell(id, what, story, now());
+            }
             cx.emit(news);
         }
         cx.notify();
@@ -487,6 +511,7 @@ impl Game {
         kept::change(cx, |kept| kept.took_copy = None);
         self.took_copy = None;
         self.world = World::new(Clock::now().now);
+        self.follow_diary(cx);
         // Until you've chosen your first one, there's nothing to save.
         self.is_saved = true;
         cx.emit(News::ChangedCompanions);
@@ -497,6 +522,22 @@ impl Game {
     /// Hatches it on your desktop, also when it would rather wait for a better moment.
     pub fn hatch_now(&mut self, egg: Id, cx: &mut Context<Self>) {
         cx.emit(HatchNow(egg));
+    }
+
+    /// You changed what's written down.
+    pub fn follow_diary(&mut self, cx: &Context<Self>) {
+        let diary = kept::get(cx).diary;
+        self.world.keep_diary(diary != Diary::Off);
+        if diary != Diary::Sentences {
+            self.recent.forget();
+        }
+    }
+
+    pub fn forget_diary(&mut self, cx: &mut Context<Self>) {
+        self.world.forget_diary();
+        self.recent.forget();
+        self.is_saved = false;
+        cx.notify();
     }
 
     pub fn ai(&self) -> &Settings {
@@ -612,9 +653,34 @@ pub fn now() -> Now {
     Now { ms: clock.now, day: clock.day - 134_774, minute: (clock.hour * 60.0) as u32 }
 }
 
+/// A session, and what an AI model could say about it.
+fn pretend_work(i: usize) -> (clankemon_core::Work, &'static str) {
+    const ALL: [(&str, &str, &str); 6] = [
+        (
+            "Fix the login redirect",
+            "checkout-api",
+            "Fixed the login redirect and added tests for expired sessions.",
+        ),
+        (
+            "Invoice export",
+            "checkout-api",
+            "Added a CSV export for invoices with filters for month and customer.",
+        ),
+        ("Slow search", "blog", "Found the slow search query and cut it from 900 to 40 ms with an index."),
+        ("Release 2.4", "checkout-api", "Prepared release 2.4 and wrote the changelog."),
+        ("Dark mode", "blog", "Added dark mode and fixed the contrast of code blocks."),
+        ("Flaky payment test", "checkout-api", "Tracked down a flaky payment test to a shared clock."),
+    ];
+    let (title, folder, line) = ALL[i % ALL.len()];
+    let session = title.to_lowercase();
+    let (title, folder) = (Some(title.into()), Some(folder.into()));
+    (clankemon_core::Work { session, title, folder, turns: 1 }, line)
+}
+
 /// What you'd have after this many days with 48 turns each, about eight things a day. Today has only just begun.
 fn pretend(catalog: &Catalog, days: u32) -> World {
     let mut world = World::new(7);
+    world.keep_diary(true);
     let today = now();
     for ago in (0..=i64::from(days)).rev() {
         let at = |minute: u32| Now {
@@ -633,12 +699,25 @@ fn pretend(catalog: &Catalog, days: u32) -> World {
                 category: Some(category.clone()),
                 folder: Some("checkout-api".into()),
                 note: Some(ready_made(category).into()),
+                work: Some(pretend_work(ago as usize * 5 + i as usize).0),
                 was_stubborn: turn % 6 == 5 && ago > 5 && (ago + i64::from(i)) % 11 == 0,
                 ..Task::default()
             };
             let mut news = world.turn(catalog, at(minute));
             news.extend(world.finish_task(catalog, &task, at(minute + 5)));
             for news in news {
+                let entry = match news {
+                    News::LevelUp { creature, level } => Some((creature, Did::Level(level))),
+                    News::Grew { creature, form } => Some((creature, Did::Grew(form))),
+                    News::FoundEgg { egg } => Some((egg, Did::Found)),
+                    News::Hatched { creature } => Some((creature, Did::Hatched)),
+                    News::DreamCameTrue { creature } => Some((creature, Did::DreamCameTrue)),
+                    _ => None,
+                };
+                if let Some((creature, what)) = entry {
+                    let line = pretend_work(ago as usize * 5 + i as usize).1;
+                    world.write_line(creature, what, line);
+                }
                 match news {
                     News::ReadyToHatch { egg } => _ = world.hatch(catalog, egg, at(minute + 6)),
                     // Today, you can watch it.

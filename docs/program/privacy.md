@@ -12,6 +12,8 @@
 | **The active one [dreams](dreams.md) of a certain kind of work** | The same, once after each turn, until the dream comes true. That's so for most dreams | The same |
 | **If that answer is very short, or you stopped the agent** | Also its last 12 steps, with at most 200 characters each. These can be commands and errors | The same |
 
+**With *AI summaries* turned on, there's one more question** for each level, new form, egg and dream. [What's in it](activity.md#what-the-ai-model-gets)
+
 **Nothing else about you or your work.** Usage statistics and crash reports are [off unless you turn them on](analytics.md). It also [asks GitHub once a day](#looking-for-updates) which version is the newest.
 
 - **With OpenRouter and Clef Flash,** your messages go to OpenRouter, and from there to Cloudflare or Prime Intellect. Those two run the model, and OpenRouter picks one each time. With Jev, it's TypeSafe.
@@ -36,6 +38,8 @@
 ## What's saved about your work
 
 **For each egg: the day, the category, and the folder.** With them comes a ready-made line, such as "while planning how to build something". No AI writes it, and your messages are never saved.
+
+**With the [activity history](activity.md) turned on,** it also saves the names of your sessions, their folders and the times. If an agent has no names for its sessions, that's the start of your first message.
 
 **If the work was delicate, the egg doesn't keep the folder.** That's also so when the AI model doesn't answer, and when AI is off.
 

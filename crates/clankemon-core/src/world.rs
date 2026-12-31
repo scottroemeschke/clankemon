@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     Catalog, Creature, Egg, Form, Grew, Happened, Harmony, How, Id, Kind, Moment, Now, Origin, Rarity, Shell,
-    Species, dream, random::Random, traits,
+    Species, Work, dream, random::Random, traits,
 };
 
 /// Bigger when older programs can't read it anymore. A new field with `#[serde(default)]` doesn't need that.
@@ -37,6 +37,8 @@ const MOST_WITHOUT: u32 = 160;
 const EGGS_A_DAY: usize = 2;
 const EGGS_A_WEEK: usize = 8;
 const COMMON: f64 = 2.0 / 3.0;
+/// You find one with the better drawing this many times as often as the others of its category.
+const REFINED: f64 = 3.0;
 const SPECIAL: f64 = 1.0 / 4.0;
 const STARTER: f64 = 0.002;
 /// After this many days with work, the chance grows by the same amount every day.
@@ -63,6 +65,8 @@ pub struct Task {
     /// Both are for the origin of an egg. A note can also come later, with [`World::write_note`].
     pub folder: Option<String>,
     pub note: Option<String>,
+    /// The session, for the diary.
+    pub work: Option<Work>,
 }
 
 /// What just happened, for the window.
@@ -264,6 +268,12 @@ pub struct World {
     /// The newest one is the last.
     #[serde(default)]
     pub(crate) lately: Vec<Moment>,
+    /// Whether you want a diary. That's one of your settings, so it isn't saved here.
+    #[serde(skip)]
+    pub(crate) keeps_diary: bool,
+    /// The last turn, for what happens between two of them.
+    #[serde(skip)]
+    pub(crate) last_work: Option<Work>,
 }
 
 /// What you have.
@@ -282,6 +292,8 @@ impl World {
             luck: Luck::default(),
             stats: Stats::default(),
             lately: vec![],
+            keeps_diary: false,
+            last_work: None,
         }
     }
 
@@ -421,6 +433,7 @@ impl World {
         if self.companions.is_empty() {
             return news;
         }
+        self.worked(task.work.as_ref());
         // Who reached the level before this turn grows with it.
         let here = self.creatures.iter_mut().filter(|c| self.companions.contains(&c.id));
         for c in here.filter(|c| !c.is_ready_to_grow) {
@@ -474,7 +487,7 @@ impl World {
             self.stats.special += u32::from(how == How::Special);
             news.push(self.find(kind, how, task, now));
         }
-        news
+        self.write_down(news, now)
     }
 
     /// You took a break.
@@ -489,7 +502,7 @@ impl World {
         if self.today.breaks <= BREAKS_A_DAY {
             self.learn(BREAK, &mut news);
         }
-        news
+        self.write_down(news, now)
     }
 
     /// Only those on your desktop see it happen. So you choose whom you help.
@@ -584,12 +597,16 @@ impl World {
         Some((kind, how))
     }
 
-    /// One kind of this category. If only the common or the rare one is drawn so far, it's that one.
+    /// One kind of this category. If only common or only rare ones are drawn so far, it's one of those.
     fn draw<'a>(&mut self, catalog: &'a Catalog, category: &str) -> Option<&'a Kind> {
-        let rarity = if self.random.chance(COMMON) { Rarity::Common } else { Rarity::Rare };
         let all: Vec<_> = catalog.kinds.iter().filter(|k| k.category.as_deref() == Some(category)).collect();
-        let these: Vec<_> = all.iter().copied().filter(|k| k.rarity == rarity).collect();
-        self.random.pick(if these.is_empty() { &all } else { &these }).copied()
+        let weight = |kind: &Kind| {
+            let share = if kind.rarity == Rarity::Common { COMMON } else { 1.0 - COMMON };
+            let same = all.iter().filter(|k| k.rarity == kind.rarity).count();
+            share / same as f64 * if kind.is_refined { REFINED } else { 1.0 }
+        };
+        let weighed: Vec<_> = all.iter().map(|kind| (*kind, weight(kind))).collect();
+        self.random.pick_weighed(&weighed)
     }
 
     fn find(&mut self, kind: &Kind, how: How, task: &Task, now: Now) -> News {
@@ -639,6 +656,8 @@ impl World {
             tasks: 0,
             grew: vec![],
             is_new: false,
+            diary: vec![],
+            lately: vec![],
             wish: dream::Progress::default(),
             dream_came_true: None,
         }
@@ -749,7 +768,7 @@ impl World {
         let completes_all = is_new && self.has_all(catalog);
         news.extend(completes.clone().map(|category| News::CategoryComplete { category }));
         self.happened(egg, Happened::Hatched { completes, completes_all }, now);
-        news
+        self.write_down(news, now)
     }
 
     pub fn grow(&mut self, creature: Id, now: Now) -> Vec<News> {
@@ -760,7 +779,7 @@ impl World {
         c.looks_like = None;
         c.grew.push(Grew { form, day: now.day });
         self.happened(creature, Happened::Grew(form), now);
-        vec![News::Grew { creature, form }]
+        self.write_down(vec![News::Grew { creature, form }], now)
     }
 
     /// Lets it look like one of the forms that it has already reached.
@@ -800,7 +819,7 @@ impl World {
             p.turns = 0;
             p.eggs += 1;
         }
-        vec![News::LaidEgg { pair: who, egg: id }]
+        self.write_down(vec![News::LaidEgg { pair: who, egg: id }], now)
     }
 
     pub(crate) fn child(&mut self, catalog: &Catalog, parents: [Id; 2], now: Now) -> Option<Creature> {
@@ -1126,6 +1145,18 @@ mod tests {
         assert!((0.64..0.69).contains(&share(&[])), "{}", share(&[]));
         // It has to be common twice: 2/3 x 2/3.
         assert!((0.42..0.47).contains(&share(&["bugs-common"])));
+    }
+
+    #[test]
+    fn a_refined_one_is_found_three_times_as_often() {
+        let (mut catalog, mut world) = started(1);
+        let mut share = |catalog: &Catalog| {
+            (0..10_000).filter(|_| world.draw(catalog, "bugs").unwrap().id == "bugs-rare").count()
+        };
+        assert!((3_100..3_600).contains(&share(&catalog)));
+        catalog.kinds.iter_mut().find(|k| k.id == "bugs-rare").unwrap().is_refined = true;
+        // Three thirds against two thirds.
+        assert!((5_800..6_200).contains(&share(&catalog)));
     }
 
     #[test]

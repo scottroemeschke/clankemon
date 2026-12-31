@@ -11,7 +11,7 @@
 | [The first start](first-start.md) | Three starters, your agent, and an AI model |
 | **On your desktop** | |
 | [On your desktop](desktop.md) | Where it stands, when it hides, and less motion |
-| [The seven movements](movements.md) | What each one means, and when it needs you |
+| [The six movements](movements.md) | What each one means, and when it needs you |
 | [The menu and the tray](menu-and-tray.md) | The right click, the icon next to the clock, and quiet for a while |
 | [Sounds](talking.md) | Chirps, music, and what the bubbles say |
 | [In a terminal](terminal.md) | The one typed with symbols, beside your agent, and its file for your own player |
@@ -25,6 +25,7 @@
 | [The window](window.md) | Every page of it, and where each click leads |
 | [Collection](collection.md) | Every kind, yours, and their numbers |
 | [A clankemon's page](creature-page.md) | How it looks, where it's from, and its family |
+| [Activity history](activity.md) | What you were working on when something happened. Off until you turn it on |
 | [Settings](setup.md) | The four tabs, and what's only in a file |
 | **Behind it** | |
 | [Connecting your agents](agents.md) | Which ones, from which version, and what each one doesn't tell us |

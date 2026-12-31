@@ -31,6 +31,12 @@ pub(crate) fn state(turn: &Turn) -> String {
     parts.join("\n\n")
 }
 
+/// Much shorter, for when there are many of them.
+pub(crate) fn short_state(turn: &Turn) -> String {
+    let asked: Vec<_> = turn.user.iter().rev().take(2).rev().map(|text| shorten(text, 300)).collect();
+    format!("Asked: {}\nResult: {}", asked.join(" / "), shorten(&turn.answer, 400))
+}
+
 /// Keeps the start and the end, because long messages often have a log in the middle. Secrets go first:
 /// half of a key wouldn't be recognized anymore.
 fn shorten(text: &str, longest: usize) -> String {

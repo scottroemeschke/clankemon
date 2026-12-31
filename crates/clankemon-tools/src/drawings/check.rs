@@ -16,7 +16,7 @@ use super::{
 use crate::text::{pattern, short};
 
 /// In characters.
-const LONGEST: usize = 145_000;
+const LONGEST: usize = 260_000;
 /// Below `about.toml`'s own keys, there are also the three forms.
 const ABOUT: [&str; 10] =
     ["name", "last_name", "what", "animals", "element", "tone", "colors", "size", "alt", "why"];

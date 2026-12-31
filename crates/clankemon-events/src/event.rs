@@ -63,6 +63,9 @@ pub enum Kind {
     /// How many tokens a turn used, without the ones from the cache.
     #[serde(rename = "tokens.used")]
     TokensUsed { tokens: u64 },
+    /// What the harness calls this session. It comes right before the end of a turn.
+    #[serde(rename = "session.named")]
+    SessionNamed { title: String },
     /// From a newer version. It's ignored.
     #[serde(other)]
     Unknown,

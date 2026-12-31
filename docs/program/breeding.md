@@ -8,7 +8,7 @@
 |---|---|---|
 | **Who can** | Two grown-ups of the same category, or two starters. The page *Breeding* in [the window](window.md) shows you who fits | Works |
 | **Two on your desktop** | They stand next to each other, and look at each other now and then. The better they know each other, the closer they stand | Works |
-| **One answers the other** | Every 4 to 8 minutes, they [call](talking.md) in turns, 3 or 4 times in all. The one that calls leans over and opens its mouth | Works |
+| **One answers the other** | Every 4 to 8 minutes, they [call](talking.md) in turns, 3 or 4 times in all. The one that calls leans over | Works |
 | **Lights out** | It gets dark around them, and then there's an egg | Works |
 | **The music** | One of [five tunes](#the-music). The egg is there on its big note | Works |
 | **The mixed egg** | Each of its seven parts comes from one of the two. It's always the next one to mature, and hatches like [any other](eggs.md) | Works |

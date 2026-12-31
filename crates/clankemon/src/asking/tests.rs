@@ -66,7 +66,7 @@ impl Try {
     /// This many turns end right now.
     fn finish(&mut self, turns: usize) {
         for _ in 0..turns {
-            self.asking.finished(done(), &self.world, self.now());
+            self.asking.finished(Arc::new(done()), &self.world, self.now());
             self.finished += 1;
             self.go_on();
         }
@@ -84,6 +84,7 @@ impl Try {
             let answer = answer.map(|found| match ask {
                 Ask::Sort(_) => found,
                 Ask::IsDelicate(..) => Found::IsDelicate(false, 0.0),
+                Ask::Tell(..) => Found::Told("Fixed the login.".into(), 0.0),
             });
             self.answer = Some((self.time + takes, answer));
         }
@@ -423,4 +424,21 @@ fn a_clock_that_is_set_back_doesnt_stop_it() {
     it.wait(2);
     assert_eq!(it.asked.len(), 2);
     it.everything_is_done();
+}
+
+#[test]
+fn a_sentence_that_fails_is_only_missing_and_stops_nothing() {
+    let catalog = catalog().unwrap();
+    let mut world = grown_up(&catalog, 1);
+    let id = world.companions()[0];
+    let now = Now { ms: 1_000_000_000, day: DAY, minute: 600 };
+    let mut asking = Asking::default();
+    let story = || Story::Lines(vec!["Fixed a bug.".into()]);
+    for problem in [Problem::NoSuchModel("x".into()), Problem::NoConnection, Problem::TooMany(None)] {
+        asking.tell(id, Did::Level(9), story(), now);
+        let (ask, _) = asking.go_on(&mut world, &catalog, now, true);
+        assert!(matches!(ask, Some(Ask::Tell(..))));
+        asking.answered(Err(problem), &mut world, &catalog, now);
+        assert!(!asking.is_paused(now.ms) && asking.how_many() == 0);
+    }
 }

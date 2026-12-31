@@ -45,7 +45,12 @@ pub fn animate(folder: &Path, wanted: &[&str]) -> Result<()> {
     for wanted in if wanted.is_empty() { &FORMS } else { wanted } {
         match wanted.split_once(':') {
             Some((form, only)) => jobs.push((form, movement(only)?)),
-            None => jobs.extend(MOVEMENTS.iter().filter(|it| it.is_for(wanted)).map(|it| (*wanted, it))),
+            None => jobs.extend(
+                MOVEMENTS
+                    .iter()
+                    .filter(|it| it.is_for(wanted) && it.name != "talking")
+                    .map(|it| (*wanted, it)),
+            ),
         }
     }
     let mut drawings = HashMap::new();

@@ -62,8 +62,8 @@
 | **5** | **One orange line** with one button | Only when your clankemon aren't safe, nothing counts, or the eggs are guessed |
 | **5a** | **One quiet line** about [a newer version](installing.md#how-you-hear-about-it) | Until you hide it or have it |
 | **6** | **What's new,** with a golden edge | Until you've looked at it, for a week at most |
-| **7** | **Who's on your desktop:** picture, name, level, and *Next Evolution: Level 10*. The circle behind it is green while you can see it on your desktop. If not, it's red, and a small (i) says why, with a button that brings it back | Always |
-| **8** | **Your egg:** what you found it with, how far it is, its hints, and the *Egg queue* | Always. Empty, it says *No egg yet* |
+| **7** | **Who's on your desktop:** picture, name, level, and *Next Evolution: Level 10*. The circle behind it is green while you can see it on your desktop. If not, it's red, and a small (i) says why, with a button that brings it back. **While an egg matures on your desktop, the egg is here instead,** in green, with what 8 says about it | Always |
+| **8** | **Your egg:** what you found it with, how far it is, its hints, and the *Egg queue* | Always. Empty, it says *No egg yet*. While the egg is on your desktop, your clankemon is here, with *Show on desktop* |
 | **9** | **Recent activity:** the last four things that happened: chosen, found, hatched, grew up, last form, or a dream | From the first day |
 
 **What isn't there:**
@@ -191,15 +191,18 @@
 | **43** | **Dream:** its goal, once it's grown up. Later, the day it was completed | |
 | **44** | **Family:** *Parents*, *Offspring*, and who it can breed with. Without any of them, it's empty | Each one opens its page. *Breeding* opens that page with this one chosen |
 | **45** | **History:** found, hatched, grew up, last form, dream. Only days, no sentences. What's still to come is an empty point | |
+| **45b** | **Activity:** [what you were working on](activity.md) at each of these moments and each level, the newest first. If it's off, one line says so | *Details* shows the sessions. *Show all* shows the older ones |
 
 **46. The form that you choose is the same as in the right click on your desktop.** It's remembered for each clankemon.
 
 **47. A page for a kind doesn't exist.** A kind is always shown by one of yours, or by a black shape with a small card.
 
+**You can select and copy every text on a page,** with the mouse and <kbd>Ctrl</kbd> <kbd>C</kbd>. Not on buttons, on cards that you can click, and in small windows.
+
 **What isn't there:**
 
 - **48. A file about its character and its life.** It only changed how a clankemon talks, and they don't talk.
-- **49. Memories, as sentences.** The line with days is its story.
+- **49. Memories, as sentences.** The line with days is its story, and the activity is only about your work.
 - **50. A sentence that describes it.** You see it.
 - **51. A field for its name.** There's a pencil next to it.
 
@@ -281,7 +284,7 @@
 
 ![The first start: three cards with Lugg, Purrrl and Doodel, and a button below each one to choose it](../images/program-start.png)
 
-**73. Four steps, with their names at the top.** Steps 2 and 3 are the tabs *Agents* and *AI model* from the settings, so there's only one of each. The first start leaves out what nobody needs yet, such as the costs so far. A step that you haven't done has the button *Skip*. Step 4, *Preferences*, has two switches that are on: *Start with Windows*, and *Only show while an agent is running*. Below them are the [anonymous statistics](analytics.md#the-step-in-the-first-start), which are off. Nothing of it counts before you go on.
+**73. Four steps, with their names at the top.** Steps 2 and 3 are the tabs *Agents* and *AI model* from the settings, so there's only one of each. The first start leaves out what nobody needs yet, such as the costs so far. A step that you haven't done has the button *Skip*. Step 4, *Preferences*, has two switches that are on: *Start with Windows*, and *Only show while an agent is running*. Your [activity history](activity.md) is off at first. Below them are the [anonymous statistics](analytics.md#the-step-in-the-first-start), which are off. Nothing of it counts before you go on.
 
 **74. No sentence says anything about a starter.** You choose by looks. The small speaker next to *Choose Lugg* plays [its chirp](talking.md).
 

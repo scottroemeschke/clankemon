@@ -31,7 +31,7 @@
 
 1. **You send a message,** and the dice say yes. You don't see that yet.
 2. **Your agent finishes that turn.** Now the AI model says what it was about.
-3. **The egg is there,** from that category. If nothing got done, such as with "thanks", it waits for the next turn.
+3. **The egg is there,** from that category. Two of three are a common one. Those that already have [the better drawings](../new-creatures.md#refined-ones) come three times as often as the others. If nothing got done, such as with "thanks", it waits for the next turn.
 
 **What that means in a year,** in our simulation with 230 working days:
 

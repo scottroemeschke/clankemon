@@ -991,7 +991,7 @@ impl Companion {
         match together.second.does_at_dawn() {
             _ if together.lights.is_some() => Move::Idle,
             Some(does) => does,
-            None if calls => Move::Talking,
+            None if calls => Move::Idle,
             None if is_happy => Move::Celebrating,
             None if does == Move::Sleeping => Move::Sleeping,
             None => Move::Idle,
@@ -1411,12 +1411,6 @@ impl Companion {
             Guest::Growing { .. } => Move::Idle,
             Guest::Nobody => self.clankemon.does_at_dawn().unwrap_or(does),
         };
-        if self.bubbles.text().is_some()
-            && self.ask.is_none()
-            && matches!(self.does, Move::Idle | Move::Working)
-        {
-            self.does = Move::Talking;
-        }
         let (now, is_held) = (Instant::now(), self.spring.is_held && self.desktop.is_dragging());
         let seconds = (now - self.ticked).as_secs_f32();
         match self.holds_still {
@@ -1431,11 +1425,8 @@ impl Companion {
             if was_happy && self.does != Move::Celebrating && !std::mem::take(&mut self.is_silent) {
                 together.chats.react(now);
             }
-            if together.lights.is_some() {
+            if together.lights.is_some() || together.chats.is_on() {
                 self.does = Move::Idle;
-            } else if together.chats.is_on() {
-                let calls = together.chats.calls(now).is_some_and(|(who, _)| who == Who::First);
-                self.does = if calls { Move::Talking } else { Move::Idle };
             }
         }
         if let Some(egg) = &mut self.egg {

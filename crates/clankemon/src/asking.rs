@@ -7,10 +7,10 @@
 
 use std::{collections::VecDeque, sync::Arc};
 
-use clankemon_core::{Catalog, Category, Id, News, Now, Task, World};
-use clankemon_mind::{Problem, Service, Sorted, guess, is_delicate, ready_made, sort};
+use clankemon_core::{Catalog, Category, Did, Id, News, Now, Task, World};
+use clankemon_mind::{Problem, Service, Sorted, Story, guess, is_delicate, ready_made, sort, tell};
 
-use crate::{log, work::Done};
+use crate::{diary, log, work::Done};
 
 const SECOND: u64 = 1000;
 const MINUTE: u64 = 60 * SECOND;
@@ -37,12 +37,15 @@ pub enum Ask {
     Sort(Arc<Done>),
     /// If the folder of this egg may be seen.
     IsDelicate(Id, Arc<Done>),
+    /// A sentence for the diary, about this entry.
+    Tell(Id, Did, Arc<Story>),
 }
 
 #[derive(Clone, Debug)]
 pub enum Found {
     Sorted(Sorted),
     IsDelicate(bool, f64),
+    Told(String, f64),
 }
 
 impl Ask {
@@ -52,6 +55,7 @@ impl Ask {
             Self::Sort(done) => sort(service, &done.turn, categories).map(Found::Sorted),
             Self::IsDelicate(_, done) => is_delicate(service, &done.turn)
                 .map(|(is_delicate, cost)| Found::IsDelicate(is_delicate, cost)),
+            Self::Tell(_, _, story) => tell(service, story).map(|(line, cost)| Found::Told(line, cost)),
         }
     }
 }
@@ -60,7 +64,7 @@ impl Found {
     pub fn dollars(&self) -> f64 {
         match self {
             Self::Sorted(sorted) => sorted.dollars,
-            Self::IsDelicate(_, dollars) => *dollars,
+            Self::IsDelicate(_, dollars) | Self::Told(_, dollars) => *dollars,
         }
     }
 }
@@ -83,6 +87,8 @@ impl Question {
             Ask::Sort(_) if self.is_for_egg && world.has_found_egg() => 0,
             Ask::IsDelicate(..) => 1,
             Ask::Sort(_) => 2,
+            // Nobody waits for it, and the entry is there without it.
+            Ask::Tell(..) => 3,
         }
     }
 }
@@ -126,8 +132,13 @@ pub struct Asking {
 
 impl Asking {
     /// Your agent finished this turn. Call [`Self::go_on`] right after it.
-    pub fn finished(&mut self, done: Done, world: &World, now: Now) {
-        self.push(Ask::Sort(Arc::new(done)), world.has_found_egg(), now);
+    pub fn finished(&mut self, done: Arc<Done>, world: &World, now: Now) {
+        self.push(Ask::Sort(done), world.has_found_egg(), now);
+    }
+
+    /// Something happened that belongs in the diary.
+    pub fn tell(&mut self, id: Id, what: Did, story: Story, now: Now) {
+        self.push(Ask::Tell(id, what, Arc::new(story)), false, now);
     }
 
     fn push(&mut self, ask: Ask, is_for_egg: bool, now: Now) {
@@ -156,7 +167,7 @@ impl Asking {
         // Each one that's done can change what the others are needed for.
         while let Some((question, how)) = self.take_one_without_answer(world, now.ms, can_ask) {
             let Ask::Sort(done) = question.ask else {
-                log::debug("ai", "an egg doesn't get its folder");
+                log::debug("ai", "an egg doesn't get its folder, or an entry its sentence");
                 continue;
             };
             news.extend(match how {
@@ -281,11 +292,24 @@ impl Asking {
                 }
                 Vec::new()
             }
+            (Ask::Tell(id, what, _), Found::Told(line, _)) => {
+                world.write_line(id, what, &line);
+                Vec::new()
+            }
             _ => Vec::new(),
         }
     }
 
     fn has_failed(&mut self, problem: &Problem, now: u64) {
+        if self.current.as_ref().is_some_and(|current| matches!(current.question.ask, Ask::Tell(..))) {
+            // It's another model, so this says nothing about the one that the eggs need.
+            log::warn(
+                "ai",
+                format_args!("an entry in the diary stays without a sentence: {}", problem.plain()),
+            );
+            self.current = None;
+            return;
+        }
         let Some(current) = &mut self.current else { return };
         current.is_asked = false;
         if std::mem::take(&mut current.is_outdated) {
@@ -372,6 +396,7 @@ pub fn finish(
         // Some dream of many tasks in one folder.
         folder: (!folder.is_empty()).then(|| folder.into()),
         note: None,
+        work: Some(diary::work_of(&done.turn)),
     };
     let news = world.finish_task(catalog, &task, now);
     let mut last = None;
