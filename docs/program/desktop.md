@@ -63,7 +63,7 @@
 
 | What | How it is then |
 |---|---|
-| **The seven movements** | One pose for each, and it fades from one to the next. So you still see a raised hand, and if it's asleep or stuck |
+| **The six movements** | One pose for each, and it fades from one to the next. So you still see a raised hand, and if it's asleep or stuck |
 | **Signs** | They fade in, and don't hop |
 | **Its eyes, and when you drag it** | They don't follow your mouse, and it doesn't stretch |
 | **An egg** | It doesn't rock, hop or shake |

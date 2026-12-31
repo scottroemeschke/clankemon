@@ -45,6 +45,8 @@ pub enum Move {
     Stuck,
     Celebrating,
     Sleeping,
+    /// Nobody does it anymore: a clankemon doesn't talk, so it goes on with what it does. Older ones still have it, and
+    /// `--does talks` shows it.
     Talking,
 }
 
@@ -108,6 +110,9 @@ struct About {
     size: String,
     #[serde(default)]
     hints: Vec<String>,
+    /// It has the better drawing and movements.
+    #[serde(default)]
+    refined: bool,
 }
 
 /// What a baby is called before its name, until it has one of its own: Baby Lugger.
@@ -258,6 +263,7 @@ fn kind(id: &str, about: About, categories: &[Category]) -> Result<Kind> {
             .or_else(|| number_before(&about.size, "g").map(|g| g / 1000.0))
             .unwrap_or(0.0),
         hints: about.hints,
+        is_refined: about.refined,
     })
 }
 

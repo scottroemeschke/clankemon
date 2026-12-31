@@ -225,6 +225,7 @@ impl Read {
             Kind::InputRequired { about, .. } if self.blocks("", about) => *about = PRIVATE.into(),
             Kind::UserInput { text } if self.hide_all => *text = PRIVATE.into(),
             Kind::TaskComplete { answer, .. } if self.hide_all => *answer = PRIVATE.into(),
+            Kind::SessionNamed { .. } if self.hide_all => return None,
             Kind::ErrorOccurred { message, .. } if self.hide_all => message.clear(),
             _ => {}
         }

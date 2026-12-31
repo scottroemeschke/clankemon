@@ -9,7 +9,9 @@ use std::{
 use gpui::{App, Global};
 use serde::{Deserialize, Serialize};
 
-use crate::{corner::Anchor, home::Step, motion::LessMotion, saving::TookCopy, updates::Updates};
+use crate::{
+    corner::Anchor, diary::Diary, home::Step, motion::LessMotion, saving::TookCopy, updates::Updates,
+};
 
 /// While you drag a window, it changes all the time.
 const SAVE: Duration = Duration::from_secs(1);
@@ -56,6 +58,8 @@ pub struct Kept {
     /// Nothing disturbs you until then, in milliseconds since 1970. Ask [`crate::quiet`] about it.
     pub quiet_until: Option<u64>,
     pub less_motion: LessMotion,
+    /// What's written down about your work.
+    pub diary: Diary,
     /// Where the big window was: left, top, width and height.
     pub window: Option<[f32; 4]>,
     /// The window says so until you've seen it, also after a restart.
@@ -87,6 +91,7 @@ impl Default for Kept {
             chirp_volume: 0.4,
             quiet_until: None,
             less_motion: LessMotion::LikeWindows,
+            diary: Diary::Off,
             window: None,
             took_copy: None,
             looks_for_updates: true,

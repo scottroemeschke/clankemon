@@ -139,9 +139,13 @@ hints = ["The shell rustles like paper.", "Something inside unfolds, and folds u
 - **`sleep`** is each joint's value while it sleeps, and **`raise`** is what it holds up when your agent waits for you: an arm, paw, wing or ear, high up next to its head, so that its outline changes a lot.
 - **`ideas`** says in words what this one does in each movement, and **`follows`** lets a part move with another joint, so that nothing tears. `gami/rig.json` has examples of all of these.
 
+## Refined ones
+
+**Some already have a much better drawing and better movements.** They have `refined = true` in their `about.toml`, and you find them three times as often as the others of their category. The rest gets the same treatment later: the pose, the joints and the ids stay, and the light, the materials, the face and the movements get better.
+
 ## 5. Movements
 
-**The baby has six, and the other two have seven:** `idle`, `needs-you`, `celebrating`, `sleeping`, `stuck` and `talking`, and `working` once it's grown up. When it's stuck, it has fallen over, like a knocked-out character in a silly cartoon.
+**The baby has five, and the other two have six:** `idle`, `needs-you`, `celebrating`, `sleeping` and `stuck`, and `working` once it's grown up. Older ones also have `talking`, but nothing shows it anymore. When it's stuck, it has fallen over, like a knocked-out character in a silly cartoon.
 ```bash
 cargo run -p clankemon-tools -- drawings check <folder>                   # is everything there, and does it fit together?
 cargo run -p clankemon-tools -- drawings poses <folder> grown poses.png   # each joint at both ends, asleep, and with its limb up

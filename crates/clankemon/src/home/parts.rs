@@ -1,7 +1,7 @@
 //! The small parts that all pages are made of. Their sizes are the ones from the drawings in
 //! `docs/program/window.md`.
 
-use std::sync::Arc;
+use std::{cell::RefCell, collections::HashMap, sync::Arc};
 
 use gpui::{
     AnyElement, App, BoxShadow, Div, ElementId, FontFeatures, FontWeight, InteractiveElement as _,
@@ -9,6 +9,7 @@ use gpui::{
     StatefulInteractiveElement as _, Styled as _, StyledImage as _, Window, div, img,
     prelude::FluentBuilder as _, px, rgb,
 };
+use gpui_kit::base::{ElementExt as _, SelectableText};
 use gpui_kit::component::{
     ActiveTheme as _, Icon, Selectable, Sizable as _,
     button::{Button, ButtonVariants as _},
@@ -167,7 +168,40 @@ pub fn number(text: impl Into<SharedString>, size: f32, cx: &App) -> Div {
     text_of(text, size).font_features(same_width).text_color(cx.theme().muted_foreground)
 }
 
+thread_local! {
+    /// How often each text is on the page so far. Nothing while no page is made.
+    static TEXTS: RefCell<Option<HashMap<SharedString, u64>>> = const { RefCell::new(None) };
+}
+
+/// You can select every [`text_of`] that's made in here, and copy it.
+pub fn selectable<T>(page: impl FnOnce() -> T) -> T {
+    TEXTS.set(Some(HashMap::new()));
+    let page = page();
+    TEXTS.set(None);
+    page
+}
+
+/// A text that you can select, if it's on a page. For what's on a button, there's [`label_of`].
 pub fn text_of(text: impl Into<SharedString>, size: f32) -> Div {
+    let text = text.into();
+    let nth = TEXTS.with_borrow_mut(|texts| {
+        let nth = texts.as_mut()?.entry(text.clone()).or_default();
+        *nth += 1;
+        Some(*nth)
+    });
+    let room = div().text_size(px(size));
+    match nth {
+        // The same text can be there more than once, and each one needs its own name.
+        Some(nth) => {
+            let id = ElementId::NamedInteger(text.clone(), nth);
+            room.cursor_text().child(SelectableText::new(id, text).in_paint_order())
+        }
+        None => room.child(text),
+    }
+}
+
+/// A text that belongs to something that you click.
+pub fn label_of(text: impl Into<SharedString>, size: f32) -> Div {
     div().text_size(px(size)).child(text.into())
 }
 
@@ -195,7 +229,11 @@ pub fn clickable(
     cx: &App,
 ) -> Stateful<Div> {
     let ring = cx.theme().ring;
-    it.id(id)
+    // Over the texts in it, so that a click there isn't the start of a selection.
+    let cover = div().absolute().inset_0().cursor_pointer();
+    it.child(cover)
+        .keep_text_selection("click")
+        .id(id)
         .role(gpui::Role::Button)
         .aria_label(name.into())
         .tab_index(0)
@@ -235,7 +273,7 @@ pub fn button_with(sign: Sign, id: impl Into<ElementId>, label: impl Into<Shared
 }
 
 fn words(text: SharedString) -> Div {
-    text_of(text, 13.).font_weight(FontWeight::MEDIUM)
+    label_of(text, 13.).font_weight(FontWeight::MEDIUM)
 }
 
 /// For the best moments.
@@ -348,7 +386,7 @@ pub fn segments(
     let tabs = labels.iter().map(|label| {
         Tab::new()
             .aria_label(label.to_string())
-            .child(text_of(label.to_string(), 12.5).font_weight(FontWeight::MEDIUM))
+            .child(label_of(label.to_string(), 12.5).font_weight(FontWeight::MEDIUM))
     });
     let bar = TabBar::new(id).segmented().children(tabs).on_click(choose);
     div().flex_none().rounded(px(8.)).border_1().border_color(cx.theme().border).bg(cx.theme().sidebar).child(
@@ -374,7 +412,7 @@ pub fn tabs(
     let tabs = labels.into_iter().enumerate().map(|(i, (label, count, has_dot))| {
         let (is_open, choose) = (i == chosen, choose.clone());
         let count = count.map(|count| {
-            text_of(count, 11.5).px(px(7.)).rounded(px(9.)).line_height(px(18.)).bg(if is_open {
+            label_of(count, 11.5).px(px(7.)).rounded(px(9.)).line_height(px(18.)).bg(if is_open {
                 rgb(look::EDGE).into()
             } else {
                 cx.theme().secondary
@@ -388,7 +426,7 @@ pub fn tabs(
             .border_t_1()
             .border_l_1()
             .border_r_1()
-            .child(text_of(label.clone(), 14.).font_weight(FontWeight::SEMIBOLD))
+            .child(label_of(label.clone(), 14.).font_weight(FontWeight::SEMIBOLD))
             .children(count)
             .when(has_dot, |tab| tab.child(dot(look::WARN)));
         clickable(tab, (id, i), label, cx)

@@ -149,15 +149,23 @@
      }
     },
     "baby-breath": {
+     "what": "The vapor that falls from the ice paw to the ground. sy>1 stretches it up to a lifted paw. sx and sy near 0 hide it, such as in a jump.",
      "at": [
       48,
       447
      ],
-     "follows": {
-      "joint": "baby-paw-far",
-      "sy": {
-       "deg": 0.008
-      }
+     "range": {
+      "sx": [
+       0.01,
+       1.2
+      ],
+      "sy": [
+       0.01,
+       1.4
+      ]
+     },
+     "sleep": {
+      "sy": 0.87
      }
     },
     "baby-paw-near": {
@@ -220,8 +228,24 @@
    "raise": {
     "baby-paw-far": {
      "deg": 40,
-     "dx": -25,
-     "dy": -20
+     "dx": -29,
+     "dy": -46
+    }
+   },
+   "fallen": {
+    "turn": -176,
+    "pose": {
+     "baby-tail": {
+      "deg": -75
+     },
+     "baby-fog": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "baby-breath": {
+      "sx": 0.01,
+      "sy": 0.01
+     }
     }
    }
   },
@@ -256,13 +280,24 @@
      }
     },
     "grown-frost": {
+     "what": "The frozen ground. dy>0 keeps it down while all jumps: the opposite of all's dy.",
      "at": [
       500,
       445
      ],
-     "follows": {
-      "joint": "grown-all",
-      "dy": -1
+     "range": {
+      "dy": [
+       0,
+       60
+      ],
+      "sx": [
+       0.01,
+       1.1
+      ],
+      "sy": [
+       0.01,
+       1.1
+      ]
      }
     },
     "grown-hip": {
@@ -434,18 +469,24 @@
      }
     },
     "grown-pour": {
+     "what": "The vapor that falls from the lifted paw to the ground. sx and sy near 0 hide it, when the paw is high up or in a jump.",
      "at": [
       350,
       447
      ],
-     "follows": {
-      "joint": "grown-paw",
-      "sy": {
-       "deg": -0.016
-      },
-      "sx": {
-       "deg": -0.014
-      }
+     "range": {
+      "sx": [
+       0.01,
+       1.3
+      ],
+      "sy": [
+       0.01,
+       1.3
+      ]
+     },
+     "sleep": {
+      "sx": 0.86,
+      "sy": 0.84
      }
     },
     "grown-fore-low": {
@@ -555,20 +596,56 @@
    "raise": {
     "grown-paw": {
      "deg": 80,
-     "dx": -50,
-     "dy": -50,
+     "dx": -40,
+     "dy": -48,
      "sx": 1.2,
      "sy": 1.2
+    }
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "grown-hip": {
+      "deg": -4
+     },
+     "grown-neck": {
+      "deg": -72
+     },
+     "grown-head": {
+      "deg": 70
+     },
+     "grown-crest": {
+      "deg": -45
+     },
+     "grown-fog": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "grown-veil": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "grown-pour": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "grown-frost": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "grown-tail": {
+      "deg": -12
+     }
     }
    }
   },
   "last": {
    "about": "A hulking giant that leans on two huge arms of clear ice, like a gorilla. Inside of the ice you see its old, dark arms. Its big gecko head hangs low between its shoulders and looks to the left. A mountain of ice is its back. It stands wide, on short legs, and vapor pours down from its back on both sides. Its hands are empty. Very heavy.",
    "box": [
-    525,
-    0,
-    785,
-    480
+    511,
+    -4,
+    814,
+    484
    ],
    "joints": {
     "last-all": {
@@ -593,13 +670,24 @@
      }
     },
     "last-frost": {
+     "what": "The frozen ground. dy>0 keeps it down while all jumps: the opposite of all's dy.",
      "at": [
       940,
       445
      ],
-     "follows": {
-      "joint": "last-all",
-      "dy": -1
+     "range": {
+      "dy": [
+       0,
+       60
+      ],
+      "sx": [
+       0.01,
+       1.1
+      ],
+      "sy": [
+       0.01,
+       1.1
+      ]
      }
     },
     "last-hip": {
@@ -906,7 +994,50 @@
    },
    "raise": {
     "last-arm-l": {
-     "deg": 132
+     "deg": 64
+    },
+    "last-fore-l": {
+     "deg": 66
+    }
+   },
+   "fallen": {
+    "turn": -180,
+    "pose": {
+     "last-arm-l": {
+      "deg": 72
+     },
+     "last-fore-r": {
+      "deg": -30
+     },
+     "last-fog": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-veil": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-veil-2": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-fog-back": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-frost": {
+      "sx": 0.01,
+      "sy": 0.01
+     },
+     "last-arm-r": {
+      "deg": -66
+     },
+     "last-back": {
+      "sy": 0.62
+     },
+     "last-fore-l": {
+      "deg": 24
+     }
     }
    }
   }

@@ -22,6 +22,8 @@ pub struct Plan {
     joints: IndexMap<String, Track>,
     switches: IndexMap<String, Vec<Key>>,
     hold: Option<Poses>,
+    /// Whoever wrote it has seen the drawing, so it may do what it says.
+    exact: bool,
 }
 
 #[derive(Debug, Default)]
@@ -37,6 +39,8 @@ struct Key {
     at: f64,
     pose: Pose,
     is_on: bool,
+    /// How it goes on to the next key.
+    ease: Option<String>,
 }
 
 impl Plan {
@@ -61,6 +65,7 @@ impl Plan {
                 .map(|(name, it)| Ok((name.clone(), keys(Some(it))?)))
                 .collect::<Result<_>>()?,
             hold,
+            exact: answer.get("exact").and_then(Value::as_bool).unwrap_or(false),
         })
     }
 
@@ -76,10 +81,33 @@ fn keys(all: Option<&Value>) -> Result<Vec<Key>> {
             at,
             pose: loose(it),
             is_on: it.get("value").and_then(number).is_some_and(|value| value > 0.5),
+            ease: it.get("ease").map(ease).transpose()?,
         })
     };
     let all = all.and_then(Value::as_array).into_iter().flatten();
     all.filter_map(Value::as_object).map(key).collect()
+}
+
+/// A name, or the four numbers of a curve.
+fn ease(it: &Value) -> Result<String> {
+    if let Some(curve) = it.as_array() {
+        let curve: Vec<_> = curve.iter().filter_map(Value::as_f64).map(|x| short(x, 3)).collect();
+        ensure!(curve.len() == 4, "an ease is a name or four numbers");
+        return Ok(format!("cubic-bezier({})", curve.join(",")));
+    }
+    Ok(match it.as_str().unwrap_or_default() {
+        name @ ("linear" | "ease-in" | "ease-out" | "ease-in-out") => name,
+        // It starts at full speed and brakes, such as on the way up, or after a hit.
+        "out" => "cubic-bezier(0.1,0.7,0.2,1)",
+        // It gets faster and faster, such as on the way down.
+        "in" => "cubic-bezier(0.6,0,0.9,0.4)",
+        // It goes too far, and comes back.
+        "over" => "cubic-bezier(0.3,1.6,0.5,1)",
+        // First a bit the other way.
+        "back" => "cubic-bezier(0.5,-0.5,0.7,0.6)",
+        other => anyhow::bail!("there's no ease `{other}`"),
+    }
+    .into())
 }
 
 /// Where something that fell over ends up, and how large it is there.
@@ -185,7 +213,12 @@ impl Animator<'_> {
                     if scales { format!(" scale({},{})", short(sx, 3), short(sy, 3)) } else { String::new() };
                 format!("transform:translate({dx:.1}px,{dy:.1}px) rotate({deg:.1}deg){scale}")
             };
-            let steps: Vec<_> = steps.into_iter().map(|(at, values)| (at, text(values))).collect();
+            let eases = keys.iter().map(|key| match &key.ease {
+                Some(ease) => format!(";animation-timing-function:{ease}"),
+                None => String::new(),
+            });
+            let steps: Vec<_> =
+                steps.into_iter().zip(eases).map(|((at, values), ease)| (at, text(values) + &ease)).collect();
             for id in form.groups(name) {
                 style.emit(id, [period, delay], Some(joint.at), &steps, "ease-in-out");
             }
@@ -286,10 +319,18 @@ impl Animator<'_> {
 
     fn value(&self, name: &str, joint: &Joint, base: &Pose, hold: &Poses, key: &Key, axis: Axis) -> f64 {
         if let Some(follows) = &joint.follows {
-            if self.is_asleep() {
-                return of(base, axis);
-            }
             let leader = follows.joint.as_str();
+            if self.is_asleep() {
+                if !self.plan.exact {
+                    return of(base, axis);
+                }
+                // It goes along with what its leader does on top of the sleeping pose.
+                let (asleep, mut now) = (self.form.asleep_pose(), Pose::new());
+                let asleep = asleep.get(leader).cloned().unwrap_or_default();
+                now.extend(asleep.iter().map(|(axis, x)| (*axis, *x)));
+                now.extend(key.pose.iter().map(|(axis, x)| (*axis, *x)));
+                return of(base, axis) + of(&follows.follow(&now), axis) - of(&follows.follow(&asleep), axis);
+            }
             let mut axes: Vec<_> = self.form.ranges(leader, self.movement.name).into_keys().collect();
             axes.extend(hold.get(leader).into_iter().flat_map(Pose::keys));
             let pose = axes.into_iter().map(|axis| (axis, self.near(leader, hold, key, axis))).collect();
@@ -299,6 +340,9 @@ impl Animator<'_> {
             return self.near(name, hold, key, axis);
         }
         let value = key.pose.get(&axis).copied().unwrap_or(of(base, axis));
+        if self.plan.exact {
+            return value;
+        }
         let [mut low, mut high] = self.range(name, axis);
         if self.is_asleep() {
             let room = (high - low) * 0.17;
@@ -316,6 +360,9 @@ impl Animator<'_> {
         let [low, high] = self.range(name, axis);
         let held = hold.get(name).map_or(axis.rest(), |pose| of(pose, axis));
         let value = key.pose.get(&axis).copied().unwrap_or(held);
+        if self.plan.exact {
+            return value;
+        }
         let close = |room: f64| value.max(held - room).min(held + room);
         let turns = axis == Axis::Deg;
         if self.is_stuck() {

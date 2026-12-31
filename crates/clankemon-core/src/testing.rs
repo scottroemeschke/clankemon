@@ -53,6 +53,7 @@ pub fn catalog() -> Catalog {
             cm: 40.0,
             kg: 5.0,
             hints: vec![],
+            is_refined: false,
             id,
         });
     };

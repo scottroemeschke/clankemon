@@ -1,6 +1,6 @@
 # The AI model
 
-**An AI model finds out what you worked on, and that decides which eggs you find.** That's all it does: it only answers questions, and never writes anything. You bring your own, or turn AI off. Then it guesses.
+**An AI model finds out what you worked on, and that decides which eggs you find.** It only answers questions. The one thing that it can write is a sentence for your [activity history](activity.md), if you turn that on. You bring your own, or turn AI off. Then it guesses.
 
 ![The settings for the AI model: four ways to choose from, a key, one model, what it has cost, and a limit](../images/program-ai.png)
 
@@ -24,6 +24,7 @@
 | **You found an egg** | Which of the 49 categories was this turn about, and did something get done? If nothing got done, it asks again after the next turn |
 | **The egg is there** | Is this work delicate? Then the folder isn't saved |
 | **The active one dreams of a certain kind of work** | Which category was this turn about? After each turn, until [the dream](dreams.md) comes true |
+| **It levels up, evolves, hatches or finds an egg, and you chose *AI summaries*** | [What did you get done?](activity.md#what-the-ai-model-gets) In one sentence |
 
 **The last one is the biggest part.** 382 of the 386 dreams need the category. A baby has no dream yet, and one whose dream came true doesn't need it anymore.
 

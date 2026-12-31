@@ -222,7 +222,9 @@ impl Session {
             }
             // The tool call that starts a helper already says all of this.
             Kind::HelperStarted { .. } | Kind::HelperEnded { .. } => return false,
-            Kind::SessionEnd { .. } | Kind::TokensUsed { .. } | Kind::Unknown => return false,
+            Kind::SessionEnd { .. } | Kind::TokensUsed { .. } | Kind::SessionNamed { .. } | Kind::Unknown => {
+                return false;
+            }
         };
         self.asked = None;
         self.set(next, event.at)

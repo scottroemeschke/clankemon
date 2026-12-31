@@ -37,13 +37,23 @@ impl Home {
         });
         let new = self.game.read(cx).world.new_moment(now()).cloned();
         let new = new.and_then(|moment| self.golden_card(&moment, cx));
+        // The large place is for the one that you see on your desktop.
+        let world = &self.game.read(cx).world;
+        let egg = match (whereabouts(cx), world.companions()) {
+            (Whereabouts::Egg, [it]) => world.eggs().first().cloned().zip(world.creature(*it).cloned()),
+            _ => None,
+        };
+        let (here, below) = match egg {
+            Some((egg, it)) => (self.egg_on_your_desktop(&egg, cx), self.behind_the_egg(&it, cx)),
+            None => (self.on_your_desktop(cx), self.egg_card(cx)),
+        };
         v_flex()
             .children(strip)
             .children(self.update_line(cx))
             .children(self.counting_line(cx))
             .children(new.map(|card| div().pb(px(18.)).child(card)))
-            .child(self.on_your_desktop(cx))
-            .child(self.egg_card(cx).mt(px(8.)))
+            .child(here)
+            .child(below.mt(px(8.)))
             .child(self.lately(cx).mt(px(24.)))
     }
 
@@ -134,12 +144,60 @@ impl Home {
             .child(about.flex_1().min_w_0())
     }
 
+    /// The egg takes the place of your clankemon while it matures.
+    fn egg_on_your_desktop(&mut self, egg: &Egg, cx: &mut Context<Self>) -> Div {
+        let picture = self.egg(egg, 176., false, cx);
+        let circle = parts::round(210.).bg(gpui::Hsla::from(rgb(look::GOOD)).opacity(0.13)).child(picture);
+        let title = parts::headline("Your egg", 31.).line_height(px(38.));
+        h_flex()
+            .min_h(px(212.))
+            .pt(px(4.))
+            .gap(px(34.))
+            .child(circle)
+            .child(v_flex().flex_1().min_w_0().max_w(px(404.)).child(title).child(self.about_egg(egg, cx)))
+    }
+
+    /// Your clankemon, while the egg has its place. Next to it are the eggs that wait.
+    fn behind_the_egg(&mut self, it: &Creature, cx: &mut Context<Self>) -> Div {
+        let id = it.id;
+        let name = names::of(it, &self.game.read(cx).catalog);
+        let bar = it.progress().map(|part| {
+            div().pt(px(8.)).w(px(240.)).max_w_full().child(parts::bar("xp", part, look::VIOLET))
+        });
+        let show = button("come-back", "Show on desktop").outline().on_click(|_, _, cx| come_back(cx));
+        let page = button("its-page", "View profile")
+            .ghost()
+            .on_click(cx.listener(move |this, _, window, cx| this.visit(Page::Creature(id), window, cx)));
+        let change = button("change", "Change")
+            .ghost()
+            .on_click(cx.listener(|this, _, window, cx| this.choose_for_desktop(window, cx)));
+        let text = v_flex()
+            .flex_1()
+            .min_w_0()
+            .py(px(24.))
+            .pr(px(24.))
+            .child(parts::headline(name.clone(), 17.).line_height(px(24.)))
+            .child(text_of(format!("Level {}", it.level()), 13.).font_weight(FontWeight::SEMIBOLD))
+            .children(bar)
+            .child(h_flex().pt(px(14.)).flex_wrap().gap(px(8.)).child(show).child(page).child(change));
+        let picture = self.yours(it, 124., cx);
+        let picture = parts::clickable(div(), format!("here-{id}"), name, cx)
+            .flex_none()
+            .rounded(px(12.))
+            .child(picture)
+            .on_click(cx.listener(move |this, _, window, cx| this.visit(Page::Creature(id), window, cx)));
+        let main = h_flex().flex_1().min_w_0().pl(px(16.)).gap(px(20.)).child(picture).child(text);
+        let waiting: Vec<_> = self.game.read(cx).world.eggs().iter().skip(1).cloned().collect();
+        self.egg_place(cx).child(main).children(self.queue(&waiting, cx))
+    }
+
+    fn egg_place(&self, cx: &Context<Self>) -> Div {
+        parts::card(cx).min_h(px(176.)).flex().when(self.wide < NARROW, |d| d.flex_col())
+    }
+
     fn egg_card(&mut self, cx: &mut Context<Self>) -> Div {
-        let game = self.game.read(cx);
-        let is_full = game.world.today().turns > TURNS_A_DAY;
-        let eggs = game.world.eggs().to_vec();
-        let is_narrow = self.wide < NARROW;
-        let card = parts::card(cx).min_h(px(176.)).flex().map(|d| if is_narrow { d.flex_col() } else { d });
+        let eggs = self.game.read(cx).world.eggs().to_vec();
+        let card = self.egg_place(cx);
         let Some((egg, waiting)) = eggs.split_first() else {
             let place = div()
                 .flex_none()
@@ -154,10 +212,7 @@ impl Home {
             );
             return card.items_center().pl(px(42.)).gap(px(42.)).child(place).child(text);
         };
-        let game = self.game.read(cx);
-        let found = found_with(egg, game);
-        let hints: Vec<_> = (1..=egg.hints()).map(|i| game.catalog.hint(&egg.inside.species, i)).collect();
-        let (id, is_ready) = (egg.id(), egg.is_ready());
+        let is_ready = egg.is_ready();
         let title = if is_ready { "Ready to hatch" } else { "Your egg" };
         let text = v_flex()
             .flex_1()
@@ -166,10 +221,35 @@ impl Home {
             .py(px(24.))
             .pr(px(24.))
             .child(parts::headline(title, 17.).line_height(px(24.)))
+            .child(self.about_egg(egg, cx));
+        let picture = self.egg(egg, 156., false, cx);
+        let light = self.pictures.light.clone();
+        let picture = div()
+            .relative()
+            .flex_none()
+            .w(px(156.))
+            .h(px(176.))
+            .overflow_hidden()
+            .child(crate::live::lit(light, 150., 0.2).absolute().top(px(10.)).left(px(6.)))
+            .child(picture.absolute().top(px(8.)).left(px(24.)));
+        let main = h_flex().flex_1().min_w_0().items_start().child(picture).child(text);
+        let queue = self.queue(waiting, cx);
+        card.when(is_ready, |d| d.border_1().border_color(rgb(look::GOLD))).child(main).children(queue)
+    }
+
+    /// What you found it with, how far it is, and its hints.
+    fn about_egg(&mut self, egg: &Egg, cx: &mut Context<Self>) -> Div {
+        let game = self.game.read(cx);
+        let is_full = game.world.today().turns > TURNS_A_DAY;
+        let wait = game.world.eggs().len().saturating_sub(1);
+        let found = found_with(egg, game);
+        let hints: Vec<_> = (1..=egg.hints()).map(|i| game.catalog.hint(&egg.inside.species, i)).collect();
+        let (id, is_ready) = (egg.id(), egg.is_ready());
+        let text = v_flex()
             .children(found.map(|text| note(text, cx).text_size(px(13.)).pt(px(3.))))
             .children(egg.is_special().then(|| text_of(SPECIAL, 13.).pt(px(3.))));
         let quiet = |text: &'static str| note(text, cx).text_size(px(13.));
-        let text = match is_ready {
+        match is_ready {
             true => text.child(text_of("Your egg will hatch on your desktop.", 13.).pt(px(12.))).child(
                 h_flex().pt(px(12.)).child(parts::golden_button("hatch", "Hatch now").on_click(cx.listener(
                     move |this, _, _, cx| {
@@ -183,44 +263,33 @@ impl Home {
                     let hints = hints.into_iter().map(|h| note(h, cx).line_height(px(20.)));
                     d.child(v_flex().pb(px(6.)).child(over("Hints", cx).pb(px(3.))).children(hints))
                 })
-                .map(|d| match (is_full, waiting.len()) {
+                .map(|d| match (is_full, wait) {
                     (true, _) => d.child(quiet("Daily limit reached. Progress continues tomorrow.")),
                     (_, 3..) => d.child(quiet("Egg queue is full. Hatch this egg to find more.")),
                     _ => d,
                 }),
-        };
-        let picture = self.egg(egg, 156., false, cx);
-        let light = self.pictures.light.clone();
-        let picture = div()
-            .relative()
-            .flex_none()
-            .w(px(156.))
-            .h(px(176.))
-            .overflow_hidden()
-            .child(crate::live::lit(light, 150., 0.2).absolute().top(px(10.)).left(px(6.)))
-            .child(picture.absolute().top(px(8.)).left(px(24.)));
-        let main = h_flex().flex_1().min_w_0().items_start().child(picture).child(text);
+        }
+    }
+
+    /// The eggs that mature after this one.
+    fn queue(&mut self, waiting: &[Egg], cx: &mut Context<Self>) -> Option<Div> {
+        let is_narrow = self.wide < NARROW;
+        let divider = cx.theme().border;
         let waiting: Vec<_> =
             waiting.iter().take(3).enumerate().map(|(i, egg)| self.waiting(i, egg, cx)).collect();
-        let divider = cx.theme().border;
-        card.when(is_ready, |d| d.border_1().border_color(rgb(look::GOLD))).child(main).when(
-            !waiting.is_empty(),
-            |d| {
-                d.child(
-                    v_flex()
-                        .flex_none()
-                        .my(px(20.))
-                        .pl(px(24.))
-                        .gap(px(4.))
-                        .map(|d| match is_narrow {
-                            true => d.mt_0(),
-                            false => d.w(px(276.)).border_l_1().border_color(divider),
-                        })
-                        .child(over("Egg queue", cx).pb(px(6.)))
-                        .children(waiting),
-                )
-            },
-        )
+        (!waiting.is_empty()).then(|| {
+            v_flex()
+                .flex_none()
+                .my(px(20.))
+                .pl(px(24.))
+                .gap(px(4.))
+                .map(|d| match is_narrow {
+                    true => d.mt_0(),
+                    false => d.w(px(276.)).border_l_1().border_color(divider),
+                })
+                .child(over("Egg queue", cx).pb(px(6.)))
+                .children(waiting)
+        })
     }
 
     fn waiting(&mut self, i: usize, egg: &Egg, cx: &mut Context<Self>) -> Div {

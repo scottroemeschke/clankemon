@@ -30,4 +30,8 @@ It has the form that you see, and its rare colors and traits.
 
 ## Its file
 
-**There isn't one, and there are no memories either.** Both only changed how a clankemon talks, and [nothing talks](window.md#a-clankemons-page). If you miss them, they can come back as one closed row.
+**There isn't one.** It only changed how a clankemon talks, and [nothing talks](window.md#a-clankemons-page).
+
+## Activity
+
+**What you were working on when it was found, leveled up or evolved,** if you turned that on. [All about it](activity.md)

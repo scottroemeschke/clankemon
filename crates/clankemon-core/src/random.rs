@@ -29,6 +29,16 @@ impl Random {
     pub fn pick<'a, T>(&mut self, from: &'a [T]) -> Option<&'a T> {
         from.get((self.fraction() * from.len() as f64) as usize)
     }
+
+    /// One with a weight of 2 comes up twice as often as one with 1.
+    pub fn pick_weighed<T: Copy>(&mut self, from: &[(T, f64)]) -> Option<T> {
+        let mut at = self.fraction() * from.iter().map(|(_, weight)| weight).sum::<f64>();
+        let found = from.iter().find(|(_, weight)| {
+            at -= weight;
+            at < 0.0
+        });
+        found.or(from.last()).map(|(it, _)| *it)
+    }
 }
 
 #[cfg(test)]
@@ -52,5 +62,17 @@ mod tests {
         }
         assert!(counts.iter().all(|n| (9_500..10_500).contains(n)), "{counts:?}");
         assert_eq!(random.pick::<u8>(&[]), None);
+    }
+
+    #[test]
+    fn a_heavier_side_comes_up_more_often() {
+        let mut random = Random::new(1);
+        let mut counts = [0; 3];
+        for _ in 0..60_000 {
+            counts[random.pick_weighed(&[(0, 1.0), (1, 2.0), (2, 3.0)]).unwrap()] += 1;
+        }
+        assert!((9_500..10_500).contains(&counts[0]), "{counts:?}");
+        assert!((19_500..20_500).contains(&counts[1]), "{counts:?}");
+        assert_eq!(random.pick_weighed::<u8>(&[]), None);
     }
 }

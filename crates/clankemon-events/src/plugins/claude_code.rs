@@ -76,7 +76,29 @@ pub fn translate(hook: &Value, at: u64) -> Option<Event> {
 fn events(hook: &Value, at: u64) -> Vec<Event> {
     let Some(event) = translate(hook, at) else { return Vec::new() };
     let tokens = tokens(hook).map(|tokens| Event { kind: Kind::TokensUsed { tokens }, ..event.clone() });
-    tokens.into_iter().chain([event]).collect()
+    let title = title(hook).map(|title| Event { kind: Kind::SessionNamed { title }, ..event.clone() });
+    tokens.into_iter().chain(title).chain([event]).collect()
+}
+
+/// The name of the session: the one that you gave it, or the one that Claude Code did. It's written again with
+/// every turn.
+fn title(hook: &Value) -> Option<String> {
+    const END: u64 = 2 * 1024 * 1024;
+    let file = hook["transcript_path"].as_str().filter(|_| hook["hook_event_name"] == "Stop")?;
+    title_in(&super::end_of(Path::new(file), END)?)
+}
+
+fn title_in(text: &str) -> Option<String> {
+    let last = |kind: &str, field: &str| {
+        let lines = text.lines().rev().filter(|line| line.contains(kind));
+        let mut titles = lines.filter_map(|line| {
+            let line: Value = serde_json::from_str(line).ok()?;
+            let title = line[field].as_str().filter(|_| line["type"] == kind)?.trim();
+            (!title.is_empty()).then(|| super::ends(title, 100, 0))
+        });
+        titles.next()
+    };
+    last("custom-title", "customTitle").or_else(|| last("ai-title", "aiTitle"))
 }
 
 /// How many tokens the turn used that just ended.
@@ -124,6 +146,16 @@ mod tests {
         hook["session_id"] = "s".into();
         hook["cwd"] = "/nowhere/blog".into();
         translate(&hook, 5).map(|e| e.kind)
+    }
+
+    #[test]
+    fn a_session_has_your_name_before_the_one_from_claude() {
+        let own = r#"{"type":"custom-title","customTitle":"Login","sessionId":"s"}"#;
+        let ai = r#"{"type":"ai-title","aiTitle":"Fix the login page","sessionId":"s"}"#;
+        let said = r#"{"type":"user","message":{"content":"what is an \"ai-title\"?"}}"#;
+        assert_eq!(title_in(&[own, ai, said].join("\n")).as_deref(), Some("Login"));
+        assert_eq!(title_in(&[ai, said].join("\n")).as_deref(), Some("Fix the login page"));
+        assert_eq!(title_in(said), None);
     }
 
     #[test]

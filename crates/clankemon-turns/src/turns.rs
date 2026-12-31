@@ -14,6 +14,9 @@ const TRIES: u8 = 3;
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Turn {
     pub project: String,
+    pub session: String,
+    /// What the harness calls the session, if it says that.
+    pub title: Option<String>,
     /// The first message of the session, so that "are we still on it?" can be answered.
     pub started_with: String,
     pub user: Vec<String>,
@@ -44,7 +47,9 @@ impl Turns {
         }
         let turn = self.going_on.entry(event.session.clone()).or_default();
         turn.project = event.project.clone();
+        turn.session = event.session.clone();
         match &event.kind {
+            Kind::SessionNamed { title } => turn.title = Some(title.clone()),
             Kind::UserInput { text } => {
                 if turn.started_with.is_empty() {
                     turn.started_with = text.clone();
@@ -80,7 +85,8 @@ impl Turns {
 
     fn finish(&mut self, session: &str, answer: String) {
         let Some(turn) = self.going_on.get_mut(session) else { return };
-        let next = Turn { started_with: turn.started_with.clone(), ..Default::default() };
+        let (started_with, title) = (turn.started_with.clone(), turn.title.clone());
+        let next = Turn { started_with, title, ..Default::default() };
         let mut done = std::mem::replace(turn, next);
         if done.user.is_empty() && done.steps.is_empty() {
             return;

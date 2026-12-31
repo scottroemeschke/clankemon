@@ -111,6 +111,7 @@ impl Home {
             .child(over("Details", cx).pt(px(26.)).pb(px(12.)))
             .child(self.facts(&it, cx))
             .child(self.story(&it, cx).pt(px(26.)))
+            .child(self.activity(&it, cx).pt(px(26.)))
     }
 
     /// The large card at the top, in its own color.

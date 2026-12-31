@@ -6,6 +6,7 @@ mod ask;
 mod blinks;
 mod check;
 mod fall;
+mod film;
 mod keyframes;
 mod movements;
 mod rig;
@@ -48,8 +49,11 @@ pub fn run(what: &str, args: &[&str]) -> Result<bool> {
         ("falls", [out, forms @ ..]) => falls(folder, out, if forms.is_empty() { &FORMS } else { forms })?,
         ("moments", [out]) => moments(folder, out)?,
         ("animate", wanted) => ask::animate(folder, wanted)?,
+        ("plan", wanted) => plan(folder, wanted)?,
+        ("reel", [after, show @ ..]) => film::reel(folder, Path::new(after), show)?,
+        ("film", [which, out, rest @ ..]) => film::film(folder, which, out, rest)?,
         ("forms", []) => forms(folder)?,
-        _ => bail!("there's check, poses, look, falls, animate, moments, forms and blinks"),
+        _ => bail!("there's check, poses, look, falls, animate, plan, film, moments, forms and blinks"),
     }
     Ok(true)
 }
@@ -119,6 +123,39 @@ fn falls(folder: &Path, out: &str, wanted: &[&str]) -> Result<()> {
         }
     }
     save(items, 420, 3, rig.form(wanted[0])?.size(), out)
+}
+
+/// Makes movements from what somebody wrote down in `plans/<form>-<movement>.json`, without asking a model.
+fn plan(folder: &Path, wanted: &[&str]) -> Result<()> {
+    let (sheet, mut rig) = (Element::sheet(folder)?, Rig::of(folder)?);
+    let seen = ask::half_seen(&sheet);
+    for name in FORMS {
+        let svg = slim(&alone(&sheet, rig.form(name)?, name)?);
+        for movement in MOVEMENTS.iter().filter(|it| it.is_for(name)) {
+            let (which, file) = (format!("{name}:{}", movement.name), format!("{name}-{}", movement.name));
+            let source = folder.join("plans").join(format!("{file}.json"));
+            let is_wanted = wanted.is_empty() || wanted.iter().any(|it| *it == name || *it == which);
+            if !is_wanted || !source.exists() {
+                continue;
+            }
+            if movement.name == "stuck" && rig.form(name)?.fallen.is_none() {
+                rig.forms[name].fallen =
+                    Some(fall_over(&alone(&sheet, rig.form(name)?, name)?, rig.form(name)?, name)?);
+            }
+            let form = rig.form(name)?;
+            let read = || -> Result<String> {
+                let plan = Plan::read(&serde_json::from_str(&fs::read_to_string(&source)?)?)?;
+                let animator = Animator { form, name, movement, plan: &plan, seen: &seen };
+                match movement.name {
+                    "stuck" => Ok(lie_down(&svg, form, |lies| animator.css(lies))?.1),
+                    _ => animator.css(None),
+                }
+            };
+            fs::write(folder.join(format!("{file}.css")), read().with_context(|| which.clone())?)?;
+            println!("made {which}");
+        }
+    }
+    Ok(())
 }
 
 /// A few moments of each movement.

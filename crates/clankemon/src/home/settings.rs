@@ -616,6 +616,7 @@ impl Home {
         let version = note(env!("CARGO_PKG_VERSION"), cx);
         let mut all = vec![row(STARTS, starts), row("Version", version)];
         all.extend(self.updates_row(cx));
+        all.push(self.diary_row(cx));
         all.extend([
             row("Data and settings", folder),
             explained(

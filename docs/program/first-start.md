@@ -1,6 +1,6 @@
 # The first start
 
-**You choose one of three clankemon, then connect your agent and an AI model.** It takes about two minutes, and you can skip both of these. The last step has your preferences: whether it starts with your computer, and whether it only shows while an agent is running. Both are on. Below them is a switch for [usage statistics and crash reports](analytics.md#the-step-in-the-first-start). It's off, and nothing is sent unless you turn it on. [How it looks](window.md#the-first-start)
+**You choose one of three clankemon, then connect your agent and an AI model.** It takes about two minutes, and you can skip both of these. The last step has your preferences: whether it starts with your computer, and whether it only shows while an agent is running. Both are on. Your [activity history](activity.md) is off at first. Below them is a switch for [usage statistics and crash reports](analytics.md#the-step-in-the-first-start). It's off, and nothing is sent unless you turn it on. [How it looks](window.md#the-first-start)
 
 ![Three cards with Lugg, Purrrl and Doodel, and a button below each one](../images/program-start.png)
 

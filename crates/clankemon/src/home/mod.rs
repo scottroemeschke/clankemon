@@ -10,6 +10,7 @@ mod collection;
 mod counting;
 mod creature;
 mod demo;
+mod diary;
 mod overview;
 mod parts;
 mod settings;
@@ -21,10 +22,11 @@ use std::{collections::HashMap, sync::Arc};
 
 use clankemon_core::{Catalog, Creature, Egg, Id, News, Now, Shell, World};
 use gpui::{
-    AnyElement, AnyWindowHandle, App, AppContext as _, Bounds, Context, Div, Entity, FontWeight, Global,
-    InteractiveElement as _, IntoElement, MouseButton, NavigationDirection, ObjectFit, ParentElement as _,
-    Render, SharedString, StatefulInteractiveElement as _, Styled as _, StyledImage as _, Subscription,
-    WeakEntity, Window, WindowBounds, WindowOptions, div, img, point, prelude::FluentBuilder as _, px, size,
+    AnyElement, AnyWindowHandle, App, AppContext as _, Bounds, Context, Div, Entity, FocusHandle, FontWeight,
+    Global, InteractiveElement as _, IntoElement, MouseButton, NavigationDirection, ObjectFit,
+    ParentElement as _, Render, SharedString, StatefulInteractiveElement as _, Styled as _, StyledImage as _,
+    Subscription, WeakEntity, Window, WindowBounds, WindowOptions, div, img, point,
+    prelude::FluentBuilder as _, px, size,
 };
 use gpui_kit::component::{ActiveTheme as _, alert::Alert, h_flex, scroll::ScrollableElement as _, v_flex};
 
@@ -69,6 +71,8 @@ const SMALLEST: (f32, f32) = (760., 520.);
 
 pub struct Home {
     game: Entity<Game>,
+    /// A click on the page gives it this. Without it, no key gets anywhere, also not the one for copying.
+    focus: FocusHandle,
     page: Page,
     /// Where you came from.
     before: Vec<Page>,
@@ -99,6 +103,9 @@ pub struct Home {
     only_with_agents: bool,
     /// The answers in the step for the AI model that are open.
     shows_limit: bool,
+    /// The entry in the diary whose sessions you see, and if you see all entries.
+    open_entry: Option<usize>,
+    shows_all_entries: bool,
     /// How much room a page has from left to right.
     wide: f32,
     _subscriptions: Vec<Subscription>,
@@ -223,6 +230,7 @@ impl Home {
             }),
         ];
         let mut home = Self {
+            focus: cx.focus_handle().tab_stop(false),
             agents: agents::Agents::new(cx),
             ai: ai::Ai::new(&game, window, cx, &mut subscriptions),
             settings: settings::Settings::new(cx, &mut subscriptions),
@@ -245,6 +253,8 @@ impl Home {
             starts: true,
             only_with_agents: true,
             shows_limit: false,
+            open_entry: None,
+            shows_all_entries: false,
             wide: WIDEST,
             _subscriptions: subscriptions,
         };
@@ -280,6 +290,7 @@ impl Home {
 
     fn show(&mut self, page: Page, window: &mut Window, cx: &mut Context<Self>) {
         (self.page, self.problem, self.shows_messages) = (page, None, false);
+        (self.open_entry, self.shows_all_entries) = (None, false);
         self.creature.stop();
         match page {
             Page::Creature(id) => {
@@ -525,8 +536,9 @@ impl Home {
 
 impl Render for Home {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let content = self.content(window, cx);
+        let content = parts::selectable(|| self.content(window, cx));
         v_flex()
+            .track_focus(&self.focus)
             .size_full()
             .bg(cx.theme().background)
             .children(title_bar::title_bar(cx))
