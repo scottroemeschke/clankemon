@@ -5,9 +5,9 @@
    "about": "A round baby sitting on the ground, facing left, laughing, one thin leg kicked up to the right. Its two fists rest on the ground.",
    "box": [
     60,
-    205,
+    193,
     250,
-    265
+    277
    ],
    "joints": {
     "baby-all": {
@@ -265,17 +265,28 @@
      }
     },
     "baby-fog-ground": {
+     "what": "The frozen fog on the ground. It is inside of baby-all: in a jump it needs the opposite dy of all, or it goes up too. sx and sy puff it up on a landing.",
      "ids": [
       "baby-fog-ground"
      ],
-     "follows": {
-      "joint": "baby-all",
-      "dy": -1
-     },
      "at": [
       170,
       445
-     ]
+     ],
+     "range": {
+      "dy": [
+       0,
+       36
+      ],
+      "sx": [
+       0.95,
+       1.12
+      ],
+      "sy": [
+       0.7,
+       1.4
+      ]
+     }
     }
    },
    "switches": {
@@ -317,11 +328,40 @@
     "sleeping": "The head sinks onto its chest (head), the kicking leg lies down (leg-up), the beak is shut and the light is dim."
    },
    "raise": {
-    "baby-arm-far": {
-     "deg": 105,
-     "dx": -25,
-     "sx": 0.9,
-     "sy": 0.9
+    "baby-arm-near": {
+     "deg": -152,
+     "dx": 14,
+     "dy": -14,
+     "sx": 1.05,
+     "sy": 1.1
+    },
+    "baby-leg-up": {
+     "deg": 44
+    }
+   },
+   "fallen": {
+    "turn": 116,
+    "pose": {
+     "baby-fog-ground": {
+      "sx": 0.001,
+      "sy": 0.001,
+      "dy": -60
+     },
+     "baby-head": {
+      "deg": 8
+     },
+     "baby-arm-near": {
+      "deg": -46
+     },
+     "baby-arm-far": {
+      "deg": 70
+     },
+     "baby-leg-up": {
+      "deg": 88
+     },
+     "baby-tail": {
+      "deg": -14
+     }
     }
    }
   },
@@ -329,9 +369,9 @@
    "about": "It stands on its two gorilla knuckles in front and two thin flamingo legs behind, facing left and smirking, a storm window open in its chest fluff, two fog clouds floating behind.",
    "box": [
     290,
-    30,
+    18,
     480,
-    450
+    462
    ],
    "joints": {
     "grown-all": {
@@ -791,10 +831,10 @@
       ]
      },
      "sleep": {
-      "dy": 120,
-      "dx": 10,
+      "dx": -34,
+      "dy": 62,
       "sx": 0.8,
-      "sy": 0.7
+      "sy": 0.8
      }
     },
     "grown-fog-right": {
@@ -822,24 +862,35 @@
       ]
      },
      "sleep": {
-      "dy": 150,
-      "dx": -6,
+      "dx": 14,
+      "dy": 58,
       "sx": 0.8,
-      "sy": 0.7
+      "sy": 0.8
      }
     },
     "grown-fog-ground": {
+     "what": "The frozen fog on the ground. It is inside of grown-all: in a jump it needs the opposite dy of all, or it goes up too. sx and sy puff it up on a landing.",
      "ids": [
       "grown-fog-ground"
      ],
-     "follows": {
-      "joint": "grown-all",
-      "dy": -1
-     },
      "at": [
       540,
       446
-     ]
+     ],
+     "range": {
+      "dy": [
+       0,
+       36
+      ],
+      "sx": [
+       0.95,
+       1.12
+      ],
+      "sy": [
+       0.7,
+       1.4
+      ]
+     }
     }
    },
    "switches": {
@@ -873,6 +924,42 @@
    "raise": {
     "grown-arm-near": {
      "deg": -150
+    }
+   },
+   "fallen": {
+    "turn": 90,
+    "pose": {
+     "grown-fog-ground": {
+      "sx": 0.001,
+      "sy": 0.001,
+      "dy": -140
+     },
+     "grown-head": {
+      "deg": 40
+     },
+     "grown-neck": {
+      "deg": 40
+     },
+     "grown-arm-near": {
+      "deg": -150
+     },
+     "grown-hand-near": {
+      "deg": -25
+     },
+     "grown-tail": {
+      "deg": -45
+     },
+     "grown-fog-left": {
+      "dx": 20,
+      "dy": -50,
+      "deg": -90
+     },
+     "grown-fog-right": {
+      "dx": -60,
+      "dy": 40,
+      "sx": 0.7,
+      "sy": 0.7
+     }
     }
    }
   },
@@ -1183,8 +1270,8 @@
       ]
      },
      "sleep": {
-      "sy": 0.5,
-      "deg": -6
+      "sy": 0.52,
+      "deg": 2
      }
     },
     "last-head-hold": {
@@ -1203,7 +1290,7 @@
      ]
     },
     "last-head": {
-     "what": "The head with beak and crest. deg<0 lowers the beak, deg>0 lifts it.",
+     "what": "The head with beak and crest. The beak points right: deg<0 lifts it, deg>0 lowers it.",
      "at": [
       955,
       90
@@ -1223,8 +1310,8 @@
       ]
      },
      "sleep": {
-      "deg": -27,
-      "dy": 22
+      "deg": 12,
+      "dy": 14
      }
     },
     "last-crest": {
@@ -1376,7 +1463,8 @@
       ]
      },
      "sleep": {
-      "deg": -4
+      "deg": -4,
+      "dy": -12
      }
     },
     "last-shin-up": {
@@ -1412,18 +1500,29 @@
      }
     },
     "last-fog-ground": {
+     "what": "The frozen fog on the ground. It is inside of last-all: in a jump it needs the opposite dy of all, or it goes up too. sx and sy puff it up on a landing.",
      "ids": [
       "last-fog-ground",
       "last-fog"
      ],
-     "follows": {
-      "joint": "last-all",
-      "dy": -1
-     },
      "at": [
       945,
       446
-     ]
+     ],
+     "range": {
+      "dy": [
+       0,
+       36
+      ],
+      "sx": [
+       0.95,
+       1.12
+      ],
+      "sy": [
+       0.7,
+       1.4
+      ]
+     }
     }
    },
    "switches": {
@@ -1472,6 +1571,41 @@
     },
     "last-forearm-blue": {
      "deg": 30
+    }
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "last-fog-ground": {
+      "sx": 0.001,
+      "sy": 0.001,
+      "dy": -150
+     },
+     "last-wing-blue": {
+      "deg": 42
+     },
+     "last-feathers-blue": {
+      "sx": 0.8,
+      "sy": 0.8
+     },
+     "last-wing-pink": {
+      "deg": 6
+     },
+     "last-arm-blue": {
+      "deg": -44
+     },
+     "last-forearm-blue": {
+      "deg": -14
+     },
+     "last-arm-pink": {
+      "deg": -20
+     },
+     "last-neck": {
+      "deg": -8
+     },
+     "last-head": {
+      "deg": -14
+     }
     }
    }
   }

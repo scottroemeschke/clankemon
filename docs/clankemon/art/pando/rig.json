@@ -4,10 +4,10 @@
   "baby": {
    "about": "Sits on its bottom with its feet out in front and its paws on its belly, and looks at the viewer, a bit to the left. A short tail with a leaf on the tip stands up at the right. Its head is as big as the rest.",
    "box": [
-    20,
-    180,
-    280,
-    280
+    8,
+    166,
+    294,
+    294
    ],
    "joints": {
     "baby-all": {
@@ -142,6 +142,27 @@
       "deg": -24
      }
     },
+    "baby-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "baby-pupil-left",
+      "baby-pupil-right"
+     ],
+     "at": [
+      140,
+      344
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
     "baby-tail": {
      "what": "The short tail with the leaf. deg>0 swings it out to the right, deg<0 toward the head.",
      "at": [
@@ -245,19 +266,39 @@
    },
    "raise": {
     "baby-arm-left": {
-     "deg": 150,
-     "dx": -35,
-     "dy": -10
+     "deg": 180,
+     "dx": -41,
+     "dy": -66,
+     "sx": 1.3,
+     "sy": 1.3
+    },
+    "baby-arm-right": {
+     "deg": -180,
+     "dx": 46,
+     "dy": -66,
+     "sx": 1.3,
+     "sy": 1.3
+    }
+   },
+   "fallen": {
+    "turn": -96,
+    "pose": {
+     "baby-hip": {
+      "deg": 6
+     },
+     "baby-head": {
+      "deg": 12
+     }
     }
    }
   },
   "grown": {
    "about": "Stands on two thick legs and looks at the viewer, a bit to the left. The arm at the left is raised with an open paw, the arm at the right hangs down. The python tail starts at the right behind its hip, runs over the ground and rises up like an S, as high as its head.",
    "box": [
-    205,
-    0,
-    660,
-    490
+    180,
+    -20,
+    690,
+    510
    ],
    "joints": {
     "grown-all": {
@@ -401,6 +442,44 @@
      },
      "sleep": {
       "deg": -20
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "grown-pupil-left",
+      "grown-pupil-right"
+     ],
+     "at": [
+      452,
+      219
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
+     }
+    },
+    "grown-lids": {
+     "what": "Both heavy eyelids. dy<0 opens its eyes wide, dy>0 makes it look sleepy.",
+     "ids": [
+      "grown-brow-left",
+      "grown-brow-right"
+     ],
+     "at": [
+      452,
+      205
+     ],
+     "range": {
+      "dy": [
+       -6,
+       4
+      ]
      }
     },
     "grown-arm-left": {
@@ -621,7 +700,7 @@
    },
    "raise": {
     "grown-arm-right": {
-     "deg": -70
+     "deg": -95
     },
     "grown-forearm-right": {
      "deg": -60
@@ -631,10 +710,10 @@
   "last": {
    "about": "Its tail has grown into a giant wave: it lies on the ground as a board, rises at the right and curls over its head, with roots at the crest like fingers of foam. The panda rides on it, wide and low on two bent legs, faces left, one arm stretched forward and the other up behind it. One half of its face is white, the other black, and its eyes only glow.",
    "box": [
-    640,
-    -70,
-    620,
-    540
+    624,
+    -96,
+    651,
+    567
    ],
    "joints": {
     "last-all": {
@@ -763,6 +842,27 @@
      },
      "sleep": {
       "deg": 14
+     }
+    },
+    "last-look": {
+     "what": "Both pupils: where it looks.",
+     "ids": [
+      "last-pupil-left",
+      "last-pupil-right"
+     ],
+     "at": [
+      847,
+      236
+     ],
+     "range": {
+      "dx": [
+       -4,
+       4
+      ],
+      "dy": [
+       -4,
+       4
+      ]
      }
     },
     "last-arm-left": {
@@ -961,12 +1061,29 @@
    },
    "raise": {
     "last-arm-left": {
-     "deg": 15,
-     "dx": -10,
-     "dy": -5
+     "deg": 25,
+     "dx": -50,
+     "dy": -30
     },
     "last-forearm-left": {
-     "deg": 50
+     "deg": 15
+    }
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-hip": {
+      "deg": 6
+     },
+     "last-arm-left": {
+      "deg": 32
+     },
+     "last-wave-top": {
+      "deg": -29
+     },
+     "last-crest": {
+      "deg": 22
+     }
     }
    }
   }

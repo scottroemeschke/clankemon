@@ -4,10 +4,10 @@
   "baby": {
    "about": "Sits low on four stubby legs, looks to the left and at the viewer. A pearl of light balances on top of its big head. The big claw reaches out to the left, the tiny claw lies on its belly.",
    "box": [
-    10,
-    140,
-    320,
-    320
+    2,
+    124,
+    336,
+    336
    ],
    "joints": {
     "baby-all": {
@@ -206,6 +206,45 @@
        4
       ]
      }
+    },
+    "baby-leg-1": {
+     "what": "The tiny front leg on the left. deg>0 kicks it forward.",
+     "at": [
+      122,
+      412
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "baby-leg-4": {
+     "what": "The tiny back leg on the right. deg<0 kicks it backward.",
+     "at": [
+      222,
+      412
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "baby-claw-tiny-c-pinch": {
+     "what": "The finger of the tiny claw. deg>0 opens it.",
+     "at": [
+      178,
+      418
+     ],
+     "range": {
+      "deg": [
+       -10,
+       20
+      ]
+     }
     }
    },
    "switches": {
@@ -246,19 +285,36 @@
    },
    "raise": {
     "baby-claw-big": {
-     "deg": 60,
-     "dx": -35,
-     "dy": -10
+     "deg": 56,
+     "dx": -34,
+     "dy": -42
+    }
+   },
+   "fallen": {
+    "turn": -168,
+    "pose": {
+     "baby-hip": {
+      "deg": 5
+     },
+     "baby-head": {
+      "deg": 40
+     },
+     "baby-tuft": {
+      "deg": -12
+     },
+     "baby-claw-big": {
+      "deg": -60
+     }
     }
    }
   },
   "grown": {
    "about": "Stands on four pointed legs with its chest up, and looks to the left. The big claw is held in front like a shield. The tiny claw holds a glowing pearl at its chest. Its mane of light streams to the right and leaves faded copies behind.",
    "box": [
-    255,
-    10,
-    520,
-    455
+    248,
+    -2,
+    542,
+    467
    ],
    "joints": {
     "grown-all": {
@@ -570,6 +626,84 @@
      "sleep": {
       "dy": 2
      }
+    },
+    "grown-leg-2": {
+     "what": "The second front leg, from the body. deg>0 lifts it forward.",
+     "at": [
+      505,
+      352
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-leg-2-shin": {
+     "what": "Its lower half. deg>0 stretches the tip forward (left).",
+     "at": [
+      490,
+      382
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-leg-3": {
+     "what": "The third leg, from the body. deg<0 lifts it backward.",
+     "at": [
+      566,
+      350
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-leg-3-shin": {
+     "what": "Its lower half. deg<0 stretches the tip backward (right).",
+     "at": [
+      580,
+      380
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-leg-4-shin": {
+     "what": "The lower half of the back leg. deg<0 stretches the tip backward (right).",
+     "at": [
+      645,
+      374
+     ],
+     "range": {
+      "deg": [
+       -20,
+       20
+      ]
+     }
+    },
+    "grown-claw-tiny-c-pinch": {
+     "what": "The finger of the tiny claw. deg<0 opens it.",
+     "at": [
+      446,
+      312
+     ],
+     "range": {
+      "deg": [
+       -30,
+       10
+      ]
+     }
     }
    },
    "switches": {
@@ -618,15 +752,53 @@
     "grown-claw-big-hand": {
      "deg": -20
     }
+   },
+   "fallen": {
+    "turn": 168,
+    "pose": {
+     "grown-hip": {
+      "deg": 0
+     },
+     "grown-head": {
+      "deg": -58,
+      "dy": 22,
+      "dx": -6
+     },
+     "grown-mane": {
+      "deg": 66,
+      "sy": 0.62
+     },
+     "grown-claw-big": {
+      "deg": -62
+     },
+     "grown-claw-big-hand": {
+      "deg": -10
+     },
+     "grown-tail": {
+      "deg": 30
+     },
+     "grown-leg-1": {
+      "deg": 20
+     },
+     "grown-leg-2": {
+      "deg": 10
+     },
+     "grown-leg-3": {
+      "deg": -10
+     },
+     "grown-leg-4": {
+      "deg": -20
+     }
+    }
    }
   },
   "last": {
    "about": "Crouches on four long legs and stares at the viewer, head low. The real claw is planted on the ground at the left. The tiny claw on the right holds a pearl that projects a giant claw of light over it.",
    "box": [
-    665,
-    -40,
-    545,
-    510
+    658,
+    -60,
+    570,
+    530
    ],
    "joints": {
     "last-all": {
@@ -821,6 +993,10 @@
        0.85,
        1.07
       ]
+     },
+     "sleep": {
+      "sx": 0.05,
+      "sy": 0.05
      }
     },
     "last-holo-pinch": {
@@ -908,6 +1084,58 @@
        10
       ]
      }
+    },
+    "last-claw-big-hand": {
+     "what": "The real claw from the wrist. deg<0 tips it to the left.",
+     "at": [
+      832,
+      430
+     ],
+     "range": {
+      "deg": [
+       -15,
+       15
+      ]
+     }
+    },
+    "last-claw-tiny-c-pinch": {
+     "what": "The finger of the tiny claw. deg<0 opens it.",
+     "at": [
+      985,
+      304
+     ],
+     "range": {
+      "deg": [
+       -20,
+       10
+      ]
+     }
+    },
+    "last-leg-2": {
+     "what": "The inner leg on the left. deg>0 lifts it.",
+     "at": [
+      890,
+      350
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
+    },
+    "last-leg-3": {
+     "what": "The inner leg on the right. deg<0 lifts it.",
+     "at": [
+      985,
+      345
+     ],
+     "range": {
+      "deg": [
+       -10,
+       10
+      ]
+     }
     }
    },
    "switches": {
@@ -944,7 +1172,6 @@
     }
    },
    "asleep": [
-    "claw-off",
     "calm"
    ],
    "ideas": {
@@ -956,15 +1183,50 @@
     "sleeping": "The claw of light goes out, hip sinks between the legs, chin on the ground, body breathes slowly."
    },
    "raise": {
-    "last-claw-big": {
-     "deg": 150,
-     "dx": -105,
-     "dy": -50,
-     "sy": 1.3
+    "last-holo-claw": {
+     "deg": -24,
+     "sx": 1.06,
+     "sy": 1.08
     },
     "last-claw-tiny": {
      "deg": -6,
      "sy": 1.03
+    }
+   },
+   "fallen": {
+    "turn": 180,
+    "pose": {
+     "last-hip": {
+      "deg": 0
+     },
+     "last-head": {
+      "dy": 20,
+      "deg": 12
+     },
+     "last-mane": {
+      "sx": 1,
+      "sy": 0.8
+     },
+     "last-claw-tiny": {
+      "deg": 0
+     },
+     "last-holo-claw": {
+      "deg": 62,
+      "sx": 0.8,
+      "sy": 0.8
+     },
+     "last-claw-big": {
+      "deg": -14
+     },
+     "last-leg-1": {
+      "deg": 20
+     },
+     "last-leg-4": {
+      "deg": -20
+     },
+     "last-leg-4-shin": {
+      "deg": 20
+     }
     }
    }
   }

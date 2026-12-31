@@ -4,10 +4,10 @@
   "baby": {
    "about": "Stands upright on two very short legs with little iron hooves, in front of its thick tail. It looks at the viewer, a bit to the left. Its arms are stretched out to both sides for balance. Nothing in its hands.",
    "box": [
-    20,
-    150,
-    300,
-    330
+    8,
+    146,
+    314,
+    334
    ],
    "joints": {
     "baby-all": {
@@ -147,6 +147,40 @@
       "deg": -8
      }
     },
+    "baby-look": {
+     "what": "Both pupils: where it looks. dx<0 looks left, dy<0 up.",
+     "ids": [
+      "baby-pupil-far",
+      "baby-pupil-near"
+     ],
+     "at": [
+      152,
+      315
+     ],
+     "range": {
+      "dx": [
+       -6,
+       6
+      ],
+      "dy": [
+       -6,
+       5
+      ]
+     }
+    },
+    "baby-brows": {
+     "what": "Both small brows. dy<0 lifts them: surprised.",
+     "at": [
+      148,
+      280
+     ],
+     "range": {
+      "dy": [
+       -6,
+       3
+      ]
+     }
+    },
     "baby-arm-far": {
      "what": "The left arm, stretched out to the left. deg>0 lifts the hand, deg<0 lowers it.",
      "at": [
@@ -221,19 +255,36 @@
    },
    "raise": {
     "baby-arm-far": {
-     "deg": 45,
+     "deg": 41,
      "dx": -30,
      "sx": 1.4
+    }
+   },
+   "fallen": {
+    "turn": 96,
+    "pose": {
+     "baby-head": {
+      "deg": 10
+     },
+     "baby-arm-far": {
+      "deg": -30
+     },
+     "baby-arm-near": {
+      "deg": -10
+     },
+     "baby-ear-near": {
+      "deg": -40
+     }
     }
    }
   },
   "grown": {
    "about": "Stands upright on two legs with iron hooves, chest out, looking to the left and a bit at the viewer with a crooked smile. The right hand is on its hip. The left hand is up in front of it, with the claws open. Nothing in its hands.",
    "box": [
-    325,
-    0,
-    430,
-    480
+    308,
+    -8,
+    447,
+    488
    ],
    "joints": {
     "grown-all": {
@@ -303,6 +354,40 @@
      "follows": {
       "joint": "grown-hip",
       "dy": 1
+     }
+    },
+    "grown-shin-far": {
+     "what": "The left lower leg with its hoof, from the knee. deg>0 swings the hoof forward (left), deg<0 back. dy<0 lifts it. 0 while it stands on it.",
+     "at": [
+      482,
+      372
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "grown-shin-near": {
+     "what": "The right lower leg with its hoof, from the knee. deg<0 swings the hoof back (right), deg>0 forward. dy<0 lifts it. 0 while it stands on it.",
+     "at": [
+      560,
+      374
+     ],
+     "range": {
+      "deg": [
+       -24,
+       24
+      ],
+      "dy": [
+       -14,
+       0
+      ]
      }
     },
     "grown-body": {
@@ -386,6 +471,27 @@
      },
      "sleep": {
       "deg": -6
+     }
+    },
+    "grown-look": {
+     "what": "Both pupils: where it looks. dx<0 looks left, dy<0 up.",
+     "ids": [
+      "grown-pupil-far",
+      "grown-pupil-near"
+     ],
+     "at": [
+      470,
+      205
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -4,
+       4
+      ]
      }
     },
     "grown-ear-far": {
@@ -556,19 +662,46 @@
    ],
    "raise": {
     "grown-arm-far": {
-     "deg": 40,
-     "dx": -45,
-     "sx": 1.1
+     "deg": 62,
+     "dx": -38,
+     "dy": -8,
+     "sx": 1.2
+    },
+    "grown-forearm-far": {
+     "deg": -17
+    }
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "grown-hip": {
+      "deg": 6
+     },
+     "grown-antlers": {
+      "deg": -5
+     },
+     "grown-ear-far": {
+      "deg": 14
+     },
+     "grown-arm-far": {
+      "deg": 45
+     },
+     "grown-tail": {
+      "deg": 75
+     },
+     "grown-tail-tip": {
+      "deg": 66
+     }
     }
    }
   },
   "last": {
    "about": "Stands up tall on two legs, legs apart, facing the viewer, with the head lowered. Huge antlers go out to both sides, and their tips are red-hot. Its chest is a cage of iron ribs with fire behind it. Both arms hang away from its body, with iron claws. Nothing in its hands.",
    "box": [
-    655,
-    -50,
-    580,
-    530
+    648,
+    -72,
+    592,
+    552
    ],
    "joints": {
     "last-all": {
@@ -637,6 +770,40 @@
      "follows": {
       "joint": "last-hip",
       "dy": 1
+     }
+    },
+    "last-shin-far": {
+     "what": "The left lower leg with its hoof. dy<0 lifts it, deg>0 swings it out to the left. 0 while it stands on it.",
+     "at": [
+      872,
+      390
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "dy": [
+       -14,
+       0
+      ]
+     }
+    },
+    "last-shin-near": {
+     "what": "The right lower leg with its hoof. dy<0 lifts it, deg<0 swings it out to the right. 0 while it stands on it.",
+     "at": [
+      1010,
+      390
+     ],
+     "range": {
+      "deg": [
+       -16,
+       16
+      ],
+      "dy": [
+       -14,
+       0
+      ]
      }
     },
     "last-body": {
@@ -748,6 +915,26 @@
      },
      "sleep": {
       "deg": 5
+     }
+    },
+    "last-look": {
+     "what": "Both pupils: where it looks. dx<0 looks left, dy<0 up.",
+     "ids": [
+      "last-pupil"
+     ],
+     "at": [
+      936,
+      180
+     ],
+     "range": {
+      "dx": [
+       -5,
+       5
+      ],
+      "dy": [
+       -3,
+       3
+      ]
      }
     },
     "last-ear-far": {
@@ -930,10 +1117,43 @@
    ],
    "raise": {
     "last-arm-far": {
-     "deg": 60
+     "deg": 64,
+     "dx": 20
     },
     "last-forearm-far": {
-     "deg": 50
+     "deg": 40
+    }
+   },
+   "fallen": {
+    "turn": -90,
+    "pose": {
+     "last-antler-far": {
+      "deg": 46
+     },
+     "last-antler-near": {
+      "deg": -36
+     },
+     "last-arm-far": {
+      "deg": -16
+     },
+     "last-forearm-far": {
+      "deg": -26
+     },
+     "last-arm-near": {
+      "deg": 26
+     },
+     "last-forearm-near": {
+      "deg": 34
+     },
+     "last-head": {
+      "deg": -12
+     },
+     "last-tail": {
+      "deg": 58
+     },
+     "last-tail-tip": {
+      "deg": 64
+     }
     }
    }
   }
