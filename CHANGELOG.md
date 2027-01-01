@@ -8,7 +8,7 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 
 **What's in it:**
 
-- **More than 1,100 creatures** to find, with everything they grow into and their children. Each kind has its own work, egg, movements, chirp and dream.
+- **More than 1,150 creatures** to find, with everything they grow into and their children. Each kind has its own work, egg, movements, chirp and dream.
 - **It tells you when your agent needs you.** It raises its hand when your agent waits for a permission or ends with a question. One click opens that agent.
 - **What you work on decides what you find.** New ones come before repeats.
 - **You start the big moments.** When an egg is ready to hatch, or a clankemon to evolve or breed, a button waits for your click, on your desktop and in the window.

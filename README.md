@@ -2,7 +2,7 @@
 
 ![Seven creatures in a row: a dog made of tennis balls, a small rhino, a panther in spider webs, a small cat, a folded paper fox, a small dog and a stitched platypus](docs/images/readme.png)
 
-**Clankemon hatches small animated creatures on your desktop while your coding agent works, and you collect them.** It was a random idea, slopped together by one person and a pile of AI agents: more than 1,100 creatures that nobody asked for. See them move at [clankemon.dev](https://clankemon.dev).
+**Clankemon hatches small animated creatures on your desktop while your coding agent works, and you collect them.** It was a random idea, slopped together by one person and a pile of AI agents: more than 1,150 creatures that nobody asked for. See them move at [clankemon.dev](https://clankemon.dev).
 
 ## What it does
 
@@ -73,7 +73,7 @@ cargo run --release -p clankemon -- --demo 40  # pretends 40 days, and saves not
 
 - **[CONTRIBUTING.md](CONTRIBUTING.md):** what helps most, and how to report a problem. Security problems: [SECURITY.md](SECURITY.md).
 - **[AGENTS.md](AGENTS.md):** what's where and which rules count.
-- **[A new creature](docs/new-creatures.md),** if more than 1,100 aren't enough.
+- **[A new creature](docs/new-creatures.md),** if more than 1,150 aren't enough.
 - **[The docs](docs/program/README.md):** how each part works, [what we decided](docs/decisions.md), and [what's missing](docs/roadmap.md).
 - **[anime/](anime/README.md):** a short anime about five of them, and how we made it, with the prompts.
 - **[hub/](hub/README.md):** a page on your own computer for reading the docs and commenting on them, so that your agent changes them.
