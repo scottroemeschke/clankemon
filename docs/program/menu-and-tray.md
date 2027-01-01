@@ -14,7 +14,7 @@
 | **Change** | Opens [the chooser](window.md#the-chooser), to take another clankemon | Works |
 | **On your desktop** | *Show the egg while it matures*, or always your clankemon | Works |
 | **Evolution** | Baby, Evolved or Final form. What it hasn't reached is greyed out | Works |
-| **Size** | Small, Normal, Large or Very large | Works |
+| **Size** | Tiny, Small, Normal, Large, Very large or [Huge](desktop.md#tiny-and-huge) | Works |
 | **Background** | None, Light or Dark | Works |
 | **Quiet for an hour,** or **Quiet until tomorrow** | [A break from it](#quiet-for-a-while). While it's quiet, there's one line instead: *Quiet until 15:40. Turn off* | Works. We tried it on Windows |
 | **Always on top** | On at first | Works |
@@ -50,11 +50,12 @@
 |---|---|
 | **Sounds** | None comes by itself, no chirp and no music |
 | **Bubbles** | None. They don't come later either, because *Home* shows what's new |
-| **Hatching, growing up, dreams, lights out** | They wait until it's over |
+| **Hatching, growing up, lights out** | No bubble with the button. In [the window](window.md), you can still click it |
+| **Dreams** | They wait until it's over |
 | **An agent needs you,** or has a question | It raises its hand, with the "!" and the orange dot in the tray. There's no bubble and no sound |
 
 - **One kind of bubble still comes:** when [your clankemon can't be saved](saving.md#when-it-cant-save), or [are from a copy](saving.md#when-it-had-to-take-a-copy). It has no sound.
-- **What you click on still works:** the speaker plays, and *Hatch now* hatches the egg, without a sound or a bubble. If it can't find the window of a session, it says so.
+- **What you click on still works:** the speaker plays, and *Hatch*, *Evolve* and *Breed* in the window do what they say, without a sound or a bubble. If it can't find the window of a session, it says so.
 - **It goes on after a restart.**
 - **After midnight, *until tomorrow* is the same morning.** After 5, it's the next one, because nobody wants a break of a few minutes.
 

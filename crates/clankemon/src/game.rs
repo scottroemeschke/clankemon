@@ -119,10 +119,10 @@ impl Pulse {
 
 impl EventEmitter<News> for Game {}
 
-/// You don't want to wait until this egg hatches by itself.
-pub struct HatchNow(pub Id);
+/// You clicked on the button for something that was [ready](crate::ready).
+pub struct PlayNow(pub News);
 
-impl EventEmitter<HatchNow> for Game {}
+impl EventEmitter<PlayNow> for Game {}
 
 /// You started the program again, so you want to see its window.
 pub struct ShowWindow;
@@ -519,9 +519,9 @@ impl Game {
         Ok(old)
     }
 
-    /// Hatches it on your desktop, also when it would rather wait for a better moment.
-    pub fn hatch_now(&mut self, egg: Id, cx: &mut Context<Self>) {
-        cx.emit(HatchNow(egg));
+    /// You clicked, so now it happens on your desktop.
+    pub fn play_now(&mut self, moment: News, cx: &mut Context<Self>) {
+        cx.emit(PlayNow(moment));
     }
 
     /// You changed what's written down.

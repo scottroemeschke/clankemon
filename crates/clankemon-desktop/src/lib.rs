@@ -126,6 +126,17 @@ pub struct Spot {
     pub text: f32,
 }
 
+/// How it's stacked with the windows of other programs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Layer {
+    /// Above all of them.
+    Top,
+    /// Like any other window.
+    Normal,
+    /// Below all of them, but above what's on the desktop.
+    Behind,
+}
+
 /// One of your screens, in the same pixels as [`Spot`].
 #[derive(Clone, Debug, PartialEq)]
 pub struct Monitor {

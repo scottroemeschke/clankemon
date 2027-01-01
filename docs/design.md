@@ -5,7 +5,7 @@
 ## The core ideas
 
 1. **Your work decides what you find.** Write tests, and you find testing clankemon.
-2. **You just work.** Eggs, hatching and growing up come by themselves. Daily limits make sure that working late brings almost nothing extra.
+2. **You just work.** Eggs come by themselves, and hatching and growing up take one click. Daily limits make sure that working late brings almost nothing extra.
 3. **Your collection is a diary.** Each one remembers when you found it, and with which kind of work.
 4. **Two can have a child.** So there's always a next pair to try.
 5. **Nothing is ever lost.** Nobody starves, no egg goes bad, and there are no streaks to break.
@@ -17,9 +17,9 @@
 1. **In the morning,** a baby sits on your desktop, for the third day now. Your agent finishes a few turns, and it gets experience.
 2. **Around eleven,** you find an egg. No other egg is maturing, so it starts right away.
 3. **You just go on.** After a while, it gives a first hint: something in there is crackling.
-4. **After lunch,** the baby reaches level 10. With the next finished turn, it grows up in a pillar of light, and calls.
+4. **After lunch,** the baby reaches level 10. After the next finished turn, you click *Evolve*. It grows up in a pillar of light, and calls.
 5. **Now it's old enough, so you put a second one next to it.** In a day or so, there may be an egg.
-6. **Before you stop,** the shell cracks, and somebody new is there. All of this took you two minutes.
+6. **Before you stop,** the egg is ready. You click *Hatch*, the shell cracks, and somebody new is there. All of this took you two minutes.
 
 ## What there is to find
 
@@ -109,7 +109,7 @@ What each one means is in `crates/clankemon-core/data/categories.toml`. The AI m
 
 **Hatching, growing up, a dream and the lights out all follow these:**
 
-- **You have to see it.** It waits while an agent needs you, something is in full screen, or you want it to be quiet.
+- **You have to see it.** Hatching, growing up and the lights out wait for your click, for as long as it takes. A dream waits while an agent needs you, something is in full screen, or you want it to be quiet.
 - **You feel it coming.** First it gathers its strength, then there's a short pause, and then it happens.
 - **It's also good the 50th time.** So it's short, and has no joke that gets old.
 - **It needs no new drawings.** We move, resize and color what's there, and use light.

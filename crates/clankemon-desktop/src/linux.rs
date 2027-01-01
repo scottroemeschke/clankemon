@@ -16,7 +16,7 @@ use gpui::{Bounds, Point, Window, point, size};
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 
 use crate::{
-    Entry, Monitor, Near, Spot, TRAY_ICON, linux_settings,
+    Entry, Layer, Monitor, Near, Spot, TRAY_ICON, linux_settings,
     linux_tray::Tray,
     linux_x11::{Mouse, Part, screen_at, solid_parts, without_panels, x},
 };
@@ -119,7 +119,7 @@ impl Desktop {
     pub fn hide_from_captures(&self, _: bool) {}
 
     /// A window that the desktop doesn't manage is always above the others.
-    pub fn keep_on_top(&self, _: bool) {}
+    pub fn stack(&mut self, _: Layer) {}
 
     pub fn menu(&self, _: &[Entry]) -> Option<Menu> {
         None

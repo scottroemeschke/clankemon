@@ -6,15 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#15132b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0b1e" media="(prefers-color-scheme: dark)">
-<title>Clankemon: hatch, collect, and breed animated digital pets as you work in your coding harness of choice</title>
-<meta name="description" content="Hatch, collect, and breed animated digital pets as you work in your coding harness of choice. Free and open source, for Windows, Mac and Linux.">
+<title>Clankemon: hatch, collect, and pair up animated digital pets as you work in your coding harness of choice</title>
+<meta name="description" content="Hatch, collect, and pair up animated digital pets as you work in your coding harness of choice. Free and open source, for Windows, Mac and Linux.">
 <link rel="canonical" href="https://clankemon.dev/">
 <!-- What people see when somebody shares the address. `clankemon-tools pictures share` makes the picture. -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clankemon.dev/">
 <meta property="og:site_name" content="Clankemon">
 <meta property="og:title" content="Clankemon">
-<meta property="og:description" content="Hatch, collect, and breed animated digital pets as you work in your coding harness of choice.">
+<meta property="og:description" content="Hatch, collect, and pair up animated digital pets as you work in your coding harness of choice.">
 <meta property="og:image" content="https://clankemon.dev/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
 // The name is also in <title>, in the description above, and in the text for people without JavaScript.
 // ─────────────────────────────────────────────────────────────────────────────
 const SITE = {
-  headline: 'Hatch, collect, and breed animated digital pets as you work in your coding harness of choice.',   // for the picture that's shared (`clankemon-tools pictures share`). It's also in <title>, and the longer one is in <h1> below
+  headline: 'Hatch, collect, and pair up animated digital pets as you work in your coding harness of choice.',   // for the picture that's shared (`clankemon-tools pictures share`). It's also in <title>, and the longer one is in <h1> below
   name: 'Clankemon',   // the program
   one: 'clankemon',     // one creature
   many: 'clankemon',   // several
@@ -131,10 +131,60 @@ a{color:inherit}
 .top nav{display:flex;gap:6px;align-items:center}
 .top .btn{min-height:46px;font-size:1rem;margin-left:8px}
 
+/* The buttons for the big moments, with the same motion as in the program (crates/clankemon/src/lively.rs). `.fun` is
+   around the button: Hatch hops as if something inside wants out, Evolve charges up, and Breed has a heartbeat.
+   Nothing flashes. With less motion, they only glow. */
+.fun{--glow:#ffdf9a;position:relative;isolation:isolate;display:inline-flex;--r:10px}
+.fun[data-fun=evolve]{--glow:#ffd567}.fun[data-fun=breed]{--glow:#ff7fb2}
+.fun>button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em}
+.fun .ico{width:1.15em;height:1.15em;flex:none;overflow:visible;position:relative;z-index:1}.fun>button span{position:relative;z-index:1}
+.fun::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:var(--r);box-shadow:0 0 16px 3px var(--glow);opacity:.5}
+.fun[data-fun=evolve]::before{box-shadow:0 0 14px 4px var(--glow),0 0 32px 8px #8b7cf6}
+.fun .shine{position:absolute;inset:0;overflow:hidden;border-radius:inherit}.fun .shine::before{content:"";position:absolute;inset:0 auto 0 0;width:36%;background:linear-gradient(90deg,#fff0,#fff8,#fff0);transform:translateX(-110%)}
+.fun .bit{position:absolute;left:var(--from);top:50%;width:var(--w);height:var(--w);margin:calc(var(--w)/-2);z-index:-1;opacity:0;pointer-events:none;fill:var(--c)}
+.fun[data-fun=breed] .bit{z-index:2}
+.fun .beams{position:absolute;left:50%;top:50%;width:170px;aspect-ratio:1;margin:-85px;z-index:-3;border-radius:50%;opacity:.45;pointer-events:none;background:repeating-conic-gradient(#ffd567 0 15deg,#0000 15deg 30deg,#ffd567 30deg 38deg,#0000 38deg 60deg);-webkit-mask-image:radial-gradient(closest-side,#000 25%,#0000);mask-image:radial-gradient(closest-side,#000 25%,#0000)}
+.fun .gather{position:absolute;inset:-14px;z-index:-1;border:1.5px solid #ffe39a;border-radius:calc(var(--r) + 14px);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .fun[data-fun=hatch]>button{animation:fun-hop 3.2s infinite}.fun[data-fun=hatch] .ico{animation:fun-wobble 3.2s infinite}
+  .fun[data-fun=hatch]::before{animation:fun-warm 3.2s infinite}.fun[data-fun=hatch] .bit{animation:fun-pop 3.2s linear infinite}.fun[data-fun=hatch] .shine::before{animation:fun-shine-late 3.2s linear infinite}
+  .fun[data-fun=evolve]::before{animation:fun-charge 3.2s infinite}.fun[data-fun=evolve] .beams{animation:fun-turn 19.2s linear infinite,fun-beam 3.2s infinite}
+  .fun[data-fun=evolve] .gather{animation:fun-gather 1.6s linear infinite}.fun .gather+.gather{animation-delay:-.8s!important}
+  .fun[data-fun=evolve] .bit{animation:fun-rise 1.6s var(--late) ease-in infinite}.fun[data-fun=evolve] .up{animation:fun-lift 1.6s infinite}.fun[data-fun=evolve] .tw{animation:fun-twinkle 1.6s infinite}.fun[data-fun=evolve] .shine::before{animation:fun-shine 1.6s linear infinite}
+  .fun[data-fun=breed]::before{animation:fun-beat-glow 1.6s infinite}.fun[data-fun=breed] .ico{animation:fun-beat 1.6s infinite}
+  .fun[data-fun=breed] .bit{animation:fun-float 2.4s var(--late) linear infinite}.fun[data-fun=breed] .shine::before{animation:fun-shine-late 4.8s linear infinite}
+}
+.fun .up,.fun .tw{transform-box:fill-box;transform-origin:center}
+@keyframes fun-hop{0%,32%,61%,to{translate:0;scale:1}37%{scale:1.01 1.07}43%{translate:0 -5px}47%{translate:0;scale:1.05 .95}54%{translate:0 -2.5px;scale:1}58%{translate:0;scale:1.03 .97}}
+@keyframes fun-wobble{0%,32%,to{rotate:0deg}4%{rotate:16deg}9%{rotate:-15deg}14%{rotate:12deg}19%{rotate:-9deg}25%{rotate:5deg}}
+@keyframes fun-warm{0%,28%,82%,to{opacity:.35}55%{opacity:.8}}
+@keyframes fun-pop{0%,40%{opacity:0;transform:translate(0,-6px)}44%{opacity:1}57%{opacity:1;transform:translate(var(--x),calc(-6px - var(--up))) rotate(var(--turn))}75%,to{opacity:0;transform:translate(calc(var(--x)*1.8),calc(-6px - var(--up)*.5)) rotate(calc(var(--turn)*2))}}
+@keyframes fun-shine{0%{transform:translateX(-110%)}65%,to{transform:translateX(290%)}}
+@keyframes fun-shine-late{0%,68%{transform:translateX(-110%)}95%,to{transform:translateX(290%)}}
+@keyframes fun-charge{0%,to{opacity:.25}75%{opacity:1}}
+@keyframes fun-beam{0%,to{opacity:.35}75%{opacity:.8}}
+@keyframes fun-turn{to{rotate:360deg}}
+@keyframes fun-gather{0%{opacity:0;transform:none}50%{opacity:.6}to{opacity:0;transform:scale(.82,.62)}}
+@keyframes fun-rise{0%{opacity:0;transform:translateY(20px)}50%{opacity:1}to{opacity:0;transform:translateY(-46px)}}
+@keyframes fun-lift{0%,80%,to{transform:none}40%{transform:translateY(-1.6px)}}
+@keyframes fun-twinkle{0%,to{transform:scale(1)}50%{transform:scale(.15)}}
+@keyframes fun-beat{0%,34%,to{scale:1}9%{scale:1.26}17%{scale:1.03}24%{scale:1.18}}
+@keyframes fun-beat-glow{0%,34%,to{opacity:.35}9%{opacity:.9}17%{opacity:.5}24%{opacity:.75}}
+@keyframes fun-float{0%{opacity:0;transform:translate(0,-8px)}20%{opacity:1;transform:translate(4px,-15px)}50%{opacity:1;transform:translate(0,-25px)}75%{transform:translate(-4px,-33px)}to{opacity:0;transform:translate(0,-42px)}}
+/* The bubble of the program, above whoever is ready. What happens then waits for your click, as it does there. */
+.stage>.offer{z-index:6;left:var(--at,50%);bottom:var(--over);translate:-50% 0;display:flex;align-items:center;gap:16px;padding:9px 10px 9px 15px;border-radius:12px;background:#1d1d2b;border:1.5px solid #4a4870;color:#fff;box-shadow:0 8px 24px #0006;pointer-events:auto;white-space:nowrap;line-height:1.25;font-size:1rem;transition:opacity .2s}
+.stage>.offer b{display:block;font-weight:700}.stage>.offer small{color:#b4b0cf;font-size:.86em}
+.stage>.offer[hidden]{display:none}
+.offer .fun>button{min-height:44px;padding:0 1em;border:0;border-radius:var(--r);background:var(--yolk);color:var(--on-yolk);font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}.offer .fun[data-fun=breed]>button{background:#ff7fb2;color:#2d1433}
+.offer .fun>button:hover{filter:brightness(1.06)}.offer .fun>button:active{filter:brightness(.93)}
+.ctl .again[data-off]{visibility:hidden}
+#grow .offer{--over:calc(var(--floor) + var(--top)*var(--k)*1cqh + 12px)}#breed .offer{--over:90cqh}
+
 /* The top: one picture, the egg that hatches, next to the headline. */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,33vw,460px);gap:24px clamp(16px,3vw,48px);align-items:end;padding-block:clamp(20px,3.4vw,52px) clamp(56px,7vw,104px)}
 /* The name is the title, and the sentence under it is part of the same headline. */
 h1 .name{display:block;font-size:clamp(3.4rem,8vw,7.2rem);line-height:.86;letter-spacing:-.045em}
+h1 .pair{color:var(--pink)}
 h1 .pitch{display:block;font-size:clamp(1.3rem,2.25vw,2.05rem);line-height:1.14;letter-spacing:-.02em;font-weight:700;max-width:29ch;margin-top:.55em;text-wrap:balance}
 .gh{width:1.25em;height:1.25em;flex:none}
 .sys{display:none;width:1.1em;height:1.1em;flex:none}:root:not([data-os=Mac],[data-os=Linux]) .sys.windows,[data-os=Mac] .sys.mac,[data-os=Linux] .sys.lin{display:block}
@@ -156,7 +206,7 @@ h1 .pitch{display:block;font-size:clamp(1.3rem,2.25vw,2.05rem);line-height:1.14;
 .picker button{box-shadow:0 3px 0 var(--edge)}.picker button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
 .picker svg{width:20px;height:20px}
 .who.ask{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;color:var(--soft)}
-/* The egg waits, and wobbles now and then as if somebody's inside. The button below it rocks along, and is the
+/* The egg waits, and wobbles now and then as if somebody's inside. The button below it hops along, and is the
    warmest thing on the first screen. Pressed, it says "Hatching…" and then "Hatched", in the same place, and is
    then clearly nothing to press anymore. */
 #hatch{min-width:11.5rem;height:62px;padding:0 1.6em;border-radius:99px;border:2.5px solid #17142f;background:#ff7fb2;color:#2d1433;font:inherit;font-weight:800;font-size:1.45rem;letter-spacing:-.02em;cursor:pointer;box-shadow:0 5px 0 #a79fe0;transform-origin:50% 100%;transition:transform .18s var(--out),background-color var(--soft-time),color var(--soft-time),border-color var(--soft-time),box-shadow var(--soft-time)}
@@ -166,11 +216,11 @@ h1 .pitch{display:block;font-size:clamp(1.3rem,2.25vw,2.05rem);line-height:1.14;
 .nest .egg{transform-origin:50% 92%}.mine:not([data-waits]) .nest{cursor:default}.mine[data-waits] .nest{cursor:pointer}
 @keyframes rock{0%,15%,to{transform:rotate(0)}3%{transform:rotate(-5deg)}6%{transform:rotate(4.5deg)}9%{transform:rotate(-3deg)}12%{transform:rotate(1.5deg)}}
 @media (prefers-reduced-motion:no-preference){
-  .mine[data-waits] .nest .egg:not(.was),.mine[data-waits] #hatch{animation:rock 4.6s 1.2s infinite}
-  @media (hover:hover){.mine[data-waits] #hatch:hover{animation:none;transform:scale(1.07) rotate(-2deg)}}
-  .mine[data-waits] #hatch:active{animation:none}
+  .mine[data-waits] .nest .egg:not(.was){animation:rock 3.2s infinite}
+  @media (hover:hover){.mine[data-waits] #hatch:hover{transform:scale(1.07) rotate(-2deg)}}
 }
 .mine>.ctl{min-height:66px;align-items:center}
+.mine .fun{--r:99px}.mine:not([data-waits]) .fun :is(.bit,.shine,.ico),.mine:not([data-waits]) .fun::before{display:none}.mine:not([data-waits]) .fun>button{animation:none}
 .who{min-width:6.5ch;min-height:1.7rem;display:grid;place-items:center;text-align:center;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1}
 .mine>.note{text-align:center;color:var(--soft);font-size:.95rem;margin-top:8px}
 .mine>.ctl{display:flex;justify-content:center;gap:8px;margin-top:12px;min-height:40px}
@@ -754,7 +804,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   .fine{font-size:1rem;line-height:1.5}.fine h3{font-size:1.15rem;margin-bottom:14px}.fine p{margin-bottom:14px}.small{font-size:1rem;gap:10px;margin-top:26px;padding-top:22px}
   .stage{aspect-ratio:1/1;border-radius:18px}
   #watch{aspect-ratio:5/6;--k:.7}
-  #grow{aspect-ratio:1/1.12;--k:.86}#breed{aspect-ratio:1/1.2}.dusk{--k:.7}.dusk .ea{--x:54%;--y:66.5%}.dusk .eb{--x:36%;--y:33.5%}
+  #grow{aspect-ratio:1/1.12;--k:.86}#breed{aspect-ratio:1/1.2;margin-top:26px}.dusk{--k:.7}.dusk .ea{--x:54%;--y:66.5%}.dusk .eb{--x:36%;--y:33.5%}
   #breed .a,#breed .pa{--x:37%;--h:50;bottom:44%}#breed .pa{bottom:calc(44% - 8cqh)}#breed .b,#breed .pb{--x:60%;--h:44}#breed .egg{--x:19%;--h:23}
   .w-watch{left:4%;top:4%;width:92%}
   .win .lines{line-height:1.42;padding:.6em .9em}
@@ -787,7 +837,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 <main id="top">
 <div class="dawn night"><div class="hero wrap">
   <div class="hero-text">
-    <h1 id="headline"><span class="name">Clankemon</span><span class="unseen"> - </span><span class="pitch">Hatch, collect, and breed animated digital pets with just the right blend of cute, cool, and jank as you work in your coding harness of choice.</span></h1>
+    <h1 id="headline"><span class="name">Clankemon</span><span class="unseen"> - </span><span class="pitch">Hatch, collect, and <span class="pair">pair up</span> animated digital pets with just the right blend of cute, cool, and jank as you work in your coding harness of choice.</span></h1>
     <p class="many"><b>More than <span data-n="all">1,100</span> creatures with their own unique concepts, visuals, animations, sounds and eggs.</b> Small-batch slop, untouched by human hands.</p>
     <div class="cta">
       <a class="btn main" href="#load" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span class="os"><span>Download</span></span></a>
@@ -937,7 +987,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 <section class="dark night" aria-labelledby="h-breed"><div class="wrap">
   <div class="head">
     <h2 id="h-breed">Clankemon and the circle of life</h2>
-    <p>Add a second Clankemon to your screen, and eventually they'll decide to breed. Burning tokens has never been so romantic.</p>
+    <p>Add a second Clankemon to your screen, and eventually they'll decide to pair up. Burning tokens has never been so romantic.</p>
   </div>
   <div class="pairbox">
     <div class="stage bare" id="breed" role="img">
@@ -971,7 +1021,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 
 <section class="wrap app" id="app" aria-labelledby="h-app">
   <h2 id="h-app">The app</h2>
-  <div class="tabs" role="tablist" aria-labelledby="h-app" hidden><button type="button" role="tab" id="tab-menu" aria-controls="app-menu" aria-selected="true" tabindex="0">Right-click menu</button><button type="button" role="tab" id="tab-home" aria-controls="app-home" aria-selected="false" tabindex="-1">Home</button><button type="button" role="tab" id="tab-profile" aria-controls="app-profile" aria-selected="false" tabindex="-1">Profile</button><button type="button" role="tab" id="tab-breeding" aria-controls="app-breeding" aria-selected="false" tabindex="-1">Breeding</button><button type="button" role="tab" id="tab-collection" aria-controls="app-collection" aria-selected="false" tabindex="-1">Collection</button></div>
+  <div class="tabs" role="tablist" aria-labelledby="h-app" hidden><button type="button" role="tab" id="tab-menu" aria-controls="app-menu" aria-selected="true" tabindex="0">Right-click menu</button><button type="button" role="tab" id="tab-home" aria-controls="app-home" aria-selected="false" tabindex="-1">Home</button><button type="button" role="tab" id="tab-profile" aria-controls="app-profile" aria-selected="false" tabindex="-1">Profile</button><button type="button" role="tab" id="tab-breeding" aria-controls="app-breeding" aria-selected="false" tabindex="-1">Pairs</button><button type="button" role="tab" id="tab-collection" aria-controls="app-collection" aria-selected="false" tabindex="-1">Collection</button></div>
   <div class="panels">
     <figure role="tabpanel" id="app-menu" aria-labelledby="tab-menu">
       <div class="screen"><picture><source media="(max-width:620px)" srcset="app/menu-phone.webp" width="392" height="657"><img src="app/menu.webp" loading="lazy" decoding="async" width="1280" height="680" alt="Fetchador on the desktop with a bubble that says Claude Code needs you, and its right-click menu with two agents and what they are doing, View profile, Size, Background, Mute all sounds, Quit and more."></picture></div>
@@ -986,7 +1036,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
       <figcaption>The profile shows its level and evolutions.</figcaption>
     </figure>
     <figure role="tabpanel" id="app-breeding" aria-labelledby="tab-breeding">
-      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/breeding-phone.webp" width="546" height="530"><img src="app/breeding.webp" loading="lazy" decoding="async" width="1280" height="760" alt="Breeding: Kabaam and Platchwork are the current pair, with four of five hearts, and below them pairs that are not available yet."></picture></div>
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/breeding-phone.webp" width="546" height="530"><img src="app/breeding.webp" loading="lazy" decoding="async" width="1280" height="760" alt="Pairs: Kabaam and Platchwork are the current pair, with four of five hearts, and below them pairs that are not available yet."></picture></div>
       <figcaption>At five hearts, they make an egg.</figcaption>
     </figure>
     <figure role="tabpanel" id="app-collection" aria-labelledby="tab-collection">
@@ -1597,6 +1647,25 @@ try {
 } catch { const v = $('#film'); if (v) v.controls = true }
 
 // ── Clips ────────────────────────────────────────────────────────────────────
+// A button for a big moment: its icon, and what flies around it. How it all moves is in the styles, at `.fun`.
+const STAR = 'M8 0C8.9 5.2 10.8 7.1 16 8C10.8 8.9 8.9 10.8 8 16C7.1 10.8 5.2 8.9 0 8C5.2 7.1 7.1 5.2 8 0z', SHARD = 'M2 13L6.5 2L9 6.5L14 5L11 14L7.5 11z', HEART = 'M8 14.5C2.8 10.6 1 8.2 1 5.5C1 3.3 2.7 1.8 4.6 1.8c1.4 0 2.7.8 3.4 2c.7-1.2 2-2 3.4-2c1.9 0 3.6 1.5 3.6 3.7c0 2.7-1.8 5.1-7 9z'
+const ICONS = {
+  hatch: '<path d="M8 1.6C5.4 1.6 3.3 5.6 3.3 9a4.7 4.9 0 0 0 9.4 0C12.7 5.6 10.6 1.6 8 1.6z"/><path d="M3.6 8.6l2 1.5 1.6-2 1.7 2 1.6-2 1.9 1.4"/>',
+  evolve: '<g class="up"><path d="M6.5 14V4M2.5 8l4-4l4 4"/></g><g transform="translate(10.2 .2) scale(.36)"><path class="tw" fill="currentColor" stroke="none" d="' + STAR + '"/></g>',
+  breed: `<path d="${HEART}"/>`,
+}
+const BITS = {
+  hatch: [[0, 24], [1, 11], [2, 32], [0, 16], [1, 34], [2, 13], [0, 29], [1, 18]].map(([k, up], i) => { const side = i / 3.5 - 1; return [[STAR, SHARD, SHARD][k], `--from:${50 + side * 40}%;--w:${[11, 8, 7][k]}px;--c:${['var(--yolk)', '#fff3d6', '#b9e4d8'][k]};--x:${(side * 16).toFixed(1)}px;--up:${up}px;--turn:${(side * 140).toFixed()}deg`] }),
+  evolve: [6, 55, 30, 90, 18, 72, 42, 100].map((from, i) => [STAR, `--from:${from}%;--w:${[9, 6, 10, 8, 6, 10, 8, 9][i]}px;--c:${i % 3 === 1 ? '#b9aeff' : '#ffe39a'};--late:${-(i * 0.6) % 1.6}s`]),
+  breed: [12, 50, 85, 30, 68].map((from, i) => [HEART, `--from:${from}%;--w:${[10, 8, 11, 8, 9][i]}px;--c:${i % 2 ? '#ffb3d1' : '#ff7fb2'};--late:${-i * 0.96 % 2.4}s`]),
+}
+const fun = (button, kind) => {
+  const around = Object.assign(document.createElement('span'), { className: 'fun' })
+  around.dataset.fun = kind; button.replaceWith(around); around.append(button)
+  button.insertAdjacentHTML('afterbegin', `<i class="shine"></i><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[kind]}</svg>`)
+  around.insertAdjacentHTML('beforeend', (kind === 'evolve' ? '<i class="beams"></i><i class="gather"></i><i class="gather"></i>' : '') + BITS[kind].map(([path, style]) => `<svg class="bit" viewBox="0 0 16 16" style="${style}" aria-hidden="true"><path d="${path}"/></svg>`).join(''))
+}
+
 // A clip is a list of movements on one clock, in seconds. `line` moves an element, `cue` sets an attribute at a
 // moment, `scrub` drives animations that a drawing brought along, `each` is called with the time whenever it
 // changes, `music` names its tune and when that starts, and `calls` says who chirps when. `build` is called again for each new round, so a clip
@@ -1604,12 +1673,15 @@ try {
 // Its button is below it, in a place that's there from the start. `press` decides what the button does while nothing
 // plays, and `again` is what it says when the clip is over: a word, or a function that gives one. While it plays, its
 // stage has `data-plays`.
-function clip(name, stage, build, { ctl = $('.ctl', stage.nextElementSibling), press, first = 'Play', again: over = 'Play again', auto = true, blink = true } = {}) {
+// With `offer`, it doesn't start by itself: a bubble says what's ready, with the button from the program. `offer` is a
+// function that gives what the bubble says, or nothing when it isn't there.
+function clip(name, stage, build, { ctl = $('.ctl', stage.nextElementSibling), press, offer, first = 'Play', again: over = 'Play again', auto = true, blink = true } = {}) {
   let lines = [], cues = [], scrubs = [], eachs = [], chirps = [], music = null, total = 1
   let playing = false, started = false, heard = false, inView = false, waits = !calm && auto, skew = null, level = 0
   let ended = false
   const again = Object.assign(document.createElement('button'), { className: 'again', type: 'button' })
   ctl.append(again)
+  const bubble = offer && stage.appendChild(Object.assign(document.createElement('div'), { className: 'offer' }))
   const make = () => {
     for (const a of lines) a.cancel()
     const raw = []
@@ -1666,7 +1738,19 @@ function clip(name, stage, build, { ctl = $('.ctl', stage.nextElementSibling), p
   }
   const atEnd = () => ended || now() >= total - 0.05
   const word = (w) => (typeof w === 'function' ? w() : w)
-  const label = () => { again.textContent = playing ? 'Pause' : !started ? word(first) : atEnd() ? word(over) : 'Play on'; stage.toggleAttribute('data-plays', playing) }
+  const label = () => { again.textContent = playing ? 'Pause' : !started ? word(first) : atEnd() ? word(over) : 'Play on'; stage.toggleAttribute('data-plays', playing); offers() }
+  const offers = () => {
+    if (!bubble) return
+    const it = !playing && (!started || atEnd()) ? offer(started) : null, had = bubble.contains(document.activeElement)
+    bubble.hidden = !it; again.toggleAttribute('data-off', !!it)
+    if (!it) { if (had) again.focus({ preventScroll: true }); return }
+    if (bubble.dataset.who === it.who) return
+    bubble.dataset.who = it.who
+    bubble.innerHTML = `<span><b>${it.title}</b><small>${it.who}</small></span><button type="button"><span>${it.label}</span></button>`
+    if (it.top) bubble.style.setProperty('--top', it.top)
+    const button = $('button', bubble)
+    button.setAttribute('aria-label', `${it.label} ${it.who}`); button.onclick = again.onclick; fun(button, it.kind)
+  }
   const tick = () => {
     if (!playing) return
     const t = now()
@@ -1764,6 +1848,7 @@ const hatch = () => {
   const wait = setInterval(() => { if (clips.hatch.over || clips.hatch.at >= 0.6 + MUSIC.hatch.baby) { clearInterval(wait); done() } }, 120)
 }
 hatchButton.onclick = hatch
+fun(hatchButton, 'hatch')
 // A click on the egg does the same.
 nest.addEventListener('click', (e) => { if (!hatched) { e.stopPropagation(); hatch() } }, true)
 const less = (text) => text[0].toLowerCase() + text.slice(1).replace(/\.$/, '')
@@ -2095,8 +2180,8 @@ const startWatch = () => {
 
 // Growing up, twice, with the moments of its jingle, as in the program: it turns white, swells and trembles, shrinks to
 // a point that breathes, the point becomes a line and the line a pillar, and the new form lands. The page takes part:
-// it goes dark around it, rays turn, the heading is lit, and everything shakes when it lands. The first time starts by
-// itself. After that the button evolves it again, grander, and then starts over.
+// it goes dark around it, rays turn, the heading is lit, and everything shakes when it lands. Each time waits for your
+// click, as in the program. The second one is grander, and then it starts over.
 const startGrow = () => {
   const g = CAST.grows, s = $('#grow'), here = s.closest('section'), G = MUSIC.grow, forms = $('#forms'), figs = $$('figure', forms)
   const all = ['baby', 'grown', 'last'].map((form, i) => ({ who: `${g.id}-${form}`, name: [g.small, g.name, g.last][i], el: $(`.${form}`, s), fig: figs[i], mini: $('.mini', figs[i]) }))
@@ -2183,7 +2268,8 @@ const startGrow = () => {
     line($('.sh', to.el), [[0, { opacity: 0, transform: 'scale(.4)' }], [G.falls, { opacity: 0, transform: 'scale(.4)' }, IN], [G.lands, { opacity: 1, transform: 'scale(1)' }], [T, { opacity: 1, transform: 'scale(1)' }]])
     return T
   }, {
-    ctl: $('.ctl', here), auto: !calm, blink: false, first: 'Evolve', again: () => (round ? 'Start over' : 'Evolve again'),
+    ctl: $('.ctl', here), auto: false, blink: false, first: 'Evolve',
+    offer: (began) => (began && round ? null : { title: 'Ready to evolve', who: all[began ? 1 : 0].name, label: 'Evolve', kind: 'evolve', top: all[began ? 1 : 0].h * 0.88 }), again: () => (round ? 'Start over' : 'Evolve again'),
     press: () => {
       const c = clips.grow
       if (!c.over) return c.play()
@@ -2245,7 +2331,7 @@ const startBreed = () => {
     cue(0, b, 'data-flip', faces(b, other, 'left')); cue(back + L.BEHIND, b, 'data-flip', faces(b, other, 'right')); cue(back + L.NOT_SHY + 0.25, b, 'data-flip', faces(b, other, 'left'))
     for (const el of [a, b]) { cue(0, move(el), 'data-move', 'idle') }
     return T
-  }, { ctl: $('.ctl', box.nextElementSibling), auto: !calm })
+  }, { ctl: $('.ctl', box.nextElementSibling), auto: false, first: 'Pair up', offer: (began) => (began ? null : { title: 'Ready to pair up', who: CAST.pair.map((one) => one.name).join(' and '), label: 'Pair up', kind: 'breed' }) })
   // Out of the dark, at once: the scene is over, the egg is there, and the dark fades from where it was.
   const end = () => {
     if (!dark()) return
@@ -2403,6 +2489,6 @@ soon($('#dream'), () => need('dream').then(startDream))
 soon($('#looks'), startLooks)
 soon($('#breed'), () => need('breed').then(startBreed))
 </script>
-<noscript><p class="wrap">The clips and the drawings on this page need JavaScript. Clankemon is a free, open source program for Windows, Mac and Linux: hatch, collect, and breed animated digital pets as you work in your coding harness of choice. You can download it <a href="https://github.com/scottroemeschke/clankemon/releases">on GitHub</a>.</p></noscript>
+<noscript><p class="wrap">The clips and the drawings on this page need JavaScript. Clankemon is a free, open source program for Windows, Mac and Linux: hatch, collect, and pair up animated digital pets as you work in your coding harness of choice. You can download it <a href="https://github.com/scottroemeschke/clankemon/releases">on GitHub</a>.</p></noscript>
 </body>
 </html>

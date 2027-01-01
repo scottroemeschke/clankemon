@@ -1,7 +1,7 @@
 //! Breeding: you choose two here. The rest happens on your desktop, where they need time together.
 
 use clankemon_art::Form;
-use clankemon_core::{Creature, Egg, Form as Reached, Harmony, Id, Pair, RANKS, Species};
+use clankemon_core::{Creature, Egg, Form as Reached, Harmony, Id, News, Pair, RANKS, Species};
 use gpui::{
     AnyElement, Context, Div, FontWeight, IntoElement, ParentElement as _, SharedString,
     StatefulInteractiveElement as _, Styled as _, Window, div, prelude::FluentBuilder as _, px, rgb,
@@ -395,6 +395,7 @@ impl Home {
         let separate = button("separate", "Split up")
             .outline()
             .on_click(cx.listener(|this, _, _, cx| this.game.update(cx, |game, cx| game.separate(cx))));
+        let breed = self.ready_button(&News::ReadyToLay { pair: pair.who }, cx);
         let child = can_have_child.then(|| {
             h_flex()
                 .absolute()
@@ -420,6 +421,7 @@ impl Home {
             .child(h_flex().pt(px(above)).justify_center().gap(px(20.)).children(pictures))
             .child(parts::headline(names.join(" and "), 20.).line_height(px(30.)).text_center())
             .child(div().pt(px(6.)).child(steps))
+            .children(breed.map(|button| h_flex().justify_center().pt(px(16.)).child(button)))
             .children(child)
     }
 

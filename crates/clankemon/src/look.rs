@@ -62,11 +62,6 @@ pub fn set_up(cx: &mut App) {
         theme.button_secondary_hover = theme.secondary_hover;
         theme.button_secondary_active = theme.secondary_active;
         theme.button_secondary_foreground = theme.secondary_foreground;
-        // The golden one, for the best moments.
-        theme.button_warning = c(GOLD);
-        theme.button_warning_hover = c(0xecc26a);
-        theme.button_warning_active = c(0xc99d43);
-        theme.button_warning_foreground = c(ON_GOLD);
         theme.switch = c(0x343950);
         theme.switch_thumb = c(0xeceef8);
         theme.progress_bar = c(VIOLET);

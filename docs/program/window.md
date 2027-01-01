@@ -79,7 +79,8 @@
 |---|---|
 | The picture, or *View profile* | Opens [its page](#a-clankemons-page) |
 | *Change* | Opens [the chooser](#the-chooser). The one you take is on your desktop at once |
-| *Hatch now* | [It hatches](#an-egg-is-ready-and-something-is-wrong) on your desktop |
+| *Hatch* | [It hatches](#an-egg-is-ready-and-something-is-wrong) on your desktop |
+| *Evolve* or *Breed* | It happens on your desktop. The button is only there when that's ready. *Evolve* is also on [its page](#a-clankemons-page), and *Breed* on [*Breeding*](#breeding) |
 | *Hatch next* | That egg matures after this one |
 | A card under *Recent activity* | Opens the page of that clankemon. An egg that hasn't hatched has none |
 | The button in the orange line | Opens the right tab of the settings |
@@ -100,7 +101,7 @@
 
 *This is a drawing.*
 
-**15. A ready egg waits for you, with a button.** It hatches on your desktop, not in the window. Without a click, it hatches by itself the next time you can see it.
+**15. A ready egg waits for you, with a button.** It hatches on your desktop, not in the window. The same button is in a bubble on your desktop, and nothing hatches without a click.
 
 **16. When the day is full,** the egg says below its bar: "That's all for today. It goes on tomorrow." When three eggs wait, it says: "Full. You find the next one when this one has hatched."
 

@@ -35,7 +35,7 @@ use windows::{
 };
 
 use crate::{
-    Entry, Monitor, Near, Spot, TRAY_ICON,
+    Entry, Layer, Monitor, Near, Spot, TRAY_ICON,
     native::{self, Tray},
 };
 
@@ -89,12 +89,16 @@ impl Desktop {
         hide_from_captures(self.window, hides);
     }
 
-    /// Whether it stays above all other windows.
-    pub fn keep_on_top(&self, on_top: bool) {
-        let place = if on_top { HWND_TOPMOST } else { HWND_NOTOPMOST };
+    /// A click brings a window to the front, so [`Layer::Behind`] has to be said again now and then.
+    pub fn stack(&mut self, layer: Layer) {
+        let place = match layer {
+            Layer::Top => HWND_TOPMOST,
+            Layer::Normal => HWND_NOTOPMOST,
+            Layer::Behind => HWND_BOTTOM,
+        };
         let only_that = SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE;
         if let Err(error) = unsafe { SetWindowPos(self.window, Some(place), 0, 0, 0, 0, only_that) } {
-            log::warn("desktop", format_args!("can't change if it's on top: {error}"));
+            log::warn("desktop", format_args!("can't change what it's above: {error}"));
         }
     }
 

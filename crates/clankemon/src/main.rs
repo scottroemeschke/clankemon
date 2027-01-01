@@ -21,6 +21,7 @@ mod home;
 mod kept;
 mod levels;
 mod live;
+mod lively;
 mod log;
 mod look;
 mod menu;
@@ -34,6 +35,7 @@ mod outline;
 mod picture;
 mod pictures;
 mod quiet;
+mod ready;
 mod saving;
 mod separate;
 mod share;
@@ -255,8 +257,8 @@ fn open_companion(game: &Entity<Game>, cx: &mut App) -> Result<()> {
             Clankemon::new(&first.species.to_string(), names::form(first.look()), names::look(first))?
         }
     };
-    let size =
-        companion::window_size(&clankemon, options.height.or(kept.height).unwrap_or(companion::NORMAL));
+    let height = options.height.unwrap_or_else(|| companion::height_at_start(&kept, cx));
+    let size = companion::window_size(&clankemon, height);
     let screens: Vec<_> = cx.displays().iter().map(|d| Screen::new(&**d)).collect();
     let main = cx.primary_display().map(|d| Screen::new(&*d));
     let spot = Spot::new(&kept, size, main.as_ref(), &screens, companion::EACH_SCREEN_STARTS_AT_0);
