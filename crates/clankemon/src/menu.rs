@@ -18,6 +18,8 @@ pub enum Choice {
     Open,
     /// The page of the one on your desktop.
     ItsPage,
+    /// The same page, where you can write its nickname right away.
+    Nickname,
     /// Somebody else should come.
     Change,
     /// You picked a session, by its id.
@@ -39,6 +41,7 @@ const QUIT: &str = "quit";
 const SHOW_OR_HIDE: &str = "show-or-hide";
 const OPEN: &str = "open";
 const PAGE: &str = "page";
+const NICKNAME: &str = "nickname";
 const CHANGE: &str = "change";
 const SOUNDS: &str = "sounds";
 const QUIET: &str = "quiet";
@@ -119,6 +122,7 @@ pub fn all(
     }
     if forms.is_some() {
         menu.push(Entry::item(PAGE, "View profile"));
+        menu.push(Entry::item(NICKNAME, "Nickname"));
         menu.push(Entry::item(CHANGE, "Change"));
         menu.push(Entry::Line);
     }
@@ -167,7 +171,7 @@ fn looks(height: u32, kept: &Kept) -> [Entry; 2] {
 /// The same lines in the same places, but whatever needs a finished setup is grey.
 fn during_setup(height: u32, kept: &Kept) -> Vec<Entry> {
     let mut menu = vec![Entry::item(OPEN, "Continue setup"), Entry::Line];
-    menu.extend(["View profile", "Change", "On your desktop", "Evolution"].map(Entry::grey));
+    menu.extend(["View profile", "Nickname", "Change", "On your desktop", "Evolution"].map(Entry::grey));
     menu.extend(looks(height, kept));
     menu.extend([
         Entry::Line,
@@ -216,6 +220,7 @@ pub fn choice(id: String) -> Option<Choice> {
         _ if id == CAPTURES => Some(Choice::HidesFromCaptures),
         _ if id == OPEN => Some(Choice::Open),
         _ if id == PAGE => Some(Choice::ItsPage),
+        _ if id == NICKNAME => Some(Choice::Nickname),
         _ if id == CHANGE => Some(Choice::Change),
         _ if id == SOUNDS => Some(Choice::Sounds),
         _ if id == QUIT => Some(Choice::Quit),

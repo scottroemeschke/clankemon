@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use clankemon_core::{Creature, Form as Reached, How, Id, Rarity, Trait};
+use clankemon_core::{Catalog, Creature, Form as Reached, How, Id, Rarity, Trait};
 use gpui::{
     AnyElement, AppContext as _, ClipboardItem, Context, Div, Entity, Focusable as _, FontWeight, Image,
     ImageFormat, InteractiveElement as _, IntoElement, ParentElement as _, SharedString,
@@ -76,6 +76,11 @@ impl Naming {
     }
 }
 
+/// What everybody of its kind is called in its form, also if it has a nickname.
+fn kind_of(it: &Creature, catalog: &Catalog) -> String {
+    names::of_kind(&it.species.to_string(), names::form(it.form), catalog)
+}
+
 impl Home {
     fn rename(&mut self, cx: &mut Context<Self>) {
         let Some(id) = self.creature.who.take() else { return };
@@ -83,6 +88,26 @@ impl Home {
         self.play(cx, |world, _, _| {
             world.rename(id, &name);
             vec![]
+        });
+        cx.notify();
+    }
+
+    /// Opens the field for it, with the one that it has. Without one, it shows the name that stays if you write nothing.
+    pub(super) fn write_nickname(&mut self, id: Id, window: &mut Window, cx: &mut Context<Self>) {
+        let game = self.game.read(cx);
+        let Some(it) = game.world.creature(id) else { return };
+        let (nickname, kind) = (it.name.clone().unwrap_or_default(), kind_of(it, &game.catalog));
+        self.creature.who = Some(id);
+        self.creature.name.update(cx, |input, cx| {
+            input.set_placeholder(kind, window, cx);
+            input.set_value(nickname, window, cx);
+            input.focus_handle(cx).focus(window, cx);
+        });
+        // So that a new name replaces the old one. The field is only there from the next picture on.
+        window.on_next_frame(|window, _| {
+            window.on_next_frame(|window, cx| {
+                window.dispatch_action(Box::new(gpui_kit::component::input::SelectAll), cx);
+            });
         });
         cx.notify();
     }
@@ -227,33 +252,40 @@ impl Home {
     fn name_and_level(&mut self, it: &Creature, color: gpui::Hsla, cx: &mut Context<Self>) -> Div {
         let name = names::of(it, &self.game.read(cx).catalog);
         let id = it.id;
-        let title = match self.creature.who == Some(id) {
-            true => h_flex().h(px(54.)).child(div().w(px(300.)).child(Input::new(&self.creature.name))),
-            false => {
-                let (current, muted) = (name.clone(), cx.theme().muted_foreground);
-                let pen = parts::small_button(Sign::Pen, "rename", "Rename").text_color(muted).on_click(
-                    cx.listener(move |this, _, window, cx| {
-                        let current = current.clone();
-                        this.creature.who = Some(id);
-                        this.creature.name.update(cx, |input, cx| {
-                            input.set_value(current, window, cx);
-                            input.focus_handle(cx).focus(window, cx);
-                        });
-                        // So that a new name replaces the old one. The field is only there from the next picture on.
-                        window.on_next_frame(|window, _| {
-                            window.on_next_frame(|window, cx| {
-                                window.dispatch_action(Box::new(gpui_kit::component::input::SelectAll), cx);
-                            });
-                        });
-                        cx.notify();
-                    }),
-                );
-                h_flex()
-                    .min_h(px(54.))
-                    .gap(px(10.))
-                    .child(parts::headline(name, 46.).line_height(px(54.)))
-                    .child(pen)
-            }
+        let quiet = cx.theme().muted_foreground;
+        let (words, short) = match it.name {
+            Some(_) => ("Change nickname", "Change"),
+            None => ("Add nickname", "Add nickname"),
+        };
+        let pen = parts::small_button(Sign::Pen, "rename", words)
+            .label(short)
+            .text_color(quiet)
+            .on_click(cx.listener(move |this, _, window, cx| this.write_nickname(id, window, cx)));
+        let title = if self.creature.who == Some(id) {
+            v_flex()
+                .child(h_flex().h(px(54.)).child(div().w(px(300.)).child(Input::new(&self.creature.name))))
+        } else if it.name.is_none() {
+            let name = parts::headline(name, 46.).line_height(px(54.));
+            v_flex().child(h_flex().min_h(px(54.)).flex_wrap().gap_x(px(10.)).child(name).child(pen))
+        } else {
+            let reset = parts::small_button(Sign::Back, "reset-name", "Use its original name again")
+                .label("Reset")
+                .text_color(quiet)
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.play(cx, |world, _, _| {
+                        world.rename(id, "");
+                        vec![]
+                    });
+                    cx.notify();
+                }));
+            // Nicknames can be much longer than our own names.
+            let (size, high) = if name.chars().count() > 12 { (30., 38.) } else { (46., 54.) };
+            // This says who it is.
+            let kind = text_of(kind_of(it, &self.game.read(cx).catalog), 15.)
+                .text_color(cx.theme().foreground.opacity(0.75));
+            v_flex()
+                .child(parts::headline(name, size).line_height(px(high)).w_full().whitespace_normal())
+                .child(h_flex().flex_wrap().gap_x(px(4.)).child(kind.pr(px(4.))).child(pen).child(reset))
         };
         let level = parts::headline(format!("Level {}", it.level()), 21.);
         let next =

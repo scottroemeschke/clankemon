@@ -8,7 +8,7 @@
 
 - **You keep every one forever.** You can't let one go, so nobody loses one by accident.
 - **Duplicates are for [breeding](breeding.md).** The page of a clankemon lists the others of its kind.
-- **In a year with 50 messages a day, you find about 151, of about 100 different kinds.** That's what the orders, filters and search are for. [With more or fewer messages](eggs.md#finding-one)
+- **In a year with 50 messages a day, you find about 151, of about 115 different kinds.** That's what the orders, filters and search are for. [With more or fewer messages](eggs.md#finding-one)
 
 ## The numbers
 

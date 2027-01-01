@@ -180,7 +180,7 @@
 | | What | What a click does |
 |---|---|---|
 | **34** | **Its picture,** large, on a card in its own color. It moves like on your desktop | |
-| **35** | **Its number, name and level,** large, with *Holo*, *Rare* and its traits below the name, and how far it is to the next evolution | The pencil lets you rename it |
+| **35** | **Its number, name and level,** large, with *Holo*, *Rare* and its traits below the name, and how far it is to the next evolution | *Add nickname* gives it a name of your own, up to 24 letters, which stays in every form. What it's called without it is below. *Reset* takes it away again |
 | **36** | ***Show on desktop*** | It changes places with the one that's there. Then it says *On your desktop* |
 | **37** | **A speaker** | Plays its chirp, in the form that you see. If it has none yet, there's no button. If all sounds are off, it turns them on first, and says so when your mouse is on it |
 | **38** | ***Copy*** | Opens a small window with [three things to copy](creature-page.md#copy) |

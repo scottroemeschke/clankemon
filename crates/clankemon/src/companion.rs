@@ -1173,7 +1173,11 @@ impl Companion {
         self.look_for_second(cx);
         let game = self.game.read(cx);
         if let Some(it) = game.world.creature(id) {
-            let text = format!("It evolved into {}!", names::of(it, &game.catalog));
+            let kind = names::of_kind(&it.species.to_string(), names::form(it.form), &game.catalog);
+            let text = match &it.name {
+                Some(name) => format!("{name} evolved into {kind}!"),
+                None => format!("It evolved into {kind}!"),
+            };
             self.bubbles.clear();
             self.say(&text);
         }
@@ -1434,6 +1438,11 @@ impl Companion {
             Some(Choice::ItsPage) => {
                 if let Some(id) = self.myself(cx).map(|it| it.id) {
                     home::open(self.game.clone(), Page::Creature(id), cx);
+                }
+            }
+            Some(Choice::Nickname) => {
+                if let Some(id) = self.myself(cx).map(|it| it.id) {
+                    home::open(self.game.clone(), Page::Nickname(id), cx);
                 }
             }
             Some(Choice::Change) => home::open(self.game.clone(), Page::Chooser, cx),

@@ -4,6 +4,14 @@
 
 ![The page of Scribbanda, number 0572: a large picture, its three forms with their numbers, the last one still a black shape, five rows about it, and its story as a line](../images/program-creature.png)
 
+## Its nickname
+
+**Any clankemon can have a name of your own.** Click *Add nickname* next to its name, or *Nickname* in the menu of the one on your desktop.
+
+- **It stays when it evolves.** What it's called without it is below, such as *Luggernaut*.
+- ***Reset*** brings back its original name, which changes with each form. An empty field does the same.
+- **Up to 24 letters.**
+
 ## Copy
 
 ***Copy* opens a small window with three things to choose from.** You can paste them into any chat.
