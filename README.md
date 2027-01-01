@@ -51,7 +51,7 @@ If one of these goes wrong, please open an issue:
 
 - **[Mac](docs/program/mac.md) and [Linux](docs/program/linux.md) are new,** and few people have tried them.
 - **GitHub Copilot CLI, Antigravity, pi and Qwen Code are new,** and [few people have tried them](docs/program/agents.md#what-nobody-has-tried-yet).
-- **The desktop apps** of Claude, ChatGPT (for Codex), OpenCode, Antigravity and Qwen Code [should work too](docs/program/agents.md#in-the-terminal-and-on-the-desktop), but we haven't tried them.
+- **The desktop apps** of ChatGPT (for Codex), OpenCode, Antigravity and Qwen Code [should work too](docs/program/agents.md#in-the-terminal-and-on-the-desktop), but we haven't tried them. The one of Claude works: we use it every day, on Windows.
 
 ## Privacy
 

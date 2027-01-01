@@ -41,7 +41,7 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 - **A new level is a small moment:** a happy hop and "Level 7!", on your desktop and in your terminal. It makes no sound.
 - **They grow up** with what gets done, have rare colors and traits, and two of them can have an egg. Everybody has at least one other to have a child with.
 - **In your terminal too:** a small one typed with symbols, in a pane beside your agent. *Copy* in the settings gives you the command. It works in tmux, and should in Windows Terminal, WezTerm, Zellij and kitty.
-- **For Claude Code, Codex, OpenCode, GitHub Copilot CLI, Antigravity, pi and Qwen Code,** also in WSL. The last four are new. The desktop apps of Claude, ChatGPT (for Codex), OpenCode, Antigravity and Qwen Code should work too, but hardly anybody has tried them yet.
+- **For Claude Code, Codex, OpenCode, GitHub Copilot CLI, Antigravity, pi and Qwen Code,** also in WSL. The last four are new. It also works with the desktop app of Claude. Those of ChatGPT (for Codex), OpenCode, Antigravity and Qwen Code should work too, but hardly anybody has tried them yet.
 - **Beside your prompt in Claude Code too,** typed with symbols, if you turn it on in the settings. It costs no tokens, and `/clankemon` hides it.
 - **A download for Windows, for a Mac with Apple's chip, and for Linux.** Or you build it yourself, with one script.
 - **A flake for NixOS,** and for everybody else who uses Nix on Linux.
