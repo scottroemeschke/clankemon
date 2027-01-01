@@ -74,6 +74,13 @@ pub struct Kept {
     pub setup: Option<Step>,
 }
 
+impl Kept {
+    /// It fills the screen, and is behind all windows.
+    pub fn is_huge(&self) -> bool {
+        self.height.is_some_and(|height| height >= crate::menu::HUGE as f32)
+    }
+}
+
 impl Default for Kept {
     fn default() -> Self {
         Self {

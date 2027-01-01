@@ -2,7 +2,7 @@
 
 use gpui::{Bounds, Point, Window};
 
-use crate::{Entry, Near, Spot};
+use crate::{Entry, Layer, Near, Spot};
 
 pub struct Desktop;
 
@@ -17,7 +17,7 @@ impl Desktop {
         Self
     }
     pub fn hide_from_captures(&self, _: bool) {}
-    pub fn keep_on_top(&self, _: bool) {}
+    pub fn stack(&mut self, _: Layer) {}
     pub fn choice(&self) -> Option<String> {
         None
     }

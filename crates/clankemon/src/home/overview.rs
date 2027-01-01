@@ -1,9 +1,11 @@
 //! *Home*: who's on your desktop, your egg, and what's new.
 
-use clankemon_core::{Creature, Egg, Form as Reached, Happened, How, Id, Moment, Rarity, Shell, TURNS_A_DAY};
+use clankemon_core::{
+    Creature, Egg, Form as Reached, Happened, How, Id, Moment, News, Rarity, Shell, TURNS_A_DAY,
+};
 use gpui::{
-    AnyElement, App, Context, Div, FontWeight, IntoElement, ParentElement as _, SharedString,
-    StatefulInteractiveElement as _, Styled as _, div, prelude::FluentBuilder as _, px, rgb,
+    AnyElement, App, AppContext as _, Context, Div, Entity, FontWeight, IntoElement, ParentElement as _,
+    SharedString, StatefulInteractiveElement as _, Styled as _, div, prelude::FluentBuilder as _, px, rgb,
 };
 use gpui_kit::component::{ActiveTheme as _, button::ButtonVariants as _, h_flex, popover::Popover, v_flex};
 
@@ -15,9 +17,10 @@ use crate::{
     companion::{Whereabouts, come_back, whereabouts},
     days,
     game::{Game, now},
+    lively::Lively,
     look, names,
     pictures::Subject,
-    sound,
+    ready, sound,
 };
 
 /// Under this, two things don't fit next to each other.
@@ -57,6 +60,20 @@ impl Home {
             .child(self.lately(cx).mt(px(24.)))
     }
 
+    /// The button for this moment, if it's ready. Then it happens on your desktop.
+    pub(super) fn ready_button(&mut self, moment: &News, cx: &mut Context<Self>) -> Option<Entity<Lively>> {
+        let all = ready::all(self.game.read(cx));
+        self.lively.retain(|it| all.iter().any(|ready| ready.moment == *it.read(cx).moment()));
+        if let Some(it) = self.lively.iter().find(|it| it.read(cx).moment() == moment) {
+            return Some(it.clone());
+        }
+        let ready = all.into_iter().find(|it| it.moment == *moment)?;
+        let game = self.game.clone();
+        let it = cx.new(|cx| Lively::new(game, ready, cx));
+        self.lively.push(it.clone());
+        Some(it)
+    }
+
     fn on_your_desktop(&mut self, cx: &mut Context<Self>) -> Div {
         let game = self.game.read(cx);
         let world = &game.world;
@@ -88,6 +105,7 @@ impl Home {
         let about = match (&here[..], closeness) {
             ([it], _) => {
                 let id = it.id;
+                let evolve = self.ready_button(&News::ReadyToGrow { creature: id }, cx);
                 let page = button("its-page", "View profile").outline().on_click(
                     cx.listener(move |this, _, window, cx| this.visit(Page::Creature(id), window, cx)),
                 );
@@ -99,9 +117,20 @@ impl Home {
                     .child(text_of(format!("Level {}", it.level()), 14.).font_weight(FontWeight::SEMIBOLD))
                     .children(bar)
                     .children(next_form(it).map(|text| note(text, cx).pt(px(10.)).text_size(px(13.))))
-                    .child(h_flex().pt(px(16.)).gap(px(8.)).child(page).child(change))
+                    .child(h_flex().pt(px(16.)).gap(px(8.)).children(evolve).child(page).child(change))
             }
             (_, closeness) => {
+                // Both can be ready at once. What the button of each does is clear from the line above it.
+                let ready: Vec<_> = ready::all(self.game.read(cx))
+                    .into_iter()
+                    .filter(|it| !matches!(it.moment, News::ReadyToHatch { .. }))
+                    .filter_map(|it| {
+                        let about = format!("{}: {}", it.title, it.who);
+                        let button = self.ready_button(&it.moment, cx)?;
+                        let line = h_flex().flex_wrap().pt(px(10.)).gap(px(10.)).child(button);
+                        Some(line.child(note(about, cx).text_size(px(13.))))
+                    })
+                    .collect();
                 let page = button("breeding", "Breeding")
                     .outline()
                     .on_click(cx.listener(|this, _, window, cx| this.visit(Page::Breeding, window, cx)));
@@ -115,6 +144,7 @@ impl Home {
                             .child(note(rank, cx).text_size(px(13.5)))
                             .child(parts::rank_of(step))
                     }))
+                    .children(ready)
                     .child(h_flex().pt(px(16.)).gap(px(8.)).child(page).child(change))
             }
         };
@@ -164,6 +194,7 @@ impl Home {
         let bar = it.progress().map(|part| {
             div().pt(px(8.)).w(px(240.)).max_w_full().child(parts::bar("xp", part, look::VIOLET))
         });
+        let evolve = self.ready_button(&News::ReadyToGrow { creature: id }, cx);
         let show = button("come-back", "Show on desktop").outline().on_click(|_, _, cx| come_back(cx));
         let page = button("its-page", "View profile")
             .ghost()
@@ -179,7 +210,16 @@ impl Home {
             .child(parts::headline(name.clone(), 17.).line_height(px(24.)))
             .child(text_of(format!("Level {}", it.level()), 13.).font_weight(FontWeight::SEMIBOLD))
             .children(bar)
-            .child(h_flex().pt(px(14.)).flex_wrap().gap(px(8.)).child(show).child(page).child(change));
+            .child(
+                h_flex()
+                    .pt(px(14.))
+                    .flex_wrap()
+                    .gap(px(8.))
+                    .children(evolve)
+                    .child(show)
+                    .child(page)
+                    .child(change),
+            );
         let picture = self.yours(it, 124., cx);
         let picture = parts::clickable(div(), format!("here-{id}"), name, cx)
             .flex_none()
@@ -250,13 +290,9 @@ impl Home {
             .children(egg.is_special().then(|| text_of(SPECIAL, 13.).pt(px(3.))));
         let quiet = |text: &'static str| note(text, cx).text_size(px(13.));
         match is_ready {
-            true => text.child(text_of("Your egg will hatch on your desktop.", 13.).pt(px(12.))).child(
-                h_flex().pt(px(12.)).child(parts::golden_button("hatch", "Hatch now").on_click(cx.listener(
-                    move |this, _, _, cx| {
-                        this.game.update(cx, |game, cx| game.hatch_now(id, cx));
-                    },
-                ))),
-            ),
+            true => text
+                .child(text_of("Your egg will hatch on your desktop.", 13.).pt(px(12.)))
+                .child(h_flex().pt(px(12.)).children(self.ready_button(&News::ReadyToHatch { egg: id }, cx))),
             false => text
                 .child(div().py(px(12.)).child(parts::bar("egg", egg.progress(), look::VIOLET)))
                 .when(!hints.is_empty(), |d| {
@@ -579,6 +615,9 @@ fn hear(it: &Creature, cx: &App) -> Option<gpui_kit::component::button::Button> 
 
 /// "Next Evolution: Level 25", or "Next: Level 39" if it has its last form.
 pub(super) fn next_form(it: &Creature) -> Option<String> {
+    if it.is_ready_to_grow {
+        return Some("Ready to evolve".into());
+    }
     Some(match it.form.next() {
         Some(next) => format!("Next Evolution: Level {}", next.level()),
         None => {

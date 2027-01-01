@@ -126,7 +126,7 @@ impl Home {
             Button::new("grow")
                 .outline()
                 .small()
-                .label("It grows up")
+                .label("It can evolve")
                 .on_click(cx.listener(|this, _, _, cx| this.play(cx, |world, _, _| world.pretend_to_grow()))),
             Button::new("dream").outline().small().label("Its dream comes true").on_click(
                 cx.listener(|this, _, _, cx| this.play(cx, |world, _, now| world.pretend_to_dream(now))),
@@ -134,12 +134,14 @@ impl Home {
             Button::new("special").outline().small().label("You find a special egg").on_click(cx.listener(
                 |this, _, _, cx| this.game.update(cx, |game, cx| game.pretend_to_find_special(cx)),
             )),
-            Button::new("hatch").outline().small().label("An egg hatches").on_click(cx.listener(
+            Button::new("hatch").outline().small().label("An egg is ready to hatch").on_click(cx.listener(
                 |this, _, _, cx| this.play(cx, |world, catalog, now| world.pretend_to_hatch(catalog, now)),
             )),
-            Button::new("lights-out").outline().small().label("Two make an egg").on_click(cx.listener(
-                |this, _, _, cx| this.game.update(cx, |game, cx| game.pretend_to_be_two(true, cx)),
-            )),
+            Button::new("lights-out").outline().small().label("Two are ready to breed").on_click(
+                cx.listener(|this, _, _, cx| {
+                    this.game.update(cx, |game, cx| game.pretend_to_be_two(true, cx))
+                }),
+            ),
         ];
         let pickers =
             self.demo.traits.each_ref().map(|picker| Combobox::new(picker).search_placeholder("Search"));
@@ -154,7 +156,7 @@ impl Home {
             )))
             .child(card(cx).p_5().child(row(
                 strong("Time passes quickly"),
-                "There's always an egg, and one hatches every minute or two. Turn it off, and only your clankemon is \
+                "There's always an egg, and it's ready after a minute or two. Turn it off, and only your clankemon is \
                  there.",
                 Switch::new("hurries").checked(hurries).on_click(cx.listener(|this, on: &bool, _, cx| {
                     let on = *on;
@@ -173,7 +175,7 @@ impl Home {
                     .gap_4()
                     .child(part(
                         "Moments",
-                        "They wait while an agent needs you, or while something is in full screen.",
+                        "Hatching, evolving and breeding wait for your click, on your desktop or in this window.",
                         cx,
                     ))
                     .child(h_flex().flex_wrap().gap_2().children(moments)),

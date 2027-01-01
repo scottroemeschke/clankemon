@@ -1,6 +1,6 @@
 # Eggs
 
-**You find eggs while you work, and they hatch while you work.** You don't have to do anything for them.
+**You find eggs while you work, and they mature while you work.** When one is ready, you click *Hatch*.
 
 ![Three eggs that start out pale. Colors and patterns fade in, spikes grow, and in the end they shake and crack](../images/clankemon-egg-grows.svg)
 
@@ -76,10 +76,12 @@
 
 - **The jingle decides these moments.**
 - **Without music, it's the same scene.**
-- **It waits until you can see it:** no agent needs you, nothing is in full screen, Windows isn't on "do not disturb", and you don't want it to be [quiet](menu-and-tray.md#quiet-for-a-while).
-- **If you want it right away,** press *Hatch now* in [the window](window.md#an-egg-is-ready-and-something-is-wrong).
+- **It waits for your click,** so that you don't miss it. A bubble with the button *Hatch* stays above the egg until you click, also after a restart. The button wobbles and hops, as if something inside wants out.
+- **The bubble isn't there** while an agent needs you, something is in full screen, Windows is on "do not disturb", or you want it to be [quiet](menu-and-tray.md#quiet-for-a-while). It comes back after that.
+- **The same button is in [the window](window.md#an-egg-is-ready-and-something-is-wrong),** always. It hatches on your desktop, also if an agent needs you.
+- **The next egg only matures once this one has hatched.**
 - **If you missed it,** [the window](window.md#a-new-one-arrived) shows you who's new, until you've looked.
-- **To watch it now,** run `just clankemon --demo 40`, open the page *Demo*, and click *An egg hatches*.
+- **To watch it now,** run `just clankemon --demo 40`, open the page *Demo*, click *An egg is ready to hatch*, and then *Hatch*.
 
 ## Special eggs
 

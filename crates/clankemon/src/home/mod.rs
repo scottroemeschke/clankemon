@@ -13,7 +13,7 @@ mod demo;
 mod diary;
 mod feedback;
 mod overview;
-mod parts;
+pub mod parts;
 mod settings;
 mod start;
 mod title_bar;
@@ -43,6 +43,7 @@ use crate::{
     game::Game,
     kept,
     live::{self, FILLS, Live},
+    lively::Lively,
     look, names,
     options::Scene,
     pictures::{Pictures, Subject},
@@ -96,6 +97,8 @@ pub struct Home {
     demo: demo::Demo,
     /// Those that move, by what they show and how large. Whoever isn't shown anymore goes away.
     live: HashMap<(Subject, u32), (Entity<Live>, bool)>,
+    /// The buttons for what's ready.
+    lively: Vec<Entity<Lively>>,
     /// On the first page, the starter that your mouse is on.
     hovered: Option<String>,
     /// What didn't work just now.
@@ -253,6 +256,7 @@ impl Home {
             pictures: Pictures::default(),
             eggs: HashMap::new(),
             live: HashMap::new(),
+            lively: Vec::new(),
             hovered: None,
             problem: None,
             scale: window.scale_factor(),

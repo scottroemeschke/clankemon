@@ -16,7 +16,7 @@ use clankemon_art::{
     summon::Throw,
 };
 use clankemon_core::{Creature, Id, News};
-use clankemon_desktop::{Desktop, bring_to_front, screens, tray_size};
+use clankemon_desktop::{Desktop, Layer, Monitor, bring_to_front, screens, tray_size};
 use clankemon_events::{Clock, Session, Sessions, State, event::StuckReason, plugins, project};
 use gpui::{
     AppContext as _, Bounds, Context, DisplayId, Entity, InteractiveElement as _, IntoElement, MouseButton,
@@ -34,10 +34,11 @@ use crate::{
     arrival::{Arrival, Coming},
     bubbles::Bubbles,
     corner::Needs,
-    game::{Game, HatchNow},
+    game::{Game, PlayNow},
     home::{self, Page},
     kept::{self, Behind, Kept},
     levels::Levels,
+    lively,
     menu::{self, Choice},
     menu_window::{self, Menus},
     motion,
@@ -46,6 +47,7 @@ use crate::{
     options::Options,
     picture,
     quiet::{self, Quiet},
+    ready::{self, Ready},
     sound,
     stage::Stage,
     terminal::{self, Shows},
@@ -65,7 +67,7 @@ const SIGN: f32 = 0.27;
 /// How long it takes until somebody else is there.
 const APPEARS: f32 = 0.3;
 /// A speech bubble needs at least this width.
-const NARROWEST: f32 = 260.0;
+const NARROWEST: f32 = 300.0;
 /// How long one that just hatched stays, before it goes to your collection. And how long it takes to go.
 const VISIT: f32 = 12.0;
 const GOES: f32 = 0.8;
@@ -222,6 +224,8 @@ impl From<Place> for Group {
 struct Around {
     /// A bubble, the light of a big moment, or somebody who's just here for a visit.
     is_wide: bool,
+    /// How far the middle of the bubble is from the middle of the first one.
+    over: f32,
     /// How far above the ground a sign goes.
     sign: Option<f32>,
     has_background: bool,
@@ -253,8 +257,9 @@ fn layout(group: impl Into<Group>, height: f32, around: &Around) -> Layout {
     let (above, head) = (highest(|p| p.above), highest(|p| p.head));
     let bubble = if around.is_wide { it.width.max(it.room).max(NARROWEST) } else { it.width };
     // Near an edge of the screen, a bubble goes to the side, so that you can still read it.
-    let (left, right) = (bubble / 2.0 - around.edges.left, bubble / 2.0 - around.edges.right);
-    let aside = if around.is_wide { left.max(0.0) - right.max(0.0) } else { 0.0 };
+    let over = around.over;
+    let (left, right) = (bubble / 2.0 - around.edges.left - over, bubble / 2.0 - around.edges.right + over);
+    let aside = if around.is_wide { over + left.max(0.0) - right.max(0.0) } else { 0.0 };
     let half = beside.map_or(0.0, |b| b.at_most + b.place.width / 2.0).max(bubble / 2.0 + aside.abs());
     let half = around.comes.map_or(half, |(away, it)| half.max(away.abs() + it.width / 2.0));
     let mut below = highest(|p| p.height - p.above).max(BELOW);
@@ -312,6 +317,43 @@ fn layout(group: impl Into<Group>, height: f32, around: &Around) -> Layout {
 }
 
 /// How big the window has to be for this clankemon alone, and how much of that is below its feet.
+/// A huge one is as high as this part of the screen. Above it, there's room for a bubble.
+const FULL: f32 = 0.72;
+/// And at most as wide as this part, for a screen that stands upright.
+const FULLY_WIDE: f32 = 0.6;
+/// How much of its drawing is its body. Around that is room for its movements.
+const BODY: f32 = 0.7;
+/// Nothing is drawn higher than this, in real pixels. Above that, it costs too much time, and the graphics card makes it
+/// bigger.
+const SHARPEST: f32 = 760.0;
+
+/// How high a huge one is on a screen of this size.
+fn fills(screen: Size<f32>) -> f32 {
+    (screen.height * FULL).min(screen.width * FULLY_WIDE).max(380.0)
+}
+
+/// How high a grown-up is when it opens, in logical pixels.
+pub fn height_at_start(kept: &Kept, cx: &gpui::App) -> f32 {
+    if !kept.is_huge() {
+        return kept.height.unwrap_or(NORMAL);
+    }
+    let all = cx.displays();
+    let its = kept.anchor.as_ref().map_or(&kept.screen, |anchor| &anchor.screen);
+    let its = all.iter().find(|screen| its.is_some() && name_of(&***screen) == *its).cloned();
+    its.or_else(|| cx.primary_display())
+        .map_or(menu::HUGE as f32, |screen| fills(screen.bounds().size.map(f32::from)))
+}
+
+/// Where its feet go so that all of it is on the screen, in the pixels of the screen.
+fn inside(on: &Monitor, feet: Point<i32>, half: f32, head: f32) -> Point<i32> {
+    let (half, head) = ((half * on.scale).round() as i32, (head * on.scale).round() as i32);
+    let between = |at: i32, from: i32, to: i32| if from > to { (from + to) / 2 } else { at.clamp(from, to) };
+    let free = on.free;
+    let x = between(feet.x, free.left() + half, free.right() - half);
+    // Its feet stay above the taskbar, also if it's higher than the screen.
+    point(x, feet.y.max(free.top() + head).min(free.bottom()))
+}
+
 pub fn window_size(clankemon: &Clankemon, height: f32) -> (Size<Pixels>, f32) {
     let layout = layout(clankemon.place(height), height, &Around::default());
     (layout.window, f32::from(layout.window.height) - layout.ground)
@@ -485,8 +527,12 @@ pub struct Companion {
     glow: Option<Arc<RenderImage>>,
     glow_stays: f32,
     dark: Option<Arc<RenderImage>>,
-    /// The big moments that you haven't seen yet.
-    moments: VecDeque<News>,
+    /// The dreams that came true, and you haven't seen it yet. That needs no click.
+    dreams: VecDeque<News>,
+    /// What you clicked on, and it hasn't started yet.
+    wanted: VecDeque<News>,
+    /// What's ready. It waits for your click.
+    ready: Option<Ready>,
     levels: Levels,
     /// It's happy about a new level. Of two, the other one doesn't answer then, because that makes a sound.
     is_silent: bool,
@@ -502,8 +548,6 @@ pub struct Companion {
     kept: Kept,
     /// You want it to be quiet, or Windows is set to "do not disturb".
     is_quiet: bool,
-    /// You don't want to wait for the next big moment.
-    is_wanted_now: bool,
     ticks: u32,
     drawn: u32,
     stage: Stage,
@@ -534,14 +578,14 @@ impl Companion {
         cx: &mut Context<Self>,
     ) -> Self {
         let kept = kept::get(cx).clone();
-        let height = options.height.or(kept.height).unwrap_or(NORMAL);
+        let height = options.height.unwrap_or_else(|| height_at_start(&kept, cx));
         let mut desktop = Desktop::new(
             window,
             "Clankemon",
             &menu::small(&kept, &Clock::now()),
             options.show_in_captures || !kept.hides_from_captures,
         );
-        desktop.keep_on_top(kept.on_top);
+        desktop.stack(layer(&kept));
         desktop.set_tray_picture(tray::ours(tray_size()).ok());
         let usual = Duration::from_secs_f32(1.0 / options.frames_per_second);
         cx.spawn_in(window, async move |this, cx| {
@@ -563,12 +607,11 @@ impl Companion {
         })
         .detach();
         let news = cx.subscribe_in(&game, window, |it, _, news: &News, _, cx| it.hear(news, cx));
-        let hatch = cx.subscribe(&game, |it, _, HatchNow(egg): &HatchNow, _| it.hatch_now(*egg));
+        let plays = cx.subscribe(&game, |it, _, PlayNow(moment): &PlayNow, _| it.play_now(moment));
         // Not every Linux desktop shows a tray icon. So whoever hid it gets it back by starting the program again.
         #[cfg(target_os = "linux")]
         cx.subscribe(&game, |it, _, _: &crate::game::ShowWindow, _| it.desktop.show_again()).detach();
         cx.subscribe(&game, |it, _, _: &crate::game::ShowWindow, _| it.is_called = true).detach();
-        let moments = game.read(cx).world.waiting(&game.read(cx).catalog).into();
         // Somebody who's only here for a picture is there right away.
         let comes = options.show.is_none() || options.summon.is_some();
         let mut it = Self {
@@ -598,7 +641,9 @@ impl Companion {
             glow: None,
             glow_stays: 0.0,
             dark: None,
-            moments,
+            dreams: VecDeque::new(),
+            wanted: VecDeque::new(),
+            ready: None,
             levels: Levels::default(),
             is_silent: false,
             desktop,
@@ -610,7 +655,6 @@ impl Companion {
             starts_at: Some(spot),
             kept,
             is_quiet: false,
-            is_wanted_now: false,
             ticks: 0,
             drawn: 0,
             stage: Stage::new(now()),
@@ -623,7 +667,7 @@ impl Companion {
             looked: Instant::now(),
             icon: None,
             holds_still: motion::is_less(cx),
-            _subscriptions: vec![news, hatch],
+            _subscriptions: vec![news, plays],
         };
         it.keep_quiet(cx);
         it.look_for_egg(cx);
@@ -664,10 +708,7 @@ impl Companion {
                 });
                 self.say(&text);
             }
-            News::ReadyToHatch { .. }
-            | News::ReadyToGrow { .. }
-            | News::DreamCameTrue { .. }
-            | News::ReadyToLay { .. } => self.moments.push_back(news.clone()),
+            News::DreamCameTrue { .. } => self.dreams.push_back(news.clone()),
             News::LaidEgg { egg, .. } => {
                 let egg = game.world.eggs().iter().find(|e| e.id() == *egg);
                 let egg = egg.map(|egg| EggOnDesk::new(egg, &game.catalog));
@@ -868,7 +909,7 @@ impl Companion {
                 self.coming.push_front(coming);
                 return;
             }
-            let size = (self.height, window.scale_factor());
+            let size = (self.height, self.sharp(window));
             // The one before has to be gone first, because its end would also end this one.
             self.orb = None;
             self.orb = Orb::play(tune, volume);
@@ -929,13 +970,26 @@ impl Companion {
         }
     }
 
-    /// You clicked on *Hatch it now*.
-    fn hatch_now(&mut self, egg: Id) {
-        let ready = News::ReadyToHatch { egg };
-        self.moments.retain(|m| *m != ready);
-        self.moments.push_front(ready);
-        self.is_wanted_now = true;
+    /// You clicked on *Hatch*, *Evolve* or *Breed*, here or in the window.
+    fn play_now(&mut self, moment: &News) {
+        if !self.wanted.contains(moment) {
+            self.wanted.push_back(moment.clone());
+        }
         self.show_it();
+    }
+
+    /// Something big happens right now, or somebody is coming.
+    fn is_in_a_moment(&self) -> bool {
+        self.egg.as_ref().is_some_and(EggOnDesk::is_hatching)
+            || self.is_dark()
+            || self.clankemon.is_at_dawn()
+            || self.arrival.is_some()
+            || !matches!(self.guest, Guest::Nobody)
+    }
+
+    /// The bubble with the button for what's ready. Everything else that it says is short, so that comes first.
+    fn offers(&self) -> Option<&Ready> {
+        self.ready.as_ref().filter(|_| self.ask.is_none() && self.bubbles.text().is_none())
     }
 
     /// You want to see it, whether you hid it or no agent runs.
@@ -947,34 +1001,30 @@ impl Companion {
         }
     }
 
-    /// The next big moment, if you can see it: no agent needs you, nothing is in full screen, and you don't want it to
-    /// be quiet.
+    /// The next big moment: what you clicked on, or a dream that came true.
     fn next_moment(&mut self, window: &Window, cx: &mut Context<Self>) {
         let is_needed = self.needs_you > 0 || self.ask.is_some();
-        if self.moments.is_empty() || waits(self.is_wanted_now, is_needed, self.is_quiet) {
+        let waits = is_needed || self.is_quiet;
+        let Some(next) = next(&self.wanted, &self.dreams, waits).filter(|_| !self.is_in_a_moment()) else {
             return;
-        }
-        let is_hatching = self.egg.as_ref().is_some_and(EggOnDesk::is_hatching);
-        if is_hatching
-            || self.is_dark()
-            || self.clankemon.is_at_dawn()
-            || self.arrival.is_some()
-            || !matches!(self.guest, Guest::Nobody)
-        {
-            return;
-        }
+        };
         // Its music has to be ready, so that it starts with the first picture. That takes a moment once.
-        let tune = match self.moments.front() {
-            Some(News::ReadyToHatch { .. }) => Some(&HATCH.tune),
-            Some(News::ReadyToGrow { .. }) => Some(&GROW.tune),
+        let tune = match next {
+            News::ReadyToHatch { .. } => Some(&HATCH.tune),
+            News::ReadyToGrow { .. } => Some(&GROW.tune),
             _ => None,
         };
-        let volume = sound::music_volume(cx);
+        let (is_wanted, volume) = (!self.wanted.is_empty(), sound::music_volume(cx));
         if tune.is_some_and(|tune| volume > 0.0 && !music::prepare(tune)) {
             return;
         }
-        self.is_wanted_now = false;
-        match self.moments.pop_front() {
+        let wanted = self.wanted.pop_front().filter(|moment| {
+            // You may have clicked twice, or separated the two in the meantime.
+            let game = self.game.read(cx);
+            game.world.waiting(&game.catalog).contains(moment)
+        });
+        let next = if is_wanted { wanted } else { self.dreams.pop_front() };
+        match next {
             Some(News::ReadyToHatch { egg: id }) => {
                 self.look_for_egg(cx);
                 if let Some(egg) = &mut self.egg
@@ -1006,14 +1056,11 @@ impl Companion {
                 self.say("Dream completed!");
                 self.say(&dream.of);
             }
-            // They may have been separated in the meantime.
-            Some(ready @ News::ReadyToLay { pair }) => {
-                let game = self.game.read(cx);
-                if game.world.waiting(&game.catalog).contains(&ready)
-                    && let Some(together) = &mut self.together
-                {
+            Some(News::ReadyToLay { pair }) => {
+                let laid = self.game.read(cx).world.stats().laid;
+                if let Some(together) = &mut self.together {
                     // In the demo, it's always the same egg, but you want to hear them all.
-                    let egg = u64::from(game.world.stats().laid) + self.options.demo.map_or(0, |_| now());
+                    let egg = u64::from(laid) + self.options.demo.map_or(0, |_| now());
                     together.lights = Some(Lights::out(pair, music::dark(egg)));
                     self.dark = Some(picture::dark());
                     self.bubbles.clear();
@@ -1028,12 +1075,9 @@ impl Companion {
         let is_visible = self.desktop.is_visible();
         let is_busy = self.needs_you > 0
             || self.ask.is_some()
-            || !self.moments.is_empty()
-            || self.arrival.is_some()
-            || !matches!(self.guest, Guest::Nobody)
-            || self.egg.as_ref().is_some_and(EggOnDesk::is_hatching)
-            || self.is_dark()
-            || self.clankemon.is_at_dawn()
+            || !self.wanted.is_empty()
+            || !self.dreams.is_empty()
+            || self.is_in_a_moment()
             || (is_visible && !self.bubbles.is_empty());
         let Some((id, level)) = self.levels.next(self.is_quiet, is_busy) else { return };
         let game = self.game.read(cx);
@@ -1147,7 +1191,7 @@ impl Companion {
         let is_yours = game.world.companions().first() == Some(&id) && self.options.show.is_none();
         let name = names::of(it, &game.catalog);
         let jingle = Jingle::start(&GROW.tune, sound::music_volume(cx), GROW.chirp, None);
-        let size = (self.height, window.scale_factor());
+        let size = (self.height, self.sharp(window));
         let growing = GrowingUp::new(id, &old, next, &element, size, (GROW.plan(), jingle.since));
         self.jingle = Some(jingle);
         self.bubbles.clear();
@@ -1235,13 +1279,14 @@ impl Companion {
     fn layout_is_wide(&self) -> bool {
         let is_calm = matches!(self.guest, Guest::Nobody) && self.glow.is_none();
         let is_dark = self.both().is_some_and(|t| t.lights.is_some());
-        !is_calm || is_dark || self.ask.is_some() || self.bubbles.text().is_some()
+        !is_calm || is_dark || self.ask.is_some() || self.ready.is_some() || self.bubbles.text().is_some()
     }
 
     fn layout(&self) -> Layout {
         let has_sign = self.sign.picture.is_some() || self.sign.is_shown();
         let around = Around {
             is_wide: self.layout_is_wide(),
+            over: self.offers().map_or(0.0, |ready| self.middle_of(ready)),
             sign: has_sign.then(|| self.sign_above() + self.height * SIGN + 2.0),
             has_background: self.kept.behind != Behind::Nothing,
             comes: self.arrival.as_ref().map(|a| (self.away(a.coming.who), a.place())),
@@ -1254,6 +1299,17 @@ impl Companion {
     fn away(&self, who: Who) -> f32 {
         let both = self.both().filter(|_| who == Who::Second);
         both.map_or(0.0, |t| t.away(&self.clankemon, self.height, None))
+    }
+
+    /// Where the bubble with the button goes: between two who breed, or above the one that evolves.
+    fn middle_of(&self, ready: &Ready) -> f32 {
+        match ready.moment {
+            News::ReadyToLay { .. } => self.away(Who::Second) / 2.0,
+            News::ReadyToGrow { creature } if self.both().is_some_and(|t| t.id == creature) => {
+                self.away(Who::Second)
+            }
+            _ => 0.0,
+        }
     }
 
     fn group(&self) -> Group {
@@ -1281,7 +1337,7 @@ impl Companion {
         }
         // Before the first agent, it would never come back.
         let had_agent = game.world.creatures().iter().any(|it| it.xp > 0.0);
-        let is_busy = self.is_wanted_now
+        let is_busy = !self.wanted.is_empty()
             || !matches!(self.guest, Guest::Nobody)
             || self.egg.as_ref().is_some_and(EggOnDesk::is_hatching)
             || self.is_dark()
@@ -1315,6 +1371,15 @@ impl Companion {
             self.was_held = false;
             return;
         };
+        if self.kept.is_huge() && self.options.height.is_none() {
+            // A click may have brought it to the front.
+            self.desktop.stack(Layer::Behind);
+            let real = here.area.size.map(|length| length as f32 / here.scale);
+            if (self.height - fills(real)).abs() > 1.0 {
+                self.height = fills(real);
+                return;
+            }
+        }
         // Its new size isn't there yet.
         if stands_on.is_some() && (area.size.height as f32 - f32::from(size.height) * here.scale).abs() > 3.0
         {
@@ -1325,7 +1390,7 @@ impl Companion {
         let feet = point(area.center().x, area.bottom() - (below * here.scale).round() as i32);
         let around = Around { has_background: self.kept.behind != Behind::Nothing, ..Around::default() };
         let (alone, head) = (layout(self.group(), self.height, &around), self.place().head);
-        if let Some((anchor, on)) = anchor {
+        let to = anchor.map(|(anchor, on)| {
             let (half, sign) = (f32::from(alone.window.width) / 2.0, self.height * SIGN + 4.0);
             let needs = match self.kept.behind {
                 Behind::Nothing => Needs { half, head, sign, foot: 0.0 },
@@ -1335,10 +1400,15 @@ impl Companion {
                     Needs { half, head: alone.ground, sign: 0.0, foot }
                 }
             };
-            let to = anchor.feet(on, needs);
+            (anchor.feet(on, needs), on)
+        });
+        let is_huge = self.kept.is_huge();
+        // Without a corner, it stays where you put it. But of a huge one, half could be somewhere else.
+        let all_of_it = || (inside(here, feet, self.place().room / 2.0 * BODY, head), here);
+        if let Some((to, on)) = to.or_else(|| is_huge.then(all_of_it)) {
             let far = (to.x - feet.x).abs().max((to.y - feet.y).abs());
             // You dragged it somewhere else, so that's where it stays.
-            if was_held && far as f32 > 8.0 * here.scale {
+            if was_held && anchor.is_some() && far as f32 > 8.0 * here.scale {
                 return kept::change(cx, |kept| kept.anchor = None);
             }
             if self.goes_to.0 != to {
@@ -1357,14 +1427,16 @@ impl Companion {
                 self.goes_to.1 = 0;
             }
         }
-        // While there's a bubble, it doesn't jump to the other side.
-        if !self.layout_is_wide() {
+        // While there's a bubble, it doesn't jump to the other side. The one with the button can stay for days, so it
+        // does.
+        if !self.layout_is_wide() || self.offers().is_some() {
             let (left, right) = (feet.x - here.free.left(), here.free.right() - feet.x);
             let above = (feet.y - here.free.top()) as f32 / here.scale;
             self.edges = Edges {
                 left: left as f32 / here.scale - 4.0,
                 right: right as f32 / here.scale - 4.0,
-                is_at_top: above < alone.ground + BUBBLE * 0.7,
+                // A huge one has more room above its head than the screen, and doesn't need it.
+                is_at_top: above < if is_huge { head } else { alone.ground } + BUBBLE * 0.7,
             };
         }
     }
@@ -1495,6 +1567,9 @@ impl Companion {
         let needs_you = needs_you.count();
         let does = self.options.does.unwrap_or(does);
         self.ask = asks(&sessions, &self.stage).filter(|_| !self.is_quiet);
+        let is_free = self.wanted.is_empty() && !self.is_in_a_moment();
+        let may_offer = is_free && !self.is_quiet && self.options.show.is_none();
+        self.ready = may_offer.then(|| ready::first(game)).flatten();
         let shows = self.in_terminal(does, cx);
         if needs_you != self.needs_you {
             self.desktop.show_in_tray(needs_you);
@@ -1570,6 +1645,12 @@ impl Companion {
                 }
                 game.pretend_to_be_two(lights_out, cx);
             });
+            // You asked for it when you started it, so that needs no click.
+            for it in ready::all(self.game.read(cx)) {
+                if lights_out && matches!(it.moment, News::ReadyToLay { .. }) {
+                    self.play_now(&it.moment);
+                }
+            }
         }
         let was_happy = self.does == Move::Celebrating;
         self.does = match &self.guest {
@@ -1634,24 +1715,29 @@ impl Companion {
         let (second_looked_at, second_mouse) = (Cell::new(None), Cell::new(None));
         let (clankemon, guest, egg, shown) = (&self.clankemon, &self.guest, &self.egg, self.shown.0);
         let has_background = self.kept.behind != Behind::Nothing;
-        let ask = self.ask.as_ref().map(|_| self.ask_is_at.get());
+        let has_button = self.ask.is_some() || self.offers().is_some();
+        let ask = has_button.then(|| self.ask_is_at.get());
         let come = [Who::First, Who::Second].map(|who| self.is_coming(who) && shown == Shown::Clankemon);
+        // The pictures of a huge one have fewer pixels than the screen.
+        let drawn = self.sharp(window) / scale;
         self.desktop.let_clicks_through(|x, y| {
             let side = |at: i32, from: f32| ((at as f32 - from) / far).clamp(-1.0, 1.0);
+            let on_picture = |at: i32| (at as f32 * drawn) as i32;
             mouse.set(Some((side(x, head.x), side(y, head.y))));
             let mut is_second = false;
             if let Some((who, b, head)) = &second {
                 second_mouse.set(Some((side(x, head.x), side(y, head.y))));
                 let (at_x, at_y) = (x - b.origin.x.round() as i32, y - b.origin.y.round() as i32);
-                is_second = !come[1] && who.opacity_at(at_x, at_y) >= SOLID;
+                is_second = !come[1] && who.opacity_at(on_picture(at_x), on_picture(at_y)) >= SOLID;
                 second_looked_at.set(is_second.then(|| at_x as f32 / b.size.width));
             }
             let (at_x, at_y) = (x - left, y - top);
+            let (on_x, on_y) = (on_picture(at_x), on_picture(at_y));
             let opacity = match (guest, egg, shown) {
                 (Guest::Growing { .. }, _, Shown::Guest) => 0,
-                (Guest::Visitor(who, _), _, Shown::Guest) => who.opacity_at(at_x, at_y),
-                (_, Some(egg), Shown::Egg) => egg.opacity_at(at_x, at_y),
-                _ => clankemon.opacity_at(at_x, at_y),
+                (Guest::Visitor(who, _), _, Shown::Guest) => who.opacity_at(on_x, on_y),
+                (_, Some(egg), Shown::Egg) => egg.opacity_at(on_x, on_y),
+                _ => clankemon.opacity_at(on_x, on_y),
             };
             let is_there = opacity >= SOLID && !come[0];
             if is_there && shown == Shown::Clankemon {
@@ -1773,10 +1859,15 @@ impl Companion {
         .detach();
     }
 
+    /// How many pixels we draw for each logical one.
+    fn sharp(&self, window: &Window) -> f32 {
+        window.scale_factor().min(SHARPEST / self.height)
+    }
+
     fn draw(&mut self, window: &Window) {
         self.hold_still();
         self.ticks += 1;
-        let (does, height, scale) = (self.does, self.height, window.scale_factor());
+        let (does, height, scale) = (self.does, self.height, self.sharp(window));
         let width = (self.place().width * scale).round() as u32;
         // Asleep, it only breathes slowly. Half the pictures are enough for that, and for an egg that waits.
         let is_even = self.ticks.is_multiple_of(2);
@@ -1884,8 +1975,8 @@ impl Companion {
             return;
         }
         let old = std::mem::replace(&mut self.kept, new.clone());
-        if self.kept.on_top != old.on_top {
-            self.desktop.keep_on_top(self.kept.on_top);
+        if layer(&self.kept) != layer(&old) {
+            self.desktop.stack(layer(&self.kept));
         }
         if self.kept.hides_from_captures != old.hides_from_captures {
             self.desktop.hide_from_captures(self.kept.hides_from_captures && !self.options.show_in_captures);
@@ -1894,7 +1985,7 @@ impl Companion {
             self.desktop.set_tray_menu(&menu::small(&self.kept, &Clock::now()));
         }
         if self.kept.height != old.height {
-            self.height = self.kept.height.unwrap_or(NORMAL);
+            self.height = height_at_start(&self.kept, cx);
         }
     }
 
@@ -1927,7 +2018,7 @@ impl Companion {
             menu_lines(sessions),
             &name.unwrap_or("your Clankemon".into()),
             it.map(|it| (it.form, it.look())),
-            self.height as u32,
+            self.options.height.or(self.kept.height).unwrap_or(NORMAL) as u32,
             &self.kept,
             &Clock::now(),
         );
@@ -1959,7 +2050,7 @@ impl Render for Companion {
                 .font_family(crate::fonts::TEXT)
                 .child(text.clone())
         });
-        let ask = self.ask.clone().map(|ask| {
+        let with_button = |text: SharedString, about: SharedString, button: gpui::AnyElement| {
             let is_at = self.ask_is_at.clone();
             div()
                 .relative()
@@ -1983,18 +2074,24 @@ impl Render for Companion {
                         .flex()
                         .flex_col()
                         .min_w_0()
-                        .child(div().truncate().child(ask.text))
-                        .child(div().truncate().text_xs().text_color(rgb(0xa6aac2)).child(ask.project)),
+                        .child(div().truncate().child(text))
+                        .child(div().truncate().text_xs().text_color(rgb(0xa6aac2)).child(about)),
                 )
-                .child(
-                    Button::new("open-session")
-                        .primary()
-                        .small()
-                        .label("Open")
-                        .on_click(cx.listener(move |it, _, _, cx| it.go_to(&ask.session, cx))),
-                )
+                .child(div().flex_none().child(button))
                 // Otherwise, you'd grab the clankemon.
                 .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+        };
+        let ask = self.ask.clone().map(|ask| {
+            let open = Button::new("open-session").primary().small().label("Open");
+            let open = open.on_click(cx.listener(move |it, _, _, cx| it.go_to(&ask.session, cx)));
+            with_button(ask.text, ask.project, open.into_any_element())
+        });
+        let ready = self.offers().cloned().map(|ready| {
+            let at = (!self.holds_still).then(|| lively::seconds(self.started));
+            let moment = ready.moment.clone();
+            let play = cx.listener(move |it, _, _, _| it.play_now(&moment));
+            let play = lively::button(&ready, true, at, cx, play);
+            with_button(ready.title.into(), ready.who, play.into_any_element())
         });
         let place = self.place();
         let layout = self.layout();
@@ -2154,8 +2251,8 @@ impl Render for Companion {
                                 None => d.top_0().h(px(bubble_ends.max(34.0))).justify_end(),
                             })
                             .items_center()
-                            .map(|d| match ask {
-                                Some(ask) => d.child(ask),
+                            .map(|d| match ask.or(ready) {
+                                Some(with_button) => d.child(with_button),
                                 None => d.children(bubble),
                             }),
                     ),
@@ -2163,9 +2260,18 @@ impl Render for Companion {
     }
 }
 
-/// Whether the next big moment waits. If you've clicked on *Hatch it now*, it doesn't.
-fn waits(is_wanted_now: bool, is_needed: bool, is_quiet: bool) -> bool {
-    !is_wanted_now && (is_needed || is_quiet)
+/// A huge one would hide everything, so it's always behind it.
+fn layer(kept: &Kept) -> Layer {
+    match kept.on_top {
+        _ if kept.is_huge() => Layer::Behind,
+        true => Layer::Top,
+        false => Layer::Normal,
+    }
+}
+
+/// The next big moment. What you clicked on comes first, and never waits.
+fn next<'a>(wanted: &'a VecDeque<News>, dreams: &'a VecDeque<News>, waits: bool) -> Option<&'a News> {
+    wanted.front().or_else(|| dreams.front().filter(|_| !waits))
 }
 
 /// The most important agent that needs you or is stuck, if you don't know that yet.
@@ -2240,11 +2346,33 @@ mod tests {
     }
 
     #[test]
-    fn the_big_moments_wait_while_its_quiet() {
-        assert!(!waits(false, false, false));
-        assert!(waits(false, true, false), "an agent needs you");
-        assert!(waits(false, false, true));
-        assert!(!waits(true, false, true) && !waits(true, true, true), "you've clicked on it");
+    fn a_dream_waits_while_its_quiet_and_a_click_never_does() {
+        let none = VecDeque::new();
+        let dreams = VecDeque::from([News::DreamCameTrue { creature: Id(1) }]);
+        let wanted = VecDeque::from([News::ReadyToHatch { egg: Id(2) }]);
+        assert_eq!(next(&none, &dreams, false), dreams.front());
+        assert_eq!(next(&none, &dreams, true), None, "an agent needs you, or it's quiet");
+        for waits in [false, true] {
+            assert_eq!(next(&wanted, &dreams, waits), wanted.front(), "you've clicked on it");
+            assert_eq!(next(&none, &none, waits), None);
+        }
+    }
+
+    #[test]
+    fn a_huge_one_fills_its_screen_and_is_behind_everything() {
+        assert_eq!(fills(size(1920.0, 1080.0)), 1080.0 * FULL);
+        assert_eq!(fills(size(1080.0, 1920.0)), 1080.0 * FULLY_WIDE, "a screen that stands upright");
+        let area = Bounds { origin: point(1920, 0), size: size(2560, 1440) };
+        let free = Bounds { origin: area.origin, size: size(2560, 1400) };
+        let on = Monitor { name: "b".into(), area, free, scale: 1.0, is_main: false };
+        let at = |x, y| inside(&on, point(x, y), 600.0, 1000.0);
+        assert_eq!(at(3000, 1390), point(3000, 1390), "all of it is there");
+        assert_eq!(at(4470, 1390), point(4480 - 600, 1390));
+        assert_eq!(at(1930, 200), point(1920 + 600, 1000));
+        assert_eq!(inside(&on, point(2000, 1390), 1400.0, 1000.0).x, 3200, "too wide, so it's in the middle");
+        let kept = |height, on_top| Kept { height: Some(height), on_top, ..Kept::default() };
+        assert_eq!(layer(&kept(menu::HUGE as f32, true)), Layer::Behind);
+        assert_eq!([true, false].map(|on_top| layer(&kept(90.0, on_top))), [Layer::Top, Layer::Normal]);
     }
 
     #[test]
@@ -2262,6 +2390,17 @@ mod tests {
         assert!(corner.under.unwrap() > corner.ground, "above, there's no room");
         assert!(corner.ground < free.ground);
         assert!(near(1800.0, 100.0, false).aside < 0.0);
+        // Between two, or moved so that it's still on the screen.
+        for (over, side) in [(-80.0, -1.0), (80.0, 1.0)] {
+            let at = |left, right| {
+                let edges = Edges { left, right, is_at_top: false };
+                layout(it, 210.0, &Around { is_wide: true, over, edges, ..Around::default() })
+            };
+            assert_eq!(at(900.0, 900.0).aside, over);
+            let near = if side < 0.0 { at(120.0, 1800.0) } else { at(1800.0, 120.0) };
+            assert_eq!(near.aside, side * (120.0 - near.bubble / 2.0));
+            assert!(f32::from(near.window.width) / 2.0 >= near.aside.abs() + near.bubble / 2.0, "it fits in");
+        }
     }
 
     #[test]

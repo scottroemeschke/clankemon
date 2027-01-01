@@ -9,13 +9,13 @@
 | **Who can** | Two grown-ups of the same category, or two starters. The page *Breeding* in [the window](window.md) shows you who fits | Works |
 | **Two on your desktop** | They stand next to each other, and look at each other now and then. The better they know each other, the closer they stand | Works |
 | **One answers the other** | Every 4 to 8 minutes, they [call](talking.md) in turns, 3 or 4 times in all. The one that calls leans over | Works |
-| **Lights out** | It gets dark around them, and then there's an egg | Works |
+| **Lights out** | After enough time together, you click *Breed*. It gets dark around them, and then there's an egg | Works |
 | **The music** | One of [five tunes](#the-music). The egg is there on its big note | Works |
 | **The mixed egg** | Each of its seven parts comes from one of the two. It's always the next one to mature, and hatches like [any other](eggs.md) | Works |
 | **The child** | It has its own drawings, its own name and its own hints. You can name it, put it on your desktop, and it grows. In the collection, it's under *Their children* | Works |
 | **Drawings of the children** | All 182 that we planned. Everybody can have a child with at least one other | Works |
 
-**To watch it now,** run `just clankemon --lights-out`. Or run `just clankemon --demo 40`, open the page *Demo*, and click *Two make an egg*.
+**To watch it now,** run `just clankemon --lights-out`, which needs no click. Or run `just clankemon --demo 40`, open the page *Demo*, click *Two are ready to breed*, and then *Breed*.
 
 ## The ranks
 
@@ -37,7 +37,7 @@
 
 ## Lights out
 
-**It takes 11.4 seconds,** and waits until you can see it, like hatching.
+**It takes 11.4 seconds,** and starts when you click *Breed*: in a bubble on your desktop, on *Home* or on the page *Breeding*. The button beats like a heart. When the bubble isn't there, it's the same as for [an egg](eggs.md#hatching).
 
 | Seconds | What you see |
 |---|---|

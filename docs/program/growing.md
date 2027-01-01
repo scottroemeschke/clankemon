@@ -22,7 +22,7 @@
 - **While you see an egg instead of it,** the egg hops, and the bubble has a name: "Lugg is level 7!". It's the same if two are on your desktop.
 - **It waits** while an agent needs you, a bubble is there, or something bigger happens. If it reached two levels until then, you only see the last one.
 - **While you want it to be [quiet](menu-and-tray.md#quiet-for-a-while), it never comes,** also not later.
-- **Level 10 and 25 have no such moment,** because it grows up with the next turn.
+- **Level 10 and 25 have no such moment,** because it can evolve with the next turn.
 - **How often:** a few times on the first day, later about once a day, and after level 20 about every two days, however high it is. That's with 50 turns a day.
 - **To watch it now,** run `just clankemon --level-up`, or click *It reaches a new level* on the page *Demo*.
 
@@ -55,8 +55,8 @@
 ## Good to know
 
 - **It also learns while you see an egg** instead of it. It's still the active one.
-- **It waits until you can see it,** like [an egg](eggs.md#hatching), and while you want it to be [quiet](menu-and-tray.md#quiet-for-a-while).
-- **If you swap it before it has grown,** it waits in your collection. It grows when it's back on your desktop.
+- **It waits for your click on *Evolve*,** in a bubble on your desktop, on *Home* or on its page. The button charges up with light until you click. Until then, it goes on learning. When the bubble isn't there, it's the same as for [an egg](eggs.md#hatching).
+- **If you swap it before it has grown,** it waits in your collection. You can click *Evolve* when it's back on your desktop.
 - **Nothing flashes.** A test checks that.
 - **After level 25,** levels go on, up to level 9999. Each needs the same experience, 250, so with 50 turns a day there's a new one about every two days. The bar then shows how far the next level is. It doesn't get another form.
-- **To watch it now,** run `just clankemon --demo 40`, open the page *Demo*, and click *It grows up*.
+- **To watch it now,** run `just clankemon --demo 40`, open the page *Demo*, click *It can evolve*, and then *Evolve*.

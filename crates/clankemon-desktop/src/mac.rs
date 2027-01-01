@@ -26,7 +26,7 @@ use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use tray_icon::menu::{ContextMenu as _, Menu as NativeMenu};
 
 use crate::{
-    Entry, Monitor, Near, Spot,
+    Entry, Layer, Monitor, Near, Spot,
     native::{self, POINTS, Tray},
 };
 
@@ -91,9 +91,13 @@ impl Desktop {
         hide_from_captures(&self.window, hides);
     }
 
-    /// Whether it stays above all other windows and the Dock. Menus are still above it.
-    pub fn keep_on_top(&self, on_top: bool) {
-        self.window.setLevel(if on_top { NSStatusWindowLevel } else { NSNormalWindowLevel });
+    /// On top, it's also above the Dock. Menus are still above it.
+    pub fn stack(&mut self, layer: Layer) {
+        self.window.setLevel(match layer {
+            Layer::Top => NSStatusWindowLevel,
+            Layer::Normal => NSNormalWindowLevel,
+            Layer::Behind => NSNormalWindowLevel - 1,
+        });
     }
 
     pub fn menu(&self, entries: &[Entry]) -> Option<Menu> {

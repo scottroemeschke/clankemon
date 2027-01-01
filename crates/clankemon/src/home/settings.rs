@@ -289,7 +289,7 @@ impl Home {
         let size = SIZES.iter().position(|(h, _)| *h == height);
         let sizes = parts::segments(
             "size",
-            &SIZES.map(|(_, name)| name),
+            &SIZES.iter().map(|(_, name)| *name).collect::<Vec<_>>(),
             size,
             |i, _, cx| kept::change(cx, |kept| kept.height = Some(SIZES[*i].0 as f32)),
             cx,
@@ -344,7 +344,11 @@ impl Home {
             row(ONLY_WITH_AGENTS, only),
         ]);
         if !menu::ON_LINUX {
-            desktop.extend([row("Always on top", on_top), row(HIDES, hides)]);
+            desktop.push(match kept.is_huge() {
+                true => row("Always on top", note("Huge stays behind your windows", cx)),
+                false => row("Always on top", on_top),
+            });
+            desktop.push(row(HIDES, hides));
         }
         let desktop = rows(desktop, cx);
         v_flex()

@@ -38,6 +38,8 @@ pub enum Sign {
     Close,
     Play,
     Speech,
+    Egg,
+    Evolve,
 }
 
 impl Sign {
@@ -63,6 +65,12 @@ impl Sign {
             Self::Close => "M4 4l8 8M12 4l-8 8",
             Self::Play => "M5 3l8 5l-8 5z",
             Self::Speech => "M2.5 3h11v8H8l-3 2.6V11H2.5zM5.3 6h5.4M5.3 8.2h3.4",
+            // With a crack all around.
+            Self::Egg => {
+                "M8 1.6C5.5 1.6 3.3 5.6 3.3 9.3a4.7 4.9 0 0 0 9.4 0C12.7 5.6 10.5 1.6 8 1.6zM3.4 8.6l2.1-1.4l1.7 \
+                 2l1.7-2l1.7 2l2-1.2"
+            }
+            Self::Evolve => "M6.5 14V4M2.5 8l4-4l4 4",
         }
     }
 
@@ -269,19 +277,22 @@ pub fn button(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Butto
 }
 
 pub fn button_with(sign: Sign, id: impl Into<ElementId>, label: impl Into<SharedString>) -> Button {
+    button_around(sign.icon(), id, label)
+}
+
+/// With an icon that you make yourself.
+pub fn button_around(
+    icon: impl IntoElement,
+    id: impl Into<ElementId>,
+    label: impl Into<SharedString>,
+) -> Button {
     let label = label.into();
-    let content = h_flex().gap_2().child(sign.icon()).child(words(label.clone()));
+    let content = h_flex().gap_2().child(icon).child(words(label.clone()));
     Button::new(id).accessibility_label(label).px(px(12.)).child(content)
 }
 
 fn words(text: SharedString) -> Div {
     label_of(text, 13.).font_weight(FontWeight::MEDIUM)
-}
-
-/// For the best moments.
-pub fn golden_button(id: impl Into<ElementId>, label: impl Into<SharedString>) -> Button {
-    // Our look makes this one golden. Nothing else uses it.
-    button(id, label).warning()
 }
 
 /// Only an icon, as high as the buttons next to it.

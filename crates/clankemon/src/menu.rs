@@ -70,7 +70,12 @@ const CAPTURES: &str = "captures";
 /// Its name in the list of programs that start with the computer.
 pub const PROGRAM: &str = "Clankemon";
 
-pub const SIZES: [(u32, &str); 4] = [(150, "Small"), (210, "Normal"), (280, "Large"), (380, "Very large")];
+const ALL_SIZES: [(u32, &str); 6] =
+    [(90, "Tiny"), (150, "Small"), (210, "Normal"), (280, "Large"), (380, "Very large"), (HUGE, "Huge")];
+/// How high a grown-up is. A huge one has to be behind all windows, and Linux can't do that.
+pub const SIZES: &[(u32, &str)] = if ON_LINUX { ALL_SIZES.split_at(5).0 } else { &ALL_SIZES };
+/// It fills the screen that it's on, however high that is. Whoever goes back to an older version gets one of this size.
+pub const HUGE: u32 = 1000;
 
 pub const BEHINDS: [(Behind, &str); 3] =
     [(Behind::Nothing, "None"), (Behind::Light, "Light"), (Behind::Dark, "Dark")];
@@ -145,7 +150,7 @@ pub fn all(
     menu.extend(quiet(kept, now));
     menu.push(Entry::Line);
     if !ON_LINUX {
-        menu.push(Entry::check(ON_TOP, "Always on top", kept.on_top));
+        menu.push(on_top(kept));
         menu.push(Entry::check(CAPTURES, HIDES, kept.hides_from_captures));
     }
     menu.push(mute(kept));
@@ -155,6 +160,14 @@ pub fn all(
     menu.push(Entry::item(SHOW_OR_HIDE, "Show or hide"));
     menu.push(Entry::item(QUIT, "Quit"));
     menu
+}
+
+/// Nobody could work with a huge one in front of everything.
+fn on_top(kept: &Kept) -> Entry {
+    match kept.is_huge() {
+        true => Entry::grey("Always on top"),
+        false => Entry::check(ON_TOP, "Always on top", kept.on_top),
+    }
 }
 
 /// Its size, and what's behind it.
@@ -180,7 +193,7 @@ fn during_setup(height: u32, kept: &Kept) -> Vec<Entry> {
         Entry::Line,
     ]);
     if !ON_LINUX {
-        menu.push(Entry::check(ON_TOP, "Always on top", kept.on_top));
+        menu.push(on_top(kept));
         menu.push(Entry::check(CAPTURES, HIDES, kept.hides_from_captures));
     }
     menu.extend([mute(kept), Entry::grey(STARTS), Entry::Line]);

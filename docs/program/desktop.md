@@ -9,19 +9,28 @@
 | **Its place** | At first, the lower right corner of your main screen. After that, where you put it, or [a corner that you choose](#a-corner-of-your-screen) | Works |
 | **Moving it** | Hold it with the left button and drag it. There's never a frame around it, also if Windows is set to show only a frame while you drag | Works |
 | **Its window** | You can't see it, and it's only as big as the creature with its movements. It gets bigger while there's a bubble or a sign, or for a big moment | Works |
-| **Its size** | Four sizes, in [its menu](menu-and-tray.md) | Works |
+| **Its size** | [Six sizes](#tiny-and-huge), in [its menu](menu-and-tray.md) and in the settings | Works |
 | **One click** | You've seen that an agent needs you, and [it puts its hand down](movements.md#it-needs-you-or-its-stuck) | Works |
 | **A double click** | Opens [the window](window.md) | Works |
 | **A right click** | Opens [its menu](menu-and-tray.md) | Works |
-| **The egg** | While an egg matures, you see the egg and not your clankemon. It hatches there, and the baby stays for a moment. Then the next egg comes, or your clankemon | Works |
+| **The egg** | While an egg matures, you see the egg and not your clankemon. It hatches there when you click *Hatch*, and the baby stays for a moment. Then the next egg comes, or your clankemon | Works |
 | **Always your clankemon** | In [its menu](menu-and-tray.md), you can choose to see your clankemon instead. The egg matures all the same, and only comes out to hatch | Works |
+| **A bubble with a button** | *Hatch*, *Evolve* or *Breed*, when that's ready. Each button moves in its own way, without a sound, and stands still with [less motion](#less-motion). It stays until you click. One at a time, and an agent that needs you comes first | Works |
 | **Signs above it** | "!" when an agent needs you, "X" when it's stuck, "zzz" when it sleeps, a star when something is done. All share the same drawings, in their own color. Eggs have them too | Works |
 | **A background** | None, light or dark. It's a plain card without a title bar. You can drag and right-click it anywhere | Works |
-| **On top** | Always on top of other windows. You can turn that off | Works |
+| **On top** | Always on top of other windows. You can turn that off, and a huge one never is | Works |
 | **Several screens** | It stays on the one where you put it, and starts there again. If that one is gone at the next start, it goes to the corner of the main one | Works. Not tested: screens with different zoom levels, and unplugging one while it runs |
 | **Its eyes** | They [follow your mouse](movements.md#its-eyes) | Works |
 | **Another form** | Right click, [*Evolution*](growing.md#its-appearance) | Works |
 | **Two clankemon at once** | Only for [breeding](breeding.md#two-on-your-desktop) | Works |
+
+## Tiny and huge
+
+- **Tiny** is for whoever wants it out of the way. Its bubbles are as large as always, so you can read them.
+- **Huge** fills the screen that it stands on, for a screen that you don't need right now. It's always behind your windows, like a picture on your desktop, and all of it stays on the screen. Move it to another screen, and it fits that one.
+- **Huge costs more:** about two thirds of one processor core while it moves, instead of a tenth. We draw it with at most 760 pixels for a grown-up, and the graphics card makes it bigger, so it's a bit softer than the others.
+- **Babies and eggs are smaller,** as in all sizes.
+- **Linux has no *Huge*,** because we can't put it behind your windows there. We haven't tried it on a Mac.
 
 ## How it comes to your desktop
 
@@ -65,7 +74,7 @@ It's only for show: which way it comes changes nothing about it. None of it is a
 |---|---|---|
 | **Something is in full screen** | It's gone. Everything that would have happened waits | Works |
 | **You share or record your screen, or take a screenshot** | It's there like everything else. If you don't want that, turn on *Hide in screenshots and screen sharing* in its menu. Then only you see it | Works |
-| **[You want it to be quiet](menu-and-tray.md#quiet-for-a-while)** | It stays there and raises its hand, but without sounds and bubbles. Hatching, growing up, dreams and lights out wait | Works. We tried it on Windows |
+| **[You want it to be quiet](menu-and-tray.md#quiet-for-a-while)** | It stays there and raises its hand, but without sounds and bubbles. Hatching, growing up, dreams and lights out wait. *Hatch*, *Evolve* and *Breed* in the window still work | Works. We tried it on Windows |
 | **"Do not disturb" in Windows** | The same as when you want it to be quiet, for as long as it's on | Works. We only tried it with a pretend one, and nobody has turned on the real one yet |
 | **[No agent is running](#while-no-agent-runs)** | It hides, and comes back with the next one | Works |
 | **You hide it** | From the menu or the tray. After a restart, it's back | Works |

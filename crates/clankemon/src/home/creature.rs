@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use clankemon_core::{Catalog, Creature, Form as Reached, How, Id, Rarity, Trait};
+use clankemon_core::{Catalog, Creature, Form as Reached, How, Id, News, Rarity, Trait};
 use gpui::{
     AnyElement, AppContext as _, ClipboardItem, Context, Div, Entity, Focusable as _, FontWeight, Image,
     ImageFormat, InteractiveElement as _, IntoElement, ParentElement as _, SharedString,
@@ -364,7 +364,8 @@ impl Home {
                 .h(px(34.))
                 .on_click(cx.listener(move |this, _, window, cx| this.choose_copy(id, window, cx)))
         });
-        h_flex().flex_wrap().gap(px(8.)).child(put).children(hear).children(copy)
+        let evolve = self.ready_button(&News::ReadyToGrow { creature: id }, cx);
+        h_flex().flex_wrap().gap(px(8.)).children(evolve).child(put).children(hear).children(copy)
     }
 
     /// What you can copy, with a picture of each.

@@ -22,6 +22,7 @@
 | **Only the active one grows** | Three babies in the collection learn along | You choose whom you help |
 | **About three working days until a baby grows up** | Faster, or slower | You get to know the baby first |
 | **You can't stop it from growing, but you choose which form you see** | A click that keeps it small | You can have both: it grows, and still looks like a baby |
+| **Hatching, evolving and breeding wait for a click** | They start by themselves as soon as no agent needs you | You were getting coffee, and missed the best part |
 | **It grows up in a pillar of light** | The old and new shape taking turns, an explosion, its old egg | It changes only once, and nothing flashes |
 | **Two have an egg after enough time together** | A nest with a menu, or eggs from mixed work | It needs no explanation, and you can watch them become friends |
 | **The lights go out when they make an egg** | A curtain, a dance battle, a cut to something else | It's funny, works for every pair without new drawings, and doesn't get old |
