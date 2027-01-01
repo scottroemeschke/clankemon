@@ -310,6 +310,8 @@ const keepSound = (name, content) => {
   return file
 }
 for (const one of [music.grow, music.hatch, music.dark]) one.file = keepSound(one.file, fs.readFileSync(`${root}/crates/clankemon/music/${one.file}`))
+// How the orb sounds that brings the one who watches. Its film is site/video/summon, from orb.sh.
+const orb = keepSound('summon.mp3', fs.readFileSync(`${root}/crates/clankemon/sounds/classic.mp3`))
 
 // The chirps: one for each drawing, and the one of the holo. `lasts` is in seconds.
 const chirping = [...Object.keys(SHOWN), `${DREAM}-holo`, `${LOOKS.id}-${LOOKS.form}`]
@@ -527,10 +529,11 @@ const data = {
   svg: {}, hatching: {}, eggs: {},
 }
 const core = keep('core.js', `// Made by site/build/site.mjs\nconst ART = ${JSON.stringify(data)}\n`)
-// The page names core.js, and nothing else that's made here.
+// The page names core.js and the sound of the orb, and nothing else that's made here.
 const html = `${root}/site/index.html`, before = fs.readFileSync(html, 'utf8')
 if (!/art\/(?:h\/core\.\w+|art)\.js/.test(before)) throw new Error('site/index.html has no place for core.js anymore')
-fs.writeFileSync(html, before.replace(/art\/(?:h\/core\.\w+|art)\.js/g, core))
+if (!/music\/summon\.\w+\.mp3/.test(before)) throw new Error('site/index.html has no place for the sound of the orb anymore')
+fs.writeFileSync(html, before.replace(/art\/(?:h\/core\.\w+|art)\.js/g, core).replace(/music\/summon\.\w+\.mp3/g, orb))
 fs.rmSync(final, { recursive: true, force: true })
 fs.cpSync(out, final, { recursive: true })
 const kb = (file) => `${Math.round(fs.statSync(`${root}/site/${file}`).size / 1024)} KB`
