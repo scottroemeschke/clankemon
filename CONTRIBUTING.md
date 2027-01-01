@@ -5,7 +5,7 @@
 ## What helps most
 
 1. **Try it on a Mac or on Linux, and say what happened.** Both are new. The Mac version started and passed its tests on a Mac at GitHub, but nobody has used it. The Linux version was only seen in WSL, never on a real desktop. [The Mac page](docs/program/mac.md#what-only-a-real-mac-can-show) and [the Linux page](docs/program/linux.md#what-only-a-real-linux-desktop-can-show) each have a list of what nobody could check. "All of it works" is a useful report too.
-2. **Try it with an agent that few have tried:** GitHub Copilot CLI, Antigravity, pi, Qwen Code, or one of the desktop apps. [What nobody has tried yet](docs/program/agents.md#what-nobody-has-tried-yet)
+2. **Try it with an agent that few have tried:** GitHub Copilot CLI, Antigravity, pi, Qwen Code, or one of the desktop apps other than Claude's. [What nobody has tried yet](docs/program/agents.md#what-nobody-has-tried-yet)
 3. **Report bugs.** A creature that points at the wrong agent, sleeps while an agent waits, or has its leg in the wrong place when it falls over. With more than 1,100 of them, there are legs in wrong places.
 4. **Build something that's missing.** [What isn't finished, and what we'd like to have](docs/roadmap.md)
 

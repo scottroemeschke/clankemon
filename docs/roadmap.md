@@ -11,7 +11,7 @@
 | **A real Mac** | [The list](program/mac.md#what-only-a-real-mac-can-show). It starts and works on a Mac at GitHub, but nobody has used one |
 | **A real Linux desktop** | [The list](program/linux.md#what-only-a-real-linux-desktop-can-show). We only saw it in WSL |
 | **GitHub Copilot CLI, Antigravity, pi and Qwen Code** with a real model | [Four things](program/agents.md#what-nobody-has-tried-yet), about five minutes for each |
-| **The desktop apps of the agents** | [If they report anything at all](program/agents.md#in-the-terminal-and-on-the-desktop) |
+| **The desktop apps of the agents,** except Claude's on Windows | [If they report anything at all](program/agents.md#in-the-terminal-and-on-the-desktop) |
 | **An AI model on your own computer** | If it's quick enough, and which one is good. [What we know](model-tests.md) |
 | **All chirps** | Nobody has listened to all of them. One that gets on your nerves is worth an issue |
 

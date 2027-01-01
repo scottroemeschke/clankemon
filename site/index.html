@@ -26,7 +26,6 @@
 <script>
 // ─────────────────────────────────────────────────────────────────────────────
 // The one place for the name, the date and the two addresses.
-// While an address is empty, its buttons say that it's coming, and lead to "Get it".
 // The name is also in <title>, in the description above, and in the text for people without JavaScript.
 // ─────────────────────────────────────────────────────────────────────────────
 const SITE = {
@@ -34,8 +33,6 @@ const SITE = {
   name: 'Clankemon',   // the program
   one: 'clankemon',     // one creature
   many: 'clankemon',   // several
-  ready: 'January 1, 2027',
-  readyShort: 'January 1',
   version: '0.1.0-prealpha.3',   // the one that the buttons download. `just release` changes it
   download: 'https://github.com/scottroemeschke/clankemon/releases',        // all versions, on GitHub
   github: 'https://github.com/scottroemeschke/clankemon',          // the project on GitHub
@@ -440,18 +437,12 @@ svg[data-who]>g{transition:translate .3s var(--out)}
 .more b{color:var(--ink);font-weight:700}
 .agents.systems{margin-top:30px}.agents.systems td:nth-child(2){width:5.5em}
 
-/* The small window that says that it isn't ready yet. The egg of the logo looks over its edge. */
-#soon{border:2.5px solid var(--edge);border-radius:26px;background:var(--panel);color:var(--ink);padding:58px 34px 28px;text-align:center;width:min(88vw,340px);overflow:visible;opacity:0;transform:translateY(12px) scale(.96);transition:opacity var(--quick),transform var(--soft-time) var(--out),overlay var(--soft-time) allow-discrete,display var(--soft-time) allow-discrete}
-#soon[open],#cost[open]{opacity:1;transform:none}
+#cost[open]{opacity:1;transform:none}
 #cost{border:2.5px solid var(--edge);border-radius:26px;background:var(--panel);color:var(--ink);padding:28px clamp(20px,4vw,34px);width:min(92vw,560px);max-height:88vh;max-height:88svh;overflow:auto;opacity:0;transform:translateY(12px) scale(.96);transition:opacity var(--quick),transform var(--soft-time) var(--out),overlay var(--soft-time) allow-discrete,display var(--soft-time) allow-discrete}
 @starting-style{#cost[open]{opacity:0;transform:translateY(12px) scale(.96)}}
 #cost::backdrop{background:#0c0b1c8c}#cost h3{font-size:1.5rem;margin-bottom:14px}#cost p{color:var(--soft);margin-bottom:12px}#cost p b{color:var(--ink)}#cost form{margin-top:18px}
 .more h3{font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.15;letter-spacing:-.02em}
 .info{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;margin-left:6px;vertical-align:middle;border-radius:50%;border:2px solid var(--edge);background:var(--panel);color:var(--ink);font:italic 800 1rem/1 Georgia,serif;cursor:pointer;transition:transform .16s var(--out)}.info:active{transform:scale(.9)}.info::after{content:"";position:absolute;inset:-9px}
-@starting-style{#soon[open]{opacity:0;transform:translateY(12px) scale(.96)}}
-#soon::backdrop{background:#0c0b1c8c}
-#soon svg{position:absolute;left:50%;top:-50px;width:92px;height:92px;translate:-50% 0;overflow:visible}
-#soon p{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:20px}
 .builds h4{margin:12px 0 4px;font-size:.95rem;font-weight:700}
 
 /* The instructions for an agent. The text scrolls, and the button to copy it always stays in sight. */
@@ -711,7 +702,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   html{scroll-behavior:auto}
   .stage svg *,.nest .baby svg *,.forms svg *,.three svg *,.book svg *{animation-play-state:paused!important;animation-delay:-1.1s!important}
   .three button,.three button::after,.plates figure,.book,.lore .of{transition:none!important}
-  .btn,.ctl button,.picker button,.icon,.look,svg[data-who]>g,.legend::before,.asks i,#soon,#agent,.cap{transition:none}
+  .btn,.ctl button,.picker button,.icon,.look,svg[data-who]>g,.legend::before,.asks i,#agent,.cap{transition:none}
 }
 
 @media (max-width:1220px) and (min-width:901px){.forms{--z:.75}}
@@ -1054,7 +1045,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
     <table class="agents">
       <thead><tr><th scope="col">Agent</th><th scope="col">Terminal</th><th scope="col">Desktop app</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Claude Code</th><td class="yes"><span class="unseen">Works</span></td><td class="yes"><span class="unseen">Works, </span><small>New</small></td></tr>
+        <tr><th scope="row">Claude Code</th><td class="yes"><span class="unseen">Works</span></td><td class="yes"><span class="unseen">Works</span></td></tr>
         <tr><th scope="row">Codex</th><td class="yes"><span class="unseen">Works</span></td><td class="yes"><span class="unseen">Works, </span><small>New</small></td></tr>
         <tr><th scope="row">OpenCode</th><td class="yes"><span class="unseen">Works</span></td><td class="yes"><span class="unseen">Works, </span><small>New</small></td></tr>
         <tr><th scope="row">GitHub Copilot CLI</th><td class="yes"><span class="unseen">Works, </span><small>New</small></td><td><span class="unseen">Not supported</span></td></tr>
@@ -1118,7 +1109,6 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
         <h3>Download it</h3>
         <div class="which" role="group" aria-label="Your system" hidden><button type="button" data-for="Windows">Windows</button><button type="button" data-for="Mac">Mac</button><button type="button" data-for="Linux">Linux</button></div>
         <a class="btn main" href="https://github.com/scottroemeschke/clankemon/releases" data-link="file"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span>Download</span></a>
-        <p data-if="!download">It's ready on <b data-w="ready">January 1, 2027</b>.</p>
         <div class="steps" data-for="Windows">
           <h4>Windows 10 or 11</h4>
           <p>Open the file. It needs no administrator rights.</p>
@@ -1141,9 +1131,8 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
       <div class="way" id="build">
         <h3>Or build it yourself</h3>
         <a class="btn side" href="#get" data-link="github"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>The code on GitHub</span></a>
-        <p data-if="!github">The code is public from the same day. On Windows, one command builds it, with Rust and Microsoft's build tools. On a Mac and on Linux, one script builds it, with Rust.</p>
-        <div class="builds" data-if="github" hidden></div>
-        <p data-if="github" hidden>It needs Rust everywhere, and Microsoft's build tools on Windows, and takes a few minutes. Windows doesn't warn you about what you built yourself.</p>
+        <div class="builds"></div>
+        <p>It needs Rust everywhere, and Microsoft's build tools on Windows, and takes a few minutes. Windows doesn't warn you about what you built yourself.</p>
       </div>
     </div>
   </div></div>
@@ -1190,11 +1179,6 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
     <form method="dialog"><button class="btn side">Close</button></form>
   </div>
 </dialog>
-<dialog id="soon" aria-labelledby="soon-says">
-  <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#logo"/></svg>
-  <p id="soon-says">Scott's finishing up. Soon™</p>
-  <form method="dialog"><button class="btn main" autofocus>Close</button></form>
-</dialog>
 
 <script src="art/h/core.bf0e5bf03a.js"></script>
 <script>
@@ -1207,10 +1191,9 @@ for (const el of $$('[data-w]')) el.textContent = SITE[el.dataset.w]
 document.title = document.title.replace('Clankemon', SITE.name)
 for (const el of $$('[data-n]')) el.textContent = ART.counts[el.dataset.n].toLocaleString('en-US')
 
-// The addresses. While one is empty, its buttons open a small window that says so. The download is the file for this
-// system, and the page goes to what comes after it. On a phone, it only goes there.
+// The addresses. The download is the file for this system, and the page goes to what comes after it. On a phone, it only goes there.
 {
-  const os = document.documentElement.dataset.os ?? '', soon = $('#soon'), load = $('#load')
+  const os = document.documentElement.dataset.os ?? '', load = $('#load')
   const file = { Windows: `Clankemon-Setup-${SITE.version}.exe`, Mac: `Clankemon-${SITE.version}-mac-arm64.zip`, Linux: `Clankemon-${SITE.version}-linux-x86_64.tar.gz` }
   const address = (system) => `${SITE.download}/download/v${SITE.version}/${file[system]}`
   const choose = (system) => {
@@ -1219,7 +1202,7 @@ for (const el of $$('[data-n]')) el.textContent = ART.counts[el.dataset.n].toLoc
     for (const el of $$('.steps', load)) el.hidden = el.dataset.for !== system
     const button = $('[data-link=file]', load)
     $('span', button).textContent = `Download for ${system}`
-    if (SITE.download) button.href = address(system)
+    button.href = address(system)
   }
   for (const el of $$('.which button', load)) el.onclick = () => choose(el.dataset.for)
   $('.which', load).hidden = false
@@ -1229,21 +1212,13 @@ for (const el of $$('[data-n]')) el.textContent = ART.counts[el.dataset.n].toLoc
     if (os) el.onclick = () => { choose(os); load.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) }
   }
   for (const el of $$('[data-link=github]')) el.href = SITE.github
-  for (const [which, links] of [['download', '[data-link=download],[data-link=file]'], ['github', '[data-link=github]']]) {
-    if (!SITE[which]) for (const el of $$(links)) el.onclick = (e) => { e.preventDefault(); soon.showModal() }
-    for (const el of $$(`[data-if="${which}"]`)) el.hidden = !SITE[which]
-    for (const el of $$(`[data-if="!${which}"]`)) el.hidden = !!SITE[which]
-  }
   // A click next to it closes it. Escape does that by itself, and the focus goes back to the button.
-  soon.onclick = (e) => { if (e.target === soon) soon.close() }
   const cost = $('#cost'); $('#cost-info').onclick = () => cost.showModal(); cost.onclick = (e) => { if (e.target === cost) cost.close() }
   // The license is in the project. HEAD is whatever its main branch is called.
-  if (SITE.github) {
-    $('#license').innerHTML = `<a href="${SITE.github}/blob/HEAD/LICENSE">MIT license</a>`
-    const folder = SITE.github.replace(/\/$/, '').split('/').pop(), get = `git clone ${SITE.github}\ncd ${folder}\n`
-    const ways = [['Windows', `cargo install --locked --git ${SITE.github} clankemon clankemon-hook\nclankemon`], ['Mac', `${get}scripts/mac-app.sh`], ['Linux', `${get}scripts/linux-install.sh`]]
-    $('.builds').innerHTML = ways.sort((a, b) => (b[0] === os) - (a[0] === os)).map(([name, lines]) => `<h4>${name}</h4><pre>${lines}</pre>`).join('')
-  }
+  $('#license').innerHTML = `<a href="${SITE.github}/blob/HEAD/LICENSE">MIT license</a>`
+  const folder = SITE.github.replace(/\/$/, '').split('/').pop(), get = `git clone ${SITE.github}\ncd ${folder}\n`
+  const ways = [['Windows', `cargo install --locked --git ${SITE.github} clankemon clankemon-hook\nclankemon`], ['Mac', `${get}scripts/mac-app.sh`], ['Linux', `${get}scripts/linux-install.sh`]]
+  $('.builds').innerHTML = ways.sort((a, b) => (b[0] === os) - (a[0] === os)).map(([name, lines]) => `<h4>${name}</h4><pre>${lines}</pre>`).join('')
 }
 
 // ── The parts that come later ────────────────────────────────────────────────
@@ -2428,6 +2403,6 @@ soon($('#dream'), () => need('dream').then(startDream))
 soon($('#looks'), startLooks)
 soon($('#breed'), () => need('breed').then(startBreed))
 </script>
-<noscript><p class="wrap">The clips and the drawings on this page need JavaScript. Clankemon is a free, open source program for Windows, Mac and Linux: hatch, collect, and breed animated digital pets as you work in your coding harness of choice. It's ready on January 1, 2027.</p></noscript>
+<noscript><p class="wrap">The clips and the drawings on this page need JavaScript. Clankemon is a free, open source program for Windows, Mac and Linux: hatch, collect, and breed animated digital pets as you work in your coding harness of choice. You can download it <a href="https://github.com/scottroemeschke/clankemon/releases">on GitHub</a>.</p></noscript>
 </body>
 </html>

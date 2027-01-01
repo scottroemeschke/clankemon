@@ -22,7 +22,7 @@
 
 | Agent | In the terminal | Desktop app | Where that's from |
 |---|---|---|---|
-| **Claude Code** | Tried | **Claude:** should work | [Anthropic](https://code.claude.com/docs/en/desktop#shared-configuration): in local sessions, both read the same files, and hooks "apply to both" |
+| **Claude Code** | Tried | **Claude:** tried on Windows | [Anthropic](https://code.claude.com/docs/en/desktop#shared-configuration): in local sessions, both read the same files, and hooks "apply to both" |
 | **Codex** | Tried | **ChatGPT,** where Codex is now: should work. You allow our hooks under *Settings*, *Hooks* | [The hooks](https://learn.chatgpt.com/docs/hooks) name the desktop app, and [on Windows](https://learn.chatgpt.com/docs/windows/windows-app), it has the same folder as the terminal |
 | **OpenCode** | Tried | **OpenCode:** should work | Plugins run in [its server](https://opencode.ai/docs/troubleshooting), the desktop app has one of its own, and [our folder](https://opencode.ai/v2/docs/plugins) counts for all. No page says it in one sentence |
 | **GitHub Copilot** | In our test | **GitHub Copilot:** unknown | [GitHub](https://docs.github.com/en/copilot/concepts/customizations/hooks) only names hooks in a project and in plugins for the app, and ours is in your own folder. [The page of VS Code](https://code.visualstudio.com/docs/agent-customization/hooks) says that the app and the terminal share their hooks |
@@ -31,7 +31,7 @@
 | **Qwen Code** | In our test | **Qwen Code:** should work | The app [starts the `qwen` that comes with it](https://github.com/QwenLM/qwen-code/blob/main/packages/desktop/README.md) as `qwen serve`, and [hooks run there too](https://qwenlm.github.io/qwen-code-docs/en/users/features/hooks/) |
 
 - **Tried** means with the real agent. **In our test** means with a pretend AI model, [as below](#what-nobody-has-tried-yet). **Should work** means that only its maker's docs say so, as of December 26, 2026.
-- **We haven't tried any desktop app,** and neither if a click finds its window. It should: we look for the window of the program that started the agent.
+- **The desktop app of Claude is the only one we've tried,** every day, on Windows. We haven't tried the others, and neither if a click finds their window. It should: we look for the window of the program that started the agent.
 - **A desktop app brings its own version of the agent.** We only see the version of the one in your terminal, so we can't warn you if the app's is too old.
 - **WSL is about the terminal.** The apps of Claude, ChatGPT and GitHub Copilot can run an agent in WSL too, and we don't know if our hooks run there.
 - **Work in the cloud doesn't count.** It runs on another computer, without our hooks.
