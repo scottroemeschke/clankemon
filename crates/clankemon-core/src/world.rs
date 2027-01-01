@@ -4,7 +4,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     Catalog, Creature, Egg, Form, Grew, Happened, Harmony, How, Id, Kind, Moment, Now, Origin, Rarity, Shell,
-    Species, Work, dream, random::Random, traits,
+    Species, Work,
+    creature::{MOST_LEVELS, xp_for},
+    dream,
+    random::Random,
+    traits,
 };
 
 /// Bigger when older programs can't read it anymore. A new field with `#[serde(default)]` doesn't need that.
@@ -535,7 +539,7 @@ impl World {
         for id in self.companions.clone() {
             let Some(c) = self.creatures.iter_mut().find(|c| c.id == id) else { continue };
             let before = c.level();
-            c.xp += xp;
+            c.xp = (c.xp + xp).min(xp_for(MOST_LEVELS)).max(c.xp);
             let level = c.level();
             if level > before {
                 news.push(News::LevelUp { creature: id, level });

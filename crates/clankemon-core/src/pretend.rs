@@ -240,7 +240,7 @@ impl World {
         let here = self.creatures.iter_mut().filter(|c| self.companions.contains(&c.id));
         here.map(|c| {
             let level = c.level() + 1;
-            c.xp = xp_for(level);
+            c.xp = c.xp.max(xp_for(level));
             News::LevelUp { creature: c.id, level }
         })
         .collect()

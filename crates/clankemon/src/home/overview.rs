@@ -577,10 +577,15 @@ fn hear(it: &Creature, cx: &App) -> Option<gpui_kit::component::button::Button> 
     })
 }
 
-/// "Next Evolution: Level 25"
+/// "Next Evolution: Level 25", or "Next: Level 39" if it has its last form.
 pub(super) fn next_form(it: &Creature) -> Option<String> {
-    let next = it.form.next()?;
-    Some(format!("Next Evolution: Level {}", next.level()))
+    Some(match it.form.next() {
+        Some(next) => format!("Next Evolution: Level {}", next.level()),
+        None => {
+            it.progress()?;
+            format!("Next: Level {}", it.level() + 1)
+        }
+    })
 }
 
 fn found_with(egg: &Egg, game: &Game) -> Option<String> {

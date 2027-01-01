@@ -23,7 +23,7 @@
 - **It waits** while an agent needs you, a bubble is there, or something bigger happens. If it reached two levels until then, you only see the last one.
 - **While you want it to be [quiet](menu-and-tray.md#quiet-for-a-while), it never comes,** also not later.
 - **Level 10 and 25 have no such moment,** because it grows up with the next turn.
-- **How often:** a few times on the first day, later about once a day, and after level 20 every two days. That's with 50 turns a day.
+- **How often:** a few times on the first day, later about once a day, and after level 20 about every two days, however high it is. That's with 50 turns a day.
 - **To watch it now,** run `just clankemon --level-up`, or click *It reaches a new level* on the page *Demo*.
 
 ## Experience
@@ -58,5 +58,5 @@
 - **It waits until you can see it,** like [an egg](eggs.md#hatching), and while you want it to be [quiet](menu-and-tray.md#quiet-for-a-while).
 - **If you swap it before it has grown,** it waits in your collection. It grows when it's back on your desktop.
 - **Nothing flashes.** A test checks that.
-- **After level 25,** levels go on, but nothing new comes.
+- **After level 25,** levels go on, up to level 9999. Each needs the same experience, 250, so with 50 turns a day there's a new one about every two days. The bar then shows how far the next level is. It doesn't get another form.
 - **To watch it now,** run `just clankemon --demo 40`, open the page *Demo*, and click *It grows up*.
