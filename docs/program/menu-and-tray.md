@@ -33,7 +33,7 @@
 ## The icon next to the clock
 
 - **It's the head of the clankemon on your desktop,** also while you see an egg. Another clankemon, another form, rare colors or a hat change it.
-- **While an agent needs you,** there's an orange dot in its corner.
+- **While an agent needs you,** there's an orange dot in its corner. For [a question at the end of a turn](movements.md#a-question-at-the-end), it goes once you've clicked your clankemon.
 - **It's sharp at every size.** It's drawn for exactly the pixels that your taskbar has for it. A thin pale line around it makes a dark one visible on a dark taskbar.
 - **Long horns are cut off,** so that you can still see the face.
 - **If a head can't be drawn,** it's the icon of the program: two eyes in an egg.
@@ -49,7 +49,7 @@
 | **Sounds** | None comes by itself, no chirp and no music |
 | **Bubbles** | None. They don't come later either, because *Home* shows what's new |
 | **Hatching, growing up, dreams, lights out** | They wait until it's over |
-| **An agent needs you** | It raises its hand, with the "!" and the orange dot in the tray. There's no bubble and no sound |
+| **An agent needs you,** or has a question | It raises its hand, with the "!" and the orange dot in the tray. There's no bubble and no sound |
 
 - **One kind of bubble still comes:** when [your clankemon can't be saved](saving.md#when-it-cant-save), or [are from a copy](saving.md#when-it-had-to-take-a-copy). It has no sound.
 - **What you click on still works:** the speaker plays, and *Hatch now* hatches the egg, without a sound or a bubble. If it can't find the window of a session, it says so.

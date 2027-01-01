@@ -121,6 +121,7 @@ pub fn tone(state: &State) -> Tone {
         State::NeedsYou { .. } => ("needs you", 0xf5a34a),
         State::Stuck { reason: StuckReason::Crashed, .. } => ("crashed", 0xf27d7d),
         State::Stuck { .. } => ("is stuck", 0xf27d7d),
+        State::Ready { asks: true, .. } => ("has a question", 0xf5a34a),
         State::Ready { .. } => ("is ready", 0x5fd0a0),
         State::Working { .. } => ("is working", 0xa99dff),
         State::Idle => ("is idle", 0x9197b3),

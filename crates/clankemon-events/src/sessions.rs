@@ -2,15 +2,30 @@
 
 use std::collections::HashMap;
 
-use crate::event::{Activity, Event, Kind, NeedReason, ReadyReason, StuckReason};
+use crate::{
+    event::{Activity, Event, Kind, NeedReason, ReadyReason, StuckReason},
+    question,
+};
 
 /// The order matters: with several sessions, a clankemon shows the highest one.
 #[derive(Clone, Debug, PartialEq)]
 pub enum State {
-    NeedsYou { reason: NeedReason, about: String },
-    Stuck { reason: StuckReason, message: String },
-    Ready { reason: ReadyReason },
-    Working { activity: Activity },
+    NeedsYou {
+        reason: NeedReason,
+        about: String,
+    },
+    Stuck {
+        reason: StuckReason,
+        message: String,
+    },
+    /// Its turn is over. `asks` means that its last sentence is a question, so it waits for you all the same.
+    Ready {
+        reason: ReadyReason,
+        asks: bool,
+    },
+    Working {
+        activity: Activity,
+    },
     Idle,
 }
 
@@ -23,10 +38,11 @@ impl State {
     pub fn rank(&self) -> u8 {
         match self {
             Self::NeedsYou { .. } => 0,
-            Self::Stuck { .. } => 1,
-            Self::Ready { .. } => 2,
-            Self::Working { .. } => 3,
-            Self::Idle => 4,
+            Self::Ready { asks: true, .. } => 1,
+            Self::Stuck { .. } => 2,
+            Self::Ready { .. } => 3,
+            Self::Working { .. } => 4,
+            Self::Idle => 5,
         }
     }
 }
@@ -179,9 +195,9 @@ impl Session {
                 self.turn_started = event.at;
                 State::Working { activity: Activity::Thinking }
             }
-            Kind::TaskComplete { reason, .. } => {
+            Kind::TaskComplete { reason, answer } => {
                 self.last_turn = event.at.saturating_sub(self.turn_started);
-                State::Ready { reason: *reason }
+                State::Ready { reason: *reason, asks: question::is_last(answer) }
             }
             Kind::ErrorOccurred { reason, message } => {
                 State::Stuck { reason: *reason, message: message.clone() }
@@ -323,7 +339,7 @@ mod tests {
         assert_eq!(after(&[say(1), start(2, "ls")]), State::Working { activity: Activity::RunningCommand });
         assert_eq!(
             after(&[say(1), start(2, "ls"), end(3, "ls"), done(4)]),
-            State::Ready { reason: ReadyReason::Finished }
+            State::Ready { reason: ReadyReason::Finished, asks: false }
         );
     }
 
@@ -362,14 +378,28 @@ mod tests {
     fn a_late_hook_doesnt_wake_up_a_finished_turn() {
         assert_eq!(
             after(&[say(1), done(5000), end(4990, "ls")]),
-            State::Ready { reason: ReadyReason::Finished }
+            State::Ready { reason: ReadyReason::Finished, asks: false }
         );
         assert_eq!(
             after(&[say(1), done(5000), end(5200, "ls")]),
-            State::Ready { reason: ReadyReason::Finished }
+            State::Ready { reason: ReadyReason::Finished, asks: false }
         );
         // But a background task can wake the agent up again.
         assert!(matches!(after(&[say(1), done(5000), start(60_000, "ls")]), State::Working { .. }));
+    }
+
+    #[test]
+    fn a_turn_that_ends_with_a_question_asks_until_you_looked_or_answered() {
+        let asks = |at| {
+            let answer = "It works now.\n\nShould I push it?".into();
+            event(at, Kind::TaskComplete { reason: ReadyReason::Finished, answer })
+        };
+        let is_asking = State::Ready { reason: ReadyReason::Finished, asks: true };
+        assert_eq!(after(&[say(1), asks(5000)]), is_asking);
+        // A late hook from before the end changes nothing.
+        assert_eq!(after(&[say(1), asks(5000), end(5200, "ls")]), is_asking);
+        assert_eq!(after(&[say(1), asks(5000), event(9000, Kind::SessionSeen)]), State::Idle);
+        assert!(matches!(after(&[say(1), asks(5000), say(9000)]), State::Working { .. }));
     }
 
     #[test]

@@ -36,12 +36,12 @@ impl Stage {
 
     /// You've clicked your clankemon: you know now which agents need you, and which ones are stuck.
     pub fn note(&mut self) {
-        self.noted.extend(self.before.iter().filter(|(_, is)| matches!(is, 1 | 3)).map(|(id, _)| id.clone()));
+        self.noted.extend(self.before.iter().filter(|(_, is)| matters(**is)).map(|(id, _)| id.clone()));
     }
 
-    /// It needs you or is stuck, and you don't know that yet.
+    /// It needs you, asked you something or is stuck, and you don't know that yet.
     pub fn is_new(&self, session: &str) -> bool {
-        matches!(self.before.get(session), Some(1 | 3)) && !self.noted.contains(session)
+        self.before.get(session).is_some_and(|is| matters(*is)) && !self.noted.contains(session)
     }
 
     pub fn update(&mut self, sessions: &[&Session], seconds: impl Fn(Move) -> f32, now: u64) -> Move {
@@ -50,6 +50,7 @@ impl Stage {
             self.awake = self.awake.max(s.last_event());
             let is = match s.state {
                 State::Stuck { .. } => 1,
+                State::Ready { asks: true, .. } => 4,
                 State::Ready { .. } => 2,
                 State::NeedsYou { .. } => 3,
                 _ => 0,
@@ -69,9 +70,9 @@ impl Stage {
         self.playing = self.playing.filter(|(_, until)| now < *until);
 
         // You're needed: nothing is more important than that.
-        self.noted.retain(|id| matches!(self.before.get(id), Some(1 | 3)));
+        self.noted.retain(|id| self.before.get(id).is_some_and(|is| matters(*is)));
         let is_there = |what: u8| self.before.iter().any(|(id, is)| *is == what && self.is_new(id));
-        if is_there(3) {
+        if is_there(3) || is_there(4) {
             return Move::NeedsYou;
         }
         if is_there(1) {
@@ -85,6 +86,11 @@ impl Stage {
         }
         if now.saturating_sub(self.awake) > SLEEPY { Move::Sleeping } else { Move::Idle }
     }
+}
+
+/// Whether you should know about it: 1 is stuck, 3 needs you, and 4 ended its turn with a question.
+fn matters(is: u8) -> bool {
+    matches!(is, 1 | 3 | 4)
 }
 
 #[cfg(test)]
@@ -160,6 +166,26 @@ mod tests {
         t.1.note();
         assert!(!t.1.is_new("a"));
         assert_eq!(t.at(60_100), Move::Idle);
+    }
+
+    #[test]
+    fn a_question_at_the_end_keeps_the_hand_up_until_you_know_it() {
+        let mut t = Try::new();
+        let asks = || Kind::TaskComplete {
+            reason: ReadyReason::Finished,
+            answer: "All done. Should I push it?".into(),
+        };
+        t.then(1_000, "a", say());
+        t.then(1_500, "b", say());
+        assert_eq!(t.then(100_000, "a", asks()), Move::NeedsYou);
+        assert_eq!(t.at(5_000_000), Move::NeedsYou);
+        t.1.note();
+        assert!(!t.1.is_new("a"));
+        assert_eq!(t.at(5_000_100), Move::Working, "the other one still works");
+        // You answer, and it asks again.
+        assert_eq!(t.then(5_001_000, "a", say()), Move::Working);
+        assert_eq!(t.then(5_100_000, "a", asks()), Move::NeedsYou);
+        assert_eq!(t.then(5_200_000, "a", say()), Move::Working);
     }
 
     #[test]

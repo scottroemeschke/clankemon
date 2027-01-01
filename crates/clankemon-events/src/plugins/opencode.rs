@@ -268,7 +268,7 @@ mod tests {
         assert_eq!(state_after(json!([report(10_000, "asked"), report(10_003, "tool.started")])), asked);
         assert!(matches!(state_after(json!([report(20_000, "answered")])), State::Working { .. }));
         let end = json!([report(30_000, "stopped"), report(30_001, "tool.ended")]);
-        assert_eq!(state_after(end), State::Ready { reason: ReadyReason::StoppedByYou });
+        assert_eq!(state_after(end), State::Ready { reason: ReadyReason::StoppedByYou, asks: false });
     }
 
     #[test]

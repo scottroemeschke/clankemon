@@ -6,6 +6,10 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 
 **The first version.** Your coding agent's work hatches creatures on your desktop.
 
+**New since 0.1.0-prealpha.3:**
+
+- **It raises its hand when your agent ends with a question,** such as "Should I push it?". Before, only permissions and questions with buttons did that.
+
 **New since 0.1.0-prealpha.2:**
 
 - **An orb brings your clankemon to the desktop.** It flies in, bounces and breaks open. Now and then, it comes in a rarer way.

@@ -70,6 +70,7 @@ pub mod pipe;
 pub mod plugins;
 pub mod processes;
 pub mod project;
+mod question;
 pub mod secrets;
 pub mod sessions;
 pub mod settings;
