@@ -139,7 +139,7 @@ It ends the old one, and opens the new one. If something goes wrong while it bui
 4. **Clicks:** click right next to its ear. Does the window behind get it? Then click on the creature, and type something: is your editor still active?
 5. **Drag it,** also to another screen. Quit, start again: is it there?
 6. **A right click,** also with two fingers and with Ctrl. Do submenus open, and does the menu close when you click elsewhere?
-7. **The menu bar:** is its head there and sharp, and does its menu open?
+7. **The menu bar:** is the egg with two eyes there and sharp, and does its menu open?
 8. **Swipe to another Space:** is it there? Put a program in full screen: is it gone, and does it come back?
 9. **A double click on it:** does the window come to the front, with an icon in the Dock? Close it with Cmd+W: is that icon gone, and the creature still there?
 10. **Open Clankemon again** in Spotlight: does the window come?

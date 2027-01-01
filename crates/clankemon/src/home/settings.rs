@@ -43,6 +43,8 @@ use crate::{
 /// Here, there's more room than in the menu.
 const HIDES: &str =
     if cfg!(target_os = "macos") { menu::HIDES } else { "Hide in screenshots and screen sharing" };
+/// A Mac has no tray.
+const TRAY_ICON: &str = if cfg!(target_os = "macos") { "Menu bar icon" } else { "Tray icon" };
 pub(super) const ONLY_WITH_AGENTS: &str = "Only show while an agent is running";
 /// The first choice of less motion.
 const LIKE: &str = "System setting";
@@ -299,6 +301,13 @@ impl Home {
             |i, _, cx| kept::change(cx, |kept| kept.always_clankemon = *i == 1),
             cx,
         );
+        let icon = parts::segments(
+            "tray-icon",
+            &["Clankemon logo", "Your Clankemon"],
+            Some(usize::from(kept.head_in_tray)),
+            |i, _, cx| kept::change(cx, |kept| kept.head_in_tray = *i == 1),
+            cx,
+        );
         let behind = parts::segments(
             "behind",
             &BEHINDS.map(|(_, name)| name),
@@ -331,6 +340,7 @@ impl Home {
             row("While an egg matures", who),
             row("Background", behind),
             row("Reduce motion", less_motion),
+            row(TRAY_ICON, icon),
             row(ONLY_WITH_AGENTS, only),
         ]);
         if !menu::ON_LINUX {

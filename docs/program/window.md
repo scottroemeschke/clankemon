@@ -256,7 +256,7 @@
 |---|---|
 | **Agents** | Each agent with what it last told us, and the folder blacklist |
 | **AI model** | The four ways, your key, one model, what it costs, your limit |
-| **Desktop and sound** | [Where it stands](desktop.md#a-corner-of-your-screen), size, background and more from the right click, [when it hides](desktop.md#while-no-agent-runs), less motion, [your terminal](terminal.md#how-you-see-it), and the sounds |
+| **Desktop and sound** | [Where it stands](desktop.md#a-corner-of-your-screen), size, background and more from the right click, [when it hides](desktop.md#while-no-agent-runs), less motion, [the tray icon](menu-and-tray.md#the-icon-next-to-the-clock), [your terminal](terminal.md#how-you-see-it), and the sounds |
 | **Program** | Start with Windows, the version, looking for updates, the folder with [your files](saving.md), *Something's wrong?* with [the details for a report](problems.md#the-logs), and starting over. |
 
 ![Settings, the first tab: Claude Code, which isn't connected yet, with the button Connect. Below it is the folder blacklist](../images/program-agents.png)
@@ -273,7 +273,7 @@
 
 **69. One sentence at the bottom says what leaves your computer.** It changes with the way you chose. If you turn AI off, the page also says [what you miss, and what still works](ai-model.md#with-ai-turned-off).
 
-![Settings, the desktop: display, position, size, what you see while an egg matures, background, less motion, and switches for when it's shown](../images/program-desktop.png)
+![Settings, the desktop: display, position, size, what you see while an egg matures, background, less motion, the tray icon, and switches for when it's shown](../images/program-desktop.png)
 
 **70. What's in the right click is also here,** with nearly the same words. Only *Evolution* is on [its page](#a-clankemons-page), and *Start with Windows* is under *Program*.
 

@@ -50,7 +50,7 @@ use crate::{
     stage::Stage,
     terminal::{self, Shows},
     together::{Cue, Lights, Together, WIDEST, Who},
-    tray::{self, Head},
+    tray::{self, Head, Icon},
 };
 
 /// You can grab it where it's at least this solid, from 0 to 255.
@@ -517,8 +517,8 @@ pub struct Companion {
     ticked: Instant,
     /// When its eyes last looked for your mouse.
     looked: Instant,
-    /// Whose head the tray shows, and when we last looked how big it has to be there.
-    head: Option<(Head, Instant)>,
+    /// What the tray shows, and when we last looked how big it has to be there.
+    icon: Option<(Icon, Instant)>,
     /// Less motion: everybody only fades from one pose to the next.
     holds_still: bool,
     _subscriptions: Vec<Subscription>,
@@ -542,7 +542,6 @@ impl Companion {
             options.show_in_captures || !kept.hides_from_captures,
         );
         desktop.keep_on_top(kept.on_top);
-        // Until its head is drawn.
         desktop.set_tray_picture(tray::ours(tray_size()).ok());
         let usual = Duration::from_secs_f32(1.0 / options.frames_per_second);
         cx.spawn_in(window, async move |this, cx| {
@@ -622,7 +621,7 @@ impl Companion {
             spring: Spring::default(),
             ticked: Instant::now(),
             looked: Instant::now(),
-            head: None,
+            icon: None,
             holds_still: motion::is_less(cx),
             _subscriptions: vec![news, hatch],
         };
@@ -1470,7 +1469,7 @@ impl Companion {
         }
         self.do_what_you_chose(cx);
         self.keep_quiet(cx);
-        self.show_head(cx);
+        self.show_icon(cx);
         self.holds_still = motion::is_less(cx);
         // You started over, so nobody is here until you choose your first one again.
         if self.options.show.is_none() && self.game.read(cx).world.companions().is_empty() {
@@ -1739,24 +1738,34 @@ impl Companion {
         }
     }
 
-    /// The tray shows the head of the one on your desktop, also while you see an egg.
-    fn show_head(&mut self, cx: &mut Context<Self>) {
-        let it = &self.clankemon;
-        let is_same = |head: &Head| (&head.kind, head.form, &head.look) == (&it.kind, it.form, &it.look);
-        if self.head.as_ref().is_some_and(|(head, at)| is_same(head) && at.elapsed() < LOOKS_AT_TRAY) {
+    /// The tray shows our logo, or the head of the one on your desktop, also while you see an egg.
+    fn show_icon(&mut self, cx: &mut Context<Self>) {
+        let (it, wants_head) = (&self.clankemon, self.kept.head_in_tray);
+        let is_same = |icon: &Icon| match icon {
+            Icon::Ours(_) => !wants_head,
+            Icon::Head(head) => {
+                wants_head && (&head.kind, head.form, &head.look) == (&it.kind, it.form, &it.look)
+            }
+        };
+        if self.icon.as_ref().is_some_and(|(icon, at)| is_same(icon) && at.elapsed() < LOOKS_AT_TRAY) {
             return;
         }
-        let head = Head { kind: it.kind.clone(), form: it.form, look: it.look.clone(), side: tray_size() };
-        let before = self.head.replace((head.clone(), Instant::now()));
-        if before.is_some_and(|(before, _)| before == head) {
+        let side = tray_size();
+        let icon = if wants_head {
+            Icon::Head(Head { kind: it.kind.clone(), form: it.form, look: it.look.clone(), side })
+        } else {
+            Icon::Ours(side)
+        };
+        let before = self.icon.replace((icon.clone(), Instant::now()));
+        if before.is_some_and(|(before, _)| before == icon) {
             return;
         }
         cx.spawn(async move |this, cx| {
-            let drawn = head.clone();
+            let drawn = icon.clone();
             let picture = cx.background_spawn(async move { drawn.draw() }).await;
             _ = this.update(cx, |it, _| {
-                // Somebody else may have come in the meantime.
-                if it.head.as_ref().is_some_and(|(now, _)| *now == head) {
+                // It may be another one in the meantime.
+                if it.icon.as_ref().is_some_and(|(now, _)| *now == icon) {
                     it.desktop.set_tray_picture(picture);
                 }
             });

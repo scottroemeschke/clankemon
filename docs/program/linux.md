@@ -134,7 +134,7 @@ scripts/linux-install.sh
 **[Each version at GitHub](https://github.com/scottroemeschke/clankemon/releases) has a `.tar.gz` for x86-64.** It needs a Linux that's about as new as Ubuntu 22.04 or Debian 12. Nobody has tried it on a real desktop yet.
 
 ```bash
-version=0.1.0-prealpha.1   # the one that you downloaded
+version=0.1.0-beta.1   # the one that you downloaded
 tar -xzf Clankemon-$version-linux-x86_64.tar.gz
 cd Clankemon-$version-linux-x86_64
 ./install.sh
@@ -247,7 +247,7 @@ Both quit the one that runs, and start the new one. With `--no-open`, they start
 6. **Drag it,** also to another screen. Does it follow without lagging? Quit, start again: is it there?
 7. **Other windows:** click on a few. Is it still above them? Switch to another workspace: is it there?
 8. **A right click:** does the menu open at your mouse? Do submenus open? Does it close when you click next to it, and when you click on another program?
-9. **The tray:** is its head there? On GNOME, only with the extension *AppIndicator*. Does a click open the window, and a right click the menu?
+9. **The tray:** is the egg with two eyes there? On GNOME, only with the extension *AppIndicator*. Does a click open the window, and a right click the menu?
 10. ***Show or hide* in the menu.** Then start Clankemon again from the menu of programs: is it back?
 11. **Full screen:** a film in a browser. Is it gone? If not, [that's the known gap](#what-linux-cant-do), and the browser is a Wayland program.
 12. **Its eyes:** do they follow your mouse over the creature? Over other windows, [only over X11 programs](#what-linux-cant-do).
