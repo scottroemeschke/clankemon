@@ -10,6 +10,7 @@
 |---|---|---|
 | **One line for each session,** such as *checkout-api needs you* | Brings the window of that session to the front. With two in the same project, it adds the start of your first message | Works. If it can't find the window, it says "I can't find that window." |
 | **View profile** | Opens [its page](creature-page.md) in the window | Works |
+| **Nickname** | Opens its page, where you can write [a nickname](creature-page.md#its-nickname) right away | Works |
 | **Change** | Opens [the chooser](window.md#the-chooser), to take another clankemon | Works |
 | **On your desktop** | *Show the egg while it matures*, or always your clankemon | Works |
 | **Evolution** | Baby, Evolved or Final form. What it hasn't reached is greyed out | Works |

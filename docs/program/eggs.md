@@ -31,15 +31,15 @@
 
 1. **You send a message,** and the dice say yes. You don't see that yet.
 2. **Your agent finishes that turn.** Now the AI model says what it was about.
-3. **The egg is there,** from that category. Two of three are a common one. Those that already have [the better drawings](../new-creatures.md#refined-ones) come three times as often as the others. If nothing got done, such as with "thanks", it waits for the next turn.
+3. **The egg is there,** from that category. Two of three are a common one. Those that already have [the better drawings](../new-creatures.md#refined-ones) come three times as often as the others. **You only get one again once you have all of its category.** If nothing got done, such as with "thanks", it waits for the next turn.
 
 **What that means in a year,** in our simulation with 230 working days:
 
 | Messages a day | The first baby grows up after | Eggs | Different kinds |
 |---|---|---|---|
-| 15 | About 7 working days | About 52 | About 45 |
-| 50 | About 3 working days | About 151 | About 100 |
-| 150 | About 1.5 working days | About 175 | About 110 |
+| 15 | About 7 working days | About 52 | About 50 |
+| 50 | About 3 working days | About 151 | About 115 |
+| 150 | About 1.5 working days | About 175 | About 125 |
 
 **So working three times as much hardly helps.** And with 50 messages a day, an egg is on your desktop for about a quarter of the time. In your first days, it's a bit more often.
 

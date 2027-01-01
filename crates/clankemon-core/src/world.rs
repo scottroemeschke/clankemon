@@ -41,6 +41,8 @@ const COMMON: f64 = 2.0 / 3.0;
 const REFINED: f64 = 3.0;
 const SPECIAL: f64 = 1.0 / 4.0;
 const STARTER: f64 = 0.002;
+/// How many letters of a nickname are kept, so that it fits everywhere.
+const LONGEST_NAME: usize = 24;
 /// After this many days with work, the chance grows by the same amount every day.
 const STARTER_WAITS: u32 = 60;
 
@@ -590,16 +592,17 @@ impl World {
                 (from, how) = (other, How::Special);
             }
         }
-        let mut kind = self.draw(catalog, from)?;
-        if self.has(&kind.id) {
-            kind = self.draw(catalog, from)?;
-        }
-        Some((kind, how))
+        Some((self.draw(catalog, from)?, how))
     }
 
-    /// One kind of this category. If only common or only rare ones are drawn so far, it's one of those.
+    /// One kind of this category. You only get one again once you have them all. If only common or only rare ones are
+    /// left, it's one of those.
     fn draw<'a>(&mut self, catalog: &'a Catalog, category: &str) -> Option<&'a Kind> {
-        let all: Vec<_> = catalog.kinds.iter().filter(|k| k.category.as_deref() == Some(category)).collect();
+        let mut all: Vec<_> =
+            catalog.kinds.iter().filter(|k| k.category.as_deref() == Some(category)).collect();
+        if all.iter().any(|k| !self.has(&k.id)) {
+            all.retain(|k| !self.has(&k.id));
+        }
         let weight = |kind: &Kind| {
             let share = if kind.rarity == Rarity::Common { COMMON } else { 1.0 - COMMON };
             let same = all.iter().filter(|k| k.rarity == kind.rarity).count();
@@ -838,10 +841,10 @@ impl World {
         Some(self.create(plan, Origin { how, at: now, category: None, folder: None, note: None }))
     }
 
-    /// Your own name for it. An empty one takes it away again.
+    /// Your nickname for it, which stays in every form. An empty one takes it away again.
     pub fn rename(&mut self, creature: Id, name: &str) {
         if let Some(c) = self.creatures.iter_mut().find(|c| c.id == creature) {
-            c.name = filled(name);
+            c.name = filled(&name.trim().chars().take(LONGEST_NAME).collect::<String>());
         }
     }
 
@@ -1123,7 +1126,7 @@ mod tests {
     }
 
     #[test]
-    fn two_of_three_eggs_are_common_and_one_that_you_have_is_drawn_once_more() {
+    fn two_of_three_eggs_are_common_and_one_that_you_have_waits_for_the_others() {
         let share = |have: &[&str]| {
             let mut common = 0;
             for seed in 0..3_000 {
@@ -1143,8 +1146,9 @@ mod tests {
             f64::from(common) / 3_000.0
         };
         assert!((0.64..0.69).contains(&share(&[])), "{}", share(&[]));
-        // It has to be common twice: 2/3 x 2/3.
-        assert!((0.42..0.47).contains(&share(&["bugs-common"])));
+        // The other one of its category always comes first.
+        assert_eq!(share(&["bugs-common"]), 0.0);
+        assert_eq!(share(&["bugs-rare"]), 1.0);
     }
 
     #[test]
@@ -1518,5 +1522,7 @@ mod tests {
         assert_eq!(world.creatures()[0].name.as_deref(), Some("Martin"));
         world.rename(id, "");
         assert_eq!(world.creatures()[0].name, None);
+        world.rename(id, &"\u{e4}".repeat(40));
+        assert_eq!(world.creatures()[0].name.as_ref().unwrap().chars().count(), LONGEST_NAME);
     }
 }

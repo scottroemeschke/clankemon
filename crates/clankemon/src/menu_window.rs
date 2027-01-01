@@ -63,6 +63,7 @@ gpui_kit::assets::icon_assets!(
         Moon,
         Palette,
         PawPrint,
+        Pencil,
         Pin,
         Power,
         Scaling,
@@ -86,9 +87,10 @@ impl AssetSource for Icons {
 
 /// By the text, because a group has no id. A new entry works without an icon too.
 fn icon(text: &str) -> Option<&'static str> {
-    const ICONS: [(&str, &str); 14] = [
+    const ICONS: [(&str, &str); 15] = [
         ("On your desktop", "egg"),
         ("View profile", "paw-print"),
+        ("Nickname", "pencil"),
         ("Change", "arrow-left-right"),
         ("Evolution", "sprout"),
         ("Size", "scaling"),
@@ -855,7 +857,9 @@ mod tests {
 
     #[test]
     fn all_its_icons_are_there() {
-        for name in ["Size", "Quit", "View profile", "Mute all sounds", "Evolution", STARTS, HIDES] {
+        for name in
+            ["Size", "Quit", "View profile", "Nickname", "Mute all sounds", "Evolution", STARTS, HIDES]
+        {
             let path = format!("icons/{}.svg", icon(name).unwrap());
             assert!(matches!(Icons.load(&path), Ok(Some(_))), "{path}");
         }

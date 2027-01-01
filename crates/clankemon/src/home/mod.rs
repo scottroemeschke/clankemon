@@ -52,6 +52,8 @@ pub enum Page {
     Home,
     Collection(Tab),
     Creature(Id),
+    /// Its page, and right away the field for its nickname.
+    Nickname(Id),
     Breeding,
     Settings(SettingsTab),
     /// After you've chosen your first one.
@@ -276,7 +278,8 @@ impl Home {
 
     /// From one page to another, and *Back* comes back here.
     fn visit(&mut self, page: Page, window: &mut Window, cx: &mut Context<Self>) {
-        if page != self.page {
+        let is_here = matches!(page, Page::Nickname(id) if self.page == Page::Creature(id));
+        if page != self.page && !is_here {
             self.before.push(self.page);
         }
         self.show(page, window, cx);
@@ -293,11 +296,15 @@ impl Home {
         (self.open_entry, self.shows_all_entries) = (None, false);
         self.creature.stop();
         match page {
-            Page::Creature(id) => {
+            Page::Creature(id) | Page::Nickname(id) => {
+                self.page = Page::Creature(id);
                 self.play(cx, |world, _, _| {
                     world.look_at(id);
                     vec![]
                 });
+                if page == Page::Nickname(id) {
+                    self.write_nickname(id, window, cx);
+                }
             }
             Page::Chooser => {
                 self.page = Page::Home;
@@ -332,7 +339,9 @@ impl Home {
             Page::Breeding => "Breeding".into(),
             Page::Settings(_) => "Settings".into(),
             Page::Demo => "Demo".into(),
-            Page::Creature(id) => names::of(game.world.creature(*id)?, &game.catalog).into(),
+            Page::Creature(id) | Page::Nickname(id) => {
+                names::of(game.world.creature(*id)?, &game.catalog).into()
+            }
         })
     }
 
@@ -464,7 +473,7 @@ impl Home {
         match self.page {
             Page::Home | Page::Chooser => self.overview(cx).into_any_element(),
             Page::Collection(tab) => self.collection(tab, window, cx).into_any_element(),
-            Page::Creature(id) => self.creature(id, cx).into_any_element(),
+            Page::Creature(id) | Page::Nickname(id) => self.creature(id, cx).into_any_element(),
             Page::Breeding => self.breeding(cx).into_any_element(),
             Page::Settings(tab) => self.settings(tab, cx).into_any_element(),
             Page::Welcome(step) => self.welcome(step, cx).into_any_element(),

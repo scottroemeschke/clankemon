@@ -9,6 +9,8 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 **New since 0.1.0-prealpha.3:**
 
 - **It raises its hand when your agent ends with a question,** such as "Should I push it?". Before, only permissions and questions with buttons did that.
+- **Nicknames are easy to find.** *Add nickname* is on each clankemon's page and in the menu. A nickname stays through every evolution, and *Reset* takes it away again.
+- **New ones come before repeats.** You only find one again once you have all of its category.
 
 **New since 0.1.0-prealpha.2:**
 

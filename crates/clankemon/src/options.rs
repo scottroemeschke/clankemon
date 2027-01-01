@@ -201,6 +201,7 @@ impl Options {
                         ("settings-desktop", _) => (Page::Settings(SettingsTab::Desktop), None),
                         ("settings-program", _) => (Page::Settings(SettingsTab::Program), None),
                         ("chooser", _) => (Page::Chooser, None),
+                        ("nickname", _) => (Page::Nickname(Id(1)), None),
                         ("demo", _) => (Page::Demo, None),
                         ("welcome-agent", _) => (Page::Welcome(Step::Agent), Some(Scene::FirstDay)),
                         ("welcome-ai", _) => (Page::Welcome(Step::Ai), Some(Scene::FirstDay)),
