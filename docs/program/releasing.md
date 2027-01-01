@@ -38,6 +38,8 @@
 
 **When something in `site` changed on `main`, `website.yml` puts it online, and waits until the maintainer says yes on the page of the run.** So a text about something new belongs on `main` when people can have it. If a newer change comes before the yes, only that one waits. *Run workflow* does the same without a change. Until [there's a key](#the-key-for-the-website), it does nothing. By hand, it's `just publish-website`.
 
+**The files from before stay online for a while.** A page that somebody opened before still loads its drawings when they scroll. So `server/website/with-old-files.sh` adds what the last five changes had in `site/art/h`, `site/music` and `site/video`.
+
 ### The server for the counts
 
 **The first time, the maintainer published it by hand** with `just publish-counts`, because a key for only this Worker can't create it. For about two minutes after that, some requests got Cloudflare's error 1104. That goes away by itself.
