@@ -138,7 +138,8 @@ impl Project {
                 "**An alpha, for trying it early.** Things are missing, and some will break. [Tell us](ISSUES)."
             }
             Stage::Beta(_) => {
-                "**A beta.** Everything should be there. Help us find what doesn't work: [tell us](ISSUES)."
+                "**A beta.** Everything should be there. If something doesn't work, use *Feedback* in the program, or \
+                 [tell us here](ISSUES)."
             }
             Stage::Rc(_) => {
                 "**A release candidate.** If nobody finds something, this becomes the version. [Did you?](ISSUES)"
