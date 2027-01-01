@@ -3,3 +3,7 @@ packages: []
 onlyBuiltDependencies:
   - esbuild
   - workerd
+# Only the local test server uses it, through miniflare, which still asks for 8.23.1. That one can be made to crash or
+# hang: GHSA-w7p6-25gg-jppr, GHSA-25qv-j4h4-x525. Once miniflare asks for a newer one, this can go.
+overrides:
+  ws: ^8.23.4
