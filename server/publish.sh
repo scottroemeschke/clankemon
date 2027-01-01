@@ -10,16 +10,23 @@ export CF_SEND_TELEMETRY=false
 say() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::notice::$1"; else echo "$1"; fi; }
 # Not `pnpm cf`, which always runs in this folder, also for the website.
 cf="$PWD/node_modules/.bin/cf"
+# Pages that are already open still need the files from before, so those go online too.
+website() {
+  all=$(mktemp -d)
+  trap 'rm -rf "$all"' EXIT
+  website/with-old-files.sh "$all"
+  (cd website && "$cf" deploy "$all" "$@")
+}
 
 if [ "${1:-}" = --check ]; then
   "$cf" deploy --dry-run --no-provision
-  cd website && "$cf" deploy ../../site --dry-run
+  website --dry-run
   exit
 fi
 
 if [ "${1:-}" = --website ]; then
   version=$(git describe --exact-match --tags --match 'v*' 2> /dev/null) || version=$(git rev-parse --short HEAD)
-  cd website && "$cf" deploy ../../site --tag "$version"
+  website --tag "$version"
   exit
 fi
 
@@ -45,4 +52,4 @@ else
   "$cf" d1 migrations apply "$database"
   "$cf" deploy --no-provision --tag "$tag"
 fi
-cd website && "$cf" deploy ../../site --tag "$tag"
+website --tag "$tag"
