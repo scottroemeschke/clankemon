@@ -37,7 +37,7 @@
 
 ## What's saved about your work
 
-**For each egg: the day, the category, and the folder.** With them comes a ready-made line, such as "while planning how to build something". No AI writes it, and your messages are never saved.
+**For each egg: the day, the category, and the folder.** With them comes a ready-made line, such as "while planning how to build something". No AI writes it, and none of your messages are in it.
 
 **With the [activity history](activity.md) turned on,** it also saves the names of your sessions, their folders and the times. If an agent has no names for its sessions, that's the start of your first message.
 

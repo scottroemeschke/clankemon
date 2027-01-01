@@ -6,23 +6,30 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 
 **The first version.** Your coding agent's work hatches creatures on your desktop.
 
-**New since 0.1.0-prealpha.1:**
+**New since 0.1.0-prealpha.2:**
 
-- **Every dream is a clear goal,** such as "Finish 24 code review tasks". Reach it, and your clankemon turns into a holo. Some goals have changed. The holos you have stay.
-- **Usage statistics and crash reports, only if you turn them on.** It asks you once. They're anonymous, and never contain your prompts, your code or names of projects. [What's sent](https://clankemon.dev/privacy)
+- **An orb brings your clankemon to the desktop.** It flies in, bounces and breaks open. Now and then, it comes in a rarer way.
+- **Better drawings and movements for 70 creatures.** You find these three times as often as others of the same work and rarity.
+- **An activity history, if you turn it on.** It shows what you were working on when you found an egg, leveled up or evolved. *Basic* saves session names, folders and times. With *AI summaries*, your model also writes one sentence, and gets a short part of those turns for it. [What's saved and sent](https://github.com/scottroemeschke/clankemon/blob/main/docs/program/activity.md)
 - **A corner for your clankemon.** Choose the display, the corner and the margin in the settings. The display you choose gets a green outline.
 - **It hides while no agent is running,** and comes back when one starts. You can turn that off.
-- **An orb brings your clankemon to the desktop.** It flies in, bounces and breaks open. Now and then, it comes in a rarer way.
 - **New typefaces:** Lilita One for names and titles, Figtree for the rest. They look the same on every system.
 - **A shorter, clearer setup,** and plain words in the whole program.
 - **Two that are together have five ranks with hearts.** Each couple has its own, such as *Oddly Magnetic* and *Polar Soulmates*.
 - **A new profile page,** and a window to copy a card, only the image, or text.
 - **Its window on your desktop is only as big as the creature.**
+- **You can select and copy text** in the whole program.
+- **Home shows the egg that's on your desktop.**
+
+**New since 0.1.0-prealpha.1:**
+
+- **Every dream is a clear goal,** such as "Finish 24 code review tasks". Reach it, and your clankemon turns into a holo. Some goals have changed. The holos you have stay.
+- **Usage statistics and crash reports, only if you turn them on.** It asks you once. They're anonymous, and never contain your prompts, your code or names of projects. [What's sent](https://clankemon.dev/privacy)
 
 **Everything in it:**
 
 - **More than 1,100 creatures** to find, with everything they grow into and their children. Each kind has its own work, egg, movements, chirp and dream.
-- **A website, clankemon.dev,** where you see them hatch, evolve and breed before you download anything, and watch the anime episode on an old television.
+- **A website, clankemon.dev,** where you see them hatch, evolve and breed before you download anything, and watch the anime on an old television.
 - **Every form gets a name of its own,** such as Lugg, Lugger and Luggernaut, and the search finds all three.
 - **Every form has a number,** from 0001 on, so you see what's missing in your collection.
 - **A new level is a small moment:** a happy hop and "Level 7!", on your desktop and in your terminal. It makes no sound.
