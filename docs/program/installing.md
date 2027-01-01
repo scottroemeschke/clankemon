@@ -85,12 +85,13 @@ cargo install --locked --git https://github.com/scottroemeschke/clankemon clanke
 
 ### How you hear about it
 
-![Home with one quiet line at the top: Clankemon 1.1.0 is available. Next to it are What's new, How to update, and a cross](../images/program-update.png)
+![Home with two quiet lines at the top: Stable: Clankemon 1.1.0 is available, and Beta: Clankemon 1.2.0-beta.1 is available. Next to each are What's new, How to update, and a cross](../images/program-update.png)
 
 **If there's a newer version, *Home* has one line about it.** Nothing pops up, and nothing is downloaded.
 
+- **You hear of every newer version,** finished or not. One that isn't finished says so, such as *Beta*. If there's a finished one and a newer beta, there are two lines.
 - ***What's new*** opens the page of that version at GitHub. ***How to update*** opens the part of these instructions for the way you installed it.
-- **The cross hides the line** until the version after that.
+- **The cross hides the line** until the version after that. Each line has its own.
 - **It asks GitHub once a day,** while it runs. [What GitHub sees](privacy.md#looking-for-updates)
 - **You can turn that off** in the settings, under *Program*. `DO_NOT_TRACK` turns it off too.
 

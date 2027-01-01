@@ -122,7 +122,7 @@ just release 1.2.0
 
 It only works on `main`, with everything committed and nothing newer at GitHub. It changes the version in `Cargo.toml`, `Cargo.lock`, `CHANGELOG.md` and `site/index.html`, commits that, and makes the tag. **It doesn't push:** it prints the line that does, and one that takes it all back. 
 
-**To try it early,** in this order: `1.2.0-prealpha.1`, `-alpha.1`, `-beta.1`, `-rc.1`, and then `1.2.0`. You can leave out any of them, but not go back. The text stays under *Unreleased*, for the real version later. Nobody is told about these in the program: only a real version shows up on *Home*.
+**To try it early,** in this order: `1.2.0-prealpha.1`, `-alpha.1`, `-beta.1`, `-rc.1`, and then `1.2.0`. You can leave out any of them, but not go back. The text stays under *Unreleased*, for the real version later. The program tells everybody about these too, with their kind in front, such as *Beta*. **Up to 0.1.0-prealpha.3, it only tells about finished versions.**
 
 ## Versions
 

@@ -33,9 +33,14 @@ fn moved(to: &str) -> String {
     format!("HTTP/1.1 301 Moved\r\nconnection: close\r\nlocation: {to}\r\ncontent-length: 0\r\n\r\n")
 }
 
-fn answer_to(body: &str) -> Option<Version> {
+/// Only a finished one is out.
+fn finished(numbers: [u32; 3]) -> Option<Newest> {
+    Some(Newest { finished: Some(Version(numbers, Stage::Final)), early: None })
+}
+
+fn answer_to(body: &str) -> Option<Newest> {
     let (address, asked) = server(vec![ok(body)]);
-    let newest = ask(&format!("{address}/releases/latest"));
+    let newest = ask(&format!("{address}/releases"));
     asked.join().unwrap();
     newest
 }
@@ -43,11 +48,11 @@ fn answer_to(body: &str) -> Option<Version> {
 #[test]
 fn it_says_nothing_about_you() {
     let (address, asked) =
-        server(vec![ok(r#"{"tag_name": "v1.2.3", "body": "<b>New</b>", "prerelease": false}"#)]);
-    assert_eq!(ask(&format!("{address}/releases/latest")), Some(Version([1, 2, 3])));
+        server(vec![ok(r#"[{"tag_name": "v1.2.3", "body": "<b>New</b>", "prerelease": false}]"#)]);
+    assert_eq!(ask(&format!("{address}/releases")), finished([1, 2, 3]));
     let asked = asked.join().unwrap().remove(0).to_lowercase();
     let mut lines = asked.lines();
-    assert_eq!(lines.next(), Some("get /releases/latest http/1.1"));
+    assert_eq!(lines.next(), Some("get /releases http/1.1"));
     for line in lines {
         let (name, value) = line.split_once(": ").unwrap();
         match name {
@@ -62,44 +67,58 @@ fn it_says_nothing_about_you() {
 
 #[test]
 fn only_a_version_is_taken() {
-    assert_eq!(answer_to(r#"{"tag_name": "2.0.0"}"#), Some(Version([2, 0, 0])));
+    assert_eq!(answer_to(r#"[{"tag_name": "2.0.0"}]"#), finished([2, 0, 0]));
     for body in [
-        r#"{"tag_name": "v2.0.0", "prerelease": true}"#,
-        r#"{"tag_name": "v2.0.0", "draft": true}"#,
-        r#"{"tag_name": "v2.0.0-rc.1"}"#,
-        r#"{"tag_name": "v2.0.0/../../evil"}"#,
-        r#"{"tag_name": 2}"#,
+        r#"[{"tag_name": "v2.0.0", "draft": true}]"#,
+        r#"[{"tag_name": "v2.0.0-evil.1"}]"#,
+        r#"[{"tag_name": "v2.0.0-beta.1/../../evil"}]"#,
+        r#"[{"tag_name": "v2.0.0/../../evil"}]"#,
+        r#"[{"tag_name": 2}]"#,
+        r#"{"tag_name": "v2.0.0"}"#,
+        "[]",
         "<html>",
         "",
     ] {
         assert_eq!(answer_to(body), None, "{body}");
     }
-    let long = format!(r#"{{"body": "{}", "tag_name": "v2.0.0"}}"#, "a".repeat(MOST_BYTES as usize));
+    let long = format!(r#"[{{"body": "{}", "tag_name": "v2.0.0"}}]"#, "a".repeat(MOST_BYTES as usize));
     assert_eq!(answer_to(&long), None);
     let (address, asked) =
         server(vec!["HTTP/1.1 403 No\r\nconnection: close\r\ncontent-length: 0\r\n\r\n".into()]);
-    assert_eq!(ask(&format!("{address}/releases/latest")), None);
+    assert_eq!(ask(&format!("{address}/releases")), None);
     asked.join().unwrap();
 }
 
 #[test]
+fn an_early_one_only_counts_if_its_newer_than_the_finished_one() {
+    let newest = |tags: &[&str]| {
+        let releases: Vec<_> = tags.iter().map(|tag| format!(r#"{{"tag_name": "{tag}"}}"#)).collect();
+        let Newest { finished, early } = answer_to(&format!("[{}]", releases.join(","))).unwrap();
+        [finished, early].map(|version| version.map(|it| it.to_string()).unwrap_or_default())
+    };
+    assert_eq!(newest(&["v0.1.0-beta.1", "v0.1.0-prealpha.3"]), ["", "0.1.0-beta.1"]);
+    assert_eq!(newest(&["v0.1.0-beta.2", "v0.1.0", "v0.1.0-rc.1"]), ["0.1.0", ""]);
+    assert_eq!(newest(&["v1.0.1", "v1.1.0-beta.9", "v1.1.0-beta.10", "nightly"]), ["1.0.1", "1.1.0-beta.10"]);
+}
+
+#[test]
 fn it_only_follows_on_the_same_server() {
-    let new = ok(r#"{"tag_name": "v3.0.1"}"#);
-    let (address, asked) = server(vec![moved("/repositories/7/releases/latest"), new.clone()]);
-    assert_eq!(ask(&format!("{address}/releases/latest")), Some(Version([3, 0, 1])));
-    assert!(asked.join().unwrap()[1].starts_with("GET /repositories/7/releases/latest "));
+    let new = ok(r#"[{"tag_name": "v3.0.1"}]"#);
+    let (address, asked) = server(vec![moved("/repositories/7/releases"), new.clone()]);
+    assert_eq!(ask(&format!("{address}/releases")), finished([3, 0, 1]));
+    assert!(asked.join().unwrap()[1].starts_with("GET /repositories/7/releases "));
 
     // Nobody asks this one, or it would wait forever, so it isn't joined.
     let (other, _) = server(vec![new]);
-    let (address, asked) = server(vec![moved(&format!("{other}/releases/latest"))]);
-    assert_eq!(ask(&format!("{address}/releases/latest")), None);
+    let (address, asked) = server(vec![moved(&format!("{other}/releases"))]);
+    assert_eq!(ask(&format!("{address}/releases")), None);
     asked.join().unwrap();
 
     let (address, asked) = server(vec![moved("/again"); MOST_MOVES + 1]);
-    assert_eq!(ask(&format!("{address}/releases/latest")), None);
+    assert_eq!(ask(&format!("{address}/releases")), None);
     assert_eq!(asked.join().unwrap().len(), MOST_MOVES + 1);
 
-    let from = "https://api.github.com/repos/a/b/releases/latest";
+    let from = "https://api.github.com/repos/a/b/releases";
     let to = |to: &str| moved_to(from, to);
     assert_eq!(to("https://api.github.com/repositories/7").unwrap(), "https://api.github.com/repositories/7");
     for bad in [
@@ -119,7 +138,8 @@ fn it_only_follows_on_the_same_server() {
 #[test]
 fn versions_are_read_strictly_and_compared_as_numbers() {
     let read = |text| Version::read(text);
-    assert_eq!(read("v1.10.0"), Some(Version([1, 10, 0])));
+    assert_eq!(read("v1.10.0"), Some(Version([1, 10, 0], Stage::Final)));
+    assert_eq!(read("v1.10.0-beta.2"), Some(Version([1, 10, 0], Stage::Beta(2))));
     for bad in [
         "1.2",
         "1.2.3.4",
@@ -130,6 +150,12 @@ fn versions_are_read_strictly_and_compared_as_numbers() {
         "1.2.-3",
         "1..3",
         "1.2.123456",
+        "1.2.3-",
+        "1.2.3-beta",
+        "1.2.3-beta.0",
+        "1.2.3-beta.01",
+        "1.2.3-beta.1.1",
+        "1.2.3-Beta.1",
         "",
         "١.٢.٣",
     ] {
@@ -138,9 +164,14 @@ fn versions_are_read_strictly_and_compared_as_numbers() {
     let is_newer = |new, ours| read(new).unwrap().is_newer_than(ours);
     assert!(is_newer("1.10.0", "1.9.9") && is_newer("2.0.0", "1.99.99"));
     assert!(!is_newer("1.0.0", "1.0.0") && !is_newer("0.9.0", "1.0.0"));
-    // A prerelease comes before its release.
+    // Each comes before the next, and the name says nothing about that.
+    let all = ["1.0.0-prealpha.3", "1.0.0-alpha.1", "1.0.0-beta.1", "1.0.0-beta.10", "1.0.0-rc.1", "1.0.0"];
+    for pair in all.windows(2) {
+        assert!(is_newer(pair[1], pair[0]) && !is_newer(pair[0], pair[1]), "{pair:?}");
+    }
+    assert!(all.iter().all(|version| read(version).unwrap().to_string() == *version));
     assert!(is_newer("1.0.0", "1.0.0-rc.1") && !is_newer("1.0.0", "1.0.1-rc.1"));
-    assert!(read(env!("CARGO_PKG_VERSION").split('-').next().unwrap()).is_some());
+    assert!(read(env!("CARGO_PKG_VERSION")).is_some(), "or it never hears of a newer one");
 }
 
 #[test]
@@ -154,18 +185,30 @@ fn it_asks_once_a_day() {
 
 #[test]
 fn a_hidden_version_stays_away_until_the_next_one() {
-    let with = |newest: &str, hidden: Option<&str>| {
-        let updates =
-            Updates { newest: Some(newest.into()), hidden: hidden.map(Into::into), ..Updates::default() };
-        new_one(&Kept { updates, ..Kept::default() }, "1.0.0")
+    let some = |text: &str| (!text.is_empty()).then(|| text.to_string());
+    let with = |newest: &str, early: &str, hidden: &str, hidden_early: &str, ours: &str| {
+        let updates = Updates {
+            newest: some(newest),
+            early: some(early),
+            hidden: some(hidden),
+            hidden_early: some(hidden_early),
+            ..Updates::default()
+        };
+        let all: Vec<_> = new_ones(&updates, ours).iter().map(ToString::to_string).collect();
+        all.join(" ")
     };
-    assert_eq!(new_one(&Kept::default(), "1.0.0"), None);
-    assert_eq!(with("1.1.0", None), Some(Version([1, 1, 0])));
-    assert_eq!(with("1.1.0", Some("1.1.0")), None);
-    assert_eq!(with("1.2.0", Some("1.1.0")), Some(Version([1, 2, 0])));
+    assert_eq!(with("", "", "", "", "1.0.0"), "");
+    assert_eq!(with("1.1.0", "", "", "", "1.0.0"), "1.1.0");
+    assert_eq!(with("1.1.0", "", "1.1.0", "", "1.0.0"), "");
+    assert_eq!(with("1.2.0", "", "1.1.0", "", "1.0.0"), "1.2.0");
+    // Both, and each can be hidden.
+    assert_eq!(with("1.1.0", "1.2.0-beta.1", "", "", "1.0.0"), "1.1.0 1.2.0-beta.1");
+    assert_eq!(with("1.1.0", "1.2.0-beta.1", "1.1.0", "", "1.0.0"), "1.2.0-beta.1");
+    assert_eq!(with("1.1.0", "1.2.0-beta.2", "", "1.2.0-beta.1", "1.0.0"), "1.1.0 1.2.0-beta.2");
+    assert_eq!(with("", "0.1.0-beta.2", "", "", "0.1.0-beta.1"), "0.1.0-beta.2");
     // After you've updated, or if somebody wrote into the file.
-    assert_eq!(with("1.0.0", None), None);
-    assert_eq!(with("<b>9.0.0", None), None);
+    assert_eq!(with("1.0.0", "1.0.0-rc.1", "", "", "1.0.0"), "");
+    assert_eq!(with("<b>9.0.0", "9.0.0-<b>.1", "", "", "1.0.0"), "");
 }
 
 #[test]
@@ -177,7 +220,7 @@ fn an_agent_with_do_not_track_counts_for_a_week() {
 
 #[test]
 fn the_address_is_one_of_github() {
-    assert_eq!(address("https://github.com/a/b"), "https://api.github.com/repos/a/b/releases/latest");
+    assert_eq!(address("https://github.com/a/b"), "https://api.github.com/repos/a/b/releases?per_page=10");
     let name = PROJECT.strip_prefix("https://github.com/").unwrap_or_default();
     assert!(PROJECT.is_empty() || name.split('/').filter(|part| !part.is_empty()).count() == 2, "{PROJECT}");
     assert!(!PROJECT.ends_with('/') && !PROJECT.ends_with(".git"));

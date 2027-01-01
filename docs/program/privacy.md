@@ -43,7 +43,7 @@
 |---|---|
 | **What it sends** | The address of our project, and `clankemon` as the name of the program. No number for you, not your version, and not your system |
 | **What GitHub sees anyway** | Your IP address and the time, as when you open its page. We don't get any of it |
-| **What it takes from the answer** | Only the three numbers of the version |
+| **What it takes from the answer** | Only the numbers of the newest versions, and if one is a beta |
 | **When it never asks** | Before you've chosen your first clankemon, in the demo, and with `DO_NOT_TRACK` |
 | **Turning it off** | *Settings*, *Program*, *Look for updates* |
 

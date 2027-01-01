@@ -61,9 +61,9 @@
 | | What | When it's there |
 |---|---|---|
 | **5** | **One orange line** with one button | Only when your clankemon aren't safe, nothing counts, or the eggs are guessed |
-| **5a** | **One quiet line** about [a newer version](installing.md#how-you-hear-about-it) | Until you hide it or have it |
+| **5a** | **One quiet line** about [a newer version](installing.md#how-you-hear-about-it), or two if there's also a newer beta | Until you hide it or have it |
 | **6** | **What's new,** with a golden edge | Until you've looked at it, for a week at most |
-| **7** | **Who's on your desktop:** picture, name, level, and *Next Evolution: Level 10*. The circle behind it is green while you can see it on your desktop. If not, it's red, and a small (i) says why, with a button that brings it back. **While an egg matures on your desktop, the egg is here instead,** in green, with what 8 says about it | Always |
+| **7** | **Who's on your desktop:** picture, name, level, and *Next Evolution: Level 10*. After the last one, it's *Next: Level 39*. The circle behind it is green while you can see it on your desktop. If not, it's red, and a small (i) says why, with a button that brings it back. **While an egg matures on your desktop, the egg is here instead,** in green, with what 8 says about it | Always |
 | **8** | **Your egg:** what you found it with, how far it is, its hints, and the *Egg queue* | Always. Empty, it says *No egg yet*. While the egg is on your desktop, your clankemon is here, with *Show on desktop* |
 | **9** | **Recent activity:** the last four things that happened: chosen, found, hatched, grew up, last form, or a dream | From the first day |
 

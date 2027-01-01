@@ -53,9 +53,27 @@ impl Form {
     }
 }
 
+/// Nobody gets further than this. With 50 turns a day, it would take about 50 years.
+pub(crate) const MOST_LEVELS: u32 = 9_999;
+
+/// Each level needs more than the one before, until it has its last form. After that, each needs the same, so that
+/// there's always a next one that isn't far away.
+const LATER: f64 = 250.0;
+
 /// All experience that a level needs, counted from the egg.
 pub fn xp_for(level: u32) -> f64 {
-    if level <= 1 { 0.0 } else { 5.0 * f64::from(level).powi(2) }
+    let last = Form::Last.level();
+    let growing = f64::from(level.min(last));
+    let later = f64::from(level.min(MOST_LEVELS).saturating_sub(last));
+    if level <= 1 { 0.0 } else { 5.0 * growing.powi(2) + LATER * later }
+}
+
+fn level_at(xp: f64) -> u32 {
+    let last = Form::Last.level();
+    let later = xp - xp_for(last);
+    let level =
+        if later < 0.0 { (xp / 5.0).sqrt() as u32 } else { last.saturating_add((later / LATER) as u32) };
+    level.clamp(1, MOST_LEVELS)
 }
 
 /// How somebody got it.
@@ -169,7 +187,7 @@ pub struct Creature {
 
 impl Creature {
     pub fn level(&self) -> u32 {
-        ((self.xp / 5.0).sqrt() as u32).max(1)
+        level_at(self.xp)
     }
 
     /// Babies only dream of food. Children that you bred have their own one, such as `clay+tugg`.
@@ -187,9 +205,16 @@ impl Creature {
         self.form.next().is_some_and(|form| self.level() >= form.level())
     }
 
-    /// How far it is on the way to its next form, from 0 to 1. `None` if it has its last one.
+    /// How far it is on the way to its next form, from 0 to 1. With its last one, it's the way to its next level, and
+    /// `None` if there's none.
     pub fn progress(&self) -> Option<f32> {
-        let [from, to] = [self.form.level(), self.form.next()?.level()].map(xp_for);
+        let level = self.level();
+        let [from, to] = match self.form.next() {
+            Some(next) => [self.form.level(), next.level()],
+            None if level < MOST_LEVELS => [level, level + 1],
+            None => return None,
+        }
+        .map(xp_for);
         Some(((self.xp - from) / (to - from)).clamp(0.0, 1.0) as f32)
     }
 
@@ -282,7 +307,14 @@ mod tests {
     }
 
     #[test]
-    fn the_experience_for_a_level_is_five_times_its_square() {
-        assert_eq!([1, 2, 10, 25, 50].map(xp_for), [0.0, 20.0, 500.0, 3125.0, 12_500.0]);
+    fn a_level_needs_more_than_the_one_before_until_25_and_then_always_the_same() {
+        assert_eq!([1, 2, 10, 25, 26, 50].map(xp_for), [0.0, 20.0, 500.0, 3_125.0, 3_375.0, 9_375.0]);
+        for level in 2..=MOST_LEVELS {
+            let needs = xp_for(level);
+            assert_eq!([level_at(needs - 0.1), level_at(needs)], [level - 1, level]);
+        }
+        assert_eq!([0.0, 19.0, 1e9, f64::MAX].map(level_at), [1, 1, MOST_LEVELS, MOST_LEVELS]);
+        // Nobody loses a level that they had before, when each one still needed more.
+        assert!((1..500).all(|level| level_at(5.0 * f64::from(level).powi(2)) >= level));
     }
 }
