@@ -377,7 +377,7 @@ mod tests {
         assert!(matches!(after(&[(1000, start()), (1000, prompt())]), State::Working { .. }));
         let stop = || hook("Stop", json!({ "last_assistant_message": "Done." }));
         let late = after(&[(1000, prompt()), (5000, stop()), (5003, command("PostToolUse", "ls"))]);
-        assert_eq!(late, State::Ready { reason: ReadyReason::Finished });
+        assert_eq!(late, State::Ready { reason: ReadyReason::Finished, asks: false });
     }
 
     #[test]
@@ -386,7 +386,10 @@ mod tests {
         assert_eq!(after(&ask), State::NeedsYou { reason: NeedReason::Permission, about: "rm x".into() });
         let with = |next: Value| after(&[&ask[..], &[(20_000, next)]].concat());
         assert!(matches!(with(command("PostToolUse", "rm x")), State::Working { .. }));
-        assert_eq!(with(hook("Interrupt", json!({}))), State::Ready { reason: ReadyReason::StoppedByYou });
+        assert_eq!(
+            with(hook("Interrupt", json!({}))),
+            State::Ready { reason: ReadyReason::StoppedByYou, asks: false }
+        );
     }
 
     #[test]

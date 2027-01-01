@@ -159,6 +159,22 @@ mod tests {
     }
 
     #[test]
+    fn a_turn_that_ends_with_a_question_waits_for_you() {
+        use crate::{Sessions, event::ReadyReason, sessions::State};
+        let state = |answer: &str| {
+            let hook = json!({ "session_id": "s", "cwd": "/nowhere/blog", "hook_event_name": "Stop",
+                "stop_hook_active": false, "last_assistant_message": answer });
+            let mut sessions = Sessions::default();
+            sessions.apply(&translate(&hook, 5).unwrap());
+            sessions.list()[0].state.clone()
+        };
+        let ready = |asks| State::Ready { reason: ReadyReason::Finished, asks };
+        // Only both ends of a long answer arrive, and that's enough.
+        assert_eq!(state(&format!("{}\n\nShould I push it?", "It works. ".repeat(900))), ready(true));
+        assert_eq!(state("Why? The port was taken. It works now."), ready(false));
+    }
+
+    #[test]
     fn a_command_and_its_failure() {
         let input = json!({ "command": "npm test", "description": "Run tests" });
         let started =

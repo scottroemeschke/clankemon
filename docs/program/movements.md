@@ -8,7 +8,7 @@
 
 | Movement | When | Status |
 |---|---|---|
-| **Needs you** | An agent has a question or needs a permission, and you haven't looked yet | Works |
+| **Needs you** | An agent has a question, needs a permission or [ended its turn with a question](#a-question-at-the-end), and you haven't looked yet | Works |
 | **Stuck** | An agent can't go on, and you haven't looked yet. It has fallen over and lies there, flat on its back or side | Works |
 | **Celebrates,** once | An agent finished, and it took 45 seconds or longer | Works |
 | **Works along** | Any agent works | Works |
@@ -46,6 +46,15 @@
 - **If several agents need you,** the bubble names the one that has waited longest, and says how many more there are.
 - **If another agent needs you later,** the hand goes up again.
 - **After you allow a command, it can still say "needs you" until that command is done.** Claude Code doesn't tell us that you allowed it.
+
+### A question at the end
+
+**Agents often just write their question and stop, such as "Should I push it?".** That raises the hand too, and the bubble says "Claude Code has a question".
+
+- **Only the last sentence counts.** The answers to choose from may follow it as a list.
+- **It can't tell if the question matters.** "Anything else?" raises the hand too.
+- **Once you've clicked it, nothing waits for your answer:** eggs hatch and new levels show up as usual.
+- **It needs no AI,** and the question isn't saved.
 
 ## How it lies there
 

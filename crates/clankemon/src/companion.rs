@@ -1477,8 +1477,14 @@ impl Companion {
         self.next_level(cx);
         let game = self.game.read(cx);
         let sessions = game.sessions.list();
-        let needs_you = sessions.iter().filter(|s| matches!(s.state, State::NeedsYou { .. })).count();
         let does = self.stage.update(&sessions, |does| self.clankemon.seconds(does), now());
+        // A question at the end of a turn can wait for days. Once you know it, nothing has to wait with it.
+        let needs_you = sessions.iter().filter(|s| match s.state {
+            State::NeedsYou { .. } => true,
+            State::Ready { asks, .. } => asks && self.stage.is_new(&s.id),
+            _ => false,
+        });
+        let needs_you = needs_you.count();
         let does = self.options.does.unwrap_or(does);
         self.ask = asks(&sessions, &self.stage).filter(|_| !self.is_quiet);
         let shows = self.in_terminal(does, cx);
@@ -2158,6 +2164,7 @@ fn asks(sessions: &[&Session], stage: &Stage) -> Option<Ask> {
             StuckReason::Crashed => format!("{name} crashed"),
             StuckReason::Other => format!("{name} stopped with an error"),
         },
+        State::Ready { .. } => format!("{name} has a question"),
         _ => format!("{name} needs you"),
     };
     let more = match new.len() - 1 {

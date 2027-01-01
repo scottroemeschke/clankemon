@@ -96,7 +96,7 @@ impl Home {
         let Some(it) = it else { return title("Nobody is here.") };
         let (name, has_rare_colors, is_holo) =
             (names::of(it, &game.catalog), it.has_rare_colors, it.is_holo());
-        let states: [(&str, State); 6] = [
+        let states: [(&str, State); 7] = [
             ("Works", || Kind::UserInput { text: "Go on".into() }),
             ("Needs you", || Kind::InputRequired {
                 reason: NeedReason::Permission,
@@ -108,6 +108,10 @@ impl Home {
             }),
             ("Crashes", || Kind::ErrorOccurred { reason: StuckReason::Crashed, message: String::new() }),
             ("Is done", || Kind::TaskComplete { reason: ReadyReason::Finished, answer: "Done.".into() }),
+            ("Asks at the end", || Kind::TaskComplete {
+                reason: ReadyReason::Finished,
+                answer: "Done. Should I push it?".into(),
+            }),
             ("Is closed", || Kind::SessionEnd { why: String::new() }),
         ];
         let states = states.map(|(label, kind)| {
