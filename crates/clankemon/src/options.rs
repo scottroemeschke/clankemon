@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use clankemon_art::{Form, Move, looks::Look};
+use clankemon_art::{Form, Move, looks::Look, summon::Throw};
 use clankemon_core::Id;
 
 use crate::home::{Page, SettingsTab, Step, Tab};
@@ -41,6 +41,8 @@ pub struct Options {
     pub dream: bool,
     /// It reaches a new level, a moment after the start. Only in the demo.
     pub level_up: bool,
+    /// It comes to your desktop in this way, such as `gold`.
+    pub summon: Option<Throw>,
     /// The egg on your desktop is a special one. Only in the demo.
     pub special: bool,
     /// Two are together in the demo, and with `true`, they make an egg after a moment.
@@ -92,6 +94,7 @@ impl Options {
             show: None,
             dream: false,
             level_up: false,
+            summon: None,
             special: false,
             together: None,
             does: None,
@@ -143,6 +146,11 @@ impl Options {
                 "--level-up" => {
                     o.level_up = true;
                     o.demo = o.demo.or(Some(40));
+                }
+                "--summon" => {
+                    let throw = next()?;
+                    let named = Throw::ALL.into_iter().find(|t| t.name() == throw);
+                    o.summon = Some(named.ok_or(format!("nobody comes like `{throw}`"))?);
                 }
                 "--special" => {
                     o.special = true;

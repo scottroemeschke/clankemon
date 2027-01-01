@@ -58,6 +58,7 @@ pub fn set_up(is_silent: bool, cx: &mut App) {
     // Also while something plays.
     kept::on_any_change(cx, |cx| {
         cries::set_volume(chirp_volume(kept::get(cx), true));
+        cries::set_orb_volume(chirp_volume(kept::get(cx), false));
         cries::set_music_volume(chosen_music_volume(cx));
     });
 }
@@ -106,6 +107,13 @@ pub fn play_with(kind: &str, form: Form, is_holo: bool, factor: f32, cx: &App) -
         return None;
     }
     start(kind, form, is_holo, volume, cx)
+}
+
+/// How loud it is when somebody comes to your desktop. It belongs to the chirps, and it's 0 whenever they're silent.
+pub fn summon_volume(cx: &App) -> f32 {
+    let calm = cx.global::<Calm>();
+    let is_calm = quiet::is_on(cx) || calm.is_silent || Instant::now() < calm.starts;
+    if is_calm { 0.0 } else { chirp_volume(kept::get(cx), false) }
 }
 
 /// How loud music is that plays by itself, from 0 to 1. 0 if it's off, if everything is off, or while it's quiet.

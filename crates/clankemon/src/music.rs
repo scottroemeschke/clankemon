@@ -14,7 +14,7 @@ use std::{
 };
 
 use anyhow::{Context as _, Result};
-use clankemon_art::{egg::Hatching, grow::Plan};
+use clankemon_art::{egg::Hatching, grow::Plan, summon::Throw};
 use symphonia::core::{
     audio::SampleBuffer, codecs::DecoderOptions, formats::FormatOptions, io::MediaSourceStream,
     meta::MetadataOptions, probe::Hint,
@@ -37,7 +37,10 @@ pub struct Tune {
 
 macro_rules! file {
     ($name:literal) => {
-        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/music/", $name))
+        file!("music", $name)
+    };
+    ($folder:literal, $name:literal) => {
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/", $folder, "/", $name))
     };
 }
 
@@ -204,6 +207,28 @@ impl Grow {
     }
 }
 
+/// How it sounds when somebody comes. These aren't music, but they need the same: they have to start with the first
+/// picture, and a chirp comes on top of them. They're as loud as a chirp.
+pub fn summon(throw: Throw) -> &'static Tune {
+    const fn new(name: &'static str, file: &'static [u8], lasts: f32, gain: f32) -> Tune {
+        Tune { name, file, from: 0.0, lasts, fades: (0.0, 0.3), gain, under_chirp: None }
+    }
+    static CLASSIC: Tune = new("summon-classic", file!("sounds", "classic.mp3"), 3.3, 1.06);
+    static HEAVY: Tune = new("summon-heavy", file!("sounds", "heavy.mp3"), 4.6, 1.0);
+    static DUD: Tune = new("summon-dud", file!("sounds", "dud.mp3"), 4.85, 1.0);
+    static COMET: Tune = new("summon-comet", file!("sounds", "comet.mp3"), 3.75, 0.9);
+    static GLITCH: Tune = new("summon-glitch", file!("sounds", "glitch.mp3"), 3.65, 1.4);
+    static GOLD: Tune = new("summon-gold", file!("sounds", "gold.mp3"), 5.25, 0.68);
+    match throw {
+        Throw::Classic => &CLASSIC,
+        Throw::Heavy => &HEAVY,
+        Throw::Dud => &DUD,
+        Throw::Comet => &COMET,
+        Throw::Glitch => &GLITCH,
+        Throw::Gold => &GOLD,
+    }
+}
+
 /// How much later you hear a sound than we start it. Windows needs that long to open the speakers. The scenes start
 /// this much later than their music. Not measured yet.
 pub const LATE: f32 = 0.06;
@@ -261,10 +286,36 @@ impl Music {
         if volume <= 0.0 {
             return None;
         }
-        let cuts = CUTS.lock().unwrap_or_else(|e| e.into_inner());
-        let Some(Cut::Ready(sound)) = cuts.as_ref()?.get(tune.name) else { return None };
-        clankemon_sound::play_music(wav(sound), volume.min(1.0));
+        clankemon_sound::play_music(ready(tune)?, volume.min(1.0));
         Some(Self(Arc::default()))
+    }
+}
+
+/// Its file, if it's [prepared](prepare).
+fn ready(tune: &Tune) -> Option<Vec<u8>> {
+    let cuts = CUTS.lock().unwrap_or_else(|e| e.into_inner());
+    let Some(Cut::Ready(sound)) = cuts.as_ref()?.get(tune.name) else { return None };
+    Some(wav(sound))
+}
+
+/// What you hear when [somebody comes](summon). It plays until this is gone. It isn't [`Music`], because it's as loud
+/// as the chirps, and goes on next to the music.
+pub struct Orb(());
+
+impl Orb {
+    /// Like [`Music::play`]. The one before has to be gone already, or it ends this one.
+    pub fn play(tune: &'static Tune, volume: f32) -> Option<Self> {
+        if volume <= 0.0 {
+            return None;
+        }
+        clankemon_sound::play_orb(ready(tune)?, volume.min(1.0));
+        Some(Self(()))
+    }
+}
+
+impl Drop for Orb {
+    fn drop(&mut self) {
+        clankemon_sound::stop_orb();
     }
 }
 

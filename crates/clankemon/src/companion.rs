@@ -13,6 +13,7 @@ use clankemon_art::{
     Move, Pack,
     egg::{Color, Motion, Strength},
     signs::Sign,
+    summon::Throw,
 };
 use clankemon_core::{Creature, Id, News};
 use clankemon_desktop::{Desktop, bring_to_front, screens, tray_size};
@@ -30,6 +31,7 @@ use gpui_kit::component::{
 
 use crate::{
     actor::{Clankemon, EggOnDesk, GrowingUp, Place, SignOnDesk},
+    arrival::{Arrival, Coming},
     bubbles::Bubbles,
     corner::Needs,
     game::{Game, HatchNow},
@@ -39,7 +41,7 @@ use crate::{
     menu::{self, Choice},
     menu_window::{self, Menus},
     motion,
-    music::{self, GROW, HATCH, Music},
+    music::{self, GROW, HATCH, Music, Orb},
     names,
     options::Options,
     picture,
@@ -74,6 +76,8 @@ const LOOKS: Duration = Duration::from_millis(100);
 const LOOKS_AT_TRAY: Duration = Duration::from_secs(2);
 /// How often it looks if it's still in its corner.
 const LOOKS_AT_CORNER: Duration = Duration::from_millis(300);
+/// After this long, somebody comes at the start, whether we know where there's room or not.
+const STARTS: Duration = Duration::from_millis(800);
 /// How long it stays after the last agent has ended.
 const LINGERS: Duration = Duration::from_secs(5 * 60);
 /// This far away from its head, it looks as far to the side as it can. When a grown-up is one pixel high.
@@ -221,6 +225,8 @@ struct Around {
     /// How far above the ground a sign goes.
     sign: Option<f32>,
     has_background: bool,
+    /// Somebody who comes right now, and how far its middle is from the middle of the first one.
+    comes: Option<(f32, Place)>,
     edges: Edges,
 }
 
@@ -250,7 +256,11 @@ fn layout(group: impl Into<Group>, height: f32, around: &Around) -> Layout {
     let (left, right) = (bubble / 2.0 - around.edges.left, bubble / 2.0 - around.edges.right);
     let aside = if around.is_wide { left.max(0.0) - right.max(0.0) } else { 0.0 };
     let half = beside.map_or(0.0, |b| b.at_most + b.place.width / 2.0).max(bubble / 2.0 + aside.abs());
+    let half = around.comes.map_or(half, |(away, it)| half.max(away.abs() + it.width / 2.0));
     let mut below = highest(|p| p.height - p.above).max(BELOW);
+    if let Some((_, it)) = around.comes {
+        below = below.max(it.height - it.above);
+    }
     let under = (around.is_wide && around.edges.is_at_top).then_some(below);
     if under.is_some() {
         below += BUBBLE;
@@ -258,6 +268,7 @@ fn layout(group: impl Into<Group>, height: f32, around: &Around) -> Layout {
     // The background always has room for a sign, so that it stays the same when one comes.
     let background = head + height * SIGN + 16.0;
     let mut ground = above.max(head * STRETCHES).max(around.sign.unwrap_or(0.0));
+    ground = ground.max(around.comes.map_or(0.0, |(_, it)| it.above));
     if around.has_background {
         ground = ground.max(background);
     }
@@ -442,6 +453,13 @@ pub struct Companion {
     /// The one that matures now, also while you don't see it.
     egg: Option<EggOnDesk>,
     guest: Guest,
+    /// Who still has to come to your desktop, and who comes right now.
+    coming: VecDeque<Coming>,
+    arrival: Option<Arrival>,
+    /// What you hear of that. It goes on for a moment when it's there.
+    orb: Option<Orb>,
+    /// It was hidden, because you wanted that or because no agent ran. So it comes again.
+    was_away: bool,
     /// Who the visitor is.
     visitor: Option<Id>,
     jingle: Option<Jingle>,
@@ -526,16 +544,22 @@ impl Companion {
         desktop.keep_on_top(kept.on_top);
         // Until its head is drawn.
         desktop.set_tray_picture(tray::ours(tray_size()).ok());
-        let pause = Duration::from_secs_f32(1.0 / options.frames_per_second);
+        let usual = Duration::from_secs_f32(1.0 / options.frames_per_second);
         cx.spawn_in(window, async move |this, cx| {
-            let mut next = Instant::now();
+            let (mut next, mut pause) = (Instant::now(), usual);
             loop {
                 // Windows often wakes us up late. Counting from the last plan evens that out.
                 next = (next + pause).max(Instant::now());
                 cx.background_executor().timer(next.saturating_duration_since(Instant::now())).await;
-                if this.update_in(cx, |it, window, cx| it.tick(window, cx)).is_err() {
-                    break;
-                }
+                let somebody_comes = this.update_in(cx, |it, window, cx| {
+                    it.tick(window, cx);
+                    it.arrival.is_some()
+                });
+                pause = match somebody_comes {
+                    Ok(true) => Arrival::pause(usual),
+                    Ok(false) => usual,
+                    Err(_) => break,
+                };
             }
         })
         .detach();
@@ -546,6 +570,8 @@ impl Companion {
         cx.subscribe(&game, |it, _, _: &crate::game::ShowWindow, _| it.desktop.show_again()).detach();
         cx.subscribe(&game, |it, _, _: &crate::game::ShowWindow, _| it.is_called = true).detach();
         let moments = game.read(cx).world.waiting(&game.read(cx).catalog).into();
+        // Somebody who's only here for a picture is there right away.
+        let comes = options.show.is_none() || options.summon.is_some();
         let mut it = Self {
             game,
             clankemon,
@@ -553,6 +579,10 @@ impl Companion {
             asked: None,
             egg: None,
             guest: Guest::Nobody,
+            coming: VecDeque::new(),
+            arrival: None,
+            orb: None,
+            was_away: false,
             visitor: None,
             jingle: None,
             sign: SignOnDesk::default(),
@@ -598,7 +628,13 @@ impl Companion {
         };
         it.keep_quiet(cx);
         it.look_for_egg(cx);
-        it.look_for_second(cx);
+        let is_second = it.look_for_second(cx);
+        if comes {
+            it.comes(Who::First, false);
+            if is_second {
+                it.comes(Who::Second, false);
+            }
+        }
         it.shown.0 = it.shows();
         it.draw(window);
         it
@@ -686,16 +722,21 @@ impl Companion {
             }
             News::ChangedCompanions | News::ChangedLook { .. } if self.options.show.is_none() => {
                 let is_first_new = self.change(cx);
-                let is_new = self.look_for_second(cx) | is_first_new;
+                let is_second_new = self.look_for_second(cx);
+                let is_new = is_first_new || is_second_new;
                 // You want to see what you've just chosen, also while there's an egg.
                 if is_new && matches!(self.guest, Guest::Nobody) {
                     self.stays = Some(Instant::now() + Duration::from_secs_f32(VISIT));
                 }
                 // Another form of the same one didn't come to your desktop.
-                if is_new && *news == News::ChangedCompanions && self.desktop.is_visible() {
-                    let game = self.game.read(cx);
-                    let came = game.world.companions().get(usize::from(!is_first_new));
-                    came.and_then(|id| game.world.creature(*id)).inspect(|it| sound::call(it, cx));
+                if is_new && *news == News::ChangedCompanions {
+                    let is_visible = self.desktop.is_visible();
+                    if is_first_new {
+                        self.comes(Who::First, is_visible);
+                    }
+                    if is_second_new {
+                        self.comes(Who::Second, is_visible);
+                    }
                 }
             }
             _ => {}
@@ -730,6 +771,7 @@ impl Companion {
         let Some(it) = second.filter(|_| self.options.show.is_none()) else {
             self.clankemon.is_mirrored = false;
             self.together = None;
+            self.stops_coming(Who::Second);
             return false;
         };
         let step = game.together().map_or(0, Game::closeness);
@@ -746,6 +788,100 @@ impl Companion {
             (Err(error), _) => crate::log::failed("draw", format_args!("can't show {kind}"), &error),
         }
         true
+    }
+
+    /// From now on, it's on its way.
+    fn comes(&mut self, who: Who, calls: bool) {
+        self.stops_coming(who);
+        // In a demo, it's always the same.
+        let is_demo = self.options.pretends().is_some() || self.options.show.is_some();
+        let any = || if is_demo { Throw::Classic } else { Arrival::any_throw() };
+        let throw = self.options.summon.unwrap_or_else(any);
+        self.coming.push_back(Coming { who, calls, throw });
+    }
+
+    /// It isn't on its way anymore.
+    fn stops_coming(&mut self, who: Who) {
+        self.coming.retain(|c| c.who != who);
+        if self.arrival.as_ref().is_some_and(|a| a.coming.who == who) {
+            self.end_arrival();
+        }
+    }
+
+    /// Whoever comes right now is there at once, and its sound ends too.
+    fn end_arrival(&mut self) {
+        self.old_pictures.extend(self.arrival.take().and_then(|a| a.picture));
+        self.orb = None;
+    }
+
+    /// Whether you don't see it yet, because it's still on its way.
+    fn is_coming(&self, who: Who) -> bool {
+        self.coming.iter().chain(self.arrival.as_ref().map(|a| &a.coming)).any(|c| c.who == who)
+    }
+
+    /// The next one who has to come. With less motion, or while an egg is there instead, nobody makes a show of it.
+    fn next_arrival(&mut self, window: &Window, cx: &Context<Self>) {
+        let is_seen = !self.holds_still && self.shown.0 == Shown::Clankemon && !self.is_dark();
+        // It also ends when you want it to be quiet now, and for the music of a big moment.
+        if self.orb.is_some() && (sound::summon_volume(cx) == 0.0 || self.jingle.is_some() || self.is_dark())
+        {
+            self.orb = None;
+        }
+        if let Some(arrival) = &mut self.arrival {
+            if arrival.calls_now() {
+                let who = arrival.coming.who;
+                self.call(who, cx);
+            }
+            if !is_seen {
+                self.end_arrival();
+            } else if self.arrival.as_ref().is_some_and(Arrival::is_done) {
+                // Its sound goes on for a moment.
+                self.old_pictures.extend(self.arrival.take().and_then(|a| a.picture));
+            } else {
+                return;
+            }
+        }
+        // At the start, it takes a moment until we know where there's room for it.
+        if is_seen && self.edges == Edges::default() && self.started.elapsed() < STARTS {
+            return;
+        }
+        while let Some(coming) = self.coming.pop_front() {
+            let away = self.both().map(|t| t.away(&self.clankemon, self.height, None));
+            let (it, side) = match (coming.who, &self.together) {
+                // It comes from where there's more room, and never through the other one.
+                (Who::First, _) => {
+                    let is_right = self.edges.right > self.edges.left;
+                    (&self.clankemon, away.map_or(if is_right { 1.0 } else { -1.0 }, |away| -away))
+                }
+                (Who::Second, Some(t)) => (&t.second, away.unwrap_or(1.0)),
+                (Who::Second, None) => continue,
+            };
+            if !is_seen {
+                if coming.calls {
+                    self.call(coming.who, cx);
+                }
+                continue;
+            }
+            let volume = if coming.calls { sound::summon_volume(cx) } else { 0.0 };
+            let tune = music::summon(coming.throw);
+            if volume > 0.0 && !music::prepare(tune) {
+                // Its sound has to be ready, so that both start together.
+                self.coming.push_front(coming);
+                return;
+            }
+            let size = (self.height, window.scale_factor());
+            // The one before has to be gone first, because its end would also end this one.
+            self.orb = None;
+            self.orb = Orb::play(tune, volume);
+            self.arrival = Some(Arrival::new(coming, it, size, side, self.orb.is_some()));
+            return;
+        }
+    }
+
+    fn call(&self, who: Who, cx: &Context<Self>) {
+        let game = self.game.read(cx);
+        let it = game.world.companions().get(usize::from(who == Who::Second));
+        it.and_then(|id| game.world.creature(*id)).inspect(|it| sound::call(it, cx));
     }
 
     /// The two on your desktop, while you see them.
@@ -823,6 +959,7 @@ impl Companion {
         if is_hatching
             || self.is_dark()
             || self.clankemon.is_at_dawn()
+            || self.arrival.is_some()
             || !matches!(self.guest, Guest::Nobody)
         {
             return;
@@ -893,6 +1030,7 @@ impl Companion {
         let is_busy = self.needs_you > 0
             || self.ask.is_some()
             || !self.moments.is_empty()
+            || self.arrival.is_some()
             || !matches!(self.guest, Guest::Nobody)
             || self.egg.as_ref().is_some_and(EggOnDesk::is_hatching)
             || self.is_dark()
@@ -1103,9 +1241,16 @@ impl Companion {
             is_wide: self.layout_is_wide(),
             sign: has_sign.then(|| self.sign_above() + self.height * SIGN + 2.0),
             has_background: self.kept.behind != Behind::Nothing,
+            comes: self.arrival.as_ref().map(|a| (self.away(a.coming.who), a.place())),
             edges: self.edges,
         };
         layout(self.group(), self.height, &around)
+    }
+
+    /// How far its middle is from the middle of the first one.
+    fn away(&self, who: Who) -> f32 {
+        let both = self.both().filter(|_| who == Who::Second);
+        both.map_or(0.0, |t| t.away(&self.clankemon, self.height, None))
     }
 
     fn group(&self) -> Group {
@@ -1346,6 +1491,7 @@ impl Companion {
         let rests = self.may_rest(cx);
         self.desktop.rest(rests);
         self.tell_where_it_is(cx);
+        self.was_away |= self.desktop.rests() || self.desktop.is_hidden_by_you();
         if !self.desktop.is_visible() {
             if let Some(lights) = self.together.as_mut().and_then(|t| t.lights.as_mut()) {
                 lights.music = None;
@@ -1353,6 +1499,7 @@ impl Companion {
             if let Some(jingle) = &mut self.jingle {
                 jingle.music = None;
             }
+            self.end_arrival();
             return;
         }
         self.next_moment(window, cx);
@@ -1361,6 +1508,17 @@ impl Companion {
         if shows != self.shown.0 {
             self.shown = (shows, Instant::now());
         }
+        if std::mem::take(&mut self.was_away) {
+            if self.holds_still {
+                // Nobody makes a show of it then, so it fades in.
+                self.shown.1 = Instant::now();
+            }
+            self.comes(Who::First, false);
+            if self.together.is_some() {
+                self.comes(Who::Second, false);
+            }
+        }
+        self.next_arrival(window, cx);
         if !self.desktop.is_dragging() {
             self.choose_side(window, cx);
         }
@@ -1463,6 +1621,7 @@ impl Companion {
         let (clankemon, guest, egg, shown) = (&self.clankemon, &self.guest, &self.egg, self.shown.0);
         let has_background = self.kept.behind != Behind::Nothing;
         let ask = self.ask.as_ref().map(|_| self.ask_is_at.get());
+        let come = [Who::First, Who::Second].map(|who| self.is_coming(who) && shown == Shown::Clankemon);
         self.desktop.let_clicks_through(|x, y| {
             let side = |at: i32, from: f32| ((at as f32 - from) / far).clamp(-1.0, 1.0);
             mouse.set(Some((side(x, head.x), side(y, head.y))));
@@ -1470,7 +1629,7 @@ impl Companion {
             if let Some((who, b, head)) = &second {
                 second_mouse.set(Some((side(x, head.x), side(y, head.y))));
                 let (at_x, at_y) = (x - b.origin.x.round() as i32, y - b.origin.y.round() as i32);
-                is_second = who.opacity_at(at_x, at_y) >= SOLID;
+                is_second = !come[1] && who.opacity_at(at_x, at_y) >= SOLID;
                 second_looked_at.set(is_second.then(|| at_x as f32 / b.size.width));
             }
             let (at_x, at_y) = (x - left, y - top);
@@ -1480,7 +1639,7 @@ impl Companion {
                 (_, Some(egg), Shown::Egg) => egg.opacity_at(at_x, at_y),
                 _ => clankemon.opacity_at(at_x, at_y),
             };
-            let is_there = opacity >= SOLID;
+            let is_there = opacity >= SOLID && !come[0];
             if is_there && shown == Shown::Clankemon {
                 looked_at.set(Some(at_x as f32 / wide));
             }
@@ -1613,6 +1772,9 @@ impl Companion {
         };
         self.drawn += u32::from(old.is_some());
         self.old_pictures.extend(old);
+        if let Some(arrival) = &mut self.arrival {
+            self.old_pictures.extend(arrival.draw());
+        }
         let second_does = self.second_does();
         if let Some(together) = self.together.as_mut().filter(|_| self.shown.0 == Shown::Clankemon) {
             let it = &mut together.second;
@@ -1861,12 +2023,19 @@ impl Render for Companion {
         };
         let at = self.spring.apply(pose(at, Who::First), layout.ground);
         let solid = solid.clamp(0.0, 1.0) * both.map_or(1.0, |(t, _)| t.solid());
-        let it = picture.clone().map(|p| put(p, at).opacity(solid));
+        // Until it's there, you only see how it comes.
+        let hides = |who: Who| self.shown.0 == Shown::Clankemon && self.is_coming(who);
+        let arrives = self.arrival.as_ref().and_then(|a| {
+            let (place, middle) = (a.place(), middle + self.away(a.coming.who));
+            let origin = point(middle - place.width / 2.0, layout.ground - place.above);
+            Some(put(a.picture.clone()?, Bounds { origin, size: size(place.width, place.height) }))
+        });
+        let it = picture.clone().filter(|_| !hides(Who::First)).map(|p| put(p, at).opacity(solid));
         let below = self.egg.as_ref().filter(|_| self.shown.0 == Shown::Egg).and_then(EggOnDesk::below);
         let below = below.map(|(light, bright)| {
             put(light, self.spring.apply(layout.it, layout.ground)).opacity(solid * bright)
         });
-        let second = both.and_then(|(t, b)| {
+        let second = both.filter(|_| !hides(Who::Second)).and_then(|(t, b)| {
             let at = self.spring.apply(pose(b, Who::Second), layout.ground);
             Some(put(t.second.picture.clone()?, at).opacity(solid * t.arrival()))
         });
@@ -1885,7 +2054,7 @@ impl Render for Companion {
         });
         let head = both.map_or(place.head, |(t, _)| t.second.place(self.height).head.max(place.head));
         let mut bubble_ends = layout.ground - head - 10.0;
-        let sign = self.sign.picture.clone().map(|picture| {
+        let sign = self.sign.picture.clone().filter(|_| !hides(Who::First)).map(|picture| {
             let wide = self.height * SIGN;
             let top = (layout.ground - self.sign_above() - wide).max(0.0);
             bubble_ends = bubble_ends.min(top - 2.0);
@@ -1945,6 +2114,7 @@ impl Render for Companion {
                     .children(second)
                     .children(below)
                     .children(it)
+                    .children(arrives)
                     .children(laid)
                     .children(sign)
                     .children(dark)
@@ -2067,6 +2237,20 @@ mod tests {
         assert!(corner.under.unwrap() > corner.ground, "above, there's no room");
         assert!(corner.ground < free.ground);
         assert!(near(1800.0, 100.0, false).aside < 0.0);
+    }
+
+    #[test]
+    fn whoever_comes_has_room_and_the_other_one_stays_where_it_is() {
+        let it = Place { width: 160.0, height: 220.0, above: 200.0, head: 190.0, room: 160.0 };
+        let orb = Place { width: 600.0, height: 420.0, above: 360.0, head: 190.0, room: 600.0 };
+        let with = |away| layout(it, 210.0, &Around { comes: Some((away, orb)), ..Around::default() });
+        let (calm, alone, beside) = (layout(it, 210.0, &Around::default()), with(0.0), with(150.0));
+        assert_eq!((f32::from(alone.window.width), f32::from(beside.window.width)), (600.0, 900.0));
+        assert_eq!((alone.ground, f32::from(alone.window.height)), (360.0, 420.0));
+        for wide in [&alone, &beside] {
+            assert_eq!(wide.it.center().x, f32::from(wide.window.width) / 2.0, "in the middle");
+            assert_eq!(wide.ground - wide.it.origin.y, calm.ground - calm.it.origin.y, "on the ground");
+        }
     }
 
     #[test]

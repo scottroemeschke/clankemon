@@ -195,6 +195,23 @@ impl Clankemon {
         }
     }
 
+    /// How it stands there, for a big moment. In pixels, and `scale` is how many each logical one has.
+    pub fn standing(&self, height: f32, scale: f32) -> Standing {
+        let place = self.place(height);
+        let width = (place.width * scale).round() as u32;
+        let mut picture = self.drawings[&Move::Idle].player(width).draw(0.0).clone();
+        if self.is_mirrored {
+            mirror(&mut picture);
+        }
+        let feet = (picture.width() as f32 / 2.0, place.above * scale);
+        Standing { picture, feet, head: place.head * scale }
+    }
+
+    /// The colors of its light.
+    pub fn three_colors(&self) -> [[u8; 3]; 3] {
+        colors_of(&self.drawings[&Move::Idle]).map(|c| c.0)
+    }
+
     /// How far it reaches from its middle to this side, with -1 for the left one, when a grown-up is this high.
     pub fn reach(&self, is_mirrored: bool, side: f32, height: f32) -> f32 {
         self.reaches[usize::from((side > 0.0) != is_mirrored)] * height / GROWN_UP
@@ -362,16 +379,9 @@ impl GrowingUp {
         (height, scale): (f32, f32),
         (plan, starts): (Plan, Instant),
     ) -> Self {
-        let standing = |it: &Clankemon| {
-            let place = it.place(height);
-            let picture =
-                it.drawings[&Move::Idle].player((place.width * scale).round() as u32).draw(0.0).clone();
-            let feet = (picture.width() as f32 / 2.0, place.above * scale);
-            Standing { picture, feet, head: place.head * scale }
-        };
-        let colors = colors_of(&next.drawings[&Move::Idle]).map(|c| c.0);
+        let [before, after] = [old, &next].map(|it| it.standing(height, scale));
         let is_last = next.form == Form::Last;
-        let growing = Growing::new(standing(old), standing(&next), colors, element, is_last, plan);
+        let growing = Growing::new(before, after, next.three_colors(), element, is_last, plan);
         Self { id, next, growing, height, scale, since: starts, picture: None }
     }
 

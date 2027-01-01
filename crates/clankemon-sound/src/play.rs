@@ -1,6 +1,5 @@
-//! Plays on the computer's speakers: one cry and one piece of music at the same time. If that doesn't work, because
-//! there are no speakers or another program keeps them for itself, then it's just silent, and the log
-//! says why.
+//! Plays on the computer's speakers: one cry, one orb and one piece of music at the same time. If that doesn't work,
+//! because there are no speakers or another program keeps them for itself, then it's just silent, and the log says why.
 
 use std::{
     sync::{
@@ -18,7 +17,7 @@ use crate::{
     voice::{Order, Sound, Voice},
 };
 
-/// Both have a thread of their own, because waking up the speakers can take a moment. It sleeps until something has
+/// Each has a thread of its own, because waking up the speakers can take a moment. It sleeps until something has
 /// to be played.
 struct Player {
     name: &'static str,
@@ -28,6 +27,8 @@ struct Player {
 }
 
 static CRIES: Player = Player { name: "cries", fade: 0.03, orders: OnceLock::new() };
+// Short, because the next orb only sounds once this one is silent, and it has to hit the ground with its picture.
+static ORB: Player = Player { name: "orb", fade: 0.05, orders: OnceLock::new() };
 static MUSIC: Player = Player { name: "music", fade: 0.25, orders: OnceLock::new() };
 
 impl Player {
@@ -62,6 +63,24 @@ pub fn play(samples: &[i16], volume: f32) {
 /// Changes how loud the cry is that plays right now.
 pub fn set_volume(volume: f32) {
     CRIES.tell(Order::Volume(volume));
+}
+
+/// Plays how somebody comes to the desktop, which is a whole sound file in the format of Windows. It returns at once.
+/// Cries and music go on next to it, and it replaces the one before it.
+pub fn play_orb(wav: Vec<u8>, volume: f32) {
+    if let Some(sound) = Sound::read(&wav) {
+        ORB.play(sound, volume);
+    }
+}
+
+/// Changes how loud the orb is that you hear right now.
+pub fn set_orb_volume(volume: f32) {
+    ORB.tell(Order::Volume(volume));
+}
+
+/// Fades the orb out quickly, without a click.
+pub fn stop_orb() {
+    ORB.tell(Order::Stop);
 }
 
 /// Plays a piece of music, which is a whole sound file in the format of Windows. It returns at once. Cries go on

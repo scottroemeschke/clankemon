@@ -128,33 +128,9 @@ impl Growing {
         self.plan.ends
     }
 
-    /// How often the light turns around within one second, at most. More than three changes from dark to bright
-    /// and back can be dangerous, so whoever makes a plan has to check this.
+    /// How often the light turns around within one second, at most. See [`turns_of_light`].
     pub fn turns_of_light(&self) -> u32 {
-        let frames = (self.seconds() * 20.0) as usize;
-        let light: Vec<f32> = (0..frames)
-            .map(|i| {
-                let picture = self.draw(i as f32 / 20.0);
-                let all: u64 = picture
-                    .pixels()
-                    .iter()
-                    .map(|p| 2 * p.red() as u64 + 7 * p.green() as u64 + p.blue() as u64)
-                    .sum();
-                all as f32 / picture.pixels().len() as f32 / 2550.0
-            })
-            .collect();
-        // Counts how often the light turns around, when the change is more than a tenth.
-        let turns = light.windows(20).map(|second| {
-            let (mut turns, mut last, mut up) = (0, second[0], None);
-            for l in second {
-                if (l - last).abs() > 0.1 {
-                    turns += u32::from(up.is_some_and(|up| up != (*l > last)));
-                    (up, last) = (Some(*l > last), *l);
-                }
-            }
-            turns
-        });
-        turns.max().unwrap_or(0)
+        turns_of_light(self.seconds(), |t| self.draw(t))
     }
 
     pub fn draw(&self, seconds: f32) -> Pixmap {
@@ -435,8 +411,37 @@ impl Growing {
     }
 }
 
+/// How often the light turns around within one second, at most. More than three changes from dark to bright
+/// and back can be dangerous, so whoever makes a plan has to check this.
+pub fn turns_of_light(seconds: f32, draw: impl Fn(f32) -> Pixmap) -> u32 {
+    let frames = (seconds * 20.0) as usize;
+    let light: Vec<f32> = (0..frames)
+        .map(|i| {
+            let picture = draw(i as f32 / 20.0);
+            let all: u64 = picture
+                .pixels()
+                .iter()
+                .map(|p| 2 * p.red() as u64 + 7 * p.green() as u64 + p.blue() as u64)
+                .sum();
+            all as f32 / picture.pixels().len() as f32 / 2550.0
+        })
+        .collect();
+    // Counts how often the light turns around, when the change is more than a tenth.
+    let turns = light.windows(20).map(|second| {
+        let (mut turns, mut last, mut up) = (0, second[0], None);
+        for l in second {
+            if (l - last).abs() > 0.1 {
+                turns += u32::from(up.is_some_and(|up| up != (*l > last)));
+                (up, last) = (Some(*l > last), *l);
+            }
+        }
+        turns
+    });
+    turns.max().unwrap_or(0)
+}
+
 /// Lets everything fade out at the edges, because the picture ends there. The pillar goes up the furthest.
-fn soften(canvas: &mut Pixmap) {
+pub(crate) fn soften(canvas: &mut Pixmap) {
     let (width, height) = (canvas.width() as usize, canvas.height() as usize);
     let sides: Vec<f32> =
         (0..width).map(|x| ease(part(x.min(width - 1 - x) as f32, 0.0, width as f32 * 0.05))).collect();
@@ -482,17 +487,17 @@ fn stand(
 }
 
 /// How far `t` is between two moments, from 0 to 1.
-fn part(t: f32, from: f32, to: f32) -> f32 {
+pub(crate) fn part(t: f32, from: f32, to: f32) -> f32 {
     ((t - from) / (to - from)).clamp(0.0, 1.0)
 }
 
 /// Starts and ends slowly.
-fn ease(x: f32) -> f32 {
+pub(crate) fn ease(x: f32) -> f32 {
     x * x * (3.0 - 2.0 * x)
 }
 
 /// The same color as light, so that a dark one can shine too.
-fn bright(color: [u8; 3]) -> [u8; 3] {
+pub(crate) fn bright(color: [u8; 3]) -> [u8; 3] {
     let most = color.into_iter().max().unwrap_or(0).max(1) as f32;
     color.map(|c| {
         let full = c as f32 * 255.0 / most;
@@ -512,7 +517,7 @@ fn paint(shader: Shader<'static>) -> Paint<'static> {
     Paint { shader, anti_alias: true, ..Paint::default() }
 }
 
-fn solid(color: [u8; 3], alpha: f32) -> Paint<'static> {
+pub(crate) fn solid(color: [u8; 3], alpha: f32) -> Paint<'static> {
     paint(Shader::SolidColor(rgba(color, alpha)))
 }
 

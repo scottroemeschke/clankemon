@@ -82,4 +82,4 @@ cargo run --release -p clankemon -- --demo 40  # pretends 40 days, and saves not
 
 ## License
 
-[MIT](LICENSE), for the code, the drawings and the chirps. The two fonts in `crates/clankemon/fonts/` are under the SIL Open Font License. [The seven tunes](crates/clankemon/music/README.md) are only for Clankemon, and [the anime has its own page](anime/credits.md) about what's from where.
+[MIT](LICENSE), for the code, the drawings and the chirps. The two fonts in `crates/clankemon/fonts/` are under the SIL Open Font License. [The sounds of the orb](crates/clankemon/sounds/README.md) are under CC0. [The seven tunes](crates/clankemon/music/README.md) are only for Clankemon, and [the anime has its own page](anime/credits.md) about what's from where.

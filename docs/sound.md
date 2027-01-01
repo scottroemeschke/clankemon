@@ -65,6 +65,10 @@ cargo run -p clankemon-tools -- sounds make <id> --out DIR   # sound files, to l
 - **We measured the moments:** where it gets louder, where the bass comes back, where the highs change. Several measurements had to agree.
 - **The speakers need a moment,** so the pictures start 0.06 seconds after the music. We measured that on one computer. With Bluetooth, the pictures may be a bit early.
 
+### When somebody comes
+
+**The [orb](program/desktop.md#how-it-comes-to-your-desktop) has six sound files, one for each way in which it comes.** They're in `crates/clankemon/sounds/`, mixed from [recordings under CC0](../crates/clankemon/sounds/README.md). A test checks that each hits the ground at the same moment as its orb. The heavy one is on the ground from the beginning, so the test only checks its length and how loud it is.
+
 ### Replacing a tune
 
 1. **Put an MP3 into `crates/clankemon/music/`,** and run `cargo run -p clankemon-tools -- music clean <file>`. That takes out everything that isn't sound, such as a title or a cover. A test fails if something is left.
