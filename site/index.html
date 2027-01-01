@@ -124,9 +124,6 @@ a{color:inherit}
 @keyframes here{0%{box-shadow:0 0 0 0 var(--yolk);rotate:0deg}20%{rotate:-10deg}45%{rotate:9deg}70%{rotate:-4deg}100%{box-shadow:0 0 0 14px #fdc22400;rotate:0deg}}
 #mode .sun,:root[data-shows=dark] #mode .moon{display:none}
 :root[data-shows=dark] #mode .sun{display:block}
-/* A label until it's ready. On a phone it's a strip below the bar. */
-.early{margin-right:auto;margin-left:4px;padding:.32em .8em;border-radius:7px;background:var(--yolk);color:var(--on-yolk);font-size:.92rem;font-weight:800;line-height:1.2;letter-spacing:-.01em;rotate:-1.5deg}
-@media (max-width:860px){.top{display:grid;grid-template-columns:auto 1fr}.top nav{justify-self:end}.early{grid-row:2;grid-column:1/-1;margin:0 calc(-1*var(--pad)) -14px;padding:.4em;border-radius:0;text-align:center;rotate:none}}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.6rem;letter-spacing:-.035em;line-height:1;text-decoration:none}
 .brand svg{width:46px;height:46px;flex:none;overflow:visible}
 .brand .pupil{transition:transform .25s var(--out)}
@@ -741,7 +738,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   section{padding-block:46px}
   .head{gap:16px;margin-bottom:30px}.head p{font-size:inherit;line-height:1.55}
   .quiet{display:none}.top .btn .sys{display:none!important}
-  .top{gap:4px;padding-block:8px}.early{margin-bottom:-8px}.brand{font-size:1.15rem;gap:7px;min-height:44px}.brand svg{width:34px;height:34px}.top nav{gap:0}.top .btn{padding-inline:.75em;margin-left:4px;min-height:44px;font-size:.95rem}.top .icon{width:44px;height:44px}
+  .top{gap:4px;padding-block:8px}.brand{font-size:1.15rem;gap:7px;min-height:44px}.brand svg{width:34px;height:34px}.top nav{gap:0}.top .btn{padding-inline:.75em;margin-left:4px;min-height:44px;font-size:.95rem}.top .icon{width:44px;height:44px}
   /* The first screen is the name, the egg and its button. What's to read and to get comes after them. */
   .hero{gap:24px;padding-block:28px 52px}
   h1 .pitch{line-height:1.22;margin-top:.7em}
@@ -787,7 +784,6 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 
 <div class="bar-top night"><header class="top wrap">
   <a class="brand" href="#top"><svg id="logo" viewBox="0 0 256 256" aria-hidden="true"><defs><path id="lg-egg" d="M128 22C178 22 220 96 220 156C220 210 180 240 128 240C76 240 36 210 36 156C36 96 78 22 128 22Z"/><linearGradient id="lg-shell" gradientUnits="userSpaceOnUse" x1="70" y1="30" x2="190" y2="240"><stop offset="0" stop-color="#b3a6ff"/><stop offset=".55" stop-color="#8f7cf8"/><stop offset="1" stop-color="#7a64ee"/></linearGradient><clipPath id="lg-in"><use href="#lg-egg"/></clipPath><path id="lg-low" d="M0 256V172H56L76 190L100 166L128 190L158 164L184 188L202 170H256V256Z"/><path id="lg-top" d="M0 -40V84L72 116L96 94L126 114L156 88L184 104L256 72V-40Z"/><clipPath id="lg-lowc"><use href="#lg-low" y="12"/></clipPath><clipPath id="lg-topc"><use href="#lg-top" y="-12"/></clipPath><g id="lg-eye"><ellipse cx="93" cy="152" rx="26" ry="29" fill="#ffc533"/><path d="M67 152C67 136 79 123 93 123C107 123 119 136 119 152C105 142 81 142 67 152Z" fill="#f08a1a"/><path d="M72 166C79 178 107 178 114 166C110 176 102 181 93 181C84 181 76 176 72 166Z" fill="#fff0a0"/></g><g id="lg-pupil"><ellipse cx="95" cy="152" rx="14" ry="18" fill="#160e3a"/><circle cx="89" cy="143" r="6.5" fill="#fff"/><circle cx="101" cy="160" r="3" fill="#fff" opacity=".85"/></g></defs><use href="#lg-egg" fill="none" stroke="#efeaff" stroke-width="23"/><use href="#lg-egg" fill="#160e3a"/><g clip-path="url(#lg-in)"><path d="M52 256V170C52 128 86 104 128 104C170 104 204 128 204 170V256Z" fill="#2d1e78"/><path d="M68 152C74 132 90 120 108 116" fill="none" stroke="#4634a6" stroke-width="7" stroke-linecap="round"/><g class="looks-out"><use href="#lg-eye"/><use href="#lg-eye" x="70" y="-2"/><g class="pupil"><use href="#lg-pupil"/><use href="#lg-pupil" x="70" y="-2"/></g></g><use href="#lg-low" fill="#efeaff"/><g clip-path="url(#lg-lowc)"><rect width="256" height="256" fill="url(#lg-shell)"/><path d="M0 256V214C70 242 170 236 256 150V256Z" fill="#6a52e0"/><path d="M66 200C68 210 74 218 83 224" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/></g><use href="#lg-top" fill="#efeaff"/><g clip-path="url(#lg-topc)"><rect width="256" height="256" fill="url(#lg-shell)"/><path d="M146 0C196 30 214 70 230 120H190C190 76 176 36 146 0Z" fill="#7a64ee"/><path d="M74 80C80 60 94 46 112 40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g></g><use href="#lg-egg" fill="none" stroke="#2a1a6e" stroke-width="11"/></svg><span data-w="name">Clankemon</span></a>
-  <p class="early">Pre-Release <span>Scott Still Finishing</span></p>
   <nav aria-label="Get it">
     <button class="icon" id="sound" type="button" aria-pressed="false" aria-label="Sound" title="Sound" hidden><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
     <button class="icon" id="mode" type="button" aria-label="Switch to dark mode" title="Light or dark" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
@@ -824,7 +820,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
      Nothing of the film is asked for before somebody plays it, except the poster. -->
 <section class="wrap film" id="episode" aria-labelledby="h-film">
   <div class="head">
-    <h2 id="h-film">Watch the anime episode</h2>
+    <h2 id="h-film">Watch the anime</h2>
   </div>
   <div class="tv-slot"><div class="tv" id="tv" data-state="off">
     <div class="tv-set">
@@ -1156,18 +1152,18 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 
 <footer><div class="wrap">
     <div class="fine" id="reads" role="group" aria-labelledby="h-reads">
-      <h3 id="h-reads">What it reads, and what it sends</h3>
-      <p><b>In AI Free mode, nothing about your work leaves your computer.</b> The decision model only sorts your work. It isn't your agent.</p>
-      <p><b>With a model, a few messages go to the one that you chose.</b> Only when you find an egg, or while a grown-up dreams.</p>
-      <p><b>Keys, passwords and email addresses are taken out first.</b> That can miss something. Names and code in your messages stay in.</p>
-      <p><b>Your messages are never saved.</b> For each egg, it keeps the day, the kind of work and the folder.</p>
-      <p><b>Usage statistics and crash reports are off by default.</b> If you turn them on, the program sends anonymous data once a week and after a crash: your operating system, which coding agents you use, and where it crashed. <a href="privacy">Privacy: what is sent, and who to contact</a></p>
-      <p><b>This website uses no cookies and no tracking.</b> The program asks GitHub once a day for the newest version number. You can turn that off.</p>
-      <p><b>All of the code is open,</b> so you can check each of these.</p>
+      <h3 id="h-reads">Privacy</h3>
+      <p><b>AI Free mode:</b> nothing about your work leaves your computer.</p>
+      <p><b>With an AI model:</b> some of your messages go to the model you choose. Keys, passwords and email addresses are removed first, but some can be missed. Names and code stay in.</p>
+      <p><b>Saved on your computer:</b> the day, the kind of work and the folder for each egg. Not your messages.</p>
+      <p><b>Usage statistics and crash reports:</b> anonymous, and off by default.</p>
+      <p><b>Updates:</b> the program asks GitHub once a day for the newest version. You can turn that off.</p>
+      <p><b>This website:</b> no cookies, no tracking.</p>
+      <p><a href="privacy">Privacy details</a></p>
     </div>
     <div class="small">
       <span>Free and open source, under the <span id="license">MIT license</span>.</span>
-      <span><span data-w="name">Clankemon</span> slopped together by <a href="https://roemeschke.com" rel="noopener">Scott Roemeschke</a>.</span>
+      <span>Made by <a href="https://roemeschke.com" rel="noopener">Scott Roemeschke</a>.</span>
     </div>
 </div></footer>
 
