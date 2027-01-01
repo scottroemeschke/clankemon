@@ -42,6 +42,8 @@ pub struct Kept {
     pub always_clankemon: bool,
     /// It hides while no agent runs.
     pub only_with_agents: bool,
+    /// The icon in the tray is the head of your clankemon. Otherwise, it's our logo, which is easier to find.
+    pub head_in_tray: bool,
     pub behind: Behind,
     pub on_top: bool,
     /// In screenshots, recordings and when you share your screen.
@@ -81,6 +83,7 @@ impl Default for Kept {
             height: None,
             always_clankemon: false,
             only_with_agents: true,
+            head_in_tray: false,
             behind: Behind::Nothing,
             on_top: true,
             hides_from_captures: false,

@@ -1,5 +1,5 @@
 //! Only for a Mac: the icon in the Dock and the menu at the top of the screen. Both are only there while our window is
-//! open. Otherwise, the creature and its head in the menu bar are enough.
+//! open. Otherwise, the creature and the icon in the menu bar are enough.
 
 use clankemon_desktop::on_reopen;
 use gpui::{

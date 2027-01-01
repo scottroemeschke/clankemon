@@ -1,4 +1,4 @@
-//! What's in the icon next to the clock: the head of the one on your desktop.
+//! What's in the icon next to the clock: our logo, or the head of the one on your desktop if you'd rather have that.
 
 use anyhow::Result;
 use clankemon_art::{
@@ -8,6 +8,22 @@ use clankemon_art::{
 use clankemon_svg::{Drawing, Pixmap};
 
 use crate::actor;
+
+/// What the icon shows, for as many pixels as it has on each side.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Icon {
+    Ours(u32),
+    Head(Head),
+}
+
+impl Icon {
+    pub fn draw(&self) -> Option<Vec<u8>> {
+        match self {
+            Self::Ours(side) => ours(*side).ok(),
+            Self::Head(head) => head.draw(),
+        }
+    }
+}
 
 /// Whose head it is, and how many pixels the icon has on each side.
 #[derive(Clone, Debug, PartialEq)]
@@ -20,7 +36,7 @@ pub struct Head {
 
 impl Head {
     /// As red, green, blue and opacity for each pixel. If it can't be drawn, it's the icon of the program.
-    pub fn draw(&self) -> Option<Vec<u8>> {
+    fn draw(&self) -> Option<Vec<u8>> {
         self.paint()
             .map(|picture| plain(&picture))
             .or_else(|error| {
@@ -87,8 +103,9 @@ mod tests {
     fn without_a_head_its_our_own_icon() {
         for side in [16, 32] {
             let head = Head { kind: "nobody".into(), form: Form::Baby, look: Look::default(), side };
-            let picture = head.draw().unwrap();
+            let picture = Icon::Head(head).draw().unwrap();
             assert_eq!(picture, ours(side).unwrap());
+            assert_eq!(Icon::Ours(side).draw().unwrap(), picture);
             assert_eq!(picture.len(), (side * side * 4) as usize);
             assert!(solid(&picture) > (side * side) as usize / 2);
         }

@@ -33,11 +33,12 @@
 
 ## The icon next to the clock
 
-- **It's the head of the clankemon on your desktop,** also while you see an egg. Another clankemon, another form, rare colors or a hat change it.
+- **It's the logo of Clankemon:** two eyes in an egg. It stays the same, so that you find it.
+- **It can be the head of your clankemon instead.** Choose that in [the settings](window.md#settings), under *Tray icon*. Another clankemon, another form, rare colors or a hat then change it, and you also see it while an egg matures.
 - **While an agent needs you,** there's an orange dot in its corner. For [a question at the end of a turn](movements.md#a-question-at-the-end), it goes once you've clicked your clankemon.
-- **It's sharp at every size.** It's drawn for exactly the pixels that your taskbar has for it. A thin pale line around it makes a dark one visible on a dark taskbar.
-- **Long horns are cut off,** so that you can still see the face.
-- **If a head can't be drawn,** it's the icon of the program: two eyes in an egg.
+- **It's sharp at every size.** It's drawn for exactly the pixels that your taskbar has for it. A thin pale line around a head makes a dark one visible on a dark taskbar.
+- **Long horns of a head are cut off,** so that you can still see the face.
+- **If a head can't be drawn,** it's the logo.
 - **When you point at it,** it says "Clankemon", or how many agents need you.
 - **A click opens a menu** with *Open Clankemon*, *Show or hide*, *Quiet for an hour*, *Quiet until tomorrow*, *Mute all sounds* and *Quit*. That's still the plain one of Windows.
 

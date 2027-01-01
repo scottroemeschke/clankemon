@@ -4,7 +4,7 @@
 
 [Agents](agents.md) and [the AI model](ai-model.md) have their own pages.
 
-![The tab for the desktop: display, position, size, what you see while an egg matures, background, less motion, and switches for when it's shown](../images/program-desktop.png)
+![The tab for the desktop: display, position, size, what you see while an egg matures, background, less motion, the tray icon, and switches for when it's shown](../images/program-desktop.png)
 
 ## The tab *Program*
 
