@@ -56,7 +56,7 @@ If one of these goes wrong, please open an issue:
 ## Privacy
 
 - **With AI turned off, nothing about your work leaves your computer.** It then guesses which egg fits.
-- **With an AI model that you choose, a few messages go to that model,** when you find an egg and while a grown-up dreams. It can run on your own computer. Keys, passwords and email addresses are taken out first, but that can miss something.
+- **With an AI model that you choose, some of your messages and your agent's answers go to that model,** when you find an egg and while a grown-up dreams. With *AI summaries*, which are off at first, also when one hatches, levels up or evolves. It can run on your own computer. Keys, passwords and email addresses are taken out first, but that can miss something.
 - **Usage statistics and crash reports are off by default.** Nothing of that is sent unless you turn it on.
 - **It asks GitHub once a day if there's a newer version.** That says nothing about you, and you can turn it off.
 
