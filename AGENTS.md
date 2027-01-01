@@ -27,7 +27,7 @@ Your work with an AI coding agent hatches creatures on your desktop, and you col
 | `clankemon-sound` | Their chirps, which the code calls cries, made from recipes in `crates/clankemon-sound/recipes/` |
 | `clankemon-tools` | What we need to make Clankemon, and what isn't in the program: the cries to listen to, checking and moving drawings, pictures, names and numbers, licenses, and releases. `cargo run -p clankemon-tools -- help` |
 | `clankemon-hook` | What the harness runs on every event. Also `clankemon-hook show`, which shows yours in a terminal |
-| `clankemon-counts` | Counts people and sends crashes, if they say yes. Everything that's ever sent is in its `message.rs` |
+| `clankemon-counts` | Counts people and sends crashes, if they say yes. Everything that's ever sent is in its `message.rs`. What people write and send themselves is in its `report.rs` |
 | `clankemon-events` | Events, the state of each session, the plugins for each harness, the logs, and the connection between hook and program. No window code |
 | `clankemon-desktop` | What the windows need from the desktop: `windows.rs`, `mac.rs` and `linux.rs`, with the same functions |
 | `clankemon-svg` | Plays an animated SVG. No window code |

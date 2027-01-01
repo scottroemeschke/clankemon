@@ -267,7 +267,7 @@ fn is_hex(text: &str) -> bool {
     text.chars().all(|c| matches!(c, '0'..='9' | 'a'..='f'))
 }
 
-fn once() -> String {
+pub fn once() -> String {
     let mut bytes = [0; 16];
     // Without a random number, there's none, and then it isn't sent.
     match getrandom::fill(&mut bytes) {

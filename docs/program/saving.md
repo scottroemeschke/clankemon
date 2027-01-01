@@ -46,7 +46,7 @@
 
 ## When no copy works
 
-**A small window says what's wrong,** with *Open the folder*, *Copy details for a report* and *Quit*. It never starts a new collection by itself, and it doesn't change, move or delete anything.
+**A small window says what's wrong,** with *Open the folder*, *Copy diagnostic info* and *Quit*. It never starts a new collection by itself, and it doesn't change, move or delete anything.
 
 - **If you have an older `clankemon.json`,** put it into the folder and start Clankemon again.
 - **To begin a new collection,** move all files that start with `clankemon` out of the folder.

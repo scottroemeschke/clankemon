@@ -7,7 +7,10 @@ use clankemon_counts::{Ai, Answer, Counts, State, address, send};
 use clankemon_mind::{Settings, Uses};
 use gpui::{App, AppContext as _, BorrowAppContext as _, Global};
 
-pub use clankemon_counts::crashed;
+pub use clankemon_counts::{
+    Answer as ReportAnswer, Kind, LONGEST_TEXT, Report, about_report, crashed, length_of_report,
+    takes_reports,
+};
 
 use crate::{game, kept};
 

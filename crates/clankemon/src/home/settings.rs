@@ -28,6 +28,7 @@ use super::{
 use crate::{
     companion,
     corner::{CORNERS, MARGINS},
+    counts::{self, Kind},
     kept::{self, Kept},
     log, look,
     menu::{self, BEHINDS, PROGRAM, SIZES, STARTS, start_with_windows},
@@ -577,9 +578,14 @@ impl Home {
                 cx.notify();
             }),
         );
-        let report = updates::reports().map(|address| {
-            button("report", "Report a problem").outline().on_click(move |_, _, cx| cx.open_url(&address))
-        });
+        let report = button("report", "Report a bug").outline();
+        let report = match updates::reports() {
+            _ if counts::takes_reports() => Some(report.on_click(
+                cx.listener(|this, _, window, cx| this.visit(Page::Feedback(Kind::Bug), window, cx)),
+            )),
+            Some(address) => Some(report.on_click(move |_, _, cx| cx.open_url(&address))),
+            None => None,
+        };
         let problem = h_flex().flex_wrap().gap(px(8.)).child(details).child(logs).children(report);
         let start_over =
             button("start-over", "Start over").outline().on_click(cx.listener(|_, _, window, cx| {

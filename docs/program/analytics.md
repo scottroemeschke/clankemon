@@ -4,6 +4,8 @@
 
 **The server is online since December 29, 2026.** A version without its address asks nobody, counts nothing, and has no switch. [What turning it on took](#turning-it-on) is below.
 
+**What you write on the page *Feedback* is something else:** a bug report or a feature request, which only goes out when you press the button. [What's in it](privacy.md#bug-reports-and-feature-requests)
+
 ## What we want to know
 
 **Eight questions. What answers none of them isn't sent.**
@@ -64,7 +66,7 @@ This is a whole message:
 
 **In the fourth step, *Preferences*, below the two switches for your desktop:**
 
-![The step "Share anonymous statistics": a switch that's off, a list of what is shared, a list of what is never shared, and a link that shows the exact data](../images/program-counting.png)
+![The step Preferences: two switches for your desktop, the activity history, and below them "Share anonymous statistics and crash reports" with a switch that's off, what is shared, what is never shared, and a link that shows the exact data](../images/program-counting.png)
 
 - **The switch is off, and nothing is sent before you turn it on and press *Next*.** Closing the window means no.
 - ***Show the exact data*** shows every message, with your values.
@@ -73,7 +75,7 @@ This is a whole message:
 - **Turning it off counts at once,** and deletes what's still waiting. Not even "turned off" is sent.
 - **If a message gets a new field later,** it asks again. Until you turn that on, the new field stays at home, and the old message goes on.
 
-![The settings: "Share anonymous statistics and crash reports" with a switch, and a button that shows what was sent](../images/program-counting-settings.png)
+![The settings: "Share anonymous statistics and crash reports" with a switch that's off, and a link that shows the exact data](../images/program-counting-settings.png)
 
 ### When it never sends
 
@@ -174,7 +176,7 @@ This is a whole message:
 
 **That's why the switch is off at first.** We do the same everywhere, because then nobody has to find out where somebody lives.
 
-**The website needs a page that says who's responsible,** with a name and a way to reach them. That's `site/privacy.html`. If Sentry gets the crashes, it has to say so too.
+**The website needs a page that says who's responsible,** with a name and a way to reach them. That's `site/privacy.html`. It names Sentry, because Sentry gets the crashes.
 
 ## What developers say
 

@@ -18,9 +18,10 @@
 | **Collection** | Every kind and every clankemon, and what's missing | Every few days |
 | **A clankemon's profile** | One of them: how it looks, where it's from, its family | From the collection |
 | **Breeding** | Choose two, see what can come of it, and wait | Every few days, once you have two grown-ups |
+| **Feedback** | Report a bug, or request a feature | When something is wrong or missing |
 | **Settings** | Agents, the AI model, the desktop, sound | Once, and when something is wrong |
 
-**1. Three pages on the left, and *Settings* at the bottom.** It gets an orange dot when something is wrong, and then opens the right tab.
+**1. Three pages on the left, and *Feedback* and *Settings* at the bottom.** *Settings* gets an orange dot when something is wrong, and then opens the right tab.
 
 **2. A double click on your clankemon opens *Home*.** If something new arrived, it's the first thing there. If the window is already open and nothing is new, it comes to the front and stays on its page.
 
@@ -53,7 +54,7 @@
 
 ## Home
 
-![Home on a normal day: Luggernaut at level 38, an egg with three hints, three eggs that wait, and the last four things that happened](../images/program-home.png)
+![Home while an egg is on your desktop: the egg with three hints, Luggernaut at level 38, three eggs that wait, and the last four things that happened](../images/program-home.png)
 
 **What's on it, the most important first:**
 
@@ -173,7 +174,7 @@
 
 ## A clankemon's page
 
-![The page of Scribbanda, number 0572: a large picture, its three forms with their numbers, the last one still a black shape, five rows about it, and its story as a line](../images/program-creature.png)
+![The page of Luggernaut, number 0003: a large picture with a golden glow, because it's a holo, its name with Add nickname, its level, and its three forms. Below are the details](../images/program-creature.png)
 
 **What's on it, the most important first:**
 
@@ -272,13 +273,22 @@
 
 **69. One sentence at the bottom says what leaves your computer.** It changes with the way you chose. If you turn AI off, the page also says [what you miss, and what still works](ai-model.md#with-ai-turned-off).
 
-![Settings, the desktop: size, what you see while an egg matures, background, always on top, and hiding in screenshots. Below it, the command for your terminal, and the switch for all sounds](../images/program-desktop.png)
+![Settings, the desktop: display, position, size, what you see while an egg matures, background, less motion, and switches for when it's shown](../images/program-desktop.png)
 
 **70. What's in the right click is also here,** with nearly the same words. Only *Evolution* is on [its page](#a-clankemons-page), and *Start with Windows* is under *Program*.
 
 **71. *Reduce motion*** has three choices: *System setting*, *Always* and *Never*. [What changes then](desktop.md#less-motion)
 
 **72. *Sound* has one switch for everything,** and below it music and chirps, each with a volume and a switch. The speaker plays one, so you hear how loud it is. If all sounds are off, the rest is pale and keeps its values. [All about the sounds](talking.md#what-you-can-turn-off)
+
+## Feedback
+
+![Feedback: a large field for what happened, a switch for the recent log lines with a link that shows them, and the button that sends it](../images/program-feedback.png)
+
+**One field for a bug, and one for a wish.** Below it is everything else that's sent, and the log lines can be shown or left out. [What's sent, and who reads it](privacy.md#bug-reports-and-feature-requests)
+
+- **What you've written stays** while you look at other pages, and when it couldn't be sent.
+- **The page isn't there** in a version that was built without the statistics. *Report a bug* in the settings then opens our page at GitHub.
 
 ## The first start
 

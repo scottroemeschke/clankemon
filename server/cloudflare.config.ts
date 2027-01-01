@@ -22,7 +22,9 @@ export default defineConfig({
         id: '61ed0dd2-37cf-4a72-bd59-3c91aba2733c'
       }),
       // Whoever sends more than this in a minute has to wait. Many people can share one address, such as in an office.
-      SLOWLY: bindings.rateLimit({ namespace: '7301', simple: { limit: 30, period: 60 } })
+      SLOWLY: bindings.rateLimit({ namespace: '7301', simple: { limit: 30, period: 60 } }),
+      // For bug reports and wishes. Nobody writes more than three in a minute.
+      RARELY: bindings.rateLimit({ namespace: '7302', simple: { limit: 3, period: 60 } })
     },
     // Every hour: the sums, crashes that didn't reach Sentry, and deleting what's too old.
     triggers: [triggers.scheduled({ schedule: '7 * * * *' })],

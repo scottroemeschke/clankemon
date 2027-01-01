@@ -56,7 +56,7 @@
 
 ### The dashboard and its login
 
-**`stats.clankemon.dev` shows the numbers, and only to people on a list.** They type in their email address and get a code. The list is only at Cloudflare, because this project is public.
+**`stats.clankemon.dev` shows the numbers, the bug reports and the wishes, and only to people on a list.** They type in their email address and get a code. The list is only at Cloudflare, because this project is public.
 
 **Without the login, nobody sees anything.** The server asks Cloudflare if somebody came through it, and if not, it says that there's no such page. So a mistake in the settings closes it, and doesn't open it. The switch *Fake data* shows made-up numbers.
 
@@ -75,6 +75,7 @@
 | What | Where | What it stops |
 |---|---|---|
 | **20,000 messages a day,** of them 500 crashes | `server/src/a-day.ts` | What's written and read in the database. After that, the program tries again later |
+| **200 bug reports and wishes a day,** and 3 a minute from one network | The same two files | The same for what people write, up to 64 KB each |
 | **30 messages a minute** from one network | `cloudflare.config.ts` | One computer that sends too much |
 | **16 KB a message, and 100 ms** | `index.ts`, `cloudflare.config.ts` | Big or slow ones |
 | **A rate limiting rule for `/send`** | The domain at Cloudflare, *Security* | The same, but before it gets to the server. The free plan has one such rule |
@@ -149,7 +150,7 @@ It only works on `main`, with everything committed and nothing newer at GitHub. 
 
 | What | Where it's written |
 |---|---|
-| **The project on GitHub** | `PROJECT` in `crates/clankemon/src/updates.rs`. Without it, [looking for updates](privacy.md#looking-for-updates) and *Report a problem* are off. Also in `README.md`, `installing.md`, `mac.md`, `linux.md` and `site/install.md`, and as `github` and `download` in `site/index.html` |
+| **The project on GitHub** | `PROJECT` in `crates/clankemon/src/updates.rs`. Without it, [looking for updates](privacy.md#looking-for-updates) and the link to GitHub on *Feedback* are off. Also in `README.md`, `installing.md`, `mac.md`, `linux.md` and `site/install.md`, and as `github` and `download` in `site/index.html` |
 | **The website,** `clankemon.dev` | `server/website/cloudflare.config.ts`, and the address at the top of `site/index.html` for search engines and for the picture that people see when they share it |
 | **The server for the counts,** `counts.clankemon.dev`, and its dashboard, `stats.clankemon.dev` | `server/cloudflare.config.ts`. The program only gets it [once the counts are turned on](analytics.md#turning-it-on) |
 

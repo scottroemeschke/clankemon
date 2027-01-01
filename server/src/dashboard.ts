@@ -1,6 +1,8 @@
 // The dashboard with the numbers. It needs no script: the charts are plain boxes, what you point at says more, and the
-// buttons at the top are links. Every name on it is from our own list, see messages.ts.
+// buttons at the top are links. Every name in the numbers is from our own list, see messages.ts. Only the reports have
+// texts by other people, so those always go through `safe`.
 
+import type { Report } from './reports.ts'
 import type { Downloads, Numbers } from './sums.ts'
 import { startOf, weekOf } from './week.ts'
 
@@ -91,7 +93,27 @@ export function dashboard({ weeks: all, downloads }: Numbers, view: View): strin
   }
   const shown = view.weeks > 0 ? every.slice(-view.weeks) : every
   const body = known.length === 0 ? nothing(view) : charts(all, every, shown, downloads[Object.keys(downloads).sort().at(-1) ?? ''] ?? {})
-  return html(view, body)
+  const ranges = RANGES.map(
+    (weeks) =>
+      `<a href="${address(view, { weeks })}"${weeks === view.weeks ? ' aria-current="true"' : ''}>${weeks > 0 ? `${weeks} weeks` : 'All'}</a>`
+  )
+  const note = 'Only includes people who turned statistics on, so the real numbers are higher. Updated every hour.'
+  return html(view, 'numbers', `<nav aria-label="How many weeks">${ranges.join('')}</nav>${body}`, note)
+}
+
+/** What people wrote. */
+export function reportsPage(all: Report[], view: View): string {
+  const list = (kind: Report['kind'], title: string) => {
+    const some = all.filter((report) => report.kind === kind)
+    const items = some.map(
+      ({ day: at, version, build, system, text, details }) =>
+        `<li class="card"><p class="when">${day(Date.parse(at))} · ${safe(version)}${build === 'source' ? ', built it themselves' : ''} · ${safe(systemName(system))}</p><p class="wrote">${safe(text)}</p>${details ? `<details><summary>The log</summary><pre tabindex="0">${safe(details)}</pre></details>` : ''}`
+    )
+    const body = items.length > 0 ? `<ul class="reports">${items.join('')}</ul>` : '<p class="card empty">Nothing yet.</p>'
+    return `<section><h2>${title} <span>${some.length}</span></h2>${body}</section>`
+  }
+  const note = 'Written and sent in the program. Nobody can be answered, because it doesn’t ask who they are. Deleted after a year.'
+  return html(view, 'reports', `<div class="both">${list('bug', 'Bug reports')}${list('wish', 'Feature requests')}</div>`, note)
 }
 
 function charts(all: Numbers['weeks'], every: Week[], shown: Week[], everGot: Downloads): string {
@@ -333,18 +355,21 @@ function address(view: View, but: Partial<View>): string {
 
 const EGG = `<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128 22C178 22 220 96 220 156C220 210 180 240 128 240C76 240 36 210 36 156C36 96 78 22 128 22Z" fill="#8f7cf8" stroke="#160e3a" stroke-width="16"/><g fill="#ffc533" stroke="#160e3a" stroke-width="8"><ellipse cx="93" cy="152" rx="26" ry="29"/><ellipse cx="163" cy="152" rx="26" ry="29"/></g><g fill="#160e3a"><ellipse cx="97" cy="154" rx="12" ry="16"/><ellipse cx="159" cy="154" rx="12" ry="16"/></g></svg>`
 
-function html(view: View, body: string): string {
-  const ranges = RANGES.map(
-    (weeks) =>
-      `<a href="${address(view, { weeks })}"${weeks === view.weeks ? ' aria-current="true"' : ''}>${weeks > 0 ? `${weeks} weeks` : 'All'}</a>`
+type Page = 'numbers' | 'reports'
+
+function html(view: View, page: Page, body: string, note: string): string {
+  const pages = [['/', 'numbers', 'Numbers'], ['/reports', 'reports', 'Reports']].map(
+    ([path, name, title]) => `<a href="${path}${view.fake ? '?fake' : ''}"${name === page ? ' aria-current="page"' : ''}>${title}</a>`
   )
+  const other = page === 'reports' ? `/reports${view.fake ? '' : '?fake'}` : address(view, { fake: !view.fake })
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>${view.fake ? 'Fake data: ' : ''}Clankemon in numbers</title><style>${STYLE}</style></head><body>
 <header><h1>${EGG}Clankemon in numbers</h1>
-<a class="switch" role="switch" aria-checked="${view.fake}" href="${address(view, { fake: !view.fake })}">Fake data<i></i></a></header>
+<nav class="pages" aria-label="Pages">${pages.join('')}</nav>
+<a class="switch" role="switch" aria-checked="${view.fake}" href="${other}">Fake data<i></i></a></header>
 ${view.fake ? '<p class="fake"><b>This is fake data.</b> None of it happened. It only shows how the page looks.</p>' : ''}
-<main><nav aria-label="How many weeks">${ranges.join('')}</nav>${body}</main>
-<footer>Only includes people who turned statistics on, so the real numbers are higher. Updated every hour.</footer>
+<main>${body}</main>
+<footer>${note}</footer>
 </body></html>`
 }
 
@@ -384,7 +409,9 @@ table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:
 .h0{background:var(--track)}.h1{background:var(--h1);color:var(--i1)}.h2{background:var(--h2);color:var(--i2)}.h3{background:var(--h3);color:var(--i3)}.h4{background:var(--h4);color:var(--i4)}.h5{background:var(--h5);color:var(--i5)}
 details{margin-top:auto;font-size:.88rem}summary{cursor:pointer;color:var(--soft);min-height:32px;align-content:center;width:max-content}.scrolls{overflow-x:auto}.stays{min-width:440px}
 @media (hover:hover) and (min-width:700px){.wide .scrolls:has(.stays){overflow:visible}}
+.pages{margin:0 auto 0 8px}.pages a[aria-current]{background:var(--panel);color:var(--ink)}.both{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 20px;margin-top:10px}.both h2{margin-bottom:12px}.both h2 span{color:var(--soft);font-weight:400}
+.reports{list-style:none;display:grid;gap:12px}.wrote{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 4px}.reports pre{margin:6px 0 0;max-height:320px;overflow:auto;font:400 .78rem/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .none{padding:48px 24px;text-align:center;display:grid;gap:8px}footer{padding-block:28px 40px}
 @media (max-width:1000px){.top-row{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}.grid .card{grid-column:span 3}.grid .wide{grid-column:1/-1}}
-@media (max-width:620px){.plot{margin-left:34px}.grid .card{grid-column:1/-1}.card{padding:16px}.top-row,.grid{gap:10px}.tile .value{font-size:1.7rem}h1{gap:8px}h1 svg{width:32px;height:32px}}
+@media (max-width:620px){header{flex-wrap:wrap}.pages{order:1;width:100%;margin:0}.plot{margin-left:34px}.grid .card{grid-column:1/-1}.card{padding:16px}.top-row,.grid{gap:10px}.tile .value{font-size:1.7rem}h1{gap:8px}h1 svg{width:32px;height:32px}}
 @media (forced-colors:active){.stack s,.bars s,.key::before{forced-color-adjust:none}}`

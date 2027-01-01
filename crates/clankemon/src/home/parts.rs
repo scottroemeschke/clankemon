@@ -37,6 +37,7 @@ pub enum Sign {
     Info,
     Close,
     Play,
+    Speech,
 }
 
 impl Sign {
@@ -61,6 +62,7 @@ impl Sign {
             Self::Info => "M8 1.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M8 7.2v4M8 4.6v.6",
             Self::Close => "M4 4l8 8M12 4l-8 8",
             Self::Play => "M5 3l8 5l-8 5z",
+            Self::Speech => "M2.5 3h11v8H8l-3 2.6V11H2.5zM5.3 6h5.4M5.3 8.2h3.4",
         }
     }
 

@@ -14,12 +14,26 @@
 
 **With *AI summaries* turned on, there's one more question** for each level, new form, egg and dream. [What's in it](activity.md#what-the-ai-model-gets)
 
-**Nothing else about you or your work.** Usage statistics and crash reports are [off unless you turn them on](analytics.md). It also [asks GitHub once a day](#looking-for-updates) which version is the newest.
+**Nothing else about you or your work,** unless you [write it to us](#bug-reports-and-feature-requests). Usage statistics and crash reports are [off unless you turn them on](analytics.md). It also [asks GitHub once a day](#looking-for-updates) which version is the newest.
 
 - **With OpenRouter and Clef Flash,** your messages go to OpenRouter, and from there to Cloudflare or Prime Intellect. Those two run the model, and OpenRouter picks one each time. With Jev, it's TypeSafe.
 - **Only services are used that keep nothing.** Both of them are on [OpenRouter's list of those](https://openrouter.ai/docs/guides/features/zdr). You can turn that off in [a file](setup.md), `ai.toml`.
 - **With a model on your own computer,** no text leaves it.
 - **OpenRouter's list of models** is public. It's loaded without your key, and says nothing about you.
+
+### Bug reports and feature requests
+
+**What you write on the page *Feedback* goes to our server when you press the button, and not before.** It has nothing to do with the statistics, and works when they're off.
+
+| | |
+|---|---|
+| **What's sent** | Your text, the version, if it's a download or built from source, your system (`windows-11`), and a random number for this one report |
+| **With a bug report** | Also your settings, your system and the last lines of [the logs](#whats-in-the-logs). *Show them* shows every line, and the switch leaves them out |
+| **What isn't asked** | Your name and your email address. So we can't answer. For an answer, [open an issue](https://github.com/scottroemeschke/clankemon/issues) |
+| **Who reads it** | Only the maintainers |
+| **How long it's kept** | A year, with the day it came in. Your IP address is only used for a moment, to slow down whoever sends too much, and isn't saved |
+
+**Your text is sent as you wrote it.** Nothing is taken out of it, so please leave out keys and names.
 
 ### Looking for updates
 
@@ -54,7 +68,7 @@
 
 ## What's in the logs
 
-**[The logs](problems.md#the-logs) are safe to show to everybody.** They're files on your computer, and nobody sends them. *Copy details for a report* only puts them on your clipboard.
+**[The logs](problems.md#the-logs) are safe to show to everybody.** They're files on your computer, and nobody sends them unless you do: [with a bug report](#bug-reports-and-feature-requests). *Copy diagnostic info* only puts them on your clipboard.
 
 | In them | Never in them |
 |---|---|

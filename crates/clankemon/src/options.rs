@@ -5,7 +5,10 @@ use std::time::Duration;
 use clankemon_art::{Form, Move, looks::Look, summon::Throw};
 use clankemon_core::Id;
 
-use crate::home::{Page, SettingsTab, Step, Tab};
+use crate::{
+    counts::Kind,
+    home::{Page, SettingsTab, Step, Tab},
+};
 
 /// Something that has just happened in the demo, for looking at a page.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -200,6 +203,8 @@ impl Options {
                         ("settings-ai", _) => (Page::Settings(SettingsTab::Ai), None),
                         ("settings-desktop", _) => (Page::Settings(SettingsTab::Desktop), None),
                         ("settings-program", _) => (Page::Settings(SettingsTab::Program), None),
+                        ("feedback", _) => (Page::Feedback(Kind::Bug), None),
+                        ("feedback-wish", _) => (Page::Feedback(Kind::Wish), None),
                         ("chooser", _) => (Page::Chooser, None),
                         ("nickname", _) => (Page::Nickname(Id(1)), None),
                         ("demo", _) => (Page::Demo, None),

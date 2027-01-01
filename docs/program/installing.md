@@ -85,7 +85,7 @@ cargo install --locked --git https://github.com/scottroemeschke/clankemon clanke
 
 ### How you hear about it
 
-![Home with one quiet line at the top: Clankemon 1.1.0 is here. Next to it are What's new, How to update, and a cross](../images/program-update.png)
+![Home with one quiet line at the top: Clankemon 1.1.0 is available. Next to it are What's new, How to update, and a cross](../images/program-update.png)
 
 **If there's a newer version, *Home* has one line about it.** Nothing pops up, and nothing is downloaded.
 

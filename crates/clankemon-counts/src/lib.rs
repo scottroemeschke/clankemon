@@ -1,11 +1,13 @@
 //! Counts how many people use Clankemon, and sends where it crashed, if you said yes. Everything that's ever sent is in
 //! [`message`], and why is in `docs/program/analytics.md`. No window code, and nobody else sends anything about you.
+//! What you write and send yourself is in [`report`].
 //!
 //! Without the feature `counts` of `clankemon`, nothing of this is in the program.
 
 mod crash;
 mod keeps;
 mod message;
+mod report;
 mod send;
 mod system;
 mod week;
@@ -13,6 +15,9 @@ mod week;
 pub use crash::{crashed, watch};
 pub use keeps::{Answer, Counts, State, examples};
 pub use message::{Ai, LIST, Message};
+pub use report::{
+    Kind, LONGEST_TEXT, Report, about as about_report, is_there as takes_reports, length as length_of_report,
+};
 pub use send::send;
 
 /// Our server, with `/send` at its end. **If it's empty, nobody is asked, nothing is counted and nothing is sent.** A test

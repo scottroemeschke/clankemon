@@ -11,6 +11,7 @@ For everybody who uses Clankemon. Each version has its own part, and `just relea
 - **It raises its hand when your agent ends with a question,** such as "Should I push it?". Before, only permissions and questions with buttons did that.
 - **Nicknames are easy to find.** *Add nickname* is on each clankemon's page and in the menu. A nickname stays through every evolution, and *Reset* takes it away again.
 - **New ones come before repeats.** You only find one again once you have all of its category.
+- **Report a bug or request a feature in the program.** *Feedback* is on the left. You see everything that goes with it, and it's only sent when you press the button. [What's sent](https://github.com/scottroemeschke/clankemon/blob/main/docs/program/privacy.md#bug-reports-and-feature-requests)
 
 **New since 0.1.0-prealpha.2:**
 

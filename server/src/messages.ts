@@ -6,23 +6,27 @@
 import { isWeek, weekOf } from './week.ts'
 
 /** Says whether a value may be there. */
-type Check = (value: unknown) => boolean
+export type Check = (value: unknown) => boolean
 
-const text = (pattern: RegExp): Check => (value) => typeof value === 'string' && pattern.test(value)
+export const text = (pattern: RegExp): Check => (value) => typeof value === 'string' && pattern.test(value)
 const oneOf = (...words: string[]): Check => (value) => typeof value === 'string' && words.includes(value)
 const number = (least: number, most: number): Check => (value) =>
   Number.isInteger(value) && (value as number) >= least && (value as number) <= most
 const listOf = (most: number, check: Check): Check => (value) =>
   Array.isArray(value) && value.length <= most && value.every(check) && new Set(value).size === value.length
 
+export const ONCE = text(/^[0-9a-f]{32}$/)
+export const BUILD = oneOf('download', 'source')
+export const SYSTEM = text(
+  /^(windows-1[01]|macos-[1-9]\d|linux-(gnome|kde|xfce|cinnamon|mate|cosmic|sway|hyprland|other)|other)$/
+)
+
 const EVERY = {
   message: oneOf('started', 'first-egg', 'week', 'crash'),
-  once: text(/^[0-9a-f]{32}$/),
+  once: ONCE,
   version: text(/^\d{1,3}\.\d{1,3}\.\d{1,3}$/),
-  build: oneOf('download', 'source'),
-  system: text(
-    /^(windows-1[01]|macos-[1-9]\d|linux-(gnome|kde|xfce|cinnamon|mate|cosmic|sway|hyprland|other)|other)$/
-  )
+  build: BUILD,
+  system: SYSTEM
 }
 const AI = oneOf('openrouter', 'local', 'other', 'off')
 /** In our code, or in a library: `crates/clankemon/src/game.rs:308`. Never a whole path. */
@@ -75,10 +79,14 @@ export function check(value: unknown): { message: Message } | { wrong: string } 
   const sent = value as Record<string, unknown>
   const own = typeof sent.message === 'string' && Object.hasOwn(LIST, sent.message) && LIST[sent.message]
   if (!own) return { wrong: 'message' }
-  const fields: Record<string, Check> = { ...EVERY, ...own }
+  const wrong = whatsWrong(sent, { ...EVERY, ...own })
+  return wrong ? { wrong } : { message: sent as Message }
+}
+
+/** The first field that's missing, wrong or too much. */
+export function whatsWrong(sent: Record<string, unknown>, fields: Record<string, Check>): string | undefined {
   for (const [field, isFine] of Object.entries(fields)) {
-    if (!Object.hasOwn(sent, field) || !isFine(sent[field])) return { wrong: field }
+    if (!Object.hasOwn(sent, field) || !isFine(sent[field])) return field
   }
-  if (Object.keys(sent).some((field) => !Object.hasOwn(fields, field))) return { wrong: 'a field that isn’t on the list' }
-  return { message: sent as Message }
+  if (Object.keys(sent).some((field) => !Object.hasOwn(fields, field))) return 'a field that isn’t on the list'
 }
