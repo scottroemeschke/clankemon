@@ -6,15 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#15132b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0b1e" media="(prefers-color-scheme: dark)">
-<title>Clankemon: hatch, collect, and pair up animated digital pets as you work in your coding harness of choice</title>
-<meta name="description" content="Hatch, collect, and pair up animated digital pets as you work in your coding harness of choice. Free and open source, for Windows, Mac and Linux.">
+<title>Clankemon: hatch, collect, and pair up animated digital pets as your agent works</title>
+<meta name="description" content="Hatch, collect, and pair up animated digital pets as your agent works. Free and open source, for Windows, Mac and Linux.">
 <link rel="canonical" href="https://clankemon.dev/">
 <!-- What people see when somebody shares the address. `clankemon-tools pictures share` makes the picture. -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clankemon.dev/">
 <meta property="og:site_name" content="Clankemon">
 <meta property="og:title" content="Clankemon">
-<meta property="og:description" content="Hatch, collect, and pair up animated digital pets as you work in your coding harness of choice.">
+<meta property="og:description" content="Hatch, collect, and pair up animated digital pets as your agent works.">
 <meta property="og:image" content="https://clankemon.dev/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
 // The name is also in <title>, in the description above, and in the text for people without JavaScript.
 // ─────────────────────────────────────────────────────────────────────────────
 const SITE = {
-  headline: 'Hatch, collect, and pair up animated digital pets as you work in your coding harness of choice.',   // for the picture that's shared (`clankemon-tools pictures share`). It's also in <title>, and the longer one is in <h1> below
+  headline: 'Hatch, collect, and pair up animated digital pets as your agent works.',   // for the picture that's shared (`clankemon-tools pictures share`). It's also in <title> and in <h1> below
   name: 'Clankemon',   // the program
   one: 'clankemon',     // one creature
   many: 'clankemon',   // several
@@ -172,7 +172,7 @@ a{color:inherit}
 @keyframes fun-beat-glow{0%,34%,to{opacity:.35}9%{opacity:.9}17%{opacity:.5}24%{opacity:.75}}
 @keyframes fun-float{0%{opacity:0;transform:translate(0,-8px)}20%{opacity:1;transform:translate(4px,-15px)}50%{opacity:1;transform:translate(0,-25px)}75%{transform:translate(-4px,-33px)}to{opacity:0;transform:translate(0,-42px)}}
 /* The bubble of the program, above whoever is ready. What happens then waits for your click, as it does there. */
-.stage>.offer{z-index:6;left:var(--at,50%);bottom:var(--over);translate:-50% 0;display:flex;align-items:center;gap:16px;padding:9px 10px 9px 15px;border-radius:12px;background:#1d1d2b;border:1.5px solid #4a4870;color:#fff;box-shadow:0 8px 24px #0006;pointer-events:auto;white-space:nowrap;line-height:1.25;font-size:1rem;transition:opacity .2s}
+.stage>.offer{z-index:6;left:var(--at,50%);bottom:var(--over);translate:-50% 0;display:flex;align-items:center;gap:16px;padding:9px 10px 9px 15px;border-radius:12px;background:#1d1d2b;border:1.5px solid #4a4870;color:#fff;box-shadow:0 8px 24px #0006;white-space:nowrap;line-height:1.25;font-size:1rem;transition:opacity .2s}
 .stage>.offer b{display:block;font-weight:700}.stage>.offer small{color:#b4b0cf;font-size:.86em}
 .stage>.offer[hidden]{display:none}
 .offer .fun>button{min-height:44px;padding:0 1em;border:0;border-radius:var(--r);background:var(--yolk);color:var(--on-yolk);font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}.offer .fun[data-fun=breed]>button{background:#ff7fb2;color:#2d1433}
@@ -184,7 +184,7 @@ a{color:inherit}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,33vw,460px);gap:24px clamp(16px,3vw,48px);align-items:end;padding-block:clamp(20px,3.4vw,52px) clamp(56px,7vw,104px)}
 /* The name is the title, and the sentence under it is part of the same headline. */
 h1 .name{display:block;font-size:clamp(3.4rem,8vw,7.2rem);line-height:.86;letter-spacing:-.045em}
-h1 .pair{color:var(--pink)}
+#h-breed .pink{color:var(--pink)}
 h1 .pitch{display:block;font-size:clamp(1.3rem,2.25vw,2.05rem);line-height:1.14;letter-spacing:-.02em;font-weight:700;max-width:29ch;margin-top:.55em;text-wrap:balance}
 .gh{width:1.25em;height:1.25em;flex:none}
 .sys{display:none;width:1.1em;height:1.1em;flex:none}:root:not([data-os=Mac],[data-os=Linux]) .sys.windows,[data-os=Mac] .sys.mac,[data-os=Linux] .sys.lin{display:block}
@@ -209,8 +209,8 @@ h1 .pitch{display:block;font-size:clamp(1.3rem,2.25vw,2.05rem);line-height:1.14;
 /* The egg waits, and wobbles now and then as if somebody's inside. The button below it hops along, and is the
    warmest thing on the first screen. Pressed, it says "Hatching…" and then "Hatched", in the same place, and is
    then clearly nothing to press anymore. */
-#hatch{min-width:11.5rem;height:62px;padding:0 1.6em;border-radius:99px;border:2.5px solid #17142f;background:#ff7fb2;color:#2d1433;font:inherit;font-weight:800;font-size:1.45rem;letter-spacing:-.02em;cursor:pointer;box-shadow:0 5px 0 #a79fe0;transform-origin:50% 100%;transition:transform .18s var(--out),background-color var(--soft-time),color var(--soft-time),border-color var(--soft-time),box-shadow var(--soft-time)}
-#hatch[data-state=ready]:active{transform:translateY(4px);box-shadow:0 1px 0 #a79fe0}
+#hatch{min-width:11.5rem;height:62px;padding:0 1.6em;border-radius:99px;border:2.5px solid #17142f;background:var(--yolk);color:var(--on-yolk);font:inherit;font-weight:800;font-size:1.45rem;letter-spacing:-.02em;cursor:pointer;box-shadow:0 5px 0 #8a6a00;transform-origin:50% 100%;transition:transform .18s var(--out),background-color var(--soft-time),color var(--soft-time),border-color var(--soft-time),box-shadow var(--soft-time)}
+#hatch[data-state=ready]:active{transform:translateY(4px);box-shadow:0 1px 0 #8a6a00}
 #hatch:not([data-state=ready]){cursor:default;background:#0000;box-shadow:none;border-color:#fff3;color:var(--soft)}
 #hatch[data-state=hatched]{transform:scale(.72);border-color:#0000}#hatch[data-state=hatched] span::before{content:"\2713\00a0"}
 .nest .egg{transform-origin:50% 92%}.mine:not([data-waits]) .nest{cursor:default}.mine[data-waits] .nest{cursor:pointer}
@@ -355,13 +355,12 @@ svg[data-who]>g{transition:translate .3s var(--out)}
 .below{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;margin-top:12px;min-height:40px}
 .below .ctl{margin-left:auto;flex:none}
 .below .cap{line-height:1.25;color:var(--soft);font-size:.95rem;transition:opacity .2s}.below .cap b{display:block;color:var(--ink);font-size:1.12rem;font-weight:700}
-.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:14px 48px;margin-top:14px}
-.under>p{max-width:31rem;color:var(--soft)}
+.under{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:start;gap:14px 48px;margin-top:14px}
 
 /* Over each creature is a button without a look of its own. While nobody is there to be heard, it lets clicks through. */
 .hear{position:absolute;inset:0;z-index:3;margin:0;padding:0;border:0;background:none;border-radius:18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hear[data-who=""]{pointer-events:none}
-.stage>:not(button,.ctl){pointer-events:none}.stage .hear:not([data-who=""]){pointer-events:auto}
+.stage>:not(button,.ctl,.offer){pointer-events:none}.stage .hear:not([data-who=""]){pointer-events:auto}
 .hear[data-gone="1"]{visibility:hidden}
 .stage>.hear{inset:auto auto var(--floor) var(--x);height:calc(var(--h)*var(--k)*1cqh);aspect-ratio:1;translate:-50% 0}
 .nest>.hear{inset:auto auto 7% 50%;width:min(76cqh,96cqw);height:90cqh;touch-action:pan-y}
@@ -406,22 +405,20 @@ svg[data-who]>g{transition:translate .3s var(--out)}
 @keyframes known{0%{transform:scale(.78)}40%{transform:scale(1.16) rotate(-4deg)}100%{transform:none}}
 @keyframes known-ring{0%{opacity:.95;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
 
-/* A picture of the real window. It has its own title bar, so it only gets the page's edge and shadow. On a phone it
-   shows its upper left part in a size that can be read, instead of all of it tiny. */
-/* The app: one picture at a time, all on the same plain desktop. */
+/* The app: one picture at a time. All have the same shape, so nothing jumps, and the frame is as wide as the pictures
+   are (920px and the edge, which is drawn with 2px), so they're never stretched. */
 .app .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(22px,3vw,36px) 0 clamp(18px,2vw,24px)}.app .tabs[hidden]{display:none}
 .app .tabs button{font:inherit;font-weight:700;font-size:1rem;line-height:1.1;min-height:46px;padding:.5em 1.15em;border:2.5px solid var(--edge);border-radius:99px;background:none;color:var(--ink);cursor:pointer}
 .app .tabs button[aria-selected=true]{background:var(--yolk);color:var(--on-yolk);border-color:var(--yolk-edge)}
 @media (hover:hover){.app .tabs button[aria-selected=false]:hover{background:color-mix(in srgb,currentColor 10%,transparent)}}
 .app figure+figure{margin-top:28px}.app figure[hidden]{display:none}.app .tabs:not([hidden])+.panels figure{margin:0}
-.app .screen{aspect-ratio:1280/760;display:grid;place-items:center;overflow:hidden;background:#25214b;border:2.5px solid var(--edge);border-radius:14px;box-shadow:8px 8px 0 var(--edge)}
-.app picture{display:contents}.app img{display:block;width:86%;height:auto;border-radius:10px;box-shadow:0 14px 34px #08061899}
-.app :is(#app-menu,#app-breeding,#app-collection) img{width:100%;box-shadow:none;border-radius:0}
-.app figcaption{margin-top:22px;color:var(--soft);font-size:1.05rem;line-height:1.45}
+.app .screen{max-width:924px;overflow:hidden;background:#25214b;border:2.5px solid var(--edge);border-radius:14px;box-shadow:8px 8px 0 var(--edge)}
+.app picture{display:contents}.app img{display:block;width:100%;height:auto}
+.app figcaption,.app figure:not(:has(figcaption))::after{content:'\a0';display:block;margin-top:22px;color:var(--soft);font-size:1.05rem;line-height:1.45}
 @media (max-width:620px){
   .app .tabs{gap:8px}.app .tabs button{min-height:44px;padding:.4em .85em;font-size:.95rem}
-  .app .screen{aspect-ratio:auto;box-shadow:6px 6px 0 var(--edge)}.app img{width:100%;height:auto;border-radius:0;box-shadow:none}
-  .app figcaption{margin-top:18px;font-size:1rem;min-height:2.9em}
+  .app .screen{box-shadow:6px 6px 0 var(--edge)}
+  .app figcaption,.app figure:not(:has(figcaption))::after{margin-top:18px;font-size:1rem;min-height:2.9em}
 }
 
 /* Where the lights go out, the page is dark too. */
@@ -456,7 +453,7 @@ svg[data-who]>g{transition:translate .3s var(--out)}
 .wall button{position:relative}
 .wall button{aspect-ratio:1;padding:0;border:2.5px solid transparent;border-radius:22%;background:var(--tile) var(--shapes,none) no-repeat;cursor:pointer;transition:background-color var(--soft-time)}
 /* A shape stirs when you come near. */
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.wall button:hover{animation:stir .5s var(--out)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.wall:not([data-in]) button:hover{animation:stir .5s var(--out)}}
 @keyframes stir{30%{rotate:-4deg;scale:1.04}65%{rotate:3deg}}
 .wall button[aria-pressed=true]{background-color:var(--tile-on)}
 .lit{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 22px;align-items:center}
@@ -501,7 +498,6 @@ svg[data-who]>g{transition:translate .3s var(--out)}
 @starting-style{#agent[open]{opacity:0;transform:translateY(12px) scale(.96)}}
 #agent::backdrop{background:#0c0b1c8c}
 #agent h3{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin-bottom:8px;text-wrap:balance}
-.agent-top p{color:var(--soft);font-size:1rem;line-height:1.4;max-width:36em;text-wrap:pretty}
 #agent-text{overflow:auto;overscroll-behavior:contain;border-radius:16px;background:var(--term);color:#c9c4e8;padding:clamp(14px,2.4vw,24px);font:400 .875rem/1.6 ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#5d5690 transparent;scrollbar-width:thin}
 #agent-text .in-head{color:var(--yolk);font-weight:700}#agent-text b{color:#fff;font-weight:600}#agent-text code,#agent-text .in-code{font:inherit;color:#8fe6d8}
 #agent-text .in-fence{color:#7a73ad}#agent-text .in-list{padding-left:var(--in);text-indent:calc(-1*var(--in))}
@@ -510,13 +506,13 @@ svg[data-who]>g{transition:translate .3s var(--out)}
 #agent-copy{cursor:pointer;min-width:9.5em;justify-content:center}#agent-copy svg{width:20px;height:20px}#agent-copy .tick,#agent-copy[data-done] .sheets{display:none}#agent-copy[data-done] .tick{display:inline}.agent-do .side{cursor:pointer;color:inherit;font-family:inherit}
 @media (max-width:620px){
   #agent{width:calc(100% - 16px);height:calc(100vh - 16px);height:calc(100svh - 16px);border-radius:22px;padding:18px 14px 14px;gap:12px}
-  .agent-top{padding-inline:4px}.agent-top p{font-size:.95rem}#agent-text{font-size:.8rem;line-height:1.55;padding:14px 12px}
+  .agent-top{padding-inline:4px}#agent-text{font-size:.8rem;line-height:1.55;padding:14px 12px}
   .agent-do{display:grid;grid-template-columns:1fr auto;gap:4px 10px}.agent-do a{grid-row:2;grid-column:1/-1;justify-self:center;padding-block:.5em}
 }
 /* On a phone that lies on its side, the text gets the whole height, and the rest is next to it. */
 @media (max-height:520px) and (orientation:landscape){
   #agent{width:calc(100% - 16px);height:calc(100vh - 16px);height:calc(100svh - 16px);border-radius:20px;padding:12px;grid-template:auto 1fr/minmax(0,1fr) minmax(190px,15em);gap:10px 16px}
-  #agent-text{grid-row:1/3;font-size:.8rem;line-height:1.5;padding:12px}#agent h3{font-size:1.25rem}.agent-top{padding-top:6px}.agent-top p{font-size:.9rem}
+  #agent-text{grid-row:1/3;font-size:.8rem;line-height:1.5;padding:12px}#agent h3{font-size:1.25rem}.agent-top{padding-top:6px}
   .agent-do{display:grid;grid-template-columns:1fr;align-content:end;gap:8px}.agent-do a{grid-row:auto;grid-column:auto;justify-self:center;padding-block:.2em;order:3}.agent-do form{margin:0}.agent-do .btn{width:100%;justify-content:center;min-height:44px}
 }
 
@@ -762,7 +758,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   .split .side{display:contents}.split .text{order:1}.split .forms{order:2}.split .scene{order:3}.split .ctl{order:4;justify-self:center}
   .hero{grid-template-columns:1fr}
   .hero-text{display:contents}
-  h1{order:1}.many{order:2;margin-top:0}.mine{order:3}.nest{width:min(50vw,230px);margin:0 auto 10px}.lede{order:4;margin-top:0}.cta{order:5;margin-top:0}
+  h1{order:1}.many{order:6;margin-top:0}.mine{order:3}.nest{width:min(50vw,230px);margin:0 auto 10px}.lede{order:4;margin-top:0}.cta{order:5;margin-top:0}
   .hero{gap:16px}
   .duo{grid-template-columns:minmax(0,1fr)}.duo article{grid-template-columns:clamp(150px,26vw,200px) minmax(0,1fr)}
   .find{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(10,minmax(0,1fr))}.lit{grid-template-columns:96px minmax(0,1fr);gap:2px 14px}.lit img{width:96px}
@@ -783,7 +779,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   /* The first screen is the name, the egg and its button. What's to read and to get comes after them. */
   .hero{gap:24px;padding-block:28px 52px}
   h1 .pitch{line-height:1.22;margin-top:.7em}
-  .mine{order:2}.many{order:3;font-size:inherit;line-height:1.5}.nest{width:min(56vw,230px)}
+  .mine{order:2}.many{font-size:inherit;line-height:1.5}.nest{width:min(56vw,230px)}
   .cta{flex-direction:column;align-items:stretch;gap:14px}.cta .btn{justify-content:center;min-height:52px}.cta .btn.plain{width:auto;align-self:center;min-height:44px;margin-top:0}
   .ctl button{height:44px;padding-inline:1.2em}.below{margin-top:16px;min-height:44px}
   .views{margin-bottom:24px}.views svg{width:50px}.views button{gap:9px;font-size:1.05rem;padding-inline:4px}
@@ -804,7 +800,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   .fine{font-size:1rem;line-height:1.5}.fine h3{font-size:1.15rem;margin-bottom:14px}.fine p{margin-bottom:14px}.small{font-size:1rem;gap:10px;margin-top:26px;padding-top:22px}
   .stage{aspect-ratio:1/1;border-radius:18px}
   #watch{aspect-ratio:5/6;--k:.7}
-  #grow{aspect-ratio:1/1.12;--k:.86}#breed{aspect-ratio:1/1.2;margin-top:26px}.dusk{--k:.7}.dusk .ea{--x:54%;--y:66.5%}.dusk .eb{--x:36%;--y:33.5%}
+  #grow{aspect-ratio:1/1.12;--k:.86}#breed{aspect-ratio:1/1.2;margin-top:42px}.dusk{--k:.7}.dusk .ea{--x:54%;--y:66.5%}.dusk .eb{--x:36%;--y:33.5%}
   #breed .a,#breed .pa{--x:37%;--h:50;bottom:44%}#breed .pa{bottom:calc(44% - 8cqh)}#breed .b,#breed .pb{--x:60%;--h:44}#breed .egg{--x:19%;--h:23}
   .w-watch{left:4%;top:4%;width:92%}
   .win .lines{line-height:1.42;padding:.6em .9em}
@@ -837,13 +833,13 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 <main id="top">
 <div class="dawn night"><div class="hero wrap">
   <div class="hero-text">
-    <h1 id="headline"><span class="name">Clankemon</span><span class="unseen"> - </span><span class="pitch">Hatch, collect, and <span class="pair">pair up</span> animated digital pets with just the right blend of cute, cool, and jank as you work in your coding harness of choice.</span></h1>
-    <p class="many"><b>More than <span data-n="all">1,100</span> creatures with their own unique concepts, visuals, animations, sounds and eggs.</b> Small-batch slop, untouched by human hands.</p>
+    <h1 id="headline"><span class="name">Clankemon</span><span class="unseen"> - </span><span class="pitch">Hatch, collect, and pair up animated digital pets as your agent works.</span></h1>
     <div class="cta">
       <a class="btn main" href="#load" data-link="download"><svg class="sys windows" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.5v8.5H1zM10.5 1H19v8.5h-8.5zM1 10.5h8.5V19H1zM10.5 10.5H19V19h-8.5z"/></svg><svg class="sys mac" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="12" height="9" rx="1.8"/><path d="M1.8 16.2h16.4"/></svg><svg class="sys lin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M6 8l2.6 2.2L6 12.4M11 13h3"/></svg><span class="os"><span>Download</span></span></a>
       <a class="btn side" href="#get" data-link="github"><svg class="gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Grab the code on GitHub</span></a>
       <button class="btn plain" type="button" id="copy-agent" aria-haspopup="dialog">Copy agent install instructions</button>
     </div>
+    <p class="many"><b>More than <span data-n="all">1,150</span> creatures with their own unique concepts, visuals, animations, sounds and eggs.</b></p>
   </div>
   <div class="mine">
     <div class="nest" id="nest"></div>
@@ -936,7 +932,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 <section class="wrap" aria-labelledby="h-watch">
   <div class="head">
     <h2 id="h-watch">It's a buddy for your harness</h2>
-    <p>Your Clankemon hangs out on your desktop or in your terminal. This good boy is <i>Fetchador</i>. Fetchador reacts to activity in your terminal, and lets you know when your input is needed or your agent is working. And falls asleep when you (or your good-for-nothing agent) take a break.</p>
+    <p>Your Clankemon hangs out on your desktop or in your terminal. This good boy is <i>Fetchador</i>. Fetchador reacts to activity in your terminal, and lets you know when your input is needed or your agent is working.</p>
   </div>
   <div class="views" id="views" role="group" aria-label="Where it lives">
     <button type="button" aria-pressed="true" data-view="desktop"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="41" rx="7"/><rect class="in" x="8" y="9" width="27" height="19" rx="3"/><path d="M12 15h12M12 20h17"/><path class="pet" d="M39 37v-9l-3-3 1-6 4 2h4l4-2 1 6v2h5c3 0 4-2 4-5 3 3 2 8-1 10v5h-4v-3h-7v3z"/></svg><span><small>On your </small>desktop</span></button>
@@ -986,7 +982,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 
 <section class="dark night" aria-labelledby="h-breed"><div class="wrap">
   <div class="head">
-    <h2 id="h-breed">Clankemon and the circle of life</h2>
+    <h2 id="h-breed">Clankemon and the <span class="pink">circle of life</span></h2>
     <p>Add a second Clankemon to your screen, and eventually they'll decide to pair up. Burning tokens has never been so romantic.</p>
   </div>
   <div class="pairbox">
@@ -1003,7 +999,6 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
     </div>
   </div>
   <div class="below under">
-    <p><span id="pairline"></span></p>
     <div class="ctl"></div>
   </div>
 </div></section>
@@ -1024,24 +1019,23 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   <div class="tabs" role="tablist" aria-labelledby="h-app" hidden><button type="button" role="tab" id="tab-menu" aria-controls="app-menu" aria-selected="true" tabindex="0">Right-click menu</button><button type="button" role="tab" id="tab-home" aria-controls="app-home" aria-selected="false" tabindex="-1">Home</button><button type="button" role="tab" id="tab-profile" aria-controls="app-profile" aria-selected="false" tabindex="-1">Profile</button><button type="button" role="tab" id="tab-breeding" aria-controls="app-breeding" aria-selected="false" tabindex="-1">Pairs</button><button type="button" role="tab" id="tab-collection" aria-controls="app-collection" aria-selected="false" tabindex="-1">Collection</button></div>
   <div class="panels">
     <figure role="tabpanel" id="app-menu" aria-labelledby="tab-menu">
-      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/menu-phone.webp" width="392" height="657"><img src="app/menu.webp" loading="lazy" decoding="async" width="1280" height="680" alt="Fetchador on the desktop with a bubble that says Claude Code needs you, and its right-click menu with two agents and what they are doing, View profile, Size, Background, Mute all sounds, Quit and more."></picture></div>
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/menu-phone.webp" width="392" height="657"><img src="app/menu.webp" loading="lazy" decoding="async" width="1090" height="640" alt="Fetchador on the desktop with a bubble that says Claude Code needs you, and its right-click menu with two agents and what they are doing, View profile, Size, Background, Mute all sounds, Quit and more."></picture></div>
       <figcaption>Right-click your Clankemon to see your agents, change its size, or mute it.</figcaption>
     </figure>
     <figure role="tabpanel" id="app-home" aria-labelledby="tab-home">
-      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/home-phone.webp" width="546" height="438"><img src="app/home.webp" loading="lazy" decoding="async" width="860" height="490" alt="Home in the Clankemon window: Fetchador at level 17, an egg found with command-line tools with two hints."></picture></div>
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/home-phone.webp" width="546" height="540"><img src="app/home.webp" loading="lazy" decoding="async" width="920" height="540" alt="Home in the Clankemon window: Fetchador at level 17, an egg found with command-line tools with two hints."></picture></div>
       <figcaption>Home shows your egg, with hints about what’s inside.</figcaption>
     </figure>
     <figure role="tabpanel" id="app-profile" aria-labelledby="tab-profile">
-      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/profile-phone.webp" width="546" height="514"><img src="app/profile.webp" loading="lazy" decoding="async" width="860" height="538" alt="The profile of Fetchador: number 0461, rare, level 17 and its three evolutions."></picture></div>
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/profile-phone.webp" width="546" height="540"><img src="app/profile.webp" loading="lazy" decoding="async" width="920" height="540" alt="The profile of Fetchador: number 0461, rare, level 17 and its three evolutions."></picture></div>
       <figcaption>The profile shows its level and evolutions.</figcaption>
     </figure>
     <figure role="tabpanel" id="app-breeding" aria-labelledby="tab-breeding">
-      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/breeding-phone.webp" width="546" height="530"><img src="app/breeding.webp" loading="lazy" decoding="async" width="1280" height="760" alt="Pairs: Kabaam and Platchwork are the current pair, with four of five hearts, and below them pairs that are not available yet."></picture></div>
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/breeding-phone.webp" width="546" height="540"><img src="app/breeding.webp" loading="lazy" decoding="async" width="920" height="540" alt="Pairs: Kabaam and Platchwork are the current pair, with four of five hearts, and below them pairs that are not available yet."></picture></div>
       <figcaption>At five hearts, they make an egg.</figcaption>
     </figure>
     <figure role="tabpanel" id="app-collection" aria-labelledby="tab-collection">
-      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/collection-phone.webp" width="546" height="684"><img src="app/collection.webp" loading="lazy" decoding="async" width="1280" height="890" alt="The collection, more than half full: a grid of cards with name and number, and black shapes for the ones that are still missing."></picture></div>
-      <figcaption>Black shapes are the ones you still have to find.</figcaption>
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/collection-phone.webp" width="546" height="540"><img src="app/collection.webp" loading="lazy" decoding="async" width="1099" height="645" alt="The collection, more than half full: a grid of cards with name and number, and black shapes for the ones that are still missing."></picture></div>
     </figure>
   </div>
 </section>
@@ -1120,7 +1114,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 <section class="wrap duo">
   <article aria-labelledby="h-dream">
     <h2 id="h-dream">Earn holo versions!</h2>
-    <p>Every adult dreams of one goal. <b>Reach it, and it turns holo.</b> It has to be on your desktop while you work.</p>
+    <p>Every adult dreams of one goal. <b>Reach it, and it turns holo.</b></p>
     <div class="scene">
       <div class="stage card" id="dream" role="img">
         <div class="actor" style="--x:50%;--h:60"><div class="fx"><canvas></canvas><i class="sh"></i></div></div>
@@ -1131,7 +1125,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   </article>
   <article aria-labelledby="h-looks">
     <h2 id="h-looks">Rare traits!</h2>
-    <p><b>More than <span data-n="traits">150</span> traits, plus rare colors.</b> Parents can pass their traits on.</p>
+    <p><b>More than <span data-n="traits">150</span> traits, plus rare colors.</b></p>
     <div class="scene">
       <div class="stage card" id="looks">
         <button class="actor" type="button" style="--x:50%;--h:72;background:none;border:0;padding:0" aria-label="Hear it, and see its next look"><div class="fx"><div class="look"></div><i class="sh"></i></div></button>
@@ -1220,7 +1214,6 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 <dialog id="agent" aria-labelledby="agent-says">
   <div class="agent-top">
     <h3 id="agent-says">Let your agent install it</h3>
-    <p>Paste this into Claude Code, Codex or another coding agent. It checks if Clankemon works on your computer, and asks before it installs anything.</p>
   </div>
   <div id="agent-text" tabindex="0" role="region" aria-label="The instructions"></div>
   <div class="agent-do">
@@ -1230,7 +1223,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   </div>
 </dialog>
 
-<script src="art/h/core.bf0e5bf03a.js"></script>
+<script src="art/h/core.a43d49095f.js"></script>
 <script>
 'use strict'
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)]
@@ -1864,9 +1857,7 @@ const less = (text) => text[0].toLowerCase() + text.slice(1).replace(/\.$/, '')
   $('#forms').innerHTML = [[g.small, 'just hatched', 84], [g.name, 'grown up', 112], [g.last, 'its last form', 144]].map(([name, what, s], i) => `<figure style="--s:${s}px" data-known="${i ? 0 : 1}"><button class="mini" type="button"></button><figcaption><i aria-hidden="true">?</i><span>${name} <span>${what}</span></span></figcaption></figure>`).join('')
   $('#forms').setAttribute('aria-label', `The three forms of ${g.name}`)
 
-  const [a, b] = CAST.pair, kid = CAST.child, breed = $('#breed')
-  const an = (name) => (/^[AEIOU]/.test(name) ? 'an' : 'a')
-  $('#pairline').textContent = `${a.name} and ${b.name} make an egg that eventually hatches ${an(kid.small)} ${kid.small}.`
+  const [a, b] = CAST.pair, breed = $('#breed')
   breed.setAttribute('aria-label', `${a.name}, ${less(a.what)}, and ${b.name}, ${less(b.what)}, look at each other. The whole screen gets dark, and for a moment you only see two pairs of eyes. When the light comes back, an egg lies between them, and both look away.`)
 
   const d = ART.dream
@@ -2489,6 +2480,6 @@ soon($('#dream'), () => need('dream').then(startDream))
 soon($('#looks'), startLooks)
 soon($('#breed'), () => need('breed').then(startBreed))
 </script>
-<noscript><p class="wrap">The clips and the drawings on this page need JavaScript. Clankemon is a free, open source program for Windows, Mac and Linux: hatch, collect, and pair up animated digital pets as you work in your coding harness of choice. You can download it <a href="https://github.com/scottroemeschke/clankemon/releases">on GitHub</a>.</p></noscript>
+<noscript><p class="wrap">The clips and the drawings on this page need JavaScript. Clankemon is a free, open source program for Windows, Mac and Linux: hatch, collect, and pair up animated digital pets as your agent works. You can download it <a href="https://github.com/scottroemeschke/clankemon/releases">on GitHub</a>.</p></noscript>
 </body>
 </html>

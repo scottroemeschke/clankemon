@@ -521,7 +521,7 @@ await browser.close()
 const under = (n) => { const step = 10 ** Math.floor(Math.log10(Math.max(n - 1, 1))); return Math.floor((n - 1) / step) * step }
 for (const name of Object.keys(WORK)) if (!work.includes(name)) throw new Error(`"${name}" isn't a kind of work anymore`)
 const data = {
-  counts: { all: Math.floor((3 * (kinds.length + children.length) - 1) / 100) * 100, rest: Math.floor((3 * (kinds.length + children.length) - WALL.length - 1) / 100) * 100, kinds: under(kinds.length), children: under(children.length), work: under(work.length), traits: Math.floor((traits.length - 1) / 50) * 50 },
+  counts: { all: Math.floor((3 * (kinds.length + children.length) - 1) / 50) * 50, rest: Math.floor((3 * (kinds.length + children.length) - WALL.length - 1) / 100) * 100, kinds: under(kinds.length), children: under(children.length), work: under(work.length), traits: Math.floor((traits.length - 1) / 50) * 50 },
   work: Object.values(WORK), starters, top: TOP.map((id) => ({ id, name: named(id)[0] })), cast, dream, looks: { ...who(LOOKS.id), form: LOOKS.form, picture: looksPicture, floor: sprite.floor, looks },
   // What the starters are, a new word every few seconds.
   adjectives: fs.readFileSync(`${import.meta.dirname}/adjectives.txt`, 'utf8').split('\n').map((w) => w.trim()).filter(Boolean),
