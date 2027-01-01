@@ -16,7 +16,9 @@ use include_dir::{Dir, include_dir};
 use serde::Deserialize;
 
 pub use loudness::loudness;
-pub use play::{play, play_music, set_music_volume, set_volume, stop_music};
+pub use play::{
+    play, play_music, play_orb, set_music_volume, set_orb_volume, set_volume, stop_music, stop_orb,
+};
 pub use recipe::Recipe;
 pub use synth::{LOUDNESS, PEAK};
 

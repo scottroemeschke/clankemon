@@ -41,7 +41,7 @@ use crate::{
     menu::{self, Choice},
     menu_window::{self, Menus},
     motion,
-    music::{self, GROW, HATCH, Music},
+    music::{self, GROW, HATCH, Music, Orb},
     names,
     options::Options,
     picture,
@@ -456,6 +456,8 @@ pub struct Companion {
     /// Who still has to come to your desktop, and who comes right now.
     coming: VecDeque<Coming>,
     arrival: Option<Arrival>,
+    /// What you hear of that. It goes on for a moment when it's there.
+    orb: Option<Orb>,
     /// It was hidden, because you wanted that or because no agent ran. So it comes again.
     was_away: bool,
     /// Who the visitor is.
@@ -579,6 +581,7 @@ impl Companion {
             guest: Guest::Nobody,
             coming: VecDeque::new(),
             arrival: None,
+            orb: None,
             was_away: false,
             visitor: None,
             jingle: None,
@@ -719,16 +722,21 @@ impl Companion {
             }
             News::ChangedCompanions | News::ChangedLook { .. } if self.options.show.is_none() => {
                 let is_first_new = self.change(cx);
-                let is_new = self.look_for_second(cx) | is_first_new;
+                let is_second_new = self.look_for_second(cx);
+                let is_new = is_first_new || is_second_new;
                 // You want to see what you've just chosen, also while there's an egg.
                 if is_new && matches!(self.guest, Guest::Nobody) {
                     self.stays = Some(Instant::now() + Duration::from_secs_f32(VISIT));
                 }
                 // Another form of the same one didn't come to your desktop.
                 if is_new && *news == News::ChangedCompanions {
-                    let who = if is_first_new { Who::First } else { Who::Second };
                     let is_visible = self.desktop.is_visible();
-                    self.comes(who, is_visible);
+                    if is_first_new {
+                        self.comes(Who::First, is_visible);
+                    }
+                    if is_second_new {
+                        self.comes(Who::Second, is_visible);
+                    }
                 }
             }
             _ => {}
@@ -763,6 +771,7 @@ impl Companion {
         let Some(it) = second.filter(|_| self.options.show.is_none()) else {
             self.clankemon.is_mirrored = false;
             self.together = None;
+            self.stops_coming(Who::Second);
             return false;
         };
         let step = game.together().map_or(0, Game::closeness);
@@ -783,15 +792,26 @@ impl Companion {
 
     /// From now on, it's on its way.
     fn comes(&mut self, who: Who, calls: bool) {
-        self.coming.retain(|c| c.who != who);
-        if let Some(before) = self.arrival.take_if(|a| a.coming.who == who) {
-            self.old_pictures.extend(before.picture);
-        }
+        self.stops_coming(who);
         // In a demo, it's always the same.
         let is_demo = self.options.pretends().is_some() || self.options.show.is_some();
         let any = || if is_demo { Throw::Classic } else { Arrival::any_throw() };
         let throw = self.options.summon.unwrap_or_else(any);
         self.coming.push_back(Coming { who, calls, throw });
+    }
+
+    /// It isn't on its way anymore.
+    fn stops_coming(&mut self, who: Who) {
+        self.coming.retain(|c| c.who != who);
+        if self.arrival.as_ref().is_some_and(|a| a.coming.who == who) {
+            self.end_arrival();
+        }
+    }
+
+    /// Whoever comes right now is there at once, and its sound ends too.
+    fn end_arrival(&mut self) {
+        self.old_pictures.extend(self.arrival.take().and_then(|a| a.picture));
+        self.orb = None;
     }
 
     /// Whether you don't see it yet, because it's still on its way.
@@ -802,15 +822,24 @@ impl Companion {
     /// The next one who has to come. With less motion, or while an egg is there instead, nobody makes a show of it.
     fn next_arrival(&mut self, window: &Window, cx: &Context<Self>) {
         let is_seen = !self.holds_still && self.shown.0 == Shown::Clankemon && !self.is_dark();
+        // It also ends when you want it to be quiet now, and for the music of a big moment.
+        if self.orb.is_some() && (sound::summon_volume(cx) == 0.0 || self.jingle.is_some() || self.is_dark())
+        {
+            self.orb = None;
+        }
         if let Some(arrival) = &mut self.arrival {
             if arrival.calls_now() {
                 let who = arrival.coming.who;
                 self.call(who, cx);
             }
-            if is_seen && !self.arrival.as_ref().is_some_and(Arrival::is_done) {
+            if !is_seen {
+                self.end_arrival();
+            } else if self.arrival.as_ref().is_some_and(Arrival::is_done) {
+                // Its sound goes on for a moment.
+                self.old_pictures.extend(self.arrival.take().and_then(|a| a.picture));
+            } else {
                 return;
             }
-            self.old_pictures.extend(self.arrival.take().and_then(Arrival::finish));
         }
         // At the start, it takes a moment until we know where there's room for it.
         if is_seen && self.edges == Edges::default() && self.started.elapsed() < STARTS {
@@ -841,7 +870,10 @@ impl Companion {
                 return;
             }
             let size = (self.height, window.scale_factor());
-            self.arrival = Some(Arrival::new(coming, it, size, side, Music::play(tune, volume)));
+            // The one before has to be gone first, because its end would also end this one.
+            self.orb = None;
+            self.orb = Orb::play(tune, volume);
+            self.arrival = Some(Arrival::new(coming, it, size, side, self.orb.is_some()));
             return;
         }
     }
@@ -1467,6 +1499,7 @@ impl Companion {
             if let Some(jingle) = &mut self.jingle {
                 jingle.music = None;
             }
+            self.end_arrival();
             return;
         }
         self.next_moment(window, cx);
@@ -1476,6 +1509,10 @@ impl Companion {
             self.shown = (shows, Instant::now());
         }
         if std::mem::take(&mut self.was_away) {
+            if self.holds_still {
+                // Nobody makes a show of it then, so it fades in.
+                self.shown.1 = Instant::now();
+            }
             self.comes(Who::First, false);
             if self.together.is_some() {
                 self.comes(Who::Second, false);

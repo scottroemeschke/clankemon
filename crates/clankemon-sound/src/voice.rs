@@ -1,5 +1,5 @@
-//! One of the two things that can sound at once: a cry, or a piece of music. Here is what it plays and how loud,
-//! without the computer's speakers.
+//! One of the three things that can sound at once: a cry, an orb, or a piece of music. Here is what it plays and how
+//! loud, without the computer's speakers.
 
 /// So long takes a change of the volume, in seconds. A sudden jump clicks.
 const RAMP: f32 = 0.03;

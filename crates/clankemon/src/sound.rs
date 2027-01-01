@@ -58,6 +58,7 @@ pub fn set_up(is_silent: bool, cx: &mut App) {
     // Also while something plays.
     kept::on_any_change(cx, |cx| {
         cries::set_volume(chirp_volume(kept::get(cx), true));
+        cries::set_orb_volume(chirp_volume(kept::get(cx), false));
         cries::set_music_volume(chosen_music_volume(cx));
     });
 }

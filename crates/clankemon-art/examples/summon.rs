@@ -32,16 +32,15 @@ fn main() -> Result<()> {
     let it = Summon::new(standing, colors, throw.context("there's no such throw")?, height, -1.0);
 
     std::fs::create_dir_all(out)?;
-    let (start, fps) = (std::time::Instant::now(), fps.parse::<f32>()?);
+    let (mut took, fps) = (std::time::Duration::ZERO, fps.parse::<f32>()?);
     let many = (it.seconds() * fps).ceil() as usize + 1;
-    let pictures: Vec<_> = (0..many).map(|i| it.draw(i as f32 / fps)).collect();
-    let (width, height) = it.size();
-    println!(
-        "{width} × {height}, {:.1} ms for each picture",
-        start.elapsed().as_secs_f32() * 1000.0 / many as f32
-    );
-    for (i, picture) in pictures.iter().enumerate() {
+    for i in 0..many {
+        let start = std::time::Instant::now();
+        let picture = it.draw(i as f32 / fps);
+        took += start.elapsed();
         picture.save_png(format!("{out}/{i:03}.png"))?;
     }
+    let (width, height) = it.size();
+    println!("{width} × {height}, {:.1} ms for each picture", took.as_secs_f32() * 1000.0 / many as f32);
     Ok(())
 }

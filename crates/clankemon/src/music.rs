@@ -286,10 +286,36 @@ impl Music {
         if volume <= 0.0 {
             return None;
         }
-        let cuts = CUTS.lock().unwrap_or_else(|e| e.into_inner());
-        let Some(Cut::Ready(sound)) = cuts.as_ref()?.get(tune.name) else { return None };
-        clankemon_sound::play_music(wav(sound), volume.min(1.0));
+        clankemon_sound::play_music(ready(tune)?, volume.min(1.0));
         Some(Self(Arc::default()))
+    }
+}
+
+/// Its file, if it's [prepared](prepare).
+fn ready(tune: &Tune) -> Option<Vec<u8>> {
+    let cuts = CUTS.lock().unwrap_or_else(|e| e.into_inner());
+    let Some(Cut::Ready(sound)) = cuts.as_ref()?.get(tune.name) else { return None };
+    Some(wav(sound))
+}
+
+/// What you hear when [somebody comes](summon). It plays until this is gone. It isn't [`Music`], because it's as loud
+/// as the chirps, and goes on next to the music.
+pub struct Orb(());
+
+impl Orb {
+    /// Like [`Music::play`]. The one before has to be gone already, or it ends this one.
+    pub fn play(tune: &'static Tune, volume: f32) -> Option<Self> {
+        if volume <= 0.0 {
+            return None;
+        }
+        clankemon_sound::play_orb(ready(tune)?, volume.min(1.0));
+        Some(Self(()))
+    }
+}
+
+impl Drop for Orb {
+    fn drop(&mut self) {
+        clankemon_sound::stop_orb();
     }
 }
 
@@ -315,13 +341,6 @@ pub fn sample(volume: f32) -> Option<Music> {
         }
     });
     Some(music)
-}
-
-impl Music {
-    /// It plays to its end, also without somebody who keeps it.
-    pub fn finish(self) {
-        std::mem::forget(self);
-    }
 }
 
 impl Drop for Music {

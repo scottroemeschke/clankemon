@@ -11,7 +11,7 @@ use gpui::RenderImage;
 
 use crate::{
     actor::{Clankemon, Place},
-    music::{self, Music},
+    music,
     picture::to_image,
     together::{Who, random},
 };
@@ -36,33 +36,25 @@ pub struct Arrival {
     /// Its head, in logical pixels.
     head: f32,
     since: Instant,
-    sound: Option<Music>,
     pub picture: Option<Arc<RenderImage>>,
 }
 
 impl Arrival {
-    /// `side` is where the orb comes from: -1 is the left, and 1 the right.
+    /// `side` is where the orb comes from: -1 is the left, and 1 the right. If you hear it, its sound has just
+    /// started.
     pub fn new(
         coming: Coming,
         it: &Clankemon,
         (height, scale): (f32, f32),
         side: f32,
-        sound: Option<Music>,
+        is_heard: bool,
     ) -> Self {
+        // The speakers need a moment, so the orb starts a bit later. What follows here takes time too.
+        let late = if is_heard { music::LATE } else { 0.0 };
+        let since = Instant::now() + Duration::from_secs_f32(late);
         let (standing, colors) = (it.standing(height, scale), it.three_colors());
         let summon = Summon::new(standing, colors, coming.throw, height * scale, side);
-        // The speakers need a moment, so the orb starts a bit later.
-        let late = if sound.is_some() { music::LATE } else { 0.0 };
-        let (head, since) = (it.place(height).head, Instant::now() + Duration::from_secs_f32(late));
-        Self { coming, summon, scale, head, since, sound, picture: None }
-    }
-
-    /// It's there. Its sound goes on for a moment.
-    pub fn finish(self) -> Option<Arc<RenderImage>> {
-        if let Some(sound) = self.sound {
-            sound.finish();
-        }
-        self.picture
+        Self { coming, summon, scale, head: it.place(height).head, since, picture: None }
     }
 
     /// Which way it comes this time.

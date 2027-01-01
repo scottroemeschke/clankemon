@@ -67,7 +67,7 @@ cargo run -p clankemon-tools -- sounds make <id> --out DIR   # sound files, to l
 
 ### When somebody comes
 
-**The [orb](program/desktop.md#how-it-comes-to-your-desktop) has six sound files, one for each way in which it comes.** They're in `crates/clankemon/sounds/`, mixed from [recordings under CC0](../crates/clankemon/sounds/README.md). A test checks that each hits the ground at the same moment as the orb.
+**The [orb](program/desktop.md#how-it-comes-to-your-desktop) has six sound files, one for each way in which it comes.** They're in `crates/clankemon/sounds/`, mixed from [recordings under CC0](../crates/clankemon/sounds/README.md). A test checks that each hits the ground at the same moment as its orb. The heavy one is on the ground from the beginning, so the test only checks its length and how loud it is.
 
 ### Replacing a tune
 
