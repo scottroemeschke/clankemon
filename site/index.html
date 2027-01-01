@@ -364,8 +364,21 @@ svg[data-who]>g{transition:translate .3s var(--out)}
 
 /* A picture of the real window. It has its own title bar, so it only gets the page's edge and shadow. On a phone it
    shows its upper left part in a size that can be read, instead of all of it tiny. */
-.shot{margin-top:clamp(28px,4vw,56px)}.shot img{display:block;width:100%;height:auto;border:2.5px solid var(--edge);border-radius:14px;box-shadow:8px 8px 0 var(--edge);background:var(--panel)}
-@media (max-width:620px){.shot picture{display:block;overflow:hidden;border:2.5px solid var(--edge);border-radius:14px;box-shadow:6px 6px 0 var(--edge)}.shot img{width:190%;max-width:none;border:0;border-radius:0;box-shadow:none}}
+/* The app: one picture at a time, all on the same plain desktop. */
+.app .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(22px,3vw,36px) 0 clamp(18px,2vw,24px)}.app .tabs[hidden]{display:none}
+.app .tabs button{font:inherit;font-weight:700;font-size:1rem;line-height:1.1;min-height:46px;padding:.5em 1.15em;border:2.5px solid var(--edge);border-radius:99px;background:none;color:var(--ink);cursor:pointer}
+.app .tabs button[aria-selected=true]{background:var(--yolk);color:var(--on-yolk);border-color:var(--yolk-edge)}
+@media (hover:hover){.app .tabs button[aria-selected=false]:hover{background:color-mix(in srgb,currentColor 10%,transparent)}}
+.app figure+figure{margin-top:28px}.app figure[hidden]{display:none}.app .tabs:not([hidden])+.panels figure{margin:0}
+.app .screen{aspect-ratio:1280/760;display:grid;place-items:center;overflow:hidden;background:#25214b;border:2.5px solid var(--edge);border-radius:14px;box-shadow:8px 8px 0 var(--edge)}
+.app picture{display:contents}.app img{display:block;width:86%;height:auto;border-radius:10px;box-shadow:0 14px 34px #08061899}
+.app :is(#app-menu,#app-breeding,#app-collection) img{width:100%;box-shadow:none;border-radius:0}
+.app figcaption{margin-top:22px;color:var(--soft);font-size:1.05rem;line-height:1.45}
+@media (max-width:620px){
+  .app .tabs{gap:8px}.app .tabs button{min-height:44px;padding:.4em .85em;font-size:.95rem}
+  .app .screen{aspect-ratio:auto;box-shadow:6px 6px 0 var(--edge)}.app img{width:100%;height:auto;border-radius:0;box-shadow:none}
+  .app figcaption{margin-top:18px;font-size:1rem;min-height:2.9em}
+}
 
 /* Where the lights go out, the page is dark too. */
 .dark{margin-block:clamp(20px,3vw,44px);border-radius:clamp(24px,5vw,64px);--edge:#a79fe0}
@@ -691,6 +704,12 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
 
 /* Out of sight, nothing moves. */
 [data-out] svg *{animation-play-state:paused!important}
+/* It comes out of an orb. The film has its colors in the upper half and how solid they are in the lower one, and the
+   canvas puts them together. It stands exactly where the drawing stands, which takes over at the end. */
+#watch .comes{left:var(--x);height:calc(1.3008*var(--h)*var(--k)*1cqh);bottom:calc(var(--floor) - 0.1757*var(--h)*var(--k)*1cqh);aspect-ratio:906/570;translate:-50% 0;z-index:3;pointer-events:none}
+#watch>.comes[hidden],#watch[data-plain]>.comes,#watch[data-view=terminal]>.comes{display:none}
+#watch>video{width:1px;height:1px;opacity:0;right:0;bottom:0}
+#watch[data-comes="1"]:not([data-plain]) .actor{opacity:0}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .stage svg *,.nest .baby svg *,.forms svg *,.three svg *,.book svg *{animation-play-state:paused!important;animation-delay:-1.1s!important}
@@ -733,7 +752,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   .legend{gap:10px 8px}.legend button{min-height:44px;padding:6px 16px}
   .split{gap:28px}.split .forms{justify-self:center}
   .under{gap:16px}
-  .find{gap:26px}.shot{margin-top:36px}
+  .find{gap:26px}
   .sorts{gap:32px}.info{margin-left:8px}.asks .msg,.asks li{font-size:1rem}
   .agents.systems{margin-top:36px}.key{margin-top:18px;font-size:1rem}.below .cap,.said{font-size:1rem}
   /* The side notes: the heading, then the picture with the text beside it, then what belongs to the picture. */
@@ -751,7 +770,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   #breed .a,#breed .pa{--x:37%;--h:50;bottom:44%}#breed .pa{bottom:calc(44% - 8cqh)}#breed .b,#breed .pb{--x:60%;--h:44}#breed .egg{--x:19%;--h:23}
   .w-watch{left:4%;top:4%;width:92%}
   .win .lines{line-height:1.42;padding:.6em .9em}
-  #watch .actor{left:66%}
+  #watch :is(.actor,.comes){left:66%}
   .wide{display:none}
   h1{font-size:clamp(2.5rem,12.5vw,3.5rem)}h1.long{font-size:clamp(2rem,9.5vw,2.7rem)}
   .wall{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.wall button{border-width:2px}.wall .rest{grid-column:1/-1;flex-direction:row;gap:.35em;min-height:62px;align-items:baseline;align-content:center;flex-wrap:wrap}.wall .rest b{font-size:2.3rem}
@@ -886,7 +905,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
     <button type="button" aria-pressed="true" data-view="desktop"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="41" rx="7"/><rect class="in" x="8" y="9" width="27" height="19" rx="3"/><path d="M12 15h12M12 20h17"/><path class="pet" d="M39 37v-9l-3-3 1-6 4 2h4l4-2 1 6v2h5c3 0 4-2 4-5 3 3 2 8-1 10v5h-4v-3h-7v3z"/></svg><span><small>On your </small>desktop</span></button>
     <button type="button" aria-pressed="false" data-view="terminal"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="41" rx="7"/><path d="m9 11 4 4-4 4M17 19h9M9 28h15M9 34h10"/><text class="pet" x="46" y="21" text-anchor="middle">/\_/\</text><text class="pet" x="46" y="30" text-anchor="middle">(o.o)</text></svg><span><small>In your </small>terminal</span></button>
   </div>
-  <div class="stage" id="watch" role="img" data-does="It trots on the spot while the agent works, holds a front paw up when the agent asks something, jumps and laughs when the task is done, lies on its back when the agent has stopped with an error, and falls asleep when nothing happens.">
+  <div class="stage" id="watch" role="img" data-comes="1" data-does="It comes out of an orb, trots on the spot while the agent works, holds a front paw up when the agent asks something, jumps and laughs when the task is done, lies on its back when the agent has stopped with an error, and falls asleep when nothing happens.">
     <div class="actor" style="--x:81%;--h:56"><div class="fx"></div><div class="signs" aria-hidden="true"></div></div>
     <pre class="typed" id="typed" aria-hidden="true"></pre>
   </div>
@@ -961,10 +980,49 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:clamp(32px,4vw
   <figure class="lit" id="lit" aria-live="polite"><img alt="Its egg" width="200" height="260"><figcaption><small>Found with</small><b></b></figcaption><blockquote></blockquote></figure>
     <div class="wall" id="wall" role="group" aria-label="Black shapes. Choose one to see its egg, the work it's found with, and a hint"></div>
   </div>
-  <figure class="shot">
-    <picture><source type="image/webp" srcset="collection.webp"><img src="collection.png" loading="lazy" decoding="async" width="1280" height="890" alt="The collection window of Clankemon on Windows, more than half full: a grid of small cards, each with a clankemon that was found, its name and its number, and black shapes for the ones that are still missing."></picture>
-  </figure>
 </section>
+
+<section class="wrap app" id="app" aria-labelledby="h-app">
+  <h2 id="h-app">The app</h2>
+  <div class="tabs" role="tablist" aria-labelledby="h-app" hidden><button type="button" role="tab" id="tab-menu" aria-controls="app-menu" aria-selected="true" tabindex="0">Right-click menu</button><button type="button" role="tab" id="tab-home" aria-controls="app-home" aria-selected="false" tabindex="-1">Home</button><button type="button" role="tab" id="tab-profile" aria-controls="app-profile" aria-selected="false" tabindex="-1">Profile</button><button type="button" role="tab" id="tab-breeding" aria-controls="app-breeding" aria-selected="false" tabindex="-1">Breeding</button><button type="button" role="tab" id="tab-collection" aria-controls="app-collection" aria-selected="false" tabindex="-1">Collection</button></div>
+  <div class="panels">
+    <figure role="tabpanel" id="app-menu" aria-labelledby="tab-menu">
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/menu-phone.webp" width="392" height="657"><img src="app/menu.webp" loading="lazy" decoding="async" width="1280" height="680" alt="Fetchador on the desktop with a bubble that says Claude Code needs you, and its right-click menu with two agents and what they are doing, View profile, Size, Background, Mute all sounds, Quit and more."></picture></div>
+      <figcaption>Right-click your Clankemon to see your agents, change its size, or mute it.</figcaption>
+    </figure>
+    <figure role="tabpanel" id="app-home" aria-labelledby="tab-home">
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/home-phone.webp" width="546" height="438"><img src="app/home.webp" loading="lazy" decoding="async" width="860" height="490" alt="Home in the Clankemon window: Fetchador at level 17, an egg found with command-line tools with two hints."></picture></div>
+      <figcaption>Home shows your egg, with hints about what’s inside.</figcaption>
+    </figure>
+    <figure role="tabpanel" id="app-profile" aria-labelledby="tab-profile">
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/profile-phone.webp" width="546" height="514"><img src="app/profile.webp" loading="lazy" decoding="async" width="860" height="538" alt="The profile of Fetchador: number 0461, rare, level 17 and its three evolutions."></picture></div>
+      <figcaption>The profile shows its level and evolutions.</figcaption>
+    </figure>
+    <figure role="tabpanel" id="app-breeding" aria-labelledby="tab-breeding">
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/breeding-phone.webp" width="546" height="530"><img src="app/breeding.webp" loading="lazy" decoding="async" width="1280" height="760" alt="Breeding: Kabaam and Platchwork are the current pair, with four of five hearts, and below them pairs that are not available yet."></picture></div>
+      <figcaption>At five hearts, they make an egg.</figcaption>
+    </figure>
+    <figure role="tabpanel" id="app-collection" aria-labelledby="tab-collection">
+      <div class="screen"><picture><source media="(max-width:620px)" srcset="app/collection-phone.webp" width="546" height="684"><img src="app/collection.webp" loading="lazy" decoding="async" width="1280" height="890" alt="The collection, more than half full: a grid of cards with name and number, and black shapes for the ones that are still missing."></picture></div>
+      <figcaption>Black shapes are the ones you still have to find.</figcaption>
+    </figure>
+  </div>
+</section>
+<script>
+{
+  // Without this script, all five are there, one below the other.
+  const list = document.querySelector('.app .tabs'), tabs = [...list.children], panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')))
+  const show = (n, focus) => tabs.forEach((t, i) => { const on = i === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[i].hidden = !on; if (on && focus) t.focus() })
+  list.hidden = false; show(0)
+  // The others load once you're near, so a click shows them right away.
+  new IntersectionObserver((seen, eye) => { if (seen.some((s) => s.isIntersecting)) { eye.disconnect(); panels.forEach((p) => { p.querySelector('img').loading = 'eager' }) } }, { rootMargin: '600px' }).observe(list)
+  list.addEventListener('click', (e) => { const n = tabs.indexOf(e.target.closest('button')); if (n >= 0) show(n) })
+  list.addEventListener('keydown', (e) => {
+    const now = tabs.findIndex((t) => t.tabIndex === 0), to = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: tabs.length - 1 }[e.key]
+    if (to !== undefined) { e.preventDefault(); show((to + tabs.length) % tabs.length, true) }
+  })
+}
+</script>
 
 <section class="wrap" id="sorts" aria-labelledby="h-sorts">
   <div class="head">
@@ -1961,27 +2019,76 @@ const startHatch = () => clip('hatch', nest, ({ line, cue, scrub, music, calls }
 const startWatch = () => {
   put($('#watch .fx'), `${CAST.watches.id}-grown`, null, true)
   const watcher = `${CAST.watches.id}-grown`, button = hearable($('#watch .actor'), CAST.watches.name, () => $('#watch .fx'), $('#watch'))
-  chirpsAt($('#watch'), watcher)
   const s = $('#watch'), rows = $$('.w-watch .lines p', s), keys = $$('#legend button')
   // A sign starts its movement when it appears, so its picture is put there again each time.
   const signs = CAST.watches.signs, above = $('.signs', s), body = move($('.actor', s))
   above.innerHTML = signs.map((g) => `<img alt="" data-for="${g.does}" src="${g.svg}" style="--up:${g.above * 100}%;--wide:${g.wide * 100}%">`).join('')
   const showSign = () => { for (const img of above.children) { const on = img.dataset.for === body.dataset.move; if (on && !img.classList.contains('on')) { const { src } = img; img.src = ''; img.src = src } img.classList.toggle('on', on) } }
   new MutationObserver(showSign).observe(body, { attributes: true, attributeFilter: ['data-move'] })
-  const me = clip('watch', s, ({ line, cue, calls }) => {
-    const T = 22.5, it = move($('.actor', s))
+  // First, an orb brings it, as in the program: the desktop is empty for a moment, the orb bounces and breaks open, and
+  // then the drawing takes over. If the film can't be shown, it's simply there.
+  const EMPTY = 0.8, FILM = 1.97, THERE = EMPTY + FILM
+  const orb = ART.chirps.orb = { file: 'music/summon.99ceb705df.mp3', from: 0, lasts: 3.3, gain: 1, fades: [0, 0.3] }
+  const brings = (() => {
+    const c = Object.assign(document.createElement('canvas'), { className: 'comes', width: 906, height: 570, hidden: true }), of = $('.actor', s)
+    const v = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: calm ? 'none' : 'auto', src: 'video/summon.9488914735.mp4', tabIndex: -1 })
+    for (const name of ['--x', '--h']) c.style.setProperty(name, of.style.getPropertyValue(name))
+    // It takes over in the pose that the film ends with, and only what's around it comes in softly.
+    const takesOver = () => {
+      for (const a of $('svg', of).getAnimations({ subtree: true })) if (a instanceof CSSAnimation) a.currentTime = 0
+      const soft = [[{ opacity: 0 }, { opacity: 1 }], { duration: 350 }]
+      $('.sh', of)?.animate(...soft); $('.fx', of).animate(soft[0], { ...soft[1], pseudoElement: '::after' })
+    }
+    c.setAttribute('aria-hidden', 'true'); v.setAttribute('aria-hidden', 'true'); s.append(v, c)
+    const plain = () => { s.dataset.plain = '' }
+    const gl = c.getContext('webgl', { antialias: false })
+    if (!gl) { plain(); return () => {} }
+    const program = gl.createProgram()
+    for (const [kind, text] of [[gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 at;void main(){at=vec2(p.x+1.,1.-p.y)/2.;gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 at;uniform sampler2D film;void main(){float a=texture2D(film,vec2(at.x,at.y/2.+.5)).g;gl_FragColor=vec4(min(texture2D(film,vec2(at.x,at.y/2.)).rgb,vec3(a)),a);}']]) {
+      const shader = gl.createShader(kind); gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(program, shader)
+    }
+    gl.linkProgram(program); gl.useProgram(program)
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
+    const corner = gl.getAttribLocation(program, 'p'); gl.enableVertexAttribArray(corner); gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0)
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+    for (const [what, how] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, what, how)
+    let at = -1, runs = false
+    const follow = () => {
+      if (c.hidden || !clips.watch.playing) { v.pause(); runs = false; return }
+      // The film follows the clock of the clip.
+      v.playbackRate = Math.max(0.5, Math.min(2, 1 + 2 * (at - v.currentTime)))
+      if (v.readyState >= 2) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
+      else if (at > 1) plain()
+      requestAnimationFrame(follow)
+    }
+    return (t) => {
+      const before = at; at = t - EMPTY; c.hidden = at < 0 || at >= FILM
+      if (before >= 0 && before < FILM && at >= FILM) takesOver()
+      if (c.hidden || runs || !clips.watch?.playing) return
+      runs = true
+      if (v.currentTime > at + 0.3) v.load()
+      if (at < 0.3) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT) }
+      v.play().catch((e) => { if (e.name !== 'AbortError') plain() })
+      follow()
+    }
+  })()
+  chirpsAt(s, watcher, 'orb')
+  const me = clip('watch', s, ({ line, cue, calls, music, each }) => {
+    const T = THERE + 22.5, it = move($('.actor', s))
     // It calls when it comes to your desktop, and never for what the agent does.
-    calls(0.3, watcher); hears(cue, button, [[0, watcher]])
-    rows.forEach((row, i) => SCRIPT[i][0] && line(row, [[0, { opacity: 0 }], [SCRIPT[i][0] - 0.01, { opacity: 0 }], [SCRIPT[i][0] + 0.15, { opacity: 1 }], [T, { opacity: 1 }]]))
+    calls(THERE, watcher); hears(cue, button, [[0, ''], [THERE, watcher]])
+    music(orb, EMPTY); each(brings); cue(0, s, 'data-comes', '1'); cue(THERE, s, 'data-comes', '0')
+    rows.forEach((row, i) => SCRIPT[i][0] && line(row, [[0, { opacity: 0 }], [THERE + SCRIPT[i][0] - 0.01, { opacity: 0 }], [THERE + SCRIPT[i][0] + 0.15, { opacity: 1 }], [T, { opacity: 1 }]]))
     const does = [[0, 'idle', -1], [1.2, 'working', 0], [4.2, 'needs-you', 1], [7.3, 'working', 0], [9.2, 'celebrating', 2], [11.6, 'idle', -1], [12.7, 'working', 0], [13.9, 'stuck', 3], [16.6, 'idle', -1], [18.4, 'sleeping', 4]]
-    for (const [t, what, key] of does) {
+    for (const [after, what, key] of does) {
+      const t = after ? THERE + after : 0
       cue(t, it, 'data-move', what)
       keys.forEach((k, i) => cue(t, k, 'data-on', i === key ? '1' : '0'))
       cue(t, $('#legend'), 'data-at', String(key))
     }
     return T
   })
-  for (const k of keys) k.onclick = () => me.seek(Number(k.dataset.at) + 0.2)
+  for (const k of keys) k.onclick = () => me.seek(THERE + Number(k.dataset.at) + 0.2)
 
   // In a terminal, it's the same story, and the same creature typed with symbols. What each movement does to it is
   // what the program does: dots while it works, eyes O and a ! that blinks, a hop with eyes ^, and eyes x with a ?.
@@ -2004,6 +2111,8 @@ const startWatch = () => {
     for (const b of $$('button', views)) b.setAttribute('aria-pressed', b.dataset.view === which)
     const swap = () => {
       s.dataset.view = which; draw(frame)
+      // In a terminal, there's no orb.
+      if (tty && me.at < THERE) { const goes = me.playing; me.seek(THERE); if (goes) me.play() }
       s.setAttribute('aria-label', tty ? label.replace('A desktop with a terminal, where an agent works.', 'A terminal where an agent works, and beside its lines the same creature typed with symbols.') : label)
       clearInterval(ticking); ticking = tty && !calm ? setInterval(() => { if (me.playing || svg.dataset.move !== 'idle' || frame % 9 >= 7) draw(++frame); else frame++ }, 420) : null
     }
