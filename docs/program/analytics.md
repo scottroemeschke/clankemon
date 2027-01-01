@@ -148,8 +148,8 @@ This is a whole message:
 
 | Where | Without a server | With one |
 |---|---|---|
-| **`site/index.html`** | **We have no server.** The program doesn't count users or report crashes. | **Usage statistics and crash reports are off by default.** *And what's sent if you turn them on, with a link to `site/privacy.html`* |
-| **`site/index.html`** | This page loads nothing from other servers, and counts nobody. | This website uses no cookies and no tracking. *The sentence about GitHub stays* |
+| **`site/index.html`** | **We have no server.** The program doesn't count users or report crashes. | **Usage statistics and crash reports:** anonymous, and off by default. *With a link to `site/privacy.html`* |
+| **`site/index.html`** | This page loads nothing from other servers, and counts nobody. | **This website:** no cookies, no tracking. *The sentence about GitHub stays* |
 | **`site/llms.txt`** | **We have no server.** The program doesn't count users or report crashes. | **Usage statistics and crash reports are off by default.** *With the address of the page about privacy* |
 | **[Privacy](privacy.md),** at the top | We don't have a server, so we never see anything. | Usage statistics and crash reports are off by default. If you turn them on, we get [a short message once a week and after a crash](analytics.md). |
 | **[Privacy](privacy.md),** *Nothing else* | It doesn't count users, doesn't report crashes, and only asks GitHub […] | Usage statistics and crash reports are [off unless you turn them on](analytics.md). It asks GitHub […] |
