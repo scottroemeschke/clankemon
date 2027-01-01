@@ -1,10 +1,11 @@
 # The server of Clankemon
 
-**One Cloudflare Worker and one D1 database.** It counts how many people use Clankemon, and hands crashes on to Sentry. What's sent and why is on [its page](../docs/program/analytics.md).
+**One Cloudflare Worker and one D1 database.** It counts how many people use Clankemon, hands crashes on to Sentry, and keeps the bug reports and wishes that people send. What's sent and why is on [its page](../docs/program/analytics.md).
 
 | File | What it does |
 |---|---|
 | `src/messages.ts` | The whole list of what may arrive. Anything else is refused |
+| `src/reports.ts` | Bug reports and wishes, with a text by a person. They're never counted, and never go to Sentry |
 | `src/sentry.ts` | Turns a crash into an event for Sentry |
 | `src/sums.ts` | Counts, and deletes single messages after three months |
 | `src/dashboard.ts` | The dashboard, only behind [Cloudflare's login](../docs/program/releasing.md#the-dashboard-and-its-login) |
@@ -22,9 +23,10 @@ No account needed, and nothing leaves the computer:
 just check-server                             # types, tests, and if it could be published
 just server                                   # http://localhost:8790
 curl -i localhost:8790/send -d '{"message":"first-egg","once":"00000000000000000000000000000001","version":"1.0.0","build":"source","system":"other"}'
+curl -i localhost:8790/wish -d '{"once":"00000000000000000000000000000002","version":"1.0.0","build":"source","system":"other","text":"More dogs"}'
 curl localhost:8790/cdn-cgi/handler/scheduled # what happens every hour
 curl localhost:8790/numbers
-# http://localhost:8790/?fake is the dashboard with made-up numbers
+# http://localhost:8790/?fake is the dashboard with made-up numbers, and /reports?fake has made-up reports
 ```
 
 **To see what would go to Sentry,** write `SENTRY_DSN=http://key@localhost:9000/1` into `.dev.vars`, and let something listen on port 9000.
@@ -60,6 +62,7 @@ just cf d1 query DATABASE --sql "SELECT * FROM messages ORDER BY week DESC LIMIT
 - **The sums** are counted seven minutes after each full hour. Then they're on the dashboard, `https://stats.clankemon.dev`, and as data at `/numbers` there.
 - **Crashes that still wait for Sentry:** `SELECT count(*) FROM messages WHERE waits = 1`
 - **Crashes without Sentry,** the most common first: `SELECT json_extract(body, '$.place') AS place, json_extract(body, '$.reason') AS reason, count(*) AS n FROM messages WHERE kind = 'crash' GROUP BY 1, 2 ORDER BY n DESC`
+- **Delete a bug report or a wish:** `DELETE FROM reports WHERE once = '…'`. After a year, that happens by itself
 - **Delete the test again:** `DELETE FROM messages WHERE once = '00000000000000000000000000000001'`
 - **If something breaks,** the dashboard has it under *Observability*, without any address of anybody. `just cf observability tail --worker clankemon-counts` shows each request live **with** its IP address, so don't save what it prints.
 

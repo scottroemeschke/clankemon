@@ -4,7 +4,7 @@
 
 [Agents](agents.md) and [the AI model](ai-model.md) have their own pages.
 
-![The tab for the desktop: size, what you see while an egg matures, background, always on top, and hiding in screenshots](../images/program-desktop.png)
+![The tab for the desktop: display, position, size, what you see while an egg matures, background, less motion, and switches for when it's shown](../images/program-desktop.png)
 
 ## The tab *Program*
 
@@ -16,7 +16,7 @@
 | **Activity history** | *Off*, *Basic* or *AI summaries*. Off at first. [What each one saves and sends](activity.md) |
 | **Share anonymous statistics and crash reports** | Off at first. [What's sent, and when](analytics.md#everything-thats-sent). *Show what was sent* opens the file with every message. With `DO_NOT_TRACK`, it's off, and says why. |
 | **Your clankemon and your settings** | *Open the folder* shows [your files](saving.md) |
-| **Something's wrong?** | *Copy details for a report* puts [everything that helps us](problems.md#the-logs) on your clipboard, without anything about your work. *Open the folder with the logs* shows the files. *Report a problem* opens our page at GitHub for that |
+| **Something's wrong?** | *Copy diagnostic info* puts [everything that helps us](problems.md#the-logs) on your clipboard, without anything about your work. *Open log folder* shows the files. *Report a bug* opens the page *Feedback* |
 | **Write more into the logs** | [To find a problem](problems.md#to-see-more) that happens again and again |
 | **Start again with your first one** | *Start over* asks once, and then [puts your clankemon aside](saving.md#starting-over) |
 

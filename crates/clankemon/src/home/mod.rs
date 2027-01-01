@@ -11,6 +11,7 @@ mod counting;
 mod creature;
 mod demo;
 mod diary;
+mod feedback;
 mod overview;
 mod parts;
 mod settings;
@@ -38,6 +39,7 @@ pub use start::Step;
 
 use crate::{
     actor,
+    counts::Kind,
     game::Game,
     kept,
     live::{self, FILLS, Live},
@@ -56,6 +58,8 @@ pub enum Page {
     Nickname(Id),
     Breeding,
     Settings(SettingsTab),
+    /// For a bug or a wish.
+    Feedback(Kind),
     /// After you've chosen your first one.
     Welcome(Step),
     /// Buttons for trying things out. Only in the demo.
@@ -87,6 +91,7 @@ pub struct Home {
     collection: collection::Collection,
     chooser: chooser::Chooser,
     creature: creature::Naming,
+    feedback: feedback::Feedback,
     breeding: breeding::Breeding,
     demo: demo::Demo,
     /// Those that move, by what they show and how large. Whoever isn't shown anymore goes away.
@@ -239,6 +244,7 @@ impl Home {
             collection: collection::Collection::new(window, cx, &mut subscriptions),
             chooser: chooser::Chooser::new(window, cx, &mut subscriptions),
             creature: creature::Naming::new(window, cx, &mut subscriptions),
+            feedback: feedback::Feedback::new(window, cx, &mut subscriptions),
             breeding: breeding::Breeding::default(),
             demo: demo::Demo::new(window, cx, &mut subscriptions),
             game,
@@ -311,6 +317,7 @@ impl Home {
                 self.choose_for_desktop(window, cx);
             }
             Page::Settings(_) => self.look_for_agents(cx),
+            Page::Feedback(_) => self.open_feedback(cx),
             Page::Welcome(Step::Counting) => {
                 self.shares = crate::counts::is_on(cx);
                 if Self::has_question(cx) {
@@ -338,6 +345,7 @@ impl Home {
             Page::Collection(_) => "Collection".into(),
             Page::Breeding => "Breeding".into(),
             Page::Settings(_) => "Settings".into(),
+            Page::Feedback(_) => "Feedback".into(),
             Page::Demo => "Demo".into(),
             Page::Creature(id) | Page::Nickname(id) => {
                 names::of(game.world.creature(*id)?, &game.catalog).into()
@@ -476,6 +484,7 @@ impl Home {
             Page::Creature(id) | Page::Nickname(id) => self.creature(id, cx).into_any_element(),
             Page::Breeding => self.breeding(cx).into_any_element(),
             Page::Settings(tab) => self.settings(tab, cx).into_any_element(),
+            Page::Feedback(kind) => self.feedback(kind, cx).into_any_element(),
             Page::Welcome(step) => self.welcome(step, cx).into_any_element(),
             Page::Demo => self.demo(cx).into_any_element(),
         }
@@ -526,6 +535,8 @@ impl Home {
             .child(item("Collection", Sign::Grid, Page::Collection(Tab::Kinds), false, cx))
             .child(item("Breeding", Sign::Pair, Page::Breeding, false, cx));
         let demo = is_demo.then(|| item("Demo", Sign::Play, Page::Demo, false, cx));
+        let feedback = crate::counts::takes_reports()
+            .then(|| item("Feedback", Sign::Speech, Page::Feedback(Kind::Bug), false, cx));
         let settings = item("Settings", Sign::Sliders, settings, tab.is_some(), cx);
         let theme = cx.theme();
         v_flex()
@@ -539,7 +550,7 @@ impl Home {
             .border_r_1()
             .border_color(theme.border)
             .child(top)
-            .child(v_flex().gap(px(4.)).children(demo).child(settings))
+            .child(v_flex().gap(px(4.)).children(demo).children(feedback).child(settings))
     }
 }
 

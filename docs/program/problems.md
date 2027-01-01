@@ -50,7 +50,7 @@
 
 ## The logs
 
-**To report a problem, press *Copy details for a report*** in [the settings](setup.md#the-tab-program), under *Program*, and paste them wherever you report it. They're also in the small window that says why it can't start. The details are your version, your system, and the last lines of both logs.
+**To report a problem, open *Feedback* in the window.** It [sends what you write](privacy.md#bug-reports-and-feature-requests) and, if you leave the switch on, your version, your system, and the last lines of both logs. To report it somewhere else, press *Copy diagnostic info* in [the settings](setup.md#the-tab-program), under *Program*. That button is also in the small window that says why it can't start.
 
 | File in `~/.clankemon` | Who writes it |
 |---|---|

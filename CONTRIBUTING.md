@@ -59,7 +59,9 @@ cargo run --release -p clankemon -- --demo 40  # look at it. It pretends 40 days
 
 ## Reporting a problem, without private things
 
-1. **Open *Settings*, *Program*, and click *Copy details for a report*.** It puts the version, your system and the last lines of the logs on your clipboard. Nothing is sent.
+**The quickest way is *Feedback* in the program.** It needs no account, but we can't answer there. If you want an answer:
+
+1. **Open *Settings*, *Program*, and click *Copy diagnostic info*.** It puts the version, your system and the last lines of the logs on your clipboard. Nothing is sent.
 2. **Paste that into an issue,** and say what you did, what you expected, and what happened.
 3. **Read it once before you send it.** [The logs are made to be shown to everybody](docs/program/privacy.md#whats-in-the-logs): fixed words and numbers, no messages, no code, no paths of your work, no keys. But a test can miss something, and you know better than we do what's private for you.
 

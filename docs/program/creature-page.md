@@ -2,7 +2,7 @@
 
 **Everything about one clankemon: how it looks, where it's from, and its family.** [What's on it](window.md#a-clankemons-page)
 
-![The page of Scribbanda, number 0572: a large picture, its three forms with their numbers, the last one still a black shape, five rows about it, and its story as a line](../images/program-creature.png)
+![The page of Luggernaut, number 0003: a large picture with a golden glow, because it's a holo, its name with Add nickname, its level, and its three forms. Below are the details](../images/program-creature.png)
 
 ## Its nickname
 

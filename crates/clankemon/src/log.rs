@@ -404,9 +404,13 @@ pub fn stops() {
     finish();
 }
 
-/// Everything that helps with a problem, ready to paste. It's cleaned once more, because older versions were less
-/// careful.
+/// The same as [`details`], ready to paste. Pages such as GitHub leave the lines as they are between these.
 pub fn report() -> String {
+    format!("```text\n{}\n```\n", details())
+}
+
+/// Everything that helps with a problem. It's cleaned once more, because older versions were less careful.
+pub fn details() -> String {
     finish();
     let mut text: Vec<_> = {
         let about = ABOUT.lock().unwrap_or_else(|e| e.into_inner());
@@ -420,9 +424,16 @@ pub fn report() -> String {
         text.push(format!("\n{title}:"));
         text.extend(if last.is_empty() { vec!["nothing".into()] } else { last });
     }
-    // Pages such as GitHub leave the lines as they are between these.
     let text: Vec<_> = text.iter().map(|line| clean(line).replace("```", "")).collect();
-    format!("```text\n{}\n```\n", text.join("\n"))
+    text.join("\n")
+}
+
+/// You sent a bug report or a wish. What you wrote isn't in the log.
+pub fn about_report(has_arrived: bool) {
+    match has_arrived {
+        true => info("report", "sent"),
+        false => warn("report", "didn't arrive"),
+    }
 }
 
 /// The newest file, if there is one.

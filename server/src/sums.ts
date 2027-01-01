@@ -1,5 +1,6 @@
 // What stays of the messages: how many, never which.
 
+import { dayOf, forget } from './reports.ts'
 import { weekOf } from './week.ts'
 
 /** After this many weeks, a message is deleted. With the week it came in, that's three months. */
@@ -44,7 +45,8 @@ export async function tidyUp(db: D1Database, now: number) {
   await count(db, weekOf(now))
   await db.batch([
     db.prepare('DELETE FROM messages WHERE week < ?').bind(weekOf(now - KEEPS * WEEK)),
-    db.prepare('DELETE FROM today WHERE day < ?').bind(new Date(now).toISOString().slice(0, 10))
+    db.prepare('DELETE FROM today WHERE day < ?').bind(dayOf(now)),
+    forget(db, now)
   ])
 }
 

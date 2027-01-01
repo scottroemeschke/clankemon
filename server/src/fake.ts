@@ -1,6 +1,7 @@
 // Made-up numbers for looking at the dashboard before anybody is counted. They come out the same all week, and they
 // fit together: whoever stays, started before.
 
+import { dayOf, type Report } from './reports.ts'
 import type { Numbers } from './sums.ts'
 import { weekOf } from './week.ts'
 
@@ -77,4 +78,17 @@ export function fake(now: number): Numbers {
     }
   })
   return { weeks, downloads }
+}
+
+export function fakeReports(now: number): Report[] {
+  const all: [daysAgo: number, kind: Report['kind'], system: string, text: string, details?: string][] = [
+    [0, 'bug', 'windows-11', 'It stays behind my second screen after the computer wakes up.\n\nI expected it in its corner.', 'version: 0.3.0\nscreens: 2560×1440 at 0,0, the main one; 1920×1080 at 2560,0\n\nThe program:\n09:14:02  INFO   screens   one is gone\n09:14:09  INFO   screens   2 again'],
+    [1, 'wish', 'macos-26', 'Show two of them on the desktop at once.'],
+    [2, 'wish', 'linux-hyprland', 'A setting for how high it jumps.'],
+    [4, 'bug', 'linux-gnome', 'The chirp plays twice when an egg hatches.'],
+    [9, 'bug', 'windows-10', 'The collection scrolls back to the top when I close a profile.', 'version: 0.2.0\n\nThe program:\nnothing']
+  ]
+  return all.map(([daysAgo, kind, system, text, details]) => ({
+    day: dayOf(now - daysAgo * 86_400_000), kind, version: '0.3.0', build: 'download', system, text, details: details ?? null
+  }))
 }

@@ -2,6 +2,7 @@ import { createExecutionContext, createScheduledController, waitOnExecutionConte
 import { env } from 'cloudflare:workers'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import examples from '../../crates/clankemon-counts/examples.json'
+import written from '../../crates/clankemon-counts/reports.json'
 import { A_DAY } from '../src/a-day.ts'
 import { countedIn } from '../src/downloads.ts'
 import { fake } from '../src/fake.ts'
@@ -482,5 +483,89 @@ describe('Sentry', () => {
     await send(fromDownload, { SENTRY_DSN: DSN })
     expect(sentry).toHaveLength(101)
     expect(await saved(), 'all of them are counted').toHaveLength(104)
+  })
+})
+
+describe('bug reports and wishes', () => {
+  const wrote: Sent = { once: once(), version: '0.1.0-prealpha.4', build: 'download', system: 'windows-11', text: 'It <b>hides</b>.\n\nSometimes.' }
+  const report = (path: string, body: unknown, from = `10.1.0.${++sender}`, settings: object = {}) => {
+    const text = JSON.stringify(body)
+    const headers = { 'cf-connecting-ip': from, 'content-length': String(new TextEncoder().encode(text).length) }
+    return call(path, { method: 'POST', body: text, headers }, settings, {})
+  }
+  const kept = async () => (await env.DB.prepare('SELECT * FROM reports').all<Sent>()).results
+
+  it('are taken as the program sends them', async () => {
+    expect((await report('/bug', written.bug)).status).toBe(204)
+    expect((await report('/wish', written.wish)).status).toBe(204)
+    expect(await kept()).toEqual(expect.arrayContaining([expect.objectContaining(written.bug), expect.objectContaining(written.wish)]))
+  })
+
+  it('are kept with the day, and once, also when they come twice', async () => {
+    for (let i = 0; i < 2; i++) expect((await report('/bug', { ...wrote, details: 'the log' })).status).toBe(204)
+    expect((await report('/wish', { ...wrote, once: once(), text: ' 更多的狗 🐶 ' })).status).toBe(204)
+    const rows = await kept()
+    expect(rows).toHaveLength(2)
+    expect(rows.find((row) => row.kind === 'bug')).toEqual({ ...wrote, kind: 'bug', day: new Date().toISOString().slice(0, 10), details: 'the log' })
+    expect(rows.find((row) => row.kind === 'wish')).toMatchObject({ text: '更多的狗 🐶', details: null })
+    expect(JSON.stringify(rows)).not.toContain('10.1.0.')
+    expect(await saved()).toEqual([])
+  })
+
+  it.each<[string, string, unknown]>([
+    ['/bug', 'text', ''],
+    ['/bug', 'text', ' \n '],
+    ['/bug', 'text', 'x'.repeat(4001)],
+    ['/bug', 'text', 'a\u0000b'],
+    ['/bug', 'text', 'a\u202eb'],
+    ['/bug', 'text', 7],
+    ['/bug', 'details', 'x'.repeat(24_001)],
+    ['/bug', 'version', '1.0.0-me@example.com'],
+    ['/bug', 'system', 'the one of Ada'],
+    ['/bug', 'email', 'ada@example.com'],
+    ['/wish', 'details', 'the log']
+  ])('to %s with a wrong %s are refused', async (path, field, value) => {
+    const answer = await report(path, { ...wrote, [field]: value })
+    expect(answer.status).toBe(400)
+    expect(await answer.text()).not.toContain('example.com')
+    expect(await kept()).toEqual([])
+  })
+
+  it('are refused without a text, or when they’re far too long', async () => {
+    const { text: _, ...rest } = wrote
+    expect((await report('/bug', rest)).status).toBe(400)
+    expect((await report('/bug', { ...wrote, details: 'x'.repeat(70_000) })).status).toBe(413)
+    expect((await call('/bug')).status).toBe(405)
+  })
+
+  it('come slowly, and end when the day is full, without stopping the numbers', async () => {
+    const answers = []
+    for (let i = 0; i < 5; i++) answers.push((await report('/wish', { ...wrote, once: once() }, '10.2.0.1')).status)
+    expect(answers.slice(0, 3)).toEqual([204, 204, 204])
+    expect(answers).toContain(429)
+    await env.DB.prepare("UPDATE today SET count = ? WHERE what = 'report'").bind(A_DAY.report).run()
+    expect((await report('/bug', { ...wrote, once: once() })).status).toBe(429)
+    expect((await send(started)).status).toBe(204)
+  })
+
+  it('are on a page behind the login, and nothing in them runs', async () => {
+    vi.useFakeTimers({ now: Date.now() + 2 * DAY, toFake: ['Date'] })
+    await report('/bug', { ...wrote, once: once(), details: '</pre><script>alert(1)</script>' })
+    expect((await call('/reports', {}, {}, {})).status).toBe(404)
+    const answer = await call('/reports')
+    const page = await answer.text()
+    expect(answer.headers.get('content-security-policy')).toContain("default-src 'none'")
+    expect(page).toContain('It &#60;b&#62;hides&#60;/b&#62;.')
+    expect(page).not.toContain('<script')
+    expect(await (await call('/reports?fake')).text()).toContain('This is fake data.')
+  })
+
+  it('are deleted after a year', async () => {
+    vi.useFakeTimers({ now: Date.now() + 4 * DAY, toFake: ['Date'] })
+    await report('/wish', { ...wrote, once: once() })
+    await nextHour(Date.now() + 364 * DAY)
+    expect(await kept()).toHaveLength(1)
+    await nextHour(Date.now() + 367 * DAY)
+    expect(await kept()).toEqual([])
   })
 })

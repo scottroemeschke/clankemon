@@ -2,7 +2,7 @@
 
 **Two of the same kind are never the same.** Some have rare colors, some have a rare trait, and each one is a bit bigger or smaller than the others.
 
-![The page of a Luggernaut in rare colors: brown and turquoise instead of gray and orange](../images/program-creature.png)
+![The page of a Crocodivissima in rare colors: purple with pink crystals](../images/program-rare-colors.png)
 
 | What | How often | Status |
 |---|---|---|
